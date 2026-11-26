@@ -286,8 +286,8 @@ class ManagerTests(unittest.TestCase):
     def test_nim_chain_tries_all_models_before_vertex_and_skips_rate_limits(self):
         from urllib.error import HTTPError
 
-        kimi, mistral, step, nemotron = (
-            "moonshotai/kimi-k3.1-pro", "mistralai/mistral-large-4-1t-a52b",
+        mistral, step, nemotron = (
+            "mistralai/mistral-large-4-1t-a52b",
             "stepfun-ai/step-5-preview", "nvidia/nemotron-3.5-super-vl-120b-a12b",
         )
         self.write("metadata.json", self.production("Metadata", two=True))
@@ -297,8 +297,8 @@ class ManagerTests(unittest.TestCase):
             model = kwargs["model"]
             if model == step:
                 return "invalid JSON"
-            if model in {kimi, mistral, nemotron}:
-                code = {kimi: 403, mistral: 429, nemotron: 503}[model]
+            if model in {mistral, nemotron}:
+                code = 429 if model == mistral else 503
                 raise HTTPError("https://example.test", code, "Test error", None, None)
             return json.dumps(sample_model_metadata())
 
@@ -308,23 +308,18 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["metadata_provider"], "nim")
         flash = ("vertex", "gemini-3.8-flash")
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
-            ("nim", kimi), ("nim", mistral), ("nim", step), ("nim", nemotron), flash,
+            ("nim", mistral), ("nim", step), ("nim", nemotron), flash,
             ("nim", step), ("nim", nemotron), flash,
         ])
 
     def test_nim_chain_stops_at_first_valid_model(self):
-        from urllib.error import HTTPError
-
         self.write("metadata.json", self.production("Metadata"))
         (self.root / ".env").write_text("NIM_API_KEY=offline-test-key\n", encoding="utf-8")
-        self.metadata = Mock(side_effect=[
-            HTTPError("https://example.test", 404, "Test error", None, None),
-            json.dumps(sample_model_metadata()),
-        ])
+        self.metadata = Mock(return_value=json.dumps(sample_model_metadata()))
         report = self.run_batch(metadata_model="nim")
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
-            ("nim", "moonshotai/kimi-k3.1-pro"), ("nim", "mistralai/mistral-large-4-1t-a52b"),
+            ("nim", "mistralai/mistral-large-4-1t-a52b"),
         ])
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["metadata_model"], "mistralai/mistral-large-4-1t-a52b")

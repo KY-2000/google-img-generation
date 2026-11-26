@@ -36,10 +36,9 @@ and applies only to new generation; completed images are reused. For new
 metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
 tries models in this order:
 
-1. `moonshotai/kimi-k3.1-pro`
-2. `mistralai/mistral-large-4-1t-a52b`
-3. `stepfun-ai/step-5-preview`
-4. `nvidia/nemotron-3.5-super-vl-120b-a12b`
+1. `mistralai/mistral-large-4-1t-a52b`
+2. `stepfun-ai/step-5-preview`
+3. `nvidia/nemotron-3.5-super-vl-120b-a12b`
 
 Set `NIM_API_KEY` (or `NVIDIA_API_KEY`) in the repository's `.env`. The first
 model that returns metadata passing validation wins. Models that report access
