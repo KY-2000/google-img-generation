@@ -37,19 +37,29 @@ async function readRows(table) {
   }));
 }
 
-export async function readPage(table, jump, activePage, index, currentRows) {
+async function readPager(jump) {
+  return jump.evaluateAll(([input]) => input ? {
+    // The property changes as soon as we fill the field. The HTML value
+    // changes only when Dreamstime renders the destination page.
+    current: Number(input.getAttribute("value")),
+    count: Number(input.getAttribute("max")),
+  } : null);
+}
+
+export async function readPage(table, jump, index, currentRows) {
   const previous = JSON.stringify(currentRows);
   await jump.fill(String(index), { timeout: 3000 });
   await jump.press("Enter", { timeout: 3000 });
-  for (let retry = 0; retry < 20; retry++) {
-    const current = await activePage.textContent({ timeout: 3000 });
-    if (current?.trim() === String(index)) {
+  const deadline = Date.now() + 8000;
+  do {
+    const pager = await readPager(jump);
+    if (pager?.current === index) {
       const rows = await readRows(table);
       if (rows.length && JSON.stringify(rows) !== previous) return rows;
     }
     await new Promise(resolve => setTimeout(resolve, 200));
-  }
-  throw new Error("Could not verify all pages of Dreamstime Upload History.");
+  } while (Date.now() < deadline);
+  throw new Error(`Dreamstime Upload History page ${index} did not finish loading. Click Retry Failed to check again.`);
 }
 
 async function main(cdp, refresh) {
@@ -65,14 +75,14 @@ async function main(cdp, refresh) {
     const table = await openHistory(page, { existing: Boolean(existing), fromUploads: Boolean(uploads), refresh });
     const items = new Map();
     const jump = page.locator("input.changepage");
-    const activePage = page.locator(".dt-label .current");
-    const count = await jump.count() ? Number(await jump.getAttribute("max") || "1") : 1;
     let rows = await readRows(table);
-    if (count > 1 && (await activePage.textContent({ timeout: 3000 }))?.trim() !== "1") {
-      rows = await readPage(table, jump, activePage, 1, rows);
+    const pager = await readPager(jump);
+    const count = pager?.count || 1;
+    if (count > 1 && pager.current !== 1) {
+      rows = await readPage(table, jump, 1, rows);
     }
     for (let index = 1; index <= count; index++) {
-      if (index > 1) rows = await readPage(table, jump, activePage, index, rows);
+      if (index > 1) rows = await readPage(table, jump, index, rows);
       for (const [name, status] of rows) {
         if (!items.has(name)) items.set(name, status);
       }

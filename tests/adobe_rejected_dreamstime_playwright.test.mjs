@@ -9,17 +9,20 @@ import {
 } from "../tools/adobe_rejected_dreamstime_playwright.mjs";
 import { openHistory, readPage } from "../tools/dreamstime_upload_history.mjs";
 
-test("Dreamstime pagination waits for the active page and its populated rows", async () => {
-  const pages = ["1", "2", "2"];
+test("Dreamstime pagination waits for the rendered page and its populated rows", async () => {
+  const pages = [null, "1", "2", "2"];
   const nextRows = [["AST990325.jpg", "Processed with image ID 10"]];
   const snapshots = [[], nextRows];
   const table = { getByRole: () => ({ evaluateAll: async () => snapshots.shift() }) };
   const jump = {
     fill: async value => assert.equal(value, "2"),
     press: async key => assert.equal(key, "Enter"),
+    evaluateAll: async read => {
+      const rendered = pages.shift();
+      return read(rendered === null ? [] : [{ value: "2", getAttribute: () => rendered }]);
+    },
   };
-  const active = { textContent: async () => pages.shift() };
-  assert.deepEqual(await readPage(table, jump, active, 2, [["old.jpg", "Processed"]]), nextRows);
+  assert.deepEqual(await readPage(table, jump, 2, [["old.jpg", "Processed"]]), nextRows);
   assert.equal(snapshots.length, 0);
 });
 
