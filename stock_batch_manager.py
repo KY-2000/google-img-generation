@@ -818,7 +818,7 @@ class Desktop:
         runnable_images = sum(data["total"] for row in pending for data in row["lanes"].values() if data["selectable"])
         dialog = self.preview_window = self.tk.Toplevel(self.window)
         dialog.title("Queue Preview")
-        dialog.geometry("1070x682")
+        dialog.geometry("1180x682")
         dialog.minsize(760, 537)
         dialog.transient(self.window)
         dialog.grab_set()
@@ -833,27 +833,41 @@ class Desktop:
         ttk.Label(panel, text=f"Upload to {platform}{hint}").pack(anchor="w", pady=(0, 10))
         table_box = ttk.Frame(panel)
         table_box.pack(fill="both", expand=True)
-        columns = ("file", "themes", "git", *lanes, "total", "remaining")
+        columns = ("file", "date", "themes", "git", *lanes, "total", "remaining")
         table = ttk.Treeview(table_box, show="headings", selectmode="browse", columns=columns)
         scroll = ttk.Scrollbar(table_box, orient="vertical", command=table.yview)
         table.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         table.pack(side="left", fill="both", expand=True)
         for key, title, width in (
-            ("file", "JSON file", 265), ("themes", "Themes", 285), ("git", "Git", 60),
+            ("file", "JSON file", 265), ("date", "Queue date (local)", 165),
+            ("themes", "Themes", 285), ("git", "Git", 60),
             *((lane, f"{lane.title()} status", 140) for lane in lanes), ("total", "Images", 65), ("remaining", "To generate", 95),
         ):
             table.heading(key, text=title)
             table.column(key, width=width, minwidth=55, stretch=key in {"file", "themes"})
         table.tag_configure("planned", background="#dcecf3")
         visible = [row for row in rows if row["selectable"] or row["git_change"] or row["error"]]
+        queue_times = {}
         for index, row in enumerate(visible):
-            table.insert("", "end", iid=str(index), values=(
-                row["source_file"].removeprefix("queues/incoming/"), ", ".join(row["themes"]),
+            item = str(index)
+            queue_time = datetime.fromisoformat(row["queue_time"].replace("Z", "+00:00")).astimezone()
+            queue_times[item] = queue_time.timestamp()
+            table.insert("", "end", iid=item, values=(
+                row["source_file"].removeprefix("queues/incoming/"), queue_time.strftime("%Y-%m-%d %H:%M:%S"),
+                ", ".join(row["themes"]),
                 row["git_change"], *(row["lanes"][lane]["status"] for lane in lanes),
                 sum(data["total"] for data in row["lanes"].values() if data["selectable"]) or "—",
                 row["new_images"] if row["selectable"] else "—",
             ))
+
+        def sort_by_date(newest_first):
+            for position, item in enumerate(sorted(queue_times, key=queue_times.__getitem__, reverse=newest_first)):
+                table.move(item, "", position)
+            arrow = "↓" if newest_first else "↑"
+            table.heading("date", text=f"Queue date (local) {arrow}", command=lambda: sort_by_date(not newest_first))
+
+        sort_by_date(True)
         detail_box = ttk.Frame(panel)
         detail_box.pack(fill="x", pady=(6, 6))
         detail = self.tk.Text(detail_box, height=9, wrap="word", font=("Segoe UI", 10), state="disabled")

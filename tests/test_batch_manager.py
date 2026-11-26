@@ -581,6 +581,21 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(preview[0]["status"], "In progress")
         self.assertEqual(preview[0]["new_images"], 1)
 
+    def test_preview_keeps_queue_times_for_each_route(self):
+        from stock_pipeline.manager_lanes import preview_for_route
+
+        generated = "2026-11-11T23:42:05Z"
+        self.write("production.json", self.production("Coffee", timestamp=generated))
+        self.write("broken.json", None)
+
+        for route in ("cloud", "local", "both"):
+            with self.subTest(route=route):
+                rows, _ = preview_for_route(self.root, TIME, {}, route)
+                self.assertEqual({row["source_file"]: row["queue_time"] for row in rows}, {
+                    "queues/incoming/production.json": generated,
+                    "queues/incoming/broken.json": TIME,
+                })
+
     def test_image_overview_counts_selected_assets_as_their_status_changes(self):
         self.write("a.json", self.production("Coffee", two=True))
         self.write("b.json", self.production("Spring"))

@@ -234,6 +234,7 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
                     source.error = str(exc)
             rows.append({
                 "source_file": source.source_file, "sha256": source.source_content_sha256,
+                "queue_time": source.order,
                 "git_change": changes.get(source.source_file, ""), "status": status,
                 "themes": list(dict.fromkeys(redact(item["theme"]) for item in items)),
                 "total": source.count, "new_images": remaining, "selectable": selectable,
