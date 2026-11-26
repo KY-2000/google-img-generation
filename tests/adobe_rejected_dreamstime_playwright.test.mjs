@@ -35,7 +35,7 @@ test("Dreamstime retry preserves the in-progress verification tab", async () => 
     bringToFront: async () => actions.push("show"),
     locator: () => ({ innerText: async () => "Press & Hold to confirm you are a human" }),
   };
-  await assert.rejects(openHistory(page, true), /human verification/);
+  await assert.rejects(openHistory(page, { existing: true }), /human verification/);
   assert.deepEqual(actions, ["show"]);
 });
 
@@ -55,10 +55,27 @@ test("Dreamstime retries read a ready tab before requesting a refresh", async ()
     goto: async () => actions.push("navigate"),
     reload: async () => actions.push("reload"),
   };
-  await openHistory(page, true);
-  await openHistory(page, true, true);
-  await openHistory(page, false);
+  await openHistory(page, { existing: true });
+  await openHistory(page, { existing: true, refresh: true });
+  await openHistory(page);
   assert.deepEqual(actions, ["ready", "reload", "ready", "navigate", "ready"]);
+});
+
+test("Dreamstime opens history from the signed-in Uploads tab", async () => {
+  const actions = [];
+  const page = {
+    getByRole: (role, options) => {
+      if (role === "link") {
+        assert.deepEqual(options, { name: "Uploads history", exact: true });
+        return { click: async () => actions.push("click history") };
+      }
+      return { filter: () => ({ waitFor: async () => actions.push("table ready") }) };
+    },
+    goto: async () => actions.push("direct navigation"),
+    bringToFront: async () => {},
+  };
+  await openHistory(page, { fromUploads: true });
+  assert.deepEqual(actions, ["click history", "table ready"]);
 });
 
 test("parses recent Adobe relative submission dates", () => {

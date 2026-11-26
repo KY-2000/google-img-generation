@@ -2,18 +2,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPlaywright } from "./adobe_rejected_dreamstime_playwright.mjs";
 
-const HISTORY = "https://www.dreamstime.com/upload/uploads-history";
+const UPLOADS = "https://www.dreamstime.com/upload";
+const HISTORY = `${UPLOADS}/uploads-history`;
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-export async function openHistory(page, existing, refresh = false) {
+export async function openHistory(page, { existing = false, fromUploads = false, refresh = false } = {}) {
   const table = page.getByRole("table").filter({ hasText: "ORIGINAL FILENAME" });
   const navigation = { waitUntil: "domcontentloaded", timeout: 15_000 };
-  if (!existing) {
-    await page.goto(HISTORY, navigation);
-  } else if (refresh && await table.isVisible()) {
-    await page.reload(navigation);
-  }
   try {
+    if (fromUploads) {
+      await page.getByRole("link", { name: "Uploads history", exact: true }).click({ timeout: 8000 });
+    } else if (!existing) {
+      await page.goto(HISTORY, navigation);
+    } else if (refresh && await table.isVisible()) {
+      await page.reload(navigation);
+    }
     await table.waitFor({ timeout: 12_000 });
   } catch {
     await page.bringToFront().catch(() => {});
@@ -21,7 +24,8 @@ export async function openHistory(page, existing, refresh = false) {
     if (/confirm you are|not a bot|press & hold/i.test(text)) {
       throw new Error("Dreamstime needs human verification. Complete it in the opened Edge tab, then click Retry Failed.");
     }
-    throw new Error("Dreamstime Upload History did not show its filename table. Check the opened Edge tab, then click Retry Failed.");
+    const currentPath = new URL(page.url()).pathname;
+    throw new Error(`Dreamstime Upload History did not show its filename table (${currentPath}). In the opened Edge tab, sign in if needed and open Uploads history, then click Retry Failed.`);
   }
   return table;
 }
@@ -52,10 +56,13 @@ async function main(cdp, refresh) {
   const { chromium } = await loadPlaywright();
   const browser = await chromium.connectOverCDP(cdp, { timeout: 10_000 });
   const context = browser.contexts()[0];
-  const existing = context.pages().find(page => page.url() === HISTORY);
-  const page = existing || await context.newPage();
+  const pages = context.pages();
+  const matches = (page, url) => page.url().split(/[?#]/, 1)[0].replace(/\/$/, "") === url;
+  const existing = pages.find(page => matches(page, HISTORY));
+  const uploads = existing ? undefined : pages.find(page => matches(page, UPLOADS));
+  const page = existing || uploads || await context.newPage();
   try {
-    const table = await openHistory(page, Boolean(existing), refresh);
+    const table = await openHistory(page, { existing: Boolean(existing), fromUploads: Boolean(uploads), refresh });
     const items = new Map();
     const jump = page.locator("input.changepage");
     const activePage = page.locator(".dt-label .current");
