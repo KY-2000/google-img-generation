@@ -808,10 +808,7 @@ class Desktop:
         lanes = preview["lanes"]
         pending = [row for row in rows if row["selectable"]]
         eligible = {lane: {row["source_file"] for row in pending if row["lanes"][lane]["selectable"]} for lane in lanes}
-        selected = {lane: {
-            row["source_file"] for row in pending
-            if row["source_file"] in eligible[lane] and not row["lanes"][lane].get("backfill")
-        } for lane in lanes}
+        selected = {lane: set() for lane in lanes}
         new = sum(row["git_change"] == "New" for row in rows)
         updated = sum(row["git_change"] == "Updated" for row in rows)
         invalid = sum(any(data["status"] == "Invalid" for data in row["lanes"].values()) for row in rows)

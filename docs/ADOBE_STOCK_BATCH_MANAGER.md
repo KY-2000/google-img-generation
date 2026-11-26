@@ -27,9 +27,8 @@ CSV export and retries reuse the saved result. Set `DREAMSTIME_FTP_USER_ID` and
 Edge profile. If Dreamstime is still processing the files, **Retry Failed**
 checks the existing upload history. Dreamstime generates its own images with
 separate asset IDs and resumes from those assets. Review the destination drafts
-before submitting. Older queues with confirmed Adobe uploads start unchecked in
-the Dreamstime preview. Select an older queue to generate new images for its
-Adobe-uploaded topics.
+before submitting. In the Dreamstime preview, select an older queue with
+confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
 
 Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
@@ -187,9 +186,10 @@ with the project's Python. The command refuses to overwrite an existing snapshot
 In live mode, **Check Queues** syncs Git and opens a read-only preview.
 It reports new and updated JSONs pulled in that sync, pending queues, themes,
 the total images in each queue, and how many are estimated to need generation.
-Click the Cloud or Local status checkbox to choose individual JSON files for
-that route. Each route has its own **All** and **Clear** controls, and its
-selected JSON and image counts appear below the table.
+All queues start unchecked. Click the Cloud or Local status checkbox to choose
+individual JSON files for that route. Each route has its own **All** and
+**Clear** controls, and its selected JSON and image counts appear below the
+table.
 **Start Selected** authorizes paid model calls and upload to Adobe drafts for
 the checked queues in each route. Closing the preview cancels the run. If the checkout, queues, or
 their previewed progress change while it is open, check queues again.
