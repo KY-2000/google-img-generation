@@ -26,6 +26,41 @@ test("Dreamstime pagination waits for the rendered page and its populated rows",
   assert.equal(snapshots.length, 0);
 });
 
+test("Dreamstime retries a stalled next-page button with a jump to the same page", async () => {
+  const actions = [];
+  let rendered = 1;
+  const original = [["old.jpg", "Processed"]];
+  const replacement = [["new.jpg", "Processed"]];
+  const table = { getByRole: () => ({ evaluateAll: async () => rendered === 1 ? original : replacement }) };
+  const jump = {
+    evaluateAll: async read => read([{ getAttribute: name => name === "value" ? rendered : 3 }]),
+    fill: async value => actions.push(`fill ${value}`),
+    press: async key => { actions.push(key); rendered = 2; },
+  };
+  const next = { isVisible: async () => true, click: async () => actions.push("next") };
+
+  assert.deepEqual(await readPage(table, jump, 2, original, { next, timeout: 0 }), replacement);
+  assert.deepEqual(actions, ["next", "fill 2", "Enter"]);
+});
+
+test("Dreamstime does not navigate again while the destination rows are still rendering", async () => {
+  const actions = [];
+  let rendered = 1;
+  let reads = 0;
+  const original = [["old.jpg", "Processed"]];
+  const replacement = [["new.jpg", "Processed"]];
+  const table = { getByRole: () => ({ evaluateAll: async () => ++reads === 1 ? original : replacement }) };
+  const jump = {
+    evaluateAll: async read => read([{ getAttribute: name => name === "value" ? rendered : 3 }]),
+    fill: async value => actions.push(`fill ${value}`),
+    press: async key => actions.push(key),
+  };
+  const next = { isVisible: async () => true, click: async () => { actions.push("next"); rendered = 2; } };
+
+  assert.deepEqual(await readPage(table, jump, 2, original, { next, timeout: 0 }), replacement);
+  assert.deepEqual(actions, ["next"]);
+});
+
 test("Dreamstime retry preserves the in-progress verification tab", async () => {
   const actions = [];
   const page = {

@@ -46,20 +46,34 @@ async function readPager(jump) {
   } : null);
 }
 
-export async function readPage(table, jump, index, currentRows) {
+export async function readPage(table, jump, index, currentRows, { next, timeout = 8000 } = {}) {
   const previous = JSON.stringify(currentRows);
-  await jump.fill(String(index), { timeout: 3000 });
-  await jump.press("Enter", { timeout: 3000 });
-  const deadline = Date.now() + 8000;
-  do {
-    const pager = await readPager(jump);
-    if (pager?.current === index) {
-      const rows = await readRows(table);
-      if (rows.length && JSON.stringify(rows) !== previous) return rows;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const current = (await readPager(jump))?.current;
+    if (current !== index) {
+      try {
+        if (attempt === 0 && current === index - 1 && await next?.isVisible()) {
+          await next.click({ timeout: 3000 });
+        } else {
+          await jump.fill(String(index), { timeout: 3000 });
+          await jump.press("Enter", { timeout: 3000 });
+        }
+      } catch (error) {
+        if (error.name !== "TimeoutError") throw error;
+      }
     }
-    await new Promise(resolve => setTimeout(resolve, 200));
-  } while (Date.now() < deadline);
-  throw new Error(`Dreamstime Upload History page ${index} did not finish loading. Click Retry Failed to check again.`);
+    const deadline = Date.now() + timeout;
+    while (true) {
+      const pager = await readPager(jump);
+      if (pager?.current === index) {
+        const rows = await readRows(table);
+        if (rows.length && JSON.stringify(rows) !== previous) return rows;
+      }
+      if (Date.now() >= deadline) break;
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+  }
+  throw new Error(`Dreamstime Upload History page ${index} did not finish loading after two attempts. Click Retry Failed to check again.`);
 }
 
 async function main(cdp, refresh) {
@@ -75,6 +89,7 @@ async function main(cdp, refresh) {
     const table = await openHistory(page, { existing: Boolean(existing), fromUploads: Boolean(uploads), refresh });
     const items = new Map();
     const jump = page.locator("input.changepage");
+    const next = page.locator(".dt-next a#js-next");
     let rows = await readRows(table);
     const pager = await readPager(jump);
     const count = pager?.count || 1;
@@ -82,7 +97,7 @@ async function main(cdp, refresh) {
       rows = await readPage(table, jump, 1, rows);
     }
     for (let index = 1; index <= count; index++) {
-      if (index > 1) rows = await readPage(table, jump, index, rows);
+      if (index > 1) rows = await readPage(table, jump, index, rows, { next });
       for (const [name, status] of rows) {
         if (!items.has(name)) items.set(name, status);
       }
