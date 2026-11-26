@@ -20,7 +20,7 @@ from stock_pipeline.manager_runtime import (
     verify_reviewed_checkout,
 )
 from stock_pipeline.manager_baseline import TEST_QUEUE, snapshot_baseline
-from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL
+from stock_pipeline.metadata_generator import NIM_METADATA_PRESET
 
 ROOT = Path(__file__).resolve().parent
 TITLE = "Adobe Stock Batch Manager"
@@ -28,10 +28,9 @@ IMAGE_MODELS = {
     "Nano Banana Pro": "gemini-3-pro-image",
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
 }
-DEFAULT_METADATA_MODEL = "gemini-3.8-flash"
+DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
-NEMOTRON_METADATA_LABEL = "Nemotron 3.5 Super VL (NIM)"
-METADATA_MODELS = (DEFAULT_METADATA_MODEL, NEMOTRON_METADATA_LABEL)
+METADATA_MODELS = (DEFAULT_METADATA_MODEL, "gemini-3.8-flash")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
 CHAT_LINK_PREFIX = "codex://threads/"
 GITHUB_COMMIT_PREFIX = "https://github.com/KY-2000/google-img-generation/commit/"
@@ -684,8 +683,8 @@ class Desktop:
             testing = self.offline_test.get() and not local
             live = not (testing or local)
             metadata_model = self.metadata_model.get().strip()
-            if metadata_model == NEMOTRON_METADATA_LABEL:
-                metadata_model = NEMOTRON_VL_MODEL
+            if metadata_model.casefold() == NIM_METADATA_PRESET:
+                metadata_model = NIM_METADATA_PRESET
             if live and not metadata_model:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []

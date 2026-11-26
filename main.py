@@ -16,7 +16,7 @@ from typing import Any, Callable, Iterable
 
 import numpy as np
 from PIL import Image
-from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL
+from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL, NIM_METADATA_MODELS
 
 
 ALPHA_LOW_CUTOFF = 128
@@ -838,6 +838,8 @@ def build_nim_metadata_payload(
     }
     if model == NEMOTRON_VL_MODEL:
         payload.update(max_tokens=2048, chat_template_kwargs={"enable_thinking": False})
+    elif model in NIM_METADATA_MODELS:
+        payload["max_tokens"] = 4096
     return payload
 
 
@@ -969,7 +971,7 @@ def generate_nim_metadata_text(
     top_p: float,
     usage_callback: Callable[[dict[str, int | float]], None] | None = None,
 ) -> str:
-    if model == NEMOTRON_VL_MODEL:
+    if model in NIM_METADATA_MODELS:
         image_data_url = build_nim_metadata_preview(image_path)
     else:
         image_data_url = "data:image/png;base64," + base64.b64encode(image_path.read_bytes()).decode("ascii")
@@ -991,7 +993,7 @@ def generate_nim_metadata_text(
         },
         method="POST",
     )
-    request_options = {"timeout": 180} if model == NEMOTRON_VL_MODEL else {}
+    request_options = {"timeout": 180} if model in NIM_METADATA_MODELS else {}
     with urllib.request.urlopen(request, **request_options) as response:
         response_json = json.loads(response.read().decode("utf-8"))
 

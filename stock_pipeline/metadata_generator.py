@@ -7,6 +7,13 @@ from typing import Any, Callable
 
 
 NEMOTRON_VL_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+NIM_METADATA_PRESET = "nim"
+NIM_METADATA_MODELS = (
+    "moonshotai/kimi-k3.1-pro",
+    "mistralai/mistral-large-4-1t-a52b",
+    "stepfun-ai/step-5-preview",
+    NEMOTRON_VL_MODEL,
+)
 
 
 def build_metadata_user_prompt(theme: str, generation_prompt: str, category_list: str,

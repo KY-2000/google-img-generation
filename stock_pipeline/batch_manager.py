@@ -21,7 +21,7 @@ from .managed_adobe import build_combined_batch, managed_upload_command, reconci
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
 from .manager_runtime import ensure_edge_cdp, redactor
-from .metadata_generator import NEMOTRON_VL_MODEL
+from .metadata_generator import NEMOTRON_VL_MODEL, NIM_METADATA_PRESET
 from .orchestrator import StockPipeline
 from .pipeline import COMPLETED_OR_WAITING, process_one_asset
 from .registry import Registry, now_iso, verify_asset_identity
@@ -250,7 +250,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 metadata_model=None, metadata_provider=None, temperature=1.0, top_p=0.95, max_images=None,
                 sources: list[QueueSource] | None = None, max_workers: int = 1,
                 receipt_subdir: str | None = None, upload_slot=None, image_thinking_level: str | None = None,
-                metadata_fallback: Event | None = None, upload_platform: str = "adobe") -> dict:
+                metadata_fallback: Event | None = None, nim_unavailable: dict[str, Event] | None = None,
+                upload_platform: str = "adobe") -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -459,6 +460,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             if not metadata_provider:
                 if metadata_model:
                     metadata_provider = {
+                        NIM_METADATA_PRESET: "nim",
                         NEMOTRON_VL_MODEL: "nim",
                         "gemini-4-hydrogen": "gemini-developer",
                     }.get(selected_metadata.removeprefix("models/"), "vertex")
@@ -469,7 +471,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             ):
                 if metadata_provider == "gemini-developer":
                     legacy.get_gemini_developer_api_key(root)
-                elif metadata_provider == "nim" and selected_metadata == NEMOTRON_VL_MODEL:
+                elif metadata_provider == "nim" and selected_metadata in {NIM_METADATA_PRESET, NEMOTRON_VL_MODEL}:
                     legacy.get_nim_api_key(root)
             report.update(metadata_model=selected_metadata, metadata_provider=metadata_provider)
             log(f"Image model: {selected_model}", "Generation", overview=overview())
@@ -489,6 +491,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 metadata_model=selected_metadata, redact_error=redact, metadata_fallback=metadata_fallback or Event(),
                 on_image_rate_limit=on_image_rate_limit,
             )
+            if nim_unavailable is not None:
+                pipeline_options["nim_unavailable"] = nim_unavailable
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":

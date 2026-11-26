@@ -12,7 +12,9 @@ from .filenames import map_upload_filename
 from .image_generator import generate_original_image
 from .image_qc import inspect_image
 from .logging import AssetLogger
-from .metadata_generator import NEMOTRON_VL_MODEL, generate_metadata_for_asset, parse_metadata_json
+from .metadata_generator import (
+    NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET, generate_metadata_for_asset, parse_metadata_json,
+)
 from .metadata_validator import enrich_metadata, parse_categories, validate_metadata
 from .pipeline import process_batch
 from .prompt_builder import render_image_prompt_file
@@ -40,6 +42,7 @@ class StockPipeline:
         config: dict[str, Any] | None = None,
         redact_error: Callable[[str], str] = str,
         metadata_fallback: Event | None = None,
+        nim_unavailable: dict[str, Event] | None = None,
         on_image_rate_limit: Callable[[str], bool] | None = None,
         asset_stage: Callable[[str, str], None] | None = None,
         metadata_platform: str = "adobe",
@@ -53,6 +56,9 @@ class StockPipeline:
         self.metadata_model = metadata_model
         self.metadata_platform = metadata_platform
         self._metadata_fallback = metadata_fallback if metadata_fallback is not None else Event()
+        self._nim_unavailable = nim_unavailable if nim_unavailable is not None else {
+            model: Event() for model in NIM_METADATA_MODELS
+        }
         self.on_image_rate_limit = on_image_rate_limit
         self.asset_stage = asset_stage
         config = config or {}
@@ -362,6 +368,7 @@ class StockPipeline:
                 category_text = self._resource("category-code.txt").read_text(encoding="utf-8").strip()
                 system_prompt = self._resource("config/prompts/metadata_v2.txt").read_text(encoding="utf-8").strip()
             generator = self.metadata_generate_text or generate_metadata_for_asset
+            nim_chain = self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
                 self.registry.update_asset(asset_id, metadata_model=model)
@@ -385,11 +392,19 @@ class StockPipeline:
                     )
                 return self._with_retries(
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
-                    fallback_on_429=(provider == "nim" and model == NEMOTRON_VL_MODEL),
+                    fallback_on_429=(provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL)),
                 )
 
             validation_error = None
-            for _ in range(1 if repair_reason else 2):
+            attempts = 1 if repair_reason else 2
+            routes = [(self.metadata_provider, self.metadata_model)] * attempts
+            if nim_chain:
+                routes = [("nim", model) for model in NIM_METADATA_MODELS] + [FLASH_METADATA_FALLBACK] * attempts
+            for provider, model in routes:
+                if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
+                    continue
+                if self._metadata_fallback.is_set():
+                    provider, model = FLASH_METADATA_FALLBACK
                 prompt = system_prompt
                 if repair_reason:
                     self._emit_progress(asset_id, f"Repairing metadata on the saved image: {repair_reason}")
@@ -400,10 +415,6 @@ class StockPipeline:
                     )
                     if not dreamstime:
                         prompt += " Reassess all QC flags honestly after revising the metadata."
-                provider, model = (
-                    FLASH_METADATA_FALLBACK if self._metadata_fallback.is_set()
-                    else (self.metadata_provider, self.metadata_model)
-                )
                 started = time.perf_counter()
                 if cached_raw is not None:
                     raw, cached_raw = cached_raw, None
@@ -413,6 +424,11 @@ class StockPipeline:
                         raw = request_metadata(provider, model, prompt)
                     except Exception as exc:
                         code = getattr(exc, "code", None)
+                        if nim_chain and provider == "nim":
+                            if code in {403, 404, 410, 429}:
+                                self._nim_unavailable[model].set()
+                            self._emit_progress(asset_id, f"NIM model {model} failed; trying the next metadata model")
+                            continue
                         if provider == "nim" and model == NEMOTRON_VL_MODEL and code == 429:
                             reason = "NVIDIA NIM returned HTTP 429"
                         elif (provider == "gemini-developer" and model.removeprefix("models/") == "gemini-4-hydrogen"

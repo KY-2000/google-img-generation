@@ -33,14 +33,21 @@ confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
 Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
 and applies only to new generation; completed images are reused. For new
-metadata, select `gemini-3.8-flash` (default) for Vertex AI, or
-**Nemotron 3.5 Super VL (NIM)** for NVIDIA's hosted vision model. Set
-`NIM_API_KEY` (or `NVIDIA_API_KEY`) in the repository's `.env` for NIM.
-NIM receives a JPEG preview of the saved image. If NIM returns HTTP 429,
-the affected asset and subsequent metadata requests in the run use
-`gemini-3.8-flash` through Vertex AI. Vertex AI billing applies to those requests.
-Both local and cloud generation can use either metadata model.
-Offline test mode does not invoke either model.
+metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
+tries models in this order:
+
+1. `moonshotai/kimi-k3.1-pro`
+2. `mistralai/mistral-large-4-1t-a52b`
+3. `stepfun-ai/step-5-preview`
+4. `nvidia/nemotron-3.5-super-vl-120b-a12b`
+
+Set `NIM_API_KEY` (or `NVIDIA_API_KEY`) in the repository's `.env`. The first
+model that returns metadata passing validation wins. Models that report access
+denied, unavailable, or rate limited are skipped for the rest of that run. If all
+NIM options fail for an asset, the manager uses `gemini-3.8-flash` through Vertex
+AI, with Vertex AI billing. Select `gemini-3.8-flash` in the dropdown to use it
+directly. Both selections work with local and cloud image generation. Offline
+test mode makes no metadata calls.
 
 **Parallel assets** runs up to 1, 2, or 3 assets from the active queue at
 once. Default is 1. Each asset runs image generation, QC, and metadata in
