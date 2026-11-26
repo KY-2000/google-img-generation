@@ -1,7 +1,10 @@
+import csv
+import io
 import json
 import tempfile
 import unittest
-from unittest.mock import call, patch
+from contextlib import nullcontext
+from unittest.mock import Mock, call, patch
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,6 +19,64 @@ from tools.prepare_dreamstime_csv import make_row, prepare_rows
 
 
 class DreamstimeRejectionTests(unittest.TestCase):
+    def test_dreamstime_title_limit_preserves_whole_words(self):
+        prefix = "Hand-drawn Christmas clipart " + "decoration " * 8 + "cocoa"
+        title = f"{prefix} ornaments"
+        row = build_dreamstime_row(filename="AST000001.jpg", title=title, keywords=["Christmas"])
+        self.assertEqual(row["Image Name"], prefix)
+        self.assertLessEqual(len(row["Image Name"]), 130)
+
+    def test_title_rejection_rebuilds_csv_without_reuploading_existing_jpeg(self):
+        from stock_pipeline.managed_dreamstime import _read_state, _save_state, upload_dreamstime
+
+        asset_id = "AST000001"
+        original_csv = "Dreamstime_rejected.csv"
+        jpeg = f"{asset_id}.jpg"
+        history = {
+            original_csv: "The maximum number of characters in the title is 130. Line: 8",
+            jpeg: "Processed with image ID 123",
+        }
+        replacements = []
+        ftp = Mock()
+
+        def send(command, data):
+            name = command.removeprefix("STOR ")
+            self.assertTrue(name.endswith(".csv"), name)
+            self.assertNotEqual(name, original_csv)
+            row, = csv.DictReader(io.StringIO(data.read().decode("utf-8")))
+            self.assertEqual(row["Filename"], jpeg)
+            self.assertLessEqual(len(row["Image Name"]), 130)
+            replacements.append(name)
+            history[name] = "Processed as csv"
+
+        ftp.storbinary.side_effect = send
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            saved = root / "output" / "assets" / asset_id / "dreamstime_metadata.json"
+            saved.parent.mkdir(parents=True)
+            saved.write_text(json.dumps({
+                "title": "Christmas clipart with " + "festive decorations " * 10,
+                "description": "A Christmas clipart sheet.",
+                "keywords": ["Christmas"], "subject_category_codes": [],
+            }), encoding="utf-8")
+            _save_state(root, {"images": {asset_id: True}, "batches": {
+                original_csv: {"assets": [asset_id], "verified": False},
+            }})
+            module = "stock_pipeline.managed_dreamstime"
+            with (
+                patch(f"{module}.ensure_edge_cdp", return_value=True),
+                patch(f"{module}.read_history", side_effect=lambda *_: dict(history)),
+                patch(f"{module}.dreamstime_ftp", return_value=nullcontext(ftp)),
+            ):
+                for _ in range(2):
+                    upload_dreamstime(root, root / "upload", {asset_id: {}}, cdp=None, profile=None,
+                                      should_stop=lambda: False, progress=lambda *_: None, log=lambda *_: None)
+            replacement, = replacements
+            batches = _read_state(root)["batches"]
+            self.assertFalse(batches[original_csv]["verified"])
+            self.assertTrue(batches[original_csv]["rejection"])
+            self.assertTrue(batches[replacement]["verified"])
+
     def test_history_poll_reads_ready_tab_before_refreshing_for_missing_files(self):
         from stock_pipeline.managed_dreamstime import _check_history
 

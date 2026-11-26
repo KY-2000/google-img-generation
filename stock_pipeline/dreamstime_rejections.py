@@ -79,8 +79,15 @@ def resolve_local_asset(project_root: Path, original_name: str) -> LocalAsset:
     return LocalAsset(asset_id, image_path, metadata_path, str(metadata.get("title", "")).strip(), [item.strip() for item in keywords])
 
 
+MAX_DREAMSTIME_TITLE_LENGTH = 130
+
+
 def build_dreamstime_row(*, filename: str, title: str, keywords: list[str]) -> dict[str, Any]:
     clean_title = " ".join(title.split())
+    if len(clean_title) > MAX_DREAMSTIME_TITLE_LENGTH:
+        words = clean_title[:MAX_DREAMSTIME_TITLE_LENGTH + 1].rpartition(" ")[0]
+        prefix = words or clean_title[:MAX_DREAMSTIME_TITLE_LENGTH]
+        clean_title = prefix.rstrip(" ,;:-–—") or prefix
     description = f"{clean_title}. Commercial AI-generated illustration suitable for web, print, and design projects."
     return {
         "Filename": filename,

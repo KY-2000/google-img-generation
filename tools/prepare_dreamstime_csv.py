@@ -20,15 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import main as legacy
-from stock_pipeline.dreamstime_rejections import build_dreamstime_row
+from stock_pipeline.dreamstime_rejections import MAX_DREAMSTIME_TITLE_LENGTH, build_dreamstime_row
 from stock_pipeline.manager_runtime import redactor
 from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL, parse_metadata_json
 
 
-SYSTEM_PROMPT = """Write English metadata for a Dreamstime commercial stock listing.
+SYSTEM_PROMPT = f"""Write English metadata for a Dreamstime commercial stock listing.
 Use the final image as the primary evidence. The theme and generation prompt are context only.
 Return one JSON object with exactly these keys: title, description, keywords, subject_category_codes.
 Write a concise title that identifies the main subject and a useful visible detail.
+Keep the title within {MAX_DREAMSTIME_TITLE_LENGTH} characters.
 Write one or two natural sentences describing the subject, composition, and distinctive
 visible details. Add information beyond the title. The exporter adds the AI disclosure.
 Return keywords as an array of relevant, distinct search terms, most relevant first.

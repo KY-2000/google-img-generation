@@ -14,6 +14,11 @@ from tools.prepare_dreamstime_csv import MIN_SR_PRICE_USD, dreamstime_ftp, expor
 
 from .manager_runtime import ensure_edge_cdp
 
+
+class DreamstimeTitleRejected(RuntimeError):
+    """Upload History definitively rejected a CSV for its title length."""
+
+
 def _state_path(root: Path) -> Path:
     return root / "output" / "stock_manager" / "dreamstime_uploads.json"
 
@@ -28,7 +33,8 @@ def uploaded_assets(root: Path) -> set[str]:
 
 
 def assets_with_sent_csv(root: Path) -> set[str]:
-    return {asset for batch in _read_state(root)["batches"].values() for asset in batch["assets"]}
+    return {asset for batch in _read_state(root)["batches"].values() if not batch.get("rejection")
+            for asset in batch["assets"]}
 
 
 def _save_state(root: Path, state: dict) -> None:
@@ -70,6 +76,8 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
             return
         for name in unresolved:
             status = history.get(name, "")
+            if expected == "processed as csv" and "maximum number of characters in the title" in status.casefold():
+                raise DreamstimeTitleRejected(f"Dreamstime reports {name}: {status}")
             if status and not any(word in status.casefold() for word in ("pending", "processing", "queued")):
                 raise RuntimeError(f"Dreamstime reports {name}: {status}")
         if time.monotonic() >= deadline:
@@ -94,10 +102,16 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
     # Reconcile prior CSVs first. Sending them again on an uncertain response
     # could overwrite a draft that Dreamstime already populated.
     for filename, batch in state["batches"].items():
-        if not batch["verified"] and assets.keys() & set(batch["assets"]):
+        if batch["verified"] or batch.get("rejection") or not assets.keys() & set(batch["assets"]):
+            continue
+        try:
             _check_history(root, cdp, {filename}, "processed as csv", should_stop, progress, "dreamstime_csv")
+        except DreamstimeTitleRejected as exc:
+            batch["rejection"] = str(exc)
+            log(f"{exc} Rebuilding the CSV from saved metadata.")
+        else:
             batch["verified"] = True
-            _save_state(root, state)
+        _save_state(root, state)
 
     pending = sorted(assets.keys() - uploaded_assets(root))
     if not pending:
