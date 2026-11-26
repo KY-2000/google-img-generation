@@ -324,6 +324,46 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["metadata_model"], "mistralai/mistral-large-4-1t-a52b")
 
+    def test_gflow_upscale_is_preferred_and_failed_upscale_switches_remaining_images_to_api(self):
+        self.write("a.json", self.production("Flow", two=True))
+        self.write("b.json", self.production("Fallback", timestamp="2026-11-13T08:00:00+08:00"))
+        config = self.root / "config/stock_icon_pipeline.json"
+        config.write_text('{"image":{"minimum_resolution":4096,"resolution":"4K"}}', encoding="utf-8")
+        api_image = io.BytesIO()
+        Image.new("RGB", (4096, 4096)).save(api_image, format="PNG")
+        self.generate = Mock(return_value=api_image.getvalue())
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        commands = []
+        sizes = iter(((2048, 2048), (1024, 1024)))
+
+        def gflow(command, **_kwargs):
+            commands.append(command[2])
+            if command[2] == "t2i":
+                self.assertEqual(command[command.index("--model") + 1], "nano2")
+                return SimpleNamespace(returncode=0, stdout=media + "\n", stderr="")
+            self.assertEqual(command[command.index("--scale") + 1], "2k")
+            output = Path(command[command.index("--out") + 1]) / "images" / "2026-11-26"
+            output.mkdir(parents=True)
+            Image.new("RGB", next(sizes)).save(output / f"{media}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", side_effect=gflow)):
+            report = self.run_batch(image_model="gemini-nano-banana-2.1", prefer_gflow=True)
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(commands, ["t2i", "upscale", "t2i", "upscale"])
+        self.assertEqual(self.generate.call_count, 2)
+        self.assertTrue(all(call.kwargs["resolution"] == "4K" for call in self.generate.call_args_list))
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            images = registry.list_assets()
+            self.assertEqual([row["image_provider"] for row in images], ["gflow", "vertex", "vertex"])
+            with Image.open(images[0]["image_path"]) as image:
+                self.assertEqual(image.size, (2048, 2048))
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        self.assertIn("source=gflow", activity)
+        self.assertIn("source=Vertex AI API", activity)
+        self.assertIn("1024x1024", activity)
+
     def test_hydrogen_without_developer_key_stops_before_generation(self):
         self.write("metadata.json", self.production("Metadata"))
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):

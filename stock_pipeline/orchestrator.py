@@ -9,7 +9,8 @@ from typing import Any, Callable
 
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
-from .image_generator import generate_original_image
+from .gflow_image import GFLOW_MINIMUM_PIXELS, GFlowImages
+from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
 from .logging import AssetLogger
 from .metadata_generator import (
@@ -29,6 +30,7 @@ class StockPipeline:
     def __init__(
         self, *, project_root: Path, registry: Registry,
         image_generate_bytes: Callable[..., bytes] | None = None,
+        gflow: GFlowImages | None = None,
         metadata_generate_text: Callable[..., str] | None = None,
         image_model: str = "gemini-3-pro-image-preview",
         metadata_provider: str = "google",
@@ -50,6 +52,7 @@ class StockPipeline:
         self.project_root = project_root
         self.registry = registry
         self.image_generate_bytes = image_generate_bytes
+        self.gflow = gflow
         self.metadata_generate_text = metadata_generate_text
         self.image_model = image_model
         self.metadata_provider = metadata_provider
@@ -195,6 +198,8 @@ class StockPipeline:
             "image_model", "metadata_model", "status",
         )
         manifest = {field: asset[field] for field in fields}
+        if asset.get("image_provider"):
+            manifest["image_provider"] = asset["image_provider"]
         if asset.get("asset_type") == "commercial_background":
             manifest.update(json.loads(asset["asset_config_json"]))
         (self._asset_dir(asset_id) / "manifest.json").write_text(
@@ -294,7 +299,6 @@ class StockPipeline:
                 self._manifest(asset_id)
                 return
             self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
-            image_client = self._get_image_client()
             original_path = asset_dir / "original.png"
             # Record a new target before the request. If the process stops
             # after the atomic image write, the next run can reuse the file.
@@ -303,30 +307,39 @@ class StockPipeline:
                                        image_path=str(original_path) if not original_path.exists() else None)
             self.registry.transition(asset_id, "IMAGE_GENERATING")
             started = time.perf_counter()
-            generator = self.image_generate_bytes
-            if generator is None:
-                import main as legacy
-                generator = legacy.generate_image_bytes
-            self._with_retries(
-                lambda: generate_original_image(
-                    generate_bytes=generator, client=image_client,
-                    prompt=current["generation_prompt"], model=self.image_model,
-                    output_path=original_path, temperature=self.temperature, top_p=self.top_p,
-                    aspect_ratio=aspect_ratio, resolution=resolution,
-                    thinking_level=self.image_thinking_level,
-                    usage_callback=(
-                        lambda usage: self._record_usage(
-                            asset_id=asset_id,
-                            operation="image_generation",
-                            provider="vertex",
-                            model=self.image_model,
-                            usage=usage,
-                            resolution=resolution,
-                        )
-                    ) if self.usage_recorder is not None else None,
-                ),
-                logger, "image_generation",
-            )
+            flow_bytes = self.gflow.generate(
+                asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
+                thinking_level=self.image_thinking_level,
+                progress=lambda message: self._emit_progress(asset_id, message),
+            ) if self.gflow is not None else None
+            if flow_bytes is not None:
+                self.registry.update_asset(asset_id, image_provider="gflow")
+                save_original_image(flow_bytes, original_path)
+            else:
+                if self.gflow is not None:
+                    self.registry.update_asset(asset_id, image_provider="vertex")
+                    self._emit_progress(asset_id, f"image source=Vertex AI API: generating at {resolution}")
+                image_client = self._get_image_client()
+                generator = self.image_generate_bytes
+                if generator is None:
+                    import main as legacy
+                    generator = legacy.generate_image_bytes
+                self._with_retries(
+                    lambda: generate_original_image(
+                        generate_bytes=generator, client=image_client,
+                        prompt=current["generation_prompt"], model=self.image_model,
+                        output_path=original_path, temperature=self.temperature, top_p=self.top_p,
+                        aspect_ratio=aspect_ratio, resolution=resolution,
+                        thinking_level=self.image_thinking_level,
+                        usage_callback=(
+                            lambda usage: self._record_usage(
+                                asset_id=asset_id, operation="image_generation", provider="vertex",
+                                model=self.image_model, usage=usage, resolution=resolution,
+                            )
+                        ) if self.usage_recorder is not None else None,
+                    ),
+                    logger, "image_generation",
+                )
             self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
             self.registry.transition(asset_id, "IMAGE_READY")
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
@@ -334,16 +347,23 @@ class StockPipeline:
             current = self.registry.get_asset(asset_id)
 
         if current["status"] == "IMAGE_READY":
-            self._emit_progress(asset_id, "image QC started", stage="qc")
+            provider = current.get("image_provider")
+            source = {"gflow": "gflow", "vertex": "Vertex AI API"}.get(provider)
+            self._emit_progress(asset_id, f"image QC started source={source}" if source else "image QC started",
+                                stage="qc")
             started = time.perf_counter()
+            from_gflow = provider == "gflow"
             qc = inspect_image(asset_id, Path(current["image_path"]), self.minimum_resolution,
-                               **({"aspect_ratio": aspect_ratio} if background else {}))
+                               aspect_ratio=aspect_ratio if background else None,
+                               minimum_pixels=GFLOW_MINIMUM_PIXELS if from_gflow else None)
             (asset_dir / "qc.json").write_text(json.dumps(qc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             logger.event("image_qc", duration_seconds=round(time.perf_counter() - started, 3))
             if not all((qc["image_valid"], qc["aspect_ratio_valid"] if background else qc["square"], qc["resolution_valid"], qc["format_valid"])):
+                edge = "long edge" if background else "each edge"
+                minimum = "4,000,000 pixels" if from_gflow else f"{edge}={self.minimum_resolution}px"
                 error = (f"image QC failed: actual={qc.get('width', '?')}x{qc.get('height', '?')}; "
                          f"expected={'aspect ratio ' + aspect_ratio if background else 'square'}, "
-                         f"minimum {'long edge' if background else 'each edge'}={self.minimum_resolution}px; "
+                         f"minimum {minimum}; "
                          "original preserved; resume will recheck without regenerating")
                 self.registry.transition(asset_id, "IMAGE_QC_FAILED", error=error)
                 self._emit_progress(asset_id, error)

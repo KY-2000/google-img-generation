@@ -178,7 +178,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                                should_stop=should_stop, text_encoder=text_encoder, image_quant=image_quant, **kwargs),
                            image_model=LOCAL_IMAGE_MODELS[image_quant], receipt_subdir="local")
         else:
-            options.update(image_model=image_model)
+            options.update(image_model=image_model, prefer_gflow=bool(image_model))
             if image_thinking_level is not None:
                 options["image_thinking_level"] = image_thinking_level
         try:

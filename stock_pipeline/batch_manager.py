@@ -17,6 +17,7 @@ from uuid import uuid4
 import main as legacy
 
 from .ai_usage import UsageLedger
+from .gflow_image import GFLOW_MODELS, GFlowImages
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
@@ -251,7 +252,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 sources: list[QueueSource] | None = None, max_workers: int = 1,
                 receipt_subdir: str | None = None, upload_slot=None, image_thinking_level: str | None = None,
                 metadata_fallback: Event | None = None, nim_unavailable: dict[str, Event] | None = None,
-                upload_platform: str = "adobe") -> dict:
+                upload_platform: str = "adobe", prefer_gflow: bool = False) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -475,6 +476,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     legacy.get_nim_api_key(root)
             report.update(metadata_model=selected_metadata, metadata_provider=metadata_provider)
             log(f"Image model: {selected_model}", "Generation", overview=overview())
+            gflow_model = selected_model.rsplit("/", 1)[-1]
             if image_thinking_level is not None:
                 report["image_thinking_level"] = image_thinking_level
                 log(f"Image thinking level: {image_thinking_level}", "Generation")
@@ -493,6 +495,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             )
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
+            if prefer_gflow and gflow_model in GFLOW_MODELS:
+                pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact)
+                log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":

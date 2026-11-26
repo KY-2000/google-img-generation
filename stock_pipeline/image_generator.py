@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import os
 import tempfile
 from collections.abc import Callable
@@ -42,9 +43,11 @@ def generate_original_image(
         generate_kwargs["usage_callback"] = usage_callback
     if thinking_level is not None:
         generate_kwargs["thinking_level"] = thinking_level
-    image_bytes = generate_bytes(**generate_kwargs)
+    return save_original_image(generate_bytes(**generate_kwargs), output_path)
+
+
+def save_original_image(image_bytes: bytes, output_path: Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    import io
     with Image.open(io.BytesIO(image_bytes)) as image:
         image.verify()
         if (image.format or "").upper() != "PNG":

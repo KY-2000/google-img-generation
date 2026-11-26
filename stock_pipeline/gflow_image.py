@@ -1,0 +1,86 @@
+"""Generate and download one Flow image using the installed gflow CLI."""
+from __future__ import annotations
+
+import io
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from threading import Lock
+from uuid import UUID
+
+from PIL import Image
+
+from .image_qc import inspect_image
+
+
+GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2"}
+GFLOW_MINIMUM_PIXELS = 4_000_000
+
+
+class GFlowImages:
+    def __init__(self, model: str, *, redact=str):
+        self.model = GFLOW_MODELS[model]
+        self.redact = redact
+        self._executable = shutil.which("gflow")
+        if self._executable is None:
+            windows_uv_executable = Path.home() / ".local/bin/gflow.exe"
+            if windows_uv_executable.is_file():
+                self._executable = str(windows_uv_executable)
+        self._lock = Lock()
+        self._unavailable = False
+
+    def _run(self, stage: str, *args: str) -> str:
+        if self._executable is None:
+            raise RuntimeError("gflow executable was not found")
+        try:
+            result = subprocess.run(
+                [self._executable, "image", *args], stdin=subprocess.DEVNULL, capture_output=True,
+                encoding="utf-8", errors="replace", timeout=180,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"{stage} timed out after 180 seconds") from exc
+        if result.returncode:
+            lines = result.stderr.strip().splitlines() or result.stdout.strip().splitlines()
+            detail = f": {self.redact(lines[-1])[:240]}" if lines else ""
+            raise RuntimeError(f"{stage} failed (exit {result.returncode}){detail}")
+        return result.stdout
+
+    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress) -> bytes | None:
+        # A shared Flow login only supports one CLI operation at a time.
+        with self._lock:
+            if self._unavailable:
+                return None
+            try:
+                with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
+                    progress(f"image source=gflow: generating with {self.model}")
+                    thinking = []
+                    if thinking_level:
+                        level = thinking_level.lower()
+                        thinking = ["--thinking-level", "low" if level == "minimal" else level]
+                    result = self._run(
+                        "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
+                        "--count", "1", "--output", "id", "--out", folder, *thinking, "--", prompt,
+                    )
+                    try:
+                        media_id = str(UUID(result.strip()))
+                    except ValueError as exc:
+                        raise RuntimeError("gflow did not return a single image ID") from exc
+                    progress("image source=gflow: downloading the 2K upscale")
+                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", "2k", "--out", folder)
+                    files = list(Path(folder).glob(f"images/*/{media_id}_2k.*"))
+                    if len(files) != 1:
+                        raise RuntimeError("gflow 2K upscale did not save one image")
+                    qc = inspect_image(asset_id, files[0], aspect_ratio=aspect_ratio, minimum_pixels=GFLOW_MINIMUM_PIXELS)
+                    if not all(qc.get(key) for key in ("image_valid", "aspect_ratio_valid", "format_valid", "resolution_valid")):
+                        dimensions = f"{qc.get('width', '?')}x{qc.get('height', '?')}"
+                        raise ValueError(f"gflow 2K result {dimensions} did not pass {aspect_ratio} and 4 MP checks")
+                    buffer = io.BytesIO()
+                    with Image.open(files[0]) as image:
+                        image.convert("RGB").save(buffer, format="PNG")
+                    return buffer.getvalue()
+            except (OSError, RuntimeError, ValueError) as exc:
+                self._unavailable = True
+                progress(f"{self.redact(exc)}; using Vertex AI API for the remaining cloud images in this run")
+                return None

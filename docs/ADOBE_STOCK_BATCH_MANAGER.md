@@ -32,8 +32,14 @@ confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
 
 Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
-and applies only to new generation; completed images are reused. For new
-metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
+and applies only to new generation. Both cloud models try the installed, signed-in
+`gflow` CLI first, one image at a time per run. The Flow 2K upscale must have at
+least 4,000,000 pixels and match the requested aspect ratio. A Flow generation or
+upscale failure switches the rest of that run to the Vertex AI API, which uses the
+queue's original resolution and API sampling settings. The Activity Log records
+the source and any fallback. Completed images are reused.
+
+For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
 tries models in this order:
 
 1. `mistralai/mistral-large-4-1t-a52b`

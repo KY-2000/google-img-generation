@@ -106,6 +106,9 @@ class Registry:
         if "asset_config_json" not in columns:
             self.connection.execute("ALTER TABLE assets ADD COLUMN asset_config_json TEXT NOT NULL DEFAULT '{}'")
             self.connection.commit()
+        if "image_provider" not in columns:
+            self.connection.execute("ALTER TABLE assets ADD COLUMN image_provider TEXT")
+            self.connection.commit()
 
     def close(self) -> None:
         self.connection.close()
@@ -235,7 +238,7 @@ class Registry:
 
     def update_asset(self, asset_id: str, **fields: Any) -> None:
         allowed = {
-            "image_prompt_version", "image_model", "metadata_prompt_version", "metadata_model",
+            "image_prompt_version", "image_model", "image_provider", "metadata_prompt_version", "metadata_model",
             "generation_prompt", "image_path", "upload_filename", "title", "keywords_json",
             "category_code", "category_name", "generated_at", "metadata_generated_at", "staged_at",
             "uploaded_at", "error", "retry_count",
@@ -270,7 +273,7 @@ class Registry:
 
     def reset_for_image(self, asset_id: str) -> None:
         self.connection.execute(
-            """UPDATE assets SET status='PROMPT_READY', image_path=NULL, generated_at=NULL,
+            """UPDATE assets SET status='PROMPT_READY', image_path=NULL, image_provider=NULL, generated_at=NULL,
             metadata_generated_at=NULL, title=NULL, keywords_json=NULL, category_code=NULL,
             category_name=NULL, staged_at=NULL, uploaded_at=NULL, error=NULL WHERE asset_id=?""",
             (asset_id,),

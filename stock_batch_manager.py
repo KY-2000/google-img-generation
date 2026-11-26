@@ -427,6 +427,7 @@ class Desktop:
         self.thinking_picker = ttk.Combobox(model_settings, textvariable=self.image_thinking_level,
                                             width=10, state="readonly")
         self.thinking_picker.pack(side="left")
+        self.cloud_source_hint = ttk.Label(model_settings, text="Cloud source: gflow → Vertex AI API")
         encoder_settings = ttk.Frame(model_settings)
         encoder_settings.pack(side="left", padx=(16, 0))
         ttk.Label(encoder_settings, text="Local text encoder").pack(side="left", padx=(0, 6))
@@ -650,6 +651,10 @@ class Desktop:
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
         self.thinking_picker.state(["disabled" if self.active or local else "!disabled"])
+        if local or self.offline_test.get():
+            self.cloud_source_hint.pack_forget()
+        else:
+            self.cloud_source_hint.pack(side="left", padx=(16, 0))
         pro = self.image_model.get() == "Nano Banana Pro"
         self.endpoint_entry.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])

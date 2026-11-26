@@ -6,7 +6,8 @@ from typing import Any
 from PIL import Image
 
 
-def inspect_image(asset_id: str, image_path: Path, minimum_resolution: int = 2048, *, aspect_ratio: str | None = None) -> dict[str, Any]:
+def inspect_image(asset_id: str, image_path: Path, minimum_resolution: int = 2048, *,
+                  aspect_ratio: str | None = None, minimum_pixels: int | None = None) -> dict[str, Any]:
     result = {
         "asset_id": asset_id,
         "image_valid": False,
@@ -39,6 +40,8 @@ def inspect_image(asset_id: str, image_path: Path, minimum_resolution: int = 204
                 result["aspect_ratio_valid"] = abs(width / height / (numerator / denominator) - 1) <= 0.02
                 # Non-square 4K output has a 4K long edge, not two 4K edges.
                 result["resolution_valid"] = max(width, height) >= minimum_resolution
+            if minimum_pixels is not None:
+                result["resolution_valid"] = width * height >= minimum_pixels
     except Exception as exc:
         result["error"] = str(exc)
     return result
