@@ -33,8 +33,10 @@ confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
 Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
 and applies only to new generation. Both cloud models try the installed, signed-in
-`gflow` CLI first, one image at a time per run. The Flow 2K upscale must have at
-least 4,000,000 pixels and match the requested aspect ratio. A Flow generation or
+`gflow` CLI first, one image at a time per run. Flow always uses a 2K upscale,
+ignores the queue's `resolution` setting, and checks for at least 4,000,000 pixels
+and the requested aspect ratio. Flow manifests report `resolution: 2K` and keep
+the original queue value under `queue_resolution` when available. A Flow generation or
 upscale failure switches the rest of that run to the Vertex AI API, which uses the
 queue's original resolution and API sampling settings. The Activity Log records
 the source and any fallback. Completed images are reused.

@@ -15,6 +15,7 @@ from .image_qc import inspect_image
 
 
 GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2"}
+GFLOW_RESOLUTION = "2K"
 GFLOW_MINIMUM_PIXELS = 4_000_000
 
 
@@ -68,8 +69,9 @@ class GFlowImages:
                     except ValueError as exc:
                         raise RuntimeError("gflow did not return a single image ID") from exc
                     progress("image source=gflow: downloading the 2K upscale")
-                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", "2k", "--out", folder)
-                    files = list(Path(folder).glob(f"images/*/{media_id}_2k.*"))
+                    scale = GFLOW_RESOLUTION.lower()
+                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder)
+                    files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
                     if len(files) != 1:
                         raise RuntimeError("gflow 2K upscale did not save one image")
                     qc = inspect_image(asset_id, files[0], aspect_ratio=aspect_ratio, minimum_pixels=GFLOW_MINIMUM_PIXELS)

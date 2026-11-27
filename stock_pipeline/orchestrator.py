@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
-from .gflow_image import GFLOW_MINIMUM_PIXELS, GFlowImages
+from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowImages
 from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
 from .logging import AssetLogger
@@ -202,6 +202,10 @@ class StockPipeline:
             manifest["image_provider"] = asset["image_provider"]
         if asset.get("asset_type") == "commercial_background":
             manifest.update(json.loads(asset["asset_config_json"]))
+        if asset.get("image_provider") == "gflow":
+            if "resolution" in manifest:
+                manifest["queue_resolution"] = manifest["resolution"]
+            manifest["resolution"] = GFLOW_RESOLUTION
         (self._asset_dir(asset_id) / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -233,7 +237,6 @@ class StockPipeline:
         repair_reason = None
         background = current.get("asset_type") == "commercial_background"
         aspect_ratio = current["aspect_ratio"] if background else self.aspect_ratio
-        resolution = current["resolution"] if background else self.resolution
         self._emit_progress(asset_id, f"processing status={current['status']}", stage="preparing")
         if force_image and current["generation_prompt"]:
             self.registry.reset_for_image(asset_id)
@@ -316,9 +319,10 @@ class StockPipeline:
                 self.registry.update_asset(asset_id, image_provider="gflow")
                 save_original_image(flow_bytes, original_path)
             else:
+                api_resolution = current["resolution"] if background else self.resolution
                 if self.gflow is not None:
                     self.registry.update_asset(asset_id, image_provider="vertex")
-                    self._emit_progress(asset_id, f"image source=Vertex AI API: generating at {resolution}")
+                    self._emit_progress(asset_id, f"image source=Vertex AI API: generating at {api_resolution}")
                 image_client = self._get_image_client()
                 generator = self.image_generate_bytes
                 if generator is None:
@@ -329,12 +333,12 @@ class StockPipeline:
                         generate_bytes=generator, client=image_client,
                         prompt=current["generation_prompt"], model=self.image_model,
                         output_path=original_path, temperature=self.temperature, top_p=self.top_p,
-                        aspect_ratio=aspect_ratio, resolution=resolution,
+                        aspect_ratio=aspect_ratio, resolution=api_resolution,
                         thinking_level=self.image_thinking_level,
                         usage_callback=(
                             lambda usage: self._record_usage(
                                 asset_id=asset_id, operation="image_generation", provider="vertex",
-                                model=self.image_model, usage=usage, resolution=resolution,
+                                model=self.image_model, usage=usage, resolution=api_resolution,
                             )
                         ) if self.usage_recorder is not None else None,
                     ),
@@ -343,7 +347,8 @@ class StockPipeline:
             self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
             self.registry.transition(asset_id, "IMAGE_READY")
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
-            self._emit_progress(asset_id, f"image 1/1 completed path={original_path}")
+            source = f" source=gflow resolution={GFLOW_RESOLUTION}" if flow_bytes is not None else ""
+            self._emit_progress(asset_id, f"image 1/1 completed{source} path={original_path}")
             current = self.registry.get_asset(asset_id)
 
         if current["status"] == "IMAGE_READY":

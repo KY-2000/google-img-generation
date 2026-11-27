@@ -325,7 +325,13 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(registry.list_assets()[0]["metadata_model"], "mistralai/mistral-large-4-1t-a52b")
 
     def test_gflow_upscale_is_preferred_and_failed_upscale_switches_remaining_images_to_api(self):
-        self.write("a.json", self.production("Flow", two=True))
+        queue = self.production("Flow", two=True)
+        background = queue["assets"][0]
+        for key in ("icon_1", "icon_2", "icon_3", "icon_4"):
+            del background[key]
+        background.update(asset_type="commercial_background", aspect_ratio="16:9", resolution="4K",
+                          remove_background=False, prompt="A bright living room", negative_prompt="text")
+        self.write("a.json", queue)
         self.write("b.json", self.production("Fallback", timestamp="2026-11-13T08:00:00+08:00"))
         config = self.root / "config/stock_icon_pipeline.json"
         config.write_text('{"image":{"minimum_resolution":4096,"resolution":"4K"}}', encoding="utf-8")
@@ -334,7 +340,7 @@ class ManagerTests(unittest.TestCase):
         self.generate = Mock(return_value=api_image.getvalue())
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
         commands = []
-        sizes = iter(((2048, 2048), (1024, 1024)))
+        sizes = iter(((2752, 1536), (1024, 1024)))
 
         def gflow(command, **_kwargs):
             commands.append(command[2])
@@ -357,10 +363,15 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             images = registry.list_assets()
             self.assertEqual([row["image_provider"] for row in images], ["gflow", "vertex", "vertex"])
+            self.assertEqual(images[0]["resolution"], "4K")
             with Image.open(images[0]["image_path"]) as image:
-                self.assertEqual(image.size, (2048, 2048))
+                self.assertEqual(image.size, (2752, 1536))
+            manifest = json.loads(Path(images[0]["image_path"]).with_name("manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["resolution"], "2K")
+            self.assertEqual(manifest["queue_resolution"], "4K")
         activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
         self.assertIn("source=gflow", activity)
+        self.assertIn("source=gflow resolution=2K", activity)
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
 
