@@ -76,6 +76,11 @@ def new_run_dir(root: Path) -> Path:
     return path
 
 
+def model_call_rows(counts: Counter) -> list[dict]:
+    return [{"operation": operation, "provider": provider, "model": model, "calls": calls}
+            for (operation, provider, model), calls in sorted(counts.items())]
+
+
 def write_report(report: dict, directory: Path) -> None:
     for name, content in (
         ("report.json", json.dumps(report, ensure_ascii=False, indent=2)),
@@ -86,7 +91,9 @@ def write_report(report: dict, directory: Path) -> None:
             f"- Duration: {report.get('elapsed_seconds', 0)} seconds",
             f"- Activity log: {report.get('log_path', directory / 'activity.log')}",
             *(f"- {key.replace('_', ' ').title()}: {report.get(key, 0)}" for key in COUNTERS),
-            "", str(report.get("last_error", "")), "",
+            "", str(report.get("last_error", "")), "", "## Model calls", "",
+            *(f"- {row['operation']} · {row['provider']} · {row['model']}: {row['calls']}"
+              for row in report.get("model_calls", [])),
             "## Queues", "",
             *(f"- {q['source_file']}: {q['queue_status']} "
               f"({q['completed_assets']}/{q['total_assets']}) {q.get('last_error') or ''}"
@@ -266,6 +273,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
     report.update(max_images=max_images, max_workers=max_workers, generation_started=0, generation_deferred=0)
     image_states = {}
     generation_lock = Lock()
+    model_calls = Counter()
     rate_limit = Event()
     dreamstime_saved = None
 
@@ -292,6 +300,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 return False
             report["generation_started"] += 1
             return True
+
+    def record_model_call(operation, provider, model):
+        with generation_lock:
+            model_calls[operation, provider, model] += 1
 
     def log(message, phase=None, **fields):
         message = redact(message)
@@ -492,6 +504,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 metadata_provider=metadata_provider,
                 metadata_model=selected_metadata, redact_error=redact, metadata_fallback=metadata_fallback or Event(),
                 on_image_rate_limit=on_image_rate_limit,
+                model_call_recorder=record_model_call,
             )
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
@@ -761,6 +774,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
         log(report["last_error"], "Error")
         return report
     finally:
+        report["model_calls"] = model_call_rows(model_calls)
         report["elapsed_seconds"] = round(time.monotonic() - start, 2)
         report["completed_at"] = now_iso()
         write_report(report, run_dir)

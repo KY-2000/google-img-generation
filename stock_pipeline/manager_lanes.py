@@ -1,4 +1,5 @@
 """Independent generation lanes sharing the repository's production pipeline."""
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import replace
@@ -7,7 +8,7 @@ from tempfile import TemporaryDirectory
 from threading import Event, Lock
 import time
 
-from .batch_manager import preview_queues, run_manager
+from .batch_manager import model_call_rows, preview_queues, run_manager
 from .local_image_test import ANSI_ESCAPE, LOCAL_IMAGE_MODELS, STEP_LINE, STEPS, local_command, run_sd_cli
 from .manager_queues import adopt_existing_finder_run, dreamstime_sources, runtime_queue, unnumbered_variant
 from .manager_runtime import redactor
@@ -51,6 +52,8 @@ def local_sources(sources):
 
 
 class LocalStockPipeline(StockPipeline):
+    image_generation_provider = "local"
+
     def __init__(self, *, should_stop, text_encoder=None, image_quant="Q4", **kwargs):
         self.should_stop = should_stop
         self.text_encoder = text_encoder
@@ -205,7 +208,12 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                                                   for r in reports.values()):
             status = "UPLOAD_INCOMPLETE"
     from .batch_manager import COUNTERS
+    calls = Counter()
+    for report in reports.values():
+        for row in report.get("model_calls", []):
+            calls[row["operation"], row["provider"], row["model"]] += row["calls"]
     return {**{key: sum(report.get(key, 0) for report in reports.values()) for key in COUNTERS},
             "status": status, "git_commit": commit, "lanes": reports, "upload_platform": upload_platform,
+            "model_calls": model_call_rows(calls),
             "last_error": " | ".join(
                 f"{lane}: {report['last_error']}" for lane, report in reports.items() if report.get("last_error"))}

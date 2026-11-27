@@ -148,6 +148,7 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
     results.mkdir()
     gallery = {"queue": source.source_file, "images": []}
     report = {"status": "LOCAL_TEST_COMPLETE", "total_assets": len(assets), "generated": 0, "failed_assets": 0}
+    model_calls = 0
     for index, asset in enumerate(assets, 1):
         if should_stop():
             report["status"] = "STOPPED"
@@ -185,6 +186,7 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
         try:
             prompt.write_text(render_image_prompt_file(root / "config/prompts/image_prompt_v1.txt", asset), encoding="utf-8")
             progress("local_loading", "Loading MiniMax H3 Image with a 5 GiB CUDA budget; text encoder on CPU, tiled VAE on CUDA")
+            model_calls += 1
             status = run_sd_cli([*command, "--prompt-file", str(prompt), "-W", str(width), "-H", str(height),
                                  "-o", str(png)], cli.parent, should_stop, on_line)
             if status is None:
@@ -216,4 +218,7 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
             progress("failed", str(exc))
             break
     report["output_dir"] = str(results)
+    report["model_calls"] = ([{"operation": "image_generation", "provider": "local",
+                              "model": LOCAL_IMAGE_MODELS[image_quant], "calls": model_calls}]
+                             if model_calls else [])
     return report

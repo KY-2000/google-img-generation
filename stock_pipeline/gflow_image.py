@@ -31,10 +31,12 @@ class GFlowImages:
         self._lock = Lock()
         self._unavailable = False
 
-    def _run(self, stage: str, *args: str) -> str:
+    def _run(self, stage: str, *args: str, on_call=None) -> str:
         if self._executable is None:
             raise RuntimeError("gflow executable was not found")
         try:
+            if on_call is not None:
+                on_call()
             result = subprocess.run(
                 [self._executable, "image", *args], stdin=subprocess.DEVNULL, capture_output=True,
                 encoding="utf-8", errors="replace", timeout=180,
@@ -48,7 +50,7 @@ class GFlowImages:
             raise RuntimeError(f"{stage} failed (exit {result.returncode}){detail}")
         return result.stdout
 
-    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress) -> bytes | None:
+    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_call=None) -> bytes | None:
         # A shared Flow login only supports one CLI operation at a time.
         with self._lock:
             if self._unavailable:
@@ -63,6 +65,7 @@ class GFlowImages:
                     result = self._run(
                         "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
                         "--count", "1", "--output", "id", "--out", folder, *thinking, "--", prompt,
+                        on_call=(lambda: on_call("image_generation")) if on_call is not None else None,
                     )
                     try:
                         media_id = str(UUID(result.strip()))
@@ -70,7 +73,8 @@ class GFlowImages:
                         raise RuntimeError("gflow did not return a single image ID") from exc
                     progress("image source=gflow: downloading the 2K upscale")
                     scale = GFLOW_RESOLUTION.lower()
-                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder)
+                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,
+                              on_call=(lambda: on_call("image_upscale")) if on_call is not None else None)
                     files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
                     if len(files) != 1:
                         raise RuntimeError("gflow 2K upscale did not save one image")

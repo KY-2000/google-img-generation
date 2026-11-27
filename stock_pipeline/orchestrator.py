@@ -27,6 +27,8 @@ FLASH_METADATA_FALLBACK = ("vertex", "gemini-3.8-flash")
 
 
 class StockPipeline:
+    image_generation_provider = "vertex"
+
     def __init__(
         self, *, project_root: Path, registry: Registry,
         image_generate_bytes: Callable[..., bytes] | None = None,
@@ -41,6 +43,7 @@ class StockPipeline:
         max_attempts: int = 4, retry_initial_wait: float = 1.0,
         progress: Callable[[str], None] | None = None,
         usage_recorder: Callable[..., Any] | None = None,
+        model_call_recorder: Callable[[str, str, str], None] | None = None,
         config: dict[str, Any] | None = None,
         redact_error: Callable[[str], str] = str,
         metadata_fallback: Event | None = None,
@@ -83,6 +86,7 @@ class StockPipeline:
         self.progress = progress
         self.redact_error = redact_error
         self.usage_recorder = usage_recorder
+        self.model_call_recorder = model_call_recorder
         self._image_client: Any = None
         self._metadata_client: Any = None
         self.source_root = Path(__file__).resolve().parents[1]
@@ -113,13 +117,20 @@ class StockPipeline:
                 resolution=resolution,
             )
 
+    def _record_model_call(self, operation: str, provider: str, model: str) -> None:
+        if self.model_call_recorder is not None:
+            self.model_call_recorder(operation, "vertex" if provider == "google" else provider, model)
+
     def _with_retries(self, operation: Callable[[], Any], logger: AssetLogger, step: str, *,
+                      on_call: Callable[[], None] | None = None,
                       fallback_on_429: bool = False) -> Any:
         import main as legacy
 
         wait_seconds = self.retry_initial_wait
         for attempt in range(1, self.max_attempts + 1):
             try:
+                if on_call is not None:
+                    on_call()
                 return operation()
             except Exception as exc:
                 rate_limited = (
@@ -314,6 +325,7 @@ class StockPipeline:
                 asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
                 thinking_level=self.image_thinking_level,
                 progress=lambda message: self._emit_progress(asset_id, message),
+                on_call=lambda operation: self._record_model_call(operation, "gflow", self.image_model),
             ) if self.gflow is not None else None
             if flow_bytes is not None:
                 self.registry.update_asset(asset_id, image_provider="gflow")
@@ -343,6 +355,7 @@ class StockPipeline:
                         ) if self.usage_recorder is not None else None,
                     ),
                     logger, "image_generation",
+                    on_call=lambda: self._record_model_call("image_generation", self.image_generation_provider, self.image_model),
                 )
             self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
             self.registry.transition(asset_id, "IMAGE_READY")
@@ -417,6 +430,7 @@ class StockPipeline:
                     )
                 return self._with_retries(
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
+                    on_call=lambda: self._record_model_call("metadata_generation", provider, model),
                     fallback_on_429=(provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL)),
                 )
 

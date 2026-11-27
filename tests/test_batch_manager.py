@@ -306,6 +306,11 @@ class ManagerTests(unittest.TestCase):
         report = self.run_batch(metadata_model="nim")
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(report["metadata_provider"], "nim")
+        counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in report["model_calls"]}
+        self.assertEqual({key[1:]: value for key, value in counts.items() if key[0] == "metadata_generation"}, {
+            ("nim", mistral): 1, ("nim", step): 2, ("nim", nemotron): 2,
+            ("vertex", "gemini-3.8-flash"): 2,
+        })
         flash = ("vertex", "gemini-3.8-flash")
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
             ("nim", mistral), ("nim", step), ("nim", nemotron), flash,
@@ -359,6 +364,11 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(commands, ["t2i", "upscale", "t2i", "upscale"])
         self.assertEqual(self.generate.call_count, 2)
+        model = "gemini-nano-banana-2.1"
+        counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in report["model_calls"]}
+        self.assertEqual(counts["image_generation", "gflow", model], 2)
+        self.assertEqual(counts["image_upscale", "gflow", model], 2)
+        self.assertEqual(counts["image_generation", "vertex", model], 2)
         self.assertTrue(all(call.kwargs["resolution"] == "4K" for call in self.generate.call_args_list))
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             images = registry.list_assets()
@@ -522,6 +532,10 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(first["status"], "COMPLETE", first)
         self.assertEqual(len(calls), 1)
         self.assertEqual(metadata_calls, [("gemini-developer", "gemini-4-hydrogen"), ("vertex", "gemini-3.8-flash")])
+        self.assertEqual({(row["operation"], row["provider"]): row["calls"] for row in first["model_calls"]}, {
+            ("image_generation", "vertex"): 1, ("image_generation", "local"): 1,
+            ("metadata_generation", "gemini-developer"): 2, ("metadata_generation", "vertex"): 1,
+        })
         self.assertEqual(endpoints["cloud"], ("http://127.0.0.1:9222", None))
         self.assertEqual(endpoints["local"], endpoints["cloud"])
         ids = [item["asset_id"] for batch in self.uploads for item in batch["items"]]
@@ -530,7 +544,9 @@ class ManagerTests(unittest.TestCase):
         local_stages = [e["asset_progress"] for e in events if e.get("lane") == "local" and "asset_progress" in e]
         self.assertIn("metadata", [stage["stage"] for stage in local_stages])
         self.assertIn(3, [stage.get("step") for stage in local_stages])
-        self.assertEqual(run()["status"], "COMPLETE")
+        resumed = run()
+        self.assertEqual(resumed["status"], "COMPLETE")
+        self.assertEqual(resumed["model_calls"], [])
         self.assertEqual((len(calls), len(self.calls), len(self.uploads)), (1, 1, 2))
         rows, _ = preview_for_route(self.root, TIME, {}, "both")
         self.assertFalse(any(row["selectable"] for row in rows))

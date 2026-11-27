@@ -287,6 +287,8 @@ class Desktop:
         self.gallery = None
         self.log_text = None
         self.log_lines = deque(maxlen=2500)
+        self.model_calls = []
+        self.model_calls_window = None
         self.progress_panels = {}
         self.lane_overviews = {}
         self.lane_totals = {}
@@ -463,6 +465,9 @@ class Desktop:
         log_controls.pack(fill="x")
         ttk.Button(log_controls, text="Show Activity Log", command=self.show_activity_log).pack(side="left")
         ttk.Button(log_controls, text="Generated Images", command=self.show_generated_images).pack(side="left", padx=8)
+        self.model_calls_button = ttk.Button(log_controls, text="Model Calls", command=self.show_model_calls,
+                                             state="disabled")
+        self.model_calls_button.pack(side="left")
         ttk.Button(log_controls, text="Open ChatGPT + Copy Error Log",
                    command=self.open_error_in_chatgpt).pack(side="right")
         self.refresh_generation_entries()
@@ -496,6 +501,43 @@ class Desktop:
         else:
             self.gallery.refresh()
             self.gallery.window.lift()
+
+    def show_model_calls(self):
+        from tkinter import ttk
+
+        if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
+            self.model_calls_window.lift()
+            return
+        dialog = self.model_calls_window = self.tk.Toplevel(self.window)
+        dialog.title("Model Calls")
+        dialog.geometry("790x320")
+        dialog.minsize(620, 230)
+        dialog.transient(self.window)
+        dialog.bind("<Escape>", lambda _event: dialog.destroy())
+        panel = ttk.Frame(dialog, padding=12)
+        panel.pack(fill="both", expand=True)
+        if not self.model_calls:
+            ttk.Label(panel, text="This run made no model calls.").pack(anchor="w")
+            return
+
+        operations = {"image_generation": "Image generation", "image_upscale": "Image upscale",
+                      "metadata_generation": "Metadata"}
+        providers = {"vertex": "Vertex AI", "gflow": "gflow", "nim": "NIM", "local": "Local",
+                     "gemini-developer": "Gemini API", "openrouter": "OpenRouter"}
+        ttk.Label(panel, text="Includes retries and failed attempts. Reused files count as zero.").pack(anchor="w", pady=(0, 8))
+        table = ttk.Treeview(panel, show="headings", columns=("step", "source", "model", "calls"), selectmode="none")
+        scroll = ttk.Scrollbar(panel, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        table.pack(fill="both", expand=True)
+        for column, label, width in (("step", "Step", 143), ("source", "Source", 108),
+                                      ("model", "Model", 430), ("calls", "Calls", 65)):
+            table.heading(column, text=label)
+            table.column(column, width=width, stretch=column == "model", anchor="e" if column == "calls" else "w")
+        for row in self.model_calls:
+            operation, provider = row["operation"], row["provider"]
+            table.insert("", "end", values=(operations.get(operation, operation), providers.get(provider, provider),
+                                            row["model"], row["calls"]))
 
     def show_activity_log(self):
         from tkinter import ttk
@@ -737,6 +779,10 @@ class Desktop:
         self.reset_asset_cards()
         self.lane_overviews.clear()
         self.lane_totals.clear()
+        self.model_calls = []
+        self.model_calls_button.configure(text="Model Calls", state="disabled")
+        if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
+            self.model_calls_window.destroy()
         self.push_button.state(["disabled"])
         self.refresh_generation_entries()
         self.start_button.state(["disabled"])
@@ -1029,6 +1075,12 @@ class Desktop:
                     if panel:
                         panel.finish(report["status"], report.get("last_error", ""))
                     continue
+                if "model_calls" in report:
+                    self.model_calls = report["model_calls"]
+                    total_calls = sum(row["calls"] for row in self.model_calls)
+                    self.model_calls_button.configure(text=f"Model Calls ({total_calls})", state="normal")
+                    if self.model_calls and not self.closing:
+                        self.show_model_calls()
                 self.stage.set(report["status"].replace("_", " ").title())
                 if "lanes" not in report and panel:
                     panel.finish(report["status"], report.get("last_error", ""))
