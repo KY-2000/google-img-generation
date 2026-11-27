@@ -36,10 +36,12 @@ and applies only to new generation. Both cloud models try the installed, signed-
 `gflow` CLI first, one image at a time per run. Flow always uses a 2K upscale,
 ignores the queue's `resolution` setting, and checks for at least 4,000,000 pixels
 and the requested aspect ratio. Flow manifests report `resolution: 2K` and keep
-the original queue value under `queue_resolution` when available. A Flow generation or
-upscale failure switches the rest of that run to the Vertex AI API, which uses the
-queue's original resolution and API sampling settings. The Activity Log records
-the source and any fallback. Completed images are reused.
+the original queue value under `queue_resolution` when available. After a Flow
+generation or upscale failure, the Vertex AI API uses the queue's original
+resolution and API sampling settings for a five-minute cooldown. The next new
+image after cooldown tries gflow again. If Flow reports unusual activity twice
+in one run, further images use Vertex AI for that run. The Activity Log records
+the source, fallback, and recovery. Completed images are reused.
 
 For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
 tries models in this order:

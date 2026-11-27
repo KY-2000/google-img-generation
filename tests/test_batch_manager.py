@@ -329,7 +329,7 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["metadata_model"], "mistralai/mistral-large-4-1t-a52b")
 
-    def test_gflow_upscale_is_preferred_and_failed_upscale_switches_remaining_images_to_api(self):
+    def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)
         background = queue["assets"][0]
         for key in ("icon_1", "icon_2", "icon_3", "icon_4"):
@@ -337,15 +337,22 @@ class ManagerTests(unittest.TestCase):
         background.update(asset_type="commercial_background", aspect_ratio="16:9", resolution="4K",
                           remove_background=False, prompt="A bright living room", negative_prompt="text")
         self.write("a.json", queue)
-        self.write("b.json", self.production("Fallback", timestamp="2026-11-13T08:00:00+08:00"))
+        self.write("b.json", self.production("Fallback", two=True, timestamp="2026-11-13T08:00:00+08:00"))
         config = self.root / "config/stock_icon_pipeline.json"
         config.write_text('{"image":{"minimum_resolution":4096,"resolution":"4K"}}', encoding="utf-8")
         api_image = io.BytesIO()
         Image.new("RGB", (4096, 4096)).save(api_image, format="PNG")
-        self.generate = Mock(return_value=api_image.getvalue())
+        now = 0
+
+        def vertex(**_kwargs):
+            nonlocal now
+            now += 150
+            return api_image.getvalue()
+
+        self.generate = Mock(side_effect=vertex)
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
         commands = []
-        sizes = iter(((2752, 1536), (1024, 1024)))
+        sizes = iter(((2752, 1536), (1024, 1024), (2048, 2048)))
 
         def gflow(command, **_kwargs):
             commands.append(command[2])
@@ -359,20 +366,21 @@ class ManagerTests(unittest.TestCase):
             return SimpleNamespace(returncode=0, stdout="", stderr="")
 
         with (patch("shutil.which", return_value="gflow-test.exe"),
-              patch("subprocess.run", side_effect=gflow)):
+              patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now, create=True)):
             report = self.run_batch(image_model="gemini-nano-banana-2.1", prefer_gflow=True)
         self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(commands, ["t2i", "upscale", "t2i", "upscale"])
+        self.assertEqual(commands, ["t2i", "upscale"] * 3)
         self.assertEqual(self.generate.call_count, 2)
         model = "gemini-nano-banana-2.1"
         counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in report["model_calls"]}
-        self.assertEqual(counts["image_generation", "gflow", model], 2)
-        self.assertEqual(counts["image_upscale", "gflow", model], 2)
+        self.assertEqual(counts["image_generation", "gflow", model], 3)
+        self.assertEqual(counts["image_upscale", "gflow", model], 3)
         self.assertEqual(counts["image_generation", "vertex", model], 2)
         self.assertTrue(all(call.kwargs["resolution"] == "4K" for call in self.generate.call_args_list))
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             images = registry.list_assets()
-            self.assertEqual([row["image_provider"] for row in images], ["gflow", "vertex", "vertex"])
+            self.assertEqual([row["image_provider"] for row in images], ["gflow", "vertex", "vertex", "gflow"])
             self.assertEqual(images[0]["resolution"], "4K")
             with Image.open(images[0]["image_path"]) as image:
                 self.assertEqual(image.size, (2752, 1536))
@@ -384,6 +392,23 @@ class ManagerTests(unittest.TestCase):
         self.assertIn("source=gflow resolution=2K", activity)
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
+        self.assertIn("gflow recovered", activity)
+
+    def test_gflow_stops_probing_after_repeated_unusual_activity(self):
+        from stock_pipeline.gflow_image import GFlowImages
+
+        messages = []
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(
+                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
+              )) as command,
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=[0, 299, 300, 300, 900], create=True)):
+            flow = GFlowImages("gemini-3-pro-image")
+            for _ in range(4):
+                self.assertIsNone(flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
+                                                thinking_level=None, progress=messages.append))
+        self.assertEqual(command.call_count, 2)
+        self.assertIn("gflow paused for the rest of this run", messages[-1])
 
     def test_hydrogen_without_developer_key_stops_before_generation(self):
         self.write("metadata.json", self.production("Metadata"))

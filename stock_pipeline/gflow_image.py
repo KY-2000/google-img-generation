@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from threading import Lock
+from time import monotonic
 from uuid import UUID
 
 from PIL import Image
@@ -17,6 +18,11 @@ from .image_qc import inspect_image
 GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2"}
 GFLOW_RESOLUTION = "2K"
 GFLOW_MINIMUM_PIXELS = 4_000_000
+GFLOW_RETRY_MINUTES = 5
+
+
+class FlowActivityRejected(RuntimeError):
+    """Google Flow refused the request for unusual activity."""
 
 
 class GFlowImages:
@@ -29,7 +35,8 @@ class GFlowImages:
             if windows_uv_executable.is_file():
                 self._executable = str(windows_uv_executable)
         self._lock = Lock()
-        self._unavailable = False
+        self._retry_at: float | None = None
+        self._activity_rejected = False
 
     def _run(self, stage: str, *args: str, on_call=None) -> str:
         if self._executable is None:
@@ -47,14 +54,20 @@ class GFlowImages:
         if result.returncode:
             lines = result.stderr.strip().splitlines() or result.stdout.strip().splitlines()
             detail = f": {self.redact(lines[-1])[:240]}" if lines else ""
-            raise RuntimeError(f"{stage} failed (exit {result.returncode}){detail}")
+            message = f"{stage} failed (exit {result.returncode}){detail}"
+            if "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stderr or "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stdout:
+                raise FlowActivityRejected(message)
+            raise RuntimeError(message)
         return result.stdout
 
     def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_call=None) -> bytes | None:
         # A shared Flow login only supports one CLI operation at a time.
         with self._lock:
-            if self._unavailable:
-                return None
+            retrying = self._retry_at is not None
+            if self._retry_at is not None:
+                if monotonic() < self._retry_at:
+                    return None
+                progress("gflow cooldown ended; testing generation and 2K upscale on this image")
             try:
                 with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
                     progress(f"image source=gflow: generating with {self.model}")
@@ -85,8 +98,20 @@ class GFlowImages:
                     buffer = io.BytesIO()
                     with Image.open(files[0]) as image:
                         image.convert("RGB").save(buffer, format="PNG")
-                    return buffer.getvalue()
+                    image_bytes = buffer.getvalue()
             except (OSError, RuntimeError, ValueError) as exc:
-                self._unavailable = True
-                progress(f"{self.redact(exc)}; using Vertex AI API for the remaining cloud images in this run")
+                activity_rejected = isinstance(exc, FlowActivityRejected)
+                if self._executable is None or (activity_rejected and self._activity_rejected):
+                    self._retry_at = float("inf")
+                    fallback = "gflow paused for the rest of this run; using Vertex AI API"
+                else:
+                    self._retry_at = monotonic() + GFLOW_RETRY_MINUTES * 60
+                    fallback = (f"using Vertex AI API during a {GFLOW_RETRY_MINUTES}-minute cooldown; "
+                                "the next new image after cooldown will try gflow")
+                self._activity_rejected |= activity_rejected
+                progress(f"{self.redact(exc)}; {fallback}")
                 return None
+            self._retry_at = None
+            if retrying:
+                progress("gflow recovered; resuming gflow for new images")
+            return image_bytes
