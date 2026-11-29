@@ -1,0 +1,2916 @@
+{
+  "run_id": "TF_category_crawler_20261129_r045845",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-11-29T05:06:15+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+      "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf",
+      "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+      "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+      "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant",
+      "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+      "https://www.adobe.com/express/templates/newsletter/employee",
+      "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+      "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": true,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-11-29"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": true,
+        "research_date": "2026-11-29"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Fashion illustrations",
+        "cn": "时尚",
+        "base": "牛仔服款式、材质与维修插画",
+        "rotation": "时尚首次完整深研，历史试点已有尺码、接缝和面料质地，因此转向服装养护任务。",
+        "demand": "iFixit 用步骤照片讲解背面补片和贯穿缝合，服装品牌修补手册也明确采用内侧背衬。维修服务与教学需要解释层序。",
+        "sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "supply": "补片、款式插画和织纹用途在样本可见。用途词首卡是施工人物，不能用于估计修补题材的供给。窄词的徽章及单补片画面可作为查重对照。此样本对具体维修教程竞争程度仍未知。"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "cn": "人工智能",
+        "base": "AI 概念与办公文档插画",
+        "rotation": "首次完整深研。承接已研究技术类的跨设备协作，改看生成结论追溯与人审。",
+        "demand": "Adobe 的产品帮助展示从生成回答跳回带高亮的原始段落，其培训文档列举人力、销售、采购等应用。支持多团队的核对任务。",
+        "sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "supply": "宽词实看芯片与发光人脸；用途词没有精确匹配并回退到文件网络与校对场景。回答追溯题材的竞争程度未知。"
+      },
+      {
+        "category": "Humor",
+        "cn": "幽默",
+        "base": "日常办公幽默和会议压力漫画",
+        "rotation": "首次完整深研。观察企业通信可复用的情境幽默。",
+        "demand": "Atlassian 的职场调研及文章提供会议挤压专注工作这一真实编辑主题；Adobe Express 的员工通讯模板验证具体分发版式。两者提供议题与版式证据，未测量对该笑点的需求。",
+        "sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ],
+        "supply": "宽词样本见情境、带对白的动物面试和午餐会议。通讯用途词未取得卡片；会议补查用于比较笑点构图。专注时段隐喻供给仍未知。"
+      },
+      {
+        "category": "Christmas illustrations",
+        "cn": "圣诞",
+        "base": "节日礼物、包装教程和零售促销插画",
+        "rotation": "重访。上一轮搜索覆盖圣诞通用资产，本次缩到礼物包裹的操作。距 12 月 25 日还有 26 天，主要为下一季预研。",
+        "demand": "Hallmark 与 Coles 发布面向客户的节日包装教程，足以验证包装教学和节日零售内容版式存在。Adobe 征集庆典素材提供大类需求。",
+        "sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "supply": "宽词和包装用途词分别显示 3,699 与 575；成品礼盒、包装图案和纸带反复出现，样本暂评竞争较高。包装步骤题材本身的竞争程度仍未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Fashion illustrations",
+        "query": "denim illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=denim+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T04:59:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 358,
+        "cards": [
+          {
+            "asset_id": "180822603",
+            "position": 1,
+            "title": "watercolor hand painted fashion denim. isolated elements collection",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-hand-painted-fashion-denim-isolated-elements-collection/180822603",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/80/82/26/360_F_180822603_ADBrMmnC7BCAZt9iimvTLvmiHbCoBcxC.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "白底平铺五件蓝色水彩牛仔服，外轮廓易辨，适合款式集合；虽有磨损，画面无修补步骤和整块排版区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "981866254",
+            "position": 2,
+            "title": "Jeans texture,Denim jeans background,Abstract background,Black jeans denim texture background,illustration design",
+            "detail_url": "https://stock.adobe.com/my/images/jeans-texture-denim-jeans-background-abstract-background-black-jeans-denim-texture-background-illustration-design/981866254",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/81/86/62/360_F_981866254_fA12kmdOvCGPulhTlWaTWbd1SQDveFGg.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "黑色斜纹织理铺满全部画面，可托底排浅色字；未见缝线、破口或层序，无从核实可平铺。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "175249134",
+            "position": 3,
+            "title": "garment sketch denim jeans",
+            "detail_url": "https://stock.adobe.com/my/images/garment-sketch-denim-jeans/175249134",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/75/24/91/360_F_175249134_P3dYno6qHOulBneC1tawC0VUwu50v97A.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "464482429",
+            "position": 4,
+            "title": "girl in denim overalls. rolled up trousers. printed T-shirt",
+            "detail_url": "https://stock.adobe.com/my/images/girl-in-denim-overalls-rolled-up-trousers-printed-t-shirt/464482429",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/64/48/24/360_F_464482429_QD00dKIamah1v006QkW8czCxIZKc5drw.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "412875142",
+            "position": 5,
+            "title": "blue boiled denim retro jacket with pockets,  cowboy jeans wear, summer fashion collection, color illustration isolated on a white background in watercolor technique & hand drawn style",
+            "detail_url": "https://stock.adobe.com/my/images/blue-boiled-denim-retro-jacket-with-pockets-cowboy-jeans-wear-summer-fashion-collection-color-illustration-isolated-on-a-white-background-in-watercolor-technique-hand-drawn-style/412875142",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/12/87/51/360_F_412875142_5uDTzCCyIsJTubxFX0zm3dO5KTIw1Btx.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "278602882",
+            "position": 6,
+            "title": "Watercolor womens fashion clothing t-shirt shirt denim jacket isolated",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-womens-fashion-clothing-t-shirt-shirt-denim-jacket-isolated/278602882",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/78/60/28/360_F_278602882_ma881482h3xvux6l3cs6DaL9ep1NqFvS.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "545990807",
+            "position": 7,
+            "title": "Denim pocket patch. Outline element for uniform or casual style clothes, dresses and shirts. Line illustration on white background",
+            "detail_url": "https://stock.adobe.com/my/images/denim-pocket-patch-outline-element-for-uniform-or-casual-style-clothes-dresses-and-shirts-line-illustration-on-white-background/545990807",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/45/99/08/360_F_545990807_YrPOWLQnXp8R6Afo536ZuI9kSvEALLIO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "565323578",
+            "position": 8,
+            "title": "Photo Realistic Torn Rectangular Denim Patch",
+            "detail_url": "https://stock.adobe.com/my/images/photo-realistic-torn-rectangular-denim-patch/565323578",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/32/35/360_F_565323578_cKUndKj8bTuXOCQBg7pI02YQGrqh5loR.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "居中圆角矩形补片，四周毛丝与一圈橙线，斜纹轮廓清楚；作为补片识别图有用，未呈现维修中的上下两层。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1079854675",
+            "position": 9,
+            "title": "カジュアルな服装の女性",
+            "detail_url": "https://stock.adobe.com/my/images/%E3%82%AB%E3%82%B8%E3%83%A5%E3%82%A2%E3%83%AB%E3%81%AA%E6%9C%8D%E8%A3%85%E3%81%AE%E5%A5%B3%E6%80%A7/1079854675",
+            "preview_url": "https://t3.ftcdn.net/jpg/10/79/85/46/360_F_1079854675_GqSHFfQeTLVFO8mZSxtjxpwed3XbfJQa.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "307847578",
+            "position": 10,
+            "title": "denim jeans background, 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/denim-jeans-background-3d-illustration/307847578",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/07/84/75/360_F_307847578_lAAFjFjZQ9THFNgW6aSTkQA1XbannutO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "358 results for denim illustration in images"
+        ]
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "jeans repair illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=jeans+repair+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T04:59:30+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "264401322",
+            "position": 1,
+            "title": "3d illustration Builder working in overalls with a poster",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-builder-working-in-overalls-with-a-poster/264401322",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/64/40/13/360_F_264401322_boP79zrvrp8AUqwLlRS0RNneQE3QBEid.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "工地人物戴橙色安全帽扶住白牌，牌位置适合文字，未出现牛仔修补，单卡不足以判断该用途供给。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for jeans repair illustration in images"
+        ]
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "artificial intelligence illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=artificial+intelligence+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T04:59:40+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 4242,
+        "cards": [
+          {
+            "asset_id": "432800999",
+            "position": 1,
+            "title": "Big data and artificial intelligence concept. Machine learning and cyber mind domination concept in form of women face on dark blue technology background, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/big-data-and-artificial-intelligence-concept-machine-learning-and-cyber-mind-domination-concept-in-form-of-women-face-on-dark-blue-technology-background-3d-illustration/432800999",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/32/80/09/360_F_432800999_Q3DJea53JaT3fWLC3OyGNB63MmMuP45f.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "蓝紫底、发光点阵侧脸偏左，右侧有相对暗的排字区。适合科技概念页头，没画可核查的办公操作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "909149454",
+            "position": 2,
+            "title": "A 3D rendering of an AI chip with blue circuit connections on a white background, symbolizing artificial intelligence and technology",
+            "detail_url": "https://stock.adobe.com/my/images/a-3d-rendering-of-an-ai-chip-with-blue-circuit-connections-on-a-white-background-symbolizing-artificial-intelligence-and-technology/909149454",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/09/14/94/360_F_909149454_nXQGTS62gikVLYFkLcVCDgUBboGtfyfb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "居中倾斜芯片和放射电路，芯片上有大型 AI 字形；适合科技识别，画面核心与可追溯来源无关。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "429594706",
+            "position": 3,
+            "title": "Big Data concept. Digital neural network. Introduction of artificial intelligence. Cyberspace of future. Abstract business 3D illustration, shallow depth of field",
+            "detail_url": "https://stock.adobe.com/my/images/big-data-concept-digital-neural-network-introduction-of-artificial-intelligence-cyberspace-of-future-abstract-business-3d-illustration-shallow-depth-of-field/429594706",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/29/59/47/360_F_429594706_fhCaTdbMeNF0oxfyqe8hf06DA9SE5GRb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "658686975",
+            "position": 4,
+            "title": "brain with line network dot light artificial intelligence concept transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/brain-with-line-network-dot-light-artificial-intelligence-concept-transparent-background/658686975",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/58/68/69/360_F_658686975_r68zcGtOM13ilMleIsl6SIvYkjeRjIEb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "321371261",
+            "position": 5,
+            "title": "AI, Artificial Intelligence concept,3d rendering,conceptual image.",
+            "detail_url": "https://stock.adobe.com/my/images/ai-artificial-intelligence-concept-3d-rendering-conceptual-image/321371261",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/21/37/12/360_F_321371261_j3lR2LJKw97fELD6oUUFJEZCs9tC1SIb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "711006320",
+            "position": 6,
+            "title": "Eye Iris Abstract Concept Entertainment Artificial Intelligence Research Science Promotion Human Technology Industry with Business and Technology  Look",
+            "detail_url": "https://stock.adobe.com/my/images/eye-iris-abstract-concept-entertainment-artificial-intelligence-research-science-promotion-human-technology-industry-with-business-and-technology-look/711006320",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/11/00/63/360_F_711006320_KwTzvGhSCPBH2rsp0KNOj1Sc96Bkt2XW.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "579172351",
+            "position": 7,
+            "title": "Abstract colorful face, 3d render",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-colorful-face-3d-render/579172351",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/79/17/23/360_F_579172351_rOZW28Dv8Zzg1mhpGIgcyC9yQBsRQDhw.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "450783106",
+            "position": 8,
+            "title": "Artificial Intelligence Illustration concept. Flat illustration isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/artificial-intelligence-illustration-concept-flat-illustration-isolated-on-white-background/450783106",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/50/78/31/360_F_450783106_cNfGUiPSBZ63Npgj4hlEDHE68jHq1FkG.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "381443119",
+            "position": 9,
+            "title": "Conceptual illustration for AI concept. Digital human brain shaped with colorful lines",
+            "detail_url": "https://stock.adobe.com/my/images/conceptual-illustration-for-ai-concept-digital-human-brain-shaped-with-colorful-lines/381443119",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/81/44/31/360_F_381443119_URyPh34FLhextSUawLAWhBw3SJAaZK9t.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "854631839",
+            "position": 10,
+            "title": "3D illustration of a cheerful robot mascot with blue accents and a smiling face, representing technology and friendly AI design.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-a-cheerful-robot-mascot-with-blue-accents-and-a-smiling-face-representing-technology-and-friendly-ai-design/854631839",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/54/63/18/360_F_854631839_UifEoD397eSx57HG0seqshYlyLHxCK1C.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "4,242 results for artificial intelligence illustration in images"
+        ]
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI document review illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+document+review+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T04:59:50+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "575890502",
+            "position": 1,
+            "title": "Document management system hologram with files and folders",
+            "detail_url": "https://stock.adobe.com/my/images/document-management-system-hologram-with-files-and-folders/575890502",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/75/89/05/360_F_575890502_7SlvLG80qufSBk02Fbd44hKnmZJnqjh0.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "深蓝全息环绕一张文件，外围另有多个文件夹图标；中央发光、版边仍有图形，表达管理网络，读不出原始句子对应关系。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "422619891",
+            "position": 2,
+            "title": "File Icon in Business Abstract Background",
+            "detail_url": "https://stock.adobe.com/my/images/file-icon-in-business-abstract-background/422619891",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/22/61/98/360_F_422619891_hCxYwszo0k4xGo8T8Y8jlGNf4cvIUiF1.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "单色细线页面图标分布在左侧相连的圆框中，右边蓝底空场适合排字；表达泛文档连接，未见来源定位。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "382874062",
+            "position": 3,
+            "title": "Concept of electronic signature, business at a distance, mobile phone and an image of a contract for signature. remote collaboration, copy space. Mixed media. 3D illustration, 3D render.",
+            "detail_url": "https://stock.adobe.com/my/images/concept-of-electronic-signature-business-at-a-distance-mobile-phone-and-an-image-of-a-contract-for-signature-remote-collaboration-copy-space-mixed-media-3d-illustration-3d-render/382874062",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/82/87/40/360_F_382874062_tt9wioXqKgCLjev8km4wwb85iD91Fb9y.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "75231227",
+            "position": 4,
+            "title": "Digital Publishing",
+            "detail_url": "https://stock.adobe.com/my/images/digital-publishing/75231227",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/75/23/12/360_F_75231227_Rxqpi3x56NlfsNN1HGIQ7xPp8fdGNcDf.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "679849195",
+            "position": 5,
+            "title": "Mobile news concept in 3d isometric design. Man and woman reading breaking news and articles at online press using mobile applications. Illustration with isometry people scene for web graphic.",
+            "detail_url": "https://stock.adobe.com/my/images/mobile-news-concept-in-3d-isometric-design-man-and-woman-reading-breaking-news-and-articles-at-online-press-using-mobile-applications-illustration-with-isometry-people-scene-for-web-graphic/679849195",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/79/84/91/360_F_679849195_rHEdYw0DBi48oZqg0MotG8yc4j4BEYUk.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "291037508",
+            "position": 6,
+            "title": "Artificial intelligence or Deep learning",
+            "detail_url": "https://stock.adobe.com/my/images/artificial-intelligencenor-deep-learning/291037508",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/91/03/75/360_F_291037508_UwO0H0bei2pgD4daumOit9fcXZ2XUk7o.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "276792076",
+            "position": 7,
+            "title": "Page icon abstract blue background illustration design",
+            "detail_url": "https://stock.adobe.com/my/images/page-icon-abstract-blue-background-illustration-design/276792076",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/76/79/20/360_F_276792076_c4x9tK9EEKVZYLYoQ6aSvj2BcyNPIEYk.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "286069149",
+            "position": 8,
+            "title": "Digital validation process concept",
+            "detail_url": "https://stock.adobe.com/my/images/digital-validation-process-concept/286069149",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/86/06/91/360_F_286069149_VwjezGn9mij0NLzwMSl8Jajrx7sYIJHd.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "705335949",
+            "position": 9,
+            "title": "3D Isometric Flat  Conceptual Illustration of Proofreading and Copywriting, Spell Check",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-proofreading-and-copywriting-spell-check/705335949",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/05/33/59/360_F_705335949_M5BnbXPlt9R7YSUoLlnThTrrSgv8nBq0.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "白底三组等距小场景，人拿放大镜、笔和笔电检查大页面；单页上有勾改痕迹，适合校对 editorial，未出现回答和对应原始来源。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "250459755",
+            "position": 10,
+            "title": "Compliance theme with blurred city abstract lights background",
+            "detail_url": "https://stock.adobe.com/my/images/compliance-theme-with-blurred-city-abstract-lights-background/250459755",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/50/45/97/360_F_250459755_jJnOOdfHSbertt42b7BViXB4T5JLF62o.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for AI document review illustration. Related results are shown below."
+        ]
+      },
+      {
+        "category": "Humor",
+        "query": "office humor illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=office+humor+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:00:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 27,
+        "cards": [
+          {
+            "asset_id": "414083853",
+            "position": 1,
+            "title": "Remote work-life: balance work at home with family members.",
+            "detail_url": "https://stock.adobe.com/my/images/remote-work-life-balance-work-at-home-with-family-members/414083853",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/14/08/38/360_F_414083853_Jp6m8EEj6xjepnCWJRO6EgT9bnH9AGRK.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "斜看一张家庭共用桌，成人和儿童、电脑、纸张与猫堆在一起，扁平几何配橙蓝。适合居家情境，几乎没有连贯的文案区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "244085339",
+            "position": 2,
+            "title": "Dog tells cat not to be cat",
+            "detail_url": "https://stock.adobe.com/my/images/dog-tells-cat-not-to-be-cat/244085339",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/44/08/53/360_F_244085339_eIu5Vs9WaU5n1O5XA0bU9JekKBO8ehy9.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "西装狗与猫在办公桌前对坐，白底。下缘完整对白承载笑点，适合单幅职场漫画，复用经常受原对白限制。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "496446313",
+            "position": 3,
+            "title": "Kawaii casual funny smiling girl use computer for study near window. Teen room with red-yellow walls green table chair, plant, books, coffee cup, bear toy, smartphone, cookies. 3d render minimal style",
+            "detail_url": "https://stock.adobe.com/my/images/kawaii-casual-funny-smiling-girl-use-computer-for-study-near-window-teen-room-with-red-yellow-walls-green-table-chair-plant-books-coffee-cup-bear-toy-smartphone-cookies-3d-render-minimal-style/496446313",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/96/44/63/360_F_496446313_eMpXCMv0CxJxlgeLTxOTexgUKNMgC8Ip.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "182445076",
+            "position": 4,
+            "title": "3D illustration. The tusks of the mammoth or elephant through the wall. Modern conceptual interior. Background for banner or text. Humor",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-the-tusks-of-the-mammoth-or-elephant-through-the-wall-modern-conceptual-interior-background-for-banner-or-text-humor/182445076",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/82/44/50/360_F_182445076_90HevRDJldoqnPURzCnrjaWnheBo9RP8.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "236383798",
+            "position": 5,
+            "title": "winter wonderland magical pine forest with glowing lights, mist and mood, snowy, wintery woodland treeline in wide header banner illustration",
+            "detail_url": "https://stock.adobe.com/my/images/winter-wonderland-magical-pine-forest-with-glowing-lights-mist-and-mood-snowy-wintery-woodland-treeline-in-wide-header-banner-illustration/236383798",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/36/38/37/360_F_236383798_Pq96NPEmv5PFbxR5JuH4RXznq7g5MRvc.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "403877268",
+            "position": 6,
+            "title": "funny rabbit working in his home office during pandemic, distance work hand drawn illustration",
+            "detail_url": "https://stock.adobe.com/my/images/funny-rabbit-working-in-his-home-office-during-pandemic-distance-work-hand-drawn-illustration/403877268",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/03/87/72/360_F_403877268_14Mpdkaf3fNgbkJEkyj4Ee0YZIlEjUrb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "384170389",
+            "position": 7,
+            "title": "Brown Bag Meeting or Session fun illustration",
+            "detail_url": "https://stock.adobe.com/my/images/brown-bag-meeting-or-session-fun-illustration/384170389",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/84/17/03/360_F_384170389_Nyzxib1HTPE6vOlEL4qyCCD3817IalYo.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "蓝底左下放两个拿棕色午餐袋的角色，标题在下。右侧留白大，场景具体，会议梗依赖角色和原有字句。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "878658121",
+            "position": 8,
+            "title": "3D Isometric Flat  Illustration of Sad And Happy Mood. Item 2",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-illustration-of-sad-and-happy-mood-item-2/878658121",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/78/65/81/360_F_878658121_JoSofr2t5CV9wqcNCe98LcjZz6IpSl05.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "220842302",
+            "position": 9,
+            "title": "Business man holds a stopwatch and whip in hand, and a businessman works hard under him . Deadline time concept. Illustration. isolated",
+            "detail_url": "https://stock.adobe.com/my/images/business-man-holds-a-stopwatch-and-whip-in-hand-and-a-businessman-works-hard-under-him-deadline-time-concept-illustration-isolated/220842302",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/20/84/23/360_F_220842302_AQyoaB0iYr54cqUfbw4rfzuAhOypYIIY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "461871324",
+            "position": 10,
+            "title": "Diaper glyph isolated illustration. Diaper flat icon on white background. Diaper clipart.",
+            "detail_url": "https://stock.adobe.com/my/images/diaper-glyph-isolated-illustration-diaper-flat-icon-on-white-background-diaper-clipart/461871324",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/61/87/13/360_F_461871324_najcT3Qd591tQAcjnzY30IG81H9wXFq1.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "27 results for office humor illustration in images"
+        ]
+      },
+      {
+        "category": "Humor",
+        "query": "workplace cartoon newsletter",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=workplace+cartoon+newsletter&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:00:11+08:00",
+        "media_filter": "Illustrations",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Christmas illustrations",
+        "query": "Christmas gift illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=Christmas+gift+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:00:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3699,
+        "cards": [
+          {
+            "asset_id": "630316805",
+            "position": 1,
+            "title": "Blank white gift box open or top view of white present box tied with red ribbon bow isolated on dark red background with shadow minimal conceptual 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-white-gift-box-open-or-top-view-of-white-present-box-tied-with-red-ribbon-bow-isolated-on-dark-red-background-with-shadow-minimal-conceptual-3d-rendering/630316805",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/30/31/68/360_F_630316805_OOydurLnymibZvtQXaT2fkzQExXdRUXe.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "正俯看白盒，左侧盖和红色立体蝴蝶结叠于盒口，空盒内空间清晰。适合作商品展示或贺卡主视觉，包装动作已经结束。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "657733271",
+            "position": 2,
+            "title": "Hand drawn Christmas present birthday gift vector illustration collection set simple drawing modern design elements decorative pattern wrapping paper and ribbon bow presents bright colourful icons",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-christmas-present-birthday-gift-vector-illustration-collection-set-simple-drawing-modern-design-elements-decorative-pattern-wrapping-paper-and-ribbon-bow-presents-bright-colourful-icons/657733271",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/57/73/32/360_F_657733271_ap0KR5WCP4MeGN539VsUxqK7L0f9tTEF.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "两排各色扁平礼盒，丝线绕盒+不同装饰纹，间距清楚可辨；适合装饰组件，整图没有连续文字区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "533129147",
+            "position": 3,
+            "title": "Christmas toys, beautiful christmas trees, pine cone and acorn, bright set of pendants, watercolor  winter isolated decors, horizontal border for greeting, invitation cards or print.",
+            "detail_url": "https://stock.adobe.com/my/images/christmas-toys-beautiful-christmas-trees-pine-cone-and-acorn-bright-set-of-pendants-watercolor-winter-isolated-decors-horizontal-border-for-greeting-invitation-cards-or-print/533129147",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/33/12/91/360_F_533129147_y9z5UaUARkLgT0WeAcDiIFTonhpzQbAJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1026783514",
+            "position": 4,
+            "title": "Gift Boxes watercolor illustration. Drawing of Presents with ribbons and bows for Christmas or New Year design. Art of surprise package for Birthday greeting cards or invitations. Red and green.",
+            "detail_url": "https://stock.adobe.com/my/images/gift-boxes-watercolor-illustration-drawing-of-presents-with-ribbons-and-bows-for-christmas-or-new-year-design-art-of-surprise-package-for-birthday-greeting-cards-or-invitations-red-and-green/1026783514",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/26/78/35/360_F_1026783514_sMlcjsS2liz2u6nMhzuJRMTHPmthErwJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "红、金、绿三只成品礼盒在白底层叠，纸质和丝带有水彩边，适合作节日聚合点；包装层序被盒体遮住。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "984789934",
+            "position": 5,
+            "title": "Christmas gift boxes 3d icon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/christmas-gift-boxes-3d-icon-illustration/984789934",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/84/78/99/360_F_984789934_8GanBZWzyBjEarI5waiDxgmxiSucCp2a.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "950498555",
+            "position": 6,
+            "title": "PNG Elegant red gift box illustration",
+            "detail_url": "https://stock.adobe.com/my/images/png-elegant-red-gift-box-illustration/950498555",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/50/49/85/360_F_950498555_tSCev0o2KM014eNagus04H75JOdJ66Ve.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "389214433",
+            "position": 7,
+            "title": "White gift box with red bow isolated on a pink background. 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/white-gift-box-with-red-bow-isolated-on-a-pink-background-3d-illustration/389214433",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/89/21/44/360_F_389214433_d7zlcPDJGZV58OW66LGqob89WqSUbER4.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1022694620",
+            "position": 8,
+            "title": "Santa Claus Father Christmas And Reindeer Sign",
+            "detail_url": "https://stock.adobe.com/my/images/santa-claus-father-christmas-and-reindeer-sign/1022694620",
+            "preview_url": "https://t3.ftcdn.net/jpg/10/22/69/46/360_F_1022694620_1QPJ15DAwrlmprkWCV519gd3X7tRM0ET.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "535939993",
+            "position": 9,
+            "title": "Golden christmas tree isolated on transparent",
+            "detail_url": "https://stock.adobe.com/my/images/golden-christmas-tree-isolated-on-transparent/535939993",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/35/93/99/360_F_535939993_R56q89bkMLmafkFD2N81YD8jBJjI9LOV.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "678738813",
+            "position": 10,
+            "title": "Red watercolor ribbon, satin bow. Decorative graphic element for the design of postcards, invitations, weddings and Christmas celebration. Isolated scrapbooking object.",
+            "detail_url": "https://stock.adobe.com/my/images/red-watercolor-ribbon-satin-bow-decorative-graphic-element-for-the-design-of-postcards-invitations-weddings-and-christmas-celebration-isolated-scrapbooking-object/678738813",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/78/73/88/360_F_678738813_RRdd1rAI1m1AjRYW4qisohxrByG0hkPC.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "单个居中的红色水彩蝴蝶结，双环和垂带都完整，适合作装饰主物；JPG 无法确认透明。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3,699 results for Christmas gift illustration in images"
+        ]
+      },
+      {
+        "category": "Christmas illustrations",
+        "query": "Christmas gift wrapping illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=Christmas+gift+wrapping+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:00:32+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 575,
+        "cards": [
+          {
+            "asset_id": "630316805",
+            "position": 1,
+            "title": "Blank white gift box open or top view of white present box tied with red ribbon bow isolated on dark red background with shadow minimal conceptual 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-white-gift-box-open-or-top-view-of-white-present-box-tied-with-red-ribbon-bow-isolated-on-dark-red-background-with-shadow-minimal-conceptual-3d-rendering/630316805",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/30/31/68/360_F_630316805_OOydurLnymibZvtQXaT2fkzQExXdRUXe.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "657733271",
+            "position": 2,
+            "title": "Hand drawn Christmas present birthday gift vector illustration collection set simple drawing modern design elements decorative pattern wrapping paper and ribbon bow presents bright colourful icons",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-christmas-present-birthday-gift-vector-illustration-collection-set-simple-drawing-modern-design-elements-decorative-pattern-wrapping-paper-and-ribbon-bow-presents-bright-colourful-icons/657733271",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/57/73/32/360_F_657733271_ap0KR5WCP4MeGN539VsUxqK7L0f9tTEF.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "950495023",
+            "position": 3,
+            "title": "PNG Elegant green gift box illustration",
+            "detail_url": "https://stock.adobe.com/my/images/png-elegant-green-gift-box-illustration/950495023",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/50/49/50/360_F_950495023_WS18sY1fFBrIt1GArZj23riOCINA3xoa.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "单只居中的绿水彩礼盒已经绑扎，礼盒上下边仍完整；适合成品包装装饰，缺动作信息。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1026783514",
+            "position": 4,
+            "title": "Gift Boxes watercolor illustration. Drawing of Presents with ribbons and bows for Christmas or New Year design. Art of surprise package for Birthday greeting cards or invitations. Red and green.",
+            "detail_url": "https://stock.adobe.com/my/images/gift-boxes-watercolor-illustration-drawing-of-presents-with-ribbons-and-bows-for-christmas-or-new-year-design-art-of-surprise-package-for-birthday-greeting-cards-or-invitations-red-and-green/1026783514",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/26/78/35/360_F_1026783514_sMlcjsS2liz2u6nMhzuJRMTHPmthErwJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "1256941886",
+            "position": 5,
+            "title": "Gift boxes with ribbon and bow in a flat design",
+            "detail_url": "https://stock.adobe.com/my/images/gift-boxes-with-ribbon-and-bow-in-a-flat-design/1256941886",
+            "preview_url": "https://t3.ftcdn.net/jpg/12/56/94/18/360_F_1256941886_XSzMsg174Lo08x2AnmG86Yq3sP3pcAyI.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "多只礼盒沿一根底线横排，图条极窄，适合做贺卡横边；对包装教程只有成品形态参考。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1543444945",
+            "position": 6,
+            "title": "Wedding lights flicker above dinner table. Warm glow garland for soft ambiance. Romantic lighting wraps venue pillars. Tiny sparks trace dancing silhouettes.\nCozy light chain weaves across ceiling.",
+            "detail_url": "https://stock.adobe.com/my/images/wedding-lights-flicker-above-dinner-table-warm-glow-garland-for-soft-ambiance-romantic-lighting-wraps-venue-pillars-tiny-sparks-trace-dancing-silhouettes-cozy-light-chain-weaves-across-ceiling/1543444945",
+            "preview_url": "https://t4.ftcdn.net/jpg/15/43/44/49/360_F_1543444945_5Q6WhZJatkvmREReqFGWHdZUVBctwJmB.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "两串暖灯在白底上缘下垂，下部留白。可作节庆背景，和礼品包装动作无关。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "875589443",
+            "position": 7,
+            "title": "Gold ribbon and bow top view on transparent background PNG file",
+            "detail_url": "https://stock.adobe.com/my/images/gold-ribbon-and-bow-top-view-on-transparent-background-png-file/875589443",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/75/58/94/360_F_875589443_qW6L8lyzEFyy0xXxF36v6OoyJkO1Rsln.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "金色缎带与不同成品花结排在白底长版面上，单个轮廓清楚，可作装饰；无法验证真透明或包裹过程。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "609740729",
+            "position": 8,
+            "title": "Gift box with ribbon isolated on white, transparent background, PNG, generative ai",
+            "detail_url": "https://stock.adobe.com/my/images/gift-box-with-ribbon-isolated-on-white-transparent-background-png-generative-ai/609740729",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/09/74/07/360_F_609740729_a90nROfzvva2p9V3qV550TJn57sI3GL6.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1459311924",
+            "position": 9,
+            "title": "Tied striped ribbon and bow in the middle hand drawn illustration isolated on transparent background for greeting cards invitations wedding decor packaging design promotional offer gift card",
+            "detail_url": "https://stock.adobe.com/my/images/tied-striped-ribbon-and-bow-in-the-middle-hand-drawn-illustration-isolated-on-transparent-background-for-greeting-cards-invitations-wedding-decor-packaging-design-promotional-offer-gift-card/1459311924",
+            "preview_url": "https://t4.ftcdn.net/jpg/14/59/31/19/360_F_1459311924_wHzxrDHZUVrojnEdMxAZfqKADTBgG3Ct.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "677711902",
+            "position": 10,
+            "title": "surprise red gift box, birthday celebration, special give away package, loyalty program reward,",
+            "detail_url": "https://stock.adobe.com/my/images/surprise-red-gift-box-birthday-celebration-special-give-away-package-loyalty-program-reward/677711902",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/77/71/19/360_F_677711902_cshO0J0fTaJzrN6sYIZzSItnfOg75rlO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "575 results for Christmas gift wrapping illustration in images"
+        ]
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "denim patch",
+        "query_kind": "近似构图补查",
+        "search_url": "https://stock.adobe.com/my/search?k=denim+patch&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:01:57+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 13,
+        "cards": [
+          {
+            "asset_id": "840528727",
+            "position": 1,
+            "title": "Colorful embroidered star patch, intricately designed with vibrant hues, perfect for accessories, clothing, or decoration.",
+            "detail_url": "https://stock.adobe.com/my/images/colorful-embroidered-star-patch-intricately-designed-with-vibrant-hues-perfect-for-accessories-clothing-or-decoration/840528727",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/40/52/87/360_F_840528727_TmwXfrIYAD2Uie21oksmvnVjXSboY0Cz.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底正面一颗彩色刺绣五角星，边缘针脚饱满，像装饰贴章；画面未见牛仔布修补层。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "565323578",
+            "position": 2,
+            "title": "Photo Realistic Torn Rectangular Denim Patch",
+            "detail_url": "https://stock.adobe.com/my/images/photo-realistic-torn-rectangular-denim-patch/565323578",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/32/35/360_F_565323578_cKUndKj8bTuXOCQBg7pI02YQGrqh5loR.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "545990807",
+            "position": 3,
+            "title": "Denim pocket patch. Outline element for uniform or casual style clothes, dresses and shirts. Line illustration on white background",
+            "detail_url": "https://stock.adobe.com/my/images/denim-pocket-patch-outline-element-for-uniform-or-casual-style-clothes-dresses-and-shirts-line-illustration-on-white-background/545990807",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/45/99/08/360_F_545990807_YrPOWLQnXp8R6Afo536ZuI9kSvEALLIO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "黑色轮廓袋片带上沿虚线和中央折线式装饰，适合结构线稿；无撕裂或补片背衬，不宜沿用可识别的装饰针迹。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "73024930",
+            "position": 4,
+            "title": "Leder Aufnäher",
+            "detail_url": "https://stock.adobe.com/my/images/leder-aufnaher/73024930",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/73/02/49/360_F_73024930_jsam9TKc6X3ih9LsijcpyLM8KxsgYQo7.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "666793193",
+            "position": 5,
+            "title": "Piece of torn denim on a white background. Denim texture",
+            "detail_url": "https://stock.adobe.com/my/images/piece-of-torn-denim-on-a-white-background-denim-texture/666793193",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/66/79/31/360_F_666793193_c4xjbwbdLCLmTXJiQweXnEAvXhhFSgQ0.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "长方形牛仔裁片占中心，正面横向撕裂、毛边落在明处。可辨损伤，未画背面补片与贯穿的针脚。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "290952569",
+            "position": 6,
+            "title": "Denim background with holes and place for text. Blue, worn, ripped jeans.",
+            "detail_url": "https://stock.adobe.com/my/images/denim-background-with-holes-and-place-for-text-blue-worn-ripped-jeans/290952569",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/90/95/25/360_F_290952569_laMejrENJAzRTM9shYMHU2vtqNTFc96E.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "褪色蓝布满幅，左侧和上边有横向撕裂、右侧较平整可排文案；为损伤纹理，未展示如何修补。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "475851023",
+            "position": 7,
+            "title": "Back of woman with patchs on jeans blue jacket",
+            "detail_url": "https://stock.adobe.com/my/images/back-of-woman-with-patchs-on-jeans-blue-jacket/475851023",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/75/85/10/360_F_475851023_CsZKGxGSInTwfDJv4jChvCs6XaHZIFC2.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "54804853",
+            "position": 8,
+            "title": "ブルージィーンズ,",
+            "detail_url": "https://stock.adobe.com/my/images/%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B8%E3%82%A3%E3%83%BC%E3%83%B3%E3%82%BA%2C/54804853",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/54/80/48/360_F_54804853_vfYVfVAuGuT32h59EE3r9MXitUAktmJf.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "383330640",
+            "position": 9,
+            "title": "White Tie Dye Illustration. Green Artistic Artwork. Bright Multicolor Template. Khaki Distressed Splash. Black Drawn Illustration. Blue Blot Element. Black Abstract Backdrop.",
+            "detail_url": "https://stock.adobe.com/my/images/white-tie-dye-illustration-green-artistic-artwork-bright-multicolor-template-khaki-distressed-splash-black-drawn-illustration-blue-blot-element-black-abstract-backdrop/383330640",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/83/33/06/360_F_383330640_TQ9Jx73gFDio3qXd9qp87mYkDZUbP13j.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "565323624",
+            "position": 10,
+            "title": "Photo Realistic Embroidered Chevron Patches Collection",
+            "detail_url": "https://stock.adobe.com/my/images/photo-realistic-embroidered-chevron-patches-collection/565323624",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/65/32/36/360_F_565323624_soubrosdEnHQ6c3Ag7DQwQSFivfOnLIq.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "13 results for denim patch in images"
+        ]
+      },
+      {
+        "category": "Humor",
+        "query": "meeting cartoon",
+        "query_kind": "近似构图补查",
+        "search_url": "https://stock.adobe.com/my/search?k=meeting+cartoon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-29T05:02:06+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 583,
+        "cards": [
+          {
+            "asset_id": "666440001",
+            "position": 1,
+            "title": "Continuous one line drawing young professionals are discussing team projects on the table",
+            "detail_url": "https://stock.adobe.com/my/images/continuous-one-line-drawing-young-professionals-are-discussing-team-projects-on-the-table/666440001",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/66/44/00/360_F_666440001_yulnTaFyGJI0TqGlW2s56AZCHUGUVMwF.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "六人围住桌面，浅色单线把所有对象串接在水平下缘。适合团队会议页头，未表达会议挤占时间。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "358797751",
+            "position": 2,
+            "title": "Business team working together, brainstorming, discussing ideas for project. People meeting at desk in office. illustration for co-working, teamwork, workspace concept",
+            "detail_url": "https://stock.adobe.com/my/images/business-team-working-together-brainstorming-discussing-ideas-for-project-people-meeting-at-desk-in-office-illustration-for-co-working-teamwork-workspace-concept/358797751",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/58/79/77/360_F_358797751_Gh6SS9Omu05oSC2Kv09PrUTlWTV8QErX.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "四位同事坐立在扁平桌边，灯泡和勾选框作背景，适合协作培训。画面信息集中在人物和创意，对具体时间冲突的表达不足。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "129110228",
+            "position": 3,
+            "title": ".Businessman explaining idea at meeting in office",
+            "detail_url": "https://stock.adobe.com/my/images/businessman-explaining-idea-at-meeting-in-office/129110228",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/29/11/02/360_F_129110228_YRcPng9QjOcp0AOC3UvD2qym5tDjMW0k.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白纸底部横置一张桌子，右侧演讲者大口说话且抬手，其余圆头角色同向看。适合有情绪的会议配图，笑点集中于人物表情。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "396686596",
+            "position": 4,
+            "title": "Business people having casual discussion during meeting,Business meeting concept, 3d rendering,. Cartoon characters.",
+            "detail_url": "https://stock.adobe.com/my/images/business-people-having-casual-discussion-during-meeting-business-meeting-concept-3d-rendering-cartoon-characters/396686596",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/96/68/65/360_F_396686596_ocb6UGA0vkxnxeVjD5E3XWY9Nh17lbKP.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "蓝底主讲人手指空白幕布，众人围 L 形桌，写实方向的黏土式立体角色。幕布里可再放少量信息；主要是常规会议场景。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "178974370",
+            "position": 5,
+            "title": "Business cartoon showing five bored business people and the message 'death by meeting'.",
+            "detail_url": "https://stock.adobe.com/my/images/business-cartoon-showing-five-bored-business-people-and-the-message-death-by-meeting/178974370",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/78/97/43/360_F_178974370_uiW76KE1pgKX7lJIgge8VyqP19f75Dnq.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "黑白线条画会议桌和五个疲惫人物，标题框承载会议过载梗。语境直接，画面和文案绑定；可与无人物的日历挤压书写工具作对照。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "921237052",
+            "position": 6,
+            "title": "business meeting at office png",
+            "detail_url": "https://stock.adobe.com/my/images/business-meeting-at-office-png/921237052",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/21/23/70/360_F_921237052_wvicuf9xrQIVHV8GXWmgSc59oSOJvxbJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "599722225",
+            "position": 7,
+            "title": "Business people teamwork office character. Colleague working together concept. Flat cartoon character design.",
+            "detail_url": "https://stock.adobe.com/my/images/business-people-teamwork-office-character-colleague-working-together-concept-flat-cartoon-character-design/599722225",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/99/72/22/360_F_599722225_tkv6FbyHywmlS9rb0H2wBbSKpiMWH72g.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "615441616",
+            "position": 8,
+            "title": "Different people stand side by side together.",
+            "detail_url": "https://stock.adobe.com/my/images/different-people-stand-side-by-side-together/615441616",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/15/44/16/360_F_615441616_51zS6cJZ01UGmSsHDwEpUAm2E1on0ox9.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "432197855",
+            "position": 9,
+            "title": "3D illustration of business team meeting and talking with speech bubbles. Happy multicultural people characters sitting in chairs and discussing. Teamwork, group therapy, support session.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-business-team-meeting-and-talking-with-speech-bubbles-happy-multicultural-people-characters-sitting-in-chairs-and-discussing-teamwork-group-therapy-support-session/432197855",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/32/19/78/360_F_432197855_8JoBObjxjTLkzCHcgxFCBEJTO4PJzSVy.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "951972229",
+            "position": 10,
+            "title": "3d Red Calendar with clock icon on isolated purple background. Reminder notification or Time management concept. Website Ui design icon. Minimal 3d cartoon red calendar time zone icon. 3d render.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-red-calendar-with-clock-icon-on-isolated-purple-background-reminder-notification-or-time-management-concept-website-ui-design-icon-minimal-3d-cartoon-red-calendar-time-zone-icon-3d-render/951972229",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/51/97/22/360_F_951972229_yKqx3VS0aYRZZ9HDvLsCxOyR70F5rHwY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "583 results for meeting cartoon in images"
+        ]
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "denim illustration",
+          "asset_ids": [
+            "180822603",
+            "981866254",
+            "565323578"
+          ],
+          "positions": [
+            1,
+            2,
+            8
+          ]
+        },
+        {
+          "query": "jeans repair illustration",
+          "asset_ids": [
+            "264401322"
+          ],
+          "positions": [
+            1
+          ]
+        },
+        {
+          "query": "artificial intelligence illustration",
+          "asset_ids": [
+            "432800999",
+            "909149454"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "AI document review illustration",
+          "asset_ids": [
+            "575890502",
+            "422619891"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "office humor illustration",
+          "asset_ids": [
+            "414083853",
+            "244085339",
+            "384170389"
+          ],
+          "positions": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "query": "workplace cartoon newsletter",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "Christmas gift illustration",
+          "asset_ids": [
+            "630316805",
+            "657733271",
+            "1026783514",
+            "678738813"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            10
+          ]
+        },
+        {
+          "query": "Christmas gift wrapping illustration",
+          "asset_ids": [
+            "950495023",
+            "1256941886",
+            "1543444945",
+            "875589443"
+          ],
+          "positions": [
+            3,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "query": "denim patch",
+          "asset_ids": [
+            "840528727",
+            "545990807",
+            "666793193",
+            "290952569"
+          ],
+          "positions": [
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "query": "meeting cartoon",
+          "asset_ids": [
+            "666440001",
+            "358797751",
+            "129110228",
+            "396686596"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "follow_up": [
+        {
+          "query": "AI document review illustration",
+          "asset_ids": [
+            "705335949"
+          ],
+          "positions": [
+            9
+          ],
+          "reason": "宽词与用途词开头两位均为泛概念或管理网络，追加审稿场景第9位，检查是否存在可追溯来源版式。"
+        },
+        {
+          "query": "meeting cartoon",
+          "asset_ids": [
+            "178974370"
+          ],
+          "positions": [
+            5
+          ],
+          "reason": "会议补查第5位标题明确以开会过多为笑点，追加核对其构图、文字依赖和用途。"
+        }
+      ]
+    },
+    "statistics": {
+      "raw_cards": 81,
+      "unique_assets": 76,
+      "preview_attempted": 29,
+      "preview_completed": 29,
+      "preview_failed_or_unclear": 0,
+      "preview_not_attempted": 47,
+      "visual_coverage_percent": 38.2,
+      "per_category": {
+        "Fashion illustrations": {
+          "raw_cards": 21,
+          "unique_assets": 19,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 11,
+          "coverage_percent": 42.1
+        },
+        "Artificial Intelligence": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 5,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 15,
+          "coverage_percent": 25.0
+        },
+        "Humor": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 12,
+          "coverage_percent": 40.0
+        },
+        "Christmas illustrations": {
+          "raw_cards": 20,
+          "unique_assets": 17,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 9,
+          "coverage_percent": 47.1
+        }
+      },
+      "repeated_ids": {
+        "545990807": 2,
+        "565323578": 2,
+        "630316805": 2,
+        "657733271": 2,
+        "1026783514": 2
+      }
+    },
+    "history": {
+      "verified_main": "c6d0b5a87ceb4b2fd2c8f0a6d0ab09740b3fff6a",
+      "incoming_files": 31,
+      "incoming_assets": 312,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 23,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开、未登录页面，每条查询按返回顺序、依次低频请求。网页的可见结果数和相关性位置只描述该查询可见供给。通讯词无可提取卡片，供给未知；AI 文档复核词回退，主结果数未知；牛仔维修单卡误匹配。JPG 样本只支持已观察到的构图，未核实真实透明、无缝拼接或原图纹理。未尝试的资产在抽样范围外。",
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Backing Patch Under a Torn Denim Knee",
+        "target_buyer": "服装维修店编辑、缝补课件设计师",
+        "design_reuse_cases": [
+          "牛仔修补服务说明卡",
+          "社区缝补课程示意"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578",
+          "840528727",
+          "565323578",
+          "545990807",
+          "666793193",
+          "290952569"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "单个裤膝中间保留撕裂，切开一侧边缘使读者看清背衬从内层跨过破口及缝线穿过两层的位置",
+        "topic_score": 94,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧靛蓝平缝和未包边与包边样布都处理成衣接缝；本案只表现破口背面的修补层，具体动作以补片与织物交叠解释。Adobe 666793193 和 290952569 只显露破损表面，Adobe 565323578 是单独补片",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/piece-of-torn-denim-on-a-white-background-denim-texture/666793193"
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Zipper Slider Seating on Denim",
+        "target_buyer": "改衣店内容编辑、服装初学者教材作者",
+        "design_reuse_cases": [
+          "维修价目册图解",
+          "拉链小课堂图示"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "聚焦滑块重新接合两列齿的接触剖面",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核实对应拉链类型及接合顺序，防止准确性问题",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Turned Denim Hem Length Guide",
+        "target_buyer": "改衣店、服饰版型作者",
+        "design_reuse_cases": [
+          "改裤长服务卡",
+          "成衣试穿说明"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "用开口裤脚和翻折量呈现改短前的标记位置",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "已有平缝和胸围测量，需证明改短步骤的具体买家用例及独立轮廓",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Reinforced Pocket Corner Stress Map",
+        "target_buyer": "制衣教案编辑、工装售后团队",
+        "design_reuse_cases": [
+          "口袋加固示意",
+          "工装质检内训页"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "从口袋轮廓图转为近景角点受力和套结针脚的相对方向",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "对照 Adobe 545990807 已有基本袋形；补查套结示例与买家使用情景",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/denim-pocket-patch-outline-element-for-uniform-or-casual-style-clothes-dresses-and-shirts-line-illustration-on-white-background/545990807"
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Needle Through a Loose Button Shank",
+        "target_buyer": "服饰品牌保养编辑、社区手工讲师",
+        "design_reuse_cases": [
+          "随包装纽扣保养卡",
+          "缝补课件"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "特写针线绕过活动纽扣柄的关系",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需明确常见可由消费者处理的纽扣类型及真实示意用途",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Denim Wash Swatch Tiles",
+        "target_buyer": "布料样本册设计师、面辅料买家",
+        "design_reuse_cases": [
+          "染色样布目录",
+          "工装面料提案"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "把全幅单色纹理剪成三块按深浅排列",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "弱改动；Adobe 981866254 已有牛仔材质，历史样布排版和织纹主题已有覆盖",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/jeans-texture-denim-jeans-background-abstract-background-black-jeans-denim-texture-background-illustration-design/981866254"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Classic Jeans Front and Back Blueprint",
+        "target_buyer": "服装版型课程编辑、品牌商品设计师",
+        "design_reuse_cases": [
+          "服装款式讲义",
+          "商品规格卡"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "改用浅底和大线条绘制正反面",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 7,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "与 Adobe 175249134 的基本款式草图可能为同一买家任务，颜色和线式变化不足",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/garment-sketch-denim-jeans/175249134"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "theme": "Loose Denim Repair Tools Sticker Set",
+        "target_buyer": "针线包营销编辑、手账设计师",
+        "design_reuse_cases": [
+          "随包手工贴片",
+          "在线修补教程图层"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "让各工具独立置入可替换组件",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "单独叠加用法依赖真透明；Adobe 180822603 展示相近的牛仔散件陈列逻辑",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/watercolor-hand-painted-fashion-denim-isolated-elements-collection/180822603"
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Tracing an AI Answer Back to Its Source",
+        "target_buyer": "企业 AI 培训团队、文档产品编辑",
+        "design_reuse_cases": [
+          "AI 素养培训页",
+          "产品帮助中心文章引图"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "一个实体答复卡与原始长页上唯一一条来源通过精准的折带相接，视觉重点落在来源段落",
+        "topic_score": 94,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 One Document Ribbon Connecting Two Devices 表示同一文件在两设备延续；本案不画设备，用答复卡和一段原文组成归因关系。旧 Editorial Document Redaction Concept 聚焦遮蔽信息；本案聚焦定位。Adobe 705335949 画校对者、放大镜和三组并排场景，本案保持一处原文落点",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-proofreading-and-copywriting-spell-check/705335949",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Two Conflicting Citations in a Draft",
+        "target_buyer": "编辑团队与 AI 培训作者",
+        "design_reuse_cases": [
+          "案例练习页",
+          "编辑指引封面"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "一条草稿分叉到结论相反的两处原文",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 9,
+          "构图可用性": 12,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "语义全靠文案，空白绘制无法独立显明互相冲突；与同轮 C09 重叠",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ]
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Review Bracket Stops Before Publication",
+        "target_buyer": "市场内容团队、出版运营设计师",
+        "design_reuse_cases": [
+          "编审流程介绍",
+          "员工入职手册插图"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "待查看的草稿经过桌面实体分隔挡片停在公开侧之前",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查证较普遍的发布确认采用场景及标志可读性",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ]
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Draft with Missing Source Slot",
+        "target_buyer": "AI 素养教师、软件教程编辑",
+        "design_reuse_cases": [
+          "虚构引用课程",
+          "QA 帮助中心文章"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "让引用的纸夹扣向一个空位，以可见缺口表示引用待补",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C09 都使用实体文档对读；单张无语义画面可能被理解成单纯文件缺页",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ]
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Language Version Verification Desk",
+        "target_buyer": "翻译团队培训者、跨境产品文档编辑",
+        "design_reuse_cases": [
+          "辅助翻译质检说明",
+          "本地化流程页"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "以两张不同字块节奏的无字稿对应一条被标出的位置",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "缺单一语言对应段的视觉近邻核查，与 C09 的追溯对读接近",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ]
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Glowing Brain Circuit Abstract",
+        "target_buyer": "科技产品市场设计师、活动宣传设计师",
+        "design_reuse_cases": [
+          "AI 讲座横幅",
+          "技术白皮书封面"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "以柔光改绘神经网络和人头侧影",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "与 Adobe 432800999 的发光侧脸和靠神经连接表达 AI 的路径近似，改光无实质差异",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/big-data-and-artificial-intelligence-concept-machine-learning-and-cyber-mind-domination-concept-in-form-of-women-face-on-dark-blue-technology-background-3d-illustration/432800999"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "File Sync Between Paired Devices",
+        "target_buyer": "产品说明编辑、内部办公培训师",
+        "design_reuse_cases": [
+          "协作软件说明",
+          "跨设备培训"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "把共享文件从屏幕横移到平板",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "直接接近历史 One Document Ribbon Connecting Two Devices，仍为屏幕之间的同一文件桥接",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "theme": "Floating Document Compliance Badge",
+        "target_buyer": "流程培训设计师、合规产品编辑",
+        "design_reuse_cases": [
+          "合规课件章节",
+          "企业流程落地页"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "将悬浮文件加圆章和点阵",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 4,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "接近 Adobe 575890502 全息文件和数字合规徽章思路，采用可见徽章缺乏独立使用任务",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/document-management-system-hologram-with-files-and-folders/575890502"
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Calendar Blocks Squeezing a Pencil",
+        "target_buyer": "内部沟通团队、工作效率出版编辑",
+        "design_reuse_cases": [
+          "员工通讯会议审计插图",
+          "深度工作文章页眉"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389",
+          "666440001",
+          "358797751",
+          "129110228",
+          "396686596",
+          "178974370"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "把排满的预约换成有厚度的日历方块，彼此挤压留出一条恰好卡住铅笔的窄时段",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 17,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "办公概念图常用人或动物表现压力；本案以独立日历纸面和铅笔形成无人物的单一笑点。Adobe 178974370 也以会议过载为题，画面依赖人、桌和印字；本案回避这些布局。历史 Unnumbered Die Cut Advent Calendar Tabs on Oat Board 聚焦节日纸窗，亦避开章节标记波形和成套功能图标",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/business-cartoon-showing-five-bored-business-people-and-the-message-death-by-meeting/178974370",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W47_r01.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "A Meeting Chair With Too Many Hats",
+        "target_buyer": "团队主管、培训插画编辑",
+        "design_reuse_cases": [
+          "角色职责内训",
+          "人力资源通讯"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "把不同职责表现成同一把空椅上挂着的不同工帽",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "隐喻容易被解读成职业招聘合集，需核实角色冲突的使用场景和视觉对照",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ]
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "One More Meeting Inside a Meeting",
+        "target_buyer": "团队教练、企业通讯设计师",
+        "design_reuse_cases": [
+          "会议规则提醒",
+          "工作流程专栏"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "用一张会议桌内嵌比例缩小的同一张会议桌表达递归",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C17 同属会议过载主题，且无文字时关于追加会议的语义可能不清楚",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ]
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Mute Button Behind a Sliding Notebook",
+        "target_buyer": "内部培训编辑、远程团队沟通负责人",
+        "design_reuse_cases": [
+          "视频会议礼仪稿",
+          "新成员手册"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "表现食指将纸本移向一个被挡住的实体按键",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需验证遮挡关系能读成静音而非普通按键，避免依赖特定软件图标",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ]
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Overflowing Notification Sieve",
+        "target_buyer": "数字习惯课件作者、HR 通讯编辑",
+        "design_reuse_cases": [
+          "通知管理宣传页",
+          "团队专注习惯内刊"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "以日历台面多孔滤板拦下实体的提醒铃片",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需预算视觉复杂度及通知筛选的实际使用证据；与 C17 抽象挤压机制不合并，先暂停",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ]
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Teleworking Rabbit at a Desk",
+        "target_buyer": "通讯编辑、远程办公课程设计师",
+        "design_reuse_cases": [
+          "居家办公内刊配图",
+          "培训封面"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "换成灰兔并把水杯放到左侧",
+        "topic_score": 68,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 13,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 403877268 已有兔子在家办公的主题和场面，换色和移杯不计",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/funny-rabbit-working-in-his-home-office-during-pandemic-distance-work-hand-drawn-illustration/403877268"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Parent Working While Family Interrupts",
+        "target_buyer": "人事沟通设计师、居家办公专栏",
+        "design_reuse_cases": [
+          "弹性办公专栏",
+          "团队福利通讯"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "将远程会议家庭干扰从右侧改移上侧",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "题材与 Adobe 414083853 的工作家庭平衡近似，主体安排变化较轻",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/remote-work-life-balance-work-at-home-with-family-members/414083853"
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "theme": "Transparent Office Reaction Sticker Set",
+        "target_buyer": "企业视频包装员、团队社群编辑",
+        "design_reuse_cases": [
+          "通讯表情层",
+          "竖屏会议视频贴图"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "将情绪表现为独立可叠加的自制办公动作",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "叠放用途要求真实透明交付；与当前栅格生产契约不兼容",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ]
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Tissue Paper Pinch Opening Into a Gift Bag",
+        "target_buyer": "包装零售编辑、活动手工讲师",
+        "design_reuse_cases": [
+          "礼品袋使用说明",
+          "节日包装课程插图"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "纸巾通过单点捏合，倒三角纸束在开口中展开，说明小物遮盖的方式",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 2,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "本季提前量 26 天；仍需排除与历史 Blank Vermilion Gift Sack Gusset 的同类容器画面并核查专用用途",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Pleated Paper Closure for a Cylinder Gift",
+        "target_buyer": "独立包装店和工艺课程编辑",
+        "design_reuse_cases": [
+          "包装店活动手册",
+          "节日包装博客图"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "让包装纸沿圆周放射折集，局部剖开末端以显示纸层叠压",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 2,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "包装指南支持大类，但需查专门褶折版本与历史纸扇、礼盒折缝的相似性；本季提前量短",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Soft Gift Wrapped With a Reusable Cloth Knot",
+        "target_buyer": "礼品包装教案编辑、家居零售设计师",
+        "design_reuse_cases": [
+          "低耗材包装教学",
+          "圣诞礼物博客横幅"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "在软礼物中间展示布结拉力令两端布角折回的状态",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 2,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需确认选择的系结方法和最终轮廓，并核对历史丝带结；本季提前量短",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Three Wrapping Stations as a Foldout Map",
+        "target_buyer": "活动执行设计师、节日公益礼物团队",
+        "design_reuse_cases": [
+          "志愿者站点手册",
+          "包装课堂总览"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "用展开纸传送带链接准备、包裹与标签三个操作区",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 2,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要非单一品牌的工作站实例；图可能与已有节日仓配工作室混淆",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Box Corner Fold with Exposed Paper Overlap",
+        "target_buyer": "零售包装辅导编辑、手作课程讲师",
+        "design_reuse_cases": [
+          "盒装礼物说明",
+          "包装纸商品示意"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "以一处双三角插折显示纸角覆盖方向",
+        "topic_score": 75,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 5,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 2,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Tucked Gift Wrap Seam with Twin Diagonal Folds 已覆盖同一纸盒折缝与近景形态",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261120_r090514.json"
+        ]
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Red Ribbon on a White Christmas Gift Box",
+        "target_buyer": "贺卡设计师、零售活动编辑",
+        "design_reuse_cases": [
+          "贺卡封面",
+          "礼物促销横幅"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "换俯视角和不同白红比例",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 2,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "与 Adobe 630316805 的白盒红结直接相似，旧 Small Wrapped Gift Box with Plain Satin Ribbon and Daisy 也是成品礼盒静物",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/blank-white-gift-box-open-or-top-view-of-white-present-box-tied-with-red-ribbon-bow-isolated-on-dark-red-background-with-shadow-minimal-conceptual-3d-rendering/630316805",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_2026W48_nonchristmas_lifestyle_r04.json"
+        ]
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Repeating Wrapped Christmas Presents",
+        "target_buyer": "包装纸品牌设计师、圣诞文具编辑",
+        "design_reuse_cases": [
+          "礼品包装纸",
+          "文具封套"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "把礼盒、星星和丝带再排成疏密节奏",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 2,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "已见 Adobe 657733271 礼盒组件且历史 Seamless Hand-Painted Gift Box, Paper Star, and Streamer Dot Wrap Pattern 相近",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/hand-drawn-christmas-present-birthday-gift-vector-illustration-collection-set-simple-drawing-modern-design-elements-decorative-pattern-wrapping-paper-and-ribbon-bow-presents-bright-colourful-icons/657733271",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035256.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Christmas illustrations",
+        "base_topic": "节日礼物、包装教程和零售促销插画",
+        "theme": "Blank Gift Tags as Separate Overlays",
+        "target_buyer": "零售促销设计员、节日手账设计师",
+        "design_reuse_cases": [
+          "视频角标",
+          "包装报价单贴片"
+        ],
+        "reference_asset_ids": [
+          "630316805",
+          "657733271",
+          "1026783514",
+          "678738813"
+        ],
+        "observed_useful_features": "礼盒剪影认知直接；单体或装饰纹样可进贺卡与包装。",
+        "observed_similarity_risk": "缎带礼盒、装饰套装、节日图案和挂签已经有样本与历史作品。",
+        "distinctiveness": "改成长短不同可独立使用的挂签",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 5,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 2,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "已有 Two Blank Holiday Gift Tags with Natural Twine Loops；真实透明叠放超出当前规格",
+        "demand_context_sources": [
+          "https://ideas.hallmark.com/articles/christmas-ideas/how-to-wrap-christmas-presents/",
+          "https://www.coles.com.au/recipes-inspiration/home-ideas/how-to-wrap-christmas-presents",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W47_r03.json"
+        ]
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 3,
+      "WATCHLIST": 16,
+      "EXCLUDED": 13
+    },
+    "next_round": "优先轮换可持续、图标、教育、食物。用宽词分别检索衣物养护之外的日常修复、通用操作图形、说明图与家常菜；另验证农历新年食品或贺礼的副版式，先和近期开出的红包、灯笼、团圆菜构图去重。2027 年农历新年为 2 月 6 日。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Backing Patch Under a Torn Denim Knee",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "indigo, muted slate, warm ivory, pale flax",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal 4K editorial illustration for a denim repair service card and a community sewing class handout. Show one section of an unbranded jeans knee with a short vertical tear, positioned on the left half of the canvas. Draw a precise small sectional notch at one side of the tear so the viewer can see a rounded denim backing patch lying flush underneath the original fabric and extending beyond the opening. Show a few small in and out stitches physically passing through both layers next to the damaged edges. Leave one short frayed section open to reveal how the backing supports the gap. Use believable diagonal twill, thin cotton yarn and calm diffuse side lighting, rendered with crisp coloured pencil and soft gouache shadows. Reserve the right third as an even ivory field for annotation. Deliver one opaque 16:9 image with clean margins, without lettering or garment branding.",
+      "negative_prompt": "decorative pocket, outer iron on badge, exposed zipper, multiple samples, acid wash mosaic, floating thread, impossible stitching, labels, trademark rivets, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔服款式、材质与维修插画",
+        "target_buyer": "服装维修店编辑、缝补课件设计师",
+        "design_reuse_cases": [
+          "牛仔修补服务说明卡",
+          "社区缝补课程示意"
+        ],
+        "reference_asset_ids": [
+          "180822603",
+          "981866254",
+          "565323578",
+          "840528727",
+          "565323578",
+          "545990807",
+          "666793193",
+          "290952569"
+        ],
+        "observed_useful_features": "散件保留衣型可识别轮廓，斜纹或毛边增加材质可信度。",
+        "observed_similarity_risk": "完整服装散件、贴章、噪声织纹和旧成衣接缝容易趋同。",
+        "distinctiveness": "单个裤膝中间保留撕裂，切开一侧边缘使读者看清背衬从内层跨过破口及缝线穿过两层的位置",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "旧靛蓝平缝和未包边与包边样布都处理成衣接缝；本案只表现破口背面的修补层，具体动作以补片与织物交叠解释。Adobe 666793193 和 290952569 只显露破损表面，Adobe 565323578 是单独补片",
+        "demand_context_sources": [
+          "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+          "https://downloads.ctfassets.net/7er3lxiqbzqz/5xqsHNR6zd65swR6kCdfkX/3393f173052d1910ec5a1e4bfe8b94c4/NJCO_Repair_Manual-2023.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/piece-of-torn-denim-on-a-white-background-denim-texture/666793193",
+        "demand_evidence": "iFixit 用步骤照片讲解背面补片和贯穿缝合，服装品牌修补手册也明确采用内侧背衬。维修服务与教学需要解释层序。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/watercolor-hand-painted-fashion-denim-isolated-elements-collection/180822603",
+          "https://stock.adobe.com/my/images/jeans-texture-denim-jeans-background-abstract-background-black-jeans-denim-texture-background-illustration-design/981866254",
+          "https://stock.adobe.com/my/images/photo-realistic-torn-rectangular-denim-patch/565323578",
+          "https://stock.adobe.com/my/images/colorful-embroidered-star-patch-intricately-designed-with-vibrant-hues-perfect-for-accessories-clothing-or-decoration/840528727",
+          "https://stock.adobe.com/my/images/photo-realistic-torn-rectangular-denim-patch/565323578",
+          "https://stock.adobe.com/my/images/denim-pocket-patch-outline-element-for-uniform-or-casual-style-clothes-dresses-and-shirts-line-illustration-on-white-background/545990807",
+          "https://stock.adobe.com/my/images/piece-of-torn-denim-on-a-white-background-denim-texture/666793193",
+          "https://stock.adobe.com/my/images/denim-background-with-holes-and-place-for-text-blue-worn-ripped-jeans/290952569"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W47_r02.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 147,
+        "production_visual_checks_and_scoring": "用肉眼分清裤面、背衬、穿过两层的针脚。缝线落点不得跨在空气中，斜纹方向需随布面透视连续。教程和售后复用明确得24分；双来源可确认手工任务得18分；4K暂评9分，因布纹和针脚仍需生成后检查。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Tracing an AI Answer Back to Its Source",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm off white, muted teal, pale saffron, charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Make one wide 4K editorial illustration for an AI literacy course and a software help article about verifying a generated answer. On the left place a small off white card with two short abstract line marks suggesting a concise answer. Stand a single longer source sheet behind and slightly to its right, with widely spaced groups of neutral strokes instead of words. Create a narrow folded paper guide that leaves a small notch in the answer card and touches exactly one highlighted line in the source sheet. The ends must visibly meet their targets, so tracing the path is effortless. Keep the remaining source lines quieter than the selected line. Build the diagram like a simple tactile exhibit using matte paper, restrained teal and warm saffron, and soft overhead shadows. Leave the rightmost third open for editorial copy. Deliver an opaque 16:9 image with crisp silhouettes and no interface branding.",
+      "negative_prompt": "robot, brain, chip, folder stack, computer, phone, mirrored pages, cross device syncing, branching connectors, redaction bars, unreadable letter soup, software interface, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 概念与办公文档插画",
+        "target_buyer": "企业 AI 培训团队、文档产品编辑",
+        "design_reuse_cases": [
+          "AI 素养培训页",
+          "产品帮助中心文章引图"
+        ],
+        "reference_asset_ids": [
+          "432800999",
+          "909149454",
+          "575890502",
+          "422619891",
+          "705335949"
+        ],
+        "observed_useful_features": "轮廓和清楚的空场有利于一眼识别；等距审阅图可表现动作。",
+        "observed_similarity_risk": "发光脑脸、芯片与多图标网络在样本中常见；旧跨设备纸带需避开。",
+        "distinctiveness": "一个实体答复卡与原始长页上唯一一条来源通过精准的折带相接，视觉重点落在来源段落",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "旧 One Document Ribbon Connecting Two Devices 表示同一文件在两设备延续；本案不画设备，用答复卡和一段原文组成归因关系。旧 Editorial Document Redaction Concept 聚焦遮蔽信息；本案聚焦定位。Adobe 705335949 画校对者、放大镜和三组并排场景，本案保持一处原文落点",
+        "demand_context_sources": [
+          "https://helpx.adobe.com/acrobat/desktop/explore-pdf-spaces/view-citations.html",
+          "https://helpx.adobe.com/uk/knowledge-base/web/user-guide-getting-started/ai-assistant-and-insights/chat-citations.html",
+          "https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/get-started/ai/ai-assistant"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-proofreading-and-copywriting-spell-check/705335949",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "Adobe 的产品帮助展示从生成回答跳回带高亮的原始段落，其培训文档列举人力、销售、采购等应用。支持多团队的核对任务。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/big-data-and-artificial-intelligence-concept-machine-learning-and-cyber-mind-domination-concept-in-form-of-women-face-on-dark-blue-technology-background-3d-illustration/432800999",
+          "https://stock.adobe.com/my/images/a-3d-rendering-of-an-ai-chip-with-blue-circuit-connections-on-a-white-background-symbolizing-artificial-intelligence-and-technology/909149454",
+          "https://stock.adobe.com/my/images/document-management-system-hologram-with-files-and-folders/575890502",
+          "https://stock.adobe.com/my/images/file-icon-in-business-abstract-background/422619891",
+          "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-proofreading-and-copywriting-spell-check/705335949"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 148,
+        "production_visual_checks_and_scoring": "同一折带两端连续，终点只覆盖一行来源。答复卡与原文页尺度不同，画面不出现软件界面和可辨文字符号。跨团队可验证用途得19分，4K 线条清晰度暂评9分，注意折带与高亮条扣合。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Calendar Blocks Squeezing a Pencil",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "paper ivory, muted apricot, dusty blue, graphite",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a wide 4K editorial cartoon for an employee newsletter about meeting overload and a productivity article about protecting focus time. Show an oversized weekly paper planner from a shallow overhead angle, with a sparse grid of equally spaced cells placed in the left two thirds. Fill a few neighbouring cells with chunky matte blocks that stand above the paper and remain aligned to the grid. Two blocks crowd one very narrow empty opening between them, where a simple yellow pencil is caught sideways and bows a little under the pressure. Keep the pencil fully visible so the small visual joke reads immediately. Leave the right third quiet and warm white for a headline. Use clean gouache shapes, crisp contact shadows and soft midday light, with a dry office stationery texture and a calm colour palette. Deliver one opaque 16:9 composition, with no lettering, numbers, or branded interface elements.",
+      "negative_prompt": "people, animals, generic desktop stock photo, digital calendar interface, recognizable game blocks, puzzle pieces, heavy shadows, speech bubbles, words, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Humor",
+        "base_topic": "日常办公幽默和会议压力漫画",
+        "target_buyer": "内部沟通团队、工作效率出版编辑",
+        "design_reuse_cases": [
+          "员工通讯会议审计插图",
+          "深度工作文章页眉"
+        ],
+        "reference_asset_ids": [
+          "414083853",
+          "244085339",
+          "384170389",
+          "666440001",
+          "358797751",
+          "129110228",
+          "396686596",
+          "178974370"
+        ],
+        "observed_useful_features": "偏侧布置能留给通讯标题，集中角色或动作能让笑点快速显现。",
+        "observed_similarity_risk": "对白、角色并列和通用会议插画的同质化风险；用状态变化解释压力。",
+        "distinctiveness": "把排满的预约换成有厚度的日历方块，彼此挤压留出一条恰好卡住铅笔的窄时段",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 17,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "办公概念图常用人或动物表现压力；本案以独立日历纸面和铅笔形成无人物的单一笑点。Adobe 178974370 也以会议过载为题，画面依赖人、桌和印字；本案回避这些布局。历史 Unnumbered Die Cut Advent Calendar Tabs on Oat Board 聚焦节日纸窗，亦避开章节标记波形和成套功能图标",
+        "demand_context_sources": [
+          "https://www.atlassian.com/blog/teamwork/replace-meetings-asynchronous-collaboration",
+          "https://www.adobe.com/express/templates/newsletter/employee"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/business-cartoon-showing-five-bored-business-people-and-the-message-death-by-meeting/178974370",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W47_r01.json"
+        ],
+        "demand_evidence": "Atlassian 的职场调研及文章提供会议挤压专注工作这一真实编辑主题；Adobe Express 的员工通讯模板验证具体分发版式。两者提供议题与版式证据，未测量对该笑点的需求。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/remote-work-life-balance-work-at-home-with-family-members/414083853",
+          "https://stock.adobe.com/my/images/dog-tells-cat-not-to-be-cat/244085339",
+          "https://stock.adobe.com/my/images/brown-bag-meeting-or-session-fun-illustration/384170389",
+          "https://stock.adobe.com/my/images/continuous-one-line-drawing-young-professionals-are-discussing-team-projects-on-the-table/666440001",
+          "https://stock.adobe.com/my/images/business-team-working-together-brainstorming-discussing-ideas-for-project-people-meeting-at-desk-in-office-illustration-for-co-working-teamwork-workspace-concept/358797751",
+          "https://stock.adobe.com/my/images/businessman-explaining-idea-at-meeting-in-office/129110228",
+          "https://stock.adobe.com/my/images/business-people-having-casual-discussion-during-meeting-business-meeting-concept-3d-rendering-cartoon-characters/396686596",
+          "https://stock.adobe.com/my/images/business-cartoon-showing-five-bored-business-people-and-the-message-death-by-meeting/178974370"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W47_r01.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 147,
+        "production_visual_checks_and_scoring": "两块同色预约方块物理挤压一支铅笔，纸上其余格线要连续，勿出现品牌日历 UI。真实办公议题和版式可核实，特定笑点暂无购买数据，需求17分；不依赖表情或文字，差异化10分。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    }
+  ]
+}
