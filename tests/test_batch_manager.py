@@ -1098,10 +1098,18 @@ class ManagerTests(unittest.TestCase):
 
     def test_dreamstime_resumes_csv_without_reupload_and_leaves_adobe_available(self):
         from contextlib import nullcontext
+        from google.genai.errors import ServerError
         from stock_pipeline.managed_dreamstime import uploaded_assets
 
         self.write("one.json", self.production("One"))
-        self.metadata = Mock(side_effect=self.metadata)
+        generate_metadata = self.metadata
+
+        def metadata(**kwargs):
+            if kwargs["model"] == "gemini-4-hydrogen":
+                raise ServerError(503, {"error": {"status": "UNAVAILABLE", "message": "High demand"}})
+            return generate_metadata(**kwargs)
+
+        self.metadata = Mock(side_effect=metadata)
         history, transfers = {}, []
         ftp = Mock()
         ftp.nlst.return_value = []
@@ -1127,8 +1135,15 @@ class ManagerTests(unittest.TestCase):
             patch(f"{module}.export_jpeg", side_effect=lambda _source, target: target.write_bytes(b"jpeg")),
             patch(f"{module}._check_history", side_effect=check_history),
         ):
-            first = self.run_batch(upload_platform="dreamstime")
+            first = self.run_batch(upload_platform="dreamstime", metadata_model="gemini-4-hydrogen")
             self.assertEqual(first["status"], "UPLOAD_INCOMPLETE", first)
+            self.assertEqual(
+                [event["phase"] for event in self.events
+                 if (event.get("phase") or "").startswith("Dreamstime metadata prompt 1/1")],
+                ["Dreamstime metadata prompt 1/1 · gemini-4-hydrogen",
+                 "Dreamstime metadata prompt 1/1 · gemini-3.8-flash",
+                 "Dreamstime metadata prompt 1/1 · gemini-3.8-flash completed"],
+            )
             self.assertEqual(len(transfers), 2)
             jpeg, saved_csv = transfers
             history[saved_csv] = "Processed as csv"
@@ -1137,7 +1152,7 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(second["uploaded"], 1)
             self.assertEqual(transfers, [jpeg, saved_csv])
             self.assertEqual(len(self.calls), 1)
-            self.metadata.assert_called_once()
+            self.assertEqual(self.metadata.call_count, 2)
             kwargs = self.metadata.call_args.kwargs
             self.assertEqual(kwargs["platform"], "Dreamstime")
             self.assertIn("subject_category_codes", kwargs["system_prompt"])

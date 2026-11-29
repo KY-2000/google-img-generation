@@ -411,9 +411,11 @@ class StockPipeline:
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
                 self.registry.update_asset(asset_id, metadata_model=model)
-                label = "Dreamstime metadata" if dreamstime else "metadata"
-                self._emit_progress(asset_id, f"{label} prompt 1/1 started model={model} provider={provider}",
-                                    stage="metadata")
+                if dreamstime:
+                    message = f"Dreamstime metadata prompt 1/1 · {model} started provider={provider}"
+                else:
+                    message = f"metadata prompt 1/1 started model={model} provider={provider}"
+                self._emit_progress(asset_id, message, stage="metadata")
                 metadata_kwargs = dict(
                     client=self._get_metadata_client(provider), provider=provider,
                     image_path=Path(current["image_path"]), theme=current["theme"],
@@ -487,7 +489,9 @@ class StockPipeline:
                     filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
                     (asset_dir / filename).write_bytes(raw.encode("utf-8"))
                     logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
-                    self._emit_progress(asset_id, "metadata prompt 1/1 completed")
+                    completed = (f"Dreamstime metadata prompt 1/1 · {model} completed" if dreamstime
+                                 else "metadata prompt 1/1 completed")
+                    self._emit_progress(asset_id, completed)
                 started = time.perf_counter()
                 self._emit_progress(asset_id, "metadata validation started", stage="metadata_check")
                 try:
