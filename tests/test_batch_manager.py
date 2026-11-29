@@ -214,17 +214,20 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["metadata_model"], "gemini-3.8-flash")
 
-    def test_hydrogen_metadata_uses_developer_key_and_a_separate_client(self):
+    def test_hydrogen_metadata_uses_the_vertex_client(self):
         self.write("metadata.json", self.production("Metadata"))
-        (self.root / ".env").write_text("GEMINI_API_KEY=offline-test-key\n", encoding="utf-8")
+        (self.root / ".env").write_text(
+            "GOOGLE_AUTH_MODE=adc\nGOOGLE_CLOUD_PROJECT=offline-test-project\nGOOGLE_CLOUD_LOCATION=global\n",
+            encoding="utf-8",
+        )
         self.pipeline = lambda **kwargs: StockPipeline(**kwargs, image_generate_bytes=self.generate, max_attempts=1)
         client = Mock()
         client.models.generate_content.return_value = SimpleNamespace(text=json.dumps(sample_model_metadata()))
         with patch("google.genai.Client", return_value=client) as build_client:
             report = self.run_batch(metadata_model="gemini-4-hydrogen")
         self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(report["metadata_provider"], "gemini-developer")
-        build_client.assert_called_once_with(vertexai=False, api_key="offline-test-key")
+        self.assertEqual(report["metadata_provider"], "vertex")
+        build_client.assert_called_once_with(vertexai=True, project="offline-test-project", location="global")
         request = client.models.generate_content.call_args.kwargs
         self.assertEqual(request["model"], "gemini-4-hydrogen")
         self.assertEqual(request["contents"][0].inline_data.mime_type, "image/png")
@@ -236,12 +239,11 @@ class ManagerTests(unittest.TestCase):
         from google.genai.errors import ServerError
 
         self.write("metadata.json", self.production("Metadata", two=True))
-        (self.root / ".env").write_text("GEMINI_API_KEY=offline-test-key\n", encoding="utf-8")
         attempts = []
 
         def metadata(**kwargs):
             attempts.append((kwargs["provider"], kwargs["model"]))
-            if kwargs["provider"] == "gemini-developer":
+            if kwargs["model"] == "gemini-4-hydrogen":
                 raise ServerError(503, {"error": {"status": "UNAVAILABLE", "message": "High demand"}})
             kwargs["usage_callback"]({"prompt_tokens": 1, "output_tokens": 2})
             return json.dumps(sample_model_metadata())
@@ -250,7 +252,7 @@ class ManagerTests(unittest.TestCase):
         report = self.run_batch(metadata_model="gemini-4-hydrogen")
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(attempts, [
-            ("gemini-developer", "gemini-4-hydrogen"),
+            ("vertex", "gemini-4-hydrogen"),
             ("vertex", "gemini-3.8-flash"), ("vertex", "gemini-3.8-flash"),
         ])
         self.assertEqual(len(self.calls), 2)
@@ -424,13 +426,12 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(command.call_count, 2)
         self.assertIn("gflow paused for the rest of this run", messages[-1])
 
-    def test_hydrogen_without_developer_key_stops_before_generation(self):
+    def test_hydrogen_without_developer_key_can_run(self):
         self.write("metadata.json", self.production("Metadata"))
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
             report = self.run_batch(metadata_model="gemini-4-hydrogen")
-        self.assertEqual(report["status"], "FAILED")
-        self.assertIn("GEMINI_API_KEY is missing", report["last_error"])
-        self.assertEqual(self.calls, [])
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(report["metadata_provider"], "vertex")
 
     def test_sampling_and_generation_limit_across_queues_then_resume(self):
         self.write("a.json", self.production("First", two=True))
@@ -559,7 +560,6 @@ class ManagerTests(unittest.TestCase):
                     local_waiting.set()
 
             with (patch("stock_pipeline.manager_lanes.local_command", return_value=(self.root / "sd-cli.exe", ["sd-cli"])),
-                  patch("main.get_gemini_developer_api_key", return_value="mock-key"),
                   patch("stock_pipeline.manager_lanes.run_sd_cli", side_effect=cli)):
                 return run_lanes(self.root, COMMIT, TIME, directory, discover(self.root, TIME), route="both",
                                  emit=emit, should_stop=lambda: False, stop_file=None,
@@ -570,11 +570,13 @@ class ManagerTests(unittest.TestCase):
         first = run()
         self.assertEqual(first["status"], "COMPLETE", first)
         self.assertEqual(len(calls), 1)
-        self.assertEqual(metadata_calls, [("gemini-developer", "gemini-4-hydrogen"), ("vertex", "gemini-3.8-flash")])
-        self.assertEqual({(row["operation"], row["provider"]): row["calls"] for row in first["model_calls"]}, {
-            ("image_generation", "vertex"): 1, ("image_generation", "local"): 1,
-            ("metadata_generation", "gemini-developer"): 2, ("metadata_generation", "vertex"): 1,
+        self.assertEqual(metadata_calls, [("vertex", "gemini-4-hydrogen"), ("vertex", "gemini-3.8-flash")])
+        counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in first["model_calls"]}
+        self.assertEqual({key[1:]: value for key, value in counts.items() if key[0] == "metadata_generation"}, {
+            ("vertex", "gemini-4-hydrogen"): 2, ("vertex", "gemini-3.8-flash"): 1,
         })
+        self.assertEqual({key[1]: value for key, value in counts.items() if key[0] == "image_generation"},
+                         {"vertex": 1, "local": 1})
         self.assertEqual(endpoints["cloud"], ("http://127.0.0.1:9222", None))
         self.assertEqual(endpoints["local"], endpoints["cloud"])
         ids = [item["asset_id"] for batch in self.uploads for item in batch["items"]]
@@ -687,19 +689,18 @@ class ManagerTests(unittest.TestCase):
         queue = self.production("Parallel", two=True)
         queue["assets"].append(dict(queue["assets"][0], theme="Third"))
         self.write("parallel.json", queue)
-        (self.root / ".env").write_text("GEMINI_API_KEY=offline-test-key\n", encoding="utf-8")
         attempts = []
 
         def metadata(**kwargs):
             attempts.append((kwargs["theme"], kwargs["provider"], kwargs["model"]))
-            if kwargs["provider"] == "gemini-developer":
+            if kwargs["model"] == "gemini-4-hydrogen":
                 raise ServerError(503, {"error": {"status": "UNAVAILABLE", "message": "High demand"}})
             return json.dumps(sample_model_metadata())
 
         self.metadata = metadata
         report = self.run_batch(max_workers=2, metadata_model="gemini-4-hydrogen")
         self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertTrue(any(provider == "gemini-developer" for _, provider, _ in attempts))
+        self.assertTrue(any((provider, model) == ("vertex", "gemini-4-hydrogen") for _, provider, model in attempts))
         self.assertEqual([(provider, model) for theme, provider, model in attempts if theme == "Third"],
                          [("vertex", "gemini-3.8-flash")])
 

@@ -484,7 +484,6 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     metadata_provider = {
                         NIM_METADATA_PRESET: "nim",
                         NEMOTRON_VL_MODEL: "nim",
-                        "gemini-4-hydrogen": "gemini-developer",
                     }.get(selected_metadata.removeprefix("models/"), "vertex")
                 else:
                     metadata_provider = legacy.get_default_metadata_provider(root)

@@ -472,7 +472,8 @@ class StockPipeline:
                             continue
                         if provider == "nim" and model == NEMOTRON_VL_MODEL and code == 429:
                             reason = "NVIDIA NIM returned HTTP 429"
-                        elif (provider == "gemini-developer" and model.removeprefix("models/") == "gemini-4-hydrogen"
+                        elif (provider in {"google", "vertex", "gemini-developer"}
+                              and model.removeprefix("models/") == "gemini-4-hydrogen"
                               and code == 503):
                             reason = "Hydrogen returned HTTP 503"
                         else:
