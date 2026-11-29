@@ -520,6 +520,10 @@ class MetadataPromptTests(unittest.TestCase):
                             "Adobe Stock": 8192, "Dreamstime": 4096,
                         }[platform]
                         self.assertEqual(payload["max_tokens"], expected_limit)
+                        expected_timeout = 480 if (platform, model) == (
+                            "Adobe Stock", "mistralai/mistral-large-4-1t-a52b",
+                        ) else 180
+                        self.assertEqual(call.call_args.kwargs["timeout"], expected_timeout)
                         response_format = payload["response_format"]
                         self.assertEqual(response_format["type"], "json_schema")
                         self.assertTrue(response_format["json_schema"]["strict"])

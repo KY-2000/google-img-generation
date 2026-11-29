@@ -10,9 +10,10 @@ from .dreamstime_rejections import MAX_DREAMSTIME_TITLE_LENGTH
 
 
 NEMOTRON_VL_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+MISTRAL_LARGE_4_MODEL = "mistralai/mistral-large-4-1t-a52b"
 NIM_METADATA_PRESET = "nim"
 NIM_METADATA_MODELS = (
-    "mistralai/mistral-large-4-1t-a52b",
+    MISTRAL_LARGE_4_MODEL,
     "stepfun-ai/step-5-preview",
     NEMOTRON_VL_MODEL,
 )
@@ -96,4 +97,6 @@ def generate_metadata_for_asset(
         generator_kwargs["response_progress"] = response_progress
         if platform == "Adobe Stock" and model != NEMOTRON_VL_MODEL:
             generator_kwargs["max_tokens"] = 8192
+            if model == MISTRAL_LARGE_4_MODEL:
+                generator_kwargs["timeout_seconds"] = 480
     return generator(**generator_kwargs)

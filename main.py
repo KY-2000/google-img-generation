@@ -974,6 +974,7 @@ def generate_nim_metadata_text(
     response_schema: dict | None = None,
     response_progress: Callable[[str], None] | None = None,
     max_tokens: int | None = None,
+    timeout_seconds: int | None = None,
 ) -> str:
     if model in NIM_METADATA_MODELS:
         image_data_url = build_nim_metadata_preview(image_path)
@@ -1004,7 +1005,9 @@ def generate_nim_metadata_text(
         },
         method="POST",
     )
-    request_options = {"timeout": 180} if model in NIM_METADATA_MODELS else {}
+    if timeout_seconds is None and model in NIM_METADATA_MODELS:
+        timeout_seconds = 180
+    request_options = {"timeout": timeout_seconds} if timeout_seconds is not None else {}
     with urllib.request.urlopen(request, **request_options) as response:
         response_json = json.loads(response.read().decode("utf-8"))
 
