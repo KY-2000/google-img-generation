@@ -43,7 +43,7 @@ class StockPipeline:
         max_attempts: int = 4, retry_initial_wait: float = 1.0,
         progress: Callable[[str], None] | None = None,
         usage_recorder: Callable[..., Any] | None = None,
-        model_call_recorder: Callable[[str, str, str], None] | None = None,
+        model_call_recorder: Callable[[str, str, str, str], None] | None = None,
         config: dict[str, Any] | None = None,
         redact_error: Callable[[str], str] = str,
         metadata_fallback: Event | None = None,
@@ -117,22 +117,21 @@ class StockPipeline:
                 resolution=resolution,
             )
 
-    def _record_model_call(self, operation: str, provider: str, model: str) -> None:
+    def _record_model_call(self, operation: str, provider: str, model: str, outcome: str) -> None:
         if self.model_call_recorder is not None:
-            self.model_call_recorder(operation, "vertex" if provider == "google" else provider, model)
+            self.model_call_recorder(operation, "vertex" if provider == "google" else provider, model, outcome)
 
     def _with_retries(self, operation: Callable[[], Any], logger: AssetLogger, step: str, *,
-                      on_call: Callable[[], None] | None = None,
+                      on_failure: Callable[[], None],
                       fallback_on_429: bool = False) -> Any:
         import main as legacy
 
         wait_seconds = self.retry_initial_wait
         for attempt in range(1, self.max_attempts + 1):
             try:
-                if on_call is not None:
-                    on_call()
                 return operation()
             except Exception as exc:
+                on_failure()
                 rate_limited = (
                     step == "image_generation" and self.on_image_rate_limit is not None
                     and getattr(exc, "code", None) == 429
@@ -325,7 +324,7 @@ class StockPipeline:
                 asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
                 thinking_level=self.image_thinking_level,
                 progress=lambda message: self._emit_progress(asset_id, message),
-                on_call=lambda operation: self._record_model_call(operation, "gflow", self.image_model),
+                on_result=lambda operation, outcome: self._record_model_call(operation, "gflow", self.image_model, outcome),
             ) if self.gflow is not None else None
             if flow_bytes is not None:
                 self.registry.update_asset(asset_id, image_provider="gflow")
@@ -355,8 +354,10 @@ class StockPipeline:
                         ) if self.usage_recorder is not None else None,
                     ),
                     logger, "image_generation",
-                    on_call=lambda: self._record_model_call("image_generation", self.image_generation_provider, self.image_model),
+                    on_failure=lambda: self._record_model_call(
+                        "image_generation", self.image_generation_provider, self.image_model, "failed"),
                 )
+                self._record_model_call("image_generation", self.image_generation_provider, self.image_model, "succeeded")
             self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
             self.registry.transition(asset_id, "IMAGE_READY")
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
@@ -430,7 +431,7 @@ class StockPipeline:
                     )
                 return self._with_retries(
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
-                    on_call=lambda: self._record_model_call("metadata_generation", provider, model),
+                    on_failure=lambda: self._record_model_call("metadata_generation", provider, model, "failed"),
                     fallback_on_429=(provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL)),
                 )
 
@@ -455,7 +456,8 @@ class StockPipeline:
                     if not dreamstime:
                         prompt += " Reassess all QC flags honestly after revising the metadata."
                 started = time.perf_counter()
-                if cached_raw is not None:
+                used_cache = cached_raw is not None
+                if used_cache:
                     raw, cached_raw = cached_raw, None
                     self._emit_progress(asset_id, "Using saved Dreamstime metadata")
                 else:
@@ -479,7 +481,8 @@ class StockPipeline:
                         self._emit_progress(
                             asset_id, f"{reason}; switching remaining metadata to gemini-3.8-flash (Vertex AI)",
                         )
-                        raw = request_metadata(*FLASH_METADATA_FALLBACK, prompt)
+                        provider, model = FLASH_METADATA_FALLBACK
+                        raw = request_metadata(provider, model, prompt)
                     filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
                     (asset_dir / filename).write_bytes(raw.encode("utf-8"))
                     logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
@@ -503,11 +506,15 @@ class StockPipeline:
                             hard_max_keywords=self.hard_max_keywords,
                         )
                 except (TypeError, ValueError) as exc:
+                    if not used_cache:
+                        self._record_model_call("metadata_generation", provider, model, "failed")
                     validation_error = exc
                     repair_reason = str(exc)
                     logger.event("metadata_validation_failed", error=repair_reason)
                     self._emit_progress(asset_id, f"metadata validation failed: {repair_reason}")
                 else:
+                    if not used_cache:
+                        self._record_model_call("metadata_generation", provider, model, "succeeded")
                     break
             else:
                 self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)

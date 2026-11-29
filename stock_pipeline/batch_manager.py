@@ -77,8 +77,15 @@ def new_run_dir(root: Path) -> Path:
 
 
 def model_call_rows(counts: Counter) -> list[dict]:
-    return [{"operation": operation, "provider": provider, "model": model, "calls": calls}
-            for (operation, provider, model), calls in sorted(counts.items())]
+    rows = {}
+    for (operation, provider, model, outcome), count in sorted(counts.items()):
+        row = rows.setdefault((operation, provider, model), {
+            "operation": operation, "provider": provider, "model": model,
+            "calls": 0, "succeeded": 0, "failed": 0, "cancelled": 0,
+        })
+        row["calls"] += count
+        row[outcome] += count
+    return list(rows.values())
 
 
 def write_report(report: dict, directory: Path) -> None:
@@ -92,7 +99,9 @@ def write_report(report: dict, directory: Path) -> None:
             f"- Activity log: {report.get('log_path', directory / 'activity.log')}",
             *(f"- {key.replace('_', ' ').title()}: {report.get(key, 0)}" for key in COUNTERS),
             "", str(report.get("last_error", "")), "", "## Model calls", "",
-            *(f"- {row['operation']} · {row['provider']} · {row['model']}: {row['calls']}"
+            *(f"- {row['operation']} · {row['provider']} · {row['model']}: {row['calls']} calls, "
+              f"{row['succeeded']} succeeded, {row['failed']} failed"
+              + (f", {row['cancelled']} cancelled" if row.get("cancelled") else "")
               for row in report.get("model_calls", [])),
             "## Queues", "",
             *(f"- {q['source_file']}: {q['queue_status']} "
@@ -301,9 +310,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             report["generation_started"] += 1
             return True
 
-    def record_model_call(operation, provider, model):
+    def record_model_call(operation, provider, model, outcome):
         with generation_lock:
-            model_calls[operation, provider, model] += 1
+            model_calls[operation, provider, model, outcome] += 1
 
     def log(message, phase=None, **fields):
         message = redact(message)

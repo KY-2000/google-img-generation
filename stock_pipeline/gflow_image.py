@@ -39,12 +39,10 @@ class GFlowImages:
         self._retry_at: float | None = None
         self._activity_rejected = False
 
-    def _run(self, stage: str, *args: str, on_call=None) -> str:
+    def _run(self, stage: str, *args: str) -> str:
         if self._executable is None:
             raise RuntimeError("gflow executable was not found")
         try:
-            if on_call is not None:
-                on_call()
             result = subprocess.run(
                 [self._executable, "image", *args], stdin=subprocess.DEVNULL, capture_output=True,
                 encoding="utf-8", errors="replace", timeout=180,
@@ -61,7 +59,7 @@ class GFlowImages:
             raise RuntimeError(message)
         return result.stdout
 
-    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_call=None) -> bytes | None:
+    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_result=None) -> bytes | None:
         # A shared Flow login only supports one CLI operation at a time.
         with self._lock:
             retrying = self._retry_at is not None
@@ -69,6 +67,7 @@ class GFlowImages:
                 if monotonic() < self._retry_at:
                     return None
                 progress("gflow cooldown ended; testing generation and 2K upscale on this image")
+            operation = None
             try:
                 with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
                     progress(f"image source=gflow: generating with {self.model}")
@@ -76,22 +75,25 @@ class GFlowImages:
                     if thinking_level:
                         level = thinking_level.lower()
                         thinking = ["--thinking-level", "low" if level == "minimal" else level]
+                    operation = "image_generation"
                     result = self._run(
                         "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
                         "--count", "1", "--output", "id", "--out", folder, *thinking, "--", prompt,
-                        on_call=(lambda: on_call("image_generation")) if on_call is not None else None,
                     )
                     try:
                         media_id = str(UUID(result.strip()))
                     except ValueError as exc:
                         raise RuntimeError("gflow did not return a single image ID") from exc
+                    if on_result is not None:
+                        on_result(operation, "succeeded")
+                    operation = None
                     delay = randint(30, 120)
                     progress(f"image source=gflow: waiting {delay} seconds before 2K upscale")
                     sleep(delay)
                     progress("image source=gflow: downloading the 2K upscale")
                     scale = GFLOW_RESOLUTION.lower()
-                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,
-                              on_call=(lambda: on_call("image_upscale")) if on_call is not None else None)
+                    operation = "image_upscale"
+                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder)
                     files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
                     if len(files) != 1:
                         raise RuntimeError("gflow 2K upscale did not save one image")
@@ -104,6 +106,8 @@ class GFlowImages:
                         image.convert("RGB").save(buffer, format="PNG")
                     image_bytes = buffer.getvalue()
             except (OSError, RuntimeError, ValueError) as exc:
+                if on_result is not None and operation is not None and self._executable is not None:
+                    on_result(operation, "failed")
                 activity_rejected = isinstance(exc, FlowActivityRejected)
                 if self._executable is None or (activity_rejected and self._activity_rejected):
                     self._retry_at = float("inf")
@@ -115,6 +119,8 @@ class GFlowImages:
                 self._activity_rejected |= activity_rejected
                 progress(f"{self.redact(exc)}; {fallback}")
                 return None
+            if on_result is not None:
+                on_result(operation, "succeeded")
             self._retry_at = None
             if retrying:
                 progress("gflow recovered; resuming gflow for new images")

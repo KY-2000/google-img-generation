@@ -148,7 +148,7 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
     results.mkdir()
     gallery = {"queue": source.source_file, "images": []}
     report = {"status": "LOCAL_TEST_COMPLETE", "total_assets": len(assets), "generated": 0, "failed_assets": 0}
-    model_calls = 0
+    call_counts = {"succeeded": 0, "failed": 0, "cancelled": 0}
     for index, asset in enumerate(assets, 1):
         if should_stop():
             report["status"] = "STOPPED"
@@ -183,13 +183,15 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
         progress("preparing", f"Preparing {width}×{height} preview ({aspect_ratio})")
         prompt = results / f"{index:03d}_prompt.txt"
         png = results / f"{index:03d}.png"
+        outcome = None
         try:
             prompt.write_text(render_image_prompt_file(root / "config/prompts/image_prompt_v1.txt", asset), encoding="utf-8")
             progress("local_loading", "Loading MiniMax H3 Image with a 5 GiB CUDA budget; text encoder on CPU, tiled VAE on CUDA")
-            model_calls += 1
+            outcome = "failed"
             status = run_sd_cli([*command, "--prompt-file", str(prompt), "-W", str(width), "-H", str(height),
                                  "-o", str(png)], cli.parent, should_stop, on_line)
             if status is None:
+                outcome = "cancelled"
                 png.unlink(missing_ok=True)
                 progress("local_stopped", "Local generation stopped")
                 report["status"] = "STOPPED"
@@ -204,6 +206,7 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
             qc = inspect_image(aid, png, 1, aspect_ratio=aspect_ratio)
             if not qc["image_valid"] or qc.get("format") != "PNG" or (qc.get("width"), qc.get("height")) != (width, height):
                 raise ValueError(f"Expected a valid {width}×{height} PNG")
+            outcome = "succeeded"
             gallery["images"].append({"file": png.name, "theme": asset["theme"], "asset_id": aid})
             gallery_tmp = results / "gallery.json.tmp"
             gallery_tmp.write_text(json.dumps(gallery, ensure_ascii=False), encoding="utf-8")
@@ -217,8 +220,12 @@ def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, 
             report["last_error"] = str(exc)
             progress("failed", str(exc))
             break
+        finally:
+            if outcome is not None:
+                call_counts[outcome] += 1
     report["output_dir"] = str(results)
+    model_calls = sum(call_counts.values())
     report["model_calls"] = ([{"operation": "image_generation", "provider": "local",
-                              "model": LOCAL_IMAGE_MODELS[image_quant], "calls": model_calls}]
+                              "model": LOCAL_IMAGE_MODELS[image_quant], "calls": model_calls, **call_counts}]
                              if model_calls else [])
     return report

@@ -42,7 +42,9 @@ generation or upscale failure, the Vertex AI API uses the queue's original
 resolution and API sampling settings for a five-minute cooldown. The next new
 image after cooldown tries gflow again. If Flow reports unusual activity twice
 in one run, further images use Vertex AI for that run. The Activity Log records
-the source, fallback, and recovery. Completed images are reused.
+the source, fallback, and recovery. Completed images are reused. **Model Calls**
+shows total, succeeded, and failed attempts for each step, provider, and model.
+Retries count separately, and metadata rejected by validation counts as failed.
 
 For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
 tries models in this order:

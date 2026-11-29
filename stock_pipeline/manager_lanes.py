@@ -211,7 +211,9 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
     calls = Counter()
     for report in reports.values():
         for row in report.get("model_calls", []):
-            calls[row["operation"], row["provider"], row["model"]] += row["calls"]
+            for outcome in ("succeeded", "failed", "cancelled"):
+                if count := row.get(outcome, 0):
+                    calls[row["operation"], row["provider"], row["model"], outcome] += count
     return {**{key: sum(report.get(key, 0) for report in reports.values()) for key in COUNTERS},
             "status": status, "git_commit": commit, "lanes": reports, "upload_platform": upload_platform,
             "model_calls": model_call_rows(calls),

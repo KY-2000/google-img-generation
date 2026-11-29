@@ -510,8 +510,8 @@ class Desktop:
             return
         dialog = self.model_calls_window = self.tk.Toplevel(self.window)
         dialog.title("Model Calls")
-        dialog.geometry("790x320")
-        dialog.minsize(620, 230)
+        dialog.geometry("960x320")
+        dialog.minsize(750, 230)
         dialog.transient(self.window)
         dialog.bind("<Escape>", lambda _event: dialog.destroy())
         panel = ttk.Frame(dialog, padding=12)
@@ -524,20 +524,24 @@ class Desktop:
                       "metadata_generation": "Metadata"}
         providers = {"vertex": "Vertex AI", "gflow": "gflow", "nim": "NIM", "local": "Local",
                      "gemini-developer": "Gemini API", "openrouter": "OpenRouter"}
-        ttk.Label(panel, text="Includes retries and failed attempts. Reused files count as zero.").pack(anchor="w", pady=(0, 8))
-        table = ttk.Treeview(panel, show="headings", columns=("step", "source", "model", "calls"), selectmode="none")
+        ttk.Label(panel, text="Each retry counts separately. Reused files count as zero.").pack(anchor="w", pady=(0, 8))
+        columns = [("step", "Step", 143), ("source", "Source", 108), ("model", "Model", 410),
+                   ("calls", "Calls", 65), ("succeeded", "Succeeded", 90), ("failed", "Failed", 65)]
+        if any(row.get("cancelled") for row in self.model_calls):
+            columns.append(("cancelled", "Cancelled", 85))
+        table = ttk.Treeview(panel, show="headings", columns=[name for name, _, _ in columns], selectmode="none")
         scroll = ttk.Scrollbar(panel, orient="vertical", command=table.yview)
         table.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         table.pack(fill="both", expand=True)
-        for column, label, width in (("step", "Step", 143), ("source", "Source", 108),
-                                      ("model", "Model", 430), ("calls", "Calls", 65)):
+        for column, label, width in columns:
             table.heading(column, text=label)
-            table.column(column, width=width, stretch=column == "model", anchor="e" if column == "calls" else "w")
+            table.column(column, width=width, stretch=column == "model",
+                         anchor="w" if column in {"step", "source", "model"} else "e")
         for row in self.model_calls:
             operation, provider = row["operation"], row["provider"]
             table.insert("", "end", values=(operations.get(operation, operation), providers.get(provider, provider),
-                                            row["model"], row["calls"]))
+                                            *(row.get(name, "—") for name, _, _ in columns[2:])))
 
     def show_activity_log(self):
         from tkinter import ttk

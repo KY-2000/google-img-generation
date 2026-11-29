@@ -311,6 +311,11 @@ class ManagerTests(unittest.TestCase):
             ("nim", mistral): 1, ("nim", step): 2, ("nim", nemotron): 2,
             ("vertex", "gemini-3.8-flash"): 2,
         })
+        self.assertEqual({
+            (row["provider"], row["model"]): (row["succeeded"], row["failed"])
+            for row in report["model_calls"] if row["operation"] == "metadata_generation"
+        }, {("nim", mistral): (0, 1), ("nim", step): (0, 2), ("nim", nemotron): (0, 2),
+            ("vertex", "gemini-3.8-flash"): (2, 0)})
         flash = ("vertex", "gemini-3.8-flash")
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
             ("nim", mistral), ("nim", step), ("nim", nemotron), flash,
@@ -380,6 +385,11 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(counts["image_generation", "gflow", model], 3)
         self.assertEqual(counts["image_upscale", "gflow", model], 3)
         self.assertEqual(counts["image_generation", "vertex", model], 2)
+        self.assertEqual({
+            (row["operation"], row["provider"]): (row["succeeded"], row["failed"])
+            for row in report["model_calls"] if row["operation"].startswith("image_")
+        }, {("image_generation", "gflow"): (3, 0), ("image_upscale", "gflow"): (2, 1),
+            ("image_generation", "vertex"): (2, 0)})
         self.assertTrue(all(call.kwargs["resolution"] == "4K" for call in self.generate.call_args_list))
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             images = registry.list_assets()
