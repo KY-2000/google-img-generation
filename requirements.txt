@@ -2,3 +2,4 @@ google-genai
 numpy
 Pillow
 jsonschema>=4.18,<5
+trendspy>=0.1.6
