@@ -58,8 +58,10 @@ model that returns metadata passing validation wins. Models that report access
 denied, unavailable, or rate limited are skipped for the rest of that run. If all
 NIM options fail for an asset, the manager uses `gemini-3.8-flash` through Vertex
 AI, with Vertex AI billing. Select `gemini-3.8-flash` in the dropdown to use it
-directly. Both selections work with local and cloud image generation. Offline
-test mode makes no metadata calls.
+directly, or select `gemini-4-hydrogen` to use the Gemini Developer API with
+`GEMINI_API_KEY`. If Hydrogen returns HTTP 503, metadata falls back to
+`gemini-3.8-flash` through Vertex AI. These selections work with local and cloud
+image generation. Offline test mode makes no metadata calls.
 
 **Parallel assets** runs up to 1, 2, or 3 assets from the active queue at
 once. Default is 1. Each asset runs image generation, QC, and metadata in

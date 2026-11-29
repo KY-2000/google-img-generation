@@ -30,7 +30,7 @@ IMAGE_MODELS = {
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
-METADATA_MODELS = (DEFAULT_METADATA_MODEL, "gemini-3.8-flash")
+METADATA_MODELS = (DEFAULT_METADATA_MODEL, "gemini-3.8-flash", "gemini-4-hydrogen")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
 CHAT_LINK_PREFIX = "codex://threads/"
 GITHUB_COMMIT_PREFIX = "https://github.com/KY-2000/google-img-generation/commit/"
