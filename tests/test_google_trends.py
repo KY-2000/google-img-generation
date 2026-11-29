@@ -55,6 +55,7 @@ class FakeTrendsBackend:
     ):
         self.iot_calls: list[list[str]] = []
         self.related_calls: list[str] = []
+        self.category_calls: list[int] = []
         self._fail_remaining = dict(fail_times_by_batch or {})
         self._always_rate_limit = always_rate_limit
 
@@ -95,9 +96,23 @@ class FakeTrendsBackend:
         cat: int,
         gprop: str,
     ) -> dict[str, list[dict]]:
-        self.related_calls.append(keyword)
+        if keyword == "":
+            self.category_calls.append(cat)
+        else:
+            self.related_calls.append(keyword)
         if self._always_rate_limit:
             raise FakeRateLimitError()
+        if keyword == "":
+            return {
+                "top": [{"query": f"cat{cat} top design", "value": 100}],
+                "rising": [
+                    {
+                        "query": f"cat{cat} rising pattern",
+                        "value": 200 + cat,
+                        "formatted_value": f"+{200 + cat}%",
+                    }
+                ],
+            }
         return {
             "top": [{"query": f"{keyword} background", "value": 100}],
             "rising": [{"query": f"{keyword} seamless", "value": 450}],
@@ -450,6 +465,93 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
                 ["bakery doodle", "coffee illustration", "floral pattern", "tea menu"],
             )
 
+    def test_cli_zero_keyword_auto_discover_scans_rss_categories_and_radar(self):
+        mixed_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+          <channel>
+            <item>
+              <title>titans vs jaguars</title>
+              <ht:approx_traffic>200,000+</ht:approx_traffic>
+              <ht:news_item>
+                <ht:news_item_title>NFL Week 12 odds</ht:news_item_title>
+                <ht:news_item_source>Yahoo Sports</ht:news_item_source>
+              </ht:news_item>
+            </item>
+            <item>
+              <title>christmas gift wrapping ideas</title>
+              <ht:approx_traffic>50,000+</ht:approx_traffic>
+            </item>
+            <item>
+              <title>nordic ceramic studio</title>
+              <ht:approx_traffic>10,000+</ht:approx_traffic>
+            </item>
+          </channel>
+        </rss>
+        """
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            output_path = tmp / "discover.json"
+            backend = FakeTrendsBackend()
+            collector = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache",
+                client=backend,
+                rss_fetcher=lambda _geo: mixed_rss,
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            # Zero manual keywords: should auto-enable --discover (RSS + default categories + stock_radar preset)
+            exit_code = cli.main(["--output", str(output_path), "--quiet"], collector=collector)
+            self.assertEqual(exit_code, 0)
+            data = json.loads(output_path.read_text(encoding="utf-8"))
+
+            # Scanned all default stock categories without seed keywords
+            self.assertEqual(backend.category_calls, list(gt.DEFAULT_DISCOVERY_CATEGORIES.keys()))
+            # Batched 15 stock_radar keywords into 3 batches of 5
+            self.assertEqual(len(backend.iot_calls), 3)
+            self.assertEqual([len(b) for b in backend.iot_calls], [5, 5, 5])
+
+            highlights = data["discover_highlights"]
+            self.assertEqual(highlights["rss_counts"], {"CANDIDATE": 1, "REVIEW": 1, "NOISE": 1})
+            self.assertEqual(
+                [item["title"] for item in highlights["rss_candidates"]],
+                ["christmas gift wrapping ideas", "nordic ceramic studio"],
+            )
+            # Highest category_id produced highest rising score (200 + 678 = 878)
+            self.assertEqual(highlights["category_rising"][0]["category_id"], 678)
+            self.assertEqual(len(highlights["radar_ranked"]), 15)
+
+    def test_discover_categories_cached_and_preset_none_skips_iot(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            out1 = tmp / "r1.json"
+            out2 = tmp / "r2.json"
+            backend = FakeTrendsBackend()
+            collector = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache",
+                client=backend,
+                rss_fetcher=lambda _geo: SAMPLE_RSS_XML,
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            cli.main(
+                ["--discover", "--preset", "none", "--discover-cats", "24", "678", "--output", str(out1), "--quiet"],
+                collector=collector,
+            )
+            self.assertEqual(backend.category_calls, [24, 678])
+            self.assertEqual(backend.iot_calls, [])
+
+            # Second run hits disk cache for both categories and RSS
+            cli.main(
+                ["--discover", "--preset", "none", "--discover-cats", "24", "678", "--output", str(out2), "--quiet"],
+                collector=collector,
+            )
+            self.assertEqual(backend.category_calls, [24, 678])
+            data2 = json.loads(out2.read_text(encoding="utf-8"))
+            self.assertTrue(all(entry["from_cache"] for entry in data2["category_trends"]))
+
 
 if __name__ == "__main__":
     unittest.main()
+

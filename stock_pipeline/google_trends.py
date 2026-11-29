@@ -34,8 +34,81 @@ DEFAULT_MAX_RETRIES = 2
 DEFAULT_MAX_RATE_LIMIT_ERRORS = 2
 VALID_BACKENDS = ("auto", "trendspy", "trendspyg", "rss_only")
 
+DEFAULT_DISCOVERY_CATEGORIES: dict[int, str] = {
+    24: "Visual Art & Design",
+    654: "Graphic Design",
+    678: "Holidays & Seasonal Events",
+    324: "Party & Holiday Supplies",
+    71: "Food & Drink",
+    293: "Weddings",
+}
+
+KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
+    "stock_radar": (
+        # Batch 1: Patterns & Backgrounds
+        "seamless floral pattern",
+        "minimalist abstract background",
+        "watercolor texture background",
+        "geometric seamless pattern",
+        "botanical wallpaper",
+        # Batch 2: Seasonal & Events
+        "christmas clipart",
+        "new year greeting background",
+        "lunar new year illustration",
+        "wedding invitation floral",
+        "valentine card background",
+        # Batch 3: Food, Lifestyle & Packaging
+        "coffee illustration",
+        "bakery pastry illustration",
+        "matcha tea illustration",
+        "gift wrapping paper pattern",
+        "menu design template",
+    ),
+    "evergreen": (
+        "seamless floral pattern",
+        "minimalist abstract background",
+        "coffee illustration",
+        "bakery pastry illustration",
+        "watercolor texture background",
+    ),
+    "seasonal": (
+        "christmas clipart",
+        "new year greeting background",
+        "lunar new year illustration",
+        "wedding invitation floral",
+        "valentine card background",
+    ),
+}
+
 _DATE_RANGE_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(\d{4}-\d{2}-\d{2})$")
 _TRAFFIC_PATTERN = re.compile(r"^\s*([\d,.]+)\s*([KMBkmb])?\+?\s*$")
+
+_RSS_SPORTS_OR_NEWS_RE = re.compile(
+    r"\b("
+    r"vs\.?|nfl|nba|mlb|nhl|ncaa|ufc|wwe|fifa|uefa|epl|f1|gp|grand prix|"
+    r"premier league|champions league|la liga|serie a|bundesliga|"
+    r"football|basketball|soccer|baseball|hockey|cricket|tennis|golf|boxing|"
+    r"odds|playoffs|standings|score|scores|highlights|week \d+|"
+    r"espn|yahoo sports|cbs sports|fox sports|bein sports|bleacher report|"
+    r"election|senate|congress|parliament|president|minister|"
+    r"lawsuit|arrested|indicted|shooting|murder|earthquake|crash|"
+    r"stock price|earnings|bitcoin price|crypto price"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_RSS_COMMERCIAL_CUE_RE = re.compile(
+    r"\b("
+    r"christmas|xmas|new year|lunar|chinese new year|valentine|easter|halloween|thanksgiving|"
+    r"ramadan|eid|diwali|autumn|fall|winter|spring|summer|holiday|festival|seasonal|"
+    r"floral|flower|rose|botanical|leaves|leaf|nature|garden|plant|"
+    r"coffee|matcha|tea|bakery|pastry|cake|dessert|recipe|cooking|food|drink|cafe|"
+    r"wedding|invitation|greeting|card|gift|packaging|wrapping|party|decor|interior|"
+    r"wallpaper|background|pattern|texture|illustration|watercolor|aesthetic|design|craft|art|"
+    r"minimalist|vintage|retro|pastel|wellness|yoga|spa|travel"
+    r")\b",
+    re.IGNORECASE,
+)
 
 
 def now_kl() -> datetime:
@@ -205,7 +278,141 @@ def parse_trends_rss_xml(xml_text: str, *, geo: str) -> list[dict[str, Any]]:
                 "news_items": news_items,
             }
         )
-    return items
+    return annotate_rss_items(items)
+
+
+def classify_rss_item(item: dict[str, Any]) -> dict[str, Any]:
+    """Tag an RSS trend item as CANDIDATE, REVIEW, or NOISE for stock asset ideation."""
+    title = str(item.get("title") or "")
+    news_parts: list[str] = []
+    for news in item.get("news_items") or []:
+        if isinstance(news, dict):
+            news_parts.append(str(news.get("title") or ""))
+            news_parts.append(str(news.get("source") or ""))
+    haystack = " ".join([title, *news_parts])
+
+    noise_match = _RSS_SPORTS_OR_NEWS_RE.search(haystack)
+    if noise_match:
+        fit = "NOISE"
+        reason = f"sports/news signal ({noise_match.group(0)})"
+    else:
+        cue_match = _RSS_COMMERCIAL_CUE_RE.search(haystack)
+        if cue_match:
+            fit = "CANDIDATE"
+            reason = f"visual/seasonal cue ({cue_match.group(0)})"
+        else:
+            fit = "REVIEW"
+            reason = "general trend (verify commercial/IP safety)"
+
+    enriched = dict(item)
+    enriched["commercial_fit"] = fit
+    enriched["commercial_reason"] = reason
+    return enriched
+
+
+def annotate_rss_items(items: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [classify_rss_item(item) for item in items]
+
+
+def _numeric_rising_value(value: Any) -> int:
+    if isinstance(value, (int, float)):
+        return int(value)
+    text = str(value).strip().lower()
+    if "breakout" in text:
+        return 1_000_000
+    digits = re.sub(r"[^\d]", "", text)
+    return int(digits) if digits else 0
+
+
+def build_discover_highlights(
+    rss_sections: list[dict[str, Any]],
+    category_trends: list[dict[str, Any]],
+    iot_section: dict[str, Any],
+) -> dict[str, Any]:
+    fit_rank = {"CANDIDATE": 0, "REVIEW": 1, "NOISE": 2}
+    rss_counts = {"CANDIDATE": 0, "REVIEW": 0, "NOISE": 0}
+    rss_non_noise: list[dict[str, Any]] = []
+    seen_rss: set[str] = set()
+
+    for section in rss_sections:
+        for raw_item in section.get("items") or []:
+            item = raw_item if "commercial_fit" in raw_item else classify_rss_item(raw_item)
+            fit = item.get("commercial_fit", "REVIEW")
+            rss_counts[fit] = rss_counts.get(fit, 0) + 1
+            if fit == "NOISE":
+                continue
+            dedupe_key = str(item.get("title", "")).casefold()
+            if dedupe_key in seen_rss:
+                continue
+            seen_rss.add(dedupe_key)
+            rss_non_noise.append(
+                {
+                    "geo": item.get("geo"),
+                    "title": item.get("title"),
+                    "approx_traffic": item.get("approx_traffic"),
+                    "approx_traffic_num": item.get("approx_traffic_num") or 0,
+                    "commercial_fit": fit,
+                    "commercial_reason": item.get("commercial_reason"),
+                }
+            )
+
+    rss_non_noise.sort(
+        key=lambda x: (fit_rank.get(x["commercial_fit"], 9), -(x["approx_traffic_num"] or 0))
+    )
+
+    category_rising: list[dict[str, Any]] = []
+    seen_queries: set[str] = set()
+    for entry in category_trends:
+        if entry.get("status") != "ok":
+            continue
+        cat_id = entry.get("category_id")
+        cat_name = entry.get("category_name")
+        for row in entry.get("rising") or []:
+            query = str(row.get("query") or "").strip()
+            if not query:
+                continue
+            q_key = query.casefold()
+            if q_key in seen_queries:
+                continue
+            seen_queries.add(q_key)
+            category_rising.append(
+                {
+                    "category_id": cat_id,
+                    "category_name": cat_name,
+                    "query": query,
+                    "value": row.get("value"),
+                    "formatted_value": row.get("formatted_value"),
+                }
+            )
+    category_rising.sort(key=lambda x: -_numeric_rising_value(x.get("value")))
+
+    radar_ranked: list[dict[str, Any]] = []
+    for kw, entry in (iot_section.get("keywords") or {}).items():
+        summary = entry.get("summary") or {}
+        radar_ranked.append(
+            {
+                "keyword": kw,
+                "latest": summary.get("latest"),
+                "mean": summary.get("mean"),
+                "max": summary.get("max"),
+                "momentum_pct": summary.get("momentum_pct"),
+                "from_cache": bool(entry.get("from_cache", False)),
+            }
+        )
+    radar_ranked.sort(
+        key=lambda x: (
+            x["momentum_pct"] is None,
+            -(x["momentum_pct"] if x["momentum_pct"] is not None else -1e9),
+            -(x["latest"] if x["latest"] is not None else -1),
+        )
+    )
+
+    return {
+        "rss_counts": rss_counts,
+        "rss_candidates": rss_non_noise,
+        "category_rising": category_rising[:25],
+        "radar_ranked": radar_ranked,
+    }
 
 
 def fetch_trends_rss_xml(
@@ -760,13 +967,14 @@ class GoogleTrendsCollector:
         cached = self.cache.get("rss", cache_params, ttl_seconds=self.rss_ttl_seconds, refresh=refresh)
         self._sync_cache_stats()
         if cached is not None:
+            annotated = annotate_rss_items(cached)
             return {
                 "geo": norm_geo,
                 "url": DEFAULT_RSS_URL_TEMPLATE.format(geo=norm_geo),
                 "from_cache": True,
                 "status": "ok",
-                "item_count": len(cached),
-                "items": cached,
+                "item_count": len(annotated),
+                "items": annotated,
             }
 
         xml_text, error, rate_limited = self._call_with_retry(
@@ -1008,6 +1216,129 @@ class GoogleTrendsCollector:
             }
         return results
 
+    def fetch_category_trends(
+        self,
+        categories: Iterable[int],
+        *,
+        geo: str = "US",
+        timeframe: str = "today 3-m",
+        gprop: str = "",
+        refresh: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Discover top & rising queries inside Google Trends categories without seed keywords."""
+        unique_cats: list[int] = []
+        seen: set[int] = set()
+        for raw_cat in categories:
+            cat_id = int(raw_cat)
+            if cat_id in seen:
+                continue
+            seen.add(cat_id)
+            unique_cats.append(cat_id)
+
+        norm_geo = geo.strip().upper()
+        ttl_seconds: float | None = (
+            None if is_closed_historical_timeframe(timeframe) else self.cache_ttl_seconds
+        )
+        results: list[dict[str, Any]] = []
+        if not unique_cats:
+            return results
+
+        if self.client is None:
+            msg = (
+                "No Trends backend available for category discovery "
+                "(install `trendspy` or `trendspyg`, or omit --rss-only)."
+            )
+            self.stats.warnings.append(msg)
+            for cat_id in unique_cats:
+                results.append(
+                    {
+                        "category_id": cat_id,
+                        "category_name": DEFAULT_DISCOVERY_CATEGORIES.get(cat_id, f"Category {cat_id}"),
+                        "from_cache": False,
+                        "status": "skipped_no_backend",
+                        "error": msg,
+                        "top": [],
+                        "rising": [],
+                    }
+                )
+            return results
+
+        for cat_id in unique_cats:
+            cat_name = DEFAULT_DISCOVERY_CATEGORIES.get(cat_id, f"Category {cat_id}")
+            cache_params = {
+                "backend": getattr(self.client, "name", "custom"),
+                "category_id": cat_id,
+                "geo": norm_geo,
+                "timeframe": timeframe,
+                "gprop": gprop,
+            }
+            cached = self.cache.get("category_trends", cache_params, ttl_seconds=ttl_seconds, refresh=refresh)
+            self._sync_cache_stats()
+            if cached is not None:
+                results.append(
+                    {
+                        "category_id": cat_id,
+                        "category_name": cat_name,
+                        "from_cache": True,
+                        "status": "ok",
+                        "top": cached.get("top", []),
+                        "rising": cached.get("rising", []),
+                    }
+                )
+                continue
+
+            if self._circuit_open():
+                results.append(
+                    {
+                        "category_id": cat_id,
+                        "category_name": cat_name,
+                        "from_cache": False,
+                        "status": "skipped_due_to_rate_limit",
+                        "error": "Circuit breaker opened after repeated HTTP 429 responses.",
+                        "top": [],
+                        "rising": [],
+                    }
+                )
+                continue
+
+            data, error, rate_limited = self._call_with_retry(
+                lambda cid=cat_id: self.client.related_queries(  # type: ignore[union-attr]
+                    "",
+                    geo=norm_geo,
+                    timeframe=timeframe,
+                    cat=cid,
+                    gprop=gprop,
+                ),
+                label=f"category_trends:{cat_id}({cat_name})",
+            )
+            if error is not None or data is None:
+                results.append(
+                    {
+                        "category_id": cat_id,
+                        "category_name": cat_name,
+                        "from_cache": False,
+                        "status": "rate_limited" if rate_limited else "error",
+                        "error": error,
+                        "top": [],
+                        "rising": [],
+                    }
+                )
+                continue
+
+            self.cache.set("category_trends", cache_params, data)
+            self._sync_cache_stats()
+            results.append(
+                {
+                    "category_id": cat_id,
+                    "category_name": cat_name,
+                    "from_cache": False,
+                    "status": "ok",
+                    "top": data.get("top", []),
+                    "rising": data.get("rising", []),
+                }
+            )
+        return results
+
     def collect(
         self,
         *,
@@ -1019,6 +1350,8 @@ class GoogleTrendsCollector:
         gprop: str = "",
         include_rss: bool = True,
         include_related: bool = False,
+        discovery_categories: Iterable[int] = (),
+        discovery_timeframe: str | None = None,
         refresh: bool = False,
     ) -> dict[str, Any]:
         rss_sections: list[dict[str, Any]] = []
@@ -1026,6 +1359,18 @@ class GoogleTrendsCollector:
             unique_geos = normalize_keywords(rss_geos) or ["US"]
             for rss_geo in unique_geos:
                 rss_sections.append(self.fetch_rss(rss_geo, refresh=refresh))
+
+        cat_list = [int(c) for c in discovery_categories]
+        effective_discovery_tf = discovery_timeframe or "today 3-m"
+        category_section: list[dict[str, Any]] = []
+        if cat_list:
+            category_section = self.fetch_category_trends(
+                cat_list,
+                geo=geo,
+                timeframe=effective_discovery_tf,
+                gprop=gprop,
+                refresh=refresh,
+            )
 
         cleaned_keywords = normalize_keywords(keywords)
         iot_section: dict[str, Any] = {"batches": [], "keywords": {}}
@@ -1049,6 +1394,7 @@ class GoogleTrendsCollector:
                     refresh=refresh,
                 )
 
+        highlights = build_discover_highlights(rss_sections, category_section, iot_section)
         self._sync_cache_stats()
         return {
             "generated_at": now_kl_iso(),
@@ -1059,6 +1405,8 @@ class GoogleTrendsCollector:
                 "timeframe": timeframe,
                 "cat": int(cat),
                 "gprop": gprop,
+                "discovery_categories": cat_list,
+                "discovery_timeframe": effective_discovery_tf if cat_list else None,
                 "batch_size": self.batch_size,
                 "delay_range_seconds": [self.delay_min, self.delay_max],
                 "cache_dir": str(self.cache.cache_dir),
@@ -1068,7 +1416,9 @@ class GoogleTrendsCollector:
             },
             "stats": self.stats.to_dict(),
             "warnings": list(self.stats.warnings),
+            "discover_highlights": highlights,
             "rss": rss_sections,
+            "category_trends": category_section,
             "interest_over_time": iot_section,
             "related_queries": related_section,
         }

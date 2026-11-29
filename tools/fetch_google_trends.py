@@ -15,8 +15,10 @@ from stock_pipeline.google_trends import (
     DEFAULT_CACHE_DIR,
     DEFAULT_DELAY_MAX,
     DEFAULT_DELAY_MIN,
+    DEFAULT_DISCOVERY_CATEGORIES,
     DEFAULT_MAX_RATE_LIMIT_ERRORS,
     DEFAULT_MAX_RETRIES,
+    KEYWORD_PRESETS,
     MAX_BATCH_SIZE,
     VALID_BACKENDS,
     GoogleTrendsCollector,
@@ -44,8 +46,15 @@ def load_keywords_file(path: Path) -> list[str]:
     return keywords
 
 
-def resolve_keywords(cli_keywords: Iterable[str], keywords_file: Path | None) -> list[str]:
+def resolve_keywords(
+    cli_keywords: Iterable[str],
+    keywords_file: Path | None,
+    *,
+    preset: str | None = None,
+) -> list[str]:
     combined: list[str] = []
+    if preset and preset != "none":
+        combined.extend(KEYWORD_PRESETS[preset])
     if keywords_file is not None:
         source = keywords_file if keywords_file.is_absolute() else PROJECT_ROOT / keywords_file
         combined.extend(load_keywords_file(source))
@@ -58,18 +67,57 @@ def resolve_keywords(cli_keywords: Iterable[str], keywords_file: Path | None) ->
 
 
 def parse_args(argv=None):
+    preset_choices = [*sorted(KEYWORD_PRESETS.keys()), "none"]
+    default_cat_desc = ", ".join(f"{cid}={name}" for cid, name in DEFAULT_DISCOVERY_CATEGORIES.items())
     parser = argparse.ArgumentParser(
         description=(
             "Fetch free local Google Trends signals via official RSS "
             "(https://trends.google.com/trending/rss?geo=US) + trendspy/trendspyg "
-            "with 5-keyword batching, random jitter delays, and on-disk caching."
+            "with zero-keyword --discover auto-scanning, 5-keyword batching, "
+            "random jitter delays, and on-disk caching."
         )
+    )
+    parser.add_argument(
+        "--discover",
+        action="store_true",
+        help=(
+            "Auto-discover current trends without providing keywords: scans official RSS "
+            "(with sports/news noise filtering), scans rising queries in stock-relevant "
+            "Google Trends categories, and compares the built-in stock_radar preset. "
+            "Automatically enabled when no --keywords/--keywords-file/--preset/--rss-only is given."
+        ),
+    )
+    parser.add_argument(
+        "--preset",
+        choices=preset_choices,
+        default=None,
+        help=(
+            "Built-in commercial stock keyword radar preset "
+            f"({', '.join(preset_choices)}). Defaults to 'stock_radar' in --discover mode."
+        ),
+    )
+    parser.add_argument(
+        "--discover-cats",
+        nargs="+",
+        type=int,
+        default=None,
+        help=f"Google Trends category IDs to scan without seed keywords (default in --discover: {default_cat_desc}).",
+    )
+    parser.add_argument(
+        "--discover-timeframe",
+        default="today 3-m",
+        help="Timeframe for unseeded category rising-query scans (default: 'today 3-m').",
+    )
+    parser.add_argument(
+        "--skip-categories",
+        action="store_true",
+        help="Skip unseeded Google Trends category scans even when --discover is active.",
     )
     parser.add_argument(
         "--keywords",
         nargs="+",
         default=[],
-        help="Seed keywords to compare in batches of up to 5 (e.g. --keywords 'floral pattern' 'coffee illustration').",
+        help="Optional seed keywords to compare in batches of up to 5.",
     )
     parser.add_argument(
         "--keywords-file",
@@ -79,7 +127,7 @@ def parse_args(argv=None):
     parser.add_argument(
         "--geo",
         default="US",
-        help="Region code for keyword interest queries (default: US; pass '' for worldwide).",
+        help="Region code for keyword & category queries (default: US; pass '' for worldwide).",
     )
     parser.add_argument(
         "--rss-geos",
@@ -90,9 +138,9 @@ def parse_args(argv=None):
     parser.add_argument(
         "--timeframe",
         default="today 12-m",
-        help="Google Trends timeframe (e.g. 'today 12-m', 'today 3-m', '2025-01-01 2025-12-31').",
+        help="Google Trends timeframe for keyword interest (e.g. 'today 12-m', 'today 3-m', '2025-01-01 2025-12-31').",
     )
-    parser.add_argument("--cat", type=int, default=0, help="Google Trends category ID (default: 0).")
+    parser.add_argument("--cat", type=int, default=0, help="Google Trends category ID for keyword queries (default: 0).")
     parser.add_argument("--gprop", default="", help="Google property filter: '', 'images', 'news', 'youtube', 'froogle'.")
     parser.add_argument(
         "--include-related",
@@ -109,7 +157,7 @@ def parse_args(argv=None):
         "--backend",
         choices=list(VALID_BACKENDS),
         default="auto",
-        help="Keyword query backend: auto (prefers trendspy, then trendspyg), trendspy, trendspyg, or rss_only.",
+        help="Keyword/category query backend: auto (prefers trendspy, then trendspyg), trendspy, trendspyg, or rss_only.",
     )
     parser.add_argument(
         "--batch-size",
@@ -139,7 +187,7 @@ def parse_args(argv=None):
         "--cache-ttl-hours",
         type=float,
         default=24.0,
-        help="TTL in hours for rolling keyword queries (closed historical ranges stay cached until --refresh).",
+        help="TTL in hours for rolling keyword/category queries (closed historical ranges stay cached until --refresh).",
     )
     parser.add_argument(
         "--rss-ttl-minutes",
@@ -171,6 +219,7 @@ def parse_args(argv=None):
 
 def format_summary(report: dict, output_path: Path) -> str:
     stats = report["stats"]
+    highlights = report.get("discover_highlights") or {}
     lines = [
         f"Saved Google Trends report to {output_path}",
         (
@@ -188,18 +237,41 @@ def format_summary(report: dict, output_path: Path) -> str:
         lines.append(
             f"RSS [{section['geo']}] ({section['status']}, {cache_tag}, {section['item_count']} items): {preview}"
         )
-    kw_map = report.get("interest_over_time", {}).get("keywords", {})
-    if kw_map:
-        lines.append(f"Keyword interest summaries ({len(kw_map)} keywords):")
-        for kw, entry in kw_map.items():
-            summary = entry["summary"]
-            momentum = summary.get("momentum_pct")
+
+    rss_counts = highlights.get("rss_counts") or {}
+    if sum(rss_counts.values()) > 0:
+        lines.append(
+            "RSS commercial filter: "
+            f"CANDIDATE={rss_counts.get('CANDIDATE', 0)}, "
+            f"REVIEW={rss_counts.get('REVIEW', 0)}, "
+            f"NOISE={rss_counts.get('NOISE', 0)}"
+        )
+        non_noise = highlights.get("rss_candidates") or []
+        for item in non_noise[:6]:
+            lines.append(
+                f"  [{item['commercial_fit']}] ({item['geo']}) {item['title']} "
+                f"({item.get('approx_traffic') or 'n/a'}) - {item.get('commercial_reason')}"
+            )
+
+    cat_rising = highlights.get("category_rising") or []
+    if cat_rising:
+        lines.append(f"Category rising queries (top {min(10, len(cat_rising))}):")
+        for row in cat_rising[:10]:
+            growth = row.get("formatted_value") or row.get("value")
+            lines.append(f"  - [{row['category_name']}] {row['query']} ({growth})")
+
+    radar_ranked = highlights.get("radar_ranked") or []
+    if radar_ranked:
+        lines.append(f"Keyword interest ranked by momentum ({len(radar_ranked)} keywords):")
+        for entry in radar_ranked:
+            momentum = entry.get("momentum_pct")
             momentum_str = f"{momentum:+.1f}%" if isinstance(momentum, (int, float)) else "n/a"
             cache_tag = "cache" if entry.get("from_cache") else "live"
             lines.append(
-                f"  - {kw}: latest={summary.get('latest')} mean={summary.get('mean')} "
-                f"max={summary.get('max')} momentum={momentum_str} ({cache_tag})"
+                f"  - {entry['keyword']}: latest={entry.get('latest')} mean={entry.get('mean')} "
+                f"max={entry.get('max')} momentum={momentum_str} ({cache_tag})"
             )
+
     if report.get("warnings"):
         lines.append("Warnings:")
         for warning in report["warnings"]:
@@ -216,7 +288,28 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         if args.output is not None
         else PROJECT_ROOT / "work_io" / "topic_finder" / f"google_trends_{now_kl_stamp()}.json"
     )
-    keywords = [] if args.rss_only else resolve_keywords(args.keywords, args.keywords_file)
+
+    has_manual_inputs = bool(args.keywords or args.keywords_file or args.preset or args.discover_cats)
+    auto_discover = (not args.rss_only) and (args.discover or not has_manual_inputs)
+
+    effective_preset = args.preset
+    if auto_discover and effective_preset is None and not args.keywords and not args.keywords_file:
+        effective_preset = "stock_radar"
+
+    if args.rss_only or args.skip_categories:
+        discovery_categories: list[int] = []
+    elif args.discover_cats is not None:
+        discovery_categories = list(args.discover_cats)
+    elif auto_discover:
+        discovery_categories = list(DEFAULT_DISCOVERY_CATEGORIES.keys())
+    else:
+        discovery_categories = []
+
+    keywords = (
+        []
+        if args.rss_only
+        else resolve_keywords(args.keywords, args.keywords_file, preset=effective_preset)
+    )
 
     active_collector = collector or GoogleTrendsCollector(
         cache_dir=cache_dir,
@@ -238,6 +331,8 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         gprop=args.gprop,
         include_rss=not args.skip_rss,
         include_related=args.include_related,
+        discovery_categories=discovery_categories,
+        discovery_timeframe=args.discover_timeframe,
         refresh=args.refresh,
     )
     write_json_atomic(report, output_path)
