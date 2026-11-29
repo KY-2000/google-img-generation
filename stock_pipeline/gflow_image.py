@@ -6,8 +6,9 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from random import randint
 from threading import Lock
-from time import monotonic
+from time import monotonic, sleep
 from uuid import UUID
 
 from PIL import Image
@@ -84,6 +85,9 @@ class GFlowImages:
                         media_id = str(UUID(result.strip()))
                     except ValueError as exc:
                         raise RuntimeError("gflow did not return a single image ID") from exc
+                    delay = randint(30, 120)
+                    progress(f"image source=gflow: waiting {delay} seconds before 2K upscale")
+                    sleep(delay)
                     progress("image source=gflow: downloading the 2K upscale")
                     scale = GFLOW_RESOLUTION.lower()
                     self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,

@@ -367,10 +367,13 @@ class ManagerTests(unittest.TestCase):
 
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.randint", side_effect=[30, 120, 54]) as delay,
+              patch("stock_pipeline.gflow_image.sleep", side_effect=commands.append),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now, create=True)):
             report = self.run_batch(image_model="gemini-nano-banana-2.1", prefer_gflow=True)
         self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(commands, ["t2i", "upscale"] * 3)
+        self.assertEqual(commands, ["t2i", 30, "upscale", "t2i", 120, "upscale", "t2i", 54, "upscale"])
+        self.assertEqual([call.args for call in delay.call_args_list], [(30, 120)] * 3)
         self.assertEqual(self.generate.call_count, 2)
         model = "gemini-nano-banana-2.1"
         counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in report["model_calls"]}
@@ -389,6 +392,7 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(manifest["queue_resolution"], "4K")
         activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
         self.assertIn("source=gflow", activity)
+        self.assertIn("waiting 30 seconds before 2K upscale", activity)
         self.assertIn("source=gflow resolution=2K", activity)
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
