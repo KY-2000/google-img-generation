@@ -94,4 +94,6 @@ def generate_metadata_for_asset(
     if provider == "nim" and model in NIM_METADATA_MODELS:
         generator_kwargs["response_schema"] = metadata_response_schema(platform)
         generator_kwargs["response_progress"] = response_progress
+        if platform == "Adobe Stock" and model != NEMOTRON_VL_MODEL:
+            generator_kwargs["max_tokens"] = 8192
     return generator(**generator_kwargs)

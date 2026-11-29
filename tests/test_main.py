@@ -515,7 +515,12 @@ class MetadataPromptTests(unittest.TestCase):
                                 theme="test", generation_prompt="test", category_list="test", system_prompt="test",
                                 model=model, platform=platform, response_progress=progress,
                             )
-                        response_format = json.loads(call.call_args.args[0].data)["response_format"]
+                        payload = json.loads(call.call_args.args[0].data)
+                        expected_limit = 2048 if model == main.NEMOTRON_VL_MODEL else {
+                            "Adobe Stock": 8192, "Dreamstime": 4096,
+                        }[platform]
+                        self.assertEqual(payload["max_tokens"], expected_limit)
+                        response_format = payload["response_format"]
                         self.assertEqual(response_format["type"], "json_schema")
                         self.assertTrue(response_format["json_schema"]["strict"])
                         schema = response_format["json_schema"]["schema"]

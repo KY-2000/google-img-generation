@@ -973,6 +973,7 @@ def generate_nim_metadata_text(
     *,
     response_schema: dict | None = None,
     response_progress: Callable[[str], None] | None = None,
+    max_tokens: int | None = None,
 ) -> str:
     if model in NIM_METADATA_MODELS:
         image_data_url = build_nim_metadata_preview(image_path)
@@ -986,6 +987,8 @@ def generate_nim_metadata_text(
         temperature=temperature,
         top_p=top_p,
     )
+    if max_tokens is not None:
+        payload["max_tokens"] = max_tokens
     if response_schema is not None:
         payload["response_format"] = {
             "type": "json_schema",
