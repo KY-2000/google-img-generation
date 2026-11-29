@@ -970,6 +970,9 @@ def generate_nim_metadata_text(
     temperature: float,
     top_p: float,
     usage_callback: Callable[[dict[str, int | float]], None] | None = None,
+    *,
+    response_schema: dict | None = None,
+    response_progress: Callable[[str], None] | None = None,
 ) -> str:
     if model in NIM_METADATA_MODELS:
         image_data_url = build_nim_metadata_preview(image_path)
@@ -983,6 +986,11 @@ def generate_nim_metadata_text(
         temperature=temperature,
         top_p=top_p,
     )
+    if response_schema is not None:
+        payload["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {"name": "stock_metadata", "strict": True, "schema": response_schema},
+        }
 
     request = urllib.request.Request(
         f"{client['base_url']}/v1/chat/completions",
@@ -1002,9 +1010,13 @@ def generate_nim_metadata_text(
 
         usage_callback(extract_openai_usage(response_json))
 
-    response_text = response_json["choices"][0]["message"]["content"]
+    choice = response_json["choices"][0]
+    finish_reason = choice.get("finish_reason") or "unknown"
+    if response_progress is not None:
+        response_progress(f"NIM metadata response model={model} finish_reason={finish_reason}")
+    response_text = choice["message"]["content"]
     if not response_text:
-        raise RuntimeError("The metadata API response did not contain text output.")
+        raise RuntimeError(f"The metadata API response did not contain text output (finish_reason={finish_reason}).")
 
     return response_text.strip()
 

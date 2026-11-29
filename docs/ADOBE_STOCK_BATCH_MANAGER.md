@@ -63,6 +63,10 @@ If Hydrogen returns HTTP 503, metadata falls back to
 `gemini-3.8-flash` through Vertex AI. These selections work with local and cloud
 image generation. Offline test mode makes no metadata calls.
 
+The three NIM models in the preset receive a strict JSON Schema for the selected
+upload platform. Local metadata validation still checks the result. The Activity
+Log records the finish reason returned by NIM, including token-limit stops.
+
 **Parallel assets** runs up to 1, 2, or 3 assets from the active queue at
 once. Default is 1. Each asset runs image generation, QC, and metadata in
 order. The dashboard shows one progress card per slot with the asset's position

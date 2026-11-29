@@ -426,6 +426,8 @@ class StockPipeline:
                 )
                 if dreamstime:
                     metadata_kwargs["platform"] = "Dreamstime"
+                if provider == "nim" and self.metadata_generate_text is None:
+                    metadata_kwargs["response_progress"] = lambda message: self._emit_progress(asset_id, message)
                 if self.usage_recorder is not None:
                     metadata_kwargs["usage_callback"] = lambda usage: self._record_usage(
                         asset_id=asset_id, operation="metadata_generation", provider=provider, model=model,

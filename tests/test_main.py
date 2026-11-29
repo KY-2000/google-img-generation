@@ -490,6 +490,40 @@ class MetadataPromptTests(unittest.TestCase):
             with Image.open(image_path) as original:
                 self.assertEqual(original.size, (4096, 2304))
 
+    def test_stock_nim_requests_use_the_platform_schema_and_report_finish_reason(self):
+        from PIL import Image
+        from stock_pipeline.metadata_generator import NIM_METADATA_MODELS, generate_metadata_for_asset
+
+        expected_fields = {
+            "Adobe Stock": {"title", "keywords", "category_code", "category_name", "qc"},
+            "Dreamstime": {"title", "description", "keywords", "subject_category_codes"},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            image = Path(directory) / "original.png"
+            Image.new("RGB", (64, 64)).save(image)
+            for platform, fields in expected_fields.items():
+                for model in NIM_METADATA_MODELS:
+                    with self.subTest(platform=platform, model=model):
+                        progress = mock.Mock()
+                        response = mock.MagicMock()
+                        response.__enter__.return_value.read.return_value = json.dumps({
+                            "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}],
+                        }).encode()
+                        with mock.patch("main.urllib.request.urlopen", return_value=response) as call:
+                            generate_metadata_for_asset(
+                                client=main.build_nim_metadata_client("test"), provider="nim", image_path=image,
+                                theme="test", generation_prompt="test", category_list="test", system_prompt="test",
+                                model=model, platform=platform, response_progress=progress,
+                            )
+                        response_format = json.loads(call.call_args.args[0].data)["response_format"]
+                        self.assertEqual(response_format["type"], "json_schema")
+                        self.assertTrue(response_format["json_schema"]["strict"])
+                        schema = response_format["json_schema"]["schema"]
+                        self.assertEqual(set(schema["properties"]), fields)
+                        self.assertEqual(set(schema["required"]), fields)
+                        self.assertFalse(schema["additionalProperties"])
+                        progress.assert_called_once_with(f"NIM metadata response model={model} finish_reason=stop")
+
 
 class MetadataParsingTests(unittest.TestCase):
     def test_parse_metadata_response_extracts_upload_fields(self):

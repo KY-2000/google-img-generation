@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import json
 import re
+from functools import cache
 from pathlib import Path
 from typing import Any, Callable
+
+from .dreamstime_rejections import MAX_DREAMSTIME_TITLE_LENGTH
 
 
 NEMOTRON_VL_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
@@ -13,6 +16,23 @@ NIM_METADATA_MODELS = (
     "stepfun-ai/step-5-preview",
     NEMOTRON_VL_MODEL,
 )
+
+
+@cache
+def metadata_response_schema(platform: str) -> dict[str, Any]:
+    if platform == "Dreamstime":
+        properties = {
+            "title": {"type": "string", "minLength": 1, "maxLength": MAX_DREAMSTIME_TITLE_LENGTH},
+            "description": {"type": "string", "minLength": 1},
+            "keywords": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "subject_category_codes": {"type": "array", "maxItems": 2, "items": {"type": "integer"}},
+        }
+    else:
+        path = Path(__file__).resolve().parents[1] / "schemas" / "metadata.schema.json"
+        stored_properties = json.loads(path.read_text(encoding="utf-8"))["properties"]
+        # The pipeline supplies the remaining fields after generation.
+        properties = {key: stored_properties[key] for key in ("title", "keywords", "category_code", "category_name", "qc")}
+    return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
 def build_metadata_user_prompt(theme: str, generation_prompt: str, category_list: str,
@@ -48,6 +68,7 @@ def generate_metadata_for_asset(
     asset_id: str | None = None, project_root: Path | None = None,
     usage_callback: Callable[[dict[str, int | float]], None] | None = None,
     platform: str = "Adobe Stock",
+    response_progress: Callable[[str], None] | None = None,
 ) -> str:
     import main as legacy
 
@@ -70,4 +91,7 @@ def generate_metadata_for_asset(
     )
     if usage_callback is not None:
         generator_kwargs["usage_callback"] = usage_callback
+    if provider == "nim" and model in NIM_METADATA_MODELS:
+        generator_kwargs["response_schema"] = metadata_response_schema(platform)
+        generator_kwargs["response_progress"] = response_progress
     return generator(**generator_kwargs)

@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 import main as legacy
 from stock_pipeline.dreamstime_rejections import MAX_DREAMSTIME_TITLE_LENGTH, build_dreamstime_row
 from stock_pipeline.manager_runtime import redactor
-from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL, parse_metadata_json
+from stock_pipeline.metadata_generator import NEMOTRON_VL_MODEL, metadata_response_schema, parse_metadata_json
 
 
 SYSTEM_PROMPT = f"""Write English metadata for a Dreamstime commercial stock listing.
@@ -106,6 +106,7 @@ def prepare_rows(asset_ids: list[str], price: int, *, root: Path = ROOT) -> list
                     try:
                         raw = legacy.generate_nim_metadata_text(
                             nim, jpeg, prompt, SYSTEM_PROMPT, NEMOTRON_VL_MODEL, 0.2, 0.9,
+                            response_schema=metadata_response_schema("Dreamstime"),
                         )
                     except HTTPError as exc:
                         if exc.code != 429:
