@@ -396,6 +396,13 @@ class BackendAdaptersTests(unittest.TestCase):
         self.assertEqual(rel["top"][0]["query"], "seamless floral")
         self.assertEqual(rel["rising"][0]["value"], 320)
 
+    def test_trendspy_backend_forwards_nonzero_request_delay(self):
+        fake_mod = mock.MagicMock()
+        with mock.patch.object(gt.importlib, "import_module", return_value=fake_mod):
+            backend = gt.TrendspyBackend(language="en", request_delay=5.0)
+            backend._ensure_client()
+        fake_mod.Trends.assert_called_once_with(language="en", request_delay=5.0, max_retries=1)
+
     def test_trendspyg_backend_comparison_and_single_keyword(self):
         fake_mod = mock.MagicMock()
         fake_mod.download_google_trends_interest_over_time.return_value = [
