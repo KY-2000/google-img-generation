@@ -431,6 +431,8 @@ class ManagerTests(unittest.TestCase):
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
         self.assertIn("gflow recovered", activity)
+        timers = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertIn({"key": "gflow:cooldown", "label": "gflow cooldown · Vertex AI in use", "deadline": 300}, timers)
 
     def test_gflow_pacing_counts_only_finished_upscales_and_can_stop_during_pause(self):
         from stock_pipeline.gflow_image import GFlowDeferred, GFlowImages, GFlowPacing
@@ -439,6 +441,7 @@ class ManagerTests(unittest.TestCase):
         now = 0
         stop = False
         events = []
+        timers = []
         sizes = iter(((2048, 2048), (1024, 1024), (2048, 2048), (2048, 2048)))
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
         flow = GFlowImages("gemini-3-pro-image", pacing=pacing, should_stop=lambda: stop)
@@ -459,7 +462,8 @@ class ManagerTests(unittest.TestCase):
 
         def generate():
             return flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
-                                 thinking_level=None, progress=events.append)
+                                 thinking_level=None, progress=events.append,
+                                 on_wait=lambda *timer: timers.append(timer))
 
         with (patch.object(flow, "_run", side_effect=command),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
@@ -472,6 +476,7 @@ class ManagerTests(unittest.TestCase):
             self.assertIsNotNone(generate())
             self.assertEqual(choose_delay.call_args.args, (1, 3))
             self.assertIn("gflow completed 2 images with 2K upscale; pausing new gflow images for 2 minutes", events)
+            self.assertIn(("batch", "gflow batch pause · before the next image", now + 120), timers)
             now += 10
             before = now
             self.assertIsNotNone(generate())
@@ -551,6 +556,10 @@ class ManagerTests(unittest.TestCase):
             )
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(requests, [("t2i", "--model", 0), ("upscale", media, 4), ("upscale", media, 124)])
+        self.assertEqual([(timer["key"], timer["deadline"]) for event in self.events
+                          if (timer := event.get("countdown"))], [
+            ("gflow:upscale", 4), ("gflow:upscale", None), ("gflow:activity", 124), ("gflow:activity", None),
+        ])
         self.generate.assert_not_called()
         upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
         self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
@@ -608,10 +617,28 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["generation_started"], 0)
         gflow.assert_called_once()
         self.generate.assert_not_called()
+        self.assertIn({"countdown": {"key": "gflow:activity", "label": "", "deadline": None}}, self.events)
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             asset = registry.list_assets()[0]
             self.assertEqual(asset["status"], "PROMPT_READY")
             self.assertIsNone(asset["image_path"])
+
+    def test_parallel_metadata_retry_sends_and_clears_countdown(self):
+        self.write("retry.json", self.production("Metadata", two=True))
+        response = json.dumps(sample_model_metadata())
+        self.metadata = Mock(side_effect=[RuntimeError("429"), response, response])
+        self.pipeline = lambda **options: StockPipeline(
+            **options, image_generate_bytes=self.generate, metadata_generate_text=self.metadata,
+            max_attempts=2, retry_initial_wait=4,
+        )
+        with patch("stock_pipeline.orchestrator.time.sleep") as wait:
+            report = self.run_batch(max_workers=2, metadata_model="gemini-3.8-flash")
+        self.assertEqual(report["status"], "COMPLETE", report)
+        wait.assert_called_once_with(4)
+        started, cleared = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertTrue(started["label"].endswith("Metadata generation retry"))
+        self.assertIsInstance(started["deadline"], float)
+        self.assertEqual(cleared, {"key": started["key"], "label": "", "deadline": None})
 
     def test_hydrogen_without_developer_key_can_run(self):
         self.write("metadata.json", self.production("Metadata"))

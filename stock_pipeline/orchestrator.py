@@ -51,7 +51,7 @@ class StockPipeline:
         metadata_fallback: Event | None = None,
         nim_unavailable: dict[str, Event] | None = None,
         on_image_rate_limit: Callable[[str], bool] | None = None,
-        asset_stage: Callable[[str, str], None] | None = None,
+        asset_stage: Callable[..., None] | None = None,
         metadata_platform: str = "adobe",
     ):
         self.project_root = project_root
@@ -123,6 +123,10 @@ class StockPipeline:
         if self.model_call_recorder is not None:
             self.model_call_recorder(operation, "vertex" if provider == "google" else provider, model, outcome)
 
+    def _show_countdown(self, asset_id: str, key: str, label: str, deadline: float | None) -> None:
+        if self.asset_stage is not None:
+            self.asset_stage(asset_id, "countdown", key=key, label=label, deadline=deadline)
+
     def _with_retries(self, operation: Callable[[], Any], logger: AssetLogger, step: str, *,
                       on_failure: Callable[[], None],
                       fallback_on_429: bool = False) -> Any:
@@ -156,7 +160,13 @@ class StockPipeline:
                 if not retry:
                     raise
                 if wait_seconds:
-                    time.sleep(wait_seconds)
+                    key = f"{asset_id}:{step}"
+                    label = f"{asset_id} · {step.replace('_', ' ').capitalize()} retry"
+                    self._show_countdown(asset_id, key, label, time.monotonic() + wait_seconds)
+                    try:
+                        time.sleep(wait_seconds)
+                    finally:
+                        self._show_countdown(asset_id, key, "", None)
                 wait_seconds *= 2
         raise RuntimeError(f"{step} failed after {self.max_attempts} attempts")
 
@@ -336,6 +346,11 @@ class StockPipeline:
                         asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
                         thinking_level=self.image_thinking_level, begin=begin_image,
                         progress=lambda message: self._emit_progress(asset_id, message),
+                        on_wait=lambda kind, label, deadline: self._show_countdown(
+                            asset_id, f"gflow:{kind}",
+                            f"{asset_id} · {label}" if label and kind in {"activity", "upscale"} else label,
+                            deadline,
+                        ),
                         on_result=lambda operation, outcome: self._record_model_call(
                             operation, "gflow", self.image_model, outcome),
                     )

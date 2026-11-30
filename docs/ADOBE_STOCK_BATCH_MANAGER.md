@@ -52,6 +52,8 @@ of the run. The Activity Log records
 the source, fallback, and recovery. Completed images are reused. **Model Calls**
 shows total, succeeded, and failed attempts for each step, provider, and model.
 Retries count separately, and metadata rejected by validation counts as failed.
+The lane panel shows live countdowns for gflow waits, the Vertex AI fallback
+cooldown, and timed retries for model requests.
 
 For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image.
 

@@ -1092,6 +1092,8 @@ class Desktop:
             panel = self.progress_panels.get(lane)
             if event.get("asset_progress") and panel:
                 panel.update_asset_card(event["asset_progress"])
+            if event.get("countdown") and panel:
+                panel.update_countdown(event["countdown"])
             if event.get("upload_progress") and panel:
                 panel.update_upload_panel(event["upload_progress"])
             if event.get("phase") and panel:
@@ -1162,6 +1164,7 @@ class Desktop:
                 self.show_preview(event["preview"])
             if "exit" in event:
                 for panel in self.progress_panels.values():
+                    panel.clear_countdowns()
                     for asset_id in list(panel.asset_slots):
                         panel.update_asset_card({"asset_id": asset_id, "stage": "interrupted"})
                 self.dismiss_preview()

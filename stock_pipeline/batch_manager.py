@@ -474,6 +474,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             }
 
             def show_asset_stage(aid, stage, **fields):
+                if stage == "countdown":
+                    emit({"countdown": fields})
+                    return
                 event = {"asset_id": aid, "stage": stage, **fields}
                 if stage == "preparing":
                     event.update(index=asset_positions[aid], total=report["total_assets"],
@@ -564,7 +567,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                             **pipeline_options, registry=asset_registry,
                             progress=lambda message: events.put(("progress", message)),
                             usage_recorder=lambda **usage: events.put(("usage", usage)),
-                            asset_stage=lambda asset_id, stage: events.put(("stage", (asset_id, stage))),
+                            asset_stage=lambda asset_id, stage, **fields: events.put(("stage", (asset_id, stage, fields))),
                         )
                         succeeded = process_one_asset(asset_registry, asset, lambda row: worker.process_asset(
                             row, reserve_image=reserve_image,
@@ -583,7 +586,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         if kind == "usage":
                             ledger.record(**payload)
                         elif kind == "stage":
-                            show_asset_stage(*payload)
+                            aid, stage, fields = payload
+                            show_asset_stage(aid, stage, **fields)
                         elif kind == "finish":
                             finish_asset(*payload)
                         else:
