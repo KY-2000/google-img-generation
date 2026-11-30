@@ -27,18 +27,17 @@ For each run, the script does this:
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+
 - `ffmpeg`
-- `google-genai`
-- `numpy`
-- `Pillow`
 - Google Cloud CLI (`gcloud`)
 
 Install Python dependencies:
 
 ```bash
-pip install google-genai numpy pillow
+python -m pip install -r requirements.txt
 ```
+
+For the optional `--backend trendspyg` mode, run `python -m pip install trendspyg`.
 
 Install `ffmpeg` on macOS with Homebrew:
 
