@@ -531,6 +531,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
+                log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
+                    f"{pacing.activity_max_minutes} minutes before one retry", "Generation")
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":

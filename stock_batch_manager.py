@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 from collections import deque
-from dataclasses import astuple
+from dataclasses import astuple, replace
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -323,7 +323,7 @@ class Desktop:
         self.metrics = {key: tk.StringVar(value="—") for key in ("total", "pending", "generated", "uploaded", "failed")}
         window.title(TITLE)
         window.minsize(780, 785)
-        window.geometry("1000x845")
+        window.geometry("1000x875")
         window.configure(bg="#edf0f3")
         window.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -440,17 +440,21 @@ class Desktop:
                                                 values=("Q2", "Q4"), width=4, state="readonly")
         self.text_encoder_picker.pack(side="left")
         self.text_encoder_picker.state(["disabled"])
-        pacing_row = ttk.Frame(container)
-        pacing_row.pack(fill="x", pady=(0, 8))
         self.gflow_entries = []
-        for label, value in zip(
-            ("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"), self.gflow_values,
+        for labels, values, hint in (
+            (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
+             self.gflow_values[:5], "0 images disables batch pause"),
+            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], ""),
         ):
-            ttk.Label(pacing_row, text=label).pack(side="left", padx=(0, 6))
-            entry = ttk.Entry(pacing_row, textvariable=value, width=5)
-            entry.pack(side="left", padx=(0, 8))
-            self.gflow_entries.append(entry)
-        ttk.Label(pacing_row, text="0 images disables batch pause").pack(side="left")
+            pacing_row = ttk.Frame(container)
+            pacing_row.pack(fill="x", pady=(0, 8))
+            for label, value in zip(labels, values):
+                ttk.Label(pacing_row, text=label).pack(side="left", padx=(0, 6))
+                entry = ttk.Entry(pacing_row, textvariable=value, width=5)
+                entry.pack(side="left", padx=(0, 8))
+                self.gflow_entries.append(entry)
+            if hint:
+                ttk.Label(pacing_row, text=hint).pack(side="left")
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
         modes = ttk.Frame(container)
         modes.pack(fill="x", pady=(0, 8))
@@ -761,7 +765,8 @@ class Desktop:
                 except ValueError as exc:
                     raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
                 pacing = GFlowPacing(*pacing_values)
-                generation_args.extend(("--gflow-pacing", *(str(value) for value in astuple(pacing))))
+                values = tuple(map(str, astuple(pacing)))
+                generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:]))
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1230,6 +1235,7 @@ def main():
     parser.add_argument("--max-images", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--max-workers", type=int, choices=(1, 2, 3), default=1, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-pacing", nargs=5, type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-activity-pause", nargs=2, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
     args = parser.parse_args()
@@ -1239,6 +1245,9 @@ def main():
     if args.worker:
         try:
             pacing = GFlowPacing(*args.gflow_pacing) if args.gflow_pacing is not None else None
+            if args.gflow_activity_pause is not None:
+                minimum, maximum = args.gflow_activity_pause
+                pacing = replace(pacing or GFlowPacing(), activity_min_minutes=minimum, activity_max_minutes=maximum)
         except ValueError as exc:
             parser.error(str(exc))
         return worker(args.worker, args.cdp, args.profile, args.offline_test, args.image_model, args.metadata_model,

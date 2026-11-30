@@ -480,21 +480,96 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(events.count("t2i"), 4)
             self.assertEqual(now - before, 118)
 
-    def test_gflow_stops_probing_after_repeated_unusual_activity(self):
-        from stock_pipeline.gflow_image import GFlowImages
+    def test_gflow_waits_then_stops_for_the_run_after_repeated_unusual_activity(self):
+        from stock_pipeline.gflow_image import GFlowImages, GFlowPacing
 
         messages = []
+        now = 0
+        request_times = []
+
+        def reject(*args, **kwargs):
+            request_times.append(now)
+            return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+
+        def wait(seconds):
+            nonlocal now
+            now += seconds
+
         with (patch("shutil.which", return_value="gflow-test.exe"),
-              patch("subprocess.run", return_value=SimpleNamespace(
-                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
-              )) as command,
-              patch("stock_pipeline.gflow_image.monotonic", side_effect=[0, 299, 300, 300, 900], create=True)):
-            flow = GFlowImages("gemini-3-pro-image")
+              patch("subprocess.run", side_effect=reject),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=wait),
+              patch("stock_pipeline.gflow_image.randint", return_value=45) as choose_delay):
+            flow = GFlowImages("gemini-3-pro-image", pacing=GFlowPacing())
             for _ in range(4):
                 self.assertIsNone(flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
                                                 thinking_level=None, progress=messages.append))
-        self.assertEqual(command.call_count, 2)
+        self.assertEqual(request_times, [0, 45 * 60])
+        choose_delay.assert_called_once_with(30, 60)
+        self.assertIn("waiting 45 minutes", "\n".join(messages))
         self.assertIn("gflow paused for the rest of this run", messages[-1])
+
+    def test_gflow_retries_a_rejected_upscale_with_the_same_media_id(self):
+        from stock_pipeline.gflow_image import GFlowPacing
+
+        self.write("flow.json", self.production("Flow"))
+        self.generate = Mock(side_effect=self.generate)
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        now = 0
+        requests = []
+
+        def wait(seconds):
+            nonlocal now
+            now += seconds
+
+        def gflow(command, **kwargs):
+            action = command[2]
+            requests.append((action, command[3], now))
+            if action == "t2i":
+                return SimpleNamespace(returncode=0, stdout=media, stderr="")
+            if len(requests) == 2:
+                return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+            images = Path(command[command.index("--out") + 1]) / "images" / "test"
+            images.mkdir(parents=True)
+            Image.new("RGB", (2048, 2048)).save(images / f"{media}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=wait)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image", prefer_gflow=True,
+                gflow_pacing=GFlowPacing(upscale_min_seconds=4, upscale_max_seconds=4,
+                                        activity_min_minutes=2, activity_max_minutes=2),
+            )
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(requests, [("t2i", "--model", 0), ("upscale", media, 4), ("upscale", media, 124)])
+        self.generate.assert_not_called()
+        upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
+        self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
+
+    def test_gflow_stop_during_activity_pause_defers_the_asset_without_vertex(self):
+        self.write("flow.json", self.production("Flow"))
+        self.generate = Mock(side_effect=self.generate)
+
+        def stop_during_wait(_seconds):
+            self.stop_requested = True
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(
+                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
+              )) as gflow,
+              patch("stock_pipeline.gflow_image.sleep", side_effect=stop_during_wait)):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
+        self.assertEqual(report["status"], "STOPPED", report)
+        self.assertEqual(report["generation_started"], 0)
+        gflow.assert_called_once()
+        self.generate.assert_not_called()
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            asset = registry.list_assets()[0]
+            self.assertEqual(asset["status"], "PROMPT_READY")
+            self.assertIsNone(asset["image_path"])
 
     def test_hydrogen_without_developer_key_can_run(self):
         self.write("metadata.json", self.production("Metadata"))

@@ -41,11 +41,14 @@ Enter 0 images to disable batch pauses. A batch pause delays the next gflow
 image while metadata and other allowed work can continue.
 Flow ignores the queue's `resolution` setting and checks for at least 4,000,000 pixels
 and the requested aspect ratio. Flow manifests report `resolution: 2K` and keep
-the original queue value under `queue_resolution` when available. After a Flow
+the original queue value under `queue_resolution` when available. After an ordinary Flow
 generation or upscale failure, the Vertex AI API uses the queue's original
 resolution and API sampling settings for a five-minute cooldown. The next new
-image after cooldown tries gflow again. If Flow reports unusual activity twice
-in one run, further images use Vertex AI for that run. The Activity Log records
+image after cooldown tries gflow again. If Flow reports unusual activity, the
+worker pauses for a random time in the **gflow unusual activity pause (min)**
+range (30–60 minutes by default), then retries the same generation or upscale
+once. If the retry reports unusual activity again, Vertex AI handles the rest
+of the run. The Activity Log records
 the source, fallback, and recovery. Completed images are reused. **Model Calls**
 shows total, succeeded, and failed attempts for each step, provider, and model.
 Retries count separately, and metadata rejected by validation counts as failed.

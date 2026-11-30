@@ -314,14 +314,17 @@ class StockPipeline:
                 self._manifest(asset_id)
                 return
             original_path = asset_dir / "original.png"
+            image_begun = False
 
             def begin_image():
+                nonlocal image_begun
                 self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
                 # Record a new target before the request so resume can reuse an atomic write.
                 # An older image left by an explicit force run is not that target.
                 self.registry.update_asset(asset_id, image_model=self.image_model,
                                            image_path=str(original_path) if not original_path.exists() else None)
                 self.registry.transition(asset_id, "IMAGE_GENERATING")
+                image_begun = True
 
             started = time.perf_counter()
             flow_bytes = None
@@ -337,6 +340,8 @@ class StockPipeline:
                             operation, "gflow", self.image_model, outcome),
                     )
                 except GFlowDeferred:
+                    if image_begun:
+                        self.registry.reset_for_image(asset_id)
                     self._manifest(asset_id)
                     return
             if flow_bytes is not None:

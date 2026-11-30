@@ -30,6 +30,8 @@ class GFlowPacing:
     pause_after_images: int = 10
     pause_min_minutes: int = 15
     pause_max_minutes: int = 30
+    activity_min_minutes: int = 30
+    activity_max_minutes: int = 60
 
     def __post_init__(self):
         if not 0 <= self.upscale_min_seconds <= self.upscale_max_seconds:
@@ -38,10 +40,12 @@ class GFlowPacing:
             raise ValueError("gflow images per pause must be nonnegative. Use 0 to disable.")
         if not 0 <= self.pause_min_minutes <= self.pause_max_minutes:
             raise ValueError("gflow batch pause must have minimum ≤ maximum (nonnegative minutes).")
+        if not 1 <= self.activity_min_minutes <= self.activity_max_minutes:
+            raise ValueError("gflow unusual activity pause must have 1 ≤ minimum ≤ maximum (minutes).")
 
 
 class GFlowDeferred(Exception):
-    """A stop request arrived before a new Flow image started."""
+    """A stop request arrived before a Flow request could start or retry."""
 
 
 class FlowActivityRejected(RuntimeError):
@@ -63,7 +67,6 @@ class GFlowImages:
                 self._executable = str(windows_uv_executable)
         self._lock = Lock()
         self._retry_at: float | None = None
-        self._activity_rejected = False
         self._finished_since_pause = 0
         self._pause_until = 0.0
 
@@ -87,6 +90,27 @@ class GFlowImages:
             raise RuntimeError(message)
         return result.stdout
 
+    def _wait_until(self, deadline: float) -> None:
+        while not self.should_stop():
+            remaining = deadline - monotonic() if deadline else 0
+            if remaining <= 0:
+                return
+            sleep(min(remaining, 1))
+        self.on_defer()
+        raise GFlowDeferred()
+
+    def _run_with_activity_retry(self, operation, stage, *args, progress, on_result) -> str:
+        try:
+            return self._run(stage, *args)
+        except FlowActivityRejected as exc:
+            if on_result is not None:
+                on_result(operation, "failed")
+            minutes = randint(self.pacing.activity_min_minutes, self.pacing.activity_max_minutes)
+            progress(f"gflow unusual activity: waiting {minutes} minutes before retrying {stage}; {self.redact(exc)}")
+            self._wait_until(monotonic() + minutes * 60)
+            progress(f"gflow unusual activity pause ended; retrying {stage}")
+            return self._run(stage, *args)
+
     def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_result=None,
                  begin=lambda: None) -> bytes | None:
         # A shared Flow login only supports one CLI operation at a time.
@@ -94,12 +118,7 @@ class GFlowImages:
             remaining = self._pause_until - monotonic() if self._pause_until else 0
             if remaining > 0 and not self.should_stop():
                 progress(f"gflow batch pause: waiting {remaining:.0f} seconds before the next image")
-            while remaining > 0 and not self.should_stop():
-                sleep(min(remaining, 1))
-                remaining = self._pause_until - monotonic()
-            if self.should_stop():
-                self.on_defer()
-                raise GFlowDeferred()
+            self._wait_until(self._pause_until)
             self._pause_until = 0.0
             begin()
             retrying = self._retry_at is not None
@@ -116,9 +135,10 @@ class GFlowImages:
                         level = thinking_level.lower()
                         thinking = ["--thinking-level", "low" if level == "minimal" else level]
                     operation = "image_generation"
-                    result = self._run(
-                        "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
+                    result = self._run_with_activity_retry(
+                        operation, "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
                         "--count", "1", "--output", "id", "--out", folder, *thinking, "--", prompt,
+                        progress=progress, on_result=on_result,
                     )
                     try:
                         media_id = str(UUID(result.strip()))
@@ -133,7 +153,10 @@ class GFlowImages:
                     progress("image source=gflow: downloading the 2K upscale")
                     scale = GFLOW_RESOLUTION.lower()
                     operation = "image_upscale"
-                    self._run("gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder)
+                    self._run_with_activity_retry(
+                        operation, "gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,
+                        progress=progress, on_result=on_result,
+                    )
                     files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
                     if len(files) != 1:
                         raise RuntimeError("gflow 2K upscale did not save one image")
@@ -148,15 +171,13 @@ class GFlowImages:
             except (OSError, RuntimeError, ValueError) as exc:
                 if on_result is not None and operation is not None and self._executable is not None:
                     on_result(operation, "failed")
-                activity_rejected = isinstance(exc, FlowActivityRejected)
-                if self._executable is None or (activity_rejected and self._activity_rejected):
+                if self._executable is None or isinstance(exc, FlowActivityRejected):
                     self._retry_at = float("inf")
                     fallback = "gflow paused for the rest of this run; using Vertex AI API"
                 else:
                     self._retry_at = monotonic() + GFLOW_RETRY_MINUTES * 60
                     fallback = (f"using Vertex AI API during a {GFLOW_RETRY_MINUTES}-minute cooldown; "
                                 "the next new image after cooldown will try gflow")
-                self._activity_rejected |= activity_rejected
                 progress(f"{self.redact(exc)}; {fallback}")
                 return None
             if on_result is not None:
