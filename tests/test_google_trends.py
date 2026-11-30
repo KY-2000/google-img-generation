@@ -508,7 +508,7 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
                 sleep_fn=lambda _: None,
             )
             # Zero manual keywords: should auto-enable --discover (RSS + default categories + stock_radar preset)
-            exit_code = cli.main(["--output", str(output_path), "--quiet"], collector=collector)
+            exit_code = cli.main(["--rss-geos", "US", "--output", str(output_path), "--quiet"], collector=collector)
             self.assertEqual(exit_code, 0)
             data = json.loads(output_path.read_text(encoding="utf-8"))
 
@@ -608,7 +608,53 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
         text = cli.format_presets()
         for name in expected:
             self.assertIn(name, text)
+        for geo_preset in ("global_stock", "eu_core", "eu_full", "english_core", "us_my"):
+            self.assertIn(geo_preset, text)
+
+    def test_european_geo_presets_and_multi_region_explore(self):
+        rss_geos_seen: list[str] = []
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            output_path = tmp / "eu_multi.json"
+            backend = FakeTrendsBackend()
+            collector = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache",
+                client=backend,
+                rss_fetcher=lambda geo: (rss_geos_seen.append(geo) or SAMPLE_RSS_XML),
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            exit_code = cli.main(
+                [
+                    "--backend",
+                    "trendspyg",
+                    "--preset",
+                    "evergreen",
+                    "--geo-preset",
+                    "eu_core",
+                    "--explore-geos",
+                    "GB",
+                    "DE",
+                    "FR",
+                    "--include-related",
+                    "--output",
+                    str(output_path),
+                    "--quiet",
+                ],
+                collector=collector,
+            )
+            self.assertEqual(exit_code, 0)
+            self.assertEqual(rss_geos_seen, ["GB", "DE", "FR", "NL"])
+            data = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(data["settings"]["explore_geos"], ["GB", "DE", "FR"])
+            self.assertEqual(data["settings"]["rss_geos"], ["GB", "DE", "FR", "NL"])
+            self.assertEqual(sorted(data["regional_explore"].keys()), ["DE", "FR", "GB"])
+            summary_text = cli.format_summary(data, output_path)
+            self.assertIn("Multi-region Explore comparison (GB, DE, FR)", summary_text)
+            self.assertIn("[DE] Rising:", summary_text)
 
 
 if __name__ == "__main__":
     unittest.main()
+

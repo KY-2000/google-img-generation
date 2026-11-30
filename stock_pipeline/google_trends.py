@@ -36,6 +36,16 @@ VALID_BACKENDS = ("auto", "trendspy", "trendspyg", "rss_only")
 
 VALID_TRENDSPYG_ENGINES = ("http", "auto", "browser")
 
+DEFAULT_RSS_GEOS: tuple[str, ...] = ("US", "GB", "DE", "FR", "NL", "MY")
+
+GEO_PRESETS: dict[str, tuple[str, ...]] = {
+    "global_stock": ("US", "GB", "DE", "FR", "NL", "MY"),
+    "eu_core": ("GB", "DE", "FR", "NL"),
+    "eu_full": ("GB", "DE", "FR", "NL", "IT", "ES", "SE"),
+    "english_core": ("US", "GB", "CA", "AU", "MY"),
+    "us_my": ("US", "MY"),
+}
+
 DEFAULT_DISCOVERY_CATEGORIES: dict[int, str] = {
     24: "Visual Art & Design",
     654: "Graphic Design",
@@ -231,13 +241,13 @@ _TRAFFIC_PATTERN = re.compile(r"^\s*([\d,.]+)\s*([KMBkmb])?\+?\s*$")
 _RSS_SPORTS_OR_NEWS_RE = re.compile(
     r"\b("
     r"vs\.?|nfl|nba|mlb|nhl|ncaa|ufc|wwe|fifa|uefa|epl|f1|gp|grand prix|"
-    r"premier league|champions league|la liga|serie a|bundesliga|"
+    r"premier league|champions league|europa league|la liga|serie a|bundesliga|ligue 1|eredivisie|"
     r"football|basketball|soccer|baseball|hockey|cricket|tennis|golf|boxing|"
     r"odds|playoffs|standings|score|scores|highlights|week \d+|"
     r"espn|yahoo sports|cbs sports|fox sports|bein sports|bleacher report|"
-    r"election|senate|congress|parliament|president|minister|"
+    r"election|senate|congress|parliament|president|minister|immigration|council tax|steuerfahndung|"
     r"lawsuit|arrested|indicted|shooting|murder|earthquake|crash|"
-    r"stock price|earnings|bitcoin price|crypto price"
+    r"stock price|earnings|bitcoin price|crypto price|nikkei|euromillions|lotto|wetter|météo"
     r")\b",
     re.IGNORECASE,
 )
@@ -1546,7 +1556,8 @@ class GoogleTrendsCollector:
         *,
         keywords: Iterable[str] = (),
         geo: str = "US",
-        rss_geos: Iterable[str] = ("US",),
+        explore_geos: Iterable[str] | None = None,
+        rss_geos: Iterable[str] = DEFAULT_RSS_GEOS,
         timeframe: str = "today 12-m",
         cat: int = 0,
         gprop: str = "",
@@ -1558,56 +1569,96 @@ class GoogleTrendsCollector:
     ) -> dict[str, Any]:
         rss_sections: list[dict[str, Any]] = []
         if include_rss:
-            unique_geos = normalize_keywords(rss_geos) or ["US"]
+            unique_geos = normalize_keywords(rss_geos) or list(DEFAULT_RSS_GEOS)
             for rss_geo in unique_geos:
                 rss_sections.append(self.fetch_rss(rss_geo, refresh=refresh))
 
+        if explore_geos is not None:
+            raw_explore = [str(g).strip().upper() for g in explore_geos]
+            target_geos: list[str] = []
+            seen_g: set[str] = set()
+            for g in raw_explore:
+                if g in seen_g:
+                    continue
+                seen_g.add(g)
+                target_geos.append(g)
+            if not target_geos:
+                target_geos = [geo.strip().upper()]
+        else:
+            target_geos = [geo.strip().upper()]
+
         cat_list = [int(c) for c in discovery_categories]
         effective_discovery_tf = discovery_timeframe or "today 3-m"
-        category_section: list[dict[str, Any]] = []
-        if cat_list:
-            category_section = self.fetch_category_trends(
-                cat_list,
-                geo=geo,
-                timeframe=effective_discovery_tf,
-                gprop=gprop,
-                refresh=refresh,
-            )
-
         cleaned_keywords = normalize_keywords(keywords)
-        iot_section: dict[str, Any] = {"batches": [], "keywords": {}}
-        related_section: dict[str, dict[str, Any]] = {}
-        if cleaned_keywords:
-            iot_section = self.fetch_interest_over_time(
-                cleaned_keywords,
-                geo=geo,
-                timeframe=timeframe,
-                cat=cat,
-                gprop=gprop,
-                refresh=refresh,
-            )
-            if include_related:
-                related_section = self.fetch_related_queries(
+
+        regional_explore: dict[str, dict[str, Any]] = {}
+        primary_category_section: list[dict[str, Any]] = []
+        primary_iot_section: dict[str, Any] = {"batches": [], "keywords": {}}
+        primary_related_section: dict[str, dict[str, Any]] = {}
+
+        for idx, target_geo in enumerate(target_geos):
+            geo_label = target_geo or "WORLDWIDE"
+            cat_sec: list[dict[str, Any]] = []
+            if cat_list:
+                cat_sec = self.fetch_category_trends(
+                    cat_list,
+                    geo=target_geo,
+                    timeframe=effective_discovery_tf,
+                    gprop=gprop,
+                    refresh=refresh,
+                )
+
+            iot_sec: dict[str, Any] = {"batches": [], "keywords": {}}
+            rel_sec: dict[str, dict[str, Any]] = {}
+            if cleaned_keywords:
+                iot_sec = self.fetch_interest_over_time(
                     cleaned_keywords,
-                    geo=geo,
+                    geo=target_geo,
                     timeframe=timeframe,
                     cat=cat,
                     gprop=gprop,
                     refresh=refresh,
                 )
+                if include_related:
+                    rel_sec = self.fetch_related_queries(
+                        cleaned_keywords,
+                        geo=target_geo,
+                        timeframe=timeframe,
+                        cat=cat,
+                        gprop=gprop,
+                        refresh=refresh,
+                    )
+
+            if idx == 0:
+                primary_category_section = cat_sec
+                primary_iot_section = iot_sec
+                primary_related_section = rel_sec
+
+            if len(target_geos) > 1:
+                reg_highlights = build_discover_highlights([], cat_sec, iot_sec, rel_sec)
+                regional_explore[geo_label] = {
+                    "geo": geo_label,
+                    "category_trends": cat_sec,
+                    "interest_over_time": iot_sec,
+                    "related_queries": rel_sec,
+                    "radar_ranked": reg_highlights["radar_ranked"],
+                    "related_rising": reg_highlights["related_rising"],
+                }
 
         highlights = build_discover_highlights(
             rss_sections,
-            category_section,
-            iot_section,
-            related_section,
+            primary_category_section,
+            primary_iot_section,
+            primary_related_section,
         )
         self._sync_cache_stats()
-        return {
+        primary_geo_label = target_geos[0] or "WORLDWIDE"
+        report: dict[str, Any] = {
             "generated_at": now_kl_iso(),
             "backend": getattr(self.client, "name", "rss_only") if self.client is not None else "rss_only",
             "settings": {
-                "geo": geo.strip().upper() or "WORLDWIDE",
+                "geo": primary_geo_label,
+                "explore_geos": [g or "WORLDWIDE" for g in target_geos],
                 "rss_geos": [section["geo"] for section in rss_sections],
                 "timeframe": timeframe,
                 "cat": int(cat),
@@ -1625,7 +1676,10 @@ class GoogleTrendsCollector:
             "warnings": list(self.stats.warnings),
             "discover_highlights": highlights,
             "rss": rss_sections,
-            "category_trends": category_section,
-            "interest_over_time": iot_section,
-            "related_queries": related_section,
+            "category_trends": primary_category_section,
+            "interest_over_time": primary_iot_section,
+            "related_queries": primary_related_section,
         }
+        if regional_explore:
+            report["regional_explore"] = regional_explore
+        return report
