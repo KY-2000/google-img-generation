@@ -37,7 +37,9 @@ Install Python dependencies:
 python -m pip install -r requirements.txt
 ```
 
-For the optional `--backend trendspyg` mode, run `python -m pip install trendspyg`.
+The requirements include `gflow-cli` and both Trends backends (`trendspy` and
+`trendspyg`). For Git, Node.js, browser setup, and local image generation, see
+the [Batch Manager installation checklist](docs/ADOBE_STOCK_BATCH_MANAGER.md#first-run).
 
 Install `ffmpeg` on macOS with Homebrew:
 

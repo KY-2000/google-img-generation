@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import io
+import os
 import shutil
 import subprocess
+import sysconfig
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -65,6 +67,11 @@ class GFlowImages:
         self.should_stop = should_stop
         self.on_defer = on_defer
         self._executable = shutil.which("gflow")
+        if self._executable is None:
+            script_name = "gflow.exe" if os.name == "nt" else "gflow"
+            installed_executable = Path(sysconfig.get_path("scripts")) / script_name
+            if installed_executable.is_file():
+                self._executable = str(installed_executable)
         if self._executable is None:
             windows_uv_executable = Path.home() / ".local/bin/gflow.exe"
             if windows_uv_executable.is_file():

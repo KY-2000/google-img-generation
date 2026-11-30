@@ -7,7 +7,14 @@ process. The single-queue CLI and manual Adobe uploader remain available.
 
 ## First run
 
-From the repository directory, install the Python and Node dependencies:
+Install Python 3.11+ with Tkinter, Git and Node.js with npm. Install Microsoft
+Edge for Adobe and Dreamstime upload automation and Google Chrome for Flow
+sign-in. Keep `ffmpeg` on `PATH` for the legacy background-removal command.
+Google Cloud CLI provides `gcloud` for application default credentials and
+`bq` for reconciliations against a BigQuery billing export.
+
+From the repository directory, install the Python packages (including
+`gflow-cli`, `trendspy`, and `trendspyg`) and Node Playwright:
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -15,6 +22,20 @@ npm ci
 ~~~
 
 If the virtual environment is missing, first run `python -m venv .venv`.
+Install the browser runtime for `gflow-cli` and sign in with an account that has
+Google Flow access:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\gflow.exe --version
+.\.venv\Scripts\gflow.exe auth login --browser chrome
+~~~
+
+These commands use the CLI installed in `.venv`. The manager also recognizes
+an existing installation on `PATH` or in the Windows `uv` tool directory.
+Local image generation additionally requires the `sd-cli` executable and model
+files listed under [Production generation routes](#production-generation-routes).
+
 Configure `.env` and Google credentials as for the single-queue pipeline.
 Choose **Upload to** before checking queues. **Adobe Stock** saves Adobe drafts
 as usual. **Dreamstime** sends JPEGs over FTP, checks the signed-in Dreamstime

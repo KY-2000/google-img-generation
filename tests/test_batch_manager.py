@@ -358,6 +358,18 @@ class ManagerTests(unittest.TestCase):
             ("vertex", "gemini-3.8-flash"),
         ])
 
+    def test_gflow_finds_the_venv_install_without_an_activated_shell(self):
+        import os
+        from stock_pipeline.gflow_image import GFlowImages
+
+        executable = self.root / ("gflow.exe" if os.name == "nt" else "gflow")
+        executable.touch()
+        with (
+            patch("stock_pipeline.gflow_image.shutil.which", return_value=None),
+            patch("stock_pipeline.gflow_image.sysconfig.get_path", return_value=str(self.root)),
+        ):
+            self.assertEqual(GFlowImages("gemini-3-pro-image")._executable, str(executable))
+
     def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)
         background = queue["assets"][0]
