@@ -98,6 +98,11 @@ def parse_args(argv=None):
         ),
     )
     parser.add_argument(
+        "--list-presets",
+        action="store_true",
+        help="List all built-in seed keyword presets and exit without making network requests.",
+    )
+    parser.add_argument(
         "--discover-cats",
         nargs="+",
         type=int,
@@ -269,8 +274,8 @@ def format_summary(report: dict, output_path: Path) -> str:
 
     related_rising = highlights.get("related_rising") or []
     if related_rising:
-        lines.append(f"Related rising queries (top {min(15, len(related_rising))}):")
-        for row in related_rising[:15]:
+        lines.append(f"Related rising queries (top {min(25, len(related_rising))}):")
+        for row in related_rising[:25]:
             growth = row.get("formatted_value") or row.get("value")
             lines.append(f"  - [{row['seed_keyword']}] {row['query']} ({growth})")
 
@@ -293,8 +298,19 @@ def format_summary(report: dict, output_path: Path) -> str:
     return "\n".join(lines)
 
 
+def format_presets() -> str:
+    lines = ["Available local Google Trends seed presets:"]
+    for name in sorted(KEYWORD_PRESETS.keys()):
+        kws = KEYWORD_PRESETS[name]
+        lines.append(f"  - {name} ({len(kws)} keywords): {', '.join(kws)}")
+    return "\n".join(lines)
+
+
 def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
     args = parse_args(argv)
+    if args.list_presets:
+        print(format_presets())
+        return 0
     effective_backend = "rss_only" if args.rss_only else args.backend
     cache_dir = args.cache_dir if args.cache_dir.is_absolute() else PROJECT_ROOT / args.cache_dir
     output_path = (

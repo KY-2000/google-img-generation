@@ -587,8 +587,28 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             self.assertEqual(gt.KNOWN_CATEGORY_NAMES[574], "Stock Photography")
             self.assertEqual(gt.KNOWN_CATEGORY_NAMES[290], "Packaging")
 
+    def test_expanded_presets_and_list_presets_cli(self):
+        expected = {
+            "stock_radar",
+            "patterns_textiles",
+            "cards_stationery",
+            "food_packaging",
+            "seasonal_2027",
+            "discover_seeds",
+            "discover_seeds_deep",
+            "evergreen",
+            "seasonal",
+        }
+        self.assertTrue(expected.issubset(set(gt.KEYWORD_PRESETS.keys())))
+        for name, terms in gt.KEYWORD_PRESETS.items():
+            normalized = gt.normalize_keywords(terms)
+            self.assertEqual(len(normalized), len(terms), f"duplicate or blank term in preset {name}")
+            self.assertEqual(len(terms) % 5, 0, f"preset {name} should be a multiple of 5 for crisp batching")
+        self.assertEqual(cli.main(["--list-presets"]), 0)
+        text = cli.format_presets()
+        for name in expected:
+            self.assertIn(name, text)
+
 
 if __name__ == "__main__":
     unittest.main()
-
-
