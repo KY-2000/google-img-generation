@@ -34,6 +34,8 @@ DEFAULT_MAX_RETRIES = 2
 DEFAULT_MAX_RATE_LIMIT_ERRORS = 2
 VALID_BACKENDS = ("auto", "trendspy", "trendspyg", "rss_only")
 
+VALID_TRENDSPYG_ENGINES = ("http", "auto", "browser")
+
 DEFAULT_DISCOVERY_CATEGORIES: dict[int, str] = {
     24: "Visual Art & Design",
     654: "Graphic Design",
@@ -43,40 +45,81 @@ DEFAULT_DISCOVERY_CATEGORIES: dict[int, str] = {
     293: "Weddings",
 }
 
+KNOWN_CATEGORY_NAMES: dict[int, str] = {
+    **DEFAULT_DISCOVERY_CATEGORIES,
+    25: "Advertising & Marketing",
+    66: "Pets & Animals",
+    70: "Gifts & Special Event Items",
+    100: "Cards & Greetings",
+    122: "Cooking & Recipes",
+    137: "Homemaking & Interior Decor",
+    145: "Spas & Beauty Services",
+    234: "Make-Up & Cosmetics",
+    269: "Gardening & Landscaping",
+    284: "Crafts",
+    290: "Packaging",
+    323: "Flowers",
+    336: "Business Plans & Presentations",
+    439: "Photographic & Digital Arts",
+    574: "Stock Photography",
+    578: "Skins Themes & Wallpapers",
+    611: "Yoga & Pilates",
+    700: "Teaching & Classroom Resources",
+    907: "Baked Goods",
+    916: "Coffee & Tea",
+    956: "Event Planning",
+    1223: "Clip Art & Animated GIFs",
+    1230: "Fiber & Textile Arts",
+    1274: "Christian Holidays",
+    1275: "Islamic Holidays",
+    1299: "Machine Learning & Artificial Intelligence",
+    1361: "Art & Craft Supplies",
+    1375: "Business Cards & Stationary",
+}
+
 KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
     "stock_radar": (
-        # Batch 1: Patterns & Backgrounds
-        "seamless floral pattern",
-        "minimalist abstract background",
-        "watercolor texture background",
-        "geometric seamless pattern",
+        # Batch 1: Patterns & Backgrounds (comparable 2-word design terms)
+        "floral pattern",
+        "abstract background",
+        "watercolor background",
+        "geometric pattern",
         "botanical wallpaper",
-        # Batch 2: Seasonal & Events
+        # Batch 2: Cards, Packaging & Commercial Design
+        "greeting card",
+        "gift wrap",
+        "packaging design",
+        "menu design",
+        "business card",
+        # Batch 3: Seasonal & Event Signals
         "christmas clipart",
-        "new year greeting background",
-        "lunar new year illustration",
-        "wedding invitation floral",
-        "valentine card background",
-        # Batch 3: Food, Lifestyle & Packaging
-        "coffee illustration",
-        "bakery pastry illustration",
-        "matcha tea illustration",
-        "gift wrapping paper pattern",
-        "menu design template",
+        "new year card",
+        "lunar new year",
+        "valentine card",
+        "wedding invitation",
+    ),
+    "discover_seeds": (
+        # Broad stock-domain seed terms for rising-query discovery (works cleanly with trendspyg)
+        "clipart",
+        "wallpaper",
+        "floral pattern",
+        "greeting card",
+        "packaging design",
+        "abstract background",
     ),
     "evergreen": (
-        "seamless floral pattern",
-        "minimalist abstract background",
-        "coffee illustration",
-        "bakery pastry illustration",
-        "watercolor texture background",
+        "floral pattern",
+        "abstract background",
+        "watercolor background",
+        "botanical wallpaper",
+        "packaging design",
     ),
     "seasonal": (
         "christmas clipart",
-        "new year greeting background",
-        "lunar new year illustration",
-        "wedding invitation floral",
-        "valentine card background",
+        "new year card",
+        "lunar new year",
+        "valentine card",
+        "wedding invitation",
     ),
 }
 
@@ -328,6 +371,7 @@ def build_discover_highlights(
     rss_sections: list[dict[str, Any]],
     category_trends: list[dict[str, Any]],
     iot_section: dict[str, Any],
+    related_queries: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     fit_rank = {"CANDIDATE": 0, "REVIEW": 1, "NOISE": 2}
     rss_counts = {"CANDIDATE": 0, "REVIEW": 0, "NOISE": 0}
@@ -386,6 +430,29 @@ def build_discover_highlights(
             )
     category_rising.sort(key=lambda x: -_numeric_rising_value(x.get("value")))
 
+    related_rising: list[dict[str, Any]] = []
+    seen_related: set[str] = set()
+    for seed_kw, entry in (related_queries or {}).items():
+        if entry.get("status") != "ok":
+            continue
+        for row in entry.get("rising") or []:
+            query = str(row.get("query") or "").strip()
+            if not query:
+                continue
+            q_key = query.casefold()
+            if q_key in seen_related:
+                continue
+            seen_related.add(q_key)
+            related_rising.append(
+                {
+                    "seed_keyword": seed_kw,
+                    "query": query,
+                    "value": row.get("value"),
+                    "formatted_value": row.get("formatted_value"),
+                }
+            )
+    related_rising.sort(key=lambda x: -_numeric_rising_value(x.get("value")))
+
     radar_ranked: list[dict[str, Any]] = []
     for kw, entry in (iot_section.get("keywords") or {}).items():
         summary = entry.get("summary") or {}
@@ -411,6 +478,7 @@ def build_discover_highlights(
         "rss_counts": rss_counts,
         "rss_candidates": rss_non_noise,
         "category_rising": category_rising[:25],
+        "related_rising": related_rising[:30],
         "radar_ranked": radar_ranked,
     }
 
@@ -823,9 +891,18 @@ def _parse_related_queries_mapping(raw: Any) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def create_trends_backend(backend: str = "auto", *, language: str = "en") -> TrendsBackend | None:
+def create_trends_backend(
+    backend: str = "auto",
+    *,
+    language: str = "en",
+    trendspyg_engine: str = "http",
+) -> TrendsBackend | None:
     if backend not in VALID_BACKENDS:
         raise ValueError(f"backend must be one of {VALID_BACKENDS}, got {backend!r}")
+    if trendspyg_engine not in VALID_TRENDSPYG_ENGINES:
+        raise ValueError(
+            f"trendspyg_engine must be one of {VALID_TRENDSPYG_ENGINES}, got {trendspyg_engine!r}"
+        )
     if backend == "rss_only":
         return None
     if backend == "trendspy":
@@ -839,13 +916,13 @@ def create_trends_backend(backend: str = "auto", *, language: str = "en") -> Tre
             raise RuntimeError(
                 "trendspyg is not installed. Run `pip install trendspyg` or switch to --backend rss_only."
             )
-        return TrendspygBackend()
+        return TrendspygBackend(engine=trendspyg_engine)
 
     # backend == "auto": prefer lightweight pure-HTTP trendspy, fall back to trendspyg
     if importlib.util.find_spec("trendspy") is not None:
         return TrendspyBackend(language=language)
     if importlib.util.find_spec("trendspyg") is not None:
-        return TrendspygBackend()
+        return TrendspygBackend(engine=trendspyg_engine)
     return None
 
 
@@ -879,6 +956,7 @@ class GoogleTrendsCollector:
         cache_dir: Path | str = DEFAULT_CACHE_DIR,
         backend: str = "auto",
         language: str = "en",
+        trendspyg_engine: str = "http",
         batch_size: int = MAX_BATCH_SIZE,
         delay_min: float = DEFAULT_DELAY_MIN,
         delay_max: float = DEFAULT_DELAY_MAX,
@@ -904,7 +982,11 @@ class GoogleTrendsCollector:
 
         self.cache = TrendsDiskCache(cache_dir, clock_fn=clock_fn)
         self.backend_mode = backend
-        self.client = client if client is not None else create_trends_backend(backend, language=language)
+        self.client = (
+            client
+            if client is not None
+            else create_trends_backend(backend, language=language, trendspyg_engine=trendspyg_engine)
+        )
         self.batch_size = batch_size
         self.delay_min = float(delay_min)
         self.delay_max = float(delay_max)
@@ -1253,7 +1335,7 @@ class GoogleTrendsCollector:
                 results.append(
                     {
                         "category_id": cat_id,
-                        "category_name": DEFAULT_DISCOVERY_CATEGORIES.get(cat_id, f"Category {cat_id}"),
+                        "category_name": KNOWN_CATEGORY_NAMES.get(cat_id, f"Category {cat_id}"),
                         "from_cache": False,
                         "status": "skipped_no_backend",
                         "error": msg,
@@ -1264,7 +1346,7 @@ class GoogleTrendsCollector:
             return results
 
         for cat_id in unique_cats:
-            cat_name = DEFAULT_DISCOVERY_CATEGORIES.get(cat_id, f"Category {cat_id}")
+            cat_name = KNOWN_CATEGORY_NAMES.get(cat_id, f"Category {cat_id}")
             cache_params = {
                 "backend": getattr(self.client, "name", "custom"),
                 "category_id": cat_id,
@@ -1394,7 +1476,12 @@ class GoogleTrendsCollector:
                     refresh=refresh,
                 )
 
-        highlights = build_discover_highlights(rss_sections, category_section, iot_section)
+        highlights = build_discover_highlights(
+            rss_sections,
+            category_section,
+            iot_section,
+            related_section,
+        )
         self._sync_cache_stats()
         return {
             "generated_at": now_kl_iso(),

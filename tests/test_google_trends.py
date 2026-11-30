@@ -551,7 +551,37 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             data2 = json.loads(out2.read_text(encoding="utf-8"))
             self.assertTrue(all(entry["from_cache"] for entry in data2["category_trends"]))
 
+    def test_trendspyg_discover_uses_seeds_and_prints_related_rising(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            output_path = tmp / "trendspyg_discover.json"
+            backend = FakeTrendsBackend()
+            collector = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache",
+                client=backend,
+                rss_fetcher=lambda _geo: SAMPLE_RSS_XML,
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            exit_code = cli.main(
+                ["--backend", "trendspyg", "--discover", "--output", str(output_path), "--quiet"],
+                collector=collector,
+            )
+            self.assertEqual(exit_code, 0)
+            # trendspyg discovery skips empty-string category calls and uses discover_seeds + related_queries
+            self.assertEqual(backend.category_calls, [])
+            self.assertEqual(backend.related_calls, list(gt.KEYWORD_PRESETS["discover_seeds"]))
+            data = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(data["discover_highlights"]["related_rising"]), len(gt.KEYWORD_PRESETS["discover_seeds"]))
+            summary_text = cli.format_summary(data, output_path)
+            self.assertIn("Related rising queries", summary_text)
+            self.assertIn("clipart seamless", summary_text)
+            self.assertEqual(gt.KNOWN_CATEGORY_NAMES[574], "Stock Photography")
+            self.assertEqual(gt.KNOWN_CATEGORY_NAMES[290], "Packaging")
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
