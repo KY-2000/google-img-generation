@@ -1,0 +1,777 @@
+{
+  "run_id": "TF_category_crawler_20261130_r150758",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-11-30T15:07:58+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "product_line": "commercial_background",
+    "timezone": "Asia/Kuala_Lumpur",
+    "research_date": "2026-11-30",
+    "research_language": "zh-CN",
+    "local_google_trends_signals": {
+      "collected_date": "2026-11-30",
+      "tools": [
+        "trendspy (stock_radar 15 keywords, US 12m)",
+        "trendspyg (discover_seeds 6 keywords + rising queries, US 12m)",
+        "Google Trends Official RSS (US, MY)"
+      ],
+      "commercial_signals_used": [
+        "gift wrap (+69.2% momentum, latest=7, max=27)",
+        "greeting card (+25.0% momentum, latest=4, max=16)",
+        "personalized greeting card (+160% rising query)",
+        "cheetah print wallpaper (+120% rising query)",
+        "wallpaper (+4.3% momentum, mean=68.92) & how to change iphone wallpaper (+250%)",
+        "business card (mean=64.31, max=100 evergreen leader)",
+        "floral pattern (mean=28.69) & geometric pattern (mean=13.6)",
+        "lunar new year (trough latest=1, max=100 -> 9-week pre-peak window for 2027-02-06) & valentine card (trough latest=0, max=8 -> 10.5-week window)"
+      ],
+      "ip_and_noise_filtered_out": [
+        "katseye wallpaper",
+        "stranger things wallpaper",
+        "michael jackson wallpaper",
+        "gucci wallpaper",
+        "pokemon 30th anniversary",
+        "spotify wrapped",
+        "backrooms wallpaper (IP name excluded)"
+      ]
+    },
+    "re_evaluated_prior_watchlist": {
+      "source_run_id": "TF_category_crawler_20261128_r035256",
+      "total_re_evaluated": 12,
+      "promoted_to_approved": [
+        "W25 (Deep Navy Watercolor Horizon Executive Business Card & Slide)",
+        "W26 (Hand-Carved Indian Paisley Block Print on Warm Cream, marigold removed)",
+        "W27 (Ceramic Olive Oil Cruet, Garlic & Basil Left-Border Recipe Card)",
+        "W31 (Wild Blueberry, White Blossom & Leaf Preserve Wrap on Buttermilk Ivory)"
+      ],
+      "retained_in_watchlist": [
+        "W02",
+        "W16",
+        "W22",
+        "W28",
+        "W32",
+        "W33"
+      ],
+      "moved_to_excluded": [
+        "W29 (wisteria overlaps W48_decorative_r01; peony ribbon absorbed into C04)",
+        "W30 (travertine ledge overlaps W47_r02 travertine & r035256 sandstone alcove)"
+      ]
+    },
+    "selected_categories": [
+      "动物纹与手工肌理无缝图案 (Graphic resources / Lifestyle)",
+      "个性化贺卡与商务名片留白底图 (Business / Plants and flowers / Lifestyle)",
+      "2027 早春三连档季节提前量：春节、斋月与情人节 (Culture and religion / Graphic resources)",
+      "手作餐饮包装与烹饪菜谱底图 (Food & Drinks / Graphic resources)",
+      "手工木刻佩斯利与 2027 触感通透光影底图 (Graphic resources / Technology / Business)"
+    ],
+    "candidate_summary": {
+      "total_candidates": 35,
+      "approved": 13,
+      "watchlist": 12,
+      "excluded": 10
+    },
+    "first_tests": [
+      "Seamless Hand-Painted Warm Oat and Espresso Cheetah Spot Gouache Pattern",
+      "Hand-Painted Burgundy Peony and Dusty Blush Ribbon Corner Personalized Greeting Card"
+    ],
+    "sampling_rule": "本轮启动时（2026-11-30 15:07:58 +08:00）对 stock.adobe.com/my/illustrations 及 Artist Hub 单次探测仍返回 HTTP/2 403 (x-datadome: protected)，按规范立即停采，Adobe Stock 原生卡记 0、覆盖率不可计算、站内供给记未知。结合用户当日 Windows 本机住宅 IP 实测 Google Trends（trendspy + trendspyg + US/MY RSS）商业信号，在补充公开商用图库（Vecteezy/Dreamstime/Shutterstock）按 5 类共执行 19 组检索（15 组初查 + 4 组补采缩略图查询，全部返回结果），预先设定每类抽取 5 张代表性公开预览图（共 25 张，优先各宽词与用途词前排）实际打开目视核对，遇阻即停；其余未抽样卡片一律标为「仅标题或元数据」。",
+    "sample_counts": {
+      "adobe_stock_native": {
+        "raw_cards": 0,
+        "distinct_ids": 0,
+        "previews_attempted": 0,
+        "previews_verified": 0,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 0,
+        "visual_audit_coverage": "不可计算",
+        "block_reason": "2026-11-30 15:08 +08:00 单次探测 https://stock.adobe.com/my/illustrations 与 Artist Hub 均返回 HTTP/2 403 (x-datadome: protected)，立即停采。"
+      },
+      "supplementary_public_stock": {
+        "queries_executed": 19,
+        "queries_with_results": 19,
+        "raw_cards": 180,
+        "distinct_cards": 124,
+        "distinct_cards_with_preview_url": 62,
+        "previews_attempted": 25,
+        "previews_verified": 25,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 99,
+        "visual_audit_coverage": "20.16% (25/124)",
+        "unattempted_reason": "按每类 5 张预设抽样限额控制规模，其余 99 条标为「仅标题或元数据」。"
+      }
+    },
+    "history_check": {
+      "github_main_queues_checked": 37,
+      "incoming_files": 33,
+      "production_files": 4,
+      "total_historical_assets_checked": 339,
+      "newly_synced_since_last_run": [
+        "queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json (4 assets)",
+        "queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json (3 assets)",
+        "queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json (3 assets)",
+        "queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json (4 assets)"
+      ],
+      "research_page_status": "无法直读直写（https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3 需登录鉴权，已生成完整补录文档）。"
+    },
+    "scoring_note": "严格遵循任务所列 7 项细分满分（25+20+10+15+10+10+5=95），topic_score 为 7 项真实之和；因 Adobe Stock 原生页面受 DataDome 阻断，需求证据分保守封顶于 18/20。",
+    "source_urls": [
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://trends.google.com/trending/rss?geo=US",
+      "https://trends.google.com/trending/rss?geo=MY",
+      "https://elements.envato.com/learn/product-packaging-design-trends",
+      "https://patternweaver.ai/blog/gift-wrap-stationery-trends-2027/",
+      "https://www.giffywalls.co.uk/blogs/inspiration-hub/wallpaper-trends-dominating",
+      "https://www.gallerycollection.com/blog/holiday-card-design-trends/",
+      "https://oddplan.com/blogs/articles/2027-business-card-trends",
+      "https://weandthecolor.com/the-top-10-graphic-design-trends-for-2027-are-about-process-not-ai/212398",
+      "https://www.rmg.co.uk/stories/time/lunar-new-year-dates-animals-zodiac",
+      "https://hijri-miladi.com/ramadan-date",
+      "https://www.vecteezy.com/free-vector/leopard-print-seamless",
+      "https://www.vecteezy.com/free-vector/watercolor-flower-border",
+      "https://www.dreamstime.com/photos-images/texture-background-business-card.html",
+      "https://www.dreamstime.com/illustration/navy-watercolor-background.html",
+      "https://www.vecteezy.com/vector-art/87081888-chinese-new-year-seamless-pattern-background-with-red-hexagonal-plum-blossom-lattice-texture-oriental-festive-luxury-geometric-line-art-illustration",
+      "https://www.dreamstime.com/islamic-geometric-gold-pattern-emerald-green-background-design-intricate-gold-geometric-islamic-pattern-dark-teal-background-image358841729",
+      "https://www.vecteezy.com/vector-art/27162979-cacao-seamless-pattern-vector-illustration-natural-chocolate-organic-sweet-food-graphic-art-sketch-cocoa-vintage-package",
+      "https://www.dreamstime.com/illustration/watercolor-blueberry-seamless-pattern.html",
+      "https://www.dreamstime.com/illustration/olive-oil-watercolor.html",
+      "https://www.dreamstime.com/abstract-colorful-block-print-pattern-traditional-indian-paisley-pattern-jpg-image145382971",
+      "https://www.dreamstime.com/illustration/frosted-glass-cover.html",
+      "https://www.dreamstime.com/illustration/watercolor-stripe-seamless-pattern.html"
+    ],
+    "limitations": "1) stock.adobe.com 仍受 DataDome HTTP 403 阻断，本轮未采得 Adobe Stock 原生素材卡，站内供给记为未知；2) 研究页 chatgpt.com/space 仍需登录无法直读直写，已提供完整补录文本；3) 补充公开商用图库 25 张实看样本仅能反映已检视画面中的嵌字误匹配、低质感矢量与同质化特征，不能代表全部未检视结果，且无法仅凭缩略图确认原图四边精确无缝或真实透明通道；4) Google Trends 为相对搜索热度信号，不直接等同于 Adobe Stock 销量或下载量。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Warm Oat and Espresso Cheetah Spot Gouache Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm oat linen, toasted caramel, espresso umber, muted sand, soft taupe",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless surface pattern crafted for boutique gift wrapping paper, interior accent wallpaper, stationery covers, and lifestyle fabric printing. Design a single self-contained repeating cheetah spot pattern across a softly textured warm oat cotton-linen ground, arranged in an airy organic half-drop rhythm with balanced negative space so every edge tiles continuously without seams, borders, or harsh grid lines. Paint irregular hand-formed cheetah rosettes, broken curved brackets, and delicate scattered dry-brush flecks in toasted caramel, roasted espresso umber, and muted warm sand, replacing flat neon or aggressive orange vector spots with calm quiet-luxury craftsmanship. Render in tactile matte gouache with visible bristle grain, subtle pigment translucency, and fine woven fabric fiber texture beneath the brushwork. Illuminate evenly with soft neutral overhead studio daylight for uniform print repeatability and a refined artisanal mood. Deliver one opaque flat raster tile completely free of text, logos, watermarks, mockups, frames, or animal faces.",
+      "negative_prompt": "text, logos, watermarks, mockups, bright neon red or pink ground, harsh saturated orange vector fur, hard-edged clipart spots, animal faces, paw prints, visible tile seams, vignette shadows, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "动物纹与手工肌理无缝图案 (Graphic resources / Lifestyle)",
+        "base_topic": "暖燕麦亚麻底手绘水粉猎豹纹无缝包装与壁纸图案",
+        "buyer_persona": "礼盒与包装纸设计师、精品壁纸与家纺品牌、时尚文具封面美编",
+        "design_reuse_cases": [
+          "高端礼品包装纸与精品购物袋四边连续满印底纹",
+          "静奢风室内装饰壁纸、笔记本封面与织物印花平铺图案",
+          "美妆与香氛品牌社媒背景及产品衬纸纹理"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends：trendspyg 挖出 cheetah print wallpaper (+120%) 飙升，trendspy 实测 gift wrap (+69.2%) 与 wallpaper (+4.3%) 走高，且契合 2027 触感静奢壁纸与满版手绘包装纸趋势。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库 5 张实看样本全部为高饱和红/紫/橙扁平硬边矢量（Vecteezy:75742352、52333164，Dreamstime:212094807、132077465、197713115），缺乏温润手工水粉与织物肌理版本。",
+        "distinctiveness": "彻底重构色彩、材质与节奏：以暖燕麦亚麻底搭配焦糖与深焙咖啡色手绘哑光水粉斑点与干笔细点，留出舒朗呼吸间距并保证四边无缝连续，避免廉价硬边动物纹。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 37 份历史队列（339 条资产中 cheetah/leopard 命中为 0），无任何重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:75742352",
+          "Vecteezy:52333164",
+          "Dreamstime:212094807",
+          "Dreamstime:132077465",
+          "Dreamstime:197713115"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/leopard-print-seamless",
+          "https://www.dreamstime.com/leopard-background-seamless-pattern-animal-print-cheetah-vector-illustration-skin-texture-image212094807",
+          "https://www.dreamstime.com/illustration/leopard-print-wallpaper.html",
+          "https://www.giffywalls.co.uk/blogs/inspiration-hub/wallpaper-trends-dominating"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Brushed Charcoal and Chalk Organic Zebra Stripe Linen Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 83,
+      "topic_bucket": "APPROVED",
+      "palette": "raw ecru linen, soft charcoal ink, warm stone grey, pale chalk",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 seamless textile and wallpaper surface pattern designed for mobile wallpapers, boutique vertical gift bags, apparel linings, and modern organic home decor. Build one continuous self-contained repeating pattern across a fine woven raw ecru linen ground, ensuring top, bottom, left, and right edges connect cleanly for effortless tiling. Compose fluid, tapering hand-brushed organic zebra stripes that weave gently across the frame in softly varied charcoal sumi-ink and warm stone-grey strokes, maintaining generous chalk-cream intervals so the rhythm stays calm and architectural rather than dizzying. Render with authentic dry-brush watercolor and matte ink texture showing feathered bristle edges, subtle ink absorption into natural flax fibers, and gentle tonal softness instead of stark black-and-white vector contrast. Use flat even diffuse studio illumination with zero hotspots or edge vignetting for reliable commercial print production. Deliver one opaque raster pattern completely free of text, logos, watermarks, borders, mockups, or wildlife silhouettes.",
+      "negative_prompt": "text, logos, watermarks, mockups, stark pure black and blinding white vector contrast, harsh digital zigzags, optical illusion dizziness, zebra animal silhouettes, visible seams, vignette, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "动物纹与手工肌理无缝图案 (Graphic resources / Lifestyle)",
+        "base_topic": "生坯亚麻底炭墨干笔有机斑马纹竖版无缝壁纸与礼袋图案",
+        "buyer_persona": "手机壁纸与数字文具创作者、家居织物与墙纸设计师、极简品牌包装美编",
+        "design_reuse_cases": [
+          "9:16 竖版手机壁纸、社媒故事质感底图与数字手账封面",
+          "精品礼袋立面、服饰衬布与靠枕纺织品无缝连续印花",
+          "极简室内装饰挂画与家居品牌目录纹理衬底"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends：wallpaper (+4.3%, mean=68.92)、how to change iphone wallpaper (+250%) 与 cheetah print wallpaper (+120%) 同步走热，叠加 2027 有机手绘壁纸趋势。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；公开图库动物纹样本以高反差纯黑白/霓虹硬边矢量为主（Vecteezy:75742352 等），缺柔和炭墨干笔亚麻肌理竖版无缝方案。",
+        "distinctiveness": "以生坯亚麻织纹与炭墨干笔流动斑马线条取代生硬黑白矢量，与同轮 C01 暖燕麦水粉点状猎豹纹在轮廓、色系与横竖比例（9:16 vs 16:9）上形成彻底区分。",
+        "similar_content_review": "已核查 GitHub main 全部 37 份历史队列（zebra 命中为 0），且与本轮 C01 点状暖色猎豹纹、C13 鼠尾草竖向细条纹无视觉混淆，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 22,
+          "demand_evidence": 17,
+          "differentiation": 8,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:75742352",
+          "Dreamstime:197713115"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/leopard-print",
+          "https://www.dreamstime.com/illustration/animal-print-seamless-patterns.html",
+          "https://www.giffywalls.co.uk/blogs/inspiration-hub/wallpaper-trends-dominating"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Deep Navy Watercolor Horizon Wash Executive Business Card and Slide Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Prussian navy, muted slate indigo, misty steel blue, warm ivory cotton paper",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 refined executive presentation slide and luxury business card background built for corporate keynotes, financial briefings, consulting portfolios, and clean brand stationery. Anchor the lower third of the composition with a calm, horizontally layered mineral watercolor wash in deep Prussian navy and muted slate indigo that feathers organically upward into pale misty steel blue, leaving the entire upper two-thirds as a clean, bright warm-ivory cold-pressed cotton paper copy field for dark serif or sans-serif typography, data charts, and corporate logos. Keep the watercolor horizon gently undulating with natural pigment granulation, subtle wet-on-wet blooms, and tactile rag paper grain rather than glossy 2010s digital blue gradients or ornate gold geode lines. Illuminate with soft even studio daylight to convey quiet authority, clarity, and contemporary craft. Deliver a single opaque raster sheet strictly free of text, card mockups, glitter veins, geometric overlays, frames, logos, or watermarks.",
+      "negative_prompt": "text, logos, watermarks, business card mockups, glossy 3D corporate blue waves, gold geode glitter veins, marble cracks, harsh neon cyan, cluttered polygons, borders, frames, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "个性化贺卡与商务名片留白底图 (Business / Graphic resources)",
+        "base_topic": "深普鲁士蓝水彩地平线晕染高管名片与演示留白背景（上轮观察项 W25 升格）",
+        "re_evaluation_note": "上轮 W25 因同轮已入选 C09/C10 商务线暂留 79 分观察；本轮本机实测 Google Trends 显示 business card 均值高达 64.31（15 词最高大盘），且实看公开商务蓝底样本多为过时高光波浪渐变（Dreamstime:84336776）或带金边晶洞婚礼卡（Dreamstime:201190797），本方案以克制手绘深蓝矿物水彩底缘+上方三分之二暖白棉纸留白精准补缺，升格入选。",
+        "buyer_persona": "企业演示文稿设计师、咨询/金融/法务品牌美编、高端名片与信纸印前设计师",
+        "design_reuse_cases": [
+          "16:9 企业年度汇报、融资路演与高管 Keynote 封面及内页底图",
+          "律师、建筑师与咨询机构高端名片、信头纸及提案封面背景",
+          "B2B 网站 Hero 横幅与 LinkedIn 活动海报留白底图"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends：business card (mean=64.31, max=100) 为常青最高基线词，叠加 2027 名片纸面质感趋势（Oddplan, 2026-11）。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开样本偏过时光滑渐变波浪（Dreamstime:84336776）或俗套金线晶洞竖卡（Dreamstime:201190797），缺手绘矿物水彩纸感横版高管底图。",
+        "distinctiveness": "以冷压暖白棉纸为基，底部三分之一用深普鲁士蓝与板岩靛蓝湿画法自然收束为柔和地平线，上方三分之二保持高对比洁净排字区，完全剔除廉价金粉与光滑矢量波。",
+        "similar_content_review": "已核查 Dreamstime:84336776、201190797 及 GitHub main 全部 37 份历史队列（r143358 和纸地平线为暖灰米叠纸风，W48 仅含折叠领带），全库无深蓝水彩商务横版底图，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 9,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:84336776",
+          "Dreamstime:201190797"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/texture-background-business-card.html",
+          "https://www.dreamstime.com/illustration/navy-watercolor-background.html",
+          "https://oddplan.com/blogs/articles/2027-business-card-trends"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Burgundy Peony and Dusty Blush Ribbon Corner Personalized Greeting Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep burgundy peony, dusty rose blush, warm terracotta silk, muted olive leaf, creamy cotton paper",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Illustrate a 4K vertical 9:16 luxury personalized greeting card and invitation background tailored for milestone birthdays, thank-you notes, bridal showers, and boutique stationery shops. Arrange lush hand-painted botanical clusters diagonally across the upper-left and lower-right corners only, pairing layered deep burgundy peonies, soft dusty-blush garden rosebuds, muted olive foliage, and gently draped terracotta silk ribbon tails that anchor the floral clusters naturally. Preserve the entire central region and opposite corners as an open, luminous creamy cold-pressed cotton paper copy field with ample uncluttered breathing room for custom multilingual greetings, names, or monograms. Paint in rich botanical watercolor and delicate matte gouache accents showing petal translucency, organic brushstrokes, and tactile paper fiber tooth rather than pale washed-out clipart on stark white or overused thin gold rectangle frames. Bathe in soft diffuse window daylight for a warm, heirloom editorial mood. Deliver one opaque raster background free of text, borders, gold lines, card mockups, logos, or watermarks.",
+      "negative_prompt": "text, greetings lettering, Seamless Floral Border Set text, logos, watermarks, card mockups, thin gold rectangle frames, stark pure white void, washed-out flat clipart, wisteria vines, centered bouquet blocking center, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "个性化贺卡与商务名片留白底图 (Plants and flowers / Lifestyle)",
+        "base_topic": "酒红牡丹与陶土丝带对角留白竖版个性化贺卡背景",
+        "buyer_persona": "定制贺卡与电商印刷商家、婚礼请柬设计师、花艺与礼品品牌社媒美编",
+        "design_reuse_cases": [
+          "全年通用个性化定制贺卡（生日、感谢、周年庆与新婚祝福）9:16 竖版底图",
+          "精品文具电商可定制电子请柬与社媒故事海报背景",
+          "花店、甜品与香氛礼盒随附祝福卡印刷底图"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends：trendspyg 挖出 personalized greeting card (+160%) 显著飙升，trendspy 实测 greeting card (+25.0%) 持续走高，且精准呼应 2026–2027 贺卡向酒红/暖陶土饱满手绘花卉转向的趋势（Gallery Collection / Pattern Weaver）。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本存在纯白底淡粉发虚（Vecteezy:41640438）、拼条带字样张（Vecteezy:833958）及高度模板化双金线矩形框（Dreamstime:154546568）三大痛点。",
+        "distinctiveness": "摒弃双金线框与发白廉价粉花，用深酒红重瓣牡丹、淡烟粉花苞与陶土色垂坠丝带盘踞左上与右下对角，中央保留大片细腻奶油冷压棉纸供买家自由排字定制。",
+        "similar_content_review": "已对照 Vecteezy:41640438、833958、Dreamstime:154546568 及 GitHub main 全部 37 份历史队列（peony 全库 0 命中；r111029 橄榄枝为 16:9 绿叶白花，r035256 玉兰为单侧左缘象牙白花），无冲突，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:41640438",
+          "Vecteezy:833958",
+          "Dreamstime:154546568"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/watercolor-flower-border",
+          "https://www.dreamstime.com/photos-images/elegant-floral-border-watercolor-texture-invitation-greeting-card.html",
+          "https://www.gallerycollection.com/blog/holiday-card-design-trends/"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Winter Plum Blossom, Persimmon, and Cloud Wrap Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "matte warm vermilion, blush ivory blossom, ripe persimmon orange, dark ink brown, antique amber gold",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless festive wrapping paper and textile pattern crafted for Lunar New Year 2027 gift boxes, luxury tea tins, boutique red-envelope lining, and seasonal retail packaging. Design one continuous all-over repeating surface pattern across a rich matte warm-vermilion mulberry paper ground so all four edges tile seamlessly without seams or borders. Arrange graceful hand-painted dark ink-brown winter plum branches bearing pale blush-ivory five-petal blossoms, unopened crimson buds, plump orange persimmons with dark calyxes, and delicate wispy antique-gold ink cloud curls in an airy, balanced half-drop rhythm that gives every motif breathing room. Illustrate in artisanal East Asian mineral gouache and fine ink linework showing subtle brush dry-drag, petal shading, and handmade paper fibers instead of rigid red CAD grids or flat stamped gold flower icons. Light with even diffuse studio daylight for refined, festive heritage warmth. Deliver one opaque flat raster pattern free of text, calligraphy, zodiac animals, coins, logos, borders, or watermarks.",
+      "negative_prompt": "text, Chinese calligraphy, Happy New Year lettering, zodiac goat, dragons, shiny 3D gold coins, flat monochrome vector hexagon grid, rigid stamped flower clipart, harsh neon red, frames, borders, visible seams, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三连档季节提前量：春节、斋月与情人节 (Culture and religion / Graphic resources)",
+        "base_topic": "哑光朱砂桑皮纸手绘冬梅柿子祥云 2027 农历新年无缝礼盒包装图案",
+        "buyer_persona": "东南亚及全球华商礼盒包装设计师、茶酒糕点品牌视觉美编、节日礼品纸出版商",
+        "design_reuse_cases": [
+          "2027 农历新年（2 月 6 日，提前 9 周）年货礼盒、茶叶罐与糖果盒满印包装纸",
+          "高端利是封内衬纹样、精品购物袋与商场春节橱窗纹理背景",
+          "跨年份通用的东方节庆贺卡封底与餐厅团圆宴菜单底纹"
+        ],
+        "demand_evidence": "2027 农历新年定于 2027-02-06（距今仅 9 周），本机实测 Google Trends 显示 lunar new year 当前处于谷底 (latest=1, max=100)，叠加 gift wrap (+69.2%)，正值 Adobe Stock 提前 2–3 个月上新黄金卡位期。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；公开图库春节梅花无缝样本多为机械单色红线六边形矢量（Vecteezy:87081888）或生硬大红平涂金花图标阵（Vecteezy:54016781），缺少手工桑皮纸矿物水粉质感。",
+        "distinctiveness": "以哑光暖朱红手工桑皮纸替代刺眼纯红底，结合水墨梅枝、淡粉白梅花、吉祥橙红柿子与纤细古金祥云的舒朗错落无缝平铺，且不含生肖或年份文字实现跨年长效复用。",
+        "similar_content_review": "已核查 Vecteezy:87081888、54016781 及 GitHub main 全部 37 份历史队列（W44/W48_r01 均为火羊木刻/剪纸、饺子、捞生、红包袋，plum 与 persimmon 全库 0 命中），无重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 10,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:87081888",
+          "Vecteezy:54016781"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/vector-art/87081888-chinese-new-year-seamless-pattern-background-with-red-hexagonal-plum-blossom-lattice-texture-oriental-festive-luxury-geometric-line-art-illustration",
+          "https://www.vecteezy.com/vector-art/54016781-seamless-plum-flower-pattern-for-chinese-new-year-lunar-new-year-background-for-decoration-card-style-wrapping-paper",
+          "https://www.rmg.co.uk/stories/time/lunar-new-year-dates-animals-zodiac"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Gilded Eight-Point Star Ceramic Tile Pattern on Deep Emerald",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "deep glazed emerald green, warm antique brushed gold, muted jade undertone, dark pine grout",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless geometric tile surface pattern tailored for Ramadan and Eid 2027 luxury date boxes, festive gift wrapping paper, greeting card sleeves, and boutique hospitality packaging. Design a single continuous all-over repeating ceramic tile pattern that connects cleanly across all four edges with zero borders or seams. Compose generously scaled, legible eight-pointed Islamic geometric star medallions and clean interlocking hexagonal bands painted in warm antique brushed gold over richly glazed deep emerald-green ceramic tiles, ensuring clear medium-weight linework that prints crisply at packaging and thumbnail scale rather than overly cramped microscopic hairlines or harsh 3D floating metal cutouts. Show authentic handcrafted stoneware texture with subtle kiln-glaze tonal depth, faint organic glaze pooling near tile edges, and delicate matte-gold leaf brushwork. Illuminate evenly with soft neutral overhead studio light for dignified, luxurious warmth. Deliver one opaque flat raster tile completely free of text, calligraphy, crescents, lanterns, logos, or watermarks.",
+      "negative_prompt": "text, Arabic calligraphy, Ramadan Kareem lettering, harsh 3D drop shadows, floating metal cutout on gradient, microscopic unreadable dense hairline mesh, bright neon green, shiny CGI chrome, crescents, lanterns, visible tile seams, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三连档季节提前量：春节、斋月与情人节 (Culture and religion / Graphic resources)",
+        "base_topic": "深祖母绿手工窑变釉面古金八角星 2027 斋月开斋节无缝包装纹样",
+        "buyer_persona": "东南亚（马来西亚/印尼）与中东节日礼盒设计师、椰枣甜点包装美编、高端贺卡与礼袋印厂",
+        "design_reuse_cases": [
+          "2027 斋月（2 月 8 日）与开斋节（3 月 9 日）高端椰枣礼盒、糕点盒满印包装纸",
+          "开斋节青包封套（Duit Raya）、节日礼袋与酒店/商场海报底纹",
+          "常青中东/东南亚精品茶饮包装与建筑装饰瓷砖纹样"
+        ],
+        "demand_evidence": "2027 斋月预计 2027-02-08 开始（紧贴农历新年 2 天，距今 9.5 周），开斋节预计 3 月 9 日；马来西亚与中东品牌于 12–1 月集中采购节日包装，且契合本机 gift wrap (+69.2%) 需求。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本存在右侧生硬 3D 阴影浮雕拼贴（Dreamstime:358841729，非无缝）或极细密金线过挤（Dreamstime:434258488，缩略图与印刷易糊）的问题。",
+        "distinctiveness": "采用舒展清晰的八角星与六边形中等粗细古金描线搭配深祖母绿窑变釉面砖肌理，确保包装印刷与缩略图均清晰优雅，彻底区别于刺眼 3D 渲染与发糊细线网格。",
+        "similar_content_review": "已核查 Dreamstime:358841729、434258488 及 GitHub main 全部 37 份历史队列（r111029 为鼠尾草哑光浮雕陶砖与黄铜提灯下缘，r143358 为石膏新月拱廊，r035256 为赭石摩洛哥尖拱与钴蓝瓷砖），全库无深祖母绿古金八角星釉面无缝包装纹，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 10,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:358841729",
+          "Dreamstime:434258488"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/islamic-geometric-gold-pattern-emerald-green-background-design-intricate-gold-geometric-islamic-pattern-dark-teal-background-image358841729",
+          "https://www.dreamstime.com/intricate-golden-geometric-islamic-pattern-deep-emerald-green-background-seamless-repeating-tile-decorative-applications-image434258488",
+          "https://hijri-miladi.com/ramadan-date"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Crimson Anemone and Wax-Sealed Twine Romantic Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 84,
+      "topic_bucket": "APPROVED",
+      "palette": "velvet crimson, soft blush petal, ink charcoal center, warm cream rag paper, muted burgundy wax",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 romantic greeting card and boutique email header background tailored for Valentine's Day 2027, anniversary stationery, luxury florist promotions, and wedding save-the-date layouts. Ground the lower-left corner with a graceful hand-painted floral arrangement of two velvety crimson and blush-white anemone blossoms with dark charcoal centers, trailing slender buds, and a loosely looped natural cream linen twine accented by one plain, completely unprinted matte burgundy wax seal. Keep the entire upper and right two-thirds open as a tranquil, softly textured warm-ivory handmade cotton rag paper copy field offering crisp readability for romantic headlines, offers, or personal notes. Render in luminous editorial watercolor and fine ink detail showing organic petal folds, soft paper tooth, and subtle wax relief rather than generic scattered hearts or cloudy pink abstract smudges. Use gentle diffuse morning daylight for an intimate, timeless mood. Deliver one opaque raster background free of text, monograms, engraved symbols, hearts, envelopes, logos, or watermarks.",
+      "negative_prompt": "text, love lettering, engraved wax monogram, hearts, cupid, balloons, pink cloud smudges, envelopes, card mockups, neon red gradient, stark digital white void, roses bouquet covering center, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三连档季节提前量：春节、斋月与情人节 (Plants and flowers / Lifestyle)",
+        "base_topic": "暖象牙手工棉纸左下绯红银莲花与素面火漆麻绳 2027 情人节及浪漫横版贺卡背景",
+        "buyer_persona": "浪漫贺卡与文具设计师、花艺/珠宝/甜品电商活动美编、婚礼请柬模板作者",
+        "design_reuse_cases": [
+          "2027 情人节（2 月 14 日，提前 10.5 周）电商官网横幅、邮件头图与优惠活动底图",
+          "高端周年纪念卡、婚礼答谢卡与手写情书风 16:9 留白底纸",
+          "花艺店、香水与巧克力礼盒全年浪漫季促销宣传背景"
+        ],
+        "demand_evidence": "2027 情人节距今 10.5 周，本机实测 Google Trends 显示 valentine card 处于启动前谷底 (latest=0, max=8)，叠加 personalized greeting card (+160%) 与 greeting card (+25.0%)，提前卡位且去爱心化后可全年复用。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开情人节样本普遍充斥廉价散落爱心、丘比特或无构图锚点的粉白晕染团块（Vecteezy:39345528）。",
+        "distinctiveness": "彻底舍弃俗套爱心与英文标语，以绯红/淡粉双色黑芯银莲花搭配自然垂落的麻绳与一枚完全素面无印记的酒红火漆封蜡收束于左下角，右侧及上方三分之二提供开阔暖棉纸排字区。",
+        "similar_content_review": "已对照 Vecteezy:39345528 及 GitHub main 全部 37 份历史队列（anemone 全库 0 命中；r111029 玫瑰果爱心为无缝包装纸，本轮 C04 为 9:16 竖版对角牡丹丝带），构图、花材与横竖比例完全错位，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 16,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:39345528"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/valentines-day-watercolor",
+          "https://www.dreamstime.com/illustration/copyspace-valentine.html",
+          "https://shop.pogofandango.co.uk/blogs/uk-greetings-card-blog/greeting-card-design-trends-to-watch-in-2026"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Cacao Pod, Dark Chocolate, and Roasted Hazelnut Wrap Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cocoa cream, roasted cacao brown, golden ochre pod, hazelnut caramel, muted sage leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Illustrate a 4K horizontal 16:9 seamless confectionery packaging and wrapping paper pattern designed for artisan chocolatiers, gourmet patisserie boxes, cafe tissue paper, and holiday truffle sleeves. Create one continuous all-over repeating surface pattern across a warm unbleached cocoa-cream paper ground so all four edges tile seamlessly without seams or borders. Arrange botanical hand-painted whole and split cacao pods showing pale cacao beans, cleanly broken dark chocolate squares, roasted hazelnuts with papery husks, small cream cacao blossoms, and muted sage leaves in a rhythmic, balanced scatter with inviting breathing space. Paint in rich matte gouache and delicate warm-sepia ink detail capturing cocoa ridges, nutty sheen, and soft cotton paper tooth rather than identical tilted orange stamps, noisy cartoon drink doodles, or rough black-outlined candy bars. Light evenly with soft neutral studio daylight for a warm, indulgent artisan mood. Deliver one opaque flat raster pattern completely free of text, labels, brand names, cartoon mugs, logos, borders, or watermarks.",
+      "negative_prompt": "text, HOT COCOA lettering, CHOCO MILK carton, cartoon donuts, coffee mugs, rough black marker outlines, identical 45-degree orange pod stamps, pure stark white void, messy cluttered doodle pile, visible seams, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手作餐饮包装与烹饪菜谱底图 (Food & Drinks / Graphic resources)",
+        "base_topic": "暖可可奶白纸底手绘可可果、黑巧块与烤榛子精品甜点无缝包装纸",
+        "buyer_persona": "手工巧克力与甜品店包装设计师、精品烘焙衬纸印厂、节日礼盒视觉美编",
+        "design_reuse_cases": [
+          "手工巧克力排块、松露礼盒与甜品店油纸/外包纸四边连续满印",
+          "圣诞至情人节跨季甜点礼盒腰封、手提袋与咖啡馆墙纸底纹",
+          "精品食品电商背景与烘焙食谱书扉页环衬图案"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends 显示 gift wrap (+69.2%) 与 packaging design 稳定走强，且 2027 食品包装显著转向满版手工插画（Envato / Pattern Weaver），可可巧克力同时覆盖常青甜品与 2 月情人节礼赠。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本问题突出：机械同角度橙色单果平铺（Vecteezy:27162979）、写死 HOT COCOA / CHOCO MILK 的杂乱卡通堆砌（Vecteezy:45890968）、粗糙黑线勾边涂鸦巧克力块（Dreamstime:119430774）。",
+        "distinctiveness": "以精品博物水粉结合暖棕墨线绘制剖面可可果、黑巧方块、带壳榛子与浅奶白可可花，落于暖可可奶白棉纸底，零文字零卡通化，质感直接对标精品手工巧克力品牌。",
+        "similar_content_review": "已核查 Vecteezy:27162979、45890968、Dreamstime:119430774 及 GitHub main 全部 37 份历史队列（cocoa/chocolate/hazelnut 全库 0 命中），与 r111029 烘焙面包、r035256 野草莓完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:27162979",
+          "Vecteezy:45890968",
+          "Dreamstime:119430774"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/vector-art/27162979-cacao-seamless-pattern-vector-illustration-natural-chocolate-organic-sweet-food-graphic-art-sketch-cocoa-vintage-package",
+          "https://www.vecteezy.com/vector-art/45890968-chocolate-and-cocoa-seamless-pattern-with-doodles-and-cartoon-elements-for-wallpaper-wrapping-paper-scrapbooking-kitchenware-textile-prints-etc-eps-10",
+          "https://www.dreamstime.com/chocolate-bar-seamless-pattern-background-chocolate-cocoa-packaging-labels-background-trendy-linear-style-chocolate-image119447722"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Wild Blueberry, White Blossom, and Leaf Preserve Wrap Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 84,
+      "topic_bucket": "APPROVED",
+      "palette": "dusty wild blueberry indigo, pale chalk bloom, muted woodland sage, cream bell blossom, warm buttermilk ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless botanical food-packaging and textile pattern crafted for artisan jam jar wraps, organic bakery bags, kitchen tea towels, and farm-market gift paper. Construct one self-contained repeating surface pattern across a calm warm buttermilk-ivory textured paper ground so every edge tiles continuously without seams or borders. Arrange natural clusters of ripe dusty-indigo wild blueberries with faint chalky skin bloom, dainty ivory bell-shaped blueberry blossoms, slender woody twigs, and muted woodland-sage leaves in an airy, staggered repeat that provides generous visual breathing room instead of cramped dense clusters on harsh lemon yellow. Render in fresh naturalist watercolor and fine gouache highlights showing soft translucent shading, organic stem curves, and tactile cold-press paper tooth. Illuminate evenly with gentle diffuse morning daylight for a wholesome, boutique pantry aesthetic. Deliver a single opaque flat raster tile completely free of text, labels, jars, plates, frames, borders, logos, or watermarks.",
+      "negative_prompt": "text, labels, logos, watermarks, harsh bright lemon-yellow background, overcrowded tiny dots, neon blue clipart, ceramic plates, jam jars, cupcakes, visible tile seams, border frames, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手作餐饮包装与烹饪菜谱底图 (Food & Drinks / Plants and flowers)",
+        "base_topic": "暖酪乳白纸底手绘野生蓝莓、小白花与林地叶果酱包装无缝图案（上轮观察项 W31 升格）",
+        "re_evaluation_note": "上轮 W31 为错开 C08 野草莓暂留 77 分观察；本轮实看公开蓝莓水彩无缝样本（Dreamstime:187368402）存在刺眼亮柠檬黄底且元素过于细密拥挤的痛点，本方案改用温润暖酪乳象牙纸底、带天然果粉霜感的雾霾蓝野蓝莓、铃铛白花与舒朗间距重构，与上轮红调野草莓形成冷暖色系互补，升格入选。",
+        "buyer_persona": "有机果酱与酸奶包装设计师、厨房布艺与餐巾印厂、烘焙礼盒包装美编",
+        "design_reuse_cases": [
+          "手工果酱、蜂蜜、酸奶与烘焙点心礼盒无缝包装纸及标签衬底",
+          "厨房茶巾、围裙与餐垫棉麻织物连续印花图案",
+          "健康饮品品牌与农夫市集宣传背景底纹"
+        ],
+        "demand_evidence": "Dreamstime 单站 watercolor blueberry seamless pattern 即见 2,643 条供给，对应果酱/烘焙/厨布高频包装刚需，并与本轮 packaging design 趋势高度匹配。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本（Dreamstime:187368402）底色偏刺眼亮黄且密度过高，难以直接适配精品有机包装。",
+        "distinctiveness": "以暖酪乳象牙棉纸取代刺眼黄底或惨白底，细致刻画野蓝莓表皮天然粉霜与钟形小白花，放大呼吸感间距，形成冷暖平衡的高级手作食品包装纹样。",
+        "similar_content_review": "已核查 Dreamstime:187368402 及 GitHub main 全部 37 份历史队列（blueberry 全库 0 命中；r035256 为红调野草莓，r143358 为柠檬百里香），果类与色系完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 16,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:187368402"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/watercolor-blueberry-seamless-pattern.html",
+          "https://www.shutterstock.com/image-illustration/blueberry-seamless-pattern-hand-drawn-watercolor-2639908213",
+          "https://elements.envato.com/learn/product-packaging-design-trends"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Ceramic Olive Oil Cruet, Garlic Bulb, and Basil Left-Border Recipe Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 84,
+      "topic_bucket": "APPROVED",
+      "palette": "warm parchment cream, stoneware taupe, golden olive green, garlic ivory, fresh basil green, espresso pepper",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Illustrate a 4K horizontal 16:9 culinary recipe card and bistro menu background tailored for food bloggers, Mediterranean restaurants, cookbook layouts, and artisan pantry brands. Ground the left third of the composition with a cohesive vertical culinary illustration featuring a handmade speckled stoneware olive oil cruet with cork stopper, one whole papery garlic bulb beside two peeled cloves, fresh sweet basil sprigs, and a light scatter of whole black peppercorns. Keep the entire right two-thirds completely clean, unruled, and open on softly textured warm parchment cotton paper so designers can set multilingual recipes, ingredient lists, or menu headings with clear legibility. Paint in appetizing editorial watercolor and subtle warm-ink linework capturing ceramic glaze speckles, translucent garlic skins, and matte paper grain instead of centered spaghetti clutter with paint splatters or pre-printed ruled lines. Bathe in soft natural kitchen window daylight for a warm, inviting handmade mood. Deliver one opaque raster background completely free of text, ruled lines, headings, labels, borders, logos, or watermarks.",
+      "negative_prompt": "text, Recipe title, ruled lines, handwritten notes, centered spaghetti bowl, messy paint splatters, stark pure white void, rosemary sprigs, olives branch diagonal frame, flat vector icons, mockups, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手作餐饮包装与烹饪菜谱底图 (Food & Drinks / Lifestyle)",
+        "base_topic": "暖羊皮棉纸左侧粗陶橄榄油壶、大蒜与罗勒烹饪菜谱及菜单留白背景（上轮观察项 W27 升格）",
+        "re_evaluation_note": "上轮 W27 因同轮已入选 C06/C07 茶饮线暂留 78 分观察；本轮实看公开橄榄油大蒜水彩样本（Dreamstime:78767239）为居中满画幅意面喷溅草图且毫无排字空间，结合上轮实看菜谱卡普遍写死英文 Recipe 与横线（Vecteezy:53272098），本方案将粗陶油壶、蒜头与罗勒精准收束在左侧 1/3、右侧 2/3 保持无横线无文字的干净暖棉纸，并主动避开历史已有的迷迭香与橄榄枝，升格入选。",
+        "buyer_persona": "美食博主与食谱电子书作者、地中海/轻食餐厅菜单设计师、高端调味品品牌美编",
+        "design_reuse_cases": [
+          "16:9 可打印空白烹饪菜谱卡、美食博客封面与烹饪课程课件底图",
+          "意式/地中海餐厅与熟食店横版菜单、外卖宣传单页留白背景",
+          "手工橄榄油与调味品电商详情页横幅背景"
+        ],
+        "demand_evidence": "Dreamstime 检索 herb garlic 见 9,043 条、olive oil watercolor 见 4,602 条，Vecteezy 检索 garlic recipe 见 1,425 条，显示烹饪菜谱与厨房视觉具备稳定常青长尾需求。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开样本要么居中无留白（Dreamstime:78767239），要么写死英文标题与固定横线（Vecteezy:53272098）。",
+        "distinctiveness": "左侧 1/3 纵向排布粗陶橄榄油壶、纸质蒜头、甜罗勒与黑胡椒粒，右侧 2/3 完全留空且不画死横线，支持任意语种与排版栏宽，材质细腻自然。",
+        "similar_content_review": "已核查 Dreamstime:78767239 及 GitHub main 全部 37 份历史队列（garlic 全库 0 命中；避开了 lifestyle_r03 迷迭香与 r111029 橄榄枝对角请柬），无重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 23,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:78767239",
+          "Vecteezy:53272098"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/olive-oil-watercolor.html",
+          "https://www.dreamstime.com/illustration/herb-garlic.html",
+          "https://www.vecteezy.com/free-photos/garlic-recipe"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Carved Indian Paisley and Botanical Block Print on Warm Cream",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached warm cream cotton, madder terracotta, muted indigo blue, warm mustard ochre, sage leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless traditional block-print textile and packaging pattern tailored for boutique resortwear fabrics, artisan gift wrapping paper, stationery bookcloth, and heritage home decor. Build one continuous self-contained repeating pattern across an unbleached warm cream handloom cotton ground so all four edges connect seamlessly with zero seams or borders. Arrange hand-carved teardrop paisley motifs filled with delicate scalloped petals, small folkloric rosette buds, and fine dotted trailing stems in a rhythmic alternating half-drop layout with generous open cream space so the design feels refined and airy rather than overcrowded psychedelic clutter. Print in earthy natural-dye shades of madder terracotta, muted indigo blue, warm ochre, and soft sage showing authentic hand-stamped woodblock ink grain, slight organic registration warmth, and subtle woven cloth fiber. Illuminate evenly with soft diffuse studio light for true textile fidelity. Deliver one opaque flat raster tile strictly free of text, motif labels, neon colors, borders, mockups, logos, or watermarks.",
+      "negative_prompt": "text, FOLK ART MOTIF lettering, icon specimen sheet, screeching bright red and cyan psychedelic clutter, neon gradients, zero spacing, flat vector black-and-white clipart, marigold doorway swag, visible seams, borders, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手工木刻佩斯利与 2027 触感通透光影底图 (Culture and religion / Graphic resources)",
+        "base_topic": "未漂暖棉布底茜草红与靛蓝手工木刻印度佩斯利无缝织物与包装图案（上轮观察项 W26 升格）",
+        "re_evaluation_note": "上轮 W26 为错开摩洛哥格纹与葡萄牙陶砖暂留 79 分观察；本轮实看公开印度佩斯利样本要么为高饱和刺眼红青迷幻密铺（Dreamstime:145382971），要么为写死 FOLK ART MOTIF 的黑白孤立图标表（Dreamstime:151775978），本方案剔除易撞车的万寿菊表述，改为未漂暖棉布上的茜草陶红+雾霾靛蓝+暖赭石天然植物染木刻印花并放大留白呼吸感，升格入选。",
+        "buyer_persona": "布料印花与家居软装设计师、高端礼品包装纸与手账封面美编、手工品牌视觉设计师",
+        "design_reuse_cases": [
+          "服装、围巾、桌布与抱枕等棉麻织物四边连续无缝印花",
+          "精品包装纸、笔记本布面封面与文具礼盒满印底纹",
+          "民宿、水疗与文化主题室内壁纸及品牌视觉延展底图"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends 显示 floral pattern (mean=28.69, max=100) 与 gift wrap (+69.2%) 高景气，叠加 2027 包装与壁纸手工印章版画回潮（Envato, 2026-11），且契合 Adobe Stock Local Flavor 多元文化常青需求。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开样本多为过度拥挤的刺眼迷幻红青矢量（Dreamstime:145382971）或嵌字黑白孤立素材表（Dreamstime:151775978）。",
+        "distinctiveness": "以真实木刻手印微微渗墨肌理与自然植物染色系（茜草红、低饱和靛蓝、暖赭）重构佩斯利水滴与小花蔓，在未漂暖棉布上留足舒朗间隙，商业高级感显著高于传统喧闹矢量。",
+        "similar_content_review": "已核查 Dreamstime:145382971、151775978 及 GitHub main 全部 37 份历史队列（paisley 全库 0 命中；与 r035256 摩洛哥格纹/钴蓝瓷砖完全不同纹样体系），通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:145382971",
+          "Dreamstime:151775978"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/abstract-colorful-block-print-pattern-traditional-indian-paisley-pattern-jpg-image145382971",
+          "https://www.dreamstime.com/illustration/indian-block-print-paisley.html",
+          "https://elements.envato.com/learn/product-packaging-design-trends"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soft Luminous Frosted Glass Prism Caustic Glow Presentation Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "silky alabaster white, misty pearl blue, warm champagne refraction, pale opal lavender",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 serene contemporary presentation slide and SaaS website hero background built for technology launches, architecture decks, skincare landing pages, and clean corporate branding. Position a single gently curving, translucent frosted architectural glass prism gracefully along the right third of the composition, catching soft natural sunlight to cast delicate, feathered prismatic caustic ribbons in misty pearl blue, warm champagne gold, and faint opal lavender across a smooth matte alabaster backdrop. Keep the entire left two-thirds calm, bright, and unobstructed as a crisp copy field for dark typography, UI callouts, or product overlays. Render with believable real-camera optical light dispersion, fine satin etched-glass grain, and velvety tonal transitions rather than dated dark neon rings, floating rectangular UI cards, or harsh ribbed glass stripes. Illuminate with airy directional morning studio daylight for an optimistic, elevated 2027 editorial mood. Deliver one opaque raster background strictly free of text, UI boxes, buttons, glowing neon circles, logos, or watermarks.",
+      "negative_prompt": "text, GLASSMORPHISM lettering, floating UI card boxes, dark navy neon orange circle, glowing cyber rings, fluted vertical ribbed wall, laboratory cuvette, harsh rainbow flare, lens dirt, borders, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手工木刻佩斯利与 2027 触感通透光影底图 (Technology / Business / Graphic resources)",
+        "base_topic": "柔和磨砂玻璃棱镜色散光影右侧锚定 2027 科技与商业演示留白背景",
+        "buyer_persona": "SaaS 与科技品牌官网设计师、新品发布会 Keynote 美编、高端护肤与数码电商设计师",
+        "design_reuse_cases": [
+          "16:9 科技/AI/软件产品官网 Hero 留白头图与发布会主视觉幻灯片",
+          "高端护肤、香氛与现代设计工作室品牌提案封面及名片底图",
+          "年度报告与白皮书简约通透封面背景"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends 显示 abstract background (mean=47.62 种子组 / 11.56 雷达组) 具备稳固跨行业需求，且 2026 年中起受 Apple Liquid Glass 与 Cannes 设计趋势带动，真实光学玻璃折射成 2027 核心视觉方向（WE AND THE COLOR, 2026）。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本（Dreamstime:215162256）停留在暗底霓虹橙圈加写死 GLASSMORPHISM 英文的过时 UI 卡片样机。",
+        "distinctiveness": "彻底告别暗底霓虹 UI 卡片，改用明亮丝滑的雪花石膏浅底，右侧 1/3 置入弧面缎纹磨砂玻璃棱镜折射出极柔和的珍珠蓝与香槟金光带，左侧 2/3 留出大面积高可读文案区。",
+        "similar_content_review": "已核查 Dreamstime:215162256 及 GitHub main 全部 37 份历史队列（prism 全库 0 命中；W47_r02 为垂直波纹压花玻璃灰墙，r02 为实验比色皿与泳池焦散墙），在主体形态、配色与左侧留白结构上完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 9,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:215162256"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/frosted-glass-cover.html",
+          "https://www.dreamstime.com/photos-images/abstract-background-design-frosted-glass.html",
+          "https://weandthecolor.com/the-top-10-graphic-design-trends-for-2027-are-about-process-not-ai/212398"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Sage and Slate Ticking Stripe Linen Wallpaper Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 83,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ecru woven linen, dusty sage green, faded slate blue, pale oat cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless heirloom textile wallpaper and stationery pattern tailored for boutique interior wallpaper, cottagecore gift wrapping paper, fabric upholstery, and editorial book endpapers. Construct one continuous all-over repeating vertical stripe pattern across a warm ecru woven flax-linen ground so top, bottom, left, and right edges tile seamlessly with zero visible seams. Alternate hand-painted vertical ticking stripe bands in dusty sage green and faded denim-slate blue, pairing a slightly wider central stripe flanked by fine twin pinstripes, with delicate tiny pressed sage botanical leaf accents tucked sparsely along the wide oat-cream intervals to bring quiet personality. Render with authentic hand-brushed watercolor softness, slightly feathered organic paint edges, and visible slubbed linen weave texture rather than crude highlighter-orange horizontal bars or stark digital stripes. Illuminate evenly with soft diffuse daylight for a calm, timeless artisanal feel. Deliver one opaque flat raster pattern completely free of text, borders, mockups, logos, or watermarks.",
+      "negative_prompt": "text, logos, watermarks, mockups, bright neon orange or mint horizontal marker bars, rigid ruler-straight digital candy-cane stripes, stark pure white background, heavy dark plaid grid, visible seams, borders, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手工木刻佩斯利与 2027 触感通透光影底图 (Graphic resources / Lifestyle)",
+        "base_topic": "暖米亚麻底手绘鼠尾草与雾霾蓝复古细条纹佐微叶点缀无缝壁纸与包装图案",
+        "buyer_persona": "室内墙纸与家纺布艺设计师、精品文具与包装纸出版商、家居品牌视觉美编",
+        "design_reuse_cases": [
+          "书房、卧室与精品民宿 2027 触感亚麻垂直条纹墙纸及布艺印花",
+          "礼盒包装纸、贺卡内衬与手账本环衬四边连续底纹",
+          "家居电商品牌页与生活美学播客/博客简约质感背景"
+        ],
+        "demand_evidence": "2026-11-30 本机实测 Google Trends 显示 wallpaper (+4.3%)、geometric pattern (mean=13.6) 与 gift wrap (+69.2%) 保持稳健，且 2027 壁纸与贺卡报告明确看好触感亚麻条纹与轻巧植物点缀混搭（Archiproducts / Pogofandango / Giffywalls）。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开实看样本多为单色刺眼亮橙黄（Dreamstime:98479061）或单调浅薄荷绿水平涂抹条（Dreamstime:78990490），缺乏织纹层次与经典床垫条纹（ticking stripe）韵律。",
+        "distinctiveness": "以经典宽细组合的垂直床垫细条纹（ticking stripe）取代呆板单色横条，落于暖米亚麻布肌理并以低饱和鼠尾草与雾霾蓝手绘水彩微毛边呈现，间隔处稀疏点缀微型草叶，兼顾静奢克制与手作温度。",
+        "similar_content_review": "已核查 Dreamstime:98479061、78990490 及 GitHub main 全部 37 份历史队列（stripe 仅见圣诞斜拐杖糖条纹；与本轮 C02 9:16 炭墨有机斑马纹在结构与色彩上截然不同），无冲突，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 22,
+          "demand_evidence": 16,
+          "differentiation": 8,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 9,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:98479061",
+          "Dreamstime:78990490"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/watercolor-stripe-seamless-pattern.html",
+          "https://www.dreamstime.com/illustration/watercolor-hand-drawn-stripe-pattern.html",
+          "https://www.archiproducts.com/en/news/wallpaper-trends_107528"
+        ]
+      }
+    }
+  ]
+}
