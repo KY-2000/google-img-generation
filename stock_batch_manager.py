@@ -11,10 +11,12 @@ import sys
 import threading
 import time
 from collections import deque
+from dataclasses import astuple
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from stock_pipeline.gflow_image import GFlowPacing
 from stock_pipeline.manager_runtime import (
     cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
     verify_reviewed_checkout,
@@ -156,7 +158,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            top_p: float = 0.95, max_images: int | None = None, max_workers: int = 1,
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
-           upload_platform: str = "adobe") -> int:
+           upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -252,7 +254,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                                  top_p=top_p, max_images=max_images, max_workers=max_workers,
                                  sources=sources, route=generation_route, selected_by_lane=selected,
                                  text_encoder=text_encoder, image_quant=image_quant,
-                                 image_thinking_level=image_thinking_level, **platform_options)
+                                 image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing, **platform_options)
             from stock_pipeline.batch_manager import write_report
             write_report({**report, "log_path": str(run_dir / "activity.log")}, run_dir)
             log(report["status"].replace("_", " ").title(), report=report)
@@ -303,6 +305,7 @@ class Desktop:
         self.image_model = tk.StringVar(value="Nano Banana Pro")
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
+        self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
         self.metadata_model = tk.StringVar(value=DEFAULT_METADATA_MODEL)
         self.temperature = tk.StringVar(value="1.0")
         self.top_p = tk.StringVar(value="0.95")
@@ -320,7 +323,7 @@ class Desktop:
         self.metrics = {key: tk.StringVar(value="—") for key in ("total", "pending", "generated", "uploaded", "failed")}
         window.title(TITLE)
         window.minsize(780, 785)
-        window.geometry("1000x805")
+        window.geometry("1000x845")
         window.configure(bg="#edf0f3")
         window.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -437,6 +440,17 @@ class Desktop:
                                                 values=("Q2", "Q4"), width=4, state="readonly")
         self.text_encoder_picker.pack(side="left")
         self.text_encoder_picker.state(["disabled"])
+        pacing_row = ttk.Frame(container)
+        pacing_row.pack(fill="x", pady=(0, 8))
+        self.gflow_entries = []
+        for label, value in zip(
+            ("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"), self.gflow_values,
+        ):
+            ttk.Label(pacing_row, text=label).pack(side="left", padx=(0, 6))
+            entry = ttk.Entry(pacing_row, textvariable=value, width=5)
+            entry.pack(side="left", padx=(0, 8))
+            self.gflow_entries.append(entry)
+        ttk.Label(pacing_row, text="0 images disables batch pause").pack(side="left")
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
         modes = ttk.Frame(container)
         modes.pack(fill="x", pady=(0, 8))
@@ -708,6 +722,8 @@ class Desktop:
         self.worker_picker.state(["disabled" if self.active or local else "!disabled"])
         for index, entry in enumerate(self.generation_entries):
             entry.state(["disabled" if self.active or (index < 2 and (local or not pro)) else "!disabled"])
+        for entry in self.gflow_entries:
+            entry.state(["disabled" if self.active or local else "!disabled"])
 
     def append(self, message, stamp=None):
         if stamp:
@@ -739,6 +755,13 @@ class Desktop:
             if live and not metadata_model:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
+            if live and self.generation_route.get() != "Local":
+                try:
+                    pacing_values = [int(value.get()) for value in self.gflow_values]
+                except ValueError as exc:
+                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
+                pacing = GFlowPacing(*pacing_values)
+                generation_args.extend(("--gflow-pacing", *(str(value) for value in astuple(pacing))))
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1206,6 +1229,7 @@ def main():
     parser.add_argument("--top-p", type=float, default=0.95, help=argparse.SUPPRESS)
     parser.add_argument("--max-images", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--max-workers", type=int, choices=(1, 2, 3), default=1, help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-pacing", nargs=5, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
     args = parser.parse_args()
@@ -1213,12 +1237,17 @@ def main():
         print(f"Snapshotted {snapshot_baseline(ROOT)} files; excluded {TEST_QUEUE}")
         return 0
     if args.worker:
+        try:
+            pacing = GFlowPacing(*args.gflow_pacing) if args.gflow_pacing is not None else None
+        except ValueError as exc:
+            parser.error(str(exc))
         return worker(args.worker, args.cdp, args.profile, args.offline_test, args.image_model, args.metadata_model,
                       metadata_provider=args.metadata_provider, temperature=args.temperature,
                       top_p=args.top_p, max_images=args.max_images, max_workers=args.max_workers,
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,
-                      image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform)
+                      image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform,
+                      gflow_pacing=pacing)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"

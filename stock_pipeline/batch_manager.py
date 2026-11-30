@@ -17,7 +17,7 @@ from uuid import uuid4
 import main as legacy
 
 from .ai_usage import UsageLedger
-from .gflow_image import GFLOW_MODELS, GFlowImages
+from .gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
@@ -268,7 +268,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 sources: list[QueueSource] | None = None, max_workers: int = 1,
                 receipt_subdir: str | None = None, upload_slot=None, image_thinking_level: str | None = None,
                 metadata_fallback: Event | None = None, nim_unavailable: dict[str, Event] | None = None,
-                upload_platform: str = "adobe", prefer_gflow: bool = False) -> dict:
+                upload_platform: str = "adobe", prefer_gflow: bool = False,
+                gflow_pacing: GFlowPacing | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -309,6 +310,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 return False
             report["generation_started"] += 1
             return True
+
+    def release_image_reservation():
+        with generation_lock:
+            report["generation_started"] -= 1
 
     def record_model_call(operation, provider, model, outcome):
         with generation_lock:
@@ -517,8 +522,15 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
             if prefer_gflow and gflow_model in GFLOW_MODELS:
-                pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact)
+                pacing = gflow_pacing or GFlowPacing()
+                pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact, pacing=pacing,
+                                                        should_stop=stop_generation,
+                                                        on_defer=release_image_reservation)
                 log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
+                log(f"gflow pacing: {pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; "
+                    + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
+                       f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
+                       else "batch pauses disabled"), "Generation")
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":

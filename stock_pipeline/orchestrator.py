@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
-from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowImages
+from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowDeferred, GFlowImages
 from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
 from .logging import AssetLogger
@@ -313,21 +313,32 @@ class StockPipeline:
             if skip_image_generation or (reserve_image is not None and not reserve_image()):
                 self._manifest(asset_id)
                 return
-            self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
             original_path = asset_dir / "original.png"
-            # Record a new target before the request. If the process stops
-            # after the atomic image write, the next run can reuse the file.
-            # An older image left by an explicit force run is not that target.
-            self.registry.update_asset(asset_id, image_model=self.image_model,
-                                       image_path=str(original_path) if not original_path.exists() else None)
-            self.registry.transition(asset_id, "IMAGE_GENERATING")
+
+            def begin_image():
+                self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
+                # Record a new target before the request so resume can reuse an atomic write.
+                # An older image left by an explicit force run is not that target.
+                self.registry.update_asset(asset_id, image_model=self.image_model,
+                                           image_path=str(original_path) if not original_path.exists() else None)
+                self.registry.transition(asset_id, "IMAGE_GENERATING")
+
             started = time.perf_counter()
-            flow_bytes = self.gflow.generate(
-                asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
-                thinking_level=self.image_thinking_level,
-                progress=lambda message: self._emit_progress(asset_id, message),
-                on_result=lambda operation, outcome: self._record_model_call(operation, "gflow", self.image_model, outcome),
-            ) if self.gflow is not None else None
+            flow_bytes = None
+            if self.gflow is None:
+                begin_image()
+            else:
+                try:
+                    flow_bytes = self.gflow.generate(
+                        asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
+                        thinking_level=self.image_thinking_level, begin=begin_image,
+                        progress=lambda message: self._emit_progress(asset_id, message),
+                        on_result=lambda operation, outcome: self._record_model_call(
+                            operation, "gflow", self.image_model, outcome),
+                    )
+                except GFlowDeferred:
+                    self._manifest(asset_id)
+                    return
             if flow_bytes is not None:
                 self.registry.update_asset(asset_id, image_provider="gflow")
                 save_original_image(flow_bytes, original_path)

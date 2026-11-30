@@ -5,6 +5,7 @@ import io
 import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from random import randint
 from threading import Lock
@@ -22,14 +23,39 @@ GFLOW_MINIMUM_PIXELS = 4_000_000
 GFLOW_RETRY_MINUTES = 5
 
 
+@dataclass(frozen=True)
+class GFlowPacing:
+    upscale_min_seconds: int = 30
+    upscale_max_seconds: int = 120
+    pause_after_images: int = 10
+    pause_min_minutes: int = 15
+    pause_max_minutes: int = 30
+
+    def __post_init__(self):
+        if not 0 <= self.upscale_min_seconds <= self.upscale_max_seconds:
+            raise ValueError("gflow wait before upscale must have minimum ≤ maximum (nonnegative seconds).")
+        if self.pause_after_images < 0:
+            raise ValueError("gflow images per pause must be nonnegative. Use 0 to disable.")
+        if not 0 <= self.pause_min_minutes <= self.pause_max_minutes:
+            raise ValueError("gflow batch pause must have minimum ≤ maximum (nonnegative minutes).")
+
+
+class GFlowDeferred(Exception):
+    """A stop request arrived before a new Flow image started."""
+
+
 class FlowActivityRejected(RuntimeError):
     """Google Flow refused the request for unusual activity."""
 
 
 class GFlowImages:
-    def __init__(self, model: str, *, redact=str):
+    def __init__(self, model: str, *, redact=str, pacing=GFlowPacing(), should_stop=lambda: False,
+                 on_defer=lambda: None):
         self.model = GFLOW_MODELS[model]
         self.redact = redact
+        self.pacing = pacing
+        self.should_stop = should_stop
+        self.on_defer = on_defer
         self._executable = shutil.which("gflow")
         if self._executable is None:
             windows_uv_executable = Path.home() / ".local/bin/gflow.exe"
@@ -38,6 +64,8 @@ class GFlowImages:
         self._lock = Lock()
         self._retry_at: float | None = None
         self._activity_rejected = False
+        self._finished_since_pause = 0
+        self._pause_until = 0.0
 
     def _run(self, stage: str, *args: str) -> str:
         if self._executable is None:
@@ -59,9 +87,21 @@ class GFlowImages:
             raise RuntimeError(message)
         return result.stdout
 
-    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_result=None) -> bytes | None:
+    def generate(self, *, asset_id, prompt, aspect_ratio, thinking_level, progress, on_result=None,
+                 begin=lambda: None) -> bytes | None:
         # A shared Flow login only supports one CLI operation at a time.
         with self._lock:
+            remaining = self._pause_until - monotonic() if self._pause_until else 0
+            if remaining > 0 and not self.should_stop():
+                progress(f"gflow batch pause: waiting {remaining:.0f} seconds before the next image")
+            while remaining > 0 and not self.should_stop():
+                sleep(min(remaining, 1))
+                remaining = self._pause_until - monotonic()
+            if self.should_stop():
+                self.on_defer()
+                raise GFlowDeferred()
+            self._pause_until = 0.0
+            begin()
             retrying = self._retry_at is not None
             if self._retry_at is not None:
                 if monotonic() < self._retry_at:
@@ -87,7 +127,7 @@ class GFlowImages:
                     if on_result is not None:
                         on_result(operation, "succeeded")
                     operation = None
-                    delay = randint(30, 120)
+                    delay = randint(self.pacing.upscale_min_seconds, self.pacing.upscale_max_seconds)
                     progress(f"image source=gflow: waiting {delay} seconds before 2K upscale")
                     sleep(delay)
                     progress("image source=gflow: downloading the 2K upscale")
@@ -124,4 +164,13 @@ class GFlowImages:
             self._retry_at = None
             if retrying:
                 progress("gflow recovered; resuming gflow for new images")
+            if self.pacing.pause_after_images:
+                self._finished_since_pause += 1
+                if self._finished_since_pause == self.pacing.pause_after_images:
+                    minutes = randint(self.pacing.pause_min_minutes, self.pacing.pause_max_minutes)
+                    if minutes:
+                        self._pause_until = monotonic() + minutes * 60
+                    self._finished_since_pause = 0
+                    progress(f"gflow completed {self.pacing.pause_after_images} images with 2K upscale; "
+                             f"pausing new gflow images for {minutes} minutes")
             return image_bytes

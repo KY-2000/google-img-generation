@@ -34,7 +34,11 @@ Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
 and applies only to new generation. Both cloud models try the installed, signed-in
 `gflow` CLI first, one image at a time per run. After receiving an image ID, the
-worker logs a random wait of 30 to 120 seconds before requesting the 2K upscale.
+worker logs a random wait before requesting the 2K upscale. Set **gflow pre-upscale (s)**
+to edit the 30–120 second default. The **Pause every** controls default to a
+15–30 minute pause after every 10 successful gflow generations and upscales.
+Enter 0 images to disable batch pauses. A batch pause delays the next gflow
+image while metadata and other allowed work can continue.
 Flow ignores the queue's `resolution` setting and checks for at least 4,000,000 pixels
 and the requested aspect ratio. Flow manifests report `resolution: 2K` and keep
 the original queue value under `queue_resolution` when available. After a Flow

@@ -426,6 +426,60 @@ class ManagerTests(unittest.TestCase):
         self.assertIn("1024x1024", activity)
         self.assertIn("gflow recovered", activity)
 
+    def test_gflow_pacing_counts_only_finished_upscales_and_can_stop_during_pause(self):
+        from stock_pipeline.gflow_image import GFlowDeferred, GFlowImages, GFlowPacing
+
+        pacing = GFlowPacing(4, 9, 2, 1, 3)
+        now = 0
+        stop = False
+        events = []
+        sizes = iter(((2048, 2048), (1024, 1024), (2048, 2048), (2048, 2048)))
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        flow = GFlowImages("gemini-3-pro-image", pacing=pacing, should_stop=lambda: stop)
+        flow._executable = "gflow-test.exe"
+
+        def command(_stage, operation, *args):
+            events.append(operation)
+            if operation == "t2i":
+                return media
+            output = Path(args[args.index("--out") + 1]) / "images" / "test"
+            output.mkdir(parents=True)
+            Image.new("RGB", next(sizes)).save(output / f"{media}_2k.jpg")
+            return ""
+
+        def wait(seconds):
+            nonlocal now
+            now += seconds
+
+        def generate():
+            return flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
+                                 thinking_level=None, progress=events.append)
+
+        with (patch.object(flow, "_run", side_effect=command),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=wait),
+              patch("stock_pipeline.gflow_image.randint", side_effect=[5, 6, 7, 2, 8]) as choose_delay):
+            self.assertIsNotNone(generate())
+            self.assertIsNone(generate())
+            self.assertEqual(choose_delay.call_count, 2)
+            now += 300
+            self.assertIsNotNone(generate())
+            self.assertEqual(choose_delay.call_args.args, (1, 3))
+            self.assertIn("gflow completed 2 images with 2K upscale; pausing new gflow images for 2 minutes", events)
+            now += 10
+            before = now
+            self.assertIsNotNone(generate())
+            self.assertEqual(now - before, 110 + 8)
+            self.assertIn("gflow batch pause: waiting 110 seconds before the next image", events)
+            self.assertEqual([call.args for call in choose_delay.call_args_list], [(4, 9)] * 3 + [(1, 3), (4, 9)])
+
+            flow._pause_until = now + 120
+            stop = True
+            with self.assertRaises(GFlowDeferred):
+                generate()
+            self.assertEqual(events.count("t2i"), 4)
+            self.assertEqual(now - before, 118)
+
     def test_gflow_stops_probing_after_repeated_unusual_activity(self):
         from stock_pipeline.gflow_image import GFlowImages
 
