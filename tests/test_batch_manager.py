@@ -1430,6 +1430,59 @@ class ManagerTests(unittest.TestCase):
         self.assertNotEqual(self.uploads[0]["items"][0]["asset_id"], Path(jpeg).stem)
         self.assertEqual(len(self.calls), 2)
 
+    def test_dreamstime_retries_only_rejected_jpeg_and_uses_its_new_name_in_csv(self):
+        from contextlib import nullcontext
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        assets = {aid: {"image_path": self.root / f"{aid}.png"} for aid in ("AST000001", "AST000002")}
+        history = {
+            "AST000001.jpg": "Processed with image ID 1",
+            "AST000002.jpg": "Image format is invalid.",
+        }
+        repaired_name = "AST000002_retry.jpg"
+        transfers = {}
+        ftp = Mock()
+        ftp.nlst.return_value = []
+
+        def send(command, data, **_kwargs):
+            filename = command.removeprefix("STOR ")
+            self.assertNotIn(filename, transfers)
+            transfers[filename] = data.read()
+            if filename.endswith(".csv"):
+                history[filename] = "Processed as csv"
+
+        def check_history(_root, _cdp, names, expected, *_args):
+            if any(expected not in history.get(name, "").casefold() for name in names):
+                raise TimeoutError("Dreamstime is still processing")
+
+        ftp.storbinary.side_effect = send
+        dreamstime._save_state(self.root, {"images": dict.fromkeys(assets, True), "batches": {}})
+        with (
+            patch.object(dreamstime, "ensure_edge_cdp", return_value=True),
+            patch.object(dreamstime, "read_history", side_effect=lambda *_: dict(history)),
+            patch.object(dreamstime, "dreamstime_ftp", return_value=nullcontext(ftp)),
+            patch.object(dreamstime, "export_jpeg", side_effect=lambda _source, target, **_:
+                         target.write_bytes(b"jpeg")) as export,
+            patch.object(dreamstime, "_check_history", side_effect=check_history),
+            patch.object(dreamstime, "read_saved_rows", return_value=[{"Filename": f"{aid}.jpg"} for aid in assets]),
+        ):
+            def upload():
+                dreamstime.upload_dreamstime(self.root, self.root / "staged", assets, cdp=None, profile=None,
+                                             should_stop=lambda: False, progress=Mock(), log=Mock())
+
+            for _ in range(2):
+                with self.assertRaises(TimeoutError):
+                    upload()
+            self.assertEqual(list(transfers), [repaired_name])
+            export.assert_called_once_with(assets["AST000002"]["image_path"], self.root / "staged" / repaired_name,
+                                           compatibility=True)
+            history[repaired_name] = "Processed with image ID 2"
+            upload()
+
+        csv_files = [data.decode().splitlines() for name, data in transfers.items() if name.endswith(".csv")]
+        self.assertEqual(csv_files, [["Filename", "AST000001.jpg", repaired_name]])
+        self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
+
     def test_dreamstime_resume_replaces_legacy_adobe_metadata_without_regenerating_image(self):
         self.write("one.json", self.production("One"))
         default_factory = self.pipeline

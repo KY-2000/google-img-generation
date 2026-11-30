@@ -117,14 +117,28 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
     if not pending:
         return
     run_dir.mkdir(parents=True, exist_ok=True)
-    jpeg_names = {aid: f"{aid}.jpg" for aid in pending}
+    retry_names = state.setdefault("jpeg_retry_names", {})
+    jpeg_names = {}
     unsent = []
     for aid in pending:
-        filename = jpeg_names[aid]
-        if aid in state["images"] or filename in history:
+        original = f"{aid}.jpg"
+        rejected = history.get(original, "").strip().casefold() == "image format is invalid."
+        filename = retry_names.get(aid) or (f"{aid}_retry.jpg" if rejected else original)
+        jpeg_names[aid] = filename
+        if aid in retry_names:
+            continue
+        if rejected and filename in history:
+            retry_names[aid] = filename
+            _save_state(root, state)
+            continue
+        if not rejected and (aid in state["images"] or filename in history):
             continue
         jpeg = run_dir / filename
-        export_jpeg(Path(assets[aid]["image_path"]), jpeg)
+        if rejected:
+            export_jpeg(Path(assets[aid]["image_path"]), jpeg, compatibility=True)
+            log(f"Dreamstime rejected {original}; prepared compatibility JPEG {filename}")
+        else:
+            export_jpeg(Path(assets[aid]["image_path"]), jpeg)
         unsent.append((aid, jpeg))
     if unsent:
         with dreamstime_ftp(root) as ftp:
@@ -133,6 +147,8 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
                 if should_stop():
                     raise InterruptedError("Dreamstime upload stopped")
                 state["images"][aid] = True
+                if jpeg.name != f"{aid}.jpg":
+                    retry_names[aid] = jpeg.name
                 _save_state(root, state)
                 if jpeg.name.casefold() in queued:
                     continue
@@ -145,6 +161,8 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
                    should_stop, progress, "dreamstime_history")
     progress("dreamstime_metadata", f"Building CSV from saved Dreamstime metadata for {len(pending)} images")
     rows = read_saved_rows(pending, MIN_SR_PRICE_USD, root=root)
+    for row in rows:
+        row["Filename"] = jpeg_names[Path(row["Filename"]).stem]
     file = run_dir / f"Dreamstime_{uuid4().hex[:12]}.csv"
     with file.open("x", encoding="utf-8", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=list(rows[0]))
