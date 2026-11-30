@@ -222,9 +222,9 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             commit_state = {}
             sha, commit_time = git_sync(ROOT, incoming_changes=changes, commit_state=commit_state)
             log(f"Git synced: {sha}", phase="Git sync", github="Connected", commit=sha, **commit_state)
-            from stock_pipeline.manager_lanes import preview_for_route, run_lanes
+            from stock_pipeline.manager_lanes import preview_for_platforms, run_lanes
             platform_options = {"upload_platform": upload_platform} if upload_platform != "adobe" else {}
-            rows, _ = preview_for_route(ROOT, commit_time, changes, generation_route, **platform_options)
+            rows, _ = preview_for_platforms(ROOT, commit_time, changes, generation_route, **platform_options)
             lanes = ("cloud", "local") if generation_route == "both" else (generation_route,)
             pending = [row["source_file"] for row in rows if row["selectable"]]
             log(f"{len(pending)} runnable queue(s) awaiting review", phase="Queue preview",
@@ -237,7 +237,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             counts = ", ".join(f"{lane.title()} {len(paths)} JSON" for lane, paths in selected.items())
             log(f"Confirmed {counts}. Verifying the preview before starting…", phase="Verifying queues")
             verify_reviewed_checkout(ROOT, sha)
-            current_rows, sources = preview_for_route(ROOT, commit_time, changes, generation_route, **platform_options)
+            current_rows, sources = preview_for_platforms(ROOT, commit_time, changes, generation_route, **platform_options)
             if current_rows != rows:
                 raise RuntimeError("Queues or local progress changed since preview. Check queues again.")
             if not cdp and (selected.get("local") or upload_platform == "dreamstime"):
@@ -909,24 +909,45 @@ class Desktop:
         platform = "Dreamstime" if preview.get("upload_platform") == "dreamstime" else "Adobe Stock"
         backfill = any(row["lanes"][lane].get("backfill") for row in pending for lane in lanes)
         hint = "  •  Select older queues to generate new Dreamstime images" if backfill else ""
-        ttk.Label(panel, text=f"Upload to {platform}{hint}").pack(anchor="w", pady=(0, 10))
+        ttk.Label(panel, text=f"Start Selected uploads to {platform}{hint}").pack(anchor="w")
+        route_label = " + ".join(lane.title() for lane in lanes)
+        legend = f"Generated / To generate / Uploaded ({route_label})  •  — = unavailable"
+        ttk.Label(panel, text=legend).pack(anchor="w", pady=(0, 10))
         table_box = ttk.Frame(panel)
         table_box.pack(fill="both", expand=True)
-        columns = ("file", "date", "themes", "git", *lanes, "total", "remaining")
+        platforms = ("adobe", "dreamstime")
+        platform_names = {"adobe": "Adobe Stock", "dreamstime": "Dreamstime"}
+        columns = ("file", "date", "themes", "git", *lanes, *platforms)
         table = ttk.Treeview(table_box, show="headings", selectmode="browse", columns=columns)
         scroll = ttk.Scrollbar(table_box, orient="vertical", command=table.yview)
-        table.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        table.pack(side="left", fill="both", expand=True)
+        horizontal = ttk.Scrollbar(table_box, orient="horizontal", command=table.xview)
+        table.configure(yscrollcommand=scroll.set, xscrollcommand=horizontal.set)
+        table_box.columnconfigure(0, weight=1)
+        table_box.rowconfigure(0, weight=1)
+        table.grid(row=0, column=0, sticky="nsew")
+        scroll.grid(row=0, column=1, sticky="ns")
+        horizontal.grid(row=1, column=0, sticky="ew")
         for key, title, width in (
-            ("file", "JSON file", 265), ("date", "Queue date (local)", 165),
-            ("themes", "Themes", 285), ("git", "Git", 60),
-            *((lane, f"{lane.title()} status", 140) for lane in lanes), ("total", "Images", 65), ("remaining", "To generate", 95),
+            ("file", "JSON file", 260), ("date", "Queue date (local)", 155),
+            ("themes", "Themes", 225), ("git", "Git", 60),
+            *((lane, f"{lane.title()} status", 140) for lane in lanes),
+            *((key, platform_names[key], 125) for key in platforms),
         ):
             table.heading(key, text=title)
-            table.column(key, width=width, minwidth=55, stretch=key in {"file", "themes"})
+            table.column(key, width=width, minwidth=55, stretch=key in {"file", "themes"},
+                         anchor="center" if key in platforms else "w")
         table.tag_configure("planned", background="#dcecf3")
-        visible = [row for row in rows if row["selectable"] or row["git_change"] or row["error"]]
+
+        def progress_counts(platform_lanes):
+            known = [data for data in platform_lanes if data["generated"] is not None]
+            upcoming = [data for data in known if data["status"] != "Previously handled"]
+            return (
+                sum(data["generated"] for data in known) if known else "—",
+                sum(data["new_images"] for data in upcoming) if upcoming else "—",
+                sum(data["uploaded"] for data in known) if known else "—",
+            )
+
+        visible = rows
         queue_times = {}
         for index, row in enumerate(visible):
             item = str(index)
@@ -936,8 +957,7 @@ class Desktop:
                 row["source_file"].removeprefix("queues/incoming/"), queue_time.strftime("%Y-%m-%d %H:%M:%S"),
                 ", ".join(row["themes"]),
                 row["git_change"], *(row["lanes"][lane]["status"] for lane in lanes),
-                sum(data["total"] for data in row["lanes"].values() if data["selectable"]) or "—",
-                row["new_images"] if row["selectable"] else "—",
+                *(" / ".join(map(str, progress_counts(row["platform_progress"][key].values()))) for key in platforms),
             ))
 
         def sort_by_date(newest_first):
@@ -962,6 +982,14 @@ class Desktop:
             if selection:
                 row = visible[int(selection[0])]
                 lines = [row["source_file"]]
+                for key in platforms:
+                    for lane, data in row["platform_progress"][key].items():
+                        label = platform_names[key]
+                        if len(lanes) > 1:
+                            label += f" ({lane.title()})"
+                        done, remaining, uploaded = progress_counts((data,))
+                        lines.append(f"{label}  •  {data['status']}  •  Generated {done} / To generate {remaining} / Uploaded {uploaded}")
+                lines.append("")
                 lines.extend(f"{number}. {theme}" for number, theme in enumerate(row["themes"], start=1))
                 if row["error"]:
                     lines.append(row["error"])

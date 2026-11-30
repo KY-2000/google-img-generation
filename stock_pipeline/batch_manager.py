@@ -165,7 +165,7 @@ def upload_process(root, batch, receipt_dir, *, cdp, profile, log, stop_file=Non
 
 def preview_queues(root: Path, commit_time: str, changes=None, *, source_transform=None,
                    upload_platform="adobe") -> tuple[list[dict], list[QueueSource]]:
-    incoming_sources = discover(root, commit_time, read_baseline=upload_platform == "dreamstime")
+    incoming_sources = discover(root, commit_time, read_baseline=True)
     sources = incoming_sources
     if source_transform is not None:
         sources = source_transform(sources)
@@ -199,9 +199,10 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
             status = "Not started"
             selectable = False
             remaining = 0
+            generated = uploaded = None
             if source.example:
                 status = "Example"
-            elif source.baseline:
+            elif source.baseline and (dreamstime_saved is not None or source.error or source.data is None):
                 status = "Previously handled"
             elif source.duplicate:
                 status = "Duplicate"
@@ -228,33 +229,40 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
                         expected = {item["asset_id"]: item for item in items} if numbered else {}
                         for row, item in zip(existing, items):
                             verify_asset_identity(row, expected.get(row["asset_id"], item), source.run_id)
-                    uploaded = sum(row["status"] == "UPLOADED_DRAFT" if dreamstime_saved is None
-                                   else row["asset_id"] in dreamstime_saved for row in existing)
-                    remaining = source.count - sum(has_generated_image(row) for row in existing)
-                    selectable = uploaded < source.count
-                    if not selectable:
-                        status = "Metadata imported" if upload_platform == "dreamstime" else "Uploaded draft"
-                    elif existing and all(row["status"] in DONE for row in existing):
-                        status = "Ready to upload"
-                        if source.dreamstime and any(
-                            row["asset_id"] not in sent_csv_assets and not (
-                                root / "output" / "assets" / row["asset_id"] / METADATA_FILENAME
-                            ).is_file() for row in existing
-                        ):
-                            status = "Metadata pending"
-                    elif any(row["status"] != "QUEUED" for row in existing):
-                        status = "In progress"
-                    elif source.dreamstime:
-                        status = "Generate new"
+                    if existing or not source.baseline:
+                        uploaded = sum(row["status"] == "UPLOADED_DRAFT" if dreamstime_saved is None
+                                       else row["asset_id"] in dreamstime_saved for row in existing)
+                        generated = sum(has_generated_image(row) for row in existing)
+                    if source.baseline:
+                        status = "Previously handled"
+                    else:
+                        remaining = source.count - generated
+                        selectable = uploaded < source.count
+                        if not selectable:
+                            status = "Metadata imported" if upload_platform == "dreamstime" else "Uploaded draft"
+                        elif existing and all(row["status"] in DONE for row in existing):
+                            status = "Ready to upload"
+                            if source.dreamstime and any(
+                                row["asset_id"] not in sent_csv_assets and not (
+                                    root / "output" / "assets" / row["asset_id"] / METADATA_FILENAME
+                                ).is_file() for row in existing
+                            ):
+                                status = "Metadata pending"
+                        elif any(row["status"] != "QUEUED" for row in existing):
+                            status = "In progress"
+                        elif source.dreamstime:
+                            status = "Generate new"
                 except ValueError as exc:
-                    status = "Invalid"
-                    source.error = str(exc)
+                    status = "Previously handled" if source.baseline else "Invalid"
+                    if not source.baseline:
+                        source.error = str(exc)
             rows.append({
                 "source_file": source.source_file, "sha256": source.source_content_sha256,
                 "queue_time": source.order,
                 "git_change": changes.get(source.source_file, ""), "status": status,
                 "themes": list(dict.fromkeys(redact(item["theme"]) for item in items)),
                 "total": source.count, "new_images": remaining, "selectable": selectable,
+                "generated": generated, "uploaded": uploaded,
                 "error": redact(source.error), "backfill": source.backfill,
             })
     return rows, incoming_sources if dreamstime_saved is not None else sources

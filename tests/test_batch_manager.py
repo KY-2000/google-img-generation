@@ -910,6 +910,26 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(preview[0]["status"], "In progress")
         self.assertEqual(preview[0]["new_images"], 1)
 
+    def test_preview_compares_adobe_and_dreamstime_for_the_same_json(self):
+        from stock_pipeline.manager_lanes import preview_for_platforms
+
+        self.write("a.json", self.production("Coffee", two=True))
+        self.assertEqual(self.run_batch()["status"], "COMPLETE")
+        with patch("stock_pipeline.managed_dreamstime.upload_dreamstime", side_effect=TimeoutError("wait")):
+            self.run_batch(upload_platform="dreamstime", max_images=1)
+
+        for platform, selectable in (("adobe", False), ("dreamstime", True)):
+            with self.subTest(platform=platform):
+                rows, _ = preview_for_platforms(self.root, TIME, {}, "cloud", upload_platform=platform)
+                row = rows[0]
+                self.assertEqual(row["selectable"], selectable)
+                counts = row["platform_progress"]
+                self.assertEqual(
+                    {key: tuple(data["cloud"][field] for field in ("generated", "new_images", "uploaded"))
+                     for key, data in counts.items()},
+                    {"adobe": (2, 0, 2), "dreamstime": (1, 1, 0)},
+                )
+
     def test_preview_keeps_queue_times_for_each_route(self):
         from stock_pipeline.manager_lanes import preview_for_route
 
@@ -1047,8 +1067,11 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(saved["lanes"]["cloud"]["total"], 1)
         self.assertFalse(saved["lanes"]["local"]["selectable"])
         self.assertFalse(by_name["old-unstarted.json"]["selectable"])
-        self.assertFalse(next(row["selectable"] for row in preview_queues(self.root, TIME)[0]
-                              if Path(row["source_file"]).name == uploaded.name))
+        adobe_history = next(row for row in preview_queues(self.root, TIME)[0]
+                             if Path(row["source_file"]).name == uploaded.name)
+        self.assertFalse(adobe_history["selectable"])
+        self.assertEqual((adobe_history["status"], adobe_history["generated"], adobe_history["uploaded"]),
+                         ("Previously handled", 2, 1))
 
         source = next(source for source in sources if source.path == uploaded)
         confirmed = set()

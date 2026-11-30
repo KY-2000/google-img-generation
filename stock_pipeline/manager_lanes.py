@@ -38,7 +38,20 @@ def preview_for_route(root, commit_time, changes, route, *, upload_platform="ado
 
 
 def preview_lane(row):
-    return {key: row[key] for key in ("status", "selectable", "total", "new_images", "backfill")}
+    return {key: row[key] for key in ("status", "selectable", "total", "new_images", "generated", "uploaded", "backfill")}
+
+
+def preview_for_platforms(root, commit_time, changes, route, *, upload_platform="adobe"):
+    rows, sources = preview_for_route(root, commit_time, changes, route, upload_platform=upload_platform)
+    other_platform = "dreamstime" if upload_platform == "adobe" else "adobe"
+    other_rows, _ = preview_for_route(root, commit_time, changes, route, upload_platform=other_platform)
+    other_by_path = {row["source_file"]: row["lanes"] for row in other_rows}
+    for row in rows:
+        row["platform_progress"] = {
+            upload_platform: row["lanes"],
+            other_platform: other_by_path.get(row["source_file"], {}),
+        }
+    return rows, sources
 
 
 def local_sources(sources):
