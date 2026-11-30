@@ -516,9 +516,11 @@ class MetadataPromptTests(unittest.TestCase):
                                 model=model, platform=platform, response_progress=progress,
                             )
                         payload = json.loads(call.call_args.args[0].data)
-                        expected_limit = 2048 if model == main.NEMOTRON_VL_MODEL else {
-                            "Adobe Stock": 8192, "Dreamstime": 4096,
-                        }[platform]
+                        expected_limit = {
+                            "mistralai/mistral-large-4-1t-a52b": 4096 if platform == "Dreamstime" else 8192,
+                            "stepfun-ai/step-5-preview": 8192,
+                            "nvidia/nemotron-3.5-super-vl-120b-a12b": 2048,
+                        }[model]
                         self.assertEqual(payload["max_tokens"], expected_limit)
                         expected_timeout = 480 if (platform, model) == (
                             "Adobe Stock", "mistralai/mistral-large-4-1t-a52b",
