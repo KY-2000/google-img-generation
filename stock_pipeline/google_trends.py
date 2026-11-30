@@ -662,8 +662,15 @@ class TrendspyBackend:
 
     name = "trendspy"
 
-    def __init__(self, *, language: str = "en", client: Any | None = None):
+    def __init__(
+        self,
+        *,
+        language: str = "en",
+        request_delay: float = DEFAULT_DELAY_MIN,
+        client: Any | None = None,
+    ):
         self.language = language
+        self.request_delay = max(0.0, float(request_delay))
         self._client = client
 
     def _ensure_client(self) -> Any:
@@ -674,9 +681,13 @@ class TrendspyBackend:
                 raise RuntimeError(
                     "trendspy is not installed. Run `pip install trendspy` to enable local keyword queries."
                 ) from exc
-            # Keep trendspy's internal delay/retries minimal so GoogleTrendsCollector
-            # controls jitter delays, disk caching, and 429 circuit-breaking centrally.
-            self._client = module.Trends(language=self.language, request_delay=0.0, max_retries=1)
+            # Each trendspy.interest_over_time() performs 2 internal HTTP calls (token + timeline),
+            # so pass a non-zero request_delay to prevent back-to-back 0ms bursts that trigger 429.
+            self._client = module.Trends(
+                language=self.language,
+                request_delay=self.request_delay,
+                max_retries=1,
+            )
         return self._client
 
     def interest_over_time(
@@ -895,6 +906,7 @@ def create_trends_backend(
     backend: str = "auto",
     *,
     language: str = "en",
+    request_delay: float = DEFAULT_DELAY_MIN,
     trendspyg_engine: str = "http",
 ) -> TrendsBackend | None:
     if backend not in VALID_BACKENDS:
@@ -910,7 +922,7 @@ def create_trends_backend(
             raise RuntimeError(
                 "trendspy is not installed. Run `pip install trendspy` or switch to --backend rss_only."
             )
-        return TrendspyBackend(language=language)
+        return TrendspyBackend(language=language, request_delay=request_delay)
     if backend == "trendspyg":
         if importlib.util.find_spec("trendspyg") is None:
             raise RuntimeError(
@@ -920,7 +932,7 @@ def create_trends_backend(
 
     # backend == "auto": prefer lightweight pure-HTTP trendspy, fall back to trendspyg
     if importlib.util.find_spec("trendspy") is not None:
-        return TrendspyBackend(language=language)
+        return TrendspyBackend(language=language, request_delay=request_delay)
     if importlib.util.find_spec("trendspyg") is not None:
         return TrendspygBackend(engine=trendspyg_engine)
     return None
@@ -982,10 +994,16 @@ class GoogleTrendsCollector:
 
         self.cache = TrendsDiskCache(cache_dir, clock_fn=clock_fn)
         self.backend_mode = backend
+        internal_delay = max(2.0, float(delay_min)) if delay_min > 0 else 0.0
         self.client = (
             client
             if client is not None
-            else create_trends_backend(backend, language=language, trendspyg_engine=trendspyg_engine)
+            else create_trends_backend(
+                backend,
+                language=language,
+                request_delay=internal_delay,
+                trendspyg_engine=trendspyg_engine,
+            )
         )
         self.batch_size = batch_size
         self.delay_min = float(delay_min)
