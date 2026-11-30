@@ -285,22 +285,22 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual({row["metadata_model"] for row in registry.list_assets()}, {"gemini-3.8-flash"})
 
-    def test_nim_chain_tries_all_models_before_vertex_and_skips_rate_limits(self):
+    def test_adobe_nim_chain_skips_mistral_and_falls_back_through_both_vertex_models(self):
         from urllib.error import HTTPError
 
-        mistral, step, nemotron = (
-            "mistralai/mistral-large-4-1t-a52b",
-            "stepfun-ai/step-5-preview", "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        )
+        step = "stepfun-ai/step-5-preview"
+        nemotron = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        hydrogen = "gemini-4-hydrogen"
+        flash = "gemini-3.8-flash"
         self.write("metadata.json", self.production("Metadata", two=True))
         (self.root / ".env").write_text("NIM_API_KEY=offline-test-key\n", encoding="utf-8")
 
         def metadata(**kwargs):
             model = kwargs["model"]
-            if model == step:
+            if model == nemotron or (model == hydrogen and kwargs["asset_id"] == "AST000002"):
                 return "invalid JSON"
-            if model in {mistral, nemotron}:
-                code = 429 if model == mistral else 503
+            if model in {step, hydrogen}:
+                code = 429 if model == step else 503
                 raise HTTPError("https://example.test", code, "Test error", None, None)
             return json.dumps(sample_model_metadata())
 
@@ -310,18 +310,17 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["metadata_provider"], "nim")
         counts = {(row["operation"], row["provider"], row["model"]): row["calls"] for row in report["model_calls"]}
         self.assertEqual({key[1:]: value for key, value in counts.items() if key[0] == "metadata_generation"}, {
-            ("nim", mistral): 1, ("nim", step): 2, ("nim", nemotron): 2,
-            ("vertex", "gemini-3.8-flash"): 2,
+            ("nim", step): 1, ("nim", nemotron): 2,
+            ("vertex", hydrogen): 2, ("vertex", flash): 2,
         })
         self.assertEqual({
             (row["provider"], row["model"]): (row["succeeded"], row["failed"])
             for row in report["model_calls"] if row["operation"] == "metadata_generation"
-        }, {("nim", mistral): (0, 1), ("nim", step): (0, 2), ("nim", nemotron): (0, 2),
-            ("vertex", "gemini-3.8-flash"): (2, 0)})
-        flash = ("vertex", "gemini-3.8-flash")
+        }, {("nim", step): (0, 1), ("nim", nemotron): (0, 2),
+            ("vertex", hydrogen): (0, 2), ("vertex", flash): (2, 0)})
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
-            ("nim", mistral), ("nim", step), ("nim", nemotron), flash,
-            ("nim", step), ("nim", nemotron), flash,
+            ("nim", step), ("nim", nemotron), ("vertex", hydrogen), ("vertex", flash),
+            ("nim", nemotron), ("vertex", hydrogen), ("vertex", flash),
         ])
 
     def test_nim_chain_stops_at_first_valid_model(self):
@@ -331,10 +330,27 @@ class ManagerTests(unittest.TestCase):
         report = self.run_batch(metadata_model="nim")
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
-            ("nim", "mistralai/mistral-large-4-1t-a52b"),
+            ("nim", "stepfun-ai/step-5-preview"),
         ])
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
-            self.assertEqual(registry.list_assets()[0]["metadata_model"], "mistralai/mistral-large-4-1t-a52b")
+            self.assertEqual(registry.list_assets()[0]["metadata_model"], "stepfun-ai/step-5-preview")
+
+    def test_dreamstime_nim_chain_keeps_mistral_and_falls_back_directly_to_flash(self):
+        self.write("metadata.json", self.production("Metadata"))
+        (self.root / ".env").write_text("NIM_API_KEY=offline-test-key\n", encoding="utf-8")
+        generate_metadata = self.metadata
+        self.metadata = Mock(side_effect=lambda **kwargs: (
+            "invalid JSON" if kwargs["provider"] == "nim" else generate_metadata(**kwargs)
+        ))
+        with patch("stock_pipeline.managed_dreamstime.upload_dreamstime", side_effect=TimeoutError("wait")):
+            report = self.run_batch(metadata_model="nim", upload_platform="dreamstime")
+        self.assertEqual(report["status"], "UPLOAD_INCOMPLETE", report)
+        self.assertEqual([(call.kwargs["provider"], call.kwargs["model"]) for call in self.metadata.call_args_list], [
+            ("nim", "mistralai/mistral-large-4-1t-a52b"),
+            ("nim", "stepfun-ai/step-5-preview"),
+            ("nim", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+            ("vertex", "gemini-3.8-flash"),
+        ])
 
     def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)

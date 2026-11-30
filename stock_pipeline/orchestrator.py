@@ -14,7 +14,8 @@ from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
 from .logging import AssetLogger
 from .metadata_generator import (
-    NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET, generate_metadata_for_asset, parse_metadata_json,
+    MISTRAL_LARGE_4_MODEL, NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET,
+    generate_metadata_for_asset, parse_metadata_json,
 )
 from .metadata_validator import enrich_metadata, parse_categories, validate_metadata
 from .pipeline import process_batch
@@ -24,6 +25,7 @@ from .staging import stage_ready_assets
 
 
 FLASH_METADATA_FALLBACK = ("vertex", "gemini-3.8-flash")
+HYDROGEN_METADATA_FALLBACK = ("vertex", "gemini-4-hydrogen")
 
 
 class StockPipeline:
@@ -408,6 +410,7 @@ class StockPipeline:
                 system_prompt = self._resource("config/prompts/metadata_v2.txt").read_text(encoding="utf-8").strip()
             generator = self.metadata_generate_text or generate_metadata_for_asset
             nim_chain = self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
+            adobe_nim_chain = nim_chain and not dreamstime
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
                 self.registry.update_asset(asset_id, metadata_model=model)
@@ -436,14 +439,21 @@ class StockPipeline:
                 return self._with_retries(
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
                     on_failure=lambda: self._record_model_call("metadata_generation", provider, model, "failed"),
-                    fallback_on_429=(provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL)),
+                    fallback_on_429=(
+                        (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
+                        or (adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK)
+                    ),
                 )
 
             validation_error = None
             attempts = 1 if repair_reason else 2
             routes = [(self.metadata_provider, self.metadata_model)] * attempts
             if nim_chain:
-                routes = [("nim", model) for model in NIM_METADATA_MODELS] + [FLASH_METADATA_FALLBACK] * attempts
+                routes = [("nim", model) for model in NIM_METADATA_MODELS
+                          if not adobe_nim_chain or model != MISTRAL_LARGE_4_MODEL]
+                if adobe_nim_chain:
+                    routes.append(HYDROGEN_METADATA_FALLBACK)
+                routes.extend([FLASH_METADATA_FALLBACK] * attempts)
             for provider, model in routes:
                 if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
                     continue
@@ -473,6 +483,9 @@ class StockPipeline:
                             if code in {403, 404, 410, 429}:
                                 self._nim_unavailable[model].set()
                             self._emit_progress(asset_id, f"NIM model {model} failed; trying the next metadata model")
+                            continue
+                        if adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK:
+                            self._emit_progress(asset_id, f"{model} failed; trying gemini-3.8-flash (Vertex AI)")
                             continue
                         if provider == "nim" and model == NEMOTRON_VL_MODEL and code == 429:
                             reason = "NVIDIA NIM returned HTTP 429"

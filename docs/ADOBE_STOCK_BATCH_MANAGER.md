@@ -46,20 +46,19 @@ the source, fallback, and recovery. Completed images are reused. **Model Calls**
 shows total, succeeded, and failed attempts for each step, provider, and model.
 Retries count separately, and metadata rejected by validation counts as failed.
 
-For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image and
-tries models in this order:
+For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image.
 
-1. `mistralai/mistral-large-4-1t-a52b`
-2. `stepfun-ai/step-5-preview`
-3. `nvidia/nemotron-3.5-super-vl-120b-a12b`
+| Upload platform | Metadata model order |
+| --- | --- |
+| Adobe Stock | Step 5 Preview → Nemotron 3.5 Super VL → Gemini 4 Hydrogen (Vertex AI) → Gemini 3.8 Flash (Vertex AI) |
+| Dreamstime | Mistral Large 4 → Step 5 Preview → Nemotron 3.5 Super VL → Gemini 3.8 Flash (Vertex AI) |
 
 Set `NIM_API_KEY` (or `NVIDIA_API_KEY`) in the repository's `.env`. The first
-model that returns metadata passing validation wins. Models that report access
-denied, unavailable, or rate limited are skipped for the rest of that run. If all
-NIM options fail for an asset, the manager uses `gemini-3.8-flash` through Vertex
-AI, with Vertex AI billing. Select `gemini-3.8-flash` in the dropdown to use it
+model that returns metadata passing validation wins. NIM models that report access
+denied, unavailable, or rate limited are skipped for the rest of that run.
+Select `gemini-3.8-flash` in the dropdown to use it
 directly, or select `gemini-4-hydrogen` to use the configured Vertex AI client.
-If Hydrogen returns HTTP 503, metadata falls back to
+If directly selected Hydrogen returns HTTP 503, metadata falls back to
 `gemini-3.8-flash` through Vertex AI. These selections work with local and cloud
 image generation. Offline test mode makes no metadata calls.
 
