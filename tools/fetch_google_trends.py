@@ -18,6 +18,8 @@ from stock_pipeline.google_trends import (
     DEFAULT_DISCOVERY_CATEGORIES,
     DEFAULT_MAX_RATE_LIMIT_ERRORS,
     DEFAULT_MAX_RETRIES,
+    DEFAULT_RSS_GEOS,
+    GEO_PRESETS,
     KEYWORD_PRESETS,
     MAX_BATCH_SIZE,
     VALID_BACKENDS,
@@ -131,15 +133,35 @@ def parse_args(argv=None):
         help="Optional .txt (one keyword per line) or .json file of seed keywords.",
     )
     parser.add_argument(
+        "--geo-preset",
+        choices=sorted(GEO_PRESETS.keys()),
+        default=None,
+        help=(
+            "Built-in region preset for RSS (and primary/multi Explore geo): "
+            f"{', '.join(sorted(GEO_PRESETS.keys()))}. Default RSS uses global_stock (US + GB/DE/FR/NL + MY)."
+        ),
+    )
+    parser.add_argument(
         "--geo",
-        default="US",
-        help="Region code for keyword & category queries (default: US; pass '' for worldwide).",
+        default=None,
+        help="Primary region code for Explore keyword/category queries (default: US, or first geo of --geo-preset; pass '' for worldwide).",
+    )
+    parser.add_argument(
+        "--explore-geos",
+        nargs="+",
+        default=None,
+        help="Optional multiple region codes to run Explore queries across (e.g. --explore-geos US GB DE FR).",
+    )
+    parser.add_argument(
+        "--explore-preset-geos",
+        action="store_true",
+        help="Run Explore queries across every region in --geo-preset (or global_stock if omitted).",
     )
     parser.add_argument(
         "--rss-geos",
         nargs="+",
-        default=["US"],
-        help="One or more region codes for Google Trends RSS feed (default: US).",
+        default=None,
+        help=f"One or more region codes for Google Trends RSS feed (default: {' '.join(DEFAULT_RSS_GEOS)}).",
     )
     parser.add_argument(
         "--timeframe",
@@ -272,24 +294,42 @@ def format_summary(report: dict, output_path: Path) -> str:
             growth = row.get("formatted_value") or row.get("value")
             lines.append(f"  - [{row['category_name']}] {row['query']} ({growth})")
 
-    related_rising = highlights.get("related_rising") or []
-    if related_rising:
-        lines.append(f"Related rising queries (top {min(25, len(related_rising))}):")
-        for row in related_rising[:25]:
-            growth = row.get("formatted_value") or row.get("value")
-            lines.append(f"  - [{row['seed_keyword']}] {row['query']} ({growth})")
+    regional_explore = report.get("regional_explore") or {}
+    if regional_explore:
+        lines.append(f"Multi-region Explore comparison ({', '.join(regional_explore.keys())}):")
+        for geo_code, reg in regional_explore.items():
+            ranked = reg.get("radar_ranked") or []
+            top_movers = []
+            for entry in ranked[:5]:
+                m = entry.get("momentum_pct")
+                m_str = f"{m:+.1f}%" if isinstance(m, (int, float)) else "n/a"
+                top_movers.append(f"{entry['keyword']}({entry.get('latest')}, {m_str})")
+            lines.append(f"  [{geo_code}] Top momentum: {', '.join(top_movers) if top_movers else '(none)'}")
+            reg_rising = reg.get("related_rising") or []
+            if reg_rising:
+                rising_preview = ", ".join(
+                    f"{r['query']} ({r.get('formatted_value') or r.get('value')})" for r in reg_rising[:5]
+                )
+                lines.append(f"  [{geo_code}] Rising: {rising_preview}")
+    else:
+        related_rising = highlights.get("related_rising") or []
+        if related_rising:
+            lines.append(f"Related rising queries (top {min(25, len(related_rising))}):")
+            for row in related_rising[:25]:
+                growth = row.get("formatted_value") or row.get("value")
+                lines.append(f"  - [{row['seed_keyword']}] {row['query']} ({growth})")
 
-    radar_ranked = highlights.get("radar_ranked") or []
-    if radar_ranked:
-        lines.append(f"Keyword interest ranked by momentum ({len(radar_ranked)} keywords):")
-        for entry in radar_ranked:
-            momentum = entry.get("momentum_pct")
-            momentum_str = f"{momentum:+.1f}%" if isinstance(momentum, (int, float)) else "n/a"
-            cache_tag = "cache" if entry.get("from_cache") else "live"
-            lines.append(
-                f"  - {entry['keyword']}: latest={entry.get('latest')} mean={entry.get('mean')} "
-                f"max={entry.get('max')} momentum={momentum_str} ({cache_tag})"
-            )
+        radar_ranked = highlights.get("radar_ranked") or []
+        if radar_ranked:
+            lines.append(f"Keyword interest ranked by momentum ({len(radar_ranked)} keywords):")
+            for entry in radar_ranked:
+                momentum = entry.get("momentum_pct")
+                momentum_str = f"{momentum:+.1f}%" if isinstance(momentum, (int, float)) else "n/a"
+                cache_tag = "cache" if entry.get("from_cache") else "live"
+                lines.append(
+                    f"  - {entry['keyword']}: latest={entry.get('latest')} mean={entry.get('mean')} "
+                    f"max={entry.get('max')} momentum={momentum_str} ({cache_tag})"
+                )
 
     if report.get("warnings"):
         lines.append("Warnings:")
@@ -299,10 +339,15 @@ def format_summary(report: dict, output_path: Path) -> str:
 
 
 def format_presets() -> str:
-    lines = ["Available local Google Trends seed presets:"]
+    lines = ["Available local Google Trends seed presets (--preset):"]
     for name in sorted(KEYWORD_PRESETS.keys()):
         kws = KEYWORD_PRESETS[name]
         lines.append(f"  - {name} ({len(kws)} keywords): {', '.join(kws)}")
+    lines.append("")
+    lines.append("Available region presets (--geo-preset):")
+    for name in sorted(GEO_PRESETS.keys()):
+        geos = GEO_PRESETS[name]
+        lines.append(f"  - {name} ({len(geos)} regions): {', '.join(geos)}")
     return "\n".join(lines)
 
 
@@ -318,6 +363,24 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         if args.output is not None
         else PROJECT_ROOT / "work_io" / "topic_finder" / f"google_trends_{now_kl_stamp()}.json"
     )
+
+    preset_geos = list(GEO_PRESETS[args.geo_preset]) if args.geo_preset else list(DEFAULT_RSS_GEOS)
+    effective_rss_geos = list(args.rss_geos) if args.rss_geos is not None else preset_geos
+    if args.explore_geos is not None:
+        effective_explore_geos: list[str] | None = list(args.explore_geos)
+        effective_geo = effective_explore_geos[0]
+    elif args.explore_preset_geos:
+        effective_explore_geos = list(preset_geos)
+        effective_geo = effective_explore_geos[0]
+    elif args.geo is not None:
+        effective_geo = args.geo
+        effective_explore_geos = None
+    elif args.geo_preset is not None:
+        effective_geo = preset_geos[0]
+        effective_explore_geos = None
+    else:
+        effective_geo = "US"
+        effective_explore_geos = None
 
     has_manual_inputs = bool(args.keywords or args.keywords_file or args.preset or args.discover_cats)
     auto_discover = (not args.rss_only) and (args.discover or not has_manual_inputs)
@@ -358,8 +421,9 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
     )
     report = active_collector.collect(
         keywords=keywords,
-        geo=args.geo,
-        rss_geos=args.rss_geos,
+        geo=effective_geo,
+        explore_geos=effective_explore_geos,
+        rss_geos=effective_rss_geos,
         timeframe=args.timeframe,
         cat=args.cat,
         gprop=args.gprop,
