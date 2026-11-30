@@ -564,6 +564,30 @@ class ManagerTests(unittest.TestCase):
         upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
         self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
 
+    def test_gflow_logs_full_redacted_error_output(self):
+        self.write("flow.json", self.production("Flow"))
+        (self.root / ".env").write_text("GFLOW_API_TOKEN=env-secret-sensitive\n", encoding="utf-8")
+        stderr = (
+            "gflow warning\n" + "x" * 900 + "\n"
+            + 'Authorization: Bearer bearer-secret-sensitive\n'
+            + 'Cookie: SID=session-one-sensitive; HSID=session-two-sensitive\n'
+            + '    SSID=folded-cookie-sensitive\n'
+            + '{"cookies":[{"name":"SID","value":"nested-cookie-sensitive"}],'
+              '"access_token":"json-token-sensitive","detail":"last structured diagnostic"}\n'
+            + "source credential env-secret-sensitive\n"
+            + "final stderr diagnostic\n"
+        )
+        stdout = "final stdout diagnostic\n"
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(returncode=11, stderr=stderr, stdout=stdout))):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
+        self.assertEqual(report["status"], "COMPLETE", report)
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        for line in ("gflow warning\n", "x" * 900, "last structured diagnostic",
+                     "final stderr diagnostic", "final stdout diagnostic", "[REDACTED]"):
+            self.assertIn(line, activity)
+        self.assertNotIn("-sensitive", activity)
+
     def test_gflow_retries_without_thinking_level_only_when_flow_has_no_control(self):
         self.write("flow.json", self.production("Flow", two=True))
         self.generate = Mock(side_effect=self.generate)
@@ -595,7 +619,7 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(thinking_flags, [True, False, False])
         self.generate.assert_not_called()
         activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
-        self.assertIn("renders no thinking-level control", activity)
+        self.assertIn("renders no\nthinking-level control", activity)
         self.assertIn("retrying gflow without --thinking-level", activity)
         row = next(row for row in report["model_calls"] if row["operation"] == "image_generation")
         self.assertEqual((row["provider"], row["succeeded"], row["failed"]), ("gflow", 2, 1))

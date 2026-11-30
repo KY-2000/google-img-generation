@@ -75,6 +75,15 @@ class GFlowImages:
         self._pause_until = 0.0
         self._thinking_control_unavailable = False
 
+    def _error_output(self, stderr, stdout) -> str:
+        blocks = []
+        for label, output in (("stderr", stderr), ("stdout", stdout)):
+            if isinstance(output, bytes):
+                output = output.decode("utf-8", errors="replace")
+            if output and output.strip():
+                blocks.append(f"\ngflow {label}:\n{self.redact(output.rstrip())}")
+        return "".join(blocks)
+
     def _run(self, stage: str, *args: str) -> str:
         if self._executable is None:
             raise RuntimeError("gflow executable was not found")
@@ -85,11 +94,11 @@ class GFlowImages:
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
         except subprocess.TimeoutExpired as exc:
-            raise RuntimeError(f"{stage} timed out after 180 seconds") from exc
+            output = self._error_output(exc.stderr, exc.stdout)
+            raise RuntimeError(f"{stage} timed out after 180 seconds{output}") from exc
         if result.returncode:
-            output = " ".join((result.stderr.strip() or result.stdout.strip()).split())
-            detail = f": {self.redact(output)[:420]}" if output else ""
-            message = f"{stage} failed (exit {result.returncode}){detail}"
+            output = " ".join(f"{result.stderr} {result.stdout}".split())
+            message = f"{stage} failed (exit {result.returncode}){self._error_output(result.stderr, result.stdout)}"
             if "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stderr or "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stdout:
                 raise FlowActivityRejected(message)
             if result.returncode == 11 and "renders no thinking-level control for image model" in output:
@@ -162,7 +171,7 @@ class GFlowImages:
                         if on_result is not None:
                             on_result(operation, "failed")
                         self._thinking_control_unavailable = True
-                        progress(f"{exc}; retrying gflow without --thinking-level")
+                        progress(f"{exc}\nretrying gflow without --thinking-level")
                         self._wait_until(0)
                         result = self._run_with_activity_retry(
                             *generation_args, "--", prompt, progress=progress, on_result=on_result,
@@ -212,7 +221,7 @@ class GFlowImages:
                     fallback = (f"using Vertex AI API during a {GFLOW_RETRY_MINUTES}-minute cooldown; "
                                 "the next new image after cooldown will try gflow")
                     on_wait("cooldown", "gflow cooldown · Vertex AI in use", self._retry_at)
-                progress(f"{self.redact(exc)}; {fallback}")
+                progress(f"{self.redact(exc)}\n{fallback}")
                 return None
             if on_result is not None:
                 on_result(operation, "succeeded")

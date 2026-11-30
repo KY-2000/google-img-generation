@@ -23,17 +23,51 @@ def redactor(root: Path):
             if sep and re.search(r"KEY|TOKEN|SECRET|PASS|COOKIE|AUTHORIZATION", key, re.I):
                 secrets.add(value.strip().strip("\"'"))
 
+    sensitive_field = re.compile(
+        r"""(?i)\b(?:[a-z0-9_-]*(?:api[_-]?key|token|password|secret|cookies?)|authorization)['"]?\s*[:=][^\S\r\n]*"""
+    )
+    quoted = re.compile(r""" "(?:\\[^\r\n]|[^"\\\r\n])*" | '(?:\\[^\r\n]|[^'\\\r\n])*' """, re.VERBOSE)
+    scalar = re.compile(r"[^\s,;}&]+")
+    decoder = json.JSONDecoder()
+
     def redact(message):
         value = str(message)
         for secret in sorted(secrets, key=len, reverse=True):
             if len(secret) >= 4:
                 value = value.replace(secret, "[REDACTED]")
         value = re.sub(r"(?i)(https?://)[^\s/@]+@", r"\1[REDACTED]@", value)
+        value = re.sub(
+            r"(?i)(\bauthorization[ \t]*:[ \t]*)(?:bearer|basic)[ \t]+[^\s,;\"']+", r"\1[REDACTED]", value,
+        )
         value = re.sub(r"(?i)(bearer\s+)[^\s,;\"']+", r"\1[REDACTED]", value)
-        return re.sub(
-            r"""(?i)(['"]?(?:[a-z0-9_-]*(?:api[_-]?key|token|password|secret|cookie)|authorization)['"]?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;}]+)""",
+        value = re.sub(
+            r"""(?i)(\b(?:set-cookie|cookie)[ \t]*[:=][ \t]*)(?=[^\s=;,{}\[\]"']+[ \t]*=)[^\r\n]*"""
+            r"""(?:\r?\n[ \t]+(?=[^\s=;,{}\[\]"']+[ \t]*=)[^\r\n]*)*""",
             r"\1[REDACTED]", value,
         )
+        parts, cursor = [], 0
+        for field in sensitive_field.finditer(value):
+            start = field.end()
+            if start < cursor or start == len(value) or value.startswith("[REDACTED]", start):
+                continue
+            if value[start] in "[{":
+                try:
+                    _, end = decoder.raw_decode(value, start)
+                except ValueError:
+                    # A subprocess can time out mid-write. Its unfinished object may still contain cookies.
+                    end = len(value)
+            elif value[start] in "\"'":
+                match = quoted.match(value, start)
+                end = match.end() if match else start + len(value[start:].splitlines()[0])
+            else:
+                match = scalar.match(value, start)
+                if match is None:
+                    continue
+                end = match.end()
+            quoted_key = field.start() > 0 and value[field.start() - 1] == '"'
+            parts.extend((value[cursor:start], '"[REDACTED]"' if quoted_key else "[REDACTED]"))
+            cursor = end
+        return "".join((*parts, value[cursor:]))
     return redact
 
 
