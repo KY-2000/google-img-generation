@@ -81,31 +81,133 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
     "stock_radar": (
         # Batch 1: Patterns & Backgrounds (comparable 2-word design terms)
         "floral pattern",
+        "geometric pattern",
         "abstract background",
         "watercolor background",
-        "geometric pattern",
         "botanical wallpaper",
-        # Batch 2: Cards, Packaging & Commercial Design
+        # Batch 2: Cards & Packaging (comparable scale; business card moved to cards_stationery)
         "greeting card",
         "gift wrap",
         "packaging design",
         "menu design",
-        "business card",
-        # Batch 3: Seasonal & Event Signals
+        "invitation card",
+        # Batch 3: Seasonal Q1 2027 Lead Window
         "christmas clipart",
         "new year card",
         "lunar new year",
+        "ramadan",
         "valentine card",
+    ),
+    "patterns_textiles": (
+        # Batch 1: Animal & Organic Surface Prints
+        "cheetah print",
+        "leopard print",
+        "zebra print",
+        "tortoiseshell pattern",
+        "terrazzo pattern",
+        # Batch 2: Heritage Craft & Fabric Repeats
+        "paisley pattern",
+        "damask pattern",
+        "gingham pattern",
+        "toile pattern",
+        "block print",
+        # Batch 3: Wallpapers & Tactile Surfaces
+        "botanical wallpaper",
+        "striped wallpaper",
+        "linen texture",
+        "marble texture",
+        "plaster texture",
+    ),
+    "cards_stationery": (
+        # Batch 1: Occasion & Personalized Cards
+        "greeting card",
+        "thank you card",
+        "birthday card",
         "wedding invitation",
+        "baby shower invitation",
+        # Batch 2: Business & Editorial Stationery
+        "business card",
+        "letterhead design",
+        "brand stationery",
+        "book cover design",
+        "certificate template",
+        # Batch 3: Presentation & Digital Copy-Space
+        "presentation background",
+        "slide background",
+        "minimalist background",
+        "pastel background",
+        "paper texture",
+    ),
+    "food_packaging": (
+        # Batch 1: Everyday Food & Drink Illustrations
+        "coffee illustration",
+        "bakery illustration",
+        "botanical illustration",
+        "fruit illustration",
+        "tea illustration",
+        # Batch 2: Culinary Menus & Packaging
+        "recipe card",
+        "menu design",
+        "cafe menu",
+        "food packaging",
+        "label design",
+        # Batch 3: Gift & Confectionery Wrap
+        "gift wrap",
+        "wrapping paper",
+        "gift bag",
+        "chocolate packaging",
+        "coffee packaging",
+    ),
+    "seasonal_2027": (
+        # Batch 1: Jan-Feb 2027 Immediate Lead
+        "lunar new year",
+        "ramadan",
+        "eid mubarak",
+        "valentines day",
+        "winter wallpaper",
+        # Batch 2: Mar-May 2027 Early-Spring Lead
+        "spring wallpaper",
+        "easter clipart",
+        "earth day",
+        "mothers day card",
+        "graduation card",
+        # Batch 3: Jun-Oct 2027 Long Horizon
+        "fathers day card",
+        "summer pattern",
+        "autumn wallpaper",
+        "halloween clipart",
+        "thanksgiving card",
     ),
     "discover_seeds": (
-        # Broad stock-domain seed terms for rising-query discovery (works cleanly with trendspyg)
+        # 10 broad stock-domain seeds (2 batches of 5) for fast trendspyg rising-query hunting
         "clipart",
         "wallpaper",
+        "seamless pattern",
         "floral pattern",
         "greeting card",
+        "gift wrap",
         "packaging design",
         "abstract background",
+        "wedding invitation",
+        "watercolor background",
+    ),
+    "discover_seeds_deep": (
+        # 15 broad seeds (3 batches of 5) covering all 5 stock verticals for deep rising-query scans
+        "clipart",
+        "wallpaper",
+        "seamless pattern",
+        "floral pattern",
+        "greeting card",
+        "gift wrap",
+        "packaging design",
+        "abstract background",
+        "wedding invitation",
+        "watercolor background",
+        "animal print",
+        "paper texture",
+        "recipe card",
+        "business card",
+        "botanical illustration",
     ),
     "evergreen": (
         "floral pattern",
@@ -118,8 +220,8 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
         "christmas clipart",
         "new year card",
         "lunar new year",
+        "ramadan",
         "valentine card",
-        "wedding invitation",
     ),
 }
 
