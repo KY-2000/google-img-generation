@@ -21,6 +21,7 @@ from stock_pipeline.google_trends import (
     KEYWORD_PRESETS,
     MAX_BATCH_SIZE,
     VALID_BACKENDS,
+    VALID_TRENDSPYG_ENGINES,
     GoogleTrendsCollector,
     normalize_keywords,
     now_kl_stamp,
@@ -160,6 +161,12 @@ def parse_args(argv=None):
         help="Keyword/category query backend: auto (prefers trendspy, then trendspyg), trendspy, trendspyg, or rss_only.",
     )
     parser.add_argument(
+        "--trendspyg-engine",
+        choices=list(VALID_TRENDSPYG_ENGINES),
+        default="http",
+        help="Engine for trendspyg backend: http (default, pure HTTP), auto (falls back to Chrome), or browser.",
+    )
+    parser.add_argument(
         "--batch-size",
         type=int,
         default=MAX_BATCH_SIZE,
@@ -260,6 +267,13 @@ def format_summary(report: dict, output_path: Path) -> str:
             growth = row.get("formatted_value") or row.get("value")
             lines.append(f"  - [{row['category_name']}] {row['query']} ({growth})")
 
+    related_rising = highlights.get("related_rising") or []
+    if related_rising:
+        lines.append(f"Related rising queries (top {min(15, len(related_rising))}):")
+        for row in related_rising[:15]:
+            growth = row.get("formatted_value") or row.get("value")
+            lines.append(f"  - [{row['seed_keyword']}] {row['query']} ({growth})")
+
     radar_ranked = highlights.get("radar_ranked") or []
     if radar_ranked:
         lines.append(f"Keyword interest ranked by momentum ({len(radar_ranked)} keywords):")
@@ -291,16 +305,19 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
 
     has_manual_inputs = bool(args.keywords or args.keywords_file or args.preset or args.discover_cats)
     auto_discover = (not args.rss_only) and (args.discover or not has_manual_inputs)
+    trendspyg_seed_discover = auto_discover and effective_backend == "trendspyg"
 
     effective_preset = args.preset
     if auto_discover and effective_preset is None and not args.keywords and not args.keywords_file:
-        effective_preset = "stock_radar"
+        effective_preset = "discover_seeds" if trendspyg_seed_discover else "stock_radar"
+
+    effective_include_related = args.include_related or trendspyg_seed_discover
 
     if args.rss_only or args.skip_categories:
         discovery_categories: list[int] = []
     elif args.discover_cats is not None:
         discovery_categories = list(args.discover_cats)
-    elif auto_discover:
+    elif auto_discover and not trendspyg_seed_discover:
         discovery_categories = list(DEFAULT_DISCOVERY_CATEGORIES.keys())
     else:
         discovery_categories = []
@@ -314,6 +331,7 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
     active_collector = collector or GoogleTrendsCollector(
         cache_dir=cache_dir,
         backend=effective_backend,
+        trendspyg_engine=args.trendspyg_engine,
         batch_size=args.batch_size,
         delay_min=args.delay_min,
         delay_max=args.delay_max,
@@ -330,7 +348,7 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         cat=args.cat,
         gprop=args.gprop,
         include_rss=not args.skip_rss,
-        include_related=args.include_related,
+        include_related=effective_include_related,
         discovery_categories=discovery_categories,
         discovery_timeframe=args.discover_timeframe,
         refresh=args.refresh,
