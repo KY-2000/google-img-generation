@@ -255,6 +255,12 @@ class ManagerTests(unittest.TestCase):
             ("vertex", "gemini-4-hydrogen"),
             ("vertex", "gemini-3.8-flash"), ("vertex", "gemini-3.8-flash"),
         ])
+        self.assertEqual(
+            [event["phase"] for event in self.events if (event.get("phase") or "").startswith("metadata prompt 1/1")],
+            ["metadata prompt 1/1 · gemini-4-hydrogen",
+             "metadata prompt 1/1 · gemini-3.8-flash", "metadata prompt 1/1 · gemini-3.8-flash completed",
+             "metadata prompt 1/1 · gemini-3.8-flash", "metadata prompt 1/1 · gemini-3.8-flash completed"],
+        )
         self.assertEqual(len(self.calls), 2)
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual({row["metadata_model"] for row in registry.list_assets()}, {"gemini-3.8-flash"})

@@ -425,16 +425,14 @@ class StockPipeline:
                 category_text = self._resource("category-code.txt").read_text(encoding="utf-8").strip()
                 system_prompt = self._resource("config/prompts/metadata_v2.txt").read_text(encoding="utf-8").strip()
             generator = self.metadata_generate_text or generate_metadata_for_asset
+            metadata_phase = "Dreamstime metadata prompt 1/1" if dreamstime else "metadata prompt 1/1"
             nim_chain = self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
             adobe_nim_chain = nim_chain and not dreamstime
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
                 self.registry.update_asset(asset_id, metadata_model=model)
-                if dreamstime:
-                    message = f"Dreamstime metadata prompt 1/1 · {model} started provider={provider}"
-                else:
-                    message = f"metadata prompt 1/1 started model={model} provider={provider}"
-                self._emit_progress(asset_id, message, stage="metadata")
+                self._emit_progress(asset_id, f"{metadata_phase} · {model} started provider={provider}",
+                                    stage="metadata")
                 metadata_kwargs = dict(
                     client=self._get_metadata_client(provider), provider=provider,
                     image_path=Path(current["image_path"]), theme=current["theme"],
@@ -520,9 +518,7 @@ class StockPipeline:
                     filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
                     (asset_dir / filename).write_bytes(raw.encode("utf-8"))
                     logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
-                    completed = (f"Dreamstime metadata prompt 1/1 · {model} completed" if dreamstime
-                                 else "metadata prompt 1/1 completed")
-                    self._emit_progress(asset_id, completed)
+                    self._emit_progress(asset_id, f"{metadata_phase} · {model} completed")
                 started = time.perf_counter()
                 self._emit_progress(asset_id, "metadata validation started", stage="metadata_check")
                 try:

@@ -738,8 +738,9 @@ class PipelineIsolationTests(unittest.TestCase):
             self.assertTrue(any("prompt 1/1 completed" in message for message in progress_messages))
             self.assertTrue(any("image 1/1 started" in message for message in progress_messages))
             self.assertTrue(any("image 1/1 completed" in message for message in progress_messages))
-            self.assertTrue(any("metadata prompt 1/1 started" in message for message in progress_messages))
-            self.assertTrue(any("metadata prompt 1/1 completed" in message for message in progress_messages))
+            metadata_phase = f"metadata prompt 1/1 · {pipeline.metadata_model}"
+            self.assertTrue(any(f"{metadata_phase} started" in message for message in progress_messages))
+            self.assertTrue(any(f"{metadata_phase} completed" in message for message in progress_messages))
             self.assertTrue(any("ready to stage" in message for message in progress_messages))
             self.assertEqual(registry.get_asset("AST000001")["status"], "READY_TO_STAGE")
             expected_raw = " \n" + json.dumps(sample_model_metadata()) + "\n\n"
