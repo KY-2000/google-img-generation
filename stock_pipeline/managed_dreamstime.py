@@ -19,6 +19,18 @@ class DreamstimeTitleRejected(RuntimeError):
     """Upload History definitively rejected a CSV for its title length."""
 
 
+class DreamstimeJpegRejected(RuntimeError):
+    """The original JPEG encoding was rejected and can be retried once."""
+
+    def __init__(self, filenames, history):
+        super().__init__("Dreamstime rejected the JPEG format for " + ", ".join(filenames))
+        self.history = history
+
+
+def _invalid_image_format(status: str) -> bool:
+    return status.strip().casefold().rstrip(".") == "image format is invalid"
+
+
 def _state_path(root: Path) -> Path:
     return root / "output" / "stock_manager" / "dreamstime_uploads.json"
 
@@ -55,18 +67,21 @@ def read_history(root: Path, cdp: str, refresh: bool = False) -> dict[str, str]:
     command = ["node", str(root / "tools" / "dreamstime_upload_history.mjs"), cdp]
     if refresh:
         command.append("--refresh")
-    result = subprocess.run(
-        command,
-        cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=60,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-    )
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "Could not read Dreamstime Upload History.")
-    return json.loads(result.stdout)
+    for attempt in range(2):
+        result = subprocess.run(
+            command,
+            cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=60,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        if not result.returncode:
+            return json.loads(result.stdout)
+        error = result.stderr.strip()
+        if attempt or "Execution context was destroyed" not in error:
+            raise RuntimeError(error or "Could not read Dreamstime Upload History.")
 
 
 def _check_history(root, cdp, filenames, expected, should_stop, progress, stage):
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 300
     refresh = False
     while not should_stop():
         history = read_history(root, cdp, refresh)
@@ -74,6 +89,7 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
         progress(stage, f"{len(filenames) - len(unresolved)} / {len(filenames)} confirmed in Dreamstime Upload History")
         if not unresolved:
             return
+        recoverable = []
         for name in unresolved:
             status = history.get(name, "")
             normalized = status.strip().casefold()
@@ -81,8 +97,13 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
                 raise DreamstimeTitleRejected(f"Dreamstime reports {name}: {status}")
             if normalized.rstrip(".") == "file not processed yet":
                 continue
+            if expected == "processed with image id" and _invalid_image_format(status) and not name.endswith("_retry.jpg"):
+                recoverable.append(name)
+                continue
             if normalized and not any(word in normalized for word in ("pending", "processing", "queued")):
                 raise RuntimeError(f"Dreamstime reports {name}: {status}")
+        if recoverable:
+            raise DreamstimeJpegRejected(recoverable, history)
         if time.monotonic() >= deadline:
             raise TimeoutError("Dreamstime is still processing: " + ", ".join(unresolved) + ". Retry to check again.")
         refresh = True
@@ -93,39 +114,13 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
     raise InterruptedError("Dreamstime upload stopped")
 
 
-def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progress, log):
-    """Verify both FTP phases without consuming or changing Adobe upload receipts."""
-    state = _read_state(root)
-    cdp = cdp or "http://127.0.0.1:9222"
-    progress("dreamstime_history", "Checking Dreamstime Upload History")
-    if not ensure_edge_cdp(root, cdp, profile, log=log, should_stop=should_stop, platform="Dreamstime"):
-        raise InterruptedError("Dreamstime upload stopped")
-    history = read_history(root, cdp)
-
-    # Reconcile prior CSVs first. Sending them again on an uncertain response
-    # could overwrite a draft that Dreamstime already populated.
-    for filename, batch in state["batches"].items():
-        if batch["verified"] or batch.get("rejection") or not assets.keys() & set(batch["assets"]):
-            continue
-        try:
-            _check_history(root, cdp, {filename}, "processed as csv", should_stop, progress, "dreamstime_csv")
-        except DreamstimeTitleRejected as exc:
-            batch["rejection"] = str(exc)
-            log(f"{exc} Rebuilding the CSV from saved metadata.")
-        else:
-            batch["verified"] = True
-        _save_state(root, state)
-
-    pending = sorted(assets.keys() - uploaded_assets(root))
-    if not pending:
-        return
-    run_dir.mkdir(parents=True, exist_ok=True)
+def _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log):
     retry_names = state.setdefault("jpeg_retry_names", {})
     jpeg_names = {}
     unsent = []
     for aid in pending:
         original = f"{aid}.jpg"
-        rejected = history.get(original, "").strip().casefold() == "image format is invalid."
+        rejected = _invalid_image_format(history.get(original, ""))
         filename = retry_names.get(aid) or (f"{aid}_retry.jpg" if rejected else original)
         jpeg_names[aid] = filename
         if aid in retry_names:
@@ -159,9 +154,48 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
                 with jpeg.open("rb") as image:
                     ftp.storbinary(f"STOR {jpeg.name}", image, blocksize=64 * 1024)
                 log(f"Dreamstime FTP received {jpeg.name}")
+    return jpeg_names
 
-    _check_history(root, cdp, set(jpeg_names.values()), "processed with image id",
-                   should_stop, progress, "dreamstime_history")
+
+def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progress, log):
+    """Verify both FTP phases without consuming or changing Adobe upload receipts."""
+    state = _read_state(root)
+    cdp = cdp or "http://127.0.0.1:9222"
+    progress("dreamstime_history", "Checking Dreamstime Upload History")
+    if not ensure_edge_cdp(root, cdp, profile, log=log, should_stop=should_stop, platform="Dreamstime"):
+        raise InterruptedError("Dreamstime upload stopped")
+    history = read_history(root, cdp)
+
+    # Reconcile prior CSVs first. Sending them again on an uncertain response
+    # could overwrite a draft that Dreamstime already populated.
+    for filename, batch in state["batches"].items():
+        if batch["verified"] or batch.get("rejection") or not assets.keys() & set(batch["assets"]):
+            continue
+        try:
+            _check_history(root, cdp, {filename}, "processed as csv", should_stop, progress, "dreamstime_csv")
+        except DreamstimeTitleRejected as exc:
+            batch["rejection"] = str(exc)
+            log(f"{exc} Rebuilding the CSV from saved metadata.")
+        else:
+            batch["verified"] = True
+        _save_state(root, state)
+
+    pending = sorted(assets.keys() - uploaded_assets(root))
+    if not pending:
+        return
+    run_dir.mkdir(parents=True, exist_ok=True)
+    while not should_stop():
+        jpeg_names = _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log)
+        try:
+            _check_history(root, cdp, set(jpeg_names.values()), "processed with image id",
+                           should_stop, progress, "dreamstime_history")
+        except DreamstimeJpegRejected as exc:
+            history = exc.history
+        else:
+            break
+    else:
+        raise InterruptedError("Dreamstime upload stopped")
+
     progress("dreamstime_metadata", f"Building CSV from saved Dreamstime metadata for {len(pending)} images")
     rows = read_saved_rows(pending, MIN_SR_PRICE_USD, root=root)
     for row in rows:

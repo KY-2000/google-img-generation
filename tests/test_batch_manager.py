@@ -1430,6 +1430,16 @@ class ManagerTests(unittest.TestCase):
         self.assertNotEqual(self.uploads[0]["items"][0]["asset_id"], Path(jpeg).stem)
         self.assertEqual(len(self.calls), 2)
 
+    def test_dreamstime_retries_history_read_if_the_tab_was_navigating(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        interrupted = SimpleNamespace(returncode=1, stderr="locator.evaluateAll: Execution context was destroyed")
+        result = SimpleNamespace(returncode=0, stdout='{"AST000001.jpg":"Processed with image ID 1"}')
+        with patch.object(dreamstime.subprocess, "run", side_effect=[interrupted, result]) as read:
+            self.assertEqual(dreamstime.read_history(self.root, "cdp"),
+                             {"AST000001.jpg": "Processed with image ID 1"})
+        self.assertEqual(read.call_count, 2)
+
     def test_dreamstime_waits_when_history_says_file_not_processed_yet(self):
         from stock_pipeline import managed_dreamstime as dreamstime
 
@@ -1496,6 +1506,52 @@ class ManagerTests(unittest.TestCase):
 
         csv_files = [data.decode().splitlines() for name, data in transfers.items() if name.endswith(".csv")]
         self.assertEqual(csv_files, [["Filename", "AST000001.jpg", repaired_name]])
+        self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
+
+    def test_dreamstime_recovers_a_new_jpeg_rejection_and_verifies_csv_in_the_same_run(self):
+        from contextlib import nullcontext
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        accepted, rejected, repaired = "AST000001.jpg", "AST000002.jpg", "AST000002_retry.jpg"
+        assets = {Path(name).stem: {"image_path": self.root / name} for name in (accepted, rejected)}
+        remote = {accepted: "Processed with image ID 1"}
+        transfers = []
+        refreshes = []
+        ftp = Mock()
+        ftp.nlst.return_value = []
+
+        def send(command, data, **_kwargs):
+            name = command.removeprefix("STOR ")
+            transfers.append((name, data.read()))
+            remote[name] = ("Image format is invalid." if name == rejected else "File not processed yet.")
+
+        def history(_root, _cdp, refresh=False):
+            if refresh:
+                for name, status in remote.items():
+                    if status == "File not processed yet.":
+                        refreshes.append(name)
+                        remote[name] = "Processed as CSV" if name.endswith(".csv") else "Processed with image ID 2"
+            return dict(remote)
+
+        ftp.storbinary.side_effect = send
+        with (
+            patch.object(dreamstime, "ensure_edge_cdp", return_value=True),
+            patch.object(dreamstime, "read_history", side_effect=history),
+            patch.object(dreamstime, "dreamstime_ftp", return_value=nullcontext(ftp)),
+            patch.object(dreamstime, "export_jpeg", side_effect=lambda _source, target, **_:
+                         target.write_bytes(b"jpeg")),
+            patch.object(dreamstime, "read_saved_rows", return_value=[{"Filename": name} for name in (accepted, rejected)]),
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            dreamstime.upload_dreamstime(self.root, self.root / "staged", assets, cdp=None, profile=None,
+                                         should_stop=lambda: False, progress=Mock(), log=Mock())
+
+        self.assertEqual(len(transfers), 3)
+        self.assertEqual([name for name, _ in transfers[:2]], [rejected, repaired])
+        csv_name, csv_data = transfers[2]
+        self.assertTrue(csv_name.endswith(".csv"))
+        self.assertEqual(csv_data.decode().splitlines(), ["Filename", accepted, repaired])
+        self.assertEqual(refreshes, [repaired, csv_name])
         self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
 
     def test_dreamstime_resume_replaces_legacy_adobe_metadata_without_regenerating_image(self):
