@@ -27,6 +27,8 @@ DEFAULT_CACHE_DIR = Path("work_io/topic_finder/trends_cache")
 MAX_BATCH_SIZE = 5
 DEFAULT_DELAY_MIN = 3.0
 DEFAULT_DELAY_MAX = 6.0
+DEFAULT_RELATED_DELAY_MIN = 7.0
+DEFAULT_RELATED_DELAY_MAX = 10.0
 DEFAULT_CACHE_TTL_SECONDS = 86400.0
 DEFAULT_RSS_TTL_SECONDS = 1800.0
 DEFAULT_BACKOFF_BASE_SECONDS = 5.0
@@ -246,7 +248,7 @@ _RSS_SPORTS_OR_NEWS_RE = re.compile(
     r"odds|playoffs|standings|score|scores|highlights|week \d+|"
     r"espn|yahoo sports|cbs sports|fox sports|bein sports|bleacher report|"
     r"election|senate|congress|parliament|president|minister|immigration|council tax|steuerfahndung|"
-    r"lawsuit|arrested|indicted|shooting|murder|earthquake|crash|"
+    r"lawsuit|arrested|indicted|shooting|murder|earthquake|crash|flight status|pokemon|pokémon|"
     r"stock price|earnings|bitcoin price|crypto price|nikkei|euromillions|lotto|wetter|météo"
     r")\b",
     re.IGNORECASE,

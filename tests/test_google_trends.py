@@ -654,6 +654,20 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             self.assertIn("Multi-region Explore comparison (GB, DE, FR)", summary_text)
             self.assertIn("[DE] Rising:", summary_text)
 
+    def test_related_queries_auto_widens_delay_and_rss_filters_pokemon_flight(self):
+        self.assertEqual(cli.resolve_delay_bounds(None, None, include_related=False), (3.0, 6.0))
+        self.assertEqual(cli.resolve_delay_bounds(None, None, include_related=True), (7.0, 10.0))
+        self.assertEqual(cli.resolve_delay_bounds(5.0, 8.0, include_related=True), (5.0, 8.0))
+        self.assertEqual(cli.resolve_delay_bounds(12.0, None, include_related=True), (12.0, 12.0))
+        self.assertEqual(
+            gt.classify_rss_item({"title": "pokemon 30th anniversary", "news_items": [{"title": "Retro"}]} )["commercial_fit"],
+            "NOISE",
+        )
+        self.assertEqual(
+            gt.classify_rss_item({"title": "sunday post thanksgiving flight status", "news_items": []})["commercial_fit"],
+            "NOISE",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,6 +18,8 @@ from stock_pipeline.google_trends import (
     DEFAULT_DISCOVERY_CATEGORIES,
     DEFAULT_MAX_RATE_LIMIT_ERRORS,
     DEFAULT_MAX_RETRIES,
+    DEFAULT_RELATED_DELAY_MAX,
+    DEFAULT_RELATED_DELAY_MIN,
     DEFAULT_RSS_GEOS,
     GEO_PRESETS,
     KEYWORD_PRESETS,
@@ -202,14 +204,20 @@ def parse_args(argv=None):
     parser.add_argument(
         "--delay-min",
         type=float,
-        default=DEFAULT_DELAY_MIN,
-        help=f"Minimum random delay in seconds between live requests (default: {DEFAULT_DELAY_MIN}).",
+        default=None,
+        help=(
+            f"Minimum random delay in seconds between live requests "
+            f"(default: {DEFAULT_DELAY_MIN}s, auto-widens to {DEFAULT_RELATED_DELAY_MIN}s when fetching Rising/related queries)."
+        ),
     )
     parser.add_argument(
         "--delay-max",
         type=float,
-        default=DEFAULT_DELAY_MAX,
-        help=f"Maximum random delay in seconds between live requests (default: {DEFAULT_DELAY_MAX}).",
+        default=None,
+        help=(
+            f"Maximum random delay in seconds between live requests "
+            f"(default: {DEFAULT_DELAY_MAX}s, auto-widens to {DEFAULT_RELATED_DELAY_MAX}s when fetching Rising/related queries)."
+        ),
     )
     parser.add_argument(
         "--cache-dir",
@@ -351,6 +359,22 @@ def format_presets() -> str:
     return "\n".join(lines)
 
 
+def resolve_delay_bounds(
+    delay_min: float | None,
+    delay_max: float | None,
+    *,
+    include_related: bool,
+) -> tuple[float, float]:
+    default_min = DEFAULT_RELATED_DELAY_MIN if include_related else DEFAULT_DELAY_MIN
+    default_max = DEFAULT_RELATED_DELAY_MAX if include_related else DEFAULT_DELAY_MAX
+    eff_min = default_min if delay_min is None else float(delay_min)
+    if delay_max is None:
+        eff_max = max(eff_min, default_max)
+    else:
+        eff_max = float(delay_max)
+    return eff_min, eff_max
+
+
 def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
     args = parse_args(argv)
     if args.list_presets:
@@ -407,13 +431,19 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         else resolve_keywords(args.keywords, args.keywords_file, preset=effective_preset)
     )
 
+    effective_delay_min, effective_delay_max = resolve_delay_bounds(
+        args.delay_min,
+        args.delay_max,
+        include_related=effective_include_related,
+    )
+
     active_collector = collector or GoogleTrendsCollector(
         cache_dir=cache_dir,
         backend=effective_backend,
         trendspyg_engine=args.trendspyg_engine,
         batch_size=args.batch_size,
-        delay_min=args.delay_min,
-        delay_max=args.delay_max,
+        delay_min=effective_delay_min,
+        delay_max=effective_delay_max,
         cache_ttl_seconds=args.cache_ttl_hours * 3600.0,
         rss_ttl_seconds=args.rss_ttl_minutes * 60.0,
         max_retries=args.max_retries,
