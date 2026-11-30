@@ -76,9 +76,12 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
             return
         for name in unresolved:
             status = history.get(name, "")
-            if expected == "processed as csv" and "maximum number of characters in the title" in status.casefold():
+            normalized = status.strip().casefold()
+            if expected == "processed as csv" and "maximum number of characters in the title" in normalized:
                 raise DreamstimeTitleRejected(f"Dreamstime reports {name}: {status}")
-            if status and not any(word in status.casefold() for word in ("pending", "processing", "queued")):
+            if normalized.rstrip(".") == "file not processed yet":
+                continue
+            if normalized and not any(word in normalized for word in ("pending", "processing", "queued")):
                 raise RuntimeError(f"Dreamstime reports {name}: {status}")
         if time.monotonic() >= deadline:
             raise TimeoutError("Dreamstime is still processing: " + ", ".join(unresolved) + ". Retry to check again.")

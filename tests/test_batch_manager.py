@@ -1430,6 +1430,21 @@ class ManagerTests(unittest.TestCase):
         self.assertNotEqual(self.uploads[0]["items"][0]["asset_id"], Path(jpeg).stem)
         self.assertEqual(len(self.calls), 2)
 
+    def test_dreamstime_waits_when_history_says_file_not_processed_yet(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        filename = "AST990531_retry.jpg"
+        with (
+            patch.object(dreamstime, "read_history", side_effect=[
+                {filename: "File not processed yet."},
+                {filename: "Processed with image ID 123"},
+            ]) as history,
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            dreamstime._check_history(self.root, "cdp", {filename}, "processed with image id",
+                                      lambda: False, Mock(), "dreamstime_history")
+        self.assertEqual([call.args[2] for call in history.call_args_list], [False, True])
+
     def test_dreamstime_retries_only_rejected_jpeg_and_uses_its_new_name_in_csv(self):
         from contextlib import nullcontext
         from stock_pipeline import managed_dreamstime as dreamstime
