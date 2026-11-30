@@ -1,0 +1,3108 @@
+{
+  "run_id": "TF_category_crawler_20261130_r050001",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-11-30T05:05:55+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+      "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf",
+      "https://musee.louvre.fr/en/visit/visitor-amenities",
+      "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+      "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://providencechildrensmuseum.org/growing-shadows/",
+      "https://scienceinprek.si.edu/node/200",
+      "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf",
+      "https://thewoksoflife.com/steamed-whole-fish/",
+      "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+      "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+      "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+      "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": true,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-11-30"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Sustainability and Environment",
+        "cn": "可持续",
+        "base": "家具维修与家居手作插画",
+        "rotation": "重访。历史上已研究快递箱回收及牛仔补片，本次转到修理木家具及延长使用寿命。",
+        "demand": "木工媒体和大学推广教材均把松动木椅接头的重贴合列为教学内容；可验证维修说明与课程用途。",
+        "sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "supply": "宽词显示 40，前段多为家居和装配任务。用途词回退为椅子本体和款式集合，未见同种夹具推进，细分竞争未知。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "储物柜图标与随身行李导视",
+        "rotation": "重访。此前以通行路径和设施到达为重点，这次改看室内随身包寄存的单一操作。",
+        "demand": "两处场馆公开说明自助柜寄存，部分馆另有人工衣帽间。可用于网站行前信息和场内操作立牌。Adobe 官方征集常用图标和信息图。",
+        "sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "supply": "宽词显示 45，开锁图及柜组均出现；导视用途词无可提取卡。补查显示 207，预览多是旅行箱包。可见一枚钥匙与箱包组合的寄存符号，未估算同类总量。"
+      },
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "光与影的课堂示意图",
+        "rotation": "重访。已有折射、光纤、眩光偏振等题材，此轮改看遮挡投影，用统一尺度说明影子改变。",
+        "demand": "儿童博物馆有影子变大的操作活动；Smithsonian 和 Berkeley 的课程内容也验证光源、遮挡物与影子大小是可反复教学的关系。",
+        "sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "supply": "宽词显示 2,999，抽样优先位多投影贴片；用途词无卡。补查显示 272，实看含脑部、装饰波形和日食。教具投影比较图的竞争程度未知。"
+      },
+      {
+        "category": "Food illustrations",
+        "cn": "食物",
+        "base": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "rotation": "重访。前次蔬菜备料聚焦削皮，本次验证菜谱最后浇葱油动作与春节餐饮内容，距2027年2月6日约68天。",
+        "demand": "香港旅发局记录整鱼的春节餐饮用途，食谱来源展示整条蒸鱼浇油收尾，也适用于全年家庭聚餐。",
+        "sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "supply": "清蒸鱼宽词显示 919，但首两位为蒸汽火车及雾。春节词有民俗鱼和点心，前两位为扇与龙。鱼菜补查显示 92 并有真实整鱼成品，样本供给多为静态配菜或成品，具体浇油动作供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Sustainability and Environment",
+        "query": "furniture repair illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=furniture+repair+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:00:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 40,
+        "cards": [
+          {
+            "asset_id": "299609253",
+            "position": 1,
+            "title": "Sofa in front of the empty wall. Interior or renovation concept. Watercolor hand drawn illustration with copy space",
+            "detail_url": "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/99/60/92/360_F_299609253_XtsNvFKeEegGHxrZGbWBvcTJuT00nRAA.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "暖褐色沙发与盆栽置右，左侧大块浅色墙和地脚线适合排版；是家装概念全景，看不到家具维修操作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "575498447",
+            "position": 2,
+            "title": "Architecture plan with furniture. home floor plan, isolated on white background, stock illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/architecture-plan-with-furniture-home-floor-plan-isolated-on-white-background-stock-illustration/575498447",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/75/49/84/360_F_575498447_rrB62bVop9PGJT47qqsfjN3ZM1wnLZoO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "黑白平面图是成屋俯视，带小号标注和车辆、家具轮廓；适合空间规划，不适合作为维修步骤图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "610328330",
+            "position": 3,
+            "title": "3D Isometric Flat  Conceptual Illustration of Carpenter Workshop",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-carpenter-workshop/610328330",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/10/32/83/360_F_610328330_QkY0WpAPmnRI0QhvGHbBQycr8mmDcst1.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底等距工作间含多人、两桌与工具墙，手中是鸟屋形木件；适合课堂或课程开头，夹具与家具连接不清楚。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "237267931",
+            "position": 4,
+            "title": "The interior of the garage. Workplace of the master on car repair with working tools.  cartoon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/the-interior-of-the-garage-workplace-of-the-master-on-car-repair-with-working-tools-cartoon-illustration/237267931",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/37/26/79/360_F_237267931_CL3oTxvoGXELcxYQRMSulAwd2bdHPE7S.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "590601945",
+            "position": 5,
+            "title": "Married couple painting closet, man and woman are renovating and repairing furniture. Moving to a new apartment. Happy family home cozy scene. Cartoon flat illustration. png concept",
+            "detail_url": "https://stock.adobe.com/my/images/married-couple-painting-closet-man-and-woman-are-renovating-and-repairing-furniture-moving-to-a-new-apartment-happy-family-home-cozy-scene-cartoon-flat-illustration-png-concept/590601945",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/90/60/19/360_F_590601945_PnUFexv1NepeMu7SO1vblT41RSkmWJtR.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "109739662",
+            "position": 6,
+            "title": "Man reading instruction how to construct the chest",
+            "detail_url": "https://stock.adobe.com/my/images/man-reading-instruction-how-to-construct-the-chest/109739662",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/09/73/96/360_F_109739662_R3fPrZ5MJJxxLIuCv1vyQMeKPNNdnHU4.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "606887142",
+            "position": 7,
+            "title": "Man reads instructions for assembling furniture sitting on floor among spare parts from wardrobe",
+            "detail_url": "https://stock.adobe.com/my/images/man-reads-instructions-for-assembling-furniture-sitting-on-floor-among-spare-parts-from-wardrobe/606887142",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/06/88/71/360_F_606887142_IQFvpYXbQwjeCoNnaUSE0Z065maBLZa2.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "79804280",
+            "position": 8,
+            "title": "tools on a white background. sketch. joinery",
+            "detail_url": "https://stock.adobe.com/my/images/tools-on-a-white-background-sketch-joinery/79804280",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/79/80/42/360_F_79804280_d951pQ6ZDiRVCnPq0sOBFWzDnd0y86ic.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "619060141",
+            "position": 9,
+            "title": "Embarrassed woman tries to assemble furniture by herself and gets frustrated after read instructions",
+            "detail_url": "https://stock.adobe.com/my/images/embarrassed-woman-tries-to-assemble-furniture-by-herself-and-gets-frustrated-after-read-instructions/619060141",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/19/06/01/360_F_619060141_YO6DAVWZbdLOWYSsmdZgSCcos3nbsuTO.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "430548613",
+            "position": 10,
+            "title": "full 360 panorama of empty white hall room without furniture seamless spherical hdri hdr panorama 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/full-360-panorama-of-empty-white-hall-room-without-furniture-seamless-spherical-hdri-hdr-panorama-3d-render-illustration/430548613",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/30/54/86/360_F_430548613_pGG5XXB2w4Qrx8y2sjHzRbTot0b3AwXq.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "40 results for furniture repair illustration in images"
+        ]
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "wooden chair repair guide illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=wooden+chair+repair+guide+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:00:30+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "930421923",
+            "position": 1,
+            "title": "chair vintage illustration isolated on transparent backgroound",
+            "detail_url": "https://stock.adobe.com/my/images/chair-vintage-illustration-isolated-on-transparent-backgroound/930421923",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/30/42/19/360_F_930421923_imeenqLCJsmdLgYxGSPAYAnoNiWfzEEd.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "单把旧木椅三分之四前视，编织座、细腿和多道横撑可读。白底轮廓清楚，未突出任一接头或夹具。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "202209435",
+            "position": 2,
+            "title": "Garden outdoor wooden chair in several positions. Traditional garden furniture. Vecror illustration isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/garden-outdoor-wooden-chair-in-several-positions-traditional-garden-furniture-vecror-illustration-isolated-on-white-background/202209435",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/02/20/94/360_F_202209435_H1DnR2rnHJJuqJb0moB5RlmpiWaEZPeg.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "白底四视角的户外木扶手椅轮廓，各图铺满四象限，适合产品结构识别，缺局部动作及操作文字区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "238348776",
+            "position": 3,
+            "title": "Chair retro illustration. Collection",
+            "detail_url": "https://stock.adobe.com/my/images/chair-retro-illustration-collection/238348776",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/38/34/87/360_F_238348776_bIZHwtRgaH9v3w7GpY6SDZt93EDcDc4e.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "两行黑白复古椅凳剪影，突出座背和腿的差异；适合款式集，空间不足以讲一处接头。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "579952794",
+            "position": 4,
+            "title": "Wooden Armchair Illustration – Hand Painted Minimal Home Decor Element",
+            "detail_url": "https://stock.adobe.com/my/images/wooden-armchair-illustration-n-hand-painted-minimal-home-decor-element/579952794",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/79/95/27/360_F_579952794_z3OnEJSplmsxKRnGfEFecsjD9zA112rP.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "部分相关",
+            "visual_observation": "居中浅软包木扶手椅，立体扶手和木框完整，适合作为家居说明物件；无可辨松动部位或修理步骤。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "103734863",
+            "position": 5,
+            "title": "Furniture set. Interior detail outline collection: chair, armchair, stool.",
+            "detail_url": "https://stock.adobe.com/my/images/furniture-set-interior-detail-outline-collection-chair-armchair-stool/103734863",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/03/73/48/360_F_103734863_AklGNwgVleo7bSxaFriuTbQoUzdeppKp.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "65223655",
+            "position": 6,
+            "title": "old wooden rocking chair on white background",
+            "detail_url": "https://stock.adobe.com/my/images/old-wooden-rocking-chair-on-white-background/65223655",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/65/22/36/360_F_65223655_Zw8J737kgZ8WJOGt0uoAqKFhDR4ievs4.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "264520329",
+            "position": 7,
+            "title": "set of old rocking chairs isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-old-rocking-chairs-isolated-on-white/264520329",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/64/52/03/360_F_264520329_q8WlGJXSe9WoX2nZEJ1gV33mt1AaUzNA.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "789789514",
+            "position": 8,
+            "title": "A collection of wooden furniture pieces, including tables, nightstands",
+            "detail_url": "https://stock.adobe.com/my/images/a-collection-of-wooden-furniture-pieces-including-tables-nightstands/789789514",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/89/78/95/360_F_789789514_m655NQoEgpvHQDi3G5n9xAZ4PQHr3P9J.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "429120025",
+            "position": 9,
+            "title": "Blue lifeguard chair linocut in cute illustration",
+            "detail_url": "https://stock.adobe.com/my/images/blue-lifeguard-chair-linocut-in-cute-illustration/429120025",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/29/12/00/360_F_429120025_PcKEJ3JRDOBrIOR8vBOidXF7UE6lBGwR.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "286555997",
+            "position": 10,
+            "title": "3d illustration of a modern wooden chair isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-a-modern-wooden-chair-isolated-on-white/286555997",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/86/55/59/360_F_286555997_pGZCaEyDJOQCMA2TLFWYytYDpz4UYi7E.jpg",
+            "site_match_status": "相关结果",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for wooden chair repair guide illustration. Related results are shown below."
+        ]
+      },
+      {
+        "category": "Icons",
+        "query": "locker icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=locker+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:00:42+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 45,
+        "cards": [
+          {
+            "asset_id": "734926064",
+            "position": 1,
+            "title": "Yellow cartoon padlocks set 3d illustration. Locked and unlocked isolated locks with keyhole collection on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/yellow-cartoon-padlocks-set-3d-illustration-locked-and-unlocked-isolated-locks-with-keyhole-collection-on-transparent-background/734926064",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/34/92/60/360_F_734926064_kqoIt07h8oCTtMfWzATE5uThh5An5FJY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "白底并排四枚黄橙色开闭挂锁，中间全为锁孔符号；适合表达安全或解锁，与包袋寄存设施无关。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "586672257",
+            "position": 2,
+            "title": "Unlocked padlock icon on pastel purple background. Safety, protection, Cyber unlock, encryption, open door purple lock, Private access. security concept. 3d render illustration. Cartoon minimal style",
+            "detail_url": "https://stock.adobe.com/my/images/unlocked-padlock-icon-on-pastel-purple-background-safety-protection-cyber-unlock-encryption-open-door-purple-lock-private-access-security-concept-3d-render-illustration-cartoon-minimal-style/586672257",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/86/67/22/360_F_586672257_S3dEUp9wWrPtFC7rc16sCi7ZgQKO6TOV.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "浅紫底中央为黄色锁梁与紫色开锁，单体辨识度强；面向电子安全表达，无法示意进入储物柜。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "853145090",
+            "position": 3,
+            "title": "lock icon with colorful gradient. 3d rendering illustration for graphic design, ui ux design, presentation or background. shape with glass effect",
+            "detail_url": "https://stock.adobe.com/my/images/lock-icon-with-colorful-gradient-3d-rendering-illustration-for-graphic-design-ui-ux-design-presentation-or-background-shape-with-glass-effect/853145090",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/53/14/50/360_F_853145090_cL6u6X2pIHEJgputB8XtsYQ0PRmTCxa7.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "862973115",
+            "position": 4,
+            "title": "Unlocked padlock icon isolated on transparent background, Security, safety, protection, privacy and encryption concept. Private open key safe firewall protect. Confident and security. 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/unlocked-padlock-icon-isolated-on-transparent-background-security-safety-protection-privacy-and-encryption-concept-private-open-key-safe-firewall-protect-confident-and-security-3d-rendering/862973115",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/62/97/31/360_F_862973115_Kjt6941ZmmzhJGrhXKo0Y7DtVty9yIA9.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "803861754",
+            "position": 5,
+            "title": "3d rendering padlock with password for web and app. Locked padlock with password. Privacy concept. Cyber Privacy.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-padlock-with-password-for-web-and-app-locked-padlock-with-password-privacy-concept-cyber-privacy/803861754",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/03/86/17/360_F_803861754_Y4yMAf3fafltpRMme1i32S1yp4R33Ewr.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "577958427",
+            "position": 6,
+            "title": "3d locker room school icon",
+            "detail_url": "https://stock.adobe.com/my/images/3d-locker-room-school-icon/577958427",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/77/95/84/360_F_577958427_3vZ68hP4b8BkAdAFqcJnWd53MNG8q75j.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "四个蓝色关门储物格呈两列，正面小标签与锁孔明显；可识别柜组，无法看见包的进入方向或留一条标注带。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "437759670",
+            "position": 7,
+            "title": "3d render, closed metallic safe box isolated on blue background. Frontal view. Banking safety clip art.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-closed-metallic-safe-box-isolated-on-blue-background-frontal-view-banking-safety-clip-art/437759670",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/37/75/96/360_F_437759670_V4MQX2OD65YzAn6Ltcp7Vwr2YNyN439Q.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "579481081",
+            "position": 8,
+            "title": "Closed lock shape illustration in realistic 3D paper cut style. Modern papercut padlock symbol design for cyber security concept, online protection or social media privacy.",
+            "detail_url": "https://stock.adobe.com/my/images/closed-lock-shape-illustration-in-realistic-3d-paper-cut-style-modern-papercut-padlock-symbol-design-for-cyber-security-concept-online-protection-or-social-media-privacy/579481081",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/79/48/10/360_F_579481081_FQSJ68YsByO5nNOo7iWF2n1yc0VYFDHH.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "252017852",
+            "position": 9,
+            "title": "コインロッカーのマーク",
+            "detail_url": "https://stock.adobe.com/my/images/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AE%E3%83%9E%E3%83%BC%E3%82%AF/252017852",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/52/01/78/360_F_252017852_8NXV4EEmzlqVnev9cd35ywgJPSGideZc.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "黑白符号由上方悬空钥匙及方框内的手提箱构成，适合快速指明寄存，画面没有开启柜门、伸入阈值或文字带。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "248425253",
+            "position": 10,
+            "title": "Security padlock wheel icon with multimedia and social media icon 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/security-padlock-wheel-icon-with-multimedia-and-social-media-icon-3d-rendering/248425253",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/48/42/52/360_F_248425253_Ych1DvqiIRUowGKcuLhH9GkDPA7bK47i.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "45 results for locker icon in images"
+        ]
+      },
+      {
+        "category": "Icons",
+        "query": "cloakroom wayfinding icon",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=cloakroom+wayfinding+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:00:52+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Education",
+        "query": "light and shadow illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=light+and+shadow+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:01:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2999,
+        "cards": [
+          {
+            "asset_id": "922457524",
+            "position": 1,
+            "title": "transparent shadow effect. Realistic shadow drop isolated on transparent background. PNG gradient shadow. Design elements isolated. object for Poster, flyer, business card. Flat lay, top view",
+            "detail_url": "https://stock.adobe.com/my/images/transparent-shadow-effect-realistic-shadow-drop-isolated-on-transparent-background-png-gradient-shadow-design-elements-isolated-object-for-poster-flyer-business-card-flat-lay-top-view/922457524",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/22/45/75/360_F_922457524_FmCVF1dQzXugEz3jcfGjNyP75m3NE1a5.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底上单个水平方向灰色柔焦椭圆影，边缘弥散；适合产品叠影，未显示光源、遮挡件或屏。JPEG 不能核实透明。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "603566860",
+            "position": 2,
+            "title": "Realistic tree branches shadow blur isolate on transparent backgrounds 3d render",
+            "detail_url": "https://stock.adobe.com/my/images/realistic-tree-branches-shadow-blur-isolate-on-transparent-backgrounds-3d-render/603566860",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/03/56/68/360_F_603566860_mFAqS4DYj50rq8IEyULv5k3yBrxTL94p.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "枝叶灰影从右上向左延伸，空区保持浅色，可承托图文；近似自然投影纹理，没有实验尺度。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "727892321",
+            "position": 3,
+            "title": "Abstract black gray gradient wall blur background empty room with bright white light blank studio for modern template banner graphic creative art design, black and white backdrop texture wallpaper",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-black-gray-gradient-wall-blur-background-empty-room-with-bright-white-light-blank-studio-for-modern-template-banner-graphic-creative-art-design-black-and-white-backdrop-texture-wallpaper/727892321",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/27/89/23/360_F_727892321_sJkNLY2BFPu1IbkdC76IYy2J7iJlNuNK.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "609380143",
+            "position": 4,
+            "title": "Realistic blurred natural light leaves, palm and window shadow overlay on wall paper or frames texture, abstract background, summer, spring, autumn for product presentation podium and mockup seasonal.",
+            "detail_url": "https://stock.adobe.com/my/images/realistic-blurred-natural-light-leaves-palm-and-window-shadow-overlay-on-wall-paper-or-frames-texture-abstract-background-summer-spring-autumn-for-product-presentation-podium-and-mockup-seasonal/609380143",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/09/38/01/360_F_609380143_14azPRNHwbpSepW3u1m7kwp4gm8Ot2A6.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "439100805",
+            "position": 5,
+            "title": "Palm leaf shadow overlay effect. background with tropical leaves shadows. 3d rendering.",
+            "detail_url": "https://stock.adobe.com/my/images/palm-leaf-shadow-overlay-effect-background-with-tropical-leaves-shadows-3d-rendering/439100805",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/39/10/08/360_F_439100805_UHSubIVud8xJAw46w0rls5arMXmCNPph.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "873970662",
+            "position": 6,
+            "title": "3D green background with tree leaves shadow. Natural, organic beauty, cosmetics, product display.  3D render mockup. Minimal trendy botanical illustration for branding.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-green-background-with-tree-leaves-shadow-natural-organic-beauty-cosmetics-product-display-3d-render-mockup-minimal-trendy-botanical-illustration-for-branding/873970662",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/73/97/06/360_F_873970662_ASYYbWYdUlHkzClPK2ye2VRrJqImWiwY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "670967459",
+            "position": 7,
+            "title": "Leaves shadow with light, illustration isolated Branches leaves surface elements design for overlay on Studio Background, Product design Podium Display",
+            "detail_url": "https://stock.adobe.com/my/images/leaves-shadow-with-light-illustration-isolated-branches-leaves-surface-elements-design-for-overlay-on-studio-background-product-design-podium-display/670967459",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/70/96/74/360_F_670967459_VfEm4clJGsRACOblaQZlofrMPPeK2bFt.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "282086351",
+            "position": 8,
+            "title": "Abstract of concrete interior space with sun light cast the shadow on the wall and floor,Geometric design,Perspective of brutalism  architecture,3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-of-concrete-interior-space-with-sun-light-cast-the-shadow-on-the-wall-and-floor-geometric-design-perspective-of-brutalism-architecture-3d-rendering/282086351",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/82/08/63/360_F_282086351_1qOi3peO3X7QB94P3CXXmh6PQx7KkuWb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1016737714",
+            "position": 9,
+            "title": "Empty black studio bg for product show. 3d render illustration of dark grey room podium background with floor and wall. Simple scene with surface for goods presentation and black friday banner.",
+            "detail_url": "https://stock.adobe.com/my/images/empty-black-studio-bg-for-product-show-3d-render-illustration-of-dark-grey-room-podium-background-with-floor-and-wall-simple-scene-with-surface-for-goods-presentation-and-black-friday-banner/1016737714",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/16/73/77/360_F_1016737714_kCfBIIleCLxj4LsJZb3ZtCcq5jceWVZN.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "695199990",
+            "position": 10,
+            "title": "Vector abstract gold and black are light pattern with the gradient with gold abstract background with golden diagonal lines and shadows, luxury and elegant texture element.",
+            "detail_url": "https://stock.adobe.com/my/images/vector-abstract-gold-and-black-are-light-pattern-with-the-gradient-with-gold-abstract-background-with-golden-diagonal-lines-and-shadows-luxury-and-elegant-texture-element/695199990",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/95/19/99/360_F_695199990_0R36poXZ53YclNYA5OL25P8ks7JMtczR.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2,999 results for light and shadow illustration in images"
+        ]
+      },
+      {
+        "category": "Education",
+        "query": "shadow experiment diagram",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=shadow+experiment+diagram&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:01:12+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Food illustrations",
+        "query": "steamed fish illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=steamed+fish+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:01:22+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 919,
+        "cards": [
+          {
+            "asset_id": "305253089",
+            "position": 1,
+            "title": "Watercolor steam train with christmas gifts.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-steam-train-with-christmas-gifts/305253089",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/05/25/30/360_F_305253089_XQkpfS8U9b7S7b40gDxXclEEa8AZJ41h.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "红色绘本蒸汽火车拖两节节日车厢，主体呈横向游行；与食物或蒸制步骤无关。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "708576311",
+            "position": 2,
+            "title": "Haze fog clouds climate on transparent backgrounds 3d illustrations png",
+            "detail_url": "https://stock.adobe.com/my/images/haze-fog-clouds-climate-on-transparent-backgrounds-3d-illustrations-png/708576311",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/08/57/63/360_F_708576311_qxFjG8xQjuOsnMLsZwKuTJJHSQc65lQQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "白底灰白雾团由左低到右高，可作气象特效，未见任何菜品或盘体。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "741552928",
+            "position": 3,
+            "title": "Clear smoke or vapor flowing upward.",
+            "detail_url": "https://stock.adobe.com/my/images/clear-smoke-or-vapor-flowing-upward/741552928",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/41/55/29/360_F_741552928_ICO2U6034wArLeNR49XlZUx2CahPwBhD.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1055414192",
+            "position": 4,
+            "title": "A 3D illustration of a vintage steam train  on a track transparent",
+            "detail_url": "https://stock.adobe.com/my/images/a-3d-illustration-of-a-vintage-steam-train-on-a-track-transparent/1055414192",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/55/41/41/360_F_1055414192_WCwnGpDX1fahgoi46dFQcgfD9hjtsBf2.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "130883654",
+            "position": 5,
+            "title": "old steam isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/old-steam-isolated-on-white/130883654",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/30/88/36/360_F_130883654_YA58VcCTapZIbKw8HNfsyseokrfeHREf.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "81869687",
+            "position": 6,
+            "title": "variety egg menu hand drawing illustration",
+            "detail_url": "https://stock.adobe.com/my/images/variety-egg-menu-hand-drawing-illustration/81869687",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/86/96/360_F_81869687_5W8zlRWCU4vhcqhlQPE6wCKEow6HUrbQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "581516988",
+            "position": 7,
+            "title": "Blue air motion lines. Wind symbol. Steam sign",
+            "detail_url": "https://stock.adobe.com/my/images/blue-air-motion-lines-wind-symbol-steam-sign/581516988",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/81/51/69/360_F_581516988_d6n54YkoQqSsbWm2LlNMINWasihvDO8b.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "572797101",
+            "position": 8,
+            "title": "PNG fog texture isolated on transparent background. Steam special effect. Realistic fire smoke or mist",
+            "detail_url": "https://stock.adobe.com/my/images/png-fog-texture-isolated-on-transparent-background-steam-special-effect-realistic-fire-smoke-or-mist/572797101",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/72/79/71/360_F_572797101_PF3cE8oySvTRK8TMH1K1PyC5KQLPFr5C.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1064946247",
+            "position": 9,
+            "title": "A frustrated emoji face with steam coming from its nose, conveying anger and irritation in vibrant yellow tones.",
+            "detail_url": "https://stock.adobe.com/my/images/a-frustrated-emoji-face-with-steam-coming-from-its-nose-conveying-anger-and-irritation-in-vibrant-yellow-tones/1064946247",
+            "preview_url": "https://t3.ftcdn.net/jpg/10/64/94/62/360_F_1064946247_6lZUIONiRpGO3Z4NvnqTlULYZTorpBiB.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1228987731",
+            "position": 10,
+            "title": "Abstract triangle coffee cup logo design on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-triangle-coffee-cup-logo-design-on-transparent-background/1228987731",
+            "preview_url": "https://t4.ftcdn.net/jpg/12/28/98/77/360_F_1228987731_jJrlNC7Xuj4mDzclbaRnBV7z4DgMY43B.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "919 results for steamed fish illustration in images"
+        ]
+      },
+      {
+        "category": "Food illustrations",
+        "query": "Chinese New Year fish illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=Chinese+New+Year+fish+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:01:32+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 8,
+        "cards": [
+          {
+            "asset_id": "640366118",
+            "position": 1,
+            "title": "Chinese folding fan Chinese mountains. Isolated on Transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/chinese-folding-fan-chinese-mountains-isolated-on-transparent-background/640366118",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/40/36/61/360_F_640366118_CcEHwhMjnxWUJX3yNSvlzTEskugLBSPF.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "开扇居中，扇面为红色山水和青白薄雾，单一装饰件。春节装饰可用，画面没有鱼或餐饮动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "37875467",
+            "position": 2,
+            "title": "2012 Flying Chinese Dragon with Ball Clipart",
+            "detail_url": "https://stock.adobe.com/my/images/2012-flying-chinese-dragon-with-ball-clipart/37875467",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/37/87/54/360_F_37875467_DgobphyC0v6ZOf59SHXaZxsMjUP8DWuH.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "竖向黑龙曲线配一枚纹圆球，主体为节庆符号，不能作菜谱步骤图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "288616104",
+            "position": 3,
+            "title": "illustration of traditional Chinese Pattern and Drawing \"Successive harvest'",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-traditional-chinese-pattern-and-drawing-successive-harvest/288616104",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/88/61/61/360_F_288616104_NC7vzqdSu9kl3VYVJDhuyybQ8BlSO2Lb.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "人物、莲花、动物与一条夸张红鲤构成满幅吉庆年画；可识别年年有余寓意，鱼属于民俗场景，未出现餐桌菜品。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "697322291",
+            "position": 4,
+            "title": "Taiyaki, Golden Fish, Chinese, Japanese, Cracker, fish cake, cny, chinese new year, cute, culture, tradition, watercolor, clipart, png, water, splash, animal, river, texture, textured, grunge, food",
+            "detail_url": "https://stock.adobe.com/my/images/taiyaki-golden-fish-chinese-japanese-cracker-fish-cake-cny-chinese-new-year-cute-culture-tradition-watercolor-clipart-png-water-splash-animal-river-texture-textured-grunge-food/697322291",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/97/32/22/360_F_697322291_AL1KEVWw3ePDQzdVMlpeAd0eA1u3LpJN.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底上单个橙色鱼形点心和蓝色水滴，夸张大眼与弯尾；适合甜点营销，形态和整条清蒸鱼不同。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "384963881",
+            "position": 5,
+            "title": "Aries metal ox year horoscope zodiac sign isolated. Digital art illustration of chinese new year symbol, astrology lunar calendar sign. Horned animal, aries horoscope icon, oriental cow",
+            "detail_url": "https://stock.adobe.com/my/images/aries-metal-ox-year-horoscope-zodiac-sign-isolated-digital-art-illustration-of-chinese-new-year-symbol-astrology-lunar-calendar-sign-horned-animal-aries-horoscope-icon-oriental-cow/384963881",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/84/96/38/360_F_384963881_0BwNKcSHpbXoJ96st85bhduJJNhz7X9x.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "403365793",
+            "position": 6,
+            "title": "Abstract image of black lines on a white background. Black and white Chinese pattern background for new year celebration illustration. Images with the soft angles of the overlapping lines.",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-image-of-black-lines-on-a-white-background-black-and-white-chinese-pattern-background-for-new-year-celebration-illustration-images-with-the-soft-angles-of-the-overlapping-lines/403365793",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/03/36/57/360_F_403365793_vggVJVI2YOOYz9Q58emMM7lbT9SQQXfC.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "288615923",
+            "position": 7,
+            "title": "illustration of traditional Chinese Pattern and Drawing-Golden boy and jade girl （Chinese word:Spring blessings)",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-traditional-chinese-pattern-and-drawing-golden-boy-and-jade-girl-chinese-word-spring-blessings/288615923",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/88/61/59/360_F_288615923_Chc3Q8d7Xb66BtLVbsXb95McFum5Q5LT.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "294793237",
+            "position": 8,
+            "title": "Pisces creative digital illustration of astrological sign. Rat or mouse symboll of 2020 year signs in zodiac. Horoscope water element. Logo sign with fish. Graphic design clip art for web and print",
+            "detail_url": "https://stock.adobe.com/my/images/pisces-creative-digital-illustration-of-astrological-sign-rat-or-mouse-symboll-of-2020-year-signs-in-zodiac-horoscope-water-element-logo-sign-with-fish-graphic-design-clip-art-for-web-and-print/294793237",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/94/79/32/360_F_294793237_lkmIJ81TN1YOos4dd6vvq0Y7Tlo9XGG9.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "8 results for Chinese New Year fish illustration in images"
+        ]
+      },
+      {
+        "category": "Icons",
+        "query": "luggage storage icon",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=luggage+storage+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:02:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 207,
+        "cards": [
+          {
+            "asset_id": "586873221",
+            "position": 1,
+            "title": "office work briefcase illustration 3d",
+            "detail_url": "https://stock.adobe.com/my/images/office-work-briefcase-illustration-3d/586873221",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/86/87/32/360_F_586873221_zNfuoYgwQGMlUnTMab9Z0l7yeJNi5pvt.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底斜视单个橙棕办公包，扣件和提把直观；可用作行李类别提醒，画面没有寄存设施或操作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "638021420",
+            "position": 2,
+            "title": "bright Cute Airplane 3d icon cartoon style on isolated transparent background png",
+            "detail_url": "https://stock.adobe.com/my/images/bright-cute-airplane-3d-icon-cartoon-style-on-isolated-transparent-background-png/638021420",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/38/02/14/360_F_638021420_LjJBlr6tgW8MdxXwob7q5SIqqJVMjL9r.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "预览为带伸缩把手和滚轮的彩虹色行李箱，标题写飞机，但画面只有箱体；没有寄存交互。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "613996885",
+            "position": 3,
+            "title": "briefcase icon",
+            "detail_url": "https://stock.adobe.com/my/images/briefcase-icon/613996885",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/13/99/68/360_F_613996885_KjBsiUTLHZNdHmkw5U0ac9vgn79ICKOY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "621807234",
+            "position": 4,
+            "title": "suitcase for travel",
+            "detail_url": "https://stock.adobe.com/my/images/suitcase-for-travel/621807234",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/21/80/72/360_F_621807234_pM24cb420OudGnNdphkebcdCWlZaGe6s.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "616904154",
+            "position": 5,
+            "title": "suitcase travel 3d icon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/suitcase-travel-3d-icon-illustration/616904154",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/16/90/41/360_F_616904154_dZYKi8mBYV9GG5yQWV9VRzN9wv7ZbGhW.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "640291942",
+            "position": 6,
+            "title": "3d job search illustration. Interview approved document on clipboard, checklist, employee briefcase, magnifier glass isolated on transparent. job recruitment banner concept. 3d render cartoon icon.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-job-search-illustration-interview-approved-document-on-clipboard-checklist-employee-briefcase-magnifier-glass-isolated-on-transparent-job-recruitment-banner-concept-3d-render-cartoon-icon/640291942",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/40/29/19/360_F_640291942_NvAT8W8CS18IF2itBTX1GdxGKS7XHavi.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "607434362",
+            "position": 7,
+            "title": "Luggage tourism trip planning world tour with airplane, location on suitcase of travel online, leisure touring holiday summer concept. passsport, recreation, 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/luggage-tourism-trip-planning-world-tour-with-airplane-location-on-suitcase-of-travel-online-leisure-touring-holiday-summer-concept-passsport-recreation-3d-render-illustration/607434362",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/07/43/43/360_F_607434362_2TJAZqmtQnMIP3qYWmoR6nFmkhHrTwFU.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底上的斜置行李箱装有飞机和遮阳伞等部件，图形集中，适合旅行推广；不适合作存包指引。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "616667424",
+            "position": 8,
+            "title": "Running Man with Suitcase Modern Flat Character",
+            "detail_url": "https://stock.adobe.com/my/images/running-man-with-suitcase-modern-flat-character/616667424",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/16/66/74/360_F_616667424_2mVe3CRge5Cyj8FOzWTHdcZNSVCYCKbt.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "603208510",
+            "position": 9,
+            "title": "Blue Suitcase, Summer holiday, Time to travel concept.",
+            "detail_url": "https://stock.adobe.com/my/images/blue-suitcase-summer-holiday-time-to-travel-concept/603208510",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/03/20/85/360_F_603208510_UtPrp9UlLZQ9uQXOoRKlqnpYaN53mrdF.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "368846239",
+            "position": 10,
+            "title": "watercolor illustration of a vintage brown leather suitcase with rivets and handle isolated on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-illustration-of-a-vintage-brown-leather-suitcase-with-rivets-and-handle-isolated-on-a-white-background/368846239",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/68/84/62/360_F_368846239_EYssynlsP7Ud7h0gMRR8AK9dSp3xBKNG.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "207 results for luggage storage icon in images"
+        ]
+      },
+      {
+        "category": "Education",
+        "query": "shadow science illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=shadow+science+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:02:11+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 272,
+        "cards": [
+          {
+            "asset_id": "386198462",
+            "position": 1,
+            "title": "Orange human brain illustration isolated on vanilla BG",
+            "detail_url": "https://stock.adobe.com/my/images/orange-human-brain-illustration-isolated-on-vanilla-bg/386198462",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/86/19/84/360_F_386198462_FJ2DF7vQZITZUoLn8Zyo4ieoXYmx07I6.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "居中橙色人脑占满浅黄边框，适合人体科学概念；没有光束、遮挡物或比较对象。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "564578865",
+            "position": 2,
+            "title": "Abstract 3D smooth curve wave gold gradient isolated on transparent background for design elements in concept luxury, modern, music, science, technology.",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-3d-smooth-curve-wave-gold-gradient-isolated-on-transparent-background-for-design-elements-in-concept-luxury-modern-music-science-technology/564578865",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/64/57/88/360_F_564578865_p6RK9AMNQeIdvPJHv0ixwseVtilPsroq.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "金色柔焦曲带横贯白底，中间弯曲、反光分布均匀；可当排版背景，无实验现象。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "808914575",
+            "position": 3,
+            "title": "Superhero Scientist Super Hero Shadow Silhouette",
+            "detail_url": "https://stock.adobe.com/my/images/superhero-scientist-super-hero-shadow-silhouette/808914575",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/08/91/45/360_F_808914575_rdFieNhnaNeF3y7QApVmtJQpkIN1LXiZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "427818138",
+            "position": 4,
+            "title": "The magnificent buildings on the alien planet, digital painting, 3D illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/the-magnificent-buildings-on-the-alien-planet-digital-painting-3d-illustration/427818138",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/27/81/81/360_F_427818138_R86TZcYRsreaZ9IwKRIH64FokkckNw3f.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "218580568",
+            "position": 5,
+            "title": "Shadow of the cyclops / 3D illustration of science fiction scene astronaut guarded by giant robot cyclops",
+            "detail_url": "https://stock.adobe.com/my/images/shadow-of-the-cyclops-3d-illustration-of-science-fiction-scene-astronaut-guarded-by-giant-robot-cyclops/218580568",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/18/58/05/360_F_218580568_sOqOGPIHA5aeaFwJQP3MiZHswltVt90b.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "378433829",
+            "position": 6,
+            "title": "DNA abstract 3d DNA molecule. Medical and science illustration or background",
+            "detail_url": "https://stock.adobe.com/my/images/dna-abstract-3d-dna-molecule-medical-and-science-illustration-or-background/378433829",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/78/43/38/360_F_378433829_QtyChvYjARXdmmJUYw02b3wjEb2Y2mwI.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "283502634",
+            "position": 7,
+            "title": "3D Render Science Technology Triangular Pattern Dark Gray Abstract Background. Three Dimensional Tech Triangle Structure Ultra High Quality Wallpaper",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-science-technology-triangular-pattern-dark-gray-abstract-background-three-dimensional-tech-triangle-structure-ultra-high-quality-wallpaper/283502634",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/83/50/26/360_F_283502634_KwFM9RmdZjCm7HvkwLjdbRTCclbNHTjR.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1510840995",
+            "position": 8,
+            "title": "PNG dreamy abstract background featuring iridescent rainbow light patterns, soft lens flare, spectral prism refractions. Hologram reflection, crystal flare leak shadow overlay",
+            "detail_url": "https://stock.adobe.com/my/images/png-dreamy-abstract-background-featuring-iridescent-rainbow-light-patterns-soft-lens-flare-spectral-prism-refractions-hologram-reflection-crystal-flare-leak-shadow-overlay/1510840995",
+            "preview_url": "https://t4.ftcdn.net/jpg/15/10/84/09/360_F_1510840995_Y265mZa8kApUIuKn0JQDyBguIWX2JAye.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "78360710",
+            "position": 9,
+            "title": "Solar eclipse",
+            "detail_url": "https://stock.adobe.com/my/images/solar-eclipse/78360710",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/78/36/07/360_F_78360710_PyXf7TZdWUDnx2gu7l2Wgl66x28we0at.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "黑蓝底中央为被遮挡的暗圆及左上亮弧，形状对比清楚；可讲天文遮挡，画面无课桌实验装置和同尺比较。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "575811650",
+            "position": 10,
+            "title": "moon png 3d rendering illustration",
+            "detail_url": "https://stock.adobe.com/my/images/moon-png-3d-rendering-illustration/575811650",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/75/81/16/360_F_575811650_Tp1uT36SYBdjp67Wv1pCJyfb4laR33aS.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "272 results for shadow science illustration in images"
+        ]
+      },
+      {
+        "category": "Food illustrations",
+        "query": "fish dish",
+        "query_kind": "补查常用餐饮措辞",
+        "search_url": "https://stock.adobe.com/my/search?k=fish+dish&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-11-30T05:02:16+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 92,
+        "cards": [
+          {
+            "asset_id": "199376103",
+            "position": 1,
+            "title": "Hand drawn fish and chips",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-fish-and-chips/199376103",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/99/37/61/360_F_199376103_3gS6iJ493ucbq5yT7RMWQtbWz39nehtY.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "白底粗线稿，椭圆盘里有鱼柳、薯条和柑橘片。食物质地易辨，版面类似成品菜谱配图，无动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "427945629",
+            "position": 2,
+            "title": "Sea fish with herbs and olives. Watercolor illustration. Mediterranean tasty food image. Food realistic element. Healthy organic mackerel fish and herbs on the wood cutting board. On white background",
+            "detail_url": "https://stock.adobe.com/my/images/sea-fish-with-herbs-and-olives-watercolor-illustration-mediterranean-tasty-food-image-food-realistic-element-healthy-organic-mackerel-fish-and-herbs-on-the-wood-cutting-board-on-white-background/427945629",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/27/94/56/360_F_427945629_0K3020AuYyy9atDeB52m84ZDhkfIg9iW.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "鱼完整斜放在木板上，底有橄榄枝叶，头尾和体形突出。适合食材识别或装饰，呈静态配料构图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "767843698",
+            "position": 3,
+            "title": "Gourmet lobster dinner isolated on white or transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/gourmet-lobster-dinner-isolated-on-white-or-transparent-background/767843698",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/67/84/36/360_F_767843698_4wVwPdRy1QoCuvbheSogfgFQgKUgdgGU.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "236862936",
+            "position": 4,
+            "title": "Watercolor food. Fried fish with vegetables on a plate",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-food-fried-fish-with-vegetables-on-a-plate/236862936",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/36/86/29/360_F_236862936_UEPc0OzypokkC4SZXX8jmJggdZnQ5x7Q.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "俯看白盘中的整条熟鱼和多种烤蔬菜，头尾可辨。可做成品菜品插图；盘中心密集，无油线、勺口和文字留白。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "554980484",
+            "position": 5,
+            "title": "Watercolor  shrimp. Hand-drawn illustration isolated on the white background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-shrimp-hand-drawn-illustration-isolated-on-the-white-background/554980484",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/54/98/04/360_F_554980484_hj65Yaa1xcfNxsoO0ELCbW76rexTkhIx.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "86748841",
+            "position": 6,
+            "title": "Watercolor fish (carp)",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-fish-carp/86748841",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/86/74/88/360_F_86748841_32sDEafivJ9gco7ym9rJ9KGKu8pb0B4u.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1375451266",
+            "position": 7,
+            "title": "Extreme top view of an extremely perfect looking bouillabaisse in a dark ceramic bowl isolated on a white transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/extreme-top-view-of-an-extremely-perfect-looking-bouillabaisse-in-a-dark-ceramic-bowl-isolated-on-a-white-transparent-background/1375451266",
+            "preview_url": "https://t3.ftcdn.net/jpg/13/75/45/12/360_F_1375451266_n4hZH1BXLxKGdKhyZGpZ33S3rGzo4wRp.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "180474173",
+            "position": 8,
+            "title": "Watercolor single smelts fish illustration. Top view, blue colors, closeup; small, thin, long, whole body. Hand drawn watercolour paint, isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-single-smelts-fish-illustration-top-view-blue-colors-closeup-small-thin-long-whole-body-hand-drawn-watercolour-paint-isolated-on-white-background/180474173",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/80/47/41/360_F_180474173_YyLzNosefkPx16eAC0HGZq1ahZUyH3sf.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "165722444",
+            "position": 9,
+            "title": "Watercolor single sardine fish animal isolated on a white background illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-single-sardine-fish-animal-isolated-on-a-white-background-illustration/165722444",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/65/72/24/360_F_165722444_sACp1g6SjpBKut153YdgH8Iy0pJ0dyKL.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "671792705",
+            "position": 10,
+            "title": "a juicy beef Lasagna with melted cheese flowing on top and minced meat filling close-up ,Lasagna isolated on white or transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/a-juicy-beef-lasagna-with-melted-cheese-flowing-on-top-and-minced-meat-filling-close-up-lasagna-isolated-on-white-or-transparent-background/671792705",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/71/79/27/360_F_671792705_rgccgTS9u8AYCWJElQKH94VZnCgApJHo.jpg",
+            "site_match_status": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "92 results for fish dish in images"
+        ]
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "furniture repair illustration",
+          "asset_ids": [
+            "299609253",
+            "575498447"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "wooden chair repair guide illustration",
+          "asset_ids": [
+            "930421923",
+            "202209435",
+            "238348776",
+            "579952794"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "locker icon",
+          "asset_ids": [
+            "734926064",
+            "586672257",
+            "577958427"
+          ],
+          "positions": [
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "query": "cloakroom wayfinding icon",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "light and shadow illustration",
+          "asset_ids": [
+            "922457524",
+            "603566860"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "shadow experiment diagram",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "steamed fish illustration",
+          "asset_ids": [
+            "305253089",
+            "708576311"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "Chinese New Year fish illustration",
+          "asset_ids": [
+            "640366118",
+            "37875467"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "luggage storage icon",
+          "asset_ids": [
+            "586873221",
+            "638021420",
+            "607434362"
+          ],
+          "positions": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "query": "shadow science illustration",
+          "asset_ids": [
+            "386198462",
+            "564578865"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "fish dish",
+          "asset_ids": [
+            "199376103",
+            "427945629"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "follow_up": [
+        {
+          "query": "furniture repair illustration",
+          "asset_ids": [
+            "610328330"
+          ],
+          "positions": [
+            3
+          ],
+          "reason": "追加第3位木工工作间，区分工作坊总览与具体夹持动作。"
+        },
+        {
+          "query": "locker icon",
+          "asset_ids": [
+            "252017852"
+          ],
+          "positions": [
+            9
+          ],
+          "reason": "追加第9位日文储物柜标识，检查成套前视轮廓和实际寄存图案。"
+        },
+        {
+          "query": "Chinese New Year fish illustration",
+          "asset_ids": [
+            "288616104"
+          ],
+          "positions": [
+            3
+          ],
+          "reason": "追加第3位传统年年有余样式，近似春节整鱼母题。"
+        },
+        {
+          "query": "Chinese New Year fish illustration",
+          "asset_ids": [
+            "697322291"
+          ],
+          "positions": [
+            4
+          ],
+          "reason": "追加第4位鱼形食物，区分菜品和鱼形点心。"
+        },
+        {
+          "query": "shadow science illustration",
+          "asset_ids": [
+            "78360710"
+          ],
+          "positions": [
+            9
+          ],
+          "reason": "追加第9位日食，验证遮挡主题在科学类样本中的另一个情境。"
+        },
+        {
+          "query": "fish dish",
+          "asset_ids": [
+            "236862936"
+          ],
+          "positions": [
+            4
+          ],
+          "reason": "追加第4位盘装熟鱼，检查菜品形态和主动作为何不同。"
+        }
+      ]
+    },
+    "statistics": {
+      "raw_cards": 88,
+      "unique_assets": 88,
+      "preview_attempted": 28,
+      "preview_completed": 28,
+      "preview_failed_or_unclear": 0,
+      "preview_not_attempted": 60,
+      "visual_coverage_percent": 31.8,
+      "per_category": {
+        "Sustainability and Environment": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 7,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 13,
+          "coverage_percent": 35.0
+        },
+        "Icons": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 7,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 13,
+          "coverage_percent": 35.0
+        },
+        "Education": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 5,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 15,
+          "coverage_percent": 25.0
+        },
+        "Food illustrations": {
+          "raw_cards": 28,
+          "unique_assets": 28,
+          "preview_attempted": 9,
+          "preview_completed": 9,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 19,
+          "coverage_percent": 32.1
+        }
+      },
+      "repeated_ids": {}
+    },
+    "history": {
+      "verified_main": "f66088d5f78cac7a87e2e67d68da2d79cc32866a",
+      "incoming_files": 32,
+      "incoming_assets": 315,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 36,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开、未登录页面，每条查询按返回顺序、依次低频请求。网页的可见结果数和相关性位置只描述该查询可见供给。储物导视及影子实验两个用途词无可提取卡片，供给未知；椅子维修用途词回退，主结果数未知；清蒸鱼宽词及春节鱼词有误匹配。JPG 样本只支持已观察到的构图，未核实真实透明、无缝拼接或原图纹理。未尝试的资产在抽样范围外。",
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Padded Clamp Seating a Loose Chair Stretcher",
+        "target_buyer": "家具修理工作坊和维修教材编辑",
+        "design_reuse_cases": [
+          "椅子修理步骤卡",
+          "社区木工培训课件"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "通过单根夹杆和两块防压垫的接触关系画出重贴合后的横向压紧状态",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "历史 Demountable Timber Joint with Withdrawn Machine Bolt 以抽出金属螺栓和分离组件为主；历史牛仔补片也无夹持接触。本案画成形椅架和外侧夹紧。Adobe 930421923 为整椅展示，610328330 为工作坊总览",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/chair-vintage-illustration-isolated-on-transparent-backgroound/930421923",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261120_r090514.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Identifying a Loose Chair Rung by Its Glue Line",
+        "target_buyer": "木工维修编辑及旧家具翻修商",
+        "design_reuse_cases": [
+          "自检标识图",
+          "工作坊售前说明"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "把接头诊断集中到可见间隙和旧胶边",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要可靠的外观诊断依据，且与 C01 为同一椅撑和维修用途",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Repairing a Drawer Runner with a Single Shim",
+        "target_buyer": "家具维修品牌与家居教程设计师",
+        "design_reuse_cases": [
+          "抽屉售后帮助页",
+          "周末维修课程"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "从工作台全景改为抽屉两轨间一块垫片的真实位置",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要区分不同滑轨制式及适用实例",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Support Patch Under a Cane Seat Tear",
+        "target_buyer": "修理工坊与家居拯救专栏编辑",
+        "design_reuse_cases": [
+          "藤椅内衬说明",
+          "家居维修课堂图"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "剖出编织椅面下侧辅助衬片，使空洞支撑一眼可见",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与旧牛仔裤膝背衬同用剖面解释补片，需核实藤面适用工艺与独立用途",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Scraping Old Glue from a Chair Tenon",
+        "target_buyer": "木工老师与家具维修商",
+        "design_reuse_cases": [
+          "重新上胶前的操作图",
+          "修复服务内页"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "画一处残胶从榫面抬起，把清理对象置于主焦点",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C01 同流程；需要样本确认实现真实工具接触，并避开旧抽出螺栓的分离接头构图",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Generic Carpentry Workbench Tools",
+        "target_buyer": "维修公众号与木工课程编辑",
+        "design_reuse_cases": [
+          "工作坊广告",
+          "教程文章横幅"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "尝试用夹具和刨子替换背景里的部分通用道具",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 610328330 与 79804280 已覆盖通用工作间和散件；换道具未形成明确操作",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-carpenter-workshop/610328330"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Opened Timber Joint with Withdrawn Bolt",
+        "target_buyer": "维修讲师与可拆设计编辑",
+        "design_reuse_cases": [
+          "工作坊手册",
+          "可拆设计讲义"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "改变榫顺序并保留分离的螺栓",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Demountable Timber Joint with Withdrawn Machine Bolt 已覆盖主体结构、排法和买家用途",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261120_r090514.json"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "theme": "Wood Repair Tools as Transparent Cutouts",
+        "target_buyer": "维修短视频创作者、手工讲师",
+        "design_reuse_cases": [
+          "步骤贴片",
+          "教学幻灯片图层"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "按工序拆成夹、木棒及护垫三个独立剪贴物",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 13,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "剪贴叠放必须有真透明通道，且 Adobe 79804280 已有木工工具集合",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/tools-on-a-white-background-sketch-joinery/79804280"
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Daypack Crossing an Open Locker Door",
+        "target_buyer": "场馆访客体验编辑和导视设计师",
+        "design_reuse_cases": [
+          "自助寄存立牌",
+          "场馆行前页面"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "利用柜口与包体遮挡让包进入柜子，保留门铰链并为当地规则留文字带",
+        "topic_score": 88,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 Continuous Step Free Path from Drop Off to a Venue Plaza 画完整室外路线；本案只画储物动作。Adobe 252017852 用钥匙加方框内手提箱表达寄存，577958427 是成组封闭柜门；本案保留独立门铰链与包正在越过柜口的动作",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AE%E3%83%9E%E3%83%BC%E3%82%AF/252017852",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Umbrella Drip Tray at a Venue Entry",
+        "target_buyer": "展馆与商场访客信息编辑",
+        "design_reuse_cases": [
+          "雨天导视卡",
+          "入口规则页面"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "用雨伞尖端和透明感托盘的接触关系表达滴水区",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 13,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要核实对外发布的雨伞处理场景及常见托盘形态",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Cloakroom Handoff with a Claim Ticket",
+        "target_buyer": "剧院和场馆运营编辑",
+        "design_reuse_cases": [
+          "服务台说明牌",
+          "入场前邮件图"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "让柜台两侧的包与号牌形成交接关系",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "场馆来源支持人工寄存；仍需核实领牌流程可泛化，避免与 C09 相近或误导为适用各馆",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Bag Size Frame Beside a Standalone Backpack",
+        "target_buyer": "场馆服务团队和展览承办商",
+        "design_reuse_cases": [
+          "入场准备邮件",
+          "现场尺寸核对图"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "用包壳压住外侧测量框的一边表达超出轮廓",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要明确视觉可适配不同场馆尺寸，另需核实来源以防借用标准图",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Locker Door with Distinct Accessible Reach Area",
+        "target_buyer": "室内导视编辑与包容性设计师",
+        "design_reuse_cases": [
+          "设施说明页",
+          "场内帮助图"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "把控件与把手放在可见的同一高度区域",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无障碍高度需场馆实测，当前证据仅支持存在此服务；与 C09 同类柜体",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Unlocked Padlock on Gradient",
+        "target_buyer": "产品界面设计师与安全文档编辑",
+        "design_reuse_cases": [
+          "账户帮助页",
+          "密码管理培训图"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "给已有挂锁换背景并转角度",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "与 Adobe 586672257 的开锁图接近，换底色和视角不足",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/unlocked-padlock-icon-on-pastel-purple-background-safety-protection-cyber-unlock-encryption-open-door-purple-lock-private-access-security-concept-3d-render-illustration-cartoon-minimal-style/586672257"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "School Locker Cabinet Icon Alone",
+        "target_buyer": "教育产品设计师、校园信息编辑",
+        "design_reuse_cases": [
+          "储物柜应用按钮",
+          "校园导视符号"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "只将柜体改成另一宽高比",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "类别供给已有 Adobe 577958427，主体和动作无实质变化",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-locker-room-school-icon/577958427"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "theme": "Transparent Locker Pictogram Pack",
+        "target_buyer": "地图编辑及界面设计师",
+        "design_reuse_cases": [
+          "导览地图图层",
+          "多语言页面可叠加标记"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "拆为柜体、背包和方向线三块独立组件",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "核心用途要求透明与可交换图层，适用于确认过的矢量或真透明流程",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ]
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "One Disk Casting Two Shadow Sizes",
+        "target_buyer": "小学科学教案设计师和博物馆教育团队",
+        "design_reuse_cases": [
+          "影子实验工作纸",
+          "科普活动幻灯片"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "固定光源和屏面，只移动同尺寸圆片，用两行同尺度的布置表示影子随距离变化",
+        "topic_score": 94,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "历史 Pencil Refraction at a Single Water Surface 用水面改变物体视位，本案用不透明圆片挡住直射光。旧偏振对照观察反光，本案比较投影大小。Adobe 78360710 以日食画天体遮挡，本案是有统一尺度的室内实验",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/solar-eclipse/78360710",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Daylight Shadow Shape Around a Tree",
+        "target_buyer": "科学馆教育编辑与校园教案作者",
+        "design_reuse_cases": [
+          "户外观察笔记",
+          "课堂活动图"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "用树冠与地面阴影的运动关系说明观察时间",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需选定对象和时间变化，且避免已提交 Soft Leaf Vein Shadow Lattice Across Plaster Panel",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W47_r02.json"
+        ]
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "A Wide Lamp Producing a Soft Shadow Edge",
+        "target_buyer": "初级物理课件与摄影学习材料编辑",
+        "design_reuse_cases": [
+          "影缘示意页",
+          "布光课堂练习"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "用两个光源边界在屏面形成重叠半影的视觉关系",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "要验证光源宽度与多光线准确关系；主题近 C17，先验证两图的使用方是否不同",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Opaque and Translucent Shapes at One Screen",
+        "target_buyer": "课堂教师和儿童科普展台编辑",
+        "design_reuse_cases": [
+          "材料遮光课程",
+          "亲子馆操作卡"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "在同一光源与屏面上显示两种遮挡程度",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需控制材质与亮度，尚不能确定两项买家任务间能显式表达；与 C17 共用屏幕结构",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Shadow Length on a Pavement Grid",
+        "target_buyer": "户外教育编辑与学校课程设计师",
+        "design_reuse_cases": [
+          "校园影长记录表",
+          "活动页"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "给阴影末端提供可计步的地砖网格",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需验证活动和比例关系，避免与旧技术网格背景相似",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ]
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Palm Shadow Over a Product Pedestal",
+        "target_buyer": "美妆营销设计师与商品编辑",
+        "design_reuse_cases": [
+          "商品横幅",
+          "提案封面"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "只替换叶形和展台材质",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "与 Adobe 873970662 以及旧类广告展示底图重叠，叶种更改不足",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-green-background-with-tree-leaves-shadow-natural-organic-beauty-cosmetics-product-display-3d-render-mockup-minimal-trendy-botanical-illustration-for-branding/873970662"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Soft Floating Drop Shadow Overlay",
+        "target_buyer": "视频模板编辑和版式设计师",
+        "design_reuse_cases": [
+          "产品图叠影",
+          "幻灯片层"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "改变模糊范围以适配多种对象",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 922457524 已有泛投影素材，叠加用途需真实透明通道",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/transparent-shadow-effect-realistic-shadow-drop-isolated-on-transparent-background-png-gradient-shadow-design-elements-isolated-object-for-poster-flyer-business-card-flat-lay-top-view/922457524"
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "theme": "Oblique Pencil at a Glass of Water",
+        "target_buyer": "科学课程编辑和展览策划师",
+        "design_reuse_cases": [
+          "折射活动表",
+          "物理课件"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "调整玻璃杯形状和背景色",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "直接重叠历史 Pencil Refraction at a Single Water Surface，核心现象和主体未变",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Scallion Oil Landing on a Whole Steamed Fish",
+        "target_buyer": "餐饮菜单设计师和亚洲菜谱编辑",
+        "design_reuse_cases": [
+          "团圆宴菜单页眉",
+          "整鱼菜谱开篇"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "以细油线和落点说明蒸后提香动作，画面保留头尾和干净菜单文案区",
+        "topic_score": 95,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "历史 Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center 是蔬菜环形装饰，旧西兰花梗是去皮；本案完整蒸鱼与最后浇油，宴席功能明确。Adobe 236862936 和 427945629 以成品和配料陈列为主，均没有浇油落点",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/watercolor-food-fried-fish-with-vegetables-on-a-plate/236862936",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W48_r01.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Whole Fish Lifted from a Steamer on Two Spatulas",
+        "target_buyer": "家常菜出版编辑和烹饪课程制作人",
+        "design_reuse_cases": [
+          "蒸鱼移盘图",
+          "社区厨艺课堂卡"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "以两点支撑显示完整鱼体的转盘动作",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "缺同一转盘动作直接来源；与 C25 的鱼身、盘体及编辑用途重叠",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ]
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Fish Platter Leaving Room for an Order Note",
+        "target_buyer": "餐厅菜单排版师与熟食柜台编辑",
+        "design_reuse_cases": [
+          "预订柜台海报",
+          "节令页面横幅"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "设置菜盘斜置和宽规格栏分隔菜名与份量",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 6,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "独特性主要依靠排版，需证明尺寸表达能直接支持预订并与 C25 区别",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ]
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Ginger Slivers Hidden Under Steaming Fish",
+        "target_buyer": "家常菜作者与烹饪学校编辑",
+        "design_reuse_cases": [
+          "蒸鱼备料步骤图",
+          "食材科普手卡"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "局部揭示底部姜丝的位置和鱼身支撑关系",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 9,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需验证具体食谱步骤与物理位置；同份鱼和姜素材不可形成轻微变体组",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ]
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "A Shared Table with Whole Fish at the Center",
+        "target_buyer": "节庆文化编辑与餐厅促销设计师",
+        "design_reuse_cases": [
+          "团圆宴邀请函",
+          "节日专题文章"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "用家宴桌边两个空位置说明共享菜和座次",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要区域性依据，避免在通用图片中写死礼仪位置；与 C25 同季推广但用途待区分",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ]
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Golden Fish Clipart for Lunar New Year",
+        "target_buyer": "节庆文具和活动贴片设计师",
+        "design_reuse_cases": [
+          "贺卡贴片",
+          "社媒红包装饰"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "换成侧身金鱼并改一处波纹",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 697322291 和 288616104 已有节庆鱼符号；单独贴片依赖透明交付",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/taiyaki-golden-fish-chinese-japanese-cracker-fish-cake-cny-chinese-new-year-cute-culture-tradition-watercolor-clipart-png-water-splash-animal-river-texture-textured-grunge-food/697322291"
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Yu Sheng Vegetable Ribbon Border",
+        "target_buyer": "东南亚食物营销编辑和餐厅设计师",
+        "design_reuse_cases": [
+          "团圆席海报",
+          "预订菜单页眉"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "将蔬菜丝再转到上缘",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "同历史 Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center，改变边缘位置不足",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W48_r01.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "theme": "Koi in a Festive Lacquer Circle",
+        "target_buyer": "贺卡和活动印刷设计师",
+        "design_reuse_cases": [
+          "春节贺卡封面",
+          "文具周边插图"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "把团纹里的鱼换成另一饱和红色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "近似历史 Auspicious Carp Ripple Relief on Matte Porcelain 及 Adobe 288616104 的鱼形团纹",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/illustration-of-traditional-chinese-pattern-and-drawing-successive-harvest/288616104",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W47_r02.json"
+        ]
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 4,
+      "WATCHLIST": 16,
+      "EXCLUDED": 12
+    },
+    "next_round": "优先轮换自然、背景、植物与花卉和技术。分别测试雨水路径说明、版式友好的纸面或地形纹理、花期管理及设备状态变化。春节可再验证点餐单和自取提醒等版式，先核对现有餐饮、门票和礼品包装历史。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Padded Clamp Seating a Loose Chair Stretcher",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "honey beech, dark olive, slate steel, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal 4K editorial illustration for a furniture repair class handout and a small workshop service guide. Show the lower structure of an upside down wooden dining chair on the left side, focused tightly on one horizontal stretcher seated between two parallel legs. A single steel bar clamp runs alongside that stretcher, with a simple cork pad between each jaw and the outside face of its respective chair leg. Make the two contact points conspicuous, and show the stretcher ends properly meeting the legs without a visible air gap. Keep a little of the real chair seat visible for context and avoid excessive tools. Render the beech grain following each separate member, with convincing matte steel and gentle side light in a clean gouache and pencil style. Leave the right third as uninterrupted warm ivory for explanatory copy. Deliver one opaque 16:9 image without text or brand marks.",
+      "negative_prompt": "exploded joint, machine bolt, disassembly diagram, extra clamps, floating jaws, metal touching wood through cork, unsupported chair parts, random tools, logo, lettering, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Sustainability and Environment",
+        "base_topic": "家具维修与家居手作插画",
+        "target_buyer": "家具修理工作坊和维修教材编辑",
+        "design_reuse_cases": [
+          "椅子修理步骤卡",
+          "社区木工培训课件"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "930421923",
+          "202209435",
+          "610328330"
+        ],
+        "observed_useful_features": "常规家具外轮廓易识别，宽幅空间留白适合讲解，工作间体现操作环境。",
+        "observed_similarity_risk": "住宅布置图、工作台全景和家具陈列难以读出特定修复步骤。",
+        "distinctiveness": "通过单根夹杆和两块防压垫的接触关系画出重贴合后的横向压紧状态",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "decision_reason": "历史 Demountable Timber Joint with Withdrawn Machine Bolt 以抽出金属螺栓和分离组件为主；历史牛仔补片也无夹持接触。本案画成形椅架和外侧夹紧。Adobe 930421923 为整椅展示，610328330 为工作坊总览",
+        "demand_context_sources": [
+          "https://canadianwoodworking.com/techniques_and_tips/how-to-repair-a-chair/",
+          "https://co4h.colostate.edu/wp-content/uploads/sites/27/2025/11/Home-Design-Decor-U3.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/chair-vintage-illustration-isolated-on-transparent-backgroound/930421923",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261120_r090514.json"
+        ],
+        "demand_evidence": "木工媒体和大学推广教材均把松动木椅接头的重贴合列为教学内容；可验证维修说明与课程用途。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+          "https://stock.adobe.com/my/images/chair-vintage-illustration-isolated-on-transparent-backgroound/930421923",
+          "https://stock.adobe.com/my/images/garden-outdoor-wooden-chair-in-several-positions-traditional-garden-furniture-vecror-illustration-isolated-on-white-background/202209435",
+          "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-carpenter-workshop/610328330"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261120_r090514.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 147,
+        "production_visual_checks_and_scoring": "维修重点为重新压紧已接合的横撑。两端护垫实际接触外侧椅腿，夹杆轴线和横撑平行，木纹顺着各自构件。具体售后和教学任务得23分；压紧方向与复用版式有明确提升，差异化9分。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Daypack Crossing an Open Locker Door",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "deep navy, soft teal, sandstone ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Design a tall opaque 4K wayfinding illustration panel for a museum visitor information page and a freestanding sign beside self service lockers. Build one bold original pictogram from a simple rectangular cabinet with one door swung open and a compact daypack crossing its threshold. Let the cabinet edge cover a small portion of the pack so its position inside the opening is immediately understood. Draw a plain top handle and just one pocket to distinguish the pack from a parcel. The hinged door should read as a slim connected plane, with two clean interior edges that clarify the opening. Center the symbol in the upper half and reserve the lower third as a full width ivory band for venue specific instructions. Use solid navy and restrained teal silhouettes, matte ink texture visible only at close range, and even diffuse light. Deliver a single 9:16 composition with generous margins and strong contrast.",
+      "negative_prompt": "coat hanger, closed padlock, bank safe, keyhole emblem, checkout counter, official logo, standard symbol replica, pictogram set, transparent background, arrows, numbers, text, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "储物柜图标与随身行李导视",
+        "target_buyer": "场馆访客体验编辑和导视设计师",
+        "design_reuse_cases": [
+          "自助寄存立牌",
+          "场馆行前页面"
+        ],
+        "reference_asset_ids": [
+          "577958427",
+          "252017852",
+          "586873221"
+        ],
+        "observed_useful_features": "柜门宽侧边和手提包特征利于快速识别；黑白寄存印记是可辨识的导视基准。",
+        "observed_similarity_risk": "挂锁与密码主题、封闭柜体、多物件堆叠容易使寄存任务不清。",
+        "distinctiveness": "利用柜口与包体遮挡让包进入柜子，保留门铰链并为当地规则留文字带",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 Continuous Step Free Path from Drop Off to a Venue Plaza 画完整室外路线；本案只画储物动作。Adobe 252017852 用钥匙加方框内手提箱表达寄存，577958427 是成组封闭柜门；本案保留独立门铰链与包正在越过柜口的动作",
+        "demand_context_sources": [
+          "https://musee.louvre.fr/en/visit/visitor-amenities",
+          "https://www.momaps1.org/en/post/484-visiting-mo-ma-ps1-over-thanksgiving-weekend-2026",
+          "https://www.nationalgallery.org.uk/visiting/bag-sizes-permitted-in-the-national-gallery",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AE%E3%83%9E%E3%83%BC%E3%82%AF/252017852",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "两处场馆公开说明自助柜寄存，部分馆另有人工衣帽间。可用于网站行前信息和场内操作立牌。Adobe 官方征集常用图标和信息图。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/3d-locker-room-school-icon/577958427",
+          "https://stock.adobe.com/my/images/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AE%E3%83%9E%E3%83%BC%E3%82%AF/252017852",
+          "https://stock.adobe.com/my/images/office-work-briefcase-illustration-3d/586873221"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 149,
+        "production_visual_checks_and_scoring": "门铰链、柜口和包的前后遮挡需一致。只画一个动作，底部留字区。产品定位是带底色的导视图版，实际场馆规则由买家排字。明确设施任务及两种用途得22分；尺寸与文字留白得14分。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "One Disk Casting Two Shadow Sizes",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "ivory, sand, muted ochre, graphite, pale blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal 4K classroom experiment illustration for an elementary science worksheet and a museum activity slide. Show two carefully aligned rows on one uninterrupted ivory page. Each row uses the same small fixed light source at left, the same upright matte circular disk and the same pale screen at right. Keep the light and screen positions identical between rows. In the upper row the disk stands nearer the light and a larger circular shadow appears on the screen. In the lower row it stands nearer the screen and casts a smaller shadow. Keep both disks physically the same size. Use faint warm straight boundary lines to show the light spreading from the same source point past the disk edges. Draw in restrained editorial ink with pale blue screens and even ambient light. Leave the upper margin clear for a heading and deliver an opaque 16:9 illustration with no labels.",
+      "negative_prompt": "different sized disks, different screen distance, multiple light sources in one row, overlapping rows, bending rays, wrong shadow order, letter labels, arrows, visible brand, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "光与影的课堂示意图",
+        "target_buyer": "小学科学教案设计师和博物馆教育团队",
+        "design_reuse_cases": [
+          "影子实验工作纸",
+          "科普活动幻灯片"
+        ],
+        "reference_asset_ids": [
+          "922457524",
+          "603566860",
+          "78360710"
+        ],
+        "observed_useful_features": "低噪声底色和轮廓对比可让影子更清楚；天文样本明确表达遮挡。",
+        "observed_similarity_risk": "单个纹理影、泛科学图形和旧折射主题已有较多表达，不能直接承担同尺度实验。",
+        "distinctiveness": "固定光源和屏面，只移动同尺寸圆片，用两行同尺度的布置表示影子随距离变化",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "历史 Pencil Refraction at a Single Water Surface 用水面改变物体视位，本案用不透明圆片挡住直射光。旧偏振对照观察反光，本案比较投影大小。Adobe 78360710 以日食画天体遮挡，本案是有统一尺度的室内实验",
+        "demand_context_sources": [
+          "https://providencechildrensmuseum.org/growing-shadows/",
+          "https://scienceinprek.si.edu/node/200",
+          "https://beam.berkeley.edu/lessons_archive/BEAM_away_the_shadows.pdf"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/solar-eclipse/78360710",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "儿童博物馆有影子变大的操作活动；Smithsonian 和 Berkeley 的课程内容也验证光源、遮挡物与影子大小是可反复教学的关系。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/transparent-shadow-effect-realistic-shadow-drop-isolated-on-transparent-background-png-gradient-shadow-design-elements-isolated-object-for-poster-flyer-business-card-flat-lay-top-view/922457524",
+          "https://stock.adobe.com/my/images/realistic-tree-branches-shadow-blur-isolate-on-transparent-backgrounds-3d-render/603566860",
+          "https://stock.adobe.com/my/images/solar-eclipse/78360710"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r082452.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 148,
+        "production_visual_checks_and_scoring": "核查两层光源与屏幕距离不变、圆片等大、近光圆片对应大影子，光束边界从光源切过圆片。教学场景多来源得19分；图形尺度需要人工目测与对齐验证，4K 可行性8分。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Scallion Oil Landing on a Whole Steamed Fish",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 95,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, scallion green, ginger ochre, slate blue, pale gold",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a wide 4K culinary editorial illustration for a Lunar New Year recipe opener and a restaurant reunion menu hero banner. Place one intact steamed fish on a pale oval ceramic platter across the left two thirds, seen from a modest overhead angle. Keep the head and tail visible and cover only the central ridge with a small pile of finely sliced scallion and pale ginger. At the top left show the lip of a plain stainless ladle pouring one narrow golden stream that lands exactly on the aromatics. Suggest a tiny soft plume at that point, keeping the plate and fish edges clear. Paint with restrained gouache, believable moist skin and reflective ceramic, and soft window light for a warm shared meal. Preserve the right third as a quiet uninterrupted ivory field for a heading and two short lines. Deliver one opaque 16:9 illustration with no text or brands.",
+      "negative_prompt": "headless fish, fillet, raw fish display, fishing art, multiple platters, hot oil explosion, enormous smoke, splash obscuring garnish, red envelope border, lantern motif, lettering, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Food illustrations",
+        "base_topic": "清蒸鱼、春节整鱼与家庭食谱插画",
+        "target_buyer": "餐饮菜单设计师和亚洲菜谱编辑",
+        "design_reuse_cases": [
+          "团圆宴菜单页眉",
+          "整鱼菜谱开篇"
+        ],
+        "reference_asset_ids": [
+          "236862936",
+          "427945629",
+          "288616104",
+          "697322291"
+        ],
+        "observed_useful_features": "整鱼头尾和盘沿有识别价值；节庆样本通过鱼的形体表达寓意。",
+        "observed_similarity_risk": "成品照式构图、鱼装饰、常规配料陈列和点心鱼形容易忽略实际食谱任务。",
+        "distinctiveness": "以细油线和落点说明蒸后提香动作，画面保留头尾和干净菜单文案区",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "历史 Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center 是蔬菜环形装饰，旧西兰花梗是去皮；本案完整蒸鱼与最后浇油，宴席功能明确。Adobe 236862936 和 427945629 以成品和配料陈列为主，均没有浇油落点",
+        "demand_context_sources": [
+          "https://thewoksoflife.com/steamed-whole-fish/",
+          "https://acaaps.org/api-food-recipes/cantonese-steamed-fish-recipe/",
+          "https://www.discoverhongkong.com/eng/food-and-drink/traditional-dishes-to-eat-during-chinese-new-year.html",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm"
+        ],
+        "closest_public_comparison": "https://stock.adobe.com/my/images/watercolor-food-fried-fish-with-vegetables-on-a-plate/236862936",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W48_r01.json"
+        ],
+        "demand_evidence": "香港旅发局记录整鱼的春节餐饮用途，食谱来源展示整条蒸鱼浇油收尾，也适用于全年家庭聚餐。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/watercolor-food-fried-fish-with-vegetables-on-a-plate/236862936",
+          "https://stock.adobe.com/my/images/sea-fish-with-herbs-and-olives-watercolor-illustration-mediterranean-tasty-food-image-food-realistic-element-healthy-organic-mackerel-fish-and-herbs-on-the-wood-cutting-board-on-white-background/427945629",
+          "https://stock.adobe.com/my/images/illustration-of-traditional-chinese-pattern-and-drawing-successive-harvest/288616104",
+          "https://stock.adobe.com/my/images/taiyaki-golden-fish-chinese-japanese-cracker-fish-cake-cny-chinese-new-year-cute-culture-tradition-watercolor-clipart-png-water-splash-animal-river-texture-textured-grunge-food/697322291"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W48_r01.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r111035.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 148,
+        "production_visual_checks_and_scoring": "仅有一条油线，真实落在葱姜上。保留完整头尾、盘沿与菜品轮廓，右边留白可直接排节日文案。可验证食谱和季节证据得19分；模型出图后检查油线和器皿连接，4K 可行性9分。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    }
+  ]
+}
