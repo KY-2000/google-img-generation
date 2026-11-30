@@ -549,6 +549,42 @@ class ManagerTests(unittest.TestCase):
         upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
         self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
 
+    def test_gflow_retries_without_thinking_level_only_when_flow_has_no_control(self):
+        self.write("flow.json", self.production("Flow", two=True))
+        self.generate = Mock(side_effect=self.generate)
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        thinking_flags = []
+
+        def gflow(command, **kwargs):
+            if command[2] == "t2i":
+                has_flag = "--thinking-level" in command
+                thinking_flags.append(has_flag)
+                if has_flag:
+                    return SimpleNamespace(returncode=11, stdout="", stderr=(
+                        "ConfigurationError: the migrated Flow host renders no\n"
+                        "thinking-level control for image model (5 option groups shown)\n"
+                        "Omit --thinking-level or select a model that exposes thinking-level\n"
+                        "controls.\n"
+                    ))
+                return SimpleNamespace(returncode=0, stdout=media, stderr="")
+            output = Path(command[command.index("--out") + 1]) / "images" / "test"
+            output.mkdir(parents=True)
+            Image.new("RGB", (2048, 2048)).save(output / f"{media}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.sleep")):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True, image_thinking_level="HIGH")
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(thinking_flags, [True, False, False])
+        self.generate.assert_not_called()
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        self.assertIn("renders no thinking-level control", activity)
+        self.assertIn("retrying gflow without --thinking-level", activity)
+        row = next(row for row in report["model_calls"] if row["operation"] == "image_generation")
+        self.assertEqual((row["provider"], row["succeeded"], row["failed"]), ("gflow", 2, 1))
+
     def test_gflow_stop_during_activity_pause_defers_the_asset_without_vertex(self):
         self.write("flow.json", self.production("Flow"))
         self.generate = Mock(side_effect=self.generate)

@@ -52,6 +52,10 @@ class FlowActivityRejected(RuntimeError):
     """Google Flow refused the request for unusual activity."""
 
 
+class FlowThinkingControlUnavailable(RuntimeError):
+    """Flow could not apply the requested thinking level before submission."""
+
+
 class GFlowImages:
     def __init__(self, model: str, *, redact=str, pacing=GFlowPacing(), should_stop=lambda: False,
                  on_defer=lambda: None):
@@ -69,6 +73,7 @@ class GFlowImages:
         self._retry_at: float | None = None
         self._finished_since_pause = 0
         self._pause_until = 0.0
+        self._thinking_control_unavailable = False
 
     def _run(self, stage: str, *args: str) -> str:
         if self._executable is None:
@@ -82,11 +87,13 @@ class GFlowImages:
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError(f"{stage} timed out after 180 seconds") from exc
         if result.returncode:
-            lines = result.stderr.strip().splitlines() or result.stdout.strip().splitlines()
-            detail = f": {self.redact(lines[-1])[:240]}" if lines else ""
+            output = " ".join((result.stderr.strip() or result.stdout.strip()).split())
+            detail = f": {self.redact(output)[:420]}" if output else ""
             message = f"{stage} failed (exit {result.returncode}){detail}"
             if "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stderr or "PUBLIC_ERROR_UNUSUAL_ACTIVITY" in result.stdout:
                 raise FlowActivityRejected(message)
+            if result.returncode == 11 and "renders no thinking-level control for image model" in output:
+                raise FlowThinkingControlUnavailable(message)
             raise RuntimeError(message)
         return result.stdout
 
@@ -131,15 +138,29 @@ class GFlowImages:
                 with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
                     progress(f"image source=gflow: generating with {self.model}")
                     thinking = []
-                    if thinking_level:
+                    if thinking_level and not self._thinking_control_unavailable:
                         level = thinking_level.lower()
                         thinking = ["--thinking-level", "low" if level == "minimal" else level]
                     operation = "image_generation"
-                    result = self._run_with_activity_retry(
+                    generation_args = (
                         operation, "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
-                        "--count", "1", "--output", "id", "--out", folder, *thinking, "--", prompt,
-                        progress=progress, on_result=on_result,
+                        "--count", "1", "--output", "id", "--out", folder,
                     )
+                    try:
+                        result = self._run_with_activity_retry(
+                            *generation_args, *thinking, "--", prompt, progress=progress, on_result=on_result,
+                        )
+                    except FlowThinkingControlUnavailable as exc:
+                        if not thinking:
+                            raise
+                        if on_result is not None:
+                            on_result(operation, "failed")
+                        self._thinking_control_unavailable = True
+                        progress(f"{exc}; retrying gflow without --thinking-level")
+                        self._wait_until(0)
+                        result = self._run_with_activity_retry(
+                            *generation_args, "--", prompt, progress=progress, on_result=on_result,
+                        )
                     try:
                         media_id = str(UUID(result.strip()))
                     except ValueError as exc:
