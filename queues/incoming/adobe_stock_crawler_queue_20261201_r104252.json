@@ -1,0 +1,735 @@
+{
+  "run_id": "TF_category_crawler_20261201_r104252",
+  "generated_at": "2026-12-01T10:42:52+08:00",
+  "topic_finder_version": "commercial_background_v1",
+  "research": {
+    "strategy": "category_crawler",
+    "product_line": "commercial_background",
+    "timezone": "Asia/Kuala_Lumpur",
+    "research_date": "2026-12-01",
+    "research_language": "zh-CN",
+    "categories_researched": [
+      "2027 早春三节提前量：春节二批金橘、情人节花毛茛与妇女节早春银合欢 (Culture and religion / Plants and flowers)",
+      "2027 触感手工纸、人字斜纹原色亚麻与极简干笔商务文具留白底图 (Business / Graphic resources)",
+      "手工摩洛哥釉面方砖 Zellige 与暖赤陶手绘维希格纹包装家纺图案 (Architecture / Graphic resources)",
+      "2027 欧洲可打印婚礼回执卡与竖版飞燕草手绘壁纸 (Plants and flowers / Graphic resources)",
+      "精品意式甜点与英式下午茶菜单底图及香槟真丝褶皱美妆主视觉 (Food / Beauty / Backgrounds)"
+    ],
+    "calendar_and_trends_signals": {
+      "seasonal_lead_windows_from_2026_12_01": [
+        "Lunar New Year 2027 (2027-02-06): 9.5 weeks ahead -> Wave-2 Kumquat wrap (W36 promoted)",
+        "Valentine's Day 2027 (2027-02-14): 10.5 weeks ahead -> Blush Ranunculus wrap (W39 promoted)",
+        "UK Mother's Day (2027-03-07) & International Women's Day (2027-03-08): 13.5 weeks ahead -> Golden Mimosa spring card (new)",
+        "European 2027 Spring/Summer Wedding Prep Peak (Dec-Feb) -> Lilac Wax-Seal RSVP (W42 promoted)"
+      ],
+      "carried_us_eu_google_trends_signals": [
+        "EU wedding invitation sets (+300%), printable/unique wedding invitation (+250%)",
+        "EU kraft paper texture (+250%), custom gift wrap (+250%), packaging design (+10.0%)",
+        "US wrapping paper (+118.0%), gift bag (+46.3%), seamless floral pattern (+100%), floral wallpaper (+90%)",
+        "US personalized greeting card (+160%), business card (mean=64.31), cafe menu (mean=78.38), linen texture (max=100)"
+      ]
+    },
+    "candidates_evaluated": 35,
+    "prior_watchlist_reevaluated": 12,
+    "prior_watchlist_outcomes": {
+      "promoted_to_approved": [
+        "W34",
+        "W36",
+        "W39",
+        "W41",
+        "W42",
+        "W43",
+        "W44",
+        "W45"
+      ],
+      "retained_in_watchlist": [
+        "W02",
+        "W16",
+        "W22",
+        "W40"
+      ],
+      "moved_to_excluded": []
+    },
+    "approved_count": 13,
+    "watchlist_count": 12,
+    "excluded_count": 10,
+    "priority_test_recommendations": [
+      "Seamless Hand-Glazed Seafoam and Warm Ivory Moroccan Zellige Ceramic Tile Texture (88分)",
+      "Recycled Oatmeal Wildflower Seed-Paper Texture with Soft Torn Deckled-Edge Copy Background (87分)"
+    ],
+    "crawl_and_visual_audit_stats": {
+      "adobe_stock_native": {
+        "probe_status": "HTTP/2 403 (x-datadome: protected) on https://stock.adobe.com/my/illustrations (2026-12-01 10:42 +08:00); stopped immediately per compliance policy.",
+        "queries_executed": 0,
+        "raw_cards": 0,
+        "distinct_cards": 0,
+        "previews_attempted": 0,
+        "previews_verified": 0,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 0,
+        "visual_audit_coverage": "不可计算（Adobe Stock 原生抓取去重数为 0，站内供给记为未知）"
+      },
+      "supplementary_public_stock": {
+        "queries_executed": 18,
+        "queries_with_results": 18,
+        "raw_cards": 168,
+        "distinct_cards": 116,
+        "distinct_cards_with_preview_url": 72,
+        "previews_attempted": 25,
+        "previews_verified": 25,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 91,
+        "visual_audit_coverage": "21.55% (25/116)",
+        "unattempted_reason": "按每类 5 张预设抽样限额控制规模，其余 91 条标为「仅标题或元数据」。"
+      }
+    },
+    "history_check": {
+      "github_main_queues_checked": 41,
+      "incoming_files": 37,
+      "production_files": 4,
+      "total_historical_assets_checked": 369,
+      "newly_synced_since_last_run": [
+        "queues/incoming/adobe_stock_crawler_queue_20261130_r154816.json (13 assets)",
+        "queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json (3 assets)"
+      ],
+      "research_page_status": "无法直读直写（https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3 需登录鉴权，已生成完整补录文档）。"
+    },
+    "scoring_note": "严格遵循任务所列 7 项细分满分（25+20+10+15+10+10+5=95），topic_score 为 7 项真实之和；因 Adobe Stock 原生页面受 DataDome 阻断，需求证据分保守封顶于 18/20。",
+    "source_urls": [
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://floritta.uk/blog/when-to-order-mothers-day-flowers-london",
+      "https://feelgoodtimes.co.uk/blogs/news/easter-2027",
+      "https://www.vecteezy.com/free-vector/kumquat?page=3",
+      "https://www.vecteezy.com/vector-art/23515716-chinese-lunar-new-year-seamless-pattern-background",
+      "https://www.vecteezy.com/vector-art/4612840-seamless-valentine-pattern-contains-heart-ribbon-flower",
+      "https://www.vecteezy.com/vector-art/12803712-floral-greeting-card-8-march-international-women-day-mimosa-flower-holiday-background",
+      "https://www.istockphoto.com/photos/seed-paper-texture",
+      "https://www.dreamstime.com/photos-images/sage-green-paper-texture.html",
+      "https://www.vecteezy.com/free-photos/herringbone-fabric?page=2",
+      "https://www.vecteezy.com/free-vector/zellige-texture",
+      "https://www.vecteezy.com/free-vector/gingham-seamless-pattern",
+      "https://www.vecteezy.com/free-vector/lilac-wedding-invitation",
+      "https://www.dreamstime.com/repeating-delphinium-flower-pattern-abstract-wallpaper-soft-blue-hues-image354354909",
+      "https://www.dreamstime.com/illustration/italian-tiramisu.html",
+      "https://www.dreamstime.com/illustration/afternoon-tea-menu.html",
+      "https://www.dreamstime.com/illustration/abstract-silk-waves-vector-background.html"
+    ],
+    "limitations": "1) stock.adobe.com 仍受 DataDome HTTP 403 阻断，本轮未采得 Adobe Stock 原生素材卡，站内供给记为未知；2) 研究页 chatgpt.com/space 仍需登录无法直读直写，已提供完整补录文本；3) 补充公开商用图库 25 张实看样本仅反映已检视画面中的嵌字误匹配、过时矢量与同质化问题，不能代表全部未检视结果，且无法仅凭缩略图确认原图四边精确无缝或真实透明通道；4) Google Trends 为相对搜索热度信号，不直接等同于 Adobe Stock 站内销量。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Golden Kumquat Branch and Vermilion Silk Ribbon Lunar Gift Wrap",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm rice-cream paper, luminous golden kumquat orange, deep citrus leaf green, matte vermilion silk, subtle antique gold",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless festive surface pattern crafted for 2027 Lunar New Year gift wrapping paper, luxury tea and confection boxes, red-envelope liners, and boutique seasonal bags. Compose a single continuous repeating botanical design over a softly textured warm rice-cream cotton paper ground, replacing crowded cartoon zodiac icons with refined heirloom elegance. Scatter graceful hand-painted golden kumquat twigs bearing plump luminous citrus fruits, glossy deep-green leaves, delicate white blossoms, and slender tied vermilion silk ribbon bows accented with tiny scattered antique-gold ink dots in an airy half-drop rhythm so all four edges tile invisibly without seams. Render in tactile matte gouache and luminous translucent watercolor washes with authentic natural brushwork and subtle pigment absorption into fine cotton fibers. Illuminate evenly with soft neutral overhead studio daylight for crisp print repeatability and a warm prosperous holiday mood. Deliver one opaque flat raster tile strictly free of text, Chinese characters, zodiac animals, logos, watermarks, or mockups.",
+      "negative_prompt": "text, Chinese calligraphy, zodiac animals, dragons, oxen, cartoon firecrackers, element-set header labels, logos, watermarks, mockups, harsh fluorescent red background, flat digital vector clipart, visible tile seams, border frames, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三节提前量：春节二批金橘、情人节花毛茛与妇女节早春银合欢 (Culture and religion / Graphic resources)",
+        "base_topic": "暖米宣棉纸底手绘金橘枝与朱红丝带蝴蝶结 2027 春节二批无缝礼盒包装纸（旧 W36 升格）",
+        "buyer_persona": "春节礼盒与茶点包装设计师、高端商场新春手提袋团队、文创利是封与包装纸品牌",
+        "design_reuse_cases": [
+          "2027 农历新年茶叶、糕点、年货礼盒与精品手提袋无缝满印包装纸",
+          "高端利是封内衬、新春贺卡底纹及亚洲/欧美华人品牌节庆主视觉衬底",
+          "春季柑橘香氛或高端果礼长尾复用的温润东方美学包装底纹"
+        ],
+        "demand_evidence": "2026-12-01 距 2027-02-06 农历新年恰剩 9.5 周（黄金商业备货窗口），叠加此前本机实测美国 wrapping paper (+118.0%)、欧洲 custom gift wrap (+250%) 与春节谷底卡位信号，作为第 4 轮冬梅柿子之外的春节二批互补爆品。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库春节图案实看样本充斥写死标题的孤立图标拼盘（Vecteezy:38458523）或生肖杂乱堆砌的廉价扁平矢量（Vecteezy:23515716），缺少高级静奢无字手绘金橘包装纸。",
+        "distinctiveness": "由上轮观察候选 W36 精准卡点升格：避开生肖动物（无年份过期风险）与俗艳大红底，以暖米棉纸托出丰润金橘枝与纤细朱红真丝蝴蝶结，兼顾吉祥寓意与高端包装质感。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 kumquat 命中为 0），且与第 4 轮冬梅柿子及历史火羊剪纸零重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 10,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:38458523",
+          "Vecteezy:23515716"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/kumquat?page=3",
+          "https://www.vecteezy.com/vector-art/23515716-chinese-lunar-new-year-seamless-pattern-background"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Blush Ranunculus and Striped Ribbon Gift Wrap Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton, blush ranunculus pink, pale apricot petal, muted rose-stripe ribbon, soft sage leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless romantic surface pattern designed for 2027 Valentine's Day gift wrapping paper, boutique floral packaging boxes, bridal shower stationery, and spring tissue liners. Craft a single continuous repeating pattern across a softly textured warm ivory cotton paper ground, replacing childish floating vector hearts and lock icons with sophisticated European floral craft. Arrange lush, ruffled hand-painted blush-pink and pale apricot ranunculus blooms, delicate curved buds, soft sage foliage, and whimsical loosely tied striped silk ribbon bows in dusty rose and cream in an open, airy half-drop toss so all four edges repeat seamlessly without visible joints. Render in tactile matte gouache and delicate translucent watercolor layering with fine painterly petal folds and natural paper tooth beneath the pigment. Illuminate evenly with soft neutral overhead studio daylight for clean print repeatability and an upscale romantic spring mood. Deliver one opaque flat raster pattern completely free of text, hearts, logos, watermarks, mockups, or borders.",
+      "negative_prompt": "text, logos, watermarks, mockups, cartoon floating hearts, padlocks, lip icons, neon magenta pink ground, cluttered dense floral wall, harsh black outlines, visible tile seams, vignette shadows, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三节提前量：春节二批金橘、情人节花毛茛与妇女节早春银合欢 (Plants and flowers / Graphic resources)",
+        "base_topic": "暖象牙棉纸底手绘烟粉花毛茛与条纹真丝缎带蝴蝶结情人节及早春无缝包装纸（旧 W39 升格）",
+        "buyer_persona": "花艺与香氛礼盒包装设计师、精品包装纸与贺卡品牌、欧美情人节及春季婚庆文创卖家",
+        "design_reuse_cases": [
+          "2027 情人节及早春鲜花礼盒、香氛护肤礼盒与精品包装纸连续满印底纹",
+          "婚礼伴手礼内衬纸、法式甜品盒外包装及浪漫主题文具笔记本封面",
+          "春季美妆与珠宝品牌社媒浪漫视觉衬底与电子贺卡背景"
+        ],
+        "demand_evidence": "2026-12-01 距 2027-02-14 情人节恰剩 10.5 周，结合本机实测美国 wrapping paper (+118.0%)、seamless floral pattern (+100%) 与欧洲 custom gift wrap (+250%)，跨情人节与春季婚庆双周期变现。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库情人节丝带图案实看样本充斥低幼粉底卡通爱心/挂锁/唇印（Vecteezy:4612840）或刺眼洋红平涂心形堆积（Dreamstime:105465758），缺乏高级花艺缎带无缝包装纸。",
+        "distinctiveness": "由上轮观察候选 W39 按期升格：彻底去除俗套爱心符号，以层叠柔润的手绘水彩烟粉/杏色花毛茛搭配轻盈条纹缎带结，既吃情人节旺季又能无缝延续至整个春夏婚庆季。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 ranunculus 命中为 0），无任何重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 10,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:4612840",
+          "Dreamstime:105465758"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/vector-art/4612840-seamless-valentine-pattern-contains-heart-ribbon-flower",
+          "https://www.dreamstime.com/illustration/valentines-pattern.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Golden Mimosa Sprigs and Linen Ribbon Lower-Left Spring Greeting Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, sunlit golden mimosa yellow, silvery sage fern-leaf, raw oatmeal linen ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 botanical greeting card and editorial banner background created for 2027 International Women's Day (March 8), UK Mother's Day, early spring retail campaigns, and floral gift notes. Compose on full-bleed heavy cold-pressed warm alabaster cotton watercolor paper showing refined tactile grain. Tuck an airy, hand-painted bouquet of freshly gathered golden mimosa acacia sprigs—featuring clusters of fluffy sunlit-yellow pom-pom blossoms and delicate feathery silvery-sage foliage loosely tied with a soft raw oatmeal linen ribbon—gracefully into the lower-left corner. Keep the entire upper-right and central seventy percent completely clear and unobstructed so designers across Europe and North America can add custom spring greetings, brand headlines, or Mother's Day typography effortlessly without boxed borders. Render in luminous artisanal watercolor and delicate matte gouache highlights lit by crisp soft morning studio daylight for an uplifting spring-bloom mood. Deliver one opaque flat image strictly free of text, March 8 lettering, red frames, logos, watermarks, or mockups.",
+      "negative_prompt": "text, 8 March lettering, women's day title, red square border frame, logos, watermarks, mockups, centered clipart bouquet on pure white, harsh cartoon outlines, oversaturated neon yellow, dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 早春三节提前量：春节二批金橘、情人节花毛茛与妇女节早春银合欢 (Plants and flowers / Lifestyle)",
+        "base_topic": "暖白棉纸左下角手绘水彩金色银合欢（含羞草）花枝与亚麻缎带 3/8 妇女节及早春贺卡底图",
+        "buyer_persona": "欧洲与全球品牌 3/8 妇女节营销设计、英国母亲节（3/7）贺卡卖家、春季花艺与护肤电商视觉团队",
+        "design_reuse_cases": [
+          "2027 欧洲/全球 3 月 8 日国际妇女节及 3 月 7 日英国母亲节贺卡与网页横幅底图",
+          "早春美妆、花店、香氛品牌春季上新活动 Banner 与礼品附卡背景",
+          "春季沙龙邀请函与零文字自然花艺明信片排版衬底"
+        ],
+        "demand_evidence": "2026-12-01 距 2027-03-07 英国母亲节与 2027-03-08 国际妇女节恰为 13.5 周（提前卡位窗口），银合欢（Mimosa）是意大利/法国/欧洲 3/8 妇女节最具辨识度的经典商业花材，叠加美国 personalized greeting card (+160%) 与欧洲贺卡长青需求。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库银合欢贺卡实看样本（Vecteezy:12803712）将大红“8 March”与红线框硬写死在花束居中位置，完全丧失多语言与早春通用复用性。",
+        "distinctiveness": "彻底去除硬红框与“8 March”写死文字，以水彩毛茸茸金色银合欢花球与银绿羽叶配原色亚麻缎带收束左下角，留出 70%+ 暖棉纸排字区，一图通吃妇女节、英国母亲节与全春季商业场景。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 mimosa 命中为 0），完全空白节庆花材，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 16,
+          "differentiation": 10,
+          "composition_usability": 14,
+          "material_credibility": 8,
+          "timeliness": 9,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:12803712"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/vector-art/12803712-floral-greeting-card-8-march-international-women-day-mimosa-flower-holiday-background",
+          "https://floritta.uk/blog/when-to-order-mothers-day-flowers-london"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Recycled Oatmeal Wildflower Seed-Paper Texture with Soft Torn Deckled-Edge Copy Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm recycled oatmeal, raw cream cotton, pale flax fiber, whisper-soft dried petal specks, natural warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 minimalist eco-paper stationery background designed for sustainable skincare packaging banners, artisanal wedding stationery mock-free backdrops, organic food brands, and editorial presentation slides. Compose an overhead flat-lay of clean, newly crafted handmade recycled oatmeal seed paper resting gently over a slightly paler warm ivory cotton under-sheet, revealing one soft, organic hand-torn deckled paper edge sweeping vertically down the left quarter with a delicate micro-shadow. Embed subtle, restrained natural inclusions—tiny flax fibers, delicate oat chaff flecks, and sparse miniature pressed wildflower petal fragments—within the matte pulp so the right three-quarters remain bright, calm, clean, and completely unobstructed for effortless headline or card typography rather than stained vintage grunge. Illuminate evenly with soft diffused natural studio daylight from the upper left for tactile material honesty and serene sustainable-luxury clarity. Deliver one opaque full-bleed texture strictly free of text, logos, watermarks, envelopes, or props.",
+      "negative_prompt": "text, logos, watermarks, mockups, envelopes, dirty yellow grunge stains, heavy dark vignette borders, large cluttered twigs, crumpled creases, centered text box, harsh shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 触感手工纸、人字斜纹原色亚麻与极简干笔商务文具留白底图 (Graphic resources / Business)",
+        "base_topic": "燕麦色野生花籽手工再生纸配左侧毛边撕纸层次大留白环保商业底图（旧 W43 升格）",
+        "buyer_persona": "可持续美妆与环保包装设计师、高端极简婚礼文具商、有机食品品牌与演示文稿美编",
+        "design_reuse_cases": [
+          "环保美妆、有机食品与可持续生活方式官网 Hero 横幅及产品介绍卡片底图",
+          "极简自然风婚礼请柬、品牌致谢卡及手工吊牌高质感纸面衬底",
+          "企业 ESG 可持续报告、品牌画册与 PPT 封面克制纸艺留白背景"
+        ],
+        "demand_evidence": "承接 2026-11-30 欧洲 eu_core Google Trends 实测 kraft paper texture (+250%) 与美国 premium packaging design (+100%)、business card (mean=64.31) 强劲需求，植物种子纸是 2027 欧美可持续包装与婚礼文具热门材质。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库种子纸实看样本（iStock:140406655）通体发黄做旧泛污、毫无版式构图层次，难以直接用于现代干净的静奢品牌排字。",
+        "distinctiveness": "由上轮观察候选 W43 升格并做构图升级：以洁净温润的燕麦手漉花籽纸叠置于浅象牙棉纸之上，仅在左侧 1/4 留出柔和自然手撕毛边微阴影，右侧 3/4 明净易读，比纯素纸面更具高级纸艺辨识度。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 seed paper / oatmeal paper 命中为 0），且与上轮牛皮压花纸在色温、工艺与构图上清晰错位，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "iStock:140406655",
+          "Dreamstime:191330865"
+        ],
+        "source_urls": [
+          "https://www.istockphoto.com/photos/seed-paper-texture",
+          "https://www.dreamstime.com/photos-images/sage-color-textured-background.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soft Sage and Warm Ochre Dry-Brush Left-Edge Executive Stationery and Slide Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, muted mineral sage, warm raw ochre, soft limestone beige, faint charcoal dry grain",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 modern editorial stationery and presentation background crafted for executive business cards, architectural pitch decks, boutique consultancy branding, and minimalist website headers. Work across a full-bleed sheet of heavy cold-pressed warm alabaster cotton paper displaying crisp organic fiber texture. Place an intentional, restrained vertical cluster of layered matte gouache dry-brush strokes sweeping organically down the left quarter—blending muted mineral sage green, warm raw ochre, and pale limestone taupe with visible feathered bristle tracks and subtle chalky pigment skip over the paper tooth, completely avoiding muddy central watercolor drips or heavy grunge vignettes. Leave the entire right three-quarters pristine, luminous, and cleanly uncluttered to support sharp dark typography, financial charts, or contact layouts effortlessly. Light evenly with soft neutral overhead studio daylight for crisp architectural calm and contemporary executive polish. Output one opaque flat image strictly free of text, logos, watermarks, gold splatter, or mockups.",
+      "negative_prompt": "text, logos, watermarks, mockups, messy muddy watercolor drips in center, heavy dark grunge border vignette, shiny gold foil lines, neon colors, geometric template boxes, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 触感手工纸、人字斜纹原色亚麻与极简干笔商务文具留白底图 (Business / Graphic resources)",
+        "base_topic": "暖白棉纸左侧鼠尾草绿与暖赭石哑光水粉干笔笔触高管名片与 PPT 留白底图（旧 W34 升格）",
+        "buyer_persona": "企业咨询与建筑设计事务所 PPT 设计师、精品品牌名片与信笺设计师、高端商务官网 UI 美编",
+        "design_reuse_cases": [
+          "高管名片、精品品牌信笺纸及企业推介 PPT 封面/目录页大留白底图",
+          "建筑、室内及可持续品牌官网 Hero 横幅与新闻稿头图背景",
+          "线上研讨会封面、电子书封面及高客单 B2B 社媒图文模板"
+        ],
+        "demand_evidence": "依托此前本机实测美国 business card (mean=64.31, max=100 全场常青龙头) 与 2027 手工笔触取代冷冰冰数字渐变的设计趋势，干笔棉纸商务底图具备极高复购频次。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库鼠尾草绿背景实看样本要么是脏灰中央垂滴水渍（Dreamstime:270950655），要么是四周发黑的复古旧墙纸（Dreamstime:191330865），缺乏干净克制的高管商务排字构图。",
+        "distinctiveness": "由上轮观察候选 W34 错峰升格：与第 4 轮深海蓝水彩地平线形成“大地暖色系 × 深蓝冷色系”商务套系互补，将鼠尾草绿与暖赭石干笔飞白精确收束在左侧 1/4，右侧 3/4 纯净零干扰。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 dry-brush / ochre executive stationery 命中为 0），且与上轮及 `r035256` 构图色系明显拉开，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:270950655",
+          "Dreamstime:191330865"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/sage-green-paper-texture.html",
+          "https://www.dreamstime.com/photos-images/sage-color-textured-background.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Unbleached Natural Oatmeal Herringbone Linen Weave Textile Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached raw oatmeal, warm flax ivory, soft sand thread, pale stone taupe",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless woven textile surface texture designed for luxury bookbinding covers, boutique apparel and home-decor websites, minimalist packaging paper, and quiet-luxury editorial backgrounds. Capture a full-frame top-down macro view of fine unbleached natural oatmeal and warm ivory flax-linen woven in a gentle, low-contrast herringbone twill pattern so all four borders repeat seamlessly without visible tiling joints or harsh optical moiré. Showcase authentic organic linen slub yarns, subtle interlaced chevron thread depth, and calm tonal harmony across warm sand and flax tones—replacing heavy dark wool tweed or stark cold grey synthetic zigzags with airy Scandinavian softness. Light evenly with soft diffused neutral overhead studio daylight that highlights the micro-woven tactile relief while keeping exposure perfectly balanced for typography overlays and continuous surface wrapping. Deliver one opaque flat full-bleed fabric texture completely free of folds, creases, shadows, text, logos, or watermarks.",
+      "negative_prompt": "text, logos, watermarks, heavy dark brown tweed wool, harsh black-and-white chevron moiré, cold sterile grey synthetic grid, wrinkled fabric folds, deep vignette shadows, visible tile seams, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 触感手工纸、人字斜纹原色亚麻与极简干笔商务文具留白底图 (Graphic resources / Lifestyle)",
+        "base_topic": "未漂天然燕麦色低反差细人字斜纹原麻织物无缝质感底纹",
+        "buyer_persona": "家居家纺与服饰电商品牌设计、精装书封与高端礼盒包装设计师、静奢风网页背景美编",
+        "design_reuse_cases": [
+          "静奢风品牌官网背景、PPT 低饱和织物衬底及高端画册精装布面贴图",
+          "香氛、茶礼、床品及服饰吊牌与环保礼盒满印织纹肌理",
+          "3D 软装与包装渲染可用的平光无缝天然亚麻人字斜纹材质图"
+        ],
+        "demand_evidence": "锚定此前本机实测美国 linen texture (max=100, mean=22.25) 与欧洲 packaging design (+10.0%)、kraft paper texture (+250%) 背后的强天然触感材料需求，原色亚麻人字纹属跨行业常青刚需材质。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库人字纹实看样本要么是暗棕粗重羊毛呢（Vecteezy:83430407），要么是偏冷灰高反差易起摩尔纹的锯齿图（Dreamstime:107774409），缺少柔和低反差暖燕麦原麻人字纹。",
+        "distinctiveness": "精确控制燕麦色与暖象牙经纬线的低反差明度比，还原真实亚麻竹节纱微观肌理与平光无缝特性，既避免屏幕缩略图摩尔纹闪烁，又可直接叠加深色品牌文案。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 herringbone 命中为 0），完全空白织纹品类，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:83430407",
+          "Dreamstime:107774409"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/herringbone-fabric?page=2",
+          "https://www.dreamstime.com/photos-images/beige-herringbone-fabric-pattern.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Glazed Seafoam and Warm Ivory Moroccan Zellige Ceramic Tile Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "pale seafoam celadon glaze, misty eucalyptus pearl, warm antique ivory, subtle mineral clay undertone",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless handcrafted ceramic surface texture designed for luxury spa and skincare brand websites, Mediterranean hospitality packaging, boutique wallpaper, and contemporary interior design moodboards. Capture a full-frame straight-on architectural surface of authentic hand-cut square Moroccan Zellige terracotta tiles set tightly edge-to-edge with whisper-thin natural plaster joints so all four borders tile continuously without seams or rigid digital grids. Showcase rich artisanal kiln-fired glaze variation across tranquil pale seafoam celadon, misty pearl green, and warm antique ivory tiles, revealing gentle organic hand-chiseled ripples, tiny pinpoint glaze pores, and subtle satin-gloss light undulation across individual squares rather than flat vector mosaic squares. Illuminate evenly with soft diffused natural studio daylight to emphasize authentic ceramic translucency while preserving balanced luminance for seamless tiling and overlay readability. Deliver one opaque flat full-bleed surface texture completely free of text, logos, watermarks, grout smudges, or props.",
+      "negative_prompt": "text, logos, watermarks, flat digital vector squares, thick stark white grout grid, harsh dark teal and orange contrast, isolated star frame clipart, bathroom faucets, dramatic angled perspective, visible tile seams, dark vignette, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手工摩洛哥釉面方砖 Zellige 与暖赤陶手绘维希格纹包装家纺图案 (Architecture / Graphic resources)",
+        "base_topic": "海沫青瓷与暖象牙手工窑变摩洛哥 Zellige 釉面方砖无缝建筑与包装肌理",
+        "buyer_persona": "高端护肤与水疗品牌视觉设计、室内建筑与瓷砖软装工作室、地中海餐饮与精品包装设计师",
+        "design_reuse_cases": [
+          "水疗护肤品、香氛与精品酒店官网 Hero 背景及品牌材质展示卡",
+          "室内设计渲染、情绪板（Moodboard）与高级壁纸/包装盒无缝材质贴图",
+          "地中海风情咖啡馆、沐浴护发产品外包装与电商详情页质感底纹"
+        ],
+        "demand_evidence": "结合欧美 2027 室内建筑与包装“手工窑变陶砖（Zellige）”强势设计风潮，叠加本机实测欧美 packaging design (+10.0% / +100%) 与 wallpaper (+4.3%) 稳定商业底座，高真实度手工釉面砖在商用图库复用面极广。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库 Zellige 实看样本多为生硬扁平深青橙碎块矢量（Vecteezy:88546087）或纯白底孤立几何星框（Vecteezy:56492632），极度缺乏高真实度浅海沫青窑变平光无缝贴图。",
+        "distinctiveness": "主动避开历史已有的葡式蓝白 Azulejo（r035256），切入全仓零命中的摩洛哥 Zellige 手工窑变方砖，以极窄自然拼缝与温润浅海沫青/暖象牙手工釉面微起伏实现顶级触感与高商业百搭度。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 zellige 命中为 0），完全空白高客单材质，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 10,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:88546087",
+          "Vecteezy:56492632"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/zellige-texture",
+          "https://www.vecteezy.com/free-vector/zellige-tiles",
+          "https://www.poliigon.com/textures/tile/zellige"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Brushed Warm Terracotta and Cream Gingham Picnic Textile Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm linen cream, sun-baked terracotta clay, muted dusty sienna, soft apricot blush",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless classic check surface pattern designed for artisanal bakery food wrapping paper, spring picnic linens, boutique jam jar labels, cafe table stationery, and gift bags. Compose a single continuous medium-scale gingham check across a lightly textured warm linen-cream cotton ground, intersecting horizontal and vertical hand-brushed translucent bands of sun-baked warm terracotta and muted dusty sienna so overlapping squares deepen naturally into rich earthy clay tones. Keep the scale generous, relaxed, and well-proportioned so all four borders tile invisibly without seams, tiny eye-straining digital grids, or warped novelty waves. Render in tactile matte watercolor-gouache with soft organic brush edges, slight artisanal pigment variation, and fine woven cotton grain showing through the paint. Illuminate evenly with soft neutral overhead studio daylight for clean print repeatability and warm Mediterranean craft charm. Deliver one opaque flat raster pattern completely free of text, logos, watermarks, mockups, or borders.",
+      "negative_prompt": "text, logos, watermarks, mockups, tiny dense computer checkerboard moiré, warped wavy pink ribbons, cold pale cyan thin lines, harsh neon red picnic cloth, heavy drop shadows, visible tile seams, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "手工摩洛哥釉面方砖 Zellige 与暖赤陶手绘维希格纹包装家纺图案 (Graphic resources / Food)",
+        "base_topic": "暖亚麻奶油底手绘日晒赤陶与浅砖红水粉维希格纹烘焙及野餐包装无缝图案（旧 W45 升格）",
+        "buyer_persona": "精品烘焙与手工果酱包装设计师、餐布与野餐家居面料品牌、礼品包装纸与咖啡馆物料美编",
+        "design_reuse_cases": [
+          "手工烘焙垫纸、果酱瓶身衬底、精品外卖纸袋及礼品包装纸连续印花",
+          "春夏餐巾桌布、服饰棉麻面料及野餐/农场市集活动视觉底纹",
+          "小红书/IG 美食生活方式卡片、菜谱书衬页与手账胶带平铺图案"
+        ],
+        "demand_evidence": "锚定此前本机实测美国 wrapping paper (+118.0%)、gift bag (+46.3%)、cafe menu (mean=78.38) 与欧洲 custom gift wrap (+250%)，赤陶暖色手绘维希格纹是烘焙食品包装与春夏家纺常青爆款。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库格纹实看样本要么是极细密易起摩尔纹的机械电脑格子（Vecteezy:7726262），要么是单薄发虚的冷淡蓝线条（Vecteezy:23635722）或晃眼扭曲粉波纹（Dreamstime:137155267）。",
+        "distinctiveness": "由上轮观察候选 W45 正式升格：以中大尺度柔和手绘半透水彩水粉赤陶条带交织出自然深浅叠色方块，彻底规避微缩摩尔纹与廉价桌布感，呈现当代欧美精品烘焙与手工家纺高级温度。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 gingham 命中为 0），且与历史圣诞红绿苏格兰格（tartan）完全无关，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:7726262",
+          "Vecteezy:23635722",
+          "Dreamstime:137155267"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/gingham-seamless-pattern",
+          "https://www.vecteezy.com/free-vector/watercolor-plaid",
+          "https://www.dreamstime.com/illustration/watercolor-gingham-pattern.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Pressed Lilac Sprigs and Ivory Wax-Seal Deckled Cotton Wedding RSVP Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm deckled ivory cotton, soft pastel lilac lavender, creamy white blossom, tender sage leaf, matte antique ivory wax",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom stationery background crafted for 2027 printable European wedding RSVP cards, invitation suite inserts, save-the-date details cards, and mobile wedding announcements. Set the full-bleed layout on tactile cold-pressed warm ivory cotton watercolor paper with authentic fine deckled fiber softness. Arrange delicate hand-painted watercolor sprays of fragrant pastel lilac blossoms in pale lavender, soft mauve, and creamy white with fresh sage leaves draping lightly across the upper-left corner, accented by a single understated, blank matte antique-ivory wax seal resting organically over the stem intersection with zero monogram letters. Keep the entire center and lower seventy percent completely open, clean, and unobstructed for crisp vertical RSVP or invitation typography—eliminating stiff gold diamond frames, alcohol-ink clouds, and placeholder titles. Render in luminous botanical watercolor lit by soft even daylight for an airy romantic European spring estate mood. Deliver one opaque flat image strictly free of text, logos, watermarks, or mockups.",
+      "negative_prompt": "text, Text Here lettering, wedding calligraphy, monogram on wax seal, logos, watermarks, mockups, stiff gold diamond border, heavy purple gothic roses, alcohol ink blotches, isolated white clipart corner, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 欧洲可打印婚礼回执卡与竖版飞燕草手绘壁纸 (Plants and flowers / Graphic resources)",
+        "base_topic": "竖版手绘淡紫丁香花枝与空白象牙哑光火漆印婚礼 RSVP 回执卡棉纸底图（旧 W42 升格）",
+        "buyer_persona": "欧洲与北美婚礼请柬套装卖家、Etsy 可打印 RSVP 卡片模板设计师、精品婚庆文具工作室",
+        "design_reuse_cases": [
+          "2027 春夏婚礼竖版 RSVP 回执卡、流程卡、详情卡及移动端电子请柬（9:16）底图",
+          "精品香氛与花艺礼赠竖版卡片、沙龙邀请函及春季品牌海报留白底图",
+          "与第 5 轮香豌豆/蓝绣球组成完整欧洲 2027 婚礼纸品矩阵的差异化紫白丁香单品"
+        ],
+        "demand_evidence": "精准承接 2026-11-30 欧洲 eu_core Google Trends 实测爆发的 wedding invitation sets (+300%)、printable wedding invitation (+250%) 与 unique wedding invitation (+250%)，12 月至次年 2 月正是欧美春夏婚礼请柬高峰采购期。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库丁香请柬实看样本充斥滥俗细金菱形框（Vecteezy:26784731）、中央写死“Text Here”花体字（Vecteezy:12678966）或惨白底扁平矢量角标（Dreamstime:303050636）。",
+        "distinctiveness": "由上轮观察候选 W42 升格：采用空白无字母的哑光古象牙火漆印自然压束左上角淡紫/奶白手绘丁香花枝，零金框零占位字，释放中下部 70%+ 干净竖版暖棉纸排字区，极具高端手工纸艺识别度。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 lilac / wax seal 命中均为 0），完全空白元素组合，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:26784731",
+          "Vecteezy:12678966",
+          "Dreamstime:303050636"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/lilac-wedding",
+          "https://www.vecteezy.com/free-vector/lilac-wedding-invitation",
+          "https://www.dreamstime.com/illustration/lilac-floral-border.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Periwinkle Delphinium and Trailing Vine Vertical Wallpaper Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm pale ecru linen, soft periwinkle blue, powder azure blossom, creamy bud ivory, muted sage trailing vine",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 seamless botanical wallpaper pattern designed for luxury interior accent walls, boutique mobile phone wallpapers, vertical gift bags, and heirloom bookcloth covers. Build one continuous graceful upward-flowing botanical repeat over a softly textured warm pale-ecru matte linen ground, replacing blurry macro photography or stiff flat pink-ground icons with refined British-editorial mural artistry. Depict slender hand-painted vertical delphinium flower spires blossoming in layered periwinkle blue, powder azure, and creamy ivory buds interwoven with delicate curling sage-green trailing vines in an airy undulating half-drop rhythm with generous calm breathing space so all four edges tile invisibly without seams. Render in tactile matte gouache and delicate translucent watercolor washes with crisp botanical petal geometry and subtle pigment tooth. Light evenly with soft neutral overhead studio daylight for seamless print repeatability and serene garden elegance. Output one opaque flat raster tile strictly free of text, logos, watermarks, mockups, or borders.",
+      "negative_prompt": "text, logos, watermarks, mockups, out-of-focus blurry flower photo, harsh pink background, stiff flat vector petals, overcrowded dark jungle foliage, visible tile seams, vignette shadows, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "2027 欧洲可打印婚礼回执卡与竖版飞燕草手绘壁纸 (Plants and flowers / Graphic resources)",
+        "base_topic": "暖米亚麻底竖版手绘长春花蓝飞燕草花穗与细藤蔓无缝壁纸及手机背景图案（旧 W44 升格）",
+        "buyer_persona": "室内装饰壁纸与窗帘面料设计师、手机锁屏与文创手提袋卖家、英伦田园风家居品牌",
+        "design_reuse_cases": [
+          "卧室/书房高端植物壁纸墙布与竖版精品礼品手提袋连续满印图案",
+          "9:16 移动端锁屏壁纸、品牌社媒快拍底纹及精装笔记本封面印花",
+          "春夏服饰丝巾、抱枕家纺及高端茶饮礼盒典雅冷色调花卉底纹"
+        ],
+        "demand_evidence": "锚定此前本机实测美国 floral wallpaper (+90%)、seamless floral pattern (+100%)、wallpaper (mean=68.92) 与 how to change iphone wallpaper (+250%)，修长纵势的飞燕草天生最契合 9:16 竖版壁纸与墙布结构。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库飞燕草实看样本要么是无法平铺的虚化特写照片（Dreamstime:354354909），要么是粉底失真僵硬扁平小花（Vecteezy:28857830），缺乏真正的英伦手绘竖向无缝壁纸大稿。",
+        "distinctiveness": "由上轮观察候选 W44 升格：顺应飞燕草修长优雅的自然生长纵势打造 9:16 无缝壁纸，以长春花蓝与粉天蓝水粉花穗配舒朗浅鼠尾草藤蔓，落于暖米亚麻底面，与第 5 轮碎花连衣裙图案尺度互补。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 delphinium 命中为 0），完全空白花材，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 13,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:354354909",
+          "Vecteezy:28857830"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/repeating-delphinium-flower-pattern-abstract-wallpaper-soft-blue-hues-image354354909",
+          "https://www.vecteezy.com/vector-art/28857830-hand-drawn-delphinium-flower-seamless-pattern"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Italian Tiramisu and Espresso Glass Dessert Menu Corner Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream cotton paper, velvety mascarpone ivory, dark roasted cocoa brown, golden espresso crema, toasted biscuit ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 culinary stationery background tailored for Italian trattoria dessert menus, specialty coffee shop specials cards, artisanal recipe inserts, and bakery promotional banners. Set the full-bleed composition on heavy cold-pressed warm cream cotton watercolor paper showing natural tactile grain. Tuck an appetizing, finely detailed editorial illustration neatly into the lower-right corner: a layered hand-painted slice of classic Italian tiramisu showing creamy mascarpone tiers, espresso-soaked savoiardi biscuit, and rich dark cocoa dusting on a small stoneware plate beside a tiny glass demitasse of espresso with golden crema and three roasted coffee beans. Keep the upper-left and central seventy percent completely clean, unlined, and unobstructed so restaurateurs can place crisp dessert listings or recipe copy effortlessly without removing pre-printed food titles. Render in refined culinary watercolor and soft matte gouache lit by warm cafe daylight for authentic artisanal warmth. Deliver one opaque flat image strictly free of text, tiramisu lettering, badge stickers, logos, watermarks, or mockups.",
+      "negative_prompt": "text, Tiramisu calligraphy, Watercolor vector green badge, menu prices, logos, watermarks, mockups, centered cartoon clipart cake with fake red cherry on pure white, overcrowded full page, dark moody black shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "精品意式甜点与英式下午茶菜单底图及香槟真丝褶皱美妆主视觉 (Food / Graphic resources)",
+        "base_topic": "暖奶油棉纸右下角手绘水彩意式提拉米苏与玻璃浓缩咖啡甜品菜单留白底图（旧 W41 升格）",
+        "buyer_persona": "意式餐厅与精品咖啡馆菜单设计师、甜品外卖卡片与菜谱模板作者、烘焙电商视觉美编",
+        "design_reuse_cases": [
+          "意式小馆与精品咖啡馆甜品单、下午茶菜单及餐桌立牌横向留白底图",
+          "手作甜品礼盒食用说明卡、美食菜谱卡与品牌官网横幅 Banner",
+          "咖啡与甜品品牌社媒新品推广、团购优惠券及活动邀请函衬底"
+        ],
+        "demand_evidence": "依托此前本机实测美国 food_packaging 组 cafe menu (latest=63, mean=78.38, max=100) 极高常青热度与美欧双区 recipe card (+22.7% / +6.2%) 同步上行，提拉米苏是全球咖啡馆与西餐厅复用率极高的标志甜点。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库提拉米苏实看样本要么居中写死大黑字“Tiramisu”与绿圆章“Watercolor vector”（Dreamstime:64178763），要么为纯白底居中卡通假樱桃剪贴画（Dreamstime:71325851），完全无法直接排菜单。",
+        "distinctiveness": "由上轮观察候选 W41 正式升格：将写实温润的手绘可可粉提拉米苏与玻璃意式浓缩咖啡自然收束于右下角，左上与中央保留 70%+ 无横线暖棉纸洁净排字区，彻底解决公开图库嵌字与无留白痛点。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 tiramisu 命中为 0），且与第 5 轮早午餐松饼、法式马卡龙形成黄金餐饮甜品菜单三部曲，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:64178763",
+          "Dreamstime:71325851"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/italian-tiramisu.html",
+          "https://www.dreamstime.com/illustration/tiramisu-white-background.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted English Afternoon Tea Porcelain Teapot and Warm Scones Left-Border Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, pale duck-egg porcelain blue, golden baked scone ochre, clotted cream ivory, berry jam crimson",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 hospitality stationery background crafted for hotel afternoon tea menus, British tearoom brochures, bridal tea-party invitations, and boutique bakery gift vouchers. Compose on a full-bleed sheet of fine cold-pressed warm alabaster cotton watercolor paper with gentle organic paper grain. Arrange an inviting illustrated culinary column neatly along the left third: a hand-painted classic pale duck-egg blue porcelain teapot and matching teacup, two golden-baked English scones split with velvety clotted cream and ruby berry preserve on a small ceramic plate, and a slender fresh bergamot leaf sprig. Leave the entire right two-thirds completely open, unlined, and clean so hospitality designers can lay out structured tea menus, pricing tiers, or event wording cleanly without removing cartoonish black-outlined frames. Render in refined culinary watercolor and tactile matte gouache lit by soft bright conservatory morning daylight for a graceful timeless tearoom mood. Deliver one opaque flat image strictly free of text, Tea Time lettering, prices, logos, watermarks, or mockups.",
+      "negative_prompt": "text, Tea Time clock label, menu lettering, prices, ruled lines, logos, watermarks, mockups, thick black cartoon teapot border, isolated pink teapot clipart on pure white, overcrowded centered table, dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "精品意式甜点与英式下午茶菜单底图及香槟真丝褶皱美妆主视觉 (Food / Lifestyle)",
+        "base_topic": "暖白棉纸左侧手绘水彩鸭蛋青瓷茶壶与英式司康果酱下午茶菜单留白底图",
+        "buyer_persona": "精品酒店下午茶与茶室品牌设计师、英国/欧洲礼券与婚礼茶歇模板卖家、高端茶饮电商美编",
+        "design_reuse_cases": [
+          "星级酒店与精品茶室英式下午茶横版菜单、茶单及礼券背景",
+          "英国母亲节（3/7）、春季闺蜜茶话会与新娘派对手绘邀请函底图",
+          "散叶红茶、司康烘焙与茶具品牌官网 Banner 及礼盒品鉴卡衬底"
+        ],
+        "demand_evidence": "结合欧洲 eu_core（英国 GB 市场核心热度）与美国 cafe menu (mean=78.38) 高常青需求，英式下午茶菜单与礼券在欧美酒店业、春季及母亲节礼品经济中客单高、需求稳。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库下午茶菜单实看样本要么是 2000 年代粗黑线卡通边框且写死“Tea Time”（Dreamstime:27423308），要么为白底居中单只粉茶壶剪贴画（Dreamstime:111673724），极缺高级酒店下午茶留白底图。",
+        "distinctiveness": "以经典鸭蛋青瓷茶壶、奶油果酱金黄司康与佛手柑细叶精巧编排在左侧 1/3，右侧 2/3 完全留白无横线，既可做常青酒店茶单又完美契合春季茶歇与英国母亲节礼券场景。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 scone / bergamot / afternoon tea menu 命中均为 0），无任何重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:27423308",
+          "Dreamstime:111673724"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/afternoon-tea-menu.html",
+          "https://www.dreamstime.com/illustration/afternoon-tea.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Luminous Champagne Ivory Liquid Silk Satin Soft Drape Waves Luxury Beauty Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous champagne silk, warm pearl ivory, soft cashmere cream, delicate golden-beige highlight shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 ultra-refined luxury editorial background created for prestige skincare website hero banners, fine perfume campaigns, bridal stationery overlays, jewelry promotions, and beauty presentation decks. Frame a full-bleed close-up study of authentic smooth champagne-ivory and warm pearl liquid silk satin fabric flowing in graceful, unhurried diagonal soft-focus drapery waves across the lower and right sweep while relaxing into a broad, luminous, gently graded silk expanse across the upper-left and center for effortless headline and product typography. Capture authentic fine mulberry-silk sheen, silky micro-weave luster, and creamy tonal shadow transitions without loud saturated colors, harsh shiny metallic plastic glare, or psychedelic digital swirls. Illuminate with soft, enveloping studio softbox daylight to achieve weightless quiet-luxury radiance and serene cosmetic elegance. Deliver one opaque full-bleed studio photograph strictly free of text, bottles, jewelry props, logos, watermarks, or mockups.",
+      "negative_prompt": "text, logos, watermarks, mockups, perfume bottles, cosmetics products, neon green psychedelic swirls, harsh loud red satin, cheap shiny metallic plastic 3D liquid, sharp crumpled creases, dark heavy shadows, vignette frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "精品意式甜点与英式下午茶菜单底图及香槟真丝褶皱美妆主视觉 (Beauty / Backgrounds)",
+        "base_topic": "柔光香槟象牙液态真丝绸缎舒缓斜向褶皱高端美妆与婚庆主视觉留白底图",
+        "buyer_persona": "高端护肤与香氛电商品牌设计、珠宝婚庆官网 UI 设计师、奢华活动海报与 PPT 视觉团队",
+        "design_reuse_cases": [
+          "高端护肤品、面霜、香氛及珠宝品牌官网 Hero 横幅与新品发布主视觉背景",
+          "婚庆请柬电子页、高端酒店活动主KV及美容院/医美品牌宣传册衬底",
+          "高客单消费品 PPT 封面、节庆礼赠专题页与质感文案卡片背景"
+        ],
+        "demand_evidence": "高端香槟真丝波浪底图是 Adobe Stock 美妆、护肤、香氛与婚庆四大高客单行业全年无淡季的超级常青商业底图品类，叠加欧美 2027 静奢珍珠/香槟暖调品牌视觉趋势。",
+        "supply_status": "Adobe Stock 本站供给未知（DataDome 403 停采）；补充公开图库丝绸波浪实看样本充斥刺眼霓虹绿黑液化迷幻波纹（Dreamstime:473446560）或廉价艳红塑料反光布料，克制、柔和、左上大留白的暖香槟真丝实拍感主视觉仍有极强商业吸金力。",
+        "distinctiveness": "以真实桑蚕丝微光泽与舒缓奶油明暗过渡打造非对称斜向褶皱，右下呈现丝绸流动质感、左上与中央自然舒展为柔和低对比留白区，零瓶罐道具干扰，直接适配各类高端品牌文字与抠图合成。",
+        "similar_content_review": "已对照 5 张实看样本及 GitHub main 全部 41 份历史队列（369 条资产中 champagne silk / liquid silk / silk drape 命中均为 0），填补美妆奢华光感织物空白，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:473446560"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/abstract-silk-waves-vector-background.html",
+          "https://www.vecteezy.com/photo/89166359-flowing-champagne-silk-satin-fabric-wave-background"
+        ]
+      }
+    }
+  ]
+}
