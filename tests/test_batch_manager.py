@@ -1403,7 +1403,7 @@ class ManagerTests(unittest.TestCase):
         module = "stock_pipeline.managed_dreamstime"
         with (
             patch(f"{module}.ensure_edge_cdp", return_value=True),
-            patch(f"{module}.read_history", side_effect=lambda *_: dict(history)),
+            patch(f"{module}.read_history", side_effect=lambda *_, **_options: dict(history)),
             patch(f"{module}.dreamstime_ftp", side_effect=lambda *_: nullcontext(ftp)),
             patch(f"{module}.export_jpeg", side_effect=lambda _source, target: target.write_bytes(b"jpeg")),
             patch(f"{module}._check_history", side_effect=check_history),
@@ -1529,7 +1529,7 @@ class ManagerTests(unittest.TestCase):
         dreamstime._save_state(self.root, {"images": dict.fromkeys(assets, True), "batches": {}})
         with (
             patch.object(dreamstime, "ensure_edge_cdp", return_value=True),
-            patch.object(dreamstime, "read_history", side_effect=lambda *_: dict(history)),
+            patch.object(dreamstime, "read_history", side_effect=lambda *_, **_options: dict(history)),
             patch.object(dreamstime, "dreamstime_ftp", return_value=nullcontext(ftp)),
             patch.object(dreamstime, "export_jpeg", side_effect=lambda _source, target, **_:
                          target.write_bytes(b"jpeg")) as export,
@@ -1562,6 +1562,8 @@ class ManagerTests(unittest.TestCase):
         remote = {accepted: "Processed with image ID 1"}
         transfers = []
         refreshes = []
+        table_checks = []
+        progress = Mock()
         ftp = Mock()
         ftp.nlst.return_value = []
 
@@ -1570,7 +1572,13 @@ class ManagerTests(unittest.TestCase):
             transfers.append((name, data.read()))
             remote[name] = ("Image format is invalid." if name == rejected else "File not processed yet.")
 
-        def history(_root, _cdp, refresh=False):
+        def history(_root, _cdp, refresh=False, *, table_only=False, verification_wait=False):
+            if table_only:
+                sent = [name for name, _ in transfers]
+                table_checks.append((sent, verification_wait))
+                if sent == [rejected, repaired] and not verification_wait:
+                    raise dreamstime.DreamstimeVerificationRequired("The history table is missing")
+                return {}
             if refresh:
                 for name, status in remote.items():
                     if status == "File not processed yet.":
@@ -1589,7 +1597,7 @@ class ManagerTests(unittest.TestCase):
             patch.object(dreamstime.time, "sleep"),
         ):
             dreamstime.upload_dreamstime(self.root, self.root / "staged", assets, cdp=None, profile=None,
-                                         should_stop=lambda: False, progress=Mock(), log=Mock())
+                                         should_stop=lambda: False, progress=progress, log=Mock())
 
         self.assertEqual(len(transfers), 3)
         self.assertEqual([name for name, _ in transfers[:2]], [rejected, repaired])
@@ -1597,6 +1605,10 @@ class ManagerTests(unittest.TestCase):
         self.assertTrue(csv_name.endswith(".csv"))
         self.assertEqual(csv_data.decode().splitlines(), ["Filename", accepted, repaired])
         self.assertEqual(refreshes, [repaired, csv_name])
+        self.assertEqual(table_checks, [([], False), ([rejected], False),
+                                        ([rejected, repaired], False), ([rejected, repaired], True)])
+        stages = [event.args[0] for event in progress.call_args_list]
+        self.assertIn("dreamstime_verification_complete", stages)
         self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
 
     def test_dreamstime_resume_replaces_legacy_adobe_metadata_without_regenerating_image(self):

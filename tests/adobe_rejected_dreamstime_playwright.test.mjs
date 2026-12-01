@@ -111,6 +111,11 @@ test("Dreamstime does not accept a lookalike table on a different route", async 
   await assert.rejects(openHistory(page, { existing: true, verifyOnly: true }), /Waiting for.*table/);
 });
 
+test("Dreamstime requests help when the table is missing even without a challenge", async () => {
+  const { page } = historyTab({ tableVisible: false });
+  await assert.rejects(openHistory(page, { existing: true, timeout: 0 }), /table is missing/);
+});
+
 test("Dreamstime retries read a ready tab before requesting a refresh", async () => {
   const { page, table, actions } = historyTab();
   assert.equal(await openHistory(page, { existing: true }), table);

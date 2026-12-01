@@ -58,8 +58,8 @@ FINISHED_ASSET_STAGES = {"ready", "simulated_ready", "failed", "deferred", "inte
 
 UPLOAD_STAGES = {
     "dreamstime_history": "Checking Dreamstime Upload History",
-    "dreamstime_verification": "Waiting for Dreamstime verification",
-    "dreamstime_verification_complete": "Dreamstime verification complete",
+    "dreamstime_verification": "Waiting for Dreamstime Upload History",
+    "dreamstime_verification_complete": "Dreamstime Upload History ready",
     "dreamstime_jpeg": "Uploading JPEGs to Dreamstime",
     "dreamstime_metadata": "Building Dreamstime CSV",
     "dreamstime_csv": "Importing the Dreamstime CSV",
@@ -1093,14 +1093,14 @@ class Desktop:
 
         self.dismiss_verification_alert()
         alert = self.verification_window = self.tk.Toplevel(self.window)
-        alert.title("Dreamstime needs verification")
+        alert.title("Dreamstime Upload History needs attention")
         alert.attributes("-topmost", True)
         alert.resizable(False, False)
         alert.protocol("WM_DELETE_WINDOW", self.dismiss_verification_alert)
         panel = ttk.Frame(alert, padding=16)
         panel.pack(fill="both", expand=True)
-        ttk.Label(panel, text="Complete Press & Hold in the Dreamstime Edge tab.\n"
-                              "The upload will resume when Upload History appears. This run waits up to 15 minutes.",
+        ttk.Label(panel, text="Open Uploads history in the Dreamstime Edge tab. Complete Press & Hold if prompted.\n"
+                              "The upload resumes when Original Filename and Status are visible. This run waits up to 15 minutes.",
                   wraplength=420).pack(anchor="w")
         ttk.Button(panel, text="Dismiss", command=self.dismiss_verification_alert).pack(anchor="e", pady=(12, 0))
         try:

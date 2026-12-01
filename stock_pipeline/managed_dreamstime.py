@@ -19,7 +19,7 @@ VERIFICATION_TIMEOUT_SECONDS = 15 * 60
 
 
 class DreamstimeVerificationRequired(RuntimeError):
-    """The contributor must complete verification in Edge."""
+    """The Dreamstime history table needs user attention in Edge."""
 
 
 class DreamstimeTitleRejected(RuntimeError):
@@ -70,12 +70,15 @@ def _save_state(root: Path, state: dict) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def read_history(root: Path, cdp: str, refresh: bool = False, *, verification_wait: bool = False) -> dict[str, str]:
+def read_history(root: Path, cdp: str, refresh: bool = False, *, verification_wait: bool = False,
+                 table_only: bool = False) -> dict[str, str]:
     command = ["node", str(root / "tools" / "dreamstime_upload_history.mjs"), cdp]
     if refresh:
         command.append("--refresh")
     if verification_wait:
         command.append("--verification-wait")
+    if table_only:
+        command.append("--table-only")
     for attempt in range(2):
         result = subprocess.run(
             command,
@@ -91,16 +94,19 @@ def read_history(root: Path, cdp: str, refresh: bool = False, *, verification_wa
             raise RuntimeError(error or "Could not read Dreamstime Upload History.")
 
 
-def _read_history_with_verification(root, cdp, refresh, should_stop, progress):
+def _read_history_with_verification(root, cdp, refresh, should_stop, progress, *, table_only=False):
+    options = {"table_only": True} if table_only else {}
+    if should_stop():
+        raise InterruptedError("Dreamstime upload stopped")
     try:
-        return read_history(root, cdp, refresh), 0
-    except DreamstimeVerificationRequired:
+        return read_history(root, cdp, refresh, **options), 0
+    except DreamstimeVerificationRequired as exc:
         start = time.monotonic()
         deadline = start + VERIFICATION_TIMEOUT_SECONDS
-        progress("dreamstime_verification", "Complete Press & Hold in Edge. Waiting up to 15 minutes for Uploads history.")
+        progress("dreamstime_verification", f"{exc} Waiting up to 15 minutes for Uploads history.")
         while not should_stop() and time.monotonic() < deadline:
             try:
-                history = read_history(root, cdp, verification_wait=True)
+                history = read_history(root, cdp, verification_wait=True, **options)
             except DreamstimeVerificationRequired:
                 for _ in range(3):
                     if should_stop() or time.monotonic() >= deadline:
@@ -113,7 +119,7 @@ def _read_history_with_verification(root, cdp, refresh, should_stop, progress):
                 return history, time.monotonic() - start
         if should_stop():
             raise InterruptedError("Dreamstime upload stopped") from None
-        raise TimeoutError("Dreamstime verification timed out after 15 minutes. Complete it in Edge, then click Retry Failed.") from None
+        raise TimeoutError("Dreamstime Upload History was unavailable after 15 minutes. Open it in Edge, then click Retry Failed.") from None
 
 
 def _check_history(root, cdp, filenames, expected, should_stop, progress, stage):
@@ -151,7 +157,7 @@ def _check_history(root, cdp, filenames, expected, should_stop, progress, stage)
     raise InterruptedError("Dreamstime upload stopped")
 
 
-def _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log):
+def _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log, require_history_table):
     retry_names = state.setdefault("jpeg_retry_names", {})
     jpeg_names = {}
     unsent = []
@@ -176,6 +182,7 @@ def _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, pro
             export_jpeg(Path(assets[aid]["image_path"]), jpeg)
         unsent.append((aid, jpeg))
     if unsent:
+        require_history_table()
         with dreamstime_ftp(root) as ftp:
             queued = {entry.rsplit("/", 1)[-1].casefold() for entry in ftp.nlst()}
             for index, (aid, jpeg) in enumerate(unsent, 1):
@@ -203,6 +210,11 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
         raise InterruptedError("Dreamstime upload stopped")
     history, _ = _read_history_with_verification(root, cdp, False, should_stop, progress)
 
+    def require_history_table():
+        _read_history_with_verification(root, cdp, False, should_stop, progress, table_only=True)
+        if should_stop():
+            raise InterruptedError("Dreamstime upload stopped")
+
     # Reconcile prior CSVs first. Sending them again on an uncertain response
     # could overwrite a draft that Dreamstime already populated.
     for filename, batch in state["batches"].items():
@@ -222,7 +234,8 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
         return
     run_dir.mkdir(parents=True, exist_ok=True)
     while not should_stop():
-        jpeg_names = _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log)
+        jpeg_names = _send_jpegs(root, run_dir, assets, pending, state, history, should_stop, progress, log,
+                                 require_history_table)
         try:
             _check_history(root, cdp, set(jpeg_names.values()), "processed with image id",
                            should_stop, progress, "dreamstime_history")
@@ -242,9 +255,8 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
         writer = csv.DictWriter(output, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    require_history_table()
     progress("dreamstime_csv", file.name)
-    if should_stop():
-        raise InterruptedError("Dreamstime upload stopped")
     with dreamstime_ftp(root) as ftp, file.open("rb") as data:
         state["batches"][file.name] = {"assets": pending, "verified": False}
         _save_state(root, state)
