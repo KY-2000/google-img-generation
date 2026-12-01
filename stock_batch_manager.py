@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 from collections import deque
+from contextlib import ExitStack
 from dataclasses import astuple, replace
 from datetime import datetime
 from pathlib import Path
@@ -18,7 +19,7 @@ from uuid import UUID, uuid4
 
 from stock_pipeline.gflow_image import GFlowPacing
 from stock_pipeline.manager_runtime import (
-    cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
+    GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
     verify_reviewed_checkout,
 )
 from stock_pipeline.manager_baseline import TEST_QUEUE, snapshot_baseline
@@ -244,11 +245,35 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             return 0
         if cdp:
             cdp = validate_cdp(cdp)
-        with manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"):
+        with ExitStack() as production_lock:
             log("Checking clean main and fetching GitHub…", phase="Git sync", github="Checking")
             changes = {}
             commit_state = {}
-            sha, commit_time = git_sync(ROOT, incoming_changes=changes, commit_state=commit_state)
+            waiting_for_clean = False
+            while not stop.exists():
+                try:
+                    production_lock.enter_context(manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"))
+                    sha, commit_time = git_sync(ROOT, incoming_changes=changes, commit_state=commit_state)
+                except GitWorktreeDirty:
+                    production_lock.close()
+                    if not waiting_for_clean:
+                        log("Git worktree is dirty. Waiting for a clean worktree to check queues automatically.",
+                            phase="Waiting for clean Git worktree", github="Waiting", waiting_for_git=True)
+                        waiting_for_clean = True
+                except ManagerBusyError:
+                    if not waiting_for_clean:
+                        raise
+                else:
+                    break
+                for _ in range(5):
+                    if stop.exists():
+                        break
+                    time.sleep(1)
+            if stop.exists():
+                log("Queue check canceled.", phase="Queue check canceled", waiting_for_git=False)
+                return 0
+            if waiting_for_clean:
+                log("Git worktree is clean. Opening a fresh queue preview.", phase="Git sync", waiting_for_git=False)
             log(f"Git synced: {sha}", phase="Git sync", github="Connected", commit=sha, **commit_state)
             from stock_pipeline.manager_lanes import preview_for_platforms, run_lanes
             platform_options = {"upload_platform": upload_platform} if upload_platform != "adobe" else {}
@@ -1145,6 +1170,11 @@ class Desktop:
                 break
             if event.get("message"):
                 self.append(event["message"], event.get("time"))
+            if "waiting_for_git" in event:
+                if event["waiting_for_git"]:
+                    self.stop_button.configure(text="Cancel Queue Check")
+                else:
+                    self.refresh_start_button()
             lane = event.get("lane", "local" if self.local_run or self.generation_route.get() == "Local" else "cloud")
             panel = self.progress_panels.get(lane)
             if event.get("asset_progress") and panel:
@@ -1233,6 +1263,7 @@ class Desktop:
                 self.dismiss_preview()
                 self.dismiss_verification_alert()
                 self.active = False
+                self.refresh_start_button()
                 self.refresh_generation_entries()
                 self.push_button.state(["!disabled"])
                 self.start_button.state(["!disabled"])

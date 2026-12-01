@@ -250,6 +250,8 @@ snapshot on another installation, use `stock_batch_manager.py --snapshot-baselin
 with the project's Python. The command refuses to overwrite an existing snapshot.
 
 In live mode, **Check Queues** syncs Git and opens a read-only preview.
+If the worktree is dirty, the worker checks again every five seconds and opens
+a fresh preview when Git is clean. Use **Cancel Queue Check** to stop waiting.
 It reports new and updated JSONs pulled in that sync, pending queues, themes,
 the total images in each queue, and how many are estimated to need generation.
 All queues start unchecked. Click the Cloud or Local status checkbox to choose

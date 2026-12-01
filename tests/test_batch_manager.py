@@ -1061,6 +1061,50 @@ class ManagerTests(unittest.TestCase):
                 finally:
                     write_pipe.close()
 
+    def test_queue_check_waits_for_clean_worktree_then_opens_a_fresh_preview(self):
+        self.write("a.json", self.production("Coffee"))
+        run_dir = new_run_dir(self.root)
+        output = io.StringIO()
+        locked = stock_batch_manager.manager_lock
+
+        def wait(_seconds):
+            with locked(self.root / "output/stock_manager/manager.lock"):
+                pass
+
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager, "git_sync", side_effect=[
+                stock_batch_manager.GitWorktreeDirty("dirty"), (COMMIT, TIME),
+            ]) as sync,
+            patch.object(stock_batch_manager.time, "sleep", side_effect=wait) as sleep,
+            patch.object(stock_batch_manager.sys, "stdin", io.StringIO()),
+            patch("sys.stdout", output),
+            patch("stock_pipeline.manager_lanes.run_lanes") as production,
+        ):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 0)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual([event["waiting_for_git"] for event in events if "waiting_for_git" in event], [True, False])
+        previews = [event["preview"] for event in events if "preview" in event]
+        self.assertEqual(len(previews), 1)
+        self.assertEqual(previews[0]["queues"][0]["source_file"], "queues/incoming/a.json")
+        self.assertEqual((sync.call_count, sleep.call_count), (2, 5))
+        production.assert_not_called()
+
+    def test_queue_check_can_be_canceled_while_worktree_is_dirty(self):
+        run_dir = new_run_dir(self.root)
+        output = io.StringIO()
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager, "git_sync", side_effect=stock_batch_manager.GitWorktreeDirty("dirty")) as sync,
+            patch.object(stock_batch_manager.time, "sleep", side_effect=lambda _: (run_dir / "stop.request").touch()),
+            patch("sys.stdout", output),
+        ):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 0)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertFalse(any("preview" in event for event in events))
+        self.assertEqual(events[-1]["phase"], "Queue check canceled")
+        sync.assert_called_once()
+
     def test_both_preview_confirms_exact_queues_per_lane(self):
         from stock_pipeline.manager_lanes import run_lanes
 

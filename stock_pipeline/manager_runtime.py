@@ -133,6 +133,14 @@ def _name_status(output: str) -> list[tuple[str, str]]:
     return list(zip(fields[::2], fields[1::2], strict=True))
 
 
+class GitWorktreeDirty(RuntimeError):
+    """Local edits prevent queue synchronization."""
+
+
+class ManagerBusyError(RuntimeError):
+    """Another process holds the Batch Manager lock."""
+
+
 def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = None,
              commit_state: dict | None = None) -> tuple[str, str]:
     def git(*args):
@@ -145,7 +153,7 @@ def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = 
     if Path(git("rev-parse", "--show-toplevel")).resolve() != root.resolve():
         raise RuntimeError("Open the google-img-generation repository root")
     if git("status", "--porcelain", "--untracked-files=normal"):
-        raise RuntimeError("Git worktree is dirty. Commit or move local changes/untracked files before Start; nothing was reset")
+        raise GitWorktreeDirty("Git worktree is dirty. Commit or move local changes/untracked files before Start; nothing was reset")
     if git("branch", "--show-current") != "main":
         raise RuntimeError("Switch to the local main branch before Start")
     remote = git("remote", "get-url", "origin")
@@ -154,8 +162,10 @@ def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = 
     previous = git("rev-parse", "HEAD") if incoming_changes is not None else None
     git("fetch", "--no-tags", "origin", "refs/heads/main:refs/remotes/origin/main")
     upstream = git("rev-parse", "origin/main")
-    if git("status", "--porcelain", "--untracked-files=normal") or git("branch", "--show-current") != "main":
-        raise RuntimeError("Git worktree or branch changed during fetch; start again")
+    if git("status", "--porcelain", "--untracked-files=normal"):
+        raise GitWorktreeDirty("Git worktree is dirty. Local changes appeared during fetch.")
+    if git("branch", "--show-current") != "main":
+        raise RuntimeError("Git branch changed during fetch; start again")
     fast_forward = _manager_git(root, run, "merge", "--ff-only", "--no-overwrite-ignore", upstream)
     if fast_forward.returncode:
         local = git("rev-parse", "HEAD")
@@ -308,5 +318,5 @@ def manager_lock(path: Path):
                 import fcntl
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
-            raise RuntimeError("Another Batch Manager is running") from exc
+            raise ManagerBusyError("Another Batch Manager is running") from exc
         yield
