@@ -1,0 +1,1897 @@
+{
+  "run_id": "TF_category_crawler_20261201_r045746",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-01T05:04:26+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://extension.psu.edu/rain-barrels-information-and-guide",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+      "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+      "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+      "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://www.usgs.gov/faqs/what-a-topographic-map",
+      "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+      "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+      "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649",
+      "https://www.sony.com.my/electronics/support/articles/00276311",
+      "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+      "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+      "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": true,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": true,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": true,
+        "research_date": "2026-12-01"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-01"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "雨水收集、庭院雨水花园示意",
+        "rotation": "重访。上次是岩岸潮池，本轮转入屋檐雨水收集和庭院流路。",
+        "demand": "宾州州立大学的住户指南明确提出将溢流导入花园；马里兰大学与密歇根大学有实际图解。住户外联资料和课堂示意均有可核验的先例。",
+        "sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "refs": [
+          "N01",
+          "N02"
+        ],
+        "features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "supply": "Adobe 站内插画供给未知。公开索引见雨水花园视频，机构图只用于用途和构图比较。"
+      },
+      {
+        "category": "Backgrounds",
+        "cn": "背景",
+        "base": "等高线纹样与地形留白背景",
+        "rotation": "重访。上次研究纸纹和演示，本轮按上次建议检验地图元素移入简报的原创空间。",
+        "demand": "Adobe 征集可复用背景；USGS 教材确认地形等高线用于读图、测量与教育。等高线空白背景的具体购买任务仍缺直接依据。",
+        "sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "refs": [
+          "B01",
+          "B02"
+        ],
+        "features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "supply": "Adobe 站内插画供给未知。索引命中动画和模板，外站两幅矢量预览用于近似构图检查，均不可作为 Adobe 插画的供给统计。"
+      },
+      {
+        "category": "Plants and Flowers",
+        "cn": "植物与花卉",
+        "base": "花期维护、残花修剪与植株图解",
+        "rotation": "重访。此前研究香草盆栽和花卉装饰，本轮聚焦苗圃售后的养护动作。",
+        "demand": "RHS 学校园艺计划提供残花修剪课程，Clemson 的百日草养护资料讲解叶节点位置及剪除残花，独立园艺访谈进一步给出百日草剪残花的节点位置。支持苗圃照料和园艺训练场景。",
+        "sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "refs": [
+          "P01",
+          "P02"
+        ],
+        "features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "supply": "Adobe 站内插画供给未知。实看照片和教程图，无法用作图库竞争强弱的代理。"
+      },
+      {
+        "category": "Technology",
+        "cn": "技术",
+        "base": "耳机充电仓、放置与触点状态说明",
+        "rotation": "重访。旧研究处理跨设备文件同步和 AI 文档复核，本轮处理物理充电状态。",
+        "demand": "Sony 明确提示检查入仓方向和触点，Samsung 指南按仓位和指示区排查。跨品牌使用场景可确认，但充电灯的位置及含义因型号而异。",
+        "sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "refs": [
+          "T01",
+          "T02"
+        ],
+        "features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "supply": "Adobe 站内插画供给未知。搜到成对样机、耳机悬浮及使用视频；手册画面用来比对结构和说明功能。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Nature",
+        "query": "rainwater illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=rainwater+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-01T04:57:54+08:00",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "HTTP 403，返回验证页，停止直接访问",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN",
+        "failure": "页面提示需启用 JavaScript 并加载验证码服务；未继续访问受阻的 Adobe 搜索。"
+      },
+      {
+        "category": "Nature",
+        "query": "rain garden diagram",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=rain+garden+diagram&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Backgrounds",
+        "query": "topographic background",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=topographic+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Backgrounds",
+        "query": "topographic map background for presentation",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=topographic+map+background+for+presentation&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "flower illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=flower+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "deadheading flowers illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=deadheading+flowers+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Technology",
+        "query": "charging illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=charging+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Technology",
+        "query": "battery charging status illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=battery+charging+status+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      }
+    ],
+    "external_visual_evidence": [
+      {
+        "reference_id": "N01",
+        "category": "Nature",
+        "title": "马里兰大学雨水收集手册，第 2 页",
+        "detail_url": "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+        "preview_url": "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+        "related_planned_queries": [
+          "rainwater illustration",
+          "rain garden diagram"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "上排为三处雨水桶现场照片。下排并放单桶及互连双桶图，突出墙面和外接软管并配文字标注，水位不可见，种植入口未完整画出。"
+      },
+      {
+        "reference_id": "N02",
+        "category": "Nature",
+        "title": "密歇根大学城市雨水收集说明，第 2 页",
+        "detail_url": "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+        "preview_url": "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+        "related_planned_queries": [
+          "rainwater illustration",
+          "rain garden diagram"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "宽幅剖开社区房屋和花坛，中部两桶以彩色软管连接多个庭院用途。可用于系统总览；单一满桶侧出口的水位机制未突出。"
+      },
+      {
+        "reference_id": "B01",
+        "category": "Backgrounds",
+        "title": "Shutterstock 2488957009",
+        "detail_url": "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+        "preview_url": "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-260nw-2488957009.jpg",
+        "related_planned_queries": [
+          "topographic background",
+          "topographic map background for presentation"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "浅灰长曲线等距铺满横幅，部分线稍粗，多处分叉形状为近接轮廓。少量大字可见，未保留独立的图表区。"
+      },
+      {
+        "reference_id": "B02",
+        "category": "Backgrounds",
+        "title": "Shutterstock 2481637449",
+        "detail_url": "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449",
+        "preview_url": "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-260nw-2481637449.jpg",
+        "related_planned_queries": [
+          "topographic background",
+          "topographic map background for presentation"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "黑灰密集闭合曲线布满全图，多重高低岛集中在数个区域，底色浅。纹样识别强，密线会干扰图例小字。"
+      },
+      {
+        "reference_id": "B03",
+        "category": "Backgrounds",
+        "title": "USGS 读图课材料，第 1 页",
+        "detail_url": "https://pubs.usgs.gov/gip/70039472/lesson-4.pdf#page=1",
+        "preview_url": "https://pubs.usgs.gov/gip/70039472/lesson-4.pdf#page=1",
+        "related_planned_queries": [
+          "topographic background",
+          "topographic map background for presentation"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "UNKNOWN",
+        "preview_state": "已尝试但预览失败",
+        "visual_observation": "本地无法打开预览，公开索引仅提供课例文字；HTTP 403。"
+      },
+      {
+        "reference_id": "P01",
+        "category": "Plants and Flowers",
+        "title": "RHS Schools 的 Deadheading 照片",
+        "detail_url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+        "preview_url": "https://assets.rhs.org.uk/05836e9f-2692-012f-b4fe-e3f22d127fa9/ef408d4b-14f3-4552-941c-a396f7c3e330/deadheading_flowers.jpg?auto=format&fit=crop&fm=jpg&h=217&w=325",
+        "related_planned_queries": [
+          "flower illustration",
+          "deadheading flowers illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "虚化花丛中，一只手捏住柱状残花，另一手剪茎，能看见工作姿态。叶节点、剪后切面和排文字区域均不突出。"
+      },
+      {
+        "reference_id": "P02",
+        "category": "Plants and Flowers",
+        "title": "OutdoorPlantCare 残花修整照片",
+        "detail_url": "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/",
+        "preview_url": "https://www.outdoorplantcare.com/images/hero-how-to-deadhead-flowers-v2.webp",
+        "related_planned_queries": [
+          "flower illustration",
+          "deadheading flowers illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "横向彩色近景，剪刀和手围住百日草花茎，背景多色盛花；枯褐头部很明显，但刀刃与下方叶对隔得较远，不能据画面确认剪节点。"
+      },
+      {
+        "reference_id": "T01",
+        "category": "Technology",
+        "title": "消费电子耳机说明书，第 3 页",
+        "detail_url": "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+        "preview_url": "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+        "related_planned_queries": [
+          "charging illustration",
+          "battery charging status illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "上部是两耳机与开盖盒的线稿和放入动作；其下列两种充电方式，整页黑白说明。可以辨认仓位，触点位置没有剖开。"
+      },
+      {
+        "reference_id": "T02",
+        "category": "Technology",
+        "title": "消费电子耳机 LED 说明页，第 20 页",
+        "detail_url": "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20",
+        "preview_url": "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20",
+        "related_planned_queries": [
+          "charging illustration",
+          "battery charging status illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "中央开盒并排两颗耳机，另一只耳机放大图在上方；左右图例说明灯和配对状态。适合品牌状态说明，未直观展示触针接触。"
+      }
+    ],
+    "adobe_index_metadata": [
+      {
+        "category": "Nature",
+        "related_planned_query": "rain garden diagram",
+        "index_query": "rainwater illustration Adobe Stock rain garden diagram stock illustration rainwater runoff rain barrel rain garden",
+        "asset_id": "2085950445",
+        "title": "Rain Garden Stormwater Management Illustration with Runoff Filtration and Urban Drainage",
+        "detail_url": "https://stock.adobe.com/video/rain-garden-stormwater-management-illustration-with-runoff-filtration-and-urban-drainage/2085950445",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Backgrounds",
+        "related_planned_query": "topographic background",
+        "index_query": "topographic background Adobe Stock topographic map background for presentation contour lines stock illustration",
+        "asset_id": "2015416305",
+        "title": "Topographic map illustration depicts various contour lines on black background",
+        "detail_url": "https://stock.adobe.com/video/topographic-map-illustration-depicts-various-contour-lines-on-black-background/2015416305",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Backgrounds",
+        "related_planned_query": "topographic map background for presentation",
+        "index_query": "topographic background Adobe Stock topographic map background for presentation contour lines stock illustration",
+        "asset_id": "730349313",
+        "title": "Topographic Background",
+        "detail_url": "https://stock.adobe.com/ca/templates/topographic-background/730349313",
+        "preview_url": "UNKNOWN",
+        "media_type": "模板",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Backgrounds",
+        "related_planned_query": "topographic map background for presentation",
+        "index_query": "site:stock.adobe.com/images topographic contour lines background presentation topographic map background",
+        "asset_id": "1638152459",
+        "title": "abstract animation of topographic map contour lines on a clean white background. Ideal for presentations, motion graphics and design projects. Abstract background animation.",
+        "detail_url": "https://stock.adobe.com/video/abstract-animation-of-topographic-map-contour-lines-on-a-clean-white-background-ideal-for-presentations-motion-graphics-and-design-projects-abstract-background-animation/1638152459",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Technology",
+        "related_planned_query": "charging illustration",
+        "index_query": "site:stock.adobe.com/images wireless earbuds charging case illustration in ear headphones stock",
+        "asset_id": "1785188119",
+        "title": "Wireless Earbud Pair Within Open Charging Case Mockup",
+        "detail_url": "https://stock.adobe.com/templates/wireless-earbud-pair-within-open-charging-case-mockup/1785188119",
+        "preview_url": "UNKNOWN",
+        "media_type": "模板",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Technology",
+        "related_planned_query": "charging illustration",
+        "index_query": "site:stock.adobe.com/images wireless earbuds charging case illustration in ear headphones stock",
+        "asset_id": "2025955916",
+        "title": "Modern blue wireless earbuds floating above their charging case on a dark surface area",
+        "detail_url": "https://stock.adobe.com/video/modern-blue-wireless-earbuds-floating-above-their-charging-case-on-a-dark-surface-area/2025955916",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Technology",
+        "related_planned_query": "battery charging status illustration",
+        "index_query": "site:stock.adobe.com/images wireless earbuds charging case illustration in ear headphones stock",
+        "asset_id": "2200226859",
+        "title": "White wireless earbuds charge in an open case connected to a black power bank. Concept of portable energy, modern technology, electronic gadget accessories, and low battery.",
+        "detail_url": "https://stock.adobe.com/video/white-wireless-earbuds-charge-in-an-open-case-connected-to-a-black-power-bank-concept-of-portable-energy-modern-technology-electronic-gadget-accessories-and-low-battery/2200226859",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-01",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      }
+    ],
+    "sampling_rule": "原计划每词取首页前十卡，视觉优先前两位。遇 Adobe 搜索验证后停访，站内没有卡位。替代方案先看每类 1 至 2 张可追溯的机构图解、照片、PDF 页或商业预览；若该构图影响入选或排除，则补看一例。Adobe 映射和外部视觉分开计数。",
+    "statistics": {
+      "adobe_raw_cards": 0,
+      "adobe_unique_assets": 0,
+      "adobe_preview_attempted": 0,
+      "adobe_preview_completed": 0,
+      "adobe_preview_failed_or_unclear": 0,
+      "adobe_preview_not_attempted": 0,
+      "adobe_visual_coverage": "不可计算",
+      "adobe_index_metadata_count": 7,
+      "external_preview_attempted": 9,
+      "external_preview_completed": 8,
+      "external_preview_failed_or_unclear": 1,
+      "per_category": {
+        "Nature": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        },
+        "Backgrounds": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 3,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 1
+        },
+        "Plants and Flowers": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        },
+        "Technology": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        }
+      }
+    },
+    "history": {
+      "verified_main": "66a0fece39937cd21624bde7eb337e6274a6c89f",
+      "incoming_files": 35,
+      "incoming_assets": 345,
+      "production_files": 4,
+      "production_assets": 20,
+      "example_excluded": true,
+      "page_exclusion_rows": 48,
+      "confirmed_rejections": 11,
+      "history_gap": "未同步本地稿件、非公开投稿和审核后台记录无法核对。"
+    },
+    "limitations": "8 组规划为四组宽词与四组用途词。直接访问 1 组触发验证，其余 7 组停止直访；已用公开索引按主体和用途补查各类。索引保留的 7 条为视频或模板元数据，无法推断 Adobe 插画竞争。9 个外部视觉参考中有一份 USGS 课例的直链预览 403，保留为失败。JPG 与 PDF 页只用于构图、可用版式和近似冲突，无法核实原图细节、无缝拼接、真透明、图库市场规模或销量。本轮因站内图像证据缺口，将候选缩到 24 项。",
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "theme": "Rain Barrel Overflow Reaching a Stone Inlet",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "雨洪外联编辑和园艺推广教师",
+        "design_reuse_cases": [
+          "住户雨水桶指南页眉",
+          "雨水花园课程板"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "用局部桶剖面显示水位到达侧出口，把出桶软管和落石入口连为一个近景",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "topic_score": 93,
+        "decision": "APPROVED",
+        "decision_reason": "旧 Rock Shelf Tide Pool Cutaway 是自然岩唇留水；马里兰大学图显示桶旁多个出管但没有可见水位落点，本案用水位、唯一流路与石入口解释一次溢流",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Nature",
+        "theme": "Rain Garden Inlet Stone Spreader Detail",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "市政外联和园艺中心编辑",
+        "design_reuse_cases": [
+          "住户雨水花园说明",
+          "庭院设计课程"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "切到软管出水撞击扁平石铺的时刻并保留文字区",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C01 共用石入口；需补确认单独入口图的买家任务以及细节视觉供给"
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Nature",
+        "theme": "Curb Cut Opening Into a Rain Garden",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "社区景观项目编辑、道路维护沟通团队",
+        "design_reuse_cases": [
+          "街区项目告示",
+          "城市雨洪外联页"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "用单一低视角展示地面水流穿过路缘开口再散到种植区",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "公共路缘工程条件因地变化，需核实适用范围，也需区别旧 Continuous Step Free Path from Drop Off to a Venue Plaza",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Nature",
+        "theme": "Two Paths From a Full Rain Barrel",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "园艺讲师和节水项目编辑",
+        "design_reuse_cases": [
+          "节水课题对照",
+          "业主决策说明"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "用双出口小场景对照储存利用和满桶溢流",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C01 的桶高度和流路主视觉接近；并排双路径需证实有补充教学价值"
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Nature",
+        "theme": "Full Property Roof to Rain Garden Schematic",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "社区科普作者、景观简报编辑",
+        "design_reuse_cases": [
+          "社区雨洪宣导",
+          "课堂封面"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "在整栋房屋旁绘地下管和种植区",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 4,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "topic_score": 74,
+        "decision": "EXCLUDED",
+        "decision_reason": "与密歇根大学雨水收集外联图和 EPA 综合图均近似；重画配色不足"
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Nature",
+        "theme": "Wildflower Ring Around a Quiet Tide Pool",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "自然史图文编辑与旅游营销",
+        "design_reuse_cases": [
+          "公园页眉",
+          "生态宣传海报"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "把岸边季节植物移到潮池后方",
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 13,
+          "差异化": 3,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 67,
+        "decision": "EXCLUDED",
+        "decision_reason": "命中 SC-002 的野花、海岸潮池与风光版式，也接近历史潮池剖面主题",
+        "rejection_registry_url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Backgrounds",
+        "theme": "Cut Paper Ridge Transition for a Planning Slide",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "规划报告编辑与户外课程设计师",
+        "design_reuse_cases": [
+          "地形章节页",
+          "登山课程封面"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "把一组等高线变成三层可读的纸坡切口，台阶以斜坡过渡",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 80,
+        "decision": "WATCHLIST",
+        "decision_reason": "图层无法验证真实坡度，需核对专用章页用途和历史纸折、石灰浮雕的构图重叠"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Backgrounds",
+        "theme": "Pass Between Two Ridges with a Chart Field",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "户外简报设计师、地理教材编辑",
+        "design_reuse_cases": [
+          "路线说明章节页",
+          "散点图托底"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "用一个明显凹鞍把等高线密集区推到两侧并留图表位",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "有旧 River Valley Contour Lines with Open Legend Area 的留白用途重叠；具体鞍部示意需要实际视觉对照",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json"
+        ]
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Backgrounds",
+        "theme": "Weather Station Relief and Open Coordinate Panel",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "气象传播设计师与地理课程编辑",
+        "design_reuse_cases": [
+          "测站简报封面",
+          "校园地图课图"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "用简化的高差台面和占位面解释测站位置",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "买家任务和构图可读性需小样验证，现有证据主要是等高线基础"
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Backgrounds",
+        "theme": "Seamless Double Ridge Contour Tile",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "户外文具设计师和包装美术",
+        "design_reuse_cases": [
+          "包装纸",
+          "露营册封套"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "重画双峰并联的高度岛，用四边接续形成平铺",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 13,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 76,
+        "decision": "WATCHLIST",
+        "decision_reason": "只见外站标题和低分辨预览，平铺连续性与历史近邻仍需实证"
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Backgrounds",
+        "theme": "River Valley Contours with a Blank Legend",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "地理教材和报刊地图编辑",
+        "design_reuse_cases": [
+          "地图课页眉",
+          "路线简章"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "略调线色和开阔标注区",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 70,
+        "decision": "EXCLUDED",
+        "decision_reason": "直接重叠历史 River Valley Contour Lines with Open Legend Area",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json"
+        ]
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Backgrounds",
+        "theme": "Dark Contour Line Overlay Set",
+        "base_topic": "等高线纹样与地形留白背景",
+        "target_buyer": "图层设计师和视频模板编辑",
+        "design_reuse_cases": [
+          "户外短片叠层",
+          "海报线稿层"
+        ],
+        "reference_ids": [
+          "B01",
+          "B02"
+        ],
+        "reference_urls": [
+          "https://www.shutterstock.com/image-vector/contour-background-topographic-map-pattern-abstract-2488957009",
+          "https://www.shutterstock.com/image-vector/abstract-topographic-contours-map-background-contour-2481637449"
+        ],
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.usgs.gov/faqs/what-a-topographic-map"
+        ],
+        "observed_useful_features": "低对比轮廓可承托少量文字；密集闭环可作为有层次的装饰。",
+        "observed_similarity_risk": "满版纹样和图例留白都有近邻，已有历史河谷等高线条目。",
+        "distinctiveness": "将等高纹样拆为独立叠加线群",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 6,
+          "构图可用性": 10,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "topic_score": 72,
+        "decision": "EXCLUDED",
+        "decision_reason": "需求依赖真透明；同类全幅线条在索引素材 Adobe 2015416305 的标题中出现",
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "2015416305",
+            "detail_url": "https://stock.adobe.com/video/topographic-map-illustration-depicts-various-contour-lines-on-black-background/2015416305",
+            "preview_state": "仅标题或元数据"
+          }
+        ]
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Plants and Flowers",
+        "theme": "Zinnia Leaf Node After Deadheading",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "苗圃保养编辑和社区园艺讲师",
+        "design_reuse_cases": [
+          "百日草养护卡",
+          "园艺课堂练习单"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "把剪后切面、留在枝上的叶对与旁放的残花同框，方便检查剪口位置",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "topic_score": 92,
+        "decision": "APPROVED",
+        "decision_reason": "OutdoorPlantCare 的参照强调剪刀动作及满株花景；本案突出剪后的切面与保留节点。历史 Spreading Mint in a Dedicated Pot 聚焦盆内地下茎，SC-001 是装饰性木兰枝",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ],
+        "rejection_registry_url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Plants and Flowers",
+        "theme": "Recognizing a Spent Zinnia Head",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "花卉零售编辑和园艺课程制作人",
+        "design_reuse_cases": [
+          "花后保养问答",
+          "社区花圃课程"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "把同株两个不同阶段的头部同尺度放在一起",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C13 都强调残花，阶段判断细节和配对样本待补"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Plants and Flowers",
+        "theme": "Pinching Back a Young Flowering Tip",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "苗圃说明编辑与课堂讲师",
+        "design_reuse_cases": [
+          "育苗照料步骤卡",
+          "剪切训练单"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "用未开花幼枝及保留侧芽画摘心状态",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 80,
+        "decision": "WATCHLIST",
+        "decision_reason": "摘心时机与残花修整不同；仍需补对应对象和近景市场样本"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Plants and Flowers",
+        "theme": "Calibrated Spent Flower Stem Disposal",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "园艺志愿者负责人、售后编辑",
+        "design_reuse_cases": [
+          "花坛清整培训图",
+          "服务维护 FAQ"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "让剪下的旧茎指向一个浅布篮并保留识别区",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 76,
+        "decision": "WATCHLIST",
+        "decision_reason": "尚缺该处置步骤的明确买家案例，容易落入一般园艺工具陈列"
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Plants and Flowers",
+        "theme": "Pink Branch on Archival Texture",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "婚庆文具编辑、花店设计师",
+        "design_reuse_cases": [
+          "活动邀请函",
+          "店铺横幅"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "单枝浅粉花在米色纸纹上改倾角",
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 69,
+        "decision": "EXCLUDED",
+        "decision_reason": "SC-001 与历史花卉邀请函均为单枝留白，倾角变化不足",
+        "rejection_registry_url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Plants and Flowers",
+        "theme": "Matched Flower Head Transparent Sticker Set",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "手账和园艺视频包装设计师",
+        "design_reuse_cases": [
+          "竖屏覆层",
+          "讲义植物贴片"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "把残花与新花绘为可独立叠加小图形",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 6,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 73,
+        "decision": "EXCLUDED",
+        "decision_reason": "当前队列为不透明栅格，单品小图形需要真实透明才能支持用途"
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Technology",
+        "theme": "Earbud Settling onto Two Charging Contacts",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "消费电子帮助中心编辑和维修课程设计师",
+        "design_reuse_cases": [
+          "充电排查帮助页",
+          "售后培训示意卡"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "用单一仓位的局部剖面，显示两处触点准确接触并与贴合面齐平，解释为什么没放稳可能不充电",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "topic_score": 90,
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 1785188119 是成对产品样机，2025955916 是悬浮产品视频；品牌手册主要展示整盒指示灯。本案采用一个原创仓位剖面和触点关系，无品牌外形",
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "1785188119",
+            "detail_url": "https://stock.adobe.com/templates/wireless-earbud-pair-within-open-charging-case-mockup/1785188119",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "2025955916",
+            "detail_url": "https://stock.adobe.com/video/modern-blue-wireless-earbuds-floating-above-their-charging-case-on-a-dark-surface-area/2025955916",
+            "preview_state": "仅标题或元数据"
+          }
+        ]
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Technology",
+        "theme": "Charging Pins Before a Dust Inspection",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "售后编辑和维修课程讲师",
+        "design_reuse_cases": [
+          "设备自检知识库",
+          "照料讲义"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "将一处可见异物放在触点接触区作为检查目标",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 79,
+        "decision": "WATCHLIST",
+        "decision_reason": "维护步骤存在型号差异，且近似 C19 触点剖面；需确定独立使用情景"
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Technology",
+        "theme": "Low Battery Light on a Generic Charging Case",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "产品说明编辑、零售售后团队",
+        "design_reuse_cases": [
+          "设备首用指南",
+          "维护单页"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "分别突出盒内指示和盒外指示的观察位置",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "topic_score": 78,
+        "decision": "WATCHLIST",
+        "decision_reason": "不同品牌灯位和状态含义不同，画法不可给出通用含义；同为单盒对象"
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Technology",
+        "theme": "Charging Cable Port Alignment for a Stand",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "桌面配件产品编辑和维修课制作人",
+        "design_reuse_cases": [
+          "配件接线引导图",
+          "员工设备培训"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "让浅槽限制插头对准充电座底部端口",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 80,
+        "decision": "WATCHLIST",
+        "decision_reason": "须补具体对准结构和可公开用途，避免仅是连接器陈列"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Technology",
+        "theme": "White Earbud Pair Floating Above a Case",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "电子产品包装和活动设计师",
+        "design_reuse_cases": [
+          "商品详情主图",
+          "促销开屏"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "改悬浮高度和底面颜色",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 72,
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 2025955916 以悬在盒上方的耳机陈列为题，配色和悬浮高度变化不足",
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "2025955916",
+            "detail_url": "https://stock.adobe.com/video/modern-blue-wireless-earbuds-floating-above-their-charging-case-on-a-dark-surface-area/2025955916",
+            "preview_state": "仅标题或元数据"
+          }
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Technology",
+        "theme": "Transparent Charging Status Glyphs",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "界面设计师和售后模板作者",
+        "design_reuse_cases": [
+          "软件通知图层",
+          "帮助页替换符号"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "把几种电量状态重新画成可置换小图",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 5,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "topic_score": 73,
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖透明或矢量交付，品牌状态含义也需型号说明"
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 3,
+      "WATCHLIST": 13,
+      "EXCLUDED": 8
+    },
+    "next_round": "优先考虑时尚、人工智能、幽默和食物，排查护理与设备日常使用、编辑复核后的工作、家庭办公笑点，以及年节菜单和取货提示的版式。将未解决的等高线背景差异化和 Adobe 供给采样保留到后续公开访问正常的轮次。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Rain Barrel Overflow Reaching a Stone Inlet",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "muted teal, clay grey, river stone grey, sage, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a wide opaque 4K editorial illustration for a homeowner runoff guide and a rain garden workshop slide. On the left show a close oblique view of a single muted teal rain barrel with a small sectional opening in the illustrated shell. Reveal a level water surface aligned with one upper side overflow port. Connect that port to a gently descending hose whose visible outlet releases a narrow stream onto flat stones at the edge of a planted depression. Keep the barrel and the stone inlet on the same believable ground plane, with the depression away from the cropped house wall. Give matte plastic, rounded river stones and damp soil different textures in restrained gouache and pencil. Use soft overcast light and keep the top right quarter plain ivory for explanatory type. Deliver one 16:9 picture with a coherent flow path and no lettering, dimensions, logos or arrows.",
+      "negative_prompt": "whole house street panorama, second barrel, dangling disconnected hose, uphill overflow, flood torrent, stagnant pond, tropical cliffs, impossible water level, arrow labels, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "雨水收集、庭院雨水花园示意",
+        "target_buyer": "雨洪外联编辑和园艺推广教师",
+        "design_reuse_cases": [
+          "住户雨水桶指南页眉",
+          "雨水花园课程板"
+        ],
+        "reference_ids": [
+          "N01",
+          "N02"
+        ],
+        "reference_urls": [
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2"
+        ],
+        "demand_context_sources": [
+          "https://extension.psu.edu/rain-barrels-information-and-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/rain-barrels",
+          "https://extension.umd.edu/sites/extension.umd.edu/files/2021-03/FC-MGPub%20Rainwater%20Harvesting%20Rainscaping.pdf#page=2",
+          "https://graham.umich.edu/media/files/UM-Dearborn-Smart-Rain-Barrel-flyer-ltr.pdf#page=2",
+          "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf"
+        ],
+        "observed_useful_features": "墙面、桶、出口的相对位置和用色组织帮助理解水如何从设施进入花园。",
+        "observed_similarity_risk": "外联图常为全屋与多桶示意；复刻房屋、箭头、管线及标注布局的风险高。",
+        "distinctiveness": "用局部桶剖面显示水位到达侧出口，把出桶软管和落石入口连为一个近景",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "decision_reason": "旧 Rock Shelf Tide Pool Cutaway 是自然岩唇留水；马里兰大学图显示桶旁多个出管但没有可见水位落点，本案用水位、唯一流路与石入口解释一次溢流",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ],
+        "demand_evidence": "宾州州立大学的住户指南明确提出将溢流导入花园；马里兰大学与密歇根大学有实际图解。住户外联资料和课堂示意均有可核验的先例。",
+        "similar_content_review": "旧 Rock Shelf Tide Pool Cutaway 是自然岩唇留水；马里兰大学图显示桶旁多个出管但没有可见水位落点，本案用水位、唯一流路与石入口解释一次溢流",
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 146,
+        "production_visual_checks_and_scoring": "面向住户与课程两项任务，买家效用24分。不同于放置综览，主动交代水位阈值、侧管和落石入口，差异化10分。试图时核对管内水与侧出口相接、外管水路向下且仅一条、石铺与远离墙的低洼种植区相接。",
+        "hard_gates": {
+          "明确买家任务": "通过",
+          "可追溯证据": "通过，以公开机构指南和已检查替代视觉为准",
+          "实质原创改动": "通过",
+          "适合4K交付": "通过，出图后按本项构图核验",
+          "明显品牌或知识产权风险": "未发现，原创通用主体及构图",
+          "已知相似性复核": "通过。对照已知排除、可访问队列和列明的公开近邻，Adobe 站内完整供给无法核对。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Zinnia Leaf Node After Deadheading",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sage, sap green, straw tan, muted rose, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a vertical opaque 4K botanical teaching plate for a zinnia care card and a community gardening worksheet. In the upper two thirds show one upright green zinnia stem still attached to its plant, with a clean slightly angled cut just above one recognizable pair of opposite healthy leaves. Include tiny intact axillary buds where the leaves meet the stem. Next to it show the removed flower head with a short length of its own matching stalk, lying at a different angle on the illustrated surface. Give the spent head curled papery petals and a dry seedlike center so the contrast with healthy leaves reads clearly. Keep the cut end and leaf junction distinct under calm diffuse light, using fine pencil and muted gouache on warm cream. Leave the bottom third entirely quiet for instructions. Deliver a single textless 9:16 teaching plate with generous margins.",
+      "negative_prompt": "hand, shears, dense flower bed, pink magnolia branch, decorative bouquet, live bloom on cut tip, missing leaf pair, extra stem joints, floating disconnected buds, handwriting, logo, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C13",
+        "category": "Plants and Flowers",
+        "base_topic": "花期维护、残花修剪与植株图解",
+        "target_buyer": "苗圃保养编辑和社区园艺讲师",
+        "design_reuse_cases": [
+          "百日草养护卡",
+          "园艺课堂练习单"
+        ],
+        "reference_ids": [
+          "P01",
+          "P02"
+        ],
+        "reference_urls": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://www.outdoorplantcare.com/care/how-to-deadhead-flowers/"
+        ],
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-skills/picking-and-deadheading-flowers",
+          "https://hgic.clemson.edu/factsheet/how-to-grow-zinnias-the-best-varieties-care-tips/",
+          "https://www.marthastewart.com/how-to-deadhead-zinnias-11748649"
+        ],
+        "observed_useful_features": "残花干枯形态、叶对及花茎状态是可用于判断剪口的真实视觉线索。",
+        "observed_similarity_risk": "手持剪刀与盛花背景是本轮近邻，同一剪切动作的换色或重画价值有限。",
+        "distinctiveness": "把剪后切面、留在枝上的叶对与旁放的残花同框，方便检查剪口位置",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 5
+        },
+        "decision_reason": "OutdoorPlantCare 的参照强调剪刀动作及满株花景；本案突出剪后的切面与保留节点。历史 Spreading Mint in a Dedicated Pot 聚焦盆内地下茎，SC-001 是装饰性木兰枝",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ],
+        "rejection_registry_url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+        "demand_evidence": "RHS 学校园艺计划提供残花修剪课程，Clemson 的百日草养护资料讲解叶节点位置及剪除残花，独立园艺访谈进一步给出百日草剪残花的节点位置。支持苗圃照料和园艺训练场景。",
+        "similar_content_review": "OutdoorPlantCare 的参照强调剪刀动作及满株花景；本案突出剪后的切面与保留节点。历史 Spreading Mint in a Dedicated Pot 聚焦盆内地下茎，SC-001 是装饰性木兰枝",
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r111035.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 143,
+        "production_visual_checks_and_scoring": "用剪后对照直接服务养护和教学，买家效用24分。画面核对要求剪口在健康叶对上方、残花带同径花梗、腋芽仍贴近叶基，避免把剪切只贴着花头或把叶对一起剪掉。",
+        "hard_gates": {
+          "明确买家任务": "通过",
+          "可追溯证据": "通过，以公开机构指南和已检查替代视觉为准",
+          "实质原创改动": "通过",
+          "适合4K交付": "通过，出图后按本项构图核验",
+          "明显品牌或知识产权风险": "未发现，原创通用主体及构图",
+          "已知相似性复核": "通过。对照已知排除、可访问队列和列明的公开近邻，Adobe 站内完整供给无法核对。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Earbud Settling onto Two Charging Contacts",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "matte slate blue, warm grey, brushed brass, soft ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one wide opaque 4K technical illustration for a consumer electronics help article and a repair training slide. Use a single invented stemless earbud with a softly faceted oval shell and a plain cradle well, neither resembling a recognizable retail product. Show only one seated earbud and one cropped portion of the cradle, in a clean oblique cutaway. The thin sectional notch through the front rim should reveal two small spring contacts meeting two flat pads on the underside of the earbud. Keep the contacts visibly aligned and the earbud body seated flush in the well. Use muted blue polymer, warm grey section faces, and tiny brass highlights in a restrained editorial rendering with soft broad light. Leave the right third empty for model specific troubleshooting copy. Deliver one opaque 16:9 image without colored status lights, lettering, logos or decorative signal graphics.",
+      "negative_prompt": "recognizable branded case, white stemmed earbud, pair of earbuds, floating product display, extra pins, disconnected pads, flashing light, battery icon, power bank, interface replica, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C19",
+        "category": "Technology",
+        "base_topic": "耳机充电仓、放置与触点状态说明",
+        "target_buyer": "消费电子帮助中心编辑和维修课程设计师",
+        "design_reuse_cases": [
+          "充电排查帮助页",
+          "售后培训示意卡"
+        ],
+        "reference_ids": [
+          "T01",
+          "T02"
+        ],
+        "reference_urls": [
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/articles/00276311",
+          "https://www.samsung.com/my/support/mobile-devices/galaxy-buds-charging-tips-and-precautions/",
+          "https://www.bhphotovideo.com/lit_files/1241312.pdf#page=3",
+          "https://www.bhphotovideo.com/lit_files/855695.pdf#page=20"
+        ],
+        "observed_useful_features": "开盖轮廓能让读者识别仓位，局部视图和视觉对齐有利于帮助页阅读。",
+        "observed_similarity_risk": "整盒双耳、悬空展示和颜色状态图都有近邻，避免使用厂商外形、灯色和识别标记。",
+        "distinctiveness": "用单一仓位的局部剖面，显示两处触点准确接触并与贴合面齐平，解释为什么没放稳可能不充电",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "Adobe 1785188119 是成对产品样机，2025955916 是悬浮产品视频；品牌手册主要展示整盒指示灯。本案采用一个原创仓位剖面和触点关系，无品牌外形",
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "1785188119",
+            "detail_url": "https://stock.adobe.com/templates/wireless-earbud-pair-within-open-charging-case-mockup/1785188119",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "2025955916",
+            "detail_url": "https://stock.adobe.com/video/modern-blue-wireless-earbuds-floating-above-their-charging-case-on-a-dark-surface-area/2025955916",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "demand_evidence": "Sony 明确提示检查入仓方向和触点，Samsung 指南按仓位和指示区排查。跨品牌使用场景可确认，但充电灯的位置及含义因型号而异。",
+        "similar_content_review": "Adobe 1785188119 是成对产品样机，2025955916 是悬浮产品视频；品牌手册主要展示整盒指示灯。本案采用一个原创仓位剖面和触点关系，无品牌外形",
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 140,
+        "production_visual_checks_and_scoring": "品牌帮助页支持正确放置的共通任务，需求18分；触点物理连贯及假想外形要求较高，4K 可行性8分。核图时只保留一个仓位，检查两个弹簧触针与两个金属垫相接、不重叠，并保留配对说明区。",
+        "hard_gates": {
+          "明确买家任务": "通过",
+          "可追溯证据": "通过，以公开机构指南和已检查替代视觉为准",
+          "实质原创改动": "通过",
+          "适合4K交付": "通过，出图后按本项构图核验",
+          "明显品牌或知识产权风险": "未发现，原创通用主体及构图",
+          "已知相似性复核": "通过。对照已知排除、可访问队列和列明的公开近邻，Adobe 站内完整供给无法核对。"
+        }
+      }
+    }
+  ]
+}
