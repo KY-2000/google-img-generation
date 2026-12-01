@@ -4,6 +4,7 @@ import io
 import json
 import os
 import shutil
+import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -1245,6 +1246,60 @@ class ManagerTests(unittest.TestCase):
                                  ("TEST_PASSED", 1, 0, 0))
         self.assertFalse((self.root / "data").exists())
         self.assertFalse((self.root / "output/assets").exists())
+
+    def test_offline_dreamstime_pauses_with_a_sound_and_resumes_when_history_returns(self):
+        from stock_pipeline import managed_dreamstime
+
+        self.write(Path(TEST_QUEUE).name, self.production("Test"))
+        output = io.StringIO()
+        run_dir = new_run_dir(self.root)
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager.time, "sleep") as sleep,
+            patch.object(managed_dreamstime, "read_history") as real_history,
+            patch.object(managed_dreamstime, "dreamstime_ftp") as ftp,
+            patch.object(stock_batch_manager, "git_sync") as sync,
+            patch("sys.stdout", output),
+        ):
+            status = stock_batch_manager.worker(run_dir, None, None, offline_test=True, upload_platform="dreamstime")
+        self.assertEqual(status, 0)
+        real_history.assert_not_called()
+        ftp.assert_not_called()
+        sync.assert_not_called()
+        self.assertEqual(sleep.call_args_list.count(call(1)), 6)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(events[-1]["report"]["status"], "TEST_PASSED")
+        self.assertEqual(events[-1]["report"]["uploaded"], 0)
+        upload = [event["upload_progress"] for event in events if "upload_progress" in event]
+        stages = [entry["stage"] for entry in upload]
+        self.assertEqual(stages, ["dreamstime_history", "dreamstime_jpeg", "dreamstime_verification",
+                                  "dreamstime_verification_complete", "dreamstime_metadata", "dreamstime_csv",
+                                  "dreamstime_complete"])
+        self.assertTrue(all(entry["simulated"] for entry in upload))
+        self.assertFalse((self.root / "data").exists())
+
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.events = stock_batch_manager.queue.Queue()
+        desktop.window, desktop.tk = Mock(), Mock()
+        desktop.progress_panels = {}
+        desktop.generation_route = Mock()
+        desktop.git_status, desktop.browser_status, desktop.stage = Mock(), Mock(), Mock()
+        desktop.local_run = desktop.closing = False
+        desktop.verification_window = None
+        winsound = Mock(MB_ICONEXCLAMATION=48)
+        with (
+            patch.dict(sys.modules, {"winsound": winsound}),
+            patch("tkinter.ttk.Frame"), patch("tkinter.ttk.Label"), patch("tkinter.ttk.Button"),
+        ):
+            desktop.events.put({"upload_progress": upload[2]})
+            desktop.poll()
+            alert = desktop.verification_window
+            self.assertIsNotNone(alert)
+            winsound.MessageBeep.assert_called_once_with(48)
+            desktop.events.put({"upload_progress": upload[3]})
+            desktop.poll()
+            alert.destroy.assert_called_once()
+            self.assertIsNone(desktop.verification_window)
 
     def test_production_finder_order_combined_batch_and_idempotency(self):
         production = self.write("b.json", self.production("Production", "2026-11-11T09:00:00+08:00"))

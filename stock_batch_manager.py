@@ -119,16 +119,42 @@ def simulate_upload_progress(total, stop, log, upload_platform="adobe"):
             ("dreamstime_metadata", "", 0), ("dreamstime_csv", "Demo metadata CSV", 0),
             ("dreamstime_complete", "", total),
         )
-    for stage, detail, done in stages:
-        if stop.exists():
-            return False
+    def log_stage(stage, detail="", done=0):
         progress = {"stage": stage, "detail": detail, "done": done, "total": total, "simulated": True}
         if upload_platform == "dreamstime":
             progress["platform"] = upload_platform
         log(f"[Simulation] {UPLOAD_STAGES[stage]}", overview=dict(total=total, pending=0, generated=total - done,
                                                                   uploaded=done, failed=0), upload_progress=progress)
+
+    for stage, detail, done in stages:
+        if stop.exists():
+            return False
+        log_stage(stage, detail, done)
         if stage not in {"complete", "dreamstime_complete"}:
             time.sleep(0.6)
+        if stage == "dreamstime_jpeg":
+            from stock_pipeline.managed_dreamstime import DreamstimeVerificationRequired, _read_history_with_verification
+
+            # The initial lookup and two polls see a missing table. The third
+            # poll sees the restored fixture, six seconds after the alert.
+            history_visible = iter((False, False, False, True))
+
+            def simulated_reader(*_args, **_kwargs):
+                if not next(history_visible):
+                    raise DreamstimeVerificationRequired("Simulated Uploads history table disappeared.")
+                return {"DEMO-01.jpg": "Processed with image ID 1"}
+
+            def simulated_history_progress(history_stage, _detail):
+                detail = ("Simulated table missing. It will return automatically in about six seconds."
+                          if history_stage == "dreamstime_verification" else
+                          "Simulated Original Filename and Status columns are visible. Resuming the test.")
+                log_stage(history_stage, detail)
+
+            try:
+                _read_history_with_verification(ROOT, None, False, stop.exists, simulated_history_progress,
+                                                reader=simulated_reader)
+            except InterruptedError:
+                return False
     return True
 
 
@@ -1088,20 +1114,22 @@ class Desktop:
             self.verification_window.destroy()
             self.verification_window = None
 
-    def show_verification_alert(self):
+    def show_verification_alert(self, *, simulated=False):
         from tkinter import ttk
 
         self.dismiss_verification_alert()
         alert = self.verification_window = self.tk.Toplevel(self.window)
-        alert.title("Dreamstime Upload History needs attention")
+        alert.title("Offline Test · Dreamstime Upload History" if simulated else "Dreamstime Upload History needs attention")
         alert.attributes("-topmost", True)
         alert.resizable(False, False)
         alert.protocol("WM_DELETE_WINDOW", self.dismiss_verification_alert)
         panel = ttk.Frame(alert, padding=16)
         panel.pack(fill="both", expand=True)
-        ttk.Label(panel, text="Open Uploads history in the Dreamstime Edge tab. Complete Press & Hold if prompted.\n"
-                              "The upload resumes when Original Filename and Status are visible. This run waits up to 15 minutes.",
-                  wraplength=420).pack(anchor="w")
+        message = ("The simulated Uploads history table disappeared. The test pauses until it returns in about six seconds."
+                   if simulated else
+                   "Open Uploads history in the Dreamstime Edge tab. Complete Press & Hold if prompted.\n"
+                   "The upload resumes when Original Filename and Status are visible. This run waits up to 15 minutes.")
+        ttk.Label(panel, text=message, wraplength=420).pack(anchor="w")
         ttk.Button(panel, text="Dismiss", command=self.dismiss_verification_alert).pack(anchor="e", pady=(12, 0))
         try:
             import winsound
@@ -1128,7 +1156,7 @@ class Desktop:
                     panel.update_upload_panel(upload_progress)
                 upload_stage = upload_progress["stage"]
                 if upload_stage == "dreamstime_verification" and not self.closing:
-                    self.show_verification_alert()
+                    self.show_verification_alert(simulated=upload_progress.get("simulated", False))
                 elif upload_stage in {"dreamstime_verification_complete", "incomplete", "stopped"}:
                     self.dismiss_verification_alert()
             if event.get("phase") and panel:

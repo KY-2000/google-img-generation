@@ -162,15 +162,18 @@ uses this checkout's existing Python virtual environment.
 
 The window opens with **Offline test** selected. **Run Offline Test** validates
 `commercial_background_queue_2026W44_r02.json`, then simulates asset progress
-with the selected number of **Parallel assets** cards and the switch to Adobe
-draft upload. It writes a local report
-and runs without Git sync, API requests, Adobe, or SQLite updates.
+with the selected number of **Parallel assets** cards and the switch to the
+selected upload destination. Choose **Dreamstime** under **Upload to** to test a
+missing Uploads history table during JPEG upload. The real desktop alert and
+Windows sound run, then the simulated table returns after about six seconds.
+The test continues through CSV confirmation. It writes a local report and runs
+without Git sync, API requests, browser access, FTP, or SQLite updates.
 Uncheck **Offline test** to run live with the Git safety checks.
 
 ### Production generation routes
 
 Choose **Cloud**, **Local**, or **Both** under **Production images model**. Both routes
-use the same reviewed JSON selection and the existing QC, metadata, staging,
+let you select their JSON queues independently and share the existing QC, metadata, staging,
 and draft upload pipeline. Cloud uses the selected Google image model and
 metadata model. Local generates with MiniMax H3 Image at the queue's resolution
 and aspect ratio, then uses the same selected metadata model and fallback as Cloud.
@@ -180,6 +183,9 @@ each selected route. Cloud retains the **Parallel assets** setting.
 **Both** generates images concurrently. The first batch to finish preparation
 starts uploading. The other batch waits for that upload to finish. Cloud and
 Local tabs show their own totals, generation, metadata, and upload progress.
+Select **Both** before confirming queues to run the two routes together. The
+manager holds a shared production lock, so a second window cannot add a separate
+Cloud run to an active Local-only run.
 The top counters combine both routes. A failure in one route leaves the other route running. Resume
 reuses each route's saved images and uploaded-draft receipts independently.
 Local variants receive distinct AST IDs in the existing registry, so both

@@ -65,7 +65,7 @@ class DreamstimeRejectionTests(unittest.TestCase):
             module = "stock_pipeline.managed_dreamstime"
             with (
                 patch(f"{module}.ensure_edge_cdp", return_value=True),
-                patch(f"{module}.read_history", side_effect=lambda *_: dict(history)),
+                patch(f"{module}.read_history", side_effect=lambda *_, table_only=False: {} if table_only else dict(history)),
                 patch(f"{module}.dreamstime_ftp", return_value=nullcontext(ftp)),
             ):
                 for _ in range(2):

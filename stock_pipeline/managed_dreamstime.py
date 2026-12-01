@@ -94,19 +94,20 @@ def read_history(root: Path, cdp: str, refresh: bool = False, *, verification_wa
             raise RuntimeError(error or "Could not read Dreamstime Upload History.")
 
 
-def _read_history_with_verification(root, cdp, refresh, should_stop, progress, *, table_only=False):
+def _read_history_with_verification(root, cdp, refresh, should_stop, progress, *, table_only=False, reader=None):
+    reader = read_history if reader is None else reader
     options = {"table_only": True} if table_only else {}
     if should_stop():
         raise InterruptedError("Dreamstime upload stopped")
     try:
-        return read_history(root, cdp, refresh, **options), 0
+        return reader(root, cdp, refresh, **options), 0
     except DreamstimeVerificationRequired as exc:
         start = time.monotonic()
         deadline = start + VERIFICATION_TIMEOUT_SECONDS
         progress("dreamstime_verification", f"{exc} Waiting up to 15 minutes for Uploads history.")
         while not should_stop() and time.monotonic() < deadline:
             try:
-                history = read_history(root, cdp, verification_wait=True, **options)
+                history = reader(root, cdp, verification_wait=True, **options)
             except DreamstimeVerificationRequired:
                 for _ in range(3):
                     if should_stop() or time.monotonic() >= deadline:
