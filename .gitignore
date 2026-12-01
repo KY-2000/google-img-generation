@@ -12,5 +12,9 @@ data/*.sqlite-shm
 data/*.sqlite-wal
 queues/incoming/**/*.json
 !queues/incoming/**/*.example.json
+queues/video/**/*.json
+!queues/video/**/*.example.json
 work_io/**/*.json
 work_io/**/*.csv
+work_io/style_refs/*
+!work_io/style_refs/README.md

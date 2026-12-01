@@ -44,3 +44,20 @@ def validate_csv_images(csv_path: Path, images_dir: Path) -> None:
     if extra:
         raise ValueError(f"staging directory contains images absent from CSV: {sorted(extra)}")
 
+
+def validate_csv_videos(csv_path: Path, videos_dir: Path, *, max_filename_chars: int = 30) -> None:
+    rows = read_adobe_csv(csv_path)
+    expected = {row["Filename"] for row in rows}
+    too_long = sorted(name for name in expected if len(name) > max_filename_chars)
+    if too_long:
+        raise ValueError(f"CSV filenames exceed {max_filename_chars} characters: {too_long}")
+    video_exts = {".mp4", ".mov", ".mpg"}
+    actual = {path.name for path in videos_dir.iterdir() if path.is_file() and path.suffix.lower() in video_exts}
+    missing = expected - actual
+    extra = actual - expected
+    if missing:
+        raise ValueError(f"CSV references missing videos: {sorted(missing)}")
+    if extra:
+        raise ValueError(f"staging directory contains videos absent from CSV: {sorted(extra)}")
+
+

@@ -1,0 +1,563 @@
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import run_stock_pipeline
+import stock_pipeline.gflow_image as gi
+import stock_pipeline.queue_planner as qp
+import tools.generate_stock_videos as video_cli
+import tools.plan_stock_queue as planner_cli
+from stock_pipeline.contracts import load_topic_queue
+from stock_pipeline.manager_queues import discover
+from stock_pipeline.queue_ids import prepare_queue_asset_ids
+from stock_pipeline.registry import Registry
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _copy_repo_contracts(dest_root: Path) -> None:
+    (dest_root / "schemas").mkdir(parents=True, exist_ok=True)
+    (dest_root / "config" / "prompts").mkdir(parents=True, exist_ok=True)
+    for name in ("topic_queue.schema.json", "finder_candidates.schema.json"):
+        shutil.copy2(REPO_ROOT / "schemas" / name, dest_root / "schemas" / name)
+    for name in (
+        "planner_image_commercial_bg_v1.txt",
+        "planner_image_icon_set_v1.txt",
+        "planner_video_v1.txt",
+    ):
+        shutil.copy2(REPO_ROOT / "config" / "prompts" / name, dest_root / "config" / "prompts" / name)
+
+
+def _sample_trends_report(*, gprop: str = "") -> dict:
+    return {
+        "generated_at": "2026-12-02T01:54:21+08:00",
+        "backend": "trendspyg",
+        "settings": {
+            "geo": "US",
+            "explore_geos": ["US", "GB"],
+            "timeframe": "today 12-m",
+            "gprop": gprop,
+        },
+        "stats": {"rate_limited": False},
+        "discover_highlights": {
+            "rss_candidates": [
+                {
+                    "geo": "US",
+                    "title": "winter botanical wreath",
+                    "approx_traffic": "5000+",
+                    "commercial_fit": "CANDIDATE",
+                    "commercial_reason": "visual cue",
+                },
+                {
+                    "geo": "GB",
+                    "title": "celebrity news headline",
+                    "approx_traffic": "20000+",
+                    "commercial_fit": "REVIEW",
+                    "commercial_reason": "general trend",
+                },
+                {
+                    "geo": "DE",
+                    "title": "football match",
+                    "approx_traffic": "50000+",
+                    "commercial_fit": "NOISE",
+                    "commercial_reason": "sports",
+                },
+            ],
+            "radar_ranked": [
+                {"keyword": "reels background", "latest": 35, "mean": 10.5, "momentum_pct": 420.0},
+                {"keyword": "botanical wallpaper", "latest": 44, "mean": 30.0, "momentum_pct": 52.0},
+            ],
+            "related_rising": [
+                {"seed_keyword": "stock footage", "query": "4k stock footage", "formatted_value": "+150%"}
+            ],
+            "category_rising": [
+                {"category_name": "Visual Art & Design", "query": "linen paper texture", "formatted_value": "+220%"}
+            ],
+        },
+        "related_queries": {
+            "stock footage": {
+                "status": "ok",
+                "top": [
+                    {"query": "stock footage", "value": 100},
+                    {"query": "rain stock footage", "value": 72},
+                ],
+                "rising": [],
+            }
+        },
+        "regional_explore": {
+            "GB": {
+                "radar_ranked": [
+                    {"keyword": "aesthetic background video", "latest": 38, "mean": 20.0, "momentum_pct": 140.0}
+                ],
+                "related_rising": [
+                    {"seed_keyword": "b roll", "query": "coffee b roll", "formatted_value": "+180%"}
+                ],
+                "related_queries": {},
+            }
+        },
+    }
+
+
+def _sample_bg_items() -> list[dict]:
+    return [
+        {
+            "domain": "Commercial Background",
+            "theme": "Artisan sourdough fermentation workshop bakery banner",
+            "source_type": "TREND_COMMERCIAL",
+            "topic_score": 91,
+            "palette": "warm parchment, crust amber, sage green, soft charcoal, cream",
+            "aspect_ratio": "16:9",
+            "prompt": (
+                "Create one wide 16:9 commercial editorial gouache illustration background for an artisan "
+                "sourdough bread fermentation workshop website banner. On the far right third, depict a "
+                "grounded pale oak baker bench with one plain unbranded glass starter jar, a woven banneton "
+                "basket dusted lightly with flour, and a linen cloth. Keep the entire left 58 percent as a "
+                "continuous calm warm parchment plaster wall with subtle matte paper texture for headline copy. "
+                "No text, no logos, no people, no faces, no watermarks, no 4-panel grid."
+            ),
+            "negative_prompt": "text, bakery sign, brand labels, hands, people, 3D render, collage grid, cluttered left wall",
+            "research": {
+                "buyer_persona": "Independent artisan bakery and culinary workshop host",
+                "buyer_use_case": "Website hero banner for baking classes",
+                "trend_signal": "culinary lifestyle demand",
+                "differentiation_reason": "Grounded starter jar and banneton setup with generous left copy space",
+                "art_direction": "Matte editorial gouache on lightly grained cotton paper",
+                "copy_space": "Left 58% quiet parchment wall",
+                "metadata_seed_keywords": ["sourdough", "baking workshop", "artisan bakery", "copy space", "illustration"],
+            },
+        },
+        {
+            "domain": "Commercial Background",
+            "theme": "Indoor ceramic potting bench spring botanical studio poster",
+            "source_type": "SEASONAL_COMMERCIAL",
+            "topic_score": 89,
+            "palette": "warm terracotta, dusty sage, bone white, muted ochre, slate",
+            "aspect_ratio": "9:16",
+            "prompt": (
+                "Illustrate one tall 9:16 commercial vertical poster background for a spring indoor plant "
+                "potting and botanical care workshop. In the lower quarter only, depict a simple wooden studio "
+                "bench with two plain unbranded terracotta planters, a modest brass mister, and one neat "
+                "potting trowel with soft morning window light. Reserve the upper 60 percent as a smooth "
+                "uninterrupted bone-white matte limewash wall with mobile-safe top margins for event typography. "
+                "No text, no labels, no logos, no people, no watermarks, no 3D render."
+            ),
+            "negative_prompt": "text, plant tags, garden center logos, crowded upper wall, human hands, photography",
+            "research": {
+                "buyer_persona": "Urban plant shop and botanical studio",
+                "buyer_use_case": "Vertical mobile story and workshop registration poster",
+                "trend_signal": "botanical wallpaper + seasonal spring lead window",
+                "differentiation_reason": "Calm potting bench silhouette instead of busy tropical foliage wallpaper",
+                "art_direction": "Tactile cut-paper and gouache illustration",
+                "copy_space": "Upper 60% bone-white limewash wall",
+                "metadata_seed_keywords": ["indoor plants", "potting workshop", "botanical", "vertical poster", "copy space"],
+            },
+        },
+    ]
+
+
+def _sample_video_items() -> list[dict]:
+    return [
+        {
+            "theme": "Warm Sunlight Dappled Eucalyptus Shadows Swaying on Linen Wall",
+            "category_hint": "reels_backdrop",
+            "aspect_ratio": "9:16",
+            "duration": 8,
+            "prompt": (
+                "Locked static tripod vertical 9:16 shot of a warm off-white raw linen textured wall "
+                "illuminated by soft late-afternoon golden sunlight. Gentle eucalyptus leaf shadows sway "
+                "smoothly across the upper corner while the central and lower wall remain clean uncluttered "
+                "copy space for social typography. Natural shadow softness, steady exposure, zero flicker. "
+                "No text, no logos, no watermarks, no people, no camera shake, no sudden cuts."
+            ),
+            "trend_signal": "reels background +420% momentum",
+            "buyer_use_case": "Instagram Reels and Shorts aesthetic typography backdrop",
+        },
+        {
+            "theme": "Slow Motion Amber Raindrops Sliding Down Cafe Window Glass",
+            "category_hint": "broll_lifestyle",
+            "aspect_ratio": "16:9",
+            "duration": 8,
+            "prompt": (
+                "Locked macro tripod horizontal 16:9 shot in smooth slow motion of clear raindrops gliding "
+                "gently down a clean glass windowpane against warm softly blurred amber bokeh street lights "
+                "at dusk. Calm continuous fluid droplet motion with quiet left-side negative space for titles, "
+                "authentic glass refraction, cinematic warm-cool depth of field, zero flicker. "
+                "No text, no logos, no people, no watermarks, no camera shake, no sudden cuts."
+            ),
+            "trend_signal": "rain stock footage top query",
+            "buyer_use_case": "Cozy ambient lifestyle and lofi video B-roll",
+        },
+    ]
+
+
+class QueuePlannerHelpersTests(unittest.TestCase):
+    def test_extract_json_payload_handles_agy_envelopes_fences_and_errors(self):
+        structured = json.dumps({"status": "ok", "structured_output": {"batch_notes": "ok", "items": [{"a": 1}]}})
+        self.assertEqual(qp.extract_json_payload(structured)["items"], [{"a": 1}])
+
+        fenced_in_resp = json.dumps(
+            {
+                "conversation_id": "abc",
+                "response": 'Sure! Here you go:\n```json\n{"batch_notes": "ok", "items": [{"b": 2}]}\n```',
+            }
+        )
+        self.assertEqual(qp.extract_json_payload(fenced_in_resp)["items"], [{"b": 2}])
+
+        err_env = json.dumps({"is_error": True, "error": "auth expired"})
+        with self.assertRaisesRegex(qp.PlannerError, "auth expired"):
+            qp.extract_json_payload(err_env)
+
+    def test_compact_trends_reports_filters_rss_noise_and_merges_regional(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            report_path = Path(tmpdir) / "google_trends_video_20261202.json"
+            report_path.write_text(json.dumps(_sample_trends_report(gprop="youtube")), encoding="utf-8")
+            compact = qp.compact_trends_reports([report_path])
+
+            self.assertEqual([r["title"] for r in compact["rss_candidates"]], ["winter botanical wreath"])
+            radar_kws = [r["keyword"] for r in compact["radar_ranked"]]
+            self.assertIn("reels background", radar_kws)
+            self.assertIn("aesthetic background video", radar_kws)
+            rising_queries = [r["query"] for r in compact["related_rising"]]
+            self.assertIn("4k stock footage", rising_queries)
+            self.assertIn("coffee b roll", rising_queries)
+            top_queries = [r["query"] for r in compact["related_top"]]
+            self.assertIn("rain stock footage", top_queries)
+
+    def test_theme_conflict_detection_catches_exact_and_near_duplicates(self):
+        existing = [
+            "Slow Motion Espresso Pour into Clear Glass over Ice Cubes B-Roll",
+            "Home window air-sealing and draft-proofing service banner",
+        ]
+        self.assertIsNotNone(
+            qp.find_theme_conflict("slow motion espresso pour over ice cubes in clear glass", existing)
+        )
+        self.assertIsNotNone(
+            qp.find_theme_conflict("Home Window Air-Sealing and Draft-Proofing Service Banner", existing)
+        )
+        self.assertIsNone(
+            qp.find_theme_conflict("Slow Motion Matcha Whisking in Ceramic Bowl", existing)
+        )
+
+
+class QueuePlannerEndToEndTests(unittest.TestCase):
+    def setUp(self):
+        qp._CLI_HELP_CACHE.clear()
+
+    def test_plan_image_commercial_background_with_agy_and_batch_manager_compat(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+
+            # Seed existing Trends, style ref, and SQLite history
+            trends_dir = root / "work_io" / "topic_finder"
+            trends_dir.mkdir(parents=True)
+            (trends_dir / "google_trends_20261202_r010000.json").write_text(
+                json.dumps(_sample_trends_report()), encoding="utf-8"
+            )
+            style_dir = root / "work_io" / "style_refs" / "image"
+            style_dir.mkdir(parents=True)
+            (style_dir / "gouache_grammar.md").write_text(
+                "Use tactile matte gouache and keep 58% quiet plaster copy space.", encoding="utf-8"
+            )
+            db = root / "data" / "stock_pipeline.sqlite"
+            with Registry(db) as reg:
+                reg.register_queue(
+                    {
+                        "run_id": "TF_EXISTING_01",
+                        "topic_finder_version": "TF_V1",
+                        "generated_at": "2026-11-01T10:00:00+08:00",
+                        "assets": [
+                            {
+                                "asset_id": "AST000010",
+                                "domain": "Cybersecurity",
+                                "theme": "Phishing Awareness",
+                                "source_type": "EVERGREEN",
+                                "topic_score": 90,
+                                "topic_bucket": "APPROVED",
+                                "icon_1": "Email",
+                                "icon_2": "Lock",
+                                "icon_3": "Alert",
+                                "icon_4": "Shield",
+                                "palette": "blue teal",
+                                "status": "APPROVED",
+                                "topic_finder_version": "TF_V1",
+                            }
+                        ],
+                    }
+                )
+
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **kwargs):
+                calls.append(list(cmd))
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(
+                        cmd, 0, stdout="Usage: agy [options]\n  --output-format <fmt>\n  --json-schema <path>\n  --model <m>\n  -p <prompt>\n", stderr=""
+                    )
+                envelope = {
+                    "status": "ok",
+                    "structured_output": {"batch_notes": "Two fresh editorial backgrounds", "items": _sample_bg_items()},
+                }
+                return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(envelope), stderr="")
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="commercial_background",
+                count=2,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+
+            self.assertIsNotNone(result.output_path)
+            assert result.output_path is not None
+            self.assertEqual(result.output_path.parent, root / "queues" / "incoming")
+            self.assertEqual(result.style_ref_files, ["gouache_grammar.md"])
+            self.assertEqual(result.existing_theme_count, 1)
+
+            # Verify written queue is unnumbered & accepted by Batch Manager discover()
+            raw_queue = json.loads(result.output_path.read_text(encoding="utf-8"))
+            self.assertTrue(all("asset_id" not in asset for asset in raw_queue["assets"]))
+            sources = discover(root, "2026-12-02T02:20:00+08:00")
+            self.assertEqual(len(sources), 1)
+            self.assertEqual(sources[0].error, "")
+            self.assertEqual(sources[0].queue_type, "PRODUCTION")
+
+            # Verify run_stock_pipeline's AST ID allocator assigns consecutive IDs cleanly
+            assigned = prepare_queue_asset_ids(result.output_path, root, db)
+            self.assertEqual(assigned, ["AST000011", "AST000012"])
+            loaded = load_topic_queue(result.output_path)
+            self.assertEqual([a["asset_id"] for a in loaded["assets"]], ["AST000011", "AST000012"])
+
+    def test_plan_image_icon_set_retries_once_when_first_attempt_duplicates_history(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            inc = root / "queues" / "incoming"
+            inc.mkdir(parents=True)
+            (inc / "existing_icons.json").write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_OLD",
+                        "topic_finder_version": "TF_V1",
+                        "generated_at": "2026-11-15T10:00:00+08:00",
+                        "assets": [{"theme": "Solar Home Battery Storage"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            attempt_counter = {"n": 0}
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                attempt_counter["n"] += 1
+                if attempt_counter["n"] == 1:
+                    items = [
+                        {
+                            "domain": "Energy",
+                            "theme": "Solar Home Battery Storage",  # Duplicate!
+                            "source_type": "EVERGREEN",
+                            "topic_score": 88,
+                            "icon_1": "Solar panel",
+                            "icon_2": "Wall battery",
+                            "icon_3": "Power meter",
+                            "icon_4": "Energy plug",
+                            "palette": "teal ochre",
+                            "research": {"buyer_use_case": "energy brochure"},
+                        }
+                    ]
+                else:
+                    items = [
+                        {
+                            "domain": "Urban Mobility",
+                            "theme": "Electric Cargo Bike Delivery",
+                            "source_type": "TREND",
+                            "topic_score": 90,
+                            "icon_1": "Cargo bicycle",
+                            "icon_2": "Parcel box",
+                            "icon_3": "Charging dock",
+                            "icon_4": "Route pin",
+                            "palette": "forest green, warm sand, charcoal",
+                            "research": {"buyer_use_case": "last-mile delivery app"},
+                        }
+                    ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "icons", "items": items})}),
+                    stderr="",
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="icon_set",
+                count=1,
+                allow_no_trends=True,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+            self.assertEqual(result.attempts, 2)
+            assert result.queue is not None
+            self.assertEqual(result.queue["assets"][0]["theme"], "Electric Cargo Bike Delivery")
+            self.assertNotIn("prompt", result.queue["assets"][0])
+
+    def test_plan_video_queue_with_agy_cmd_brief_file_and_schema_fallback(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            trends_dir = root / "work_io" / "topic_finder"
+            trends_dir.mkdir(parents=True)
+            (trends_dir / "google_trends_video_20261202_r015142.json").write_text(
+                json.dumps(_sample_trends_report(gprop="youtube")), encoding="utf-8"
+            )
+            vq_dir = root / "queues" / "video"
+            vq_dir.mkdir(parents=True)
+            (vq_dir / "video_queue.example.json").write_text(
+                json.dumps(
+                    {
+                        "run_id": "VID_PILOT",
+                        "videos": [{"asset_id": "VID000003", "theme": "Slow Motion Espresso Pour"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_meta = root / "output" / "stock_videos" / "VID_PREV" / "assets" / "VID000005" / "metadata.json"
+            out_meta.parent.mkdir(parents=True)
+            out_meta.write_text(json.dumps({"title": "Abstract Frosted Glass Wave"}), encoding="utf-8")
+
+            invocations: list[list[str]] = []
+
+            def fake_run(cmd, **kwargs):
+                invocations.append(list(cmd))
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(
+                        cmd, 0, stdout="--output-format --json-schema --model -p", stderr=""
+                    )
+                if "--json-schema" in cmd:
+                    return subprocess.CompletedProcess(cmd, 2, stdout="", stderr="error: unknown option --json-schema")
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps(
+                        {"status": "ok", "response": json.dumps({"batch_notes": "video batch", "items": _sample_video_items()})}
+                    ),
+                    stderr="",
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="video",
+                count=2,
+                planner="agy",
+                executable="C:/Users/me/AppData/Roaming/npm/agy.cmd",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+            self.assertIsNotNone(result.output_path)
+            assert result.output_path is not None and result.queue is not None
+            self.assertEqual([v["asset_id"] for v in result.queue["videos"]], ["VID000006", "VID000007"])
+
+            # Verify .cmd triggered brief-file mode and fell back after --json-schema error
+            non_help = [c for c in invocations if "--help" not in c]
+            self.assertEqual(len(non_help), 2)
+            self.assertIn("--json-schema", non_help[0])
+            self.assertNotIn("--json-schema", non_help[1])
+            prompt_arg = non_help[1][non_help[1].index("-p") + 1]
+            self.assertIn("work_io/topic_finder/planner_briefs/", prompt_arg)
+
+            # Generated video queue must pass generate_stock_videos dry-run cleanly
+            dry = video_cli.run_video_queue(queue_path=result.output_path, dry_run=True, progress=lambda _: None)
+            self.assertEqual(dry["total"], 2)
+            self.assertEqual(dry["failed"], 0)
+
+    def test_plan_with_codex_uses_stdin_and_output_last_message(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            seen_stdin: list[str] = []
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(
+                        cmd, 0, stdout="--ephemeral --output-schema --output-last-message", stderr=""
+                    )
+                seen_stdin.append(kwargs.get("input") or "")
+                out_path = Path(cmd[cmd.index("--output-last-message") + 1])
+                out_path.write_text(
+                    json.dumps({"batch_notes": "codex videos", "items": _sample_video_items()}),
+                    encoding="utf-8",
+                )
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="video",
+                count=2,
+                allow_no_trends=True,
+                planner="codex",
+                executable="C:/Tools/codex.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+            self.assertEqual(len(seen_stdin), 1)
+            self.assertIn("PLANNING BRIEF", seen_stdin[0])
+            assert result.queue is not None
+            self.assertEqual([v["asset_id"] for v in result.queue["videos"]], ["VID000001", "VID000002"])
+
+    def test_dry_run_prompt_cli_builds_brief_without_calling_subprocess(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            with mock.patch.object(planner_cli, "PROJECT_ROOT", root):
+                rc = planner_cli.main(["--kind", "video", "--dry-run-prompt", "--allow-no-trends", "--quiet"])
+            self.assertEqual(rc, 0)
+            briefs = list((root / "work_io" / "topic_finder" / "planner_briefs").glob("brief_video_*.json"))
+            self.assertEqual(len(briefs), 1)
+
+
+class ImageCliGflowUpgradeTests(unittest.TestCase):
+    def test_run_stock_pipeline_gflow_flags_and_validation(self):
+        args = run_stock_pipeline.parse_args(
+            ["--queue", "queues/incoming/test.json", "--gflow-only", "--max-images", "4"]
+        )
+        self.assertTrue(args.prefer_gflow)
+        self.assertTrue(args.gflow_only)
+        self.assertEqual(args.max_images, 4)
+
+        with self.assertRaises(SystemExit):
+            run_stock_pipeline.parse_args(
+                ["--queue", "queues/incoming/test.json", "--gflow-only", "--image-model", "nanobanana2"]
+            )
+
+        with self.assertRaises(SystemExit):
+            run_stock_pipeline.parse_args(["--queue", "queues/incoming/test.json", "--max-images", "0"])
+
+    def test_gflow_images_allow_fallback_false_raises_instead_of_returning_none(self):
+        client = gi.GFlowImages("gemini-3-pro-image", allow_fallback=False)
+        client._executable = None
+        with self.assertRaisesRegex(RuntimeError, "gflow executable was not found"):
+            client.generate(
+                asset_id="AST000001",
+                prompt="test",
+                aspect_ratio="16:9",
+                thinking_level=None,
+                progress=lambda _: None,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

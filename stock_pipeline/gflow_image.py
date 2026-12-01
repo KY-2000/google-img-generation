@@ -60,12 +60,13 @@ class FlowThinkingControlUnavailable(RuntimeError):
 
 class GFlowImages:
     def __init__(self, model: str, *, redact=str, pacing=GFlowPacing(), should_stop=lambda: False,
-                 on_defer=lambda: None):
+                 on_defer=lambda: None, allow_fallback: bool = True):
         self.model = GFLOW_MODELS[model]
         self.redact = redact
         self.pacing = pacing
         self.should_stop = should_stop
         self.on_defer = on_defer
+        self.allow_fallback = allow_fallback
         self._executable = shutil.which("gflow")
         if self._executable is None:
             script_name = "gflow.exe" if os.name == "nt" else "gflow"
@@ -152,6 +153,8 @@ class GFlowImages:
             retrying = self._retry_at is not None
             if self._retry_at is not None:
                 if monotonic() < self._retry_at:
+                    if not self.allow_fallback:
+                        raise RuntimeError("gflow is paused/in cooldown and Vertex AI fallback is disabled")
                     return None
                 progress("gflow cooldown ended; testing generation and 2K upscale on this image")
             operation = None
@@ -220,6 +223,11 @@ class GFlowImages:
             except (OSError, RuntimeError, ValueError) as exc:
                 if on_result is not None and operation is not None and self._executable is not None:
                     on_result(operation, "failed")
+                if not self.allow_fallback:
+                    if self._executable is None or isinstance(exc, FlowActivityRejected):
+                        self._retry_at = float("inf")
+                    progress(f"{self.redact(exc)}\nVertex AI fallback disabled (--gflow-only); failing asset.")
+                    raise
                 if self._executable is None or isinstance(exc, FlowActivityRejected):
                     self._retry_at = float("inf")
                     fallback = "gflow paused for the rest of this run; using Vertex AI API"

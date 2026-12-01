@@ -1,0 +1,1443 @@
+"""Unified Adobe Stock topic & prompt planner powered by local `agy` (default) or `codex` CLI.
+
+Deterministic Python owns:
+- Loading and compacting Google Trends reports (filtering out RSS noise/celebrity news)
+- Loading optional manual style-grammar notes (`work_io/style_refs/{image,video}/`)
+- Exhaustive historical theme & ID scanning (SQLite + queues + output folders)
+- Theme deduplication, strict contract validation, and atomic queue writing
+
+The local `agy` (or `codex`) CLI only runs in read-only planning mode using the user's
+existing subscription login to propose fresh commercial concepts and prompts.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+from collections import Counter
+from copy import deepcopy
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Callable, Iterable, Sequence
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from .contracts import validate_topic_queue
+from .gflow_video import (
+    DEFAULT_VIDEO_MODEL,
+    DEFAULT_VIDEO_SCALE,
+    MODEL_MAX_DURATION,
+    VALID_ADOBE_VIDEO_SCALES,
+    VALID_VIDEO_ASPECTS,
+)
+from .google_trends import now_kl_iso, now_kl_stamp, write_json_atomic
+
+
+PLANNER_VERSION = "agy_planner_v1"
+VALID_KINDS = ("image", "video")
+VALID_IMAGE_TYPES = ("commercial_background", "icon_set")
+VALID_PLANNERS = ("agy", "codex")
+VALID_BRIEF_MODES = ("auto", "inline", "file")
+
+DEFAULT_AVOID_TOPICS: tuple[str, ...] = (
+    "celebrities and public figures",
+    "breaking news and sports teams",
+    "brand logos, trademarks, and recognizable consumer packaging",
+    "copyrighted fictional characters",
+    "cute anthropomorphic cartoon animals on solid backgrounds",
+)
+
+_VID_ID_RE = re.compile(r"^VID(\d{6})$")
+_WORD_RE = re.compile(r"[a-z0-9]+")
+_THEME_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "of",
+        "in",
+        "on",
+        "at",
+        "for",
+        "with",
+        "and",
+        "or",
+        "to",
+        "by",
+        "from",
+        "into",
+        "over",
+        "background",
+        "backdrop",
+        "video",
+        "footage",
+        "clip",
+        "stock",
+        "commercial",
+        "illustration",
+        "banner",
+        "poster",
+        "shot",
+        "motion",
+        "slow",
+        "b",
+        "roll",
+        "broll",
+        "hd",
+        "4k",
+        "vertical",
+        "horizontal",
+        "wide",
+        "set",
+        "icon",
+        "icons",
+    }
+)
+
+_CLI_HELP_CACHE: dict[tuple[str, tuple[str, ...]], str] = {}
+
+
+class PlannerError(RuntimeError):
+    """Raised when the local planner CLI fails or returns invalid output."""
+
+
+class PlannerValidationError(ValueError):
+    """Raised when candidate topics fail deduplication or repository contracts."""
+
+
+@dataclass(frozen=True)
+class PlannerRunResult:
+    kind: str
+    image_type: str | None
+    planner: str
+    output_path: Path | None
+    brief_path: Path
+    queue: dict[str, Any] | None
+    trends_files: list[str]
+    style_ref_files: list[str]
+    existing_theme_count: int
+    attempts: int
+    dry_run_prompt: bool = False
+    prompt_preview: str = ""
+
+
+def _seasonal_window_note() -> str:
+    now = datetime.now().astimezone()
+    lead_start = now + timedelta(days=45)
+    lead_end = now + timedelta(days=105)
+    return (
+        f"Today is {now.strftime('%Y-%m-%d')}. Commercial stock buyers license seasonal assets "
+        f"roughly 6 to 14 weeks ahead, so prioritize evergreen commercial utility plus upcoming "
+        f"seasonal opportunities around {lead_start.strftime('%Y-%m')} through {lead_end.strftime('%Y-%m')}."
+    )
+
+
+def normalize_theme_key(theme: str) -> str:
+    return " ".join(_WORD_RE.findall(theme.lower()))
+
+
+def normalize_theme_tokens(theme: str) -> set[str]:
+    tokens = [tok for tok in _WORD_RE.findall(theme.lower()) if len(tok) > 1 and tok not in _THEME_STOPWORDS]
+    return set(tokens) if tokens else set(_WORD_RE.findall(theme.lower()))
+
+
+def find_theme_conflict(
+    candidate: str,
+    existing_themes: Iterable[str],
+    *,
+    jaccard_threshold: float = 0.72,
+) -> str | None:
+    cand_key = normalize_theme_key(candidate)
+    if not cand_key:
+        return "<empty theme>"
+    cand_tokens = normalize_theme_tokens(candidate)
+    for existing in existing_themes:
+        ex_key = normalize_theme_key(existing)
+        if not ex_key:
+            continue
+        if cand_key == ex_key:
+            return existing
+        ex_tokens = normalize_theme_tokens(existing)
+        if not cand_tokens or not ex_tokens:
+            continue
+        union = cand_tokens | ex_tokens
+        if not union:
+            continue
+        score = len(cand_tokens & ex_tokens) / len(union)
+        if score >= jaccard_threshold and len(cand_tokens & ex_tokens) >= 2:
+            return existing
+    return None
+
+
+def find_latest_trends_report(project_root: Path, *, kind: str) -> Path | None:
+    folder = project_root / "work_io" / "topic_finder"
+    if not folder.is_dir():
+        return None
+    if kind == "video":
+        candidates = list(folder.glob("google_trends_video_*.json"))
+    else:
+        candidates = [
+            p for p in folder.glob("google_trends_*.json") if not p.name.startswith("google_trends_video_")
+        ]
+    if not candidates:
+        return None
+    candidates.sort(key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+    return candidates[0]
+
+
+def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
+    """Extract high-signal, low-noise Google Trends context for the planner."""
+    sources: list[dict[str, Any]] = []
+    radar_by_kw: dict[str, dict[str, Any]] = {}
+    rising_seen: set[tuple[str, str]] = set()
+    related_rising: list[dict[str, Any]] = []
+    cat_seen: set[tuple[str, str]] = set()
+    category_rising: list[dict[str, Any]] = []
+    top_seen: set[tuple[str, str]] = set()
+    related_top: list[dict[str, Any]] = []
+    rss_seen: set[str] = set()
+    rss_candidates: list[dict[str, Any]] = []
+
+    def _add_radar(entry: dict[str, Any], geo: str) -> None:
+        kw = str(entry.get("keyword") or "").strip()
+        if not kw:
+            return
+        momentum = entry.get("momentum_pct")
+        latest = entry.get("latest")
+        score_key = (
+            float(momentum) if isinstance(momentum, (int, float)) else -9999.0,
+            float(latest) if isinstance(latest, (int, float)) else -1.0,
+        )
+        prev = radar_by_kw.get(kw.lower())
+        if prev is None or score_key > prev["_sort"]:
+            radar_by_kw[kw.lower()] = {
+                "keyword": kw,
+                "geo": geo,
+                "latest": latest,
+                "mean": entry.get("mean"),
+                "momentum_pct": momentum,
+                "_sort": score_key,
+            }
+
+    def _add_rising(seed: str, query: str, growth: Any, geo: str) -> None:
+        q = str(query or "").strip()
+        if not q:
+            return
+        key = (seed.lower(), q.lower())
+        if key in rising_seen:
+            return
+        rising_seen.add(key)
+        related_rising.append(
+            {
+                "seed": seed,
+                "query": q,
+                "growth": str(growth or ""),
+                "geo": geo,
+            }
+        )
+
+    def _add_top(related_block: dict[str, Any], geo: str) -> None:
+        for seed_kw, payload in (related_block or {}).items():
+            if not isinstance(payload, dict) or payload.get("status") != "ok":
+                continue
+            for row in (payload.get("top") or [])[:5]:
+                q = str(row.get("query") or "").strip()
+                if not q or q.lower() == str(seed_kw).lower():
+                    continue
+                key = (str(seed_kw).lower(), q.lower())
+                if key in top_seen:
+                    continue
+                top_seen.add(key)
+                related_top.append(
+                    {
+                        "seed": str(seed_kw),
+                        "query": q,
+                        "value": row.get("value"),
+                        "geo": geo,
+                    }
+                )
+
+    for path in report_paths:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        settings = data.get("settings") or {}
+        stats = data.get("stats") or {}
+        primary_geo = str(settings.get("geo") or "US")
+        sources.append(
+            {
+                "file": path.name,
+                "generated_at": data.get("generated_at"),
+                "gprop": settings.get("gprop") or "web",
+                "geo": primary_geo,
+                "explore_geos": settings.get("explore_geos") or [primary_geo],
+                "timeframe": settings.get("timeframe"),
+                "rate_limited": bool(stats.get("rate_limited")),
+            }
+        )
+        highlights = data.get("discover_highlights") or {}
+        for entry in highlights.get("radar_ranked") or []:
+            if isinstance(entry, dict):
+                _add_radar(entry, primary_geo)
+        for row in highlights.get("related_rising") or []:
+            if isinstance(row, dict):
+                _add_rising(
+                    str(row.get("seed_keyword") or ""),
+                    str(row.get("query") or ""),
+                    row.get("formatted_value") or row.get("value"),
+                    primary_geo,
+                )
+        for row in highlights.get("category_rising") or []:
+            if not isinstance(row, dict):
+                continue
+            cat_name = str(row.get("category_name") or row.get("category_id") or "")
+            q = str(row.get("query") or "").strip()
+            key = (cat_name.lower(), q.lower())
+            if q and key not in cat_seen:
+                cat_seen.add(key)
+                category_rising.append(
+                    {
+                        "category": cat_name,
+                        "query": q,
+                        "growth": str(row.get("formatted_value") or row.get("value") or ""),
+                        "geo": primary_geo,
+                    }
+                )
+        _add_top(data.get("related_queries") or {}, primary_geo)
+
+        for reg_geo, reg_data in (data.get("regional_explore") or {}).items():
+            if not isinstance(reg_data, dict):
+                continue
+            for entry in reg_data.get("radar_ranked") or []:
+                if isinstance(entry, dict):
+                    _add_radar(entry, str(reg_geo))
+            for row in reg_data.get("related_rising") or []:
+                if isinstance(row, dict):
+                    _add_rising(
+                        str(row.get("seed_keyword") or ""),
+                        str(row.get("query") or ""),
+                        row.get("formatted_value") or row.get("value"),
+                        str(reg_geo),
+                    )
+            _add_top(reg_data.get("related_queries") or {}, str(reg_geo))
+
+        # Keep ONLY explicitly classified CANDIDATE RSS entries (ignore NOISE & news/celebrity REVIEW)
+        for item in highlights.get("rss_candidates") or []:
+            if not isinstance(item, dict) or item.get("commercial_fit") != "CANDIDATE":
+                continue
+            title = str(item.get("title") or "").strip()
+            if not title or title.lower() in rss_seen:
+                continue
+            rss_seen.add(title.lower())
+            rss_candidates.append(
+                {
+                    "geo": item.get("geo"),
+                    "title": title,
+                    "traffic": item.get("approx_traffic"),
+                    "reason": item.get("commercial_reason"),
+                }
+            )
+
+    radar_sorted = sorted(radar_by_kw.values(), key=lambda item: item["_sort"], reverse=True)
+    for item in radar_sorted:
+        item.pop("_sort", None)
+
+    return {
+        "sources": sources,
+        "radar_ranked": radar_sorted[:20],
+        "related_rising": related_rising[:25],
+        "category_rising": category_rising[:20],
+        "related_top": related_top[:25],
+        "rss_candidates": rss_candidates[:10],
+    }
+
+
+def load_style_refs(style_refs_dir: Path | None, *, max_chars: int = 2400) -> list[dict[str, str]]:
+    if style_refs_dir is None or not style_refs_dir.is_dir():
+        return []
+    refs: list[dict[str, str]] = []
+    remaining = max_chars
+    allowed_exts = {".md", ".txt", ".json"}
+    files = sorted(
+        (
+            p
+            for p in style_refs_dir.rglob("*")
+            if p.is_file() and p.suffix.lower() in allowed_exts and p.name.casefold() != "readme.md"
+        ),
+        key=lambda p: p.as_posix().casefold(),
+    )
+    for path in files:
+        if remaining <= 0:
+            break
+        try:
+            text = path.read_text(encoding="utf-8-sig").strip()
+        except OSError:
+            continue
+        if not text:
+            continue
+        snippet = text[:remaining]
+        refs.append({"file": path.name, "notes": snippet})
+        remaining -= len(snippet)
+    return refs
+
+
+def collect_image_history(project_root: Path, database_path: Path | None = None) -> dict[str, Any]:
+    themes: list[str] = []
+    seen_keys: set[str] = set()
+    domain_counts: Counter[str] = Counter()
+
+    def _add(theme: Any, domain: Any = None) -> None:
+        text = str(theme or "").strip()
+        if not text:
+            return
+        key = normalize_theme_key(text)
+        if key and key not in seen_keys:
+            seen_keys.add(key)
+            themes.append(text)
+        dom = str(domain or "").strip()
+        if dom:
+            domain_counts[dom] += 1
+
+    db = database_path or (project_root / "data" / "stock_pipeline.sqlite")
+    if db.is_file():
+        try:
+            conn = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
+            try:
+                tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                if "assets" in tables:
+                    for theme, domain in conn.execute(
+                        "SELECT theme, domain FROM assets ORDER BY created_at DESC, asset_id DESC"
+                    ):
+                        _add(theme, domain)
+                if "candidate_topics" in tables:
+                    for theme, domain in conn.execute(
+                        "SELECT theme, domain FROM candidate_topics ORDER BY imported_at DESC"
+                    ):
+                        _add(theme, domain)
+            finally:
+                conn.close()
+        except sqlite3.Error:
+            pass
+
+    for rel in ("queues/incoming", "queues/production"):
+        folder = project_root / rel
+        if not folder.is_dir():
+            continue
+        files = sorted(folder.rglob("*.json"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+        for path in files:
+            if path.name.casefold().endswith(".example.json"):
+                continue
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8-sig"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            if isinstance(doc, list):
+                for item in doc:
+                    if isinstance(item, dict):
+                        _add(item.get("theme"), item.get("domain"))
+            elif isinstance(doc, dict) and isinstance(doc.get("assets"), list):
+                for item in doc["assets"]:
+                    if isinstance(item, dict):
+                        _add(item.get("theme"), item.get("domain"))
+
+    return {
+        "themes": themes,
+        "top_domains": domain_counts.most_common(12),
+        "total_unique_themes": len(themes),
+    }
+
+
+def collect_video_history(project_root: Path) -> dict[str, Any]:
+    themes: list[str] = []
+    seen_keys: set[str] = set()
+    max_vid_number = 0
+
+    def _note_vid(value: Any) -> None:
+        nonlocal max_vid_number
+        if isinstance(value, str):
+            m = _VID_ID_RE.fullmatch(value.strip())
+            if m:
+                max_vid_number = max(max_vid_number, int(m.group(1)))
+
+    def _add_theme(theme: Any) -> None:
+        text = str(theme or "").strip()
+        if not text:
+            return
+        key = normalize_theme_key(text)
+        if key and key not in seen_keys:
+            seen_keys.add(key)
+            themes.append(text)
+
+    video_queues_dir = project_root / "queues" / "video"
+    if video_queues_dir.is_dir():
+        files = sorted(video_queues_dir.rglob("*.json"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+        for path in files:
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8-sig"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            videos = doc.get("videos") if isinstance(doc, dict) else None
+            if not isinstance(videos, list):
+                continue
+            for item in videos:
+                if not isinstance(item, dict):
+                    continue
+                _note_vid(item.get("asset_id"))
+                _add_theme(item.get("theme"))
+
+    videos_out_dir = project_root / "output" / "stock_videos"
+    if videos_out_dir.is_dir():
+        for run_dir in sorted(videos_out_dir.iterdir(), key=lambda p: p.name, reverse=True):
+            if not run_dir.is_dir():
+                continue
+            assets_dir = run_dir / "assets"
+            if assets_dir.is_dir():
+                for child in assets_dir.iterdir():
+                    if child.is_dir():
+                        _note_vid(child.name)
+                        meta_path = child / "metadata.json"
+                        if meta_path.is_file():
+                            try:
+                                meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+                                if isinstance(meta, dict):
+                                    _add_theme(meta.get("title"))
+                            except (OSError, UnicodeError, json.JSONDecodeError):
+                                pass
+
+    return {
+        "themes": themes,
+        "next_video_number": max_vid_number + 1,
+        "total_unique_themes": len(themes),
+    }
+
+
+def build_planner_output_schema(*, kind: str, image_type: str | None, count: int) -> dict[str, Any]:
+    if kind == "video":
+        item_schema: dict[str, Any] = {
+            "type": "object",
+            "additionalProperties": False,
+            "required": [
+                "theme",
+                "category_hint",
+                "aspect_ratio",
+                "duration",
+                "prompt",
+                "trend_signal",
+                "buyer_use_case",
+            ],
+            "properties": {
+                "theme": {"type": "string", "minLength": 5},
+                "category_hint": {
+                    "type": "string",
+                    "enum": [
+                        "motion_background",
+                        "reels_backdrop",
+                        "broll_lifestyle",
+                        "nature_ambient",
+                        "seasonal_motion",
+                    ],
+                },
+                "aspect_ratio": {"type": "string", "enum": list(VALID_VIDEO_ASPECTS)},
+                "duration": {"type": "integer", "minimum": 5, "maximum": 15},
+                "prompt": {"type": "string", "minLength": 40},
+                "trend_signal": {"type": "string", "minLength": 2},
+                "buyer_use_case": {"type": "string", "minLength": 3},
+            },
+        }
+    elif image_type == "icon_set":
+        item_schema = {
+            "type": "object",
+            "additionalProperties": False,
+            "required": [
+                "domain",
+                "theme",
+                "source_type",
+                "topic_score",
+                "icon_1",
+                "icon_2",
+                "icon_3",
+                "icon_4",
+                "palette",
+                "research",
+            ],
+            "properties": {
+                "domain": {"type": "string", "minLength": 2},
+                "theme": {"type": "string", "minLength": 4},
+                "source_type": {"type": "string", "enum": ["TREND", "SEASONAL", "EVERGREEN"]},
+                "topic_score": {"type": "integer", "minimum": 70, "maximum": 98},
+                "icon_1": {"type": "string", "minLength": 2},
+                "icon_2": {"type": "string", "minLength": 2},
+                "icon_3": {"type": "string", "minLength": 2},
+                "icon_4": {"type": "string", "minLength": 2},
+                "palette": {"type": "string", "minLength": 3},
+                "research": {
+                    "type": "object",
+                    "properties": {
+                        "buyer_use_case": {"type": "string"},
+                        "trend_signal": {"type": "string"},
+                        "differentiation_reason": {"type": "string"},
+                    },
+                },
+            },
+        }
+    else:
+        item_schema = {
+            "type": "object",
+            "additionalProperties": False,
+            "required": [
+                "domain",
+                "theme",
+                "source_type",
+                "topic_score",
+                "palette",
+                "aspect_ratio",
+                "prompt",
+                "negative_prompt",
+                "research",
+            ],
+            "properties": {
+                "domain": {"type": "string", "minLength": 2},
+                "theme": {"type": "string", "minLength": 5},
+                "source_type": {
+                    "type": "string",
+                    "enum": ["TREND_COMMERCIAL", "SEASONAL_COMMERCIAL", "EVERGREEN_COMMERCIAL"],
+                },
+                "topic_score": {"type": "integer", "minimum": 70, "maximum": 98},
+                "palette": {"type": "string", "minLength": 5},
+                "aspect_ratio": {"type": "string", "enum": ["16:9", "9:16"]},
+                "prompt": {"type": "string", "minLength": 60},
+                "negative_prompt": {"type": "string", "minLength": 10},
+                "research": {
+                    "type": "object",
+                    "properties": {
+                        "buyer_persona": {"type": "string"},
+                        "buyer_use_case": {"type": "string"},
+                        "trend_signal": {"type": "string"},
+                        "differentiation_reason": {"type": "string"},
+                        "art_direction": {"type": "string"},
+                        "copy_space": {"type": "string"},
+                        "metadata_seed_keywords": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                        },
+                    },
+                },
+            },
+        }
+
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["batch_notes", "items"],
+        "properties": {
+            "batch_notes": {"type": "string", "minLength": 5},
+            "items": {
+                "type": "array",
+                "minItems": count,
+                "maxItems": count,
+                "items": item_schema,
+            },
+        },
+    }
+
+
+def _load_prompt_template(project_root: Path, *, kind: str, image_type: str | None) -> str:
+    if kind == "video":
+        name = "planner_video_v1.txt"
+    elif image_type == "icon_set":
+        name = "planner_image_icon_set_v1.txt"
+    else:
+        name = "planner_image_commercial_bg_v1.txt"
+    path = project_root / "config" / "prompts" / name
+    return path.read_text(encoding="utf-8").strip()
+
+
+def discover_cli_executable(name: str) -> str | None:
+    found = shutil.which(name)
+    if found:
+        return found
+    if os.name == "nt":
+        candidates: list[Path] = []
+        for env_var in ("APPDATA", "LOCALAPPDATA"):
+            base = os.environ.get(env_var)
+            if not base:
+                continue
+            base_path = Path(base)
+            candidates.extend(
+                [
+                    base_path / name / "bin" / f"{name}.exe",
+                    base_path / name / "bin" / f"{name}.cmd",
+                    base_path / "npm" / f"{name}.cmd",
+                    base_path / "npm" / f"{name}.exe",
+                    base_path / "Programs" / "Antigravity" / "bin" / f"{name}.cmd",
+                    base_path / "Programs" / "Antigravity" / "bin" / f"{name}.exe",
+                ]
+            )
+        home = Path.home()
+        candidates.extend(
+            [
+                home / ".local" / "bin" / f"{name}.exe",
+                home / ".local" / "bin" / f"{name}.cmd",
+                home / ".cargo" / "bin" / f"{name}.exe",
+            ]
+        )
+        for path in candidates:
+            if path.is_file():
+                return str(path)
+    return None
+
+
+def inspect_cli_help(
+    executable: str,
+    subargs: tuple[str, ...] = ("--help",),
+    *,
+    run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+) -> str:
+    key = (executable, subargs)
+    if key in _CLI_HELP_CACHE:
+        return _CLI_HELP_CACHE[key]
+    try:
+        proc = run_fn(
+            [executable, *subargs],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=15,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        text = f"{proc.stdout or ''}\n{proc.stderr or ''}"
+    except Exception:
+        text = ""
+    _CLI_HELP_CACHE[key] = text
+    return text
+
+
+def _strip_code_fences(text: str) -> str:
+    stripped = text.strip()
+    m = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", stripped, flags=re.DOTALL | re.IGNORECASE)
+    return m.group(1).strip() if m else stripped
+
+
+def _extract_balanced_json_objects(text: str) -> list[dict[str, Any]]:
+    decoder = json.JSONDecoder()
+    found: list[dict[str, Any]] = []
+    idx = 0
+    length = len(text)
+    while idx < length:
+        brace = text.find("{", idx)
+        if brace == -1:
+            break
+        try:
+            obj, end = decoder.raw_decode(text, brace)
+            if isinstance(obj, dict):
+                found.append(obj)
+            idx = max(end, brace + 1)
+        except json.JSONDecodeError:
+            idx = brace + 1
+    return found
+
+
+def _unwrap_planner_dict(obj: dict[str, Any], *, depth: int = 0) -> dict[str, Any]:
+    if depth > 4:
+        return obj
+    if isinstance(obj.get("items"), list):
+        return obj
+    for key in ("structured_output", "structuredOutput", "data"):
+        val = obj.get(key)
+        if isinstance(val, dict) and val:
+            return _unwrap_planner_dict(val, depth=depth + 1)
+    for key in ("response", "result", "output", "text", "content", "message"):
+        val = obj.get(key)
+        if isinstance(val, dict) and val:
+            unwrapped = _unwrap_planner_dict(val, depth=depth + 1)
+            if isinstance(unwrapped.get("items"), list):
+                return unwrapped
+        elif isinstance(val, str) and val.strip():
+            parsed = extract_json_payload(val, _depth=depth + 1)
+            if isinstance(parsed.get("items"), list):
+                return parsed
+    return obj
+
+
+def extract_json_payload(raw_output: str, *, _depth: int = 0) -> dict[str, Any]:
+    """Parse JSON from `agy --output-format json`, `codex exec`, or raw fenced JSON."""
+    if _depth > 4:
+        raise PlannerError("exceeded JSON unwrap depth while parsing planner response")
+    cleaned = _strip_code_fences(raw_output)
+    if not cleaned:
+        raise PlannerError("planner CLI returned empty output")
+    try:
+        direct = json.loads(cleaned)
+    except json.JSONDecodeError:
+        direct = None
+
+    if isinstance(direct, dict):
+        if (direct.get("is_error") is True or str(direct.get("status") or "").lower() == "error") and not isinstance(
+            direct.get("items"), list
+        ):
+            err_msg = direct.get("error") or direct.get("message") or direct.get("response") or str(direct)
+            raise PlannerError(f"planner CLI returned error envelope: {str(err_msg)[:400]}")
+        unwrapped = _unwrap_planner_dict(direct, depth=_depth)
+        if isinstance(unwrapped.get("items"), list):
+            return unwrapped
+        return unwrapped
+
+    objects = _extract_balanced_json_objects(cleaned)
+    for candidate in reversed(objects):
+        unwrapped = _unwrap_planner_dict(candidate, depth=_depth)
+        if isinstance(unwrapped.get("items"), list):
+            return unwrapped
+    if objects:
+        return _unwrap_planner_dict(objects[-1], depth=_depth)
+    raise PlannerError(f"planner CLI output did not contain a valid JSON object (preview: {cleaned[:240]!r})")
+
+
+def _build_inline_prompt(instructions: str, brief: dict[str, Any]) -> str:
+    brief_json = json.dumps(brief, ensure_ascii=False, separators=(",", ":"))
+    return (
+        f"{instructions}\n\n"
+        f"PLANNING BRIEF (JSON):\n{brief_json}\n\n"
+        "Respond with ONLY one valid JSON object matching `output_schema`. "
+        "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
+    )
+
+
+def _should_use_brief_file(executable: str, inline_prompt: str, brief_mode: str) -> bool:
+    if brief_mode == "file":
+        return True
+    if brief_mode == "inline":
+        return False
+    # On Windows, .cmd/.bat shims pass through cmd.exe (8191-char limit & newline sensitivity).
+    if executable.lower().endswith((".cmd", ".bat")):
+        return True
+    return len(inline_prompt) > 20000
+
+
+def invoke_agy_planner(
+    *,
+    project_root: Path,
+    inline_prompt: str,
+    brief_path: Path,
+    schema_path: Path,
+    model: str | None = None,
+    brief_mode: str = "auto",
+    executable: str | None = None,
+    timeout_seconds: int = 300,
+    run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    progress=print,
+) -> str:
+    exe = executable or discover_cli_executable("agy")
+    if not exe:
+        raise PlannerError(
+            "Antigravity CLI (`agy`) was not found on PATH. Install/configure `agy` or pass `--planner codex`."
+        )
+    help_text = inspect_cli_help(exe, ("--help",), run_fn=run_fn)
+    supports_output_format = ("--output-format" in help_text) or (not help_text)
+    supports_json_schema = "--json-schema" in help_text
+    supports_model = ("--model" in help_text) or (not help_text)
+    supports_disable_slash = "--disable-slash-commands" in help_text
+
+    use_file = _should_use_brief_file(exe, inline_prompt, brief_mode)
+    if use_file:
+        try:
+            rel_brief = brief_path.relative_to(project_root).as_posix()
+        except ValueError:
+            rel_brief = str(brief_path)
+        prompt_arg = (
+            f"Read the planning brief JSON file at {rel_brief} and return ONLY one valid JSON object "
+            "matching its output_schema. Do not edit or create any files and do not run shell commands."
+        )
+    else:
+        prompt_arg = inline_prompt
+
+    def _build_cmd(include_schema: bool) -> list[str]:
+        cmd = [exe]
+        if supports_output_format:
+            cmd.extend(["--output-format", "json"])
+        if supports_disable_slash:
+            cmd.append("--disable-slash-commands")
+        if model and supports_model:
+            cmd.extend(["--model", model])
+        if include_schema and supports_json_schema:
+            cmd.extend(["--json-schema", str(schema_path)])
+        cmd.extend(["-p", prompt_arg])
+        return cmd
+
+    cmd = _build_cmd(include_schema=supports_json_schema)
+    progress(
+        f"[planner] running agy ({'brief-file' if use_file else 'inline'}"
+        + (f", model={model}" if model else "")
+        + ")..."
+    )
+    proc = run_fn(
+        cmd,
+        cwd=str(project_root),
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout_seconds,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+
+    if proc.returncode != 0 and supports_json_schema:
+        combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
+        if any(token in combined_err for token in ("json-schema", "schema", "unknown option", "unexpected argument")):
+            progress("[planner] agy rejected --json-schema flag; retrying without --json-schema")
+            proc = run_fn(
+                _build_cmd(include_schema=False),
+                cwd=str(project_root),
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_seconds,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        raise PlannerError(f"agy planner failed (exit {proc.returncode}): {detail[:600]}")
+    return proc.stdout or ""
+
+
+def invoke_codex_planner(
+    *,
+    project_root: Path,
+    inline_prompt: str,
+    schema_path: Path,
+    model: str | None = None,
+    executable: str | None = None,
+    timeout_seconds: int = 300,
+    run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    progress=print,
+) -> str:
+    exe = executable or discover_cli_executable("codex")
+    if not exe:
+        raise PlannerError(
+            "OpenAI Codex CLI (`codex`) was not found on PATH. Install/sign in to `codex` or pass `--planner agy`."
+        )
+    help_text = inspect_cli_help(exe, ("exec", "--help"), run_fn=run_fn)
+    supports_ephemeral = "--ephemeral" in help_text
+    supports_output_schema = "--output-schema" in help_text
+    supports_output_last = "--output-last-message" in help_text
+
+    with tempfile.TemporaryDirectory(prefix="stock-codex-planner-") as tmpdir:
+        out_msg_path = Path(tmpdir) / "last_message.json"
+        cmd = [exe, "exec", "--sandbox", "read-only"]
+        if supports_ephemeral:
+            cmd.append("--ephemeral")
+        if model:
+            cmd.extend(["--model", model])
+        if supports_output_schema:
+            cmd.extend(["--output-schema", str(schema_path)])
+        if supports_output_last:
+            cmd.extend(["--output-last-message", str(out_msg_path)])
+        cmd.append("-")
+
+        progress(f"[planner] running codex exec (read-only{f', model={model}' if model else ''})...")
+        proc = run_fn(
+            cmd,
+            cwd=str(project_root),
+            input=inline_prompt,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_seconds,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or "").strip()
+            raise PlannerError(f"codex planner failed (exit {proc.returncode}): {detail[:600]}")
+        if supports_output_last and out_msg_path.is_file():
+            content = out_msg_path.read_text(encoding="utf-8").strip()
+            if content:
+                return content
+        return proc.stdout or ""
+
+
+def _parse_aspect_ratios(raw: str | Sequence[str] | None, *, default: tuple[str, ...]) -> list[str]:
+    if not raw:
+        return list(default)
+    parts: list[str] = []
+    items = [raw] if isinstance(raw, str) else list(raw)
+    for entry in items:
+        for token in str(entry).split(","):
+            cleaned = token.strip()
+            if cleaned and cleaned not in parts:
+                parts.append(cleaned)
+    return parts or list(default)
+
+
+def _assemble_and_validate_image_queue(
+    *,
+    project_root: Path,
+    payload: dict[str, Any],
+    image_type: str,
+    count: int,
+    allowed_aspects: list[str],
+    existing_themes: list[str],
+    trends_files: list[str],
+    planner: str,
+    stamp: str,
+) -> dict[str, Any]:
+    raw_items = payload.get("items")
+    if not isinstance(raw_items, list) or len(raw_items) != count:
+        got = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
+        raise PlannerValidationError(f"expected exactly {count} planned image items, got {got}")
+
+    run_id = f"TF_AGY_{'BG' if image_type == 'commercial_background' else 'ICON'}_{stamp}"
+    generated_at = now_kl_iso()
+    assets: list[dict[str, Any]] = []
+    batch_themes: list[str] = []
+
+    for idx, raw in enumerate(raw_items, start=1):
+        if not isinstance(raw, dict):
+            raise PlannerValidationError(f"items[{idx - 1}] must be an object")
+        theme = str(raw.get("theme") or "").strip()
+        conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes])
+        if conflict is not None:
+            raise PlannerValidationError(
+                f"items[{idx - 1}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
+            )
+        batch_themes.append(theme)
+
+        domain = str(raw.get("domain") or ("Commercial Background" if image_type == "commercial_background" else "General Business")).strip()
+        palette = str(raw.get("palette") or "").strip()
+        if not palette:
+            raise PlannerValidationError(f"items[{idx - 1}] is missing a non-empty palette")
+        raw_score = raw.get("topic_score", 88)
+        try:
+            score = int(round(float(raw_score)))
+        except (TypeError, ValueError):
+            score = 88
+        score = max(0, min(100, score))
+
+        research = raw.get("research") if isinstance(raw.get("research"), dict) else {}
+        if image_type == "commercial_background":
+            source_type = str(raw.get("source_type") or "TREND_COMMERCIAL").strip()
+            aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            if aspect not in ("16:9", "9:16") or aspect not in allowed_aspects:
+                raise PlannerValidationError(
+                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for commercial_background"
+                )
+            prompt = str(raw.get("prompt") or "").strip()
+            negative_prompt = str(raw.get("negative_prompt") or "").strip()
+            if len(prompt) < 40:
+                raise PlannerValidationError(f"items[{idx - 1}] prompt is too short ({len(prompt)} chars)")
+            if not negative_prompt:
+                negative_prompt = "text, letters, numbers, logos, watermarks, brands, human faces, 4-panel grid"
+            asset: dict[str, Any] = {
+                "asset_type": "commercial_background",
+                "domain": domain,
+                "theme": theme,
+                "source_type": source_type,
+                "topic_score": score,
+                "topic_bucket": "APPROVED",
+                "palette": palette,
+                "status": "APPROVED",
+                "topic_finder_version": PLANNER_VERSION,
+                "prompt": prompt,
+                "negative_prompt": negative_prompt,
+                "aspect_ratio": aspect,
+                "resolution": "4K",
+                "remove_background": False,
+                "research": research,
+            }
+        else:
+            source_type = str(raw.get("source_type") or "TREND").strip()
+            icons = [str(raw.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
+            if any(not icon for icon in icons):
+                raise PlannerValidationError(f"items[{idx - 1}] icon_set requires non-empty icon_1..icon_4")
+            if len({icon.lower() for icon in icons}) < 4:
+                raise PlannerValidationError(f"items[{idx - 1}] icon_1..icon_4 must be 4 distinct concepts")
+            asset = {
+                "domain": domain,
+                "theme": theme,
+                "source_type": source_type,
+                "topic_score": score,
+                "topic_bucket": "APPROVED",
+                "icon_1": icons[0],
+                "icon_2": icons[1],
+                "icon_3": icons[2],
+                "icon_4": icons[3],
+                "palette": palette,
+                "status": "APPROVED",
+                "topic_finder_version": PLANNER_VERSION,
+                "research": research,
+            }
+        assets.append(asset)
+
+    # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
+    # allocate guaranteed unique AST###### IDs atomically from SQLite.
+    queue: dict[str, Any] = {
+        "run_id": run_id,
+        "topic_finder_version": PLANNER_VERSION,
+        "generated_at": generated_at,
+        "research": {
+            "planner": planner,
+            "image_type": image_type,
+            "batch_notes": str(payload.get("batch_notes") or "").strip(),
+            "trends_files": trends_files,
+            "human_review_required": True,
+        },
+        "assets": assets,
+    }
+
+    provisional = deepcopy(queue)
+    for idx, asset in enumerate(provisional["assets"], start=1):
+        asset["asset_id"] = f"AST{idx:06d}"
+
+    schema_file = project_root / "schemas" / "topic_queue.schema.json"
+    if schema_file.is_file():
+        schema = json.loads(schema_file.read_text(encoding="utf-8"))
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(provisional)
+    validate_topic_queue(provisional)
+    return queue
+
+
+def _assemble_and_validate_video_queue(
+    *,
+    payload: dict[str, Any],
+    count: int,
+    allowed_aspects: list[str],
+    video_model: str,
+    video_scale: str,
+    default_duration: int,
+    next_video_number: int,
+    existing_themes: list[str],
+    trends_files: list[str],
+    planner: str,
+    stamp: str,
+) -> dict[str, Any]:
+    from tools.generate_stock_videos import normalize_and_validate_queue
+
+    raw_items = payload.get("items")
+    if not isinstance(raw_items, list) or len(raw_items) != count:
+        got = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
+        raise PlannerValidationError(f"expected exactly {count} planned video items, got {got}")
+
+    max_dur = MODEL_MAX_DURATION.get(video_model.strip().lower(), 15)
+    videos: list[dict[str, Any]] = []
+    batch_themes: list[str] = []
+
+    for idx, raw in enumerate(raw_items, start=1):
+        if not isinstance(raw, dict):
+            raise PlannerValidationError(f"items[{idx - 1}] must be an object")
+        theme = str(raw.get("theme") or "").strip()
+        conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes])
+        if conflict is not None:
+            raise PlannerValidationError(
+                f"items[{idx - 1}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
+            )
+        batch_themes.append(theme)
+
+        aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+        if aspect not in VALID_VIDEO_ASPECTS or aspect not in allowed_aspects:
+            raise PlannerValidationError(
+                f"items[{idx - 1}] invalid aspect_ratio {aspect!r}; expected one of {allowed_aspects}"
+            )
+
+        raw_dur = raw.get("duration", default_duration)
+        try:
+            duration = int(raw_dur)
+        except (TypeError, ValueError):
+            duration = default_duration
+        duration = max(5, min(max_dur, duration))
+
+        prompt = str(raw.get("prompt") or "").strip()
+        if len(prompt) < 40:
+            raise PlannerValidationError(f"items[{idx - 1}] video prompt is too short ({len(prompt)} chars)")
+
+        asset_id = f"VID{next_video_number + idx - 1:06d}"
+        videos.append(
+            {
+                "asset_id": asset_id,
+                "theme": theme,
+                "category_hint": str(raw.get("category_hint") or "motion_background").strip(),
+                "mode": "t2v",
+                "model": video_model,
+                "aspect_ratio": aspect,
+                "duration": duration,
+                "scale": video_scale,
+                "loop": False,
+                "prompt": prompt,
+                "trend_signal": str(raw.get("trend_signal") or "").strip(),
+                "buyer_use_case": str(raw.get("buyer_use_case") or "").strip(),
+            }
+        )
+
+    queue: dict[str, Any] = {
+        "run_id": f"VID_AGY_{stamp}",
+        "planner": planner,
+        "planner_version": PLANNER_VERSION,
+        "generated_at": now_kl_iso(),
+        "notes": str(payload.get("batch_notes") or "").strip(),
+        "trends_files": trends_files,
+        "videos": videos,
+    }
+    normalize_and_validate_queue(
+        queue,
+        queue_dir=Path("."),
+        default_model=video_model,
+        default_scale=video_scale,
+        default_max_credits=None,
+        check_files_exist=False,
+    )
+    return queue
+
+
+def plan_stock_queue(
+    *,
+    project_root: Path,
+    kind: str,
+    image_type: str = "commercial_background",
+    count: int | None = None,
+    trends_paths: Sequence[Path] = (),
+    allow_no_trends: bool = False,
+    style_refs_dir: Path | None = None,
+    aspect_ratios: str | Sequence[str] | None = None,
+    video_model: str = DEFAULT_VIDEO_MODEL,
+    video_scale: str = DEFAULT_VIDEO_SCALE,
+    video_duration: int = 8,
+    planner: str = "agy",
+    planner_model: str | None = None,
+    brief_mode: str = "auto",
+    avoid_topics: Sequence[str] = (),
+    include_default_avoid: bool = True,
+    extra_instructions: str = "",
+    output_path: Path | None = None,
+    database_path: Path | None = None,
+    max_attempts: int = 2,
+    timeout_seconds: int = 300,
+    dry_run_prompt: bool = False,
+    executable: str | None = None,
+    run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    progress=print,
+) -> PlannerRunResult:
+    norm_kind = kind.strip().lower()
+    if norm_kind not in VALID_KINDS:
+        raise ValueError(f"kind must be one of {VALID_KINDS}, got {kind!r}")
+    norm_planner = planner.strip().lower()
+    if norm_planner not in VALID_PLANNERS:
+        raise ValueError(f"planner must be one of {VALID_PLANNERS}, got {planner!r}")
+    if brief_mode not in VALID_BRIEF_MODES:
+        raise ValueError(f"brief_mode must be one of {VALID_BRIEF_MODES}, got {brief_mode!r}")
+
+    eff_image_type: str | None = None
+    if norm_kind == "image":
+        eff_image_type = image_type.strip().lower()
+        if eff_image_type not in VALID_IMAGE_TYPES:
+            raise ValueError(f"image_type must be one of {VALID_IMAGE_TYPES}, got {image_type!r}")
+    else:
+        if video_scale.strip().lower() not in VALID_ADOBE_VIDEO_SCALES:
+            raise ValueError(f"video_scale must be one of {VALID_ADOBE_VIDEO_SCALES}, got {video_scale!r}")
+
+    eff_count = int(count if count is not None else (4 if norm_kind == "image" else 3))
+    if eff_count < 1 or eff_count > 20:
+        raise ValueError(f"count must be between 1 and 20, got {eff_count}")
+
+    resolved_trends: list[Path] = []
+    for path in trends_paths:
+        resolved = path if path.is_absolute() else project_root / path
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Trends report not found: {resolved}")
+        resolved_trends.append(resolved)
+    if not resolved_trends:
+        latest = find_latest_trends_report(project_root, kind=norm_kind)
+        if latest is not None:
+            resolved_trends.append(latest)
+        elif not allow_no_trends:
+            hint_cmd = (
+                "python tools/fetch_google_trends.py --video --backend trendspyg --gprop youtube --geo US"
+                if norm_kind == "video"
+                else "python tools/fetch_google_trends.py --backend trendspyg --geo US"
+            )
+            raise FileNotFoundError(
+                f"No Google Trends report found for kind={norm_kind} under work_io/topic_finder/. "
+                f"Run `{hint_cmd}` first or pass `--allow-no-trends`."
+            )
+
+    trends_summary = compact_trends_reports(resolved_trends) if resolved_trends else {
+        "sources": [],
+        "radar_ranked": [],
+        "related_rising": [],
+        "category_rising": [],
+        "related_top": [],
+        "rss_candidates": [],
+    }
+
+    eff_style_dir = (
+        (style_refs_dir if style_refs_dir.is_absolute() else project_root / style_refs_dir)
+        if style_refs_dir is not None
+        else project_root / "work_io" / "style_refs" / norm_kind
+    )
+    style_refs = load_style_refs(eff_style_dir)
+
+    if norm_kind == "image":
+        history = collect_image_history(project_root, database_path=database_path)
+        existing_themes: list[str] = history["themes"]
+        next_video_number = 1
+    else:
+        history = collect_video_history(project_root)
+        existing_themes = history["themes"]
+        next_video_number = int(history["next_video_number"])
+
+    default_aspects = ("1:1",) if eff_image_type == "icon_set" else ("16:9", "9:16")
+    allowed_aspects = _parse_aspect_ratios(aspect_ratios, default=default_aspects)
+
+    combined_avoid: list[str] = []
+    if include_default_avoid:
+        combined_avoid.extend(DEFAULT_AVOID_TOPICS)
+    combined_avoid.extend(str(t).strip() for t in avoid_topics if str(t).strip())
+
+    instructions = _load_prompt_template(project_root, kind=norm_kind, image_type=eff_image_type)
+    output_schema = build_planner_output_schema(kind=norm_kind, image_type=eff_image_type, count=eff_count)
+    stamp = now_kl_stamp()
+
+    briefs_dir = project_root / "work_io" / "topic_finder" / "planner_briefs"
+    briefs_dir.mkdir(parents=True, exist_ok=True)
+    brief_path = briefs_dir / f"brief_{norm_kind}_{stamp}.json"
+    schema_path = briefs_dir / f"schema_{norm_kind}_{stamp}.json"
+
+    base_brief: dict[str, Any] = {
+        "kind": norm_kind,
+        "image_type": eff_image_type,
+        "requested_count": eff_count,
+        "allowed_aspect_ratios": allowed_aspects,
+        "seasonal_window": _seasonal_window_note(),
+        "trends_signals": trends_summary,
+        "style_refs": style_refs,
+        "avoid_topics": combined_avoid,
+        "extra_instructions": extra_instructions.strip(),
+        "existing_themes": existing_themes[:80],
+        "instructions": instructions,
+        "output_schema": output_schema,
+    }
+    if norm_kind == "video":
+        base_brief["video_defaults"] = {
+            "model": video_model,
+            "scale": video_scale,
+            "preferred_duration_seconds": video_duration,
+        }
+
+    write_json_atomic(base_brief, brief_path)
+    write_json_atomic(output_schema, schema_path)
+    inline_prompt = _build_inline_prompt(instructions, base_brief)
+
+    if dry_run_prompt:
+        return PlannerRunResult(
+            kind=norm_kind,
+            image_type=eff_image_type,
+            planner=norm_planner,
+            output_path=None,
+            brief_path=brief_path,
+            queue=None,
+            trends_files=[p.name for p in resolved_trends],
+            style_ref_files=[r["file"] for r in style_refs],
+            existing_theme_count=len(existing_themes),
+            attempts=0,
+            dry_run_prompt=True,
+            prompt_preview=inline_prompt,
+        )
+
+    last_error: Exception | None = None
+    repair_feedback: str | None = None
+
+    for attempt in range(1, max(1, max_attempts) + 1):
+        attempt_brief = deepcopy(base_brief)
+        if repair_feedback:
+            attempt_brief["repair_feedback"] = (
+                f"Previous attempt failed strict validation: {repair_feedback}. "
+                "Generate completely fresh themes and fix every validation issue."
+            )
+            write_json_atomic(attempt_brief, brief_path)
+            attempt_prompt = _build_inline_prompt(instructions, attempt_brief)
+        else:
+            attempt_prompt = inline_prompt
+
+        try:
+            if norm_planner == "agy":
+                raw_out = invoke_agy_planner(
+                    project_root=project_root,
+                    inline_prompt=attempt_prompt,
+                    brief_path=brief_path,
+                    schema_path=schema_path,
+                    model=planner_model,
+                    brief_mode=brief_mode,
+                    executable=executable,
+                    timeout_seconds=timeout_seconds,
+                    run_fn=run_fn,
+                    progress=progress,
+                )
+            else:
+                raw_out = invoke_codex_planner(
+                    project_root=project_root,
+                    inline_prompt=attempt_prompt,
+                    schema_path=schema_path,
+                    model=planner_model,
+                    executable=executable,
+                    timeout_seconds=timeout_seconds,
+                    run_fn=run_fn,
+                    progress=progress,
+                )
+
+            payload = extract_json_payload(raw_out)
+            if norm_kind == "image":
+                queue = _assemble_and_validate_image_queue(
+                    project_root=project_root,
+                    payload=payload,
+                    image_type=eff_image_type or "commercial_background",
+                    count=eff_count,
+                    allowed_aspects=allowed_aspects,
+                    existing_themes=existing_themes,
+                    trends_files=[p.name for p in resolved_trends],
+                    planner=norm_planner,
+                    stamp=stamp,
+                )
+            else:
+                queue = _assemble_and_validate_video_queue(
+                    payload=payload,
+                    count=eff_count,
+                    allowed_aspects=allowed_aspects,
+                    video_model=video_model,
+                    video_scale=video_scale.lower(),
+                    default_duration=video_duration,
+                    next_video_number=next_video_number,
+                    existing_themes=existing_themes,
+                    trends_files=[p.name for p in resolved_trends],
+                    planner=norm_planner,
+                    stamp=stamp,
+                )
+
+            if output_path is not None:
+                final_out = output_path if output_path.is_absolute() else project_root / output_path
+            elif norm_kind == "image":
+                tag = "bg" if eff_image_type == "commercial_background" else "icon"
+                final_out = project_root / "queues" / "incoming" / f"agy_image_{tag}_{stamp}.json"
+            else:
+                final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
+
+            write_json_atomic(queue, final_out)
+            return PlannerRunResult(
+                kind=norm_kind,
+                image_type=eff_image_type,
+                planner=norm_planner,
+                output_path=final_out,
+                brief_path=brief_path,
+                queue=queue,
+                trends_files=[p.name for p in resolved_trends],
+                style_ref_files=[r["file"] for r in style_refs],
+                existing_theme_count=len(existing_themes),
+                attempts=attempt,
+            )
+        except (PlannerError, PlannerValidationError, ValueError) as exc:
+            last_error = exc
+            repair_feedback = str(exc)
+            progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
+
+    raise PlannerError(f"Queue planning failed after {max_attempts} attempt(s): {last_error}")
