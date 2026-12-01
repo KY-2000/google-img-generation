@@ -696,10 +696,14 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 return report
             if upload_platform == "dreamstime" and ready:
                 def dreamstime_progress(stage, detail=""):
-                    emit({"overview": overview(), "upload_progress": {
+                    fields = {"overview": overview(), "upload_progress": {
                         "platform": "dreamstime", "stage": stage, "detail": redact(detail),
                         "done": len(ready.keys() & dreamstime_saved), "total": len(ready),
-                    }})
+                    }}
+                    if stage in {"dreamstime_verification", "dreamstime_verification_complete"}:
+                        log(detail, "Dreamstime", **fields)
+                    else:
+                        emit(fields)
 
                 def dreamstime_log(message, **fields):
                     log(message, "Dreamstime", **fields)

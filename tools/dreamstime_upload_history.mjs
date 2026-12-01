@@ -6,10 +6,38 @@ const UPLOADS = "https://www.dreamstime.com/upload";
 const HISTORY = `${UPLOADS}/uploads-history`;
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-export async function openHistory(page, { existing = false, fromUploads = false, refresh = false } = {}) {
-  const table = page.getByRole("table").filter({ hasText: "ORIGINAL FILENAME" });
+const matches = (page, url) => page.url().split(/[?#]/, 1)[0].replace(/\/$/, "") === url;
+
+class VerificationRequired extends Error {}
+
+async function checkVerification(page) {
+  for (const frame of page.frames()) {
+    const prompt = frame.getByText(/press\s*&\s*hold|confirm you are\s+a human|not a bot/i).first();
+    if (!await prompt.isVisible().catch(() => false)) continue;
+    if (frame !== page.mainFrame()) {
+      // The widget may remain mounted in a hidden iframe after verification.
+      const element = await frame.frameElement().catch(() => null);
+      if (!element) continue;
+      const visible = await element.isVisible().catch(() => false);
+      await element.dispose();
+      if (!visible) continue;
+    }
+    throw new VerificationRequired("Dreamstime needs human verification in Edge.");
+  }
+}
+
+export async function openHistory(page, { existing = false, fromUploads = false, refresh = false,
+                                          verifyOnly = false, timeout = 12_000 } = {}) {
+  const table = page.getByRole("table")
+    .filter({ has: page.getByRole("columnheader", { name: /^original filename$/i }) })
+    .filter({ has: page.getByRole("columnheader", { name: /^status$/i }) });
   const navigation = { waitUntil: "domcontentloaded", timeout: 15_000 };
   try {
+    if (existing || fromUploads) await checkVerification(page);
+    if (verifyOnly) {
+      if (matches(page, HISTORY) && await table.isVisible()) return table;
+      throw new VerificationRequired("Waiting for the Dreamstime Upload History table.");
+    }
     if (fromUploads) {
       await page.getByRole("link", { name: "Uploads history", exact: true }).click({ timeout: 8000 });
     } else if (!existing) {
@@ -17,17 +45,21 @@ export async function openHistory(page, { existing = false, fromUploads = false,
     } else if (refresh && await table.isVisible()) {
       await page.reload(navigation);
     }
-    await table.waitFor({ timeout: 12_000 });
-  } catch {
-    await page.bringToFront().catch(() => {});
-    const text = await page.locator("body").innerText({ timeout: 2000 }).catch(() => "");
-    if (/confirm you are|not a bot|press & hold/i.test(text)) {
-      throw new Error("Dreamstime needs human verification. Complete it in the opened Edge tab, then click Retry Failed.");
+    const deadline = Date.now() + timeout;
+    while (true) {
+      await checkVerification(page);
+      if (matches(page, HISTORY) && await table.isVisible()) return table;
+      if (Date.now() >= deadline) break;
+      await new Promise(resolve => setTimeout(resolve, 250));
     }
-    const currentPath = new URL(page.url()).pathname;
-    throw new Error(`Dreamstime Upload History did not show its filename table (${currentPath}). In the opened Edge tab, sign in if needed and open Uploads history, then click Retry Failed.`);
+  } catch (error) {
+    if (error instanceof VerificationRequired) throw error;
+    await checkVerification(page);
+    if (error.name !== "TimeoutError") throw error;
   }
-  return table;
+  await page.bringToFront().catch(() => {});
+  const currentPath = new URL(page.url()).pathname;
+  throw new Error(`Dreamstime Upload History did not show its filename table (${currentPath}). In the opened Edge tab, sign in if needed and open Uploads history, then click Retry Failed.`);
 }
 
 async function readRows(table) {
@@ -46,9 +78,10 @@ async function readPager(jump) {
   } : null);
 }
 
-export async function readPage(table, jump, index, currentRows, { next, timeout = 8000 } = {}) {
+export async function readPage(table, jump, index, currentRows, { next, timeout = 8000, guard = async () => {} } = {}) {
   const previous = JSON.stringify(currentRows);
   for (let attempt = 0; attempt < 2; attempt++) {
+    await guard();
     const current = (await readPager(jump))?.current;
     if (current !== index) {
       try {
@@ -64,6 +97,7 @@ export async function readPage(table, jump, index, currentRows, { next, timeout 
     }
     const deadline = Date.now() + timeout;
     while (true) {
+      await guard();
       const pager = await readPager(jump);
       if (pager?.current === index) {
         const rows = await readRows(table);
@@ -76,17 +110,19 @@ export async function readPage(table, jump, index, currentRows, { next, timeout 
   throw new Error(`Dreamstime Upload History page ${index} did not finish loading after two attempts. Click Retry Failed to check again.`);
 }
 
-async function main(cdp, refresh) {
+async function main(cdp, refresh, verifyOnly) {
   const { chromium } = await loadPlaywright();
   const browser = await chromium.connectOverCDP(cdp, { timeout: 10_000 });
   const context = browser.contexts()[0];
   const pages = context.pages();
-  const matches = (page, url) => page.url().split(/[?#]/, 1)[0].replace(/\/$/, "") === url;
   const existing = pages.find(page => matches(page, HISTORY));
   const uploads = existing ? undefined : pages.find(page => matches(page, UPLOADS));
-  const page = existing || uploads || await context.newPage();
+  let page = existing || uploads;
   try {
-    const table = await openHistory(page, { existing: Boolean(existing), fromUploads: Boolean(uploads), refresh });
+    if (verifyOnly && !existing) throw new VerificationRequired("Open Dreamstime Upload History in the same Edge window.");
+    page ||= await context.newPage();
+    const table = await openHistory(page, { existing: Boolean(existing), fromUploads: Boolean(uploads), refresh, verifyOnly });
+    const guard = () => checkVerification(page);
     const items = new Map();
     const jump = page.locator("input.changepage");
     const next = page.locator(".dt-next a#js-next");
@@ -94,23 +130,31 @@ async function main(cdp, refresh) {
     const pager = await readPager(jump);
     const count = pager?.count || 1;
     if (count > 1 && pager.current !== 1) {
-      rows = await readPage(table, jump, 1, rows);
+      rows = await readPage(table, jump, 1, rows, { guard });
     }
     for (let index = 1; index <= count; index++) {
-      if (index > 1) rows = await readPage(table, jump, index, rows, { next });
+      if (index > 1) rows = await readPage(table, jump, index, rows, { next, guard });
       for (const [name, status] of rows) {
         if (!items.has(name)) items.set(name, status);
       }
     }
+    await guard();
+    if (!matches(page, HISTORY) || !await table.isVisible()) {
+      if (verifyOnly) throw new VerificationRequired("Waiting for the Dreamstime Upload History table.");
+      throw new Error("Dreamstime Upload History disappeared while checking its records. Open Uploads history and retry.");
+    }
     console.log(JSON.stringify(Object.fromEntries(items)));
+  } catch (error) {
+    if (error instanceof VerificationRequired && !verifyOnly) await page?.bringToFront().catch(() => {});
+    throw error;
   } finally {
     await browser.close();
   }
 }
 
 if (isMain) {
-  main(process.argv[2], process.argv.includes("--refresh")).catch(error => {
+  main(process.argv[2], process.argv.includes("--refresh"), process.argv.includes("--verification-wait")).catch(error => {
     console.error(error.message);
-    process.exitCode = 1;
+    process.exitCode = error instanceof VerificationRequired ? 3 : 1;
   });
 }

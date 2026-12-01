@@ -46,7 +46,10 @@ description, keywords, and subject categories in `dreamstime_metadata.json`.
 CSV export and retries reuse the saved result. Set `DREAMSTIME_FTP_USER_ID` and
 `DREAMSTIME_FTP_PASSWORD` in `.env`, and sign in to Dreamstime in the automation
 Edge profile. If Dreamstime is still processing the files, **Retry Failed**
-checks the existing upload history. Dreamstime generates its own images with
+checks the existing upload history. When Dreamstime opens **Press & Hold**,
+the app plays a Windows alert and waits up to 15 minutes. Complete verification
+in the same Edge tab. The app resumes after the **Original Filename** and
+**Status** columns are visible in **Uploads history**. Dreamstime generates its own images with
 separate asset IDs and resumes from those assets. Review the destination drafts
 before submitting. In the Dreamstime preview, select an older queue with
 confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.

@@ -15,6 +15,13 @@ from tools.prepare_dreamstime_csv import MIN_SR_PRICE_USD, dreamstime_ftp, expor
 from .manager_runtime import ensure_edge_cdp
 
 
+VERIFICATION_TIMEOUT_SECONDS = 15 * 60
+
+
+class DreamstimeVerificationRequired(RuntimeError):
+    """The contributor must complete verification in Edge."""
+
+
 class DreamstimeTitleRejected(RuntimeError):
     """Upload History definitively rejected a CSV for its title length."""
 
@@ -63,10 +70,12 @@ def _save_state(root: Path, state: dict) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def read_history(root: Path, cdp: str, refresh: bool = False) -> dict[str, str]:
+def read_history(root: Path, cdp: str, refresh: bool = False, *, verification_wait: bool = False) -> dict[str, str]:
     command = ["node", str(root / "tools" / "dreamstime_upload_history.mjs"), cdp]
     if refresh:
         command.append("--refresh")
+    if verification_wait:
+        command.append("--verification-wait")
     for attempt in range(2):
         result = subprocess.run(
             command,
@@ -76,15 +85,43 @@ def read_history(root: Path, cdp: str, refresh: bool = False) -> dict[str, str]:
         if not result.returncode:
             return json.loads(result.stdout)
         error = result.stderr.strip()
+        if result.returncode == 3:
+            raise DreamstimeVerificationRequired(error)
         if attempt or "Execution context was destroyed" not in error:
             raise RuntimeError(error or "Could not read Dreamstime Upload History.")
+
+
+def _read_history_with_verification(root, cdp, refresh, should_stop, progress):
+    try:
+        return read_history(root, cdp, refresh), 0
+    except DreamstimeVerificationRequired:
+        start = time.monotonic()
+        deadline = start + VERIFICATION_TIMEOUT_SECONDS
+        progress("dreamstime_verification", "Complete Press & Hold in Edge. Waiting up to 15 minutes for Uploads history.")
+        while not should_stop() and time.monotonic() < deadline:
+            try:
+                history = read_history(root, cdp, verification_wait=True)
+            except DreamstimeVerificationRequired:
+                for _ in range(3):
+                    if should_stop() or time.monotonic() >= deadline:
+                        break
+                    time.sleep(1)
+            else:
+                if should_stop():
+                    break
+                progress("dreamstime_verification_complete", "Upload History is visible. Continuing automatically.")
+                return history, time.monotonic() - start
+        if should_stop():
+            raise InterruptedError("Dreamstime upload stopped") from None
+        raise TimeoutError("Dreamstime verification timed out after 15 minutes. Complete it in Edge, then click Retry Failed.") from None
 
 
 def _check_history(root, cdp, filenames, expected, should_stop, progress, stage):
     deadline = time.monotonic() + 300
     refresh = False
     while not should_stop():
-        history = read_history(root, cdp, refresh)
+        history, paused = _read_history_with_verification(root, cdp, refresh, should_stop, progress)
+        deadline += paused
         unresolved = [name for name in sorted(filenames) if expected not in history.get(name, "").casefold()]
         progress(stage, f"{len(filenames) - len(unresolved)} / {len(filenames)} confirmed in Dreamstime Upload History")
         if not unresolved:
@@ -164,7 +201,7 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
     progress("dreamstime_history", "Checking Dreamstime Upload History")
     if not ensure_edge_cdp(root, cdp, profile, log=log, should_stop=should_stop, platform="Dreamstime"):
         raise InterruptedError("Dreamstime upload stopped")
-    history = read_history(root, cdp)
+    history, _ = _read_history_with_verification(root, cdp, False, should_stop, progress)
 
     # Reconcile prior CSVs first. Sending them again on an uncertain response
     # could overwrite a draft that Dreamstime already populated.

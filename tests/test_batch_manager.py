@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Barrier, Event
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from PIL import Image
 
@@ -1451,6 +1451,39 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(dreamstime.read_history(self.root, "cdp"),
                              {"AST000001.jpg": "Processed with image ID 1"})
         self.assertEqual(read.call_count, 2)
+
+    def test_dreamstime_waits_without_reloading_for_manual_verification(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        pending = dreamstime.DreamstimeVerificationRequired("Complete Press & Hold")
+        records = {"AST000001.jpg": "Processed with image ID 1"}
+        progress = Mock()
+        with (
+            patch.object(dreamstime, "read_history", side_effect=[pending, pending, records]) as read,
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            history, _ = dreamstime._read_history_with_verification(self.root, "cdp", True, lambda: False, progress)
+        self.assertEqual(history, records)
+        self.assertEqual(read.call_args_list, [
+            call(self.root, "cdp", True),
+            call(self.root, "cdp", verification_wait=True),
+            call(self.root, "cdp", verification_wait=True),
+        ])
+        self.assertEqual([event.args[0] for event in progress.call_args_list], [
+            "dreamstime_verification", "dreamstime_verification_complete",
+        ])
+
+    def test_dreamstime_manual_verification_times_out_without_a_history_table(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        pending = dreamstime.DreamstimeVerificationRequired("Complete Press & Hold")
+        with (
+            patch.object(dreamstime, "read_history", side_effect=pending) as read,
+            patch.object(dreamstime.time, "monotonic", side_effect=[0, dreamstime.VERIFICATION_TIMEOUT_SECONDS]),
+            self.assertRaisesRegex(TimeoutError, "15 minutes"),
+        ):
+            dreamstime._read_history_with_verification(self.root, "cdp", False, lambda: False, Mock())
+        read.assert_called_once()
 
     def test_dreamstime_waits_when_history_says_file_not_processed_yet(self):
         from stock_pipeline import managed_dreamstime as dreamstime

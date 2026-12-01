@@ -58,6 +58,8 @@ FINISHED_ASSET_STAGES = {"ready", "simulated_ready", "failed", "deferred", "inte
 
 UPLOAD_STAGES = {
     "dreamstime_history": "Checking Dreamstime Upload History",
+    "dreamstime_verification": "Waiting for Dreamstime verification",
+    "dreamstime_verification_complete": "Dreamstime verification complete",
     "dreamstime_jpeg": "Uploading JPEGs to Dreamstime",
     "dreamstime_metadata": "Building Dreamstime CSV",
     "dreamstime_csv": "Importing the Dreamstime CSV",
@@ -285,6 +287,7 @@ class Desktop:
         self.closing = False
         self.run_dir = None
         self.preview_window = None
+        self.verification_window = None
         self.log_window = None
         self.gallery = None
         self.log_text = None
@@ -1080,6 +1083,32 @@ class Desktop:
             self.preview_window.destroy()
             self.preview_window = None
 
+    def dismiss_verification_alert(self):
+        if self.verification_window is not None:
+            self.verification_window.destroy()
+            self.verification_window = None
+
+    def show_verification_alert(self):
+        from tkinter import ttk
+
+        self.dismiss_verification_alert()
+        alert = self.verification_window = self.tk.Toplevel(self.window)
+        alert.title("Dreamstime needs verification")
+        alert.attributes("-topmost", True)
+        alert.resizable(False, False)
+        alert.protocol("WM_DELETE_WINDOW", self.dismiss_verification_alert)
+        panel = ttk.Frame(alert, padding=16)
+        panel.pack(fill="both", expand=True)
+        ttk.Label(panel, text="Complete Press & Hold in the Dreamstime Edge tab.\n"
+                              "The upload will resume when Upload History appears. This run waits up to 15 minutes.",
+                  wraplength=420).pack(anchor="w")
+        ttk.Button(panel, text="Dismiss", command=self.dismiss_verification_alert).pack(anchor="e", pady=(12, 0))
+        try:
+            import winsound
+            winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+        except (ImportError, RuntimeError):
+            self.window.bell()
+
     def poll(self):
         for _ in range(100):
             try:
@@ -1094,8 +1123,14 @@ class Desktop:
                 panel.update_asset_card(event["asset_progress"])
             if event.get("countdown") and panel:
                 panel.update_countdown(event["countdown"])
-            if event.get("upload_progress") and panel:
-                panel.update_upload_panel(event["upload_progress"])
+            if upload_progress := event.get("upload_progress"):
+                if panel:
+                    panel.update_upload_panel(upload_progress)
+                upload_stage = upload_progress["stage"]
+                if upload_stage == "dreamstime_verification" and not self.closing:
+                    self.show_verification_alert()
+                elif upload_stage in {"dreamstime_verification_complete", "incomplete", "stopped"}:
+                    self.dismiss_verification_alert()
             if event.get("phase") and panel:
                 panel.summary.configure(text=event["phase"])
 
@@ -1168,6 +1203,7 @@ class Desktop:
                     for asset_id in list(panel.asset_slots):
                         panel.update_asset_card({"asset_id": asset_id, "stage": "interrupted"})
                 self.dismiss_preview()
+                self.dismiss_verification_alert()
                 self.active = False
                 self.refresh_generation_entries()
                 self.push_button.state(["!disabled"])
