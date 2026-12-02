@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from time import sleep
 from uuid import uuid4
 
 from .adobe_csv import build_adobe_csv, validate_csv_images
@@ -63,7 +64,19 @@ def build_combined_batch(root: Path, registry: Registry, sources: dict[str, dict
             json.dumps({"batch_id": batch_id, "asset_ids": sorted(sources), "items": items}, indent=2), encoding="utf-8",
         )
         target = folder / batch_id
-        temporary.rename(target)
+        # Windows can briefly reject a directory rename while another process
+        # holds a handle to the directory or one of its newly staged files.
+        for delay in (0.2, 0.5, 1.0, 2.0, 4.0):
+            try:
+                temporary.rename(target)
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in {5, 32, 33}:
+                    raise
+                sleep(delay)
+            else:
+                break
+        else:
+            temporary.rename(target)
     except Exception:
         # Preserve interrupted staging for diagnosis. Its dot-prefixed folder
         # cannot be passed to the managed uploader as a completed batch.

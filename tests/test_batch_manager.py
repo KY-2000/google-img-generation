@@ -1421,6 +1421,33 @@ class ManagerTests(unittest.TestCase):
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["status"], "READY_TO_UPLOAD")
 
+    def test_adobe_batch_retries_a_windows_access_denied_during_staging(self):
+        self.write("one.json", self.production("One"))
+        rename = Path.rename
+        attempts = []
+
+        def rename_with_file_lock(source, target):
+            if source.name.startswith(".BATCH_COMBINED_"):
+                attempts.append(source)
+                if len(attempts) == 1:
+                    self.assertTrue((source / "batch_manifest.json").is_file())
+                    self.assertFalse(target.exists())
+                    self.assertFalse(self.uploads)
+                    error = PermissionError("Access is denied")
+                    error.winerror = 5
+                    raise error
+            return rename(source, target)
+
+        with (patch.object(Path, "rename", rename_with_file_lock),
+              patch("stock_pipeline.managed_adobe.sleep") as wait):
+            result = self.run_batch()
+
+        self.assertEqual(result["status"], "COMPLETE", result)
+        self.assertEqual(len(attempts), 2)
+        wait.assert_called_once()
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(result["uploaded"], 1)
+
     def test_database_failure_after_browser_receipt_is_recovered_without_reupload(self):
         from unittest.mock import patch
         from stock_pipeline.managed_adobe import reconcile_receipts
