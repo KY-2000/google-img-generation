@@ -162,11 +162,11 @@ test("batch adapter records attempts before selecting multiple images and waits 
   assert.deepEqual(actions, ["attempts", files, [233, 2]]);
 });
 
-function fixture(t) {
+function fixture(t, filenames = ["AST000001.png", "AST000002.png"]) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stock-upload-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const receipts = path.join(dir, "receipts");
-  const rows = ["AST000001.png", "AST000002.png"].map(filename => ({
+  const rows = filenames.map(filename => ({
     filename, title: "Title", keywords: "one,two", category: "8", releases: "",
   }));
   const files = rows.map(row => {
@@ -220,18 +220,40 @@ test("resume reconciles partial images and saved drafts by name, not prefix", as
   assert.equal(f.imported.length, 2);
 });
 
-test("missing attempted file stops rather than uploading again", async t => {
-  const f = fixture(t);
+test("an unverified attempt does not block a visible draft or a new file", async t => {
+  const f = fixture(t, ["AST000001.png", "AST000002.png", "AST000003.png"]);
   const upload = f.adobe.upload;
   f.adobe.upload = async (group, checkpoint) => {
     checkpoint();
     f.inventory.add(path.basename(group[0]));
     throw new Error("Disconnected before Adobe confirmed receipt");
   };
-  await assert.rejects(managedDraftUpload(f.rows, f.files, f.receipts, f.adobe), /Disconnected/);
+  await assert.rejects(managedDraftUpload(f.rows.slice(0, 2), f.files, f.receipts, f.adobe), /Disconnected/);
+  const [visible, missing, fresh] = f.rows.map(row => row.filename);
+  const marker = path.join(f.receipts, missing + ".attempt.json");
+  const originalMarker = fs.readFileSync(marker, "utf8");
   f.adobe.upload = upload;
-  await assert.rejects(managedDraftUpload(f.rows, f.files, f.receipts, f.adobe), /Previous upload is not visible/);
-  assert.equal(f.uploads.length, 0);
+  await assert.rejects(managedDraftUpload(f.rows, f.files, f.receipts, f.adobe), /Previous upload is not visible.*AST000002\.png/);
+  assert.deepEqual(f.uploads, [fresh]);
+  assert.deepEqual(f.imported, [[visible, fresh]]);
+  assert.deepEqual([...f.verified], [visible, fresh]);
+  assert.equal(fs.readFileSync(marker, "utf8"), originalMarker);
+  assert.ok(!fs.existsSync(path.join(f.receipts, missing + ".saved.json")));
+});
+
+test("metadata import excludes a newly sent filename absent from the refreshed draft inventory", async t => {
+  const f = fixture(t);
+  const [visible, missing] = f.rows.map(row => row.filename);
+  f.adobe.upload = async (_files, checkpoint) => {
+    checkpoint();
+    f.inventory.add(visible);
+  };
+
+  await assert.rejects(managedDraftUpload(f.rows, f.files, f.receipts, f.adobe), /Previous upload is not visible.*AST000002\.png/);
+  assert.deepEqual(f.imported, [[visible]]);
+  assert.deepEqual([...f.verified], [visible]);
+  assert.ok(fs.existsSync(path.join(f.receipts, missing + ".attempt.json")));
+  assert.ok(!fs.existsSync(path.join(f.receipts, missing + ".saved.json")));
 });
 
 test("stop between upload groups leaves the next group without an attempt", async t => {

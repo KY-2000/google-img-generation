@@ -67,12 +67,13 @@ export async function managedDraftUpload(rows, imagePaths, receipts, adobe, spli
   const pending = entries.filter(item => !item.saved);
   if (!pending.length) return;
   const inventory = await adobe.inventory(new Set(pending.map(item => item.row.filename)));
-  // Make the ambiguity check before sending any more files.
+  const unverified = new Set();
   for (const item of pending) {
     const filename = item.row.filename;
     if (item.attempted && !inventory.has(filename)) {
-      throw new Error("Previous upload is not visible for " + filename +
-        ". Check Adobe uploads and submission history before clearing its local attempt marker.");
+      // Keep the attempt on disk so this file cannot be sent a second time.
+      unverified.add(filename);
+      continue;
     }
     if (!item.attempted && inventory.has(filename)) {
       // A pre-existing draft is safe to adopt only with saved metadata
@@ -83,7 +84,7 @@ export async function managedDraftUpload(rows, imagePaths, receipts, adobe, spli
       adobe.progress?.("draft_saved", filename, filename);
     }
   }
-  const remaining = pending.filter(item => !item.saved);
+  const remaining = pending.filter(item => !item.saved && !unverified.has(item.row.filename));
   const unsent = new Map(remaining.filter(item => !inventory.has(item.row.filename)).map(item => [item.image, item]));
   const images = [...unsent.keys()];
   const chunks = images.length ? (splitUploads ? splitUploads(images) : [images]) : [];
@@ -96,17 +97,28 @@ export async function managedDraftUpload(rows, imagePaths, receipts, adobe, spli
       }
     });
   }
+  // The total Adobe draft count cannot confirm that particular files arrived.
+  const current = images.length ? await adobe.inventory(new Set(remaining.map(item => item.row.filename))) : inventory;
   if (adobe.shouldStop?.()) throw new Error("Managed upload stopped before metadata import");
-  if (remaining.length) {
-    adobe.progress?.("importing", `${remaining.length} file(s)`);
-    await adobe.importCsv(remaining.map(item => item.row));
-  }
+  const ready = [];
   for (const item of remaining) {
+    if (current.has(item.row.filename)) ready.push(item);
+    else unverified.add(item.row.filename);
+  }
+  if (ready.length) {
+    adobe.progress?.("importing", `${ready.length} file(s)`);
+    await adobe.importCsv(ready.map(item => item.row));
+  }
+  for (const item of ready) {
     if (adobe.shouldStop?.()) throw new Error("Managed upload stopped at a draft boundary");
     adobe.progress?.("saving", item.row.filename);
     await adobe.saveAndVerify(item.row);
     durableJson(item.receiptFile, { ...item.identity, status: "saved_draft", saved_at: new Date().toISOString() });
     adobe.confirmed(item.row.filename);
     adobe.progress?.("draft_saved", item.row.filename, item.row.filename);
+  }
+  if (unverified.size) {
+    throw new Error("Previous upload is not visible for " + [...unverified].join(", ") +
+      ". Check Adobe upload issues and submission history for these files before clearing their local attempt markers.");
   }
 }
