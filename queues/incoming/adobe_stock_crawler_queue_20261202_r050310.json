@@ -1,0 +1,1742 @@
+{
+  "run_id": "TF_category_crawler_20261202_r050310",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-02T05:07:19+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+      "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+      "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+      "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483",
+      "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+      "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+      "https://webmeetings.unm.edu/best-practices/index.html",
+      "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+      "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+      "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+      "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+      "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": true,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-02"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": true,
+        "research_date": "2026-12-02"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Fashion illustrations",
+        "cn": "时尚",
+        "base": "毛衣服饰插画与羊毛平晾指南",
+        "rotation": "重访。此前聚焦牛仔破口修补，本轮查针织洗护。",
+        "demand": "Woolmark 的消费者说明和服饰培训手册明确建议浅色无绒毛巾平晾及整理衣形。适合零售养护内容和洗护课例；实际操作应遵从衣物标签。",
+        "sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "refs": [
+          "W01",
+          "W02"
+        ],
+        "features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "supply": "Adobe 插画供给未知。公开索引毛衣结果包含混合媒体，未拿到当轮马来西亚站内插画卡。"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "cn": "人工智能",
+        "base": "AI 写作、草稿替换与审查流程",
+        "rotation": "重访。上次是来源核查，本轮查看对生成改稿做取舍的步骤。",
+        "demand": "Microsoft 的写作帮助体现对所选段落生成改写，再决定采用、丢弃或重生成的任务。单幅无字作品表现此取舍的可读性还需验证。",
+        "sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "refs": [
+          "A01"
+        ],
+        "features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "supply": "Adobe 插画供给未知，公开索引项目是聊天工具视频和辅助排版模板。"
+      },
+      {
+        "category": "Humor",
+        "cn": "幽默",
+        "base": "居家办公与线上会议静音漫画",
+        "rotation": "重访。上次研究预约挤压专注时间，本轮看环境噪声和误静音。",
+        "demand": "Chapman 人力资源使用漫画讲静音，University of New Mexico 与 Worcestershire 指南给出线上静音的具体使用情境。角色无字笑点仍需验证。",
+        "sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "refs": [
+          "H01",
+          "H02"
+        ],
+        "features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "supply": "仅见公共索引动画和外部真实课件，Adobe 同类插画计数、排序未知。"
+      },
+      {
+        "category": "Food illustrations",
+        "cn": "食物",
+        "base": "外带餐袋与预订订单交接",
+        "rotation": "重访。前次为团圆菜烹饪，本轮看实际自取交接和节日餐饮信息如何排版。",
+        "demand": "Square 提供门店自取和填写订单姓名的帮助。2026 年实际农历新年餐饮物料显示预订、时段、地点等信息需要相邻留白；2027 年 2 月 6 日春节距本轮 66 天。构图可用于全年。",
+        "sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "refs": [
+          "F01",
+          "F02"
+        ],
+        "features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "supply": "公开索引可确认零售递袋视频；Adobe 站内插画供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Fashion illustrations",
+        "query": "sweater illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=sweater+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-02T05:03:10+08:00",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "HTTP 403，返回验证页，停止直接访问",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN",
+        "failure": "页面提示需启用 JavaScript 并加载验证码服务；未继续访问受阻的 Adobe 搜索。"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "sweater care illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=sweater+care+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI writing illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+writing+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI editing workflow illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+editing+workflow+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Humor",
+        "query": "work from home cartoon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=work+from+home+cartoon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Humor",
+        "query": "remote work humor illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=remote+work+humor+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "takeaway food illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=takeaway+food+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "food pickup illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=food+pickup+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "UNKNOWN",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "同站访问受阻后停止",
+        "requested_media_filter": "Illustrations",
+        "supply": "UNKNOWN"
+      }
+    ],
+    "external_visual_evidence": [
+      {
+        "reference_id": "W01",
+        "category": "Fashion illustrations",
+        "title": "Woolmark 针织物培训手册第 5 页",
+        "detail_url": "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+        "preview_url": "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+        "related_planned_queries": [
+          "sweater illustration",
+          "sweater care illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "左上绿针织衣平摊在浅毛巾，画面只露上身和一袖。周围是多栏护理文字、熨烫和折叠照；衣形可辨但整理的手势和完整袖口未展示。"
+      },
+      {
+        "reference_id": "W02",
+        "category": "Fashion illustrations",
+        "title": "Woolmark 针织物培训手册第 4 页",
+        "detail_url": "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4",
+        "preview_url": "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4",
+        "related_planned_queries": [
+          "sweater illustration",
+          "sweater care illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "部分相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "以纵向小图显示衣物标签、手洗与洗衣机开口，右页主要为平晾文字。培训页能把不同操作分段，平晾机械关系仍需单独画。"
+      },
+      {
+        "reference_id": "A01",
+        "category": "Artificial Intelligence",
+        "title": "Microsoft Word 局部编辑帮助截图",
+        "detail_url": "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+        "preview_url": "https://support.microsoft.com/en-us/word/copilot/media/edit-rewrite-content/edit-content-with-copilot.png",
+        "related_planned_queries": [
+          "AI writing illustration",
+          "AI editing workflow illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "深灰高亮的数行文字上覆盖一个浅色输入与改写选项菜单。作用段落清楚，截图依赖真实界面控件和可读文字，不能直接复用为通用概念构图。"
+      },
+      {
+        "reference_id": "A03",
+        "category": "Artificial Intelligence",
+        "title": "Microsoft Word 采用或丢弃结果的社区示图",
+        "detail_url": "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483",
+        "preview_url": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00MjI3NDgzLTYxMzQ4Nmk2RkQ2MkU2Njk3REVGNjNF?image-dimensions=950x574&revision=8",
+        "related_planned_queries": [
+          "AI writing illustration",
+          "AI editing workflow illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "UNKNOWN",
+        "preview_state": "已尝试但预览失败",
+        "visual_observation": "公开图链直连返回 HTTP 403。步骤用途可由文档文字核实，采用或丢弃界面图未完成视觉核对。"
+      },
+      {
+        "reference_id": "H01",
+        "category": "Humor",
+        "title": "Chapman 远程员工培训第 15 页",
+        "detail_url": "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+        "preview_url": "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+        "related_planned_queries": [
+          "work from home cartoon",
+          "remote work humor illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "有笔电的成人躲在衣柜旁，孩子在右侧说话。大标题、人物表情和对白一起承载笑点。适用于培训课件，若删除文字则情境解读更依赖角色。"
+      },
+      {
+        "reference_id": "H02",
+        "category": "Humor",
+        "title": "Worcestershire 线上会议礼仪单页",
+        "detail_url": "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+        "preview_url": "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+        "related_planned_queries": [
+          "work from home cartoon",
+          "remote work humor illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "六行说明左边有一组不同图标。静音行用红色划线麦克风和白字区搭配，紧邻说明正文，便于扫描；画面没有生活场景笑点。"
+      },
+      {
+        "reference_id": "F01",
+        "category": "Food illustrations",
+        "title": "Wan Hao 2026 春节外带订单第 4 页",
+        "detail_url": "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+        "preview_url": "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+        "related_planned_queries": [
+          "takeaway food illustration",
+          "food pickup illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "直接相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "上方菜名、价格、数量用红线分栏。取货日期、时段和地点集中在底部独立区，确认后有填写空间。适合信息任务，未画柜台交接。"
+      },
+      {
+        "reference_id": "F02",
+        "category": "Food illustrations",
+        "title": "Upper Palace 2026 春节外带菜单第 3 页",
+        "detail_url": "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+        "preview_url": "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+        "related_planned_queries": [
+          "takeaway food illustration",
+          "food pickup illustration"
+        ],
+        "position": "UNKNOWN",
+        "asset_id": "UNKNOWN",
+        "match_status": "部分相关",
+        "preview_state": "已打开并完成视觉核对",
+        "visual_observation": "红底金边小方格铺满菜品照片及价格，菜品识别清楚。装饰与价格占据画面，本页没有可视的取货核对动作。"
+      }
+    ],
+    "adobe_index_metadata": [
+      {
+        "category": "Artificial Intelligence",
+        "related_planned_query": "AI writing illustration",
+        "index_query": "site:stock.adobe.com AI writing illustration artificial intelligence document rewrite stock Adobe",
+        "asset_id": "2079470709",
+        "title": "Artificial intelligence chatbot creating documents and written content for business professionals. Digital writing assistant designed for fast editing, reporting and office productivity workflows.",
+        "detail_url": "https://stock.adobe.com/video/artificial-intelligence-chatbot-creating-documents-and-written-content-for-business-professionals-digital-writing-assistant-designed-for-fast-editing-reporting-and-office-productivity-workflows/2079470709",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-02",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "related_planned_query": "AI editing workflow illustration",
+        "index_query": "site:stock.adobe.com AI writing illustration artificial intelligence document rewrite stock Adobe",
+        "asset_id": "302287253",
+        "title": "Artificial Intelligence Assistance Illustration Layout",
+        "detail_url": "https://stock.adobe.com/ro/templates/artificial-intelligence-assistance-illustration-layout/302287253",
+        "preview_url": "UNKNOWN",
+        "media_type": "模板",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-02",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Humor",
+        "related_planned_query": "work from home cartoon",
+        "index_query": "Adobe stock work from home cartoon remote work humor video meeting pet work at home cartoon",
+        "asset_id": "2053260127",
+        "title": "Remote Work and Customer Support Agent Working From Home cartoon animation",
+        "detail_url": "https://stock.adobe.com/video/remote-work-and-customer-support-agent-working-from-home-cartoon-animation/2053260127",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-02",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Humor",
+        "related_planned_query": "remote work humor illustration",
+        "index_query": "Adobe stock work from home cartoon remote work humor video meeting pet work at home cartoon",
+        "asset_id": "443176820",
+        "title": "Video conference, virtual meetings, people on computer screen talking with co-workers, video call business meeting online, work from home concept, 2d animation cartoon style video clip.",
+        "detail_url": "https://stock.adobe.com/video/video-conference-virtual-meetings-people-on-computer-screen-talking-with-co-workers-video-call-business-meeting-online-work-from-home-concept-2d-animation-cartoon-style-video-clip/443176820",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-02",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      },
+      {
+        "category": "Food illustrations",
+        "related_planned_query": "food pickup illustration",
+        "index_query": "site:stock.adobe.com takeout food pickup takeaway bag pick up counter Adobe Stock illustration",
+        "asset_id": "364515512",
+        "title": "pickup of food from a restaurant in a craft paper bag, a girl picks up an order from a restaurant",
+        "detail_url": "https://stock.adobe.com/video/pickup-of-food-from-a-restaurant-in-a-craft-paper-bag-a-girl-picks-up-an-order-from-a-restaurant/364515512",
+        "preview_url": "UNKNOWN",
+        "media_type": "视频",
+        "media_filter": "UNKNOWN",
+        "sort": "UNKNOWN",
+        "position": "UNKNOWN",
+        "displayed_results": "UNKNOWN",
+        "captured_at": "UNKNOWN",
+        "research_date": "2026-12-02",
+        "match_status": "主题部分相关，媒体类型不属于本轮插画卡片",
+        "preview_state": "仅标题或元数据"
+      }
+    ],
+    "sampling_rule": "原计划每词取首页前十卡，视觉优先前两位。遇 Adobe 搜索验证后停访，站内没有卡位。替代方案先看每类 1 至 2 张可追溯的机构图解、照片、PDF 页或商业预览；若该构图影响入选或排除，则补看一例。Adobe 映射和外部视觉分开计数。",
+    "statistics": {
+      "adobe_raw_cards": 0,
+      "adobe_unique_assets": 0,
+      "adobe_preview_attempted": 0,
+      "adobe_preview_completed": 0,
+      "adobe_preview_failed_or_unclear": 0,
+      "adobe_preview_not_attempted": 0,
+      "adobe_visual_coverage": "不可计算",
+      "adobe_index_metadata_count": 5,
+      "external_preview_attempted": 8,
+      "external_preview_completed": 7,
+      "external_preview_failed_or_unclear": 1,
+      "per_category": {
+        "Fashion illustrations": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        },
+        "Artificial Intelligence": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 1,
+          "external_preview_failed_or_unclear": 1
+        },
+        "Humor": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        },
+        "Food illustrations": {
+          "adobe_raw_cards": 0,
+          "adobe_unique_assets": 0,
+          "adobe_preview_completed": 0,
+          "adobe_coverage": "不可计算",
+          "external_preview_attempted": 2,
+          "external_preview_completed": 2,
+          "external_preview_failed_or_unclear": 0
+        }
+      }
+    },
+    "history": {
+      "verified_main": "7c3ba2bc1618beb3633d755c36b9077644f76f1a",
+      "incoming_files": 37,
+      "incoming_assets": 361,
+      "production_files": 4,
+      "production_assets": 20,
+      "example_excluded": true,
+      "page_exclusion_rows": 56,
+      "confirmed_rejections": 11,
+      "history_gap": "未同步本地稿件、非公开投稿和审核后台记录无法核对。"
+    },
+    "limitations": "8 组规划为四组宽词与四组用途词。直接访问 1 组触发验证，其余 7 组停止直访；已用公开索引按主体和用途补查各类。索引保留的 5 条为视频或模板元数据，无法推断 Adobe 插画竞争。8 个外部视觉参考中有一张 Microsoft 社区示图的直链预览 403，保留为失败。图片与 PDF 页只用于构图、可用版式和近似冲突，无法核实原图细节、无缝拼接、真透明、图库市场规模或销量。本轮因站内图像证据缺口，将候选缩到 24 项。",
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Fashion illustrations",
+        "theme": "Reshaping a Wool Sweater Flat on a Towel",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "针织服饰售后编辑和洗护课程设计师",
+        "design_reuse_cases": [
+          "商品养护插页",
+          "洗衣课程步骤卡"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "俯视一件平放羊毛衫，两手轻轻将袖口和下摆推回平整轮廓，用浅毛巾显示整件平托的位置",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "topic_score": 94,
+        "decision": "APPROVED",
+        "decision_reason": "历史 Knitwear Pilling Detail for Garment Condition Guides 用纤维特写检查起球，Folded Waffle Kitchen Towels Stack on Light Background 是叠物静态陈列，本案以摊平和手势解释整形",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Fashion illustrations",
+        "theme": "Rolled Towel Press for Washed Knitwear",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "洗护品牌编辑与针织教程作者",
+        "design_reuse_cases": [
+          "洗衣手册吸水步骤",
+          "零售护理短课"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "掀开卷筒一端露出毛衣夹在两层毛巾之间",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 9,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "需另核实卷压步骤来源；同轮 C01 已服务同一护理链，两个版式的买家任务需独立"
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Fashion illustrations",
+        "theme": "Flat Mesh Rack Supporting a Sweater",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "家居用品编辑与服装售后组",
+        "design_reuse_cases": [
+          "晾晒架说明页",
+          "衣物护理常见问题"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "用网面交点与四周轮廓显示针织物受力范围",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 80,
+        "decision": "WATCHLIST",
+        "decision_reason": "Woolmark 提及网架，仍缺通用架构视觉；避免特定硬件外形"
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Fashion illustrations",
+        "theme": "Folded Knitwear Stored on a Shelf",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "衣物收纳出版编辑与服装客服",
+        "design_reuse_cases": [
+          "收纳手册小图",
+          "针织品养护页"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "用层架空间和弯处支撑提示折放",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 78,
+        "decision": "WATCHLIST",
+        "decision_reason": "折叠静物与历史毛巾叠放接近，需验证独立的支撑关系是常见买家任务"
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Fashion illustrations",
+        "theme": "Close View of Fuzzy Wool Pills",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "针织商品编辑和二手服装交易教育者",
+        "design_reuse_cases": [
+          "成色说明",
+          "商品验收指南"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "改取袖边与明色毛面",
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 69,
+        "decision": "EXCLUDED",
+        "decision_reason": "与历史 Knitwear Pilling Detail for Garment Condition Guides 的起球主视觉和判断用途相同",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Fashion illustrations",
+        "theme": "Size Guide for a Flat Sweater",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "服装技术编辑和电商商品团队",
+        "design_reuse_cases": [
+          "尺码页",
+          "客户测量卡"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "用箭头画从腋下到腋下的宽度",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 74,
+        "decision": "EXCLUDED",
+        "decision_reason": "近似历史 Flat Lay T Shirt Chest Measurement Guide with Copy Space 的平铺测胸宽用途，换衣种未改变图解任务",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Artificial Intelligence",
+        "theme": "Edited Paragraph Sliding Into Its Original Place",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "AI 课程编辑和办公教育组",
+        "design_reuse_cases": [
+          "AI 改写培训",
+          "写作者帮助页"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "一块改写段落嵌入原页空槽，两侧保留上下原段",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 83,
+        "decision": "WATCHLIST",
+        "decision_reason": "微软流程可核验，但空槽与纸卡视觉仍接近旧 Tracing an AI Answer Back to Its Source，需补核无字定位和同类图库供应",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Artificial Intelligence",
+        "theme": "Restoring a Rejected Draft Sentence",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "编辑培训师和信息架构团队",
+        "design_reuse_cases": [
+          "AI 工作坊练习",
+          "改写审查内训"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "把被取下的建议移到回收格并保持原段连续",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C07 同为纸张插拔隐喻；需要证明撤销与保留可以无字区分"
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Artificial Intelligence",
+        "theme": "Review Finger Holding a Draft Outside the Send Tray",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "企业培训设计师和文档产品内容组",
+        "design_reuse_cases": [
+          "人工复审守则",
+          "AI 采用培训单张"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "让一张建议稿在入槽前被手阻住",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "已存在历史 Review Bracket Stops Before Publication 的观察方向，需明确送审与发出之间的版式差别"
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Artificial Intelligence",
+        "theme": "Side Notes Gathering Around One Rewrite",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "知识库设计和课程作者",
+        "design_reuse_cases": [
+          "改写写作练习",
+          "编辑培训页"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "用三个短批注从侧栏围绕同一段落，保留修改后阅读路径",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 77,
+        "decision": "WATCHLIST",
+        "decision_reason": "须检查小尺寸是否读成普通文档标注；与历史引用回溯用例靠近"
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Artificial Intelligence",
+        "theme": "Answer Card Linked to a Source Line",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "文档产品和 AI 素养培训组",
+        "design_reuse_cases": [
+          "引用核查帮助页",
+          "训练幻灯片"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "改变两张纸的相对高度",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 72,
+        "decision": "EXCLUDED",
+        "decision_reason": "直接重叠历史 Tracing an AI Answer Back to Its Source",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Artificial Intelligence",
+        "theme": "Chatbot Draft Floating Over a Laptop",
+        "base_topic": "AI 写作、草稿替换与审查流程",
+        "target_buyer": "AI 产品市场编辑与宣传海报设计师",
+        "design_reuse_cases": [
+          "软件文章页眉",
+          "活动横幅"
+        ],
+        "reference_ids": [
+          "A01"
+        ],
+        "reference_urls": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content"
+        ],
+        "demand_context_sources": [
+          "https://support.microsoft.com/en-us/word/copilot/edit-rewrite-content",
+          "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/revamp-and-refine-selected-text-using-draft-with-copilot-in-word/4227483"
+        ],
+        "observed_useful_features": "把作用范围局部高亮能快速定位写作改动，其他正文保持原样可作为对照。",
+        "observed_similarity_risk": "浮动文档、输入框与通用生成符号容易和已有跨设备、追溯来源构图靠近。",
+        "distinctiveness": "将悬浮对话框换为紫色",
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 69,
+        "decision": "EXCLUDED",
+        "decision_reason": "与公开索引 Adobe 2079470709 的聊天写作概念接近，单纯换色缺少独立买家用途",
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "2079470709",
+            "detail_url": "https://stock.adobe.com/video/artificial-intelligence-chatbot-creating-documents-and-written-content-for-business-professionals-digital-writing-assistant-designed-for-fast-editing-reporting-and-office-productivity-workflows/2079470709",
+            "preview_state": "仅标题或元数据"
+          }
+        ]
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Humor",
+        "theme": "Toy Drum Stops at a Mute Gate",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "线上培训编辑和员工通讯作者",
+        "design_reuse_cases": [
+          "会议礼仪培训贴图",
+          "内部邮件主图"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "把桌下玩具鼓声画成波纹，止于一个具可读形态的实体静音门",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "topic_score": 84,
+        "decision": "WATCHLIST",
+        "decision_reason": "机构指南能证明静音任务，尚需验证无字画面能读成静音而非降噪；历史波形视觉需复核"
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Humor",
+        "theme": "Talking on Mute Behind a Glass Panel",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "办公培训内容组和职场专栏编辑",
+        "design_reuse_cases": [
+          "会议礼仪速查卡",
+          "线上会议通讯"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "把口型与挡住的三条声波做成简洁弧面",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "和 C13 同为抑制声波，需先区分不同情境；外部可见材料以说明文字承载语义"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Humor",
+        "theme": "Two Doorbells During a Video Call",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "远程团队编辑和家庭办公专栏",
+        "design_reuse_cases": [
+          "远程入职通讯",
+          "会议专栏漫画"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "一只门铃用实体声波穿过桌面边缘，另一只只在屏幕框内",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 4
+        },
+        "topic_score": 78,
+        "decision": "WATCHLIST",
+        "decision_reason": "需要确证可理解的双来源笑点和可复用培训任务"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Humor",
+        "theme": "Parent Taking a Call Among Toys",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "员工沟通设计师和远程协作编辑",
+        "design_reuse_cases": [
+          "远程工作通讯",
+          "培训页眉"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "换背景房间并挪动家中道具",
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 69,
+        "decision": "EXCLUDED",
+        "decision_reason": "与历史 Parent Working While Family Interrupts 和 Chapman 培训漫画依靠工作与家庭冲突的同一情境"
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Humor",
+        "theme": "Full Calendar Pressing Stationery",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "内部沟通与职场专栏编辑",
+        "design_reuse_cases": [
+          "工作效率文章",
+          "团队审计通讯"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "用橡皮代替铅笔并放大日期格",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 70,
+        "decision": "EXCLUDED",
+        "decision_reason": "与历史 Calendar Blocks Squeezing a Pencil 的挤压笑点和布置直接重叠",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Humor",
+        "theme": "Pet Reaction Cutouts for Video Meetings",
+        "base_topic": "居家办公与线上会议静音漫画",
+        "target_buyer": "视频教案和远程团队设计师",
+        "design_reuse_cases": [
+          "员工视频贴层",
+          "通讯表情"
+        ],
+        "reference_ids": [
+          "H01",
+          "H02"
+        ],
+        "reference_urls": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1"
+        ],
+        "demand_context_sources": [
+          "https://www.chapman.edu/faculty-staff/human-resources/_files/communicating-effectively-while-working-remotely.pdf#page=15",
+          "https://www.worcestershire.gov.uk/sites/default/files/2024-04/UN3E206%20-%20Online%20meeting%20guidelines.pdf#page=1",
+          "https://webmeetings.unm.edu/best-practices/index.html"
+        ],
+        "observed_useful_features": "家庭办公对比在小图中可以读出；简化的静音标志适合搭配简短说明。",
+        "observed_similarity_risk": "人、笔电、孩子及对白构成已有近邻；纯声波也易误读成音频降噪。",
+        "distinctiveness": "用猫狗独立外形表达会议惊讶",
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 6,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 73,
+        "decision": "EXCLUDED",
+        "decision_reason": "用途要求透明，且历史 Teleworking Rabbit at a Desk 已覆盖宠物办公室笑点"
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Food illustrations",
+        "theme": "Pickup Slip Meets the Matching Meal Bag at the Counter",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "餐饮自取运营编辑和小店菜单设计师",
+        "design_reuse_cases": [
+          "自取步骤海报",
+          "订单确认邮件横幅"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "在同一个交接点将顾客手中取餐凭条推到餐袋票签旁，形成一对可匹配留白框",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "topic_score": 94,
+        "decision": "APPROVED",
+        "decision_reason": "旧 Sealed Christmas Bakery Takeaway Box for Pickup Notices 是封盒静物，Return Parcel with a Blank Replacement Label 是替换运输标签；本案展示柜台核对与交接。Adobe 364515512 的索引只描述提袋动作",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_christmas_pilot.json"
+        ],
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "364515512",
+            "detail_url": "https://stock.adobe.com/video/pickup-of-food-from-a-restaurant-in-a-craft-paper-bag-a-girl-picks-up-an-order-from-a-restaurant/364515512",
+            "preview_state": "仅标题或元数据"
+          }
+        ]
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Food illustrations",
+        "theme": "Scheduled Pickup Slot Beside a Meal Tray",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "餐厅营销团队和活动订餐运营",
+        "design_reuse_cases": [
+          "团圆宴预订页",
+          "节日取餐提醒"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "将一段等候时段画为盘边可排字的小卡槽",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 81,
+        "decision": "WATCHLIST",
+        "decision_reason": "预订窗口可核验，缺无字视觉能够传达时段的证据，同轮优先验证单一柜台核对动作"
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Food illustrations",
+        "theme": "Two Doors for Collection and Dining",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "餐厅访客体验与店铺导视组",
+        "design_reuse_cases": [
+          "迎宾标识教案",
+          "餐厅网站到达页"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "两道入口共用一个前台，将取餐路径在过厅可视化",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 78,
+        "decision": "WATCHLIST",
+        "decision_reason": "真实场馆路线差异大；与历史 Continuous Step Free Path from Drop Off to a Venue Plaza 途径表达相近",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Food illustrations",
+        "theme": "Separate Hot and Cold Takeout Compartments",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "餐饮用品编辑与店员培训组",
+        "design_reuse_cases": [
+          "外卖打包帮助卡",
+          "包装目录图解"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "在单纸袋剖面展示两类容器隔开",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "topic_score": 80,
+        "decision": "WATCHLIST",
+        "decision_reason": "尚需独立操作依据和容器对照，避免把概念图读成通用食品安全流程"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Food illustrations",
+        "theme": "Sealed Holiday Takeaway Box with Blank Sign",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "节庆烘焙运营和店铺设计师",
+        "design_reuse_cases": [
+          "圣诞自取公告",
+          "商品推广"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "调整封盒标签的位置和色彩",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 3,
+          "组合多样性": 1
+        },
+        "topic_score": 72,
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Sealed Christmas Bakery Takeaway Box for Pickup Notices 直接同题",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_christmas_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Food illustrations",
+        "theme": "Whole-Fish Reunion Menu Hero",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "亚洲餐饮设计和节庆预订营销",
+        "design_reuse_cases": [
+          "团队宴会宣传",
+          "团圆菜单页眉"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "由红色菜单改成米色右边留白",
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "topic_score": 75,
+        "decision": "EXCLUDED",
+        "decision_reason": "与旧 Scallion Oil Landing on a Whole Steamed Fish 的整鱼、菜单留白和节庆用例近似，原动作移除也未增加说明价值",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ]
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 2,
+      "WATCHLIST": 13,
+      "EXCLUDED": 9
+    },
+    "next_round": "下一轮优先轮换背景、图标、教育和可持续。先验证排版底图、线下导视、家庭实验和日用品保养的宽词及代表性插画预览。AI 改写、远程会议幽默候选等可明确复核不同构图后再评。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Reshaping a Wool Sweater Flat on a Towel",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "heather sage, oatmeal, ivory, warm grey",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a knitwear care insert and a laundry lesson handout. Look directly down onto one plain wool crewneck sweater laid fully flat on a pale lint free towel. Place the towel and sweater across the left two thirds. Show two naturally posed hands gently nudging one ribbed cuff and the lower hem into alignment with the body, with fingertips resting on the fabric and the garment entirely supported. Keep the whole silhouette legible, including the other sleeve, the neckline, and both shoulder seams. Use small believable knitted loops, slightly matte damp wool, and restrained towel texture, rendered with a calm coloured pencil and gouache finish. Use soft indirect daylight without a hard diagonal shadow. Leave the right third warm ivory and clear for care instructions. Deliver a single 16:9 picture without a hanger, branding, printed symbols, or words.",
+      "negative_prompt": "hanging sweater, raised cuff, folded garment stack, drying machine, heated radiator, garment stretched under tension, distorted hands, extra fingers, direct sun, recognizable logo, lettering, care symbol, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Fashion illustrations",
+        "base_topic": "毛衣服饰插画与羊毛平晾指南",
+        "target_buyer": "针织服饰售后编辑和洗护课程设计师",
+        "design_reuse_cases": [
+          "商品养护插页",
+          "洗衣课程步骤卡"
+        ],
+        "reference_ids": [
+          "W01",
+          "W02"
+        ],
+        "reference_urls": [
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=4"
+        ],
+        "demand_context_sources": [
+          "https://www.woolmark.com/care/how-to-dry-wool-sweater/",
+          "https://www.woolmark.com/globalassets/_06-new-woolmark/_industry/certification/_old-certification/_licensee-portal/learn-about-wool/training-manuals/sweater-care-guide#page=5"
+        ],
+        "observed_useful_features": "浅毛巾和毛衣形成清晰材质与轮廓反差，适合快速识别平放状态。",
+        "observed_similarity_risk": "市场近邻多为衣物平铺、面料特写或叠放，静态毛巾视图无法示意手势和整形。",
+        "distinctiveness": "俯视一件平放羊毛衫，两手轻轻将袖口和下摆推回平整轮廓，用浅毛巾显示整件平托的位置",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "历史 Knitwear Pilling Detail for Garment Condition Guides 用纤维特写检查起球，Folded Waffle Kitchen Towels Stack on Light Background 是叠物静态陈列，本案以摊平和手势解释整形",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ],
+        "demand_evidence": "Woolmark 的消费者说明和服饰培训手册明确建议浅色无绒毛巾平晾及整理衣形。适合零售养护内容和洗护课例；实际操作应遵从衣物标签。",
+        "similar_content_review": "历史 Knitwear Pilling Detail for Garment Condition Guides 用纤维特写检查起球，Folded Waffle Kitchen Towels Stack on Light Background 是叠物静态陈列，本案以摊平和手势解释整形",
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 143,
+        "production_visual_checks_and_scoring": "明确服务商品养护和洗护教学，效用24分。核对整件衣物实际平托在毛巾上、双手仅轻推边线，衣袖不悬垂，右侧可排字。",
+        "hard_gates": {
+          "明确买家任务": "通过",
+          "可追溯证据": "通过，以公开机构指南和已检查替代视觉为准",
+          "实质原创改动": "通过",
+          "适合4K交付": "通过，出图后按本项构图核验",
+          "明显品牌或知识产权风险": "未发现，原创通用主体及构图",
+          "已知相似性复核": "通过。对照已知排除、可访问队列和列明的公开近邻，Adobe 站内完整供给无法核对。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Pickup Slip Meets the Matching Meal Bag at the Counter",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "kraft brown, brick red, warm ivory, muted olive",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a restaurant pickup sign and an order confirmation email. Show a small counter from a shallow overhead angle. Place one plain upright kraft food bag on the left, with a simple rectangular ticket clipped securely to its front fold. From the near edge show one customer hand placing its own rectangular claim slip beside the bag. Make the two tickets nearly adjacent and clearly paired through one small matching geometric stamp in the same corner of each. Leave most of both ticket surfaces blank and keep the outlines separate. Use lightly textured gouache, subtle kraft folds, a plain brick red counter edge, and gentle indoor light with natural contact shadows. Keep the right third an uninterrupted ivory copy field for an order instruction. Deliver one 16:9 illustration without readable text, logos, branding, or a visible payment terminal.",
+      "negative_prompt": "delivery driver, payment terminal, parcel shipping label, open food display, visible brand, third ticket, QR code, written order number, barcode, oversized lantern, clutter, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C19",
+        "category": "Food illustrations",
+        "base_topic": "外带餐袋与预订订单交接",
+        "target_buyer": "餐饮自取运营编辑和小店菜单设计师",
+        "design_reuse_cases": [
+          "自取步骤海报",
+          "订单确认邮件横幅"
+        ],
+        "reference_ids": [
+          "F01",
+          "F02"
+        ],
+        "reference_urls": [
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3"
+        ],
+        "demand_context_sources": [
+          "https://squareup.com/help/gb/en/article/6866-in-store-and-curbside-pickup-with-square-online-store",
+          "https://js.squareup.com/help/gb/en/article/6679-orders-in-square-pos-setup-guide",
+          "https://celebratorydelights.com/wp-content/uploads/2025/12/CNY-2026_Brochure_Web_15-Dec.pdf#page=4",
+          "https://upperpalace.com.my/wp-content/uploads/2026/02/2026-CNY-Set-Menu-GS.pdf#page=3",
+          "https://www.info.gov.hk/gia/general/202605/15/P2026051400300p.htm"
+        ],
+        "observed_useful_features": "菜单图片能快速识别餐饮情境；订单表用分区使取货条件容易找到。",
+        "observed_similarity_risk": "节庆美食静物、前台递袋和封口包装已经出现；若凭条关系读不出，容易变成通用袋子静物。",
+        "distinctiveness": "在同一个交接点将顾客手中取餐凭条推到餐袋票签旁，形成一对可匹配留白框",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "旧 Sealed Christmas Bakery Takeaway Box for Pickup Notices 是封盒静物，Return Parcel with a Blank Replacement Label 是替换运输标签；本案展示柜台核对与交接。Adobe 364515512 的索引只描述提袋动作",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_christmas_pilot.json"
+        ],
+        "closest_adobe_index_comparisons": [
+          {
+            "asset_id": "364515512",
+            "detail_url": "https://stock.adobe.com/video/pickup-of-food-from-a-restaurant-in-a-craft-paper-bag-a-girl-picks-up-an-order-from-a-restaurant/364515512",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "demand_evidence": "Square 提供门店自取和填写订单姓名的帮助。2026 年实际农历新年餐饮物料显示预订、时段、地点等信息需要相邻留白；2027 年 2 月 6 日春节距本轮 66 天。构图可用于全年。",
+        "similar_content_review": "旧 Sealed Christmas Bakery Takeaway Box for Pickup Notices 是封盒静物，Return Parcel with a Blank Replacement Label 是替换运输标签；本案展示柜台核对与交接。Adobe 364515512 的索引只描述提袋动作",
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_christmas_pilot.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 143,
+        "production_visual_checks_and_scoring": "自取说明和确认邮件均能复用，效用24分。核对两张票各自归属、并列但不重叠，同位置几何印记便于配对。后期可换真实订单信息，英文提示词不生成字码。",
+        "hard_gates": {
+          "明确买家任务": "通过",
+          "可追溯证据": "通过，以公开机构指南和已检查替代视觉为准",
+          "实质原创改动": "通过",
+          "适合4K交付": "通过，出图后按本项构图核验",
+          "明显品牌或知识产权风险": "未发现，原创通用主体及构图",
+          "已知相似性复核": "通过。对照已知排除、可访问队列和列明的公开近邻，Adobe 站内完整供给无法核对。"
+        }
+      }
+    }
+  ]
+}
