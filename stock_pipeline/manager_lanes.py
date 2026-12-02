@@ -90,7 +90,17 @@ class LocalStockPipeline(StockPipeline):
 
     def generate_local(self, *, prompt, aspect_ratio, resolution, **_kwargs):
         cli, command = local_command(self.project_root, self.text_encoder, self.image_quant)
-        sizes = {"16:9": (4096, 2304), "9:16": (2304, 4096), "1:1": (4096, 4096)}
+        sizes = {
+            "16:9": (4096, 2304),
+            "9:16": (2304, 4096),
+            "1:1": (4096, 4096),
+            "4:3": (4096, 3072),
+            "3:4": (3072, 4096),
+            "3:2": (4096, 2752),
+            "2:3": (2752, 4096),
+            "4:5": (3264, 4096),
+            "5:4": (4096, 3264),
+        }
         width, height = sizes[aspect_ratio]
         if resolution != "4K":
             scale = {"512": 0.125, "1K": 0.25, "2K": 0.5}[resolution]

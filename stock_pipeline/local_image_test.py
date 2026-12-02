@@ -23,7 +23,17 @@ ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
 def preview_size(aspect_ratio: str) -> tuple[int, int]:
-    return {"16:9": (2048, 1152), "9:16": (1152, 2048), "1:1": (2048, 2048)}[aspect_ratio]
+    return {
+        "16:9": (2048, 1152),
+        "9:16": (1152, 2048),
+        "1:1": (2048, 2048),
+        "4:3": (2048, 1536),
+        "3:4": (1536, 2048),
+        "3:2": (2048, 1376),
+        "2:3": (1376, 2048),
+        "4:5": (1632, 2048),
+        "5:4": (2048, 1632),
+    }[aspect_ratio]
 
 
 def run_sd_cli(command, cwd, should_stop, on_line):

@@ -8,11 +8,14 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Callable
 
+from .contracts import VALID_STOCK_ASPECT_RATIOS
 from .manager_runtime import redactor
 from .queue_planner import (
+    IMAGE_TYPE_SPECS,
     PlannerCancelledError,
     PlannerRunResult,
     PlannerValidationError,
+    default_icon_set_aspects,
     find_latest_trends_report,
     parse_trends_keywords,
     plan_stock_queue,
@@ -26,14 +29,32 @@ IDEA_PLACEHOLDER = (
 )
 
 IMAGE_TYPE_CHOICES: tuple[tuple[str, str], ...] = (
-    ("商业背景图 (16:9 / 9:16)", "commercial_background"),
-    ("4格图标集 (1:1)", "icon_set"),
+    ("商业背景图 / 留白场景", "commercial_background"),
+    ("无缝平铺图案 / 花纹壁纸", "seamless_pattern"),
+    ("独立抠图元素 / 剪贴画贴纸", "isolated_clipart"),
+    ("商业主题插画 / 概念视觉", "editorial_illustration"),
+    ("高清材质 / 肌理背景", "texture_material"),
+    ("产品展示台 / 空镜 Mockup", "mockup_stage"),
+    ("贺卡请柬边框 / 装饰画框", "card_frame_border"),
+    ("图标集 (4/6/8/9/12格等)", "icon_set"),
+    ("自由定制商业图 (不限模板)", "custom_freeform"),
 )
+ICON_COUNT_PRESETS: tuple[str, ...] = ("4", "6", "8", "9", "12", "16")
 ASPECT_CHOICES: tuple[tuple[str, str], ...] = (
-    ("16:9 + 9:16 混合", "16:9,9:16"),
-    ("仅 16:9 横图", "16:9"),
-    ("仅 9:16 竖图", "9:16"),
+    ("自动按类型推荐", ""),
+    ("全主流混搭 (16:9/9:16/1:1/4:3/3:4)", "16:9,9:16,1:1,4:3,3:4"),
+    ("横竖混搭 (16:9 + 9:16)", "16:9,9:16"),
+    ("16:9 横图 (Banner / PPT)", "16:9"),
+    ("9:16 竖图 (Reels / 手机壁纸)", "9:16"),
+    ("1:1 方形 (图案 / 贴纸 / 图标)", "1:1"),
+    ("4:3 横版 (演示 / 贺卡)", "4:3"),
+    ("3:4 竖版 (海报 / 请柬 / 小红书)", "3:4"),
+    ("3:2 摄影横版 (Vertex/本地)", "3:2"),
+    ("2:3 印刷竖版 (Vertex/本地)", "2:3"),
+    ("4:5 社媒竖版 (Vertex/本地)", "4:5"),
+    ("5:4 展示横版 (Vertex/本地)", "5:4"),
 )
+COUNT_PRESETS: tuple[str, ...] = ("2", "4", "6", "8", "12", "20", "30", "50")
 TRENDS_MODE_CHOICES: tuple[tuple[str, str], ...] = (
     ("自动（填词查实时 Trends / 留空用最新本地）", "auto"),
     ("仅复用最新本地 Trends", "latest"),
@@ -55,6 +76,7 @@ def execute_manual_plan(
     aspect_ratios: str,
     planner: str,
     enable_web_research: bool,
+    icons_per_image: int = 4,
     should_stop: Callable[[], bool] | None = None,
     progress: Callable[[str], None] = print,
     trends_runner=run_manual_trends_research,
@@ -126,7 +148,8 @@ def execute_manual_plan(
         trends_paths=trends_paths,
         use_latest_trends=use_latest_trends,
         allow_no_trends=allow_no_trends,
-        aspect_ratios=aspect_ratios,
+        aspect_ratios=aspect_ratios or None,
+        icons_per_image=icons_per_image,
         planner=planner,
         user_topic_idea=clean_idea,
         enable_web_research=enable_web_research,
@@ -203,6 +226,13 @@ def format_asset_research(asset: dict[str, Any]) -> str:
         ("美术与留白", " | ".join(filter(None, (research.get("art_direction"), research.get("copy_space"))))),
     )
     lines = [f"{label}：{str(value).strip()}" for label, value in pairs if str(value or "").strip()]
+    icons = research.get("icons")
+    if isinstance(icons, list) and icons:
+        grid = f" · {research['icon_grid']}" if research.get("icon_grid") else ""
+        lines.append(
+            f"包含图标 ({len(icons)}个{grid})："
+            + " · ".join(f"{i}. {str(v).strip()}" for i, v in enumerate(icons, start=1) if str(v).strip())
+        )
     seeds = research.get("metadata_seed_keywords")
     if isinstance(seeds, list) and seeds:
         lines.append("关键词种子：" + ", ".join(str(s).strip() for s in seeds if str(s).strip()))
@@ -246,6 +276,7 @@ class PlannerTab:
         self.trends_mode_map = dict(TRENDS_MODE_CHOICES)
 
         self.image_type_label = tk.StringVar(value=IMAGE_TYPE_CHOICES[0][0])
+        self.icons_per_image_var = tk.StringVar(value="4")
         self.count_var = tk.StringVar(value="4")
         self.aspect_label = tk.StringVar(value=ASPECT_CHOICES[0][0])
         self.planner_var = tk.StringVar(value="agy")
@@ -315,28 +346,37 @@ class PlannerTab:
         ttk.Label(row1, text="图片类型", style="Card.TLabel").pack(side="left", padx=(0, 6))
         self.type_picker = ttk.Combobox(
             row1, textvariable=self.image_type_label, values=tuple(k for k, _ in IMAGE_TYPE_CHOICES),
-            width=21, state="readonly",
+            width=23, state="readonly",
         )
-        self.type_picker.pack(side="left", padx=(0, 14))
+        self.type_picker.pack(side="left", padx=(0, 10))
         self.type_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_aspect_controls())
 
-        ttk.Label(row1, text="数量", style="Card.TLabel").pack(side="left", padx=(0, 6))
-        self.count_picker = ttk.Combobox(
-            row1, textvariable=self.count_var, values=tuple(str(i) for i in range(1, 13)),
-            width=4, state="readonly",
+        self.icon_count_frame = ttk.Frame(row1, style="Card.TFrame")
+        ttk.Label(self.icon_count_frame, text="每张图标数", style="Card.TLabel").pack(side="left", padx=(0, 4))
+        self.icon_count_picker = ttk.Combobox(
+            self.icon_count_frame, textvariable=self.icons_per_image_var, values=ICON_COUNT_PRESETS, width=4,
         )
-        self.count_picker.pack(side="left", padx=(0, 14))
+        self.icon_count_picker.pack(side="left", padx=(0, 10))
+        self.icon_count_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_aspect_controls())
 
-        ttk.Label(row1, text="画幅", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.count_label = ttk.Label(row1, text="张数(可手填)", style="Card.TLabel")
+        self.count_label.pack(side="left", padx=(0, 5))
+        self.count_picker = ttk.Combobox(
+            row1, textvariable=self.count_var, values=COUNT_PRESETS,
+            width=5,
+        )
+        self.count_picker.pack(side="left", padx=(0, 10))
+
+        ttk.Label(row1, text="画幅", style="Card.TLabel").pack(side="left", padx=(0, 5))
         self.aspect_picker = ttk.Combobox(
             row1, textvariable=self.aspect_label, values=tuple(k for k, _ in ASPECT_CHOICES),
-            width=16, state="readonly",
+            width=25, state="readonly",
         )
-        self.aspect_picker.pack(side="left", padx=(0, 14))
+        self.aspect_picker.pack(side="left", padx=(0, 10))
 
-        ttk.Label(row1, text="AI 引擎", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        ttk.Label(row1, text="AI 引擎", style="Card.TLabel").pack(side="left", padx=(0, 5))
         self.planner_picker = ttk.Combobox(
-            row1, textvariable=self.planner_var, values=PLANNER_CHOICES, width=7, state="readonly"
+            row1, textvariable=self.planner_var, values=PLANNER_CHOICES, width=6, state="readonly"
         )
         self.planner_picker.pack(side="left")
 
@@ -436,7 +476,7 @@ class PlannerTab:
         self.domain_entry.pack(side="left", padx=(0, 10))
         ttk.Label(meta1, text="画幅", style="Card.TLabel").pack(side="left", padx=(0, 6))
         self.item_aspect_picker = ttk.Combobox(
-            meta1, textvariable=self.edit_aspect_var, values=("16:9", "9:16"), width=6, state="readonly"
+            meta1, textvariable=self.edit_aspect_var, values=VALID_STOCK_ASPECT_RATIOS, width=6, state="readonly"
         )
         self.item_aspect_picker.pack(side="left")
 
@@ -490,7 +530,7 @@ class PlannerTab:
             self.icon_entries.append(entry)
         ttk.Label(
             self.icon_editor_frame,
-            text="说明：4格图标集在生图阶段会自动套用 config/prompts/image_prompt_v1.txt 模板生成 2×2 纯白底平面图标提示词。",
+            text="说明：4格图标集在生图阶段会自动套用 config/prompts/image_prompt_v1.txt 模板，并按上方所选画幅自动适配 2×2 或 1×4 排布。",
             style="Card.TLabel", wraplength=540,
         ).pack(anchor="w", pady=(6, 0))
 
@@ -540,18 +580,30 @@ class PlannerTab:
             self.status_var.set(f"无法打开风格参考目录：{exc}")
 
     def _sync_aspect_controls(self):
+        choices = tuple(k for k, _ in ASPECT_CHOICES)
+        self.aspect_picker.configure(values=choices)
+        if self.aspect_label.get() not in choices:
+            self.aspect_label.set(choices[0])
         image_type = self.image_type_map.get(self.image_type_label.get(), "commercial_background")
         if image_type == "icon_set":
-            self.aspect_picker.configure(values=("1:1",))
-            self.aspect_label.set("1:1")
-            self.aspect_picker.state(["disabled"])
+            if not self.icon_count_frame.winfo_ismapped():
+                self.icon_count_frame.pack(side="left", before=self.count_label)
+            try:
+                n_icons = max(2, int(self.icons_per_image_var.get().strip()))
+            except ValueError:
+                n_icons = 4
+            rec = "/".join(default_icon_set_aspects(n_icons))
+            hint_extra = f"（当前每张 {n_icons} 个图标，自动匹配网格排布）"
         else:
-            choices = tuple(k for k, _ in ASPECT_CHOICES)
-            self.aspect_picker.configure(values=choices)
-            if self.aspect_label.get() not in choices:
-                self.aspect_label.set(choices[0])
-            if not self.running:
-                self.aspect_picker.state(["!disabled"])
+            if self.icon_count_frame.winfo_ismapped():
+                self.icon_count_frame.pack_forget()
+            rec = "/".join(IMAGE_TYPE_SPECS.get(image_type, {}).get("default_aspects", ("16:9", "9:16")))
+            hint_extra = ""
+        if not self.running:
+            self.aspect_picker.state(["!disabled"])
+            self.icon_count_picker.state(["!disabled"])
+            if not self.draft_queue:
+                self.status_var.set(f"当前类型默认推荐比例：{rec}{hint_extra}，画幅与张数均可自由调整")
 
     def _set_controls_running(self, running: bool):
         self.running = running
@@ -559,7 +611,7 @@ class PlannerTab:
         self.generate_button.state(state)
         self.stop_button.state(["!disabled"] if running else ["disabled"])
         for widget in (
-            self.trends_kw_entry, self.geo_picker, self.type_picker,
+            self.trends_kw_entry, self.geo_picker, self.type_picker, self.icon_count_picker,
             self.count_picker, self.planner_picker, self.trends_mode_picker, self.web_research_check,
         ):
             widget.state(state)
@@ -620,6 +672,11 @@ class PlannerTab:
         else:
             for idx, var in enumerate(self.edit_icon_vars, start=1):
                 asset[f"icon_{idx}"] = var.get().strip()
+            ratio = self.edit_aspect_var.get().strip() or "1:1"
+            if ratio == "1:1":
+                asset.pop("aspect_ratio", None)
+            else:
+                asset["aspect_ratio"] = ratio
 
     @staticmethod
     def _is_bg_asset(asset: dict[str, Any]) -> bool:
@@ -686,7 +743,7 @@ class PlannerTab:
             if is_bg:
                 self.icon_editor_frame.pack_forget()
                 self.bg_editor_frame.pack(fill="both", expand=True)
-                self.item_aspect_picker.configure(values=("16:9", "9:16"))
+                self.item_aspect_picker.configure(values=VALID_STOCK_ASPECT_RATIOS)
                 self.edit_aspect_var.set(str(asset.get("aspect_ratio") or "16:9"))
                 self.prompt_text.configure(state="normal")
                 self.prompt_text.delete("1.0", "end")
@@ -697,15 +754,13 @@ class PlannerTab:
             else:
                 self.bg_editor_frame.pack_forget()
                 self.icon_editor_frame.pack(fill="both", expand=True)
-                self.item_aspect_picker.configure(values=("1:1",))
-                self.edit_aspect_var.set("1:1")
+                self.item_aspect_picker.configure(values=VALID_STOCK_ASPECT_RATIOS)
+                self.edit_aspect_var.set(str(asset.get("aspect_ratio") or "1:1"))
                 for n, var in enumerate(self.edit_icon_vars, start=1):
                     var.set(str(asset.get(f"icon_{n}") or ""))
         finally:
             self._loading_editor = False
         self._set_editor_state(enabled=True)
-        if not is_bg:
-            self.item_aspect_picker.state(["disabled"])
 
     def _on_select_item(self, _event=None):
         selection = self.tree.selection()
@@ -755,11 +810,24 @@ class PlannerTab:
             return
 
         image_type = self.image_type_map.get(self.image_type_label.get(), "commercial_background")
-        aspect_ratios = "1:1" if image_type == "icon_set" else self.aspect_map.get(self.aspect_label.get(), "16:9,9:16")
+        aspect_ratios = self.aspect_map.get(self.aspect_label.get(), "")
+        icons_per_image = 4
+        if image_type == "icon_set":
+            try:
+                icons_per_image = int(self.icons_per_image_var.get().strip())
+            except ValueError:
+                icons_per_image = 0
+            if icons_per_image < 2:
+                self.status_var.set("每张图标数必须为 ≥ 2 的整数（如 4、6、8、9、12、16）。")
+                return
+        raw_count = self.count_var.get().strip()
         try:
-            count = int(self.count_var.get())
+            count = int(raw_count)
         except ValueError:
-            count = 4
+            count = 0
+        if count < 1:
+            self.status_var.set("张数必须为正整数（如 4、15、30，不设上限；超过 12 条会自动分批去重生成）。")
+            return
         planner = self.planner_var.get() or "agy"
         trends_keywords = self.trends_keywords_var.get().strip()
         trends_geo = self.trends_geo_var.get().strip() or "US"
@@ -771,7 +839,9 @@ class PlannerTab:
         self._set_readonly_text(self.research_text, "正在调研与生成提示词，请稍候…")
         if self.on_log:
             self.on_log(
-                f"Planner started ({planner}, {image_type}, count={count}"
+                f"Planner started ({planner}, {image_type}"
+                + (f"[{icons_per_image} icons]" if image_type == "icon_set" else "")
+                + f", count={count}"
                 + (", web-research" if enable_web else "")
                 + ")"
             )
@@ -792,6 +862,7 @@ class PlannerTab:
                     aspect_ratios=aspect_ratios,
                     planner=planner,
                     enable_web_research=enable_web,
+                    icons_per_image=icons_per_image,
                     should_stop=self.cancel_event.is_set,
                     progress=emit_progress,
                 )

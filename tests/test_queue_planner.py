@@ -797,6 +797,259 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             desktop.start.assert_not_called()
             self.assertIsNone(desktop.pending_preselect_queue)
 
+    def test_expanded_image_types_flexible_ratios_and_non_square_icon_set(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            seen_prompts: list[str] = []
+
+            def fake_pattern_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_prompts.append(cmd[cmd.index("-p") + 1])
+                items = [
+                    {
+                        "domain": "Patterns & Surface Design",
+                        "theme": "Botanical Pressed Olive Seamless Pattern",
+                        "source_type": "EVERGREEN_COMMERCIAL",
+                        "topic_score": 92,
+                        "palette": "sage green, warm linen, soft ochre, charcoal",
+                        "aspect_ratio": "1:1",
+                        "prompt": (
+                            "1:1 full-bleed seamless repeating watercolor botanical pattern featuring hand-painted "
+                            "olive twigs and tiny buds evenly distributed across a warm linen surface, balanced tiling "
+                            "edges, zero text, zero logos."
+                        ),
+                        "negative_prompt": "text, logos, seams, borders, faces",
+                        "research": {"buyer_use_case": "fabric and stationery wrap"},
+                    },
+                    {
+                        "domain": "Patterns & Surface Design",
+                        "theme": "Terracotta Geometric Tile Wallpaper Repeat",
+                        "source_type": "TREND_COMMERCIAL",
+                        "topic_score": 89,
+                        "palette": "terracotta, cream, muted clay, deep slate",
+                        "aspect_ratio": "3:4",
+                        "prompt": (
+                            "3:4 full-bleed seamless repeating matte gouache geometric Mediterranean tile pattern "
+                            "in terracotta and cream with subtle handmade paper grain, balanced edge-to-edge repeat, "
+                            "zero text, zero watermarks."
+                        ),
+                        "negative_prompt": "text, logos, watermark, faces",
+                        "research": {"buyer_use_case": "book covers and gift wrap"},
+                    },
+                ]
+                return subprocess.CompletedProcess(
+                    cmd, 0, stdout=json.dumps({"response": json.dumps({"batch_notes": "pattern pack", "items": items})}), stderr=""
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="seamless_pattern",
+                count=2,
+                aspect_ratios="1:1,3:4",
+                allow_no_trends=True,
+                use_latest_trends=False,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_pattern_run,
+                progress=lambda _: None,
+            )
+            self.assertIn("SEAMLESS REPEATING PATTERN", seen_prompts[0])
+            assert result.queue is not None and result.output_path is not None
+            self.assertIn("_pattern_", result.output_path.name)
+            self.assertEqual([a["aspect_ratio"] for a in result.queue["assets"]], ["1:1", "3:4"])
+            self.assertEqual(result.queue["assets"][0]["research"]["content_style"], "seamless_pattern")
+            sources = discover(root, "2026-12-02T11:15:00+08:00")
+            self.assertEqual(sources[0].error, "")
+
+            def fake_wide_icon_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                items = [
+                    {
+                        "domain": "Clean Tech",
+                        "theme": "Smart Microgrid Monitoring Icons",
+                        "source_type": "TREND",
+                        "topic_score": 90,
+                        "icon_1": "Solar roof",
+                        "icon_2": "Battery pack",
+                        "icon_3": "Smart meter",
+                        "icon_4": "Grid node",
+                        "palette": "teal, warm sand, navy",
+                        "aspect_ratio": "16:9",
+                        "research": {"buyer_use_case": "slide header icon row"},
+                    }
+                ]
+                return subprocess.CompletedProcess(
+                    cmd, 0, stdout=json.dumps({"response": json.dumps({"batch_notes": "wide icons", "items": items})}), stderr=""
+                )
+
+            icon_result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="icon_set",
+                count=1,
+                aspect_ratios="16:9,4:3",
+                allow_no_trends=True,
+                use_latest_trends=False,
+                write_output=False,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_wide_icon_run,
+                progress=lambda _: None,
+            )
+            assert icon_result.queue is not None
+            self.assertEqual(icon_result.queue["assets"][0]["aspect_ratio"], "16:9")
+            saved_icon = qp.validate_and_save_image_queue(root, icon_result.queue)
+            self.assertTrue(saved_icon.is_file())
+
+    def test_unlimited_count_auto_chunks_and_deduplicates_across_batches(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            chunk_sizes_seen: list[int] = []
+            existing_seen_per_chunk: list[list[str]] = []
+            serial = {"n": 0}
+            adjectives = [
+                "Amber", "Breezy", "Cedar", "Dusk", "Eucalyptus", "Fluted", "Gilded", "Hazel", "Indigo", "Juniper",
+                "Kiln", "Linen", "Misty", "Nordic", "Ochre", "Pebble", "Quartz", "Russet", "Saffron", "Travertine",
+                "Umber", "Velvet", "Willow", "Yarrow", "Zephyr",
+            ]
+            nouns = [
+                "Arch", "Bowl", "Ceramic", "Drapery", "Ewer", "Foliage", "Glass", "Hearth", "Ink", "Jar",
+                "Kettle", "Leaf", "Mortar", "Niche", "Olive", "Plinth", "Quilt", "Reed", "Stone", "Tile",
+                "Urn", "Vase", "Weave", "Yarn", "Zest",
+            ]
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                brief_files = sorted((root / "work_io" / "topic_finder" / "planner_briefs").glob("brief_image_*.json"))
+                brief = json.loads(brief_files[-1].read_text(encoding="utf-8"))
+                req = int(brief["requested_count"])
+                chunk_sizes_seen.append(req)
+                existing_seen_per_chunk.append(list(brief["existing_themes"]))
+                items = []
+                for _ in range(req):
+                    idx = serial["n"]
+                    serial["n"] += 1
+                    adj = adjectives[idx % len(adjectives)]
+                    noun = nouns[idx % len(nouns)]
+                    items.append(
+                        {
+                            "domain": "Textures & Surfaces",
+                            "theme": f"{adj} {noun} Studio Surface Backdrop",
+                            "source_type": "EVERGREEN_COMMERCIAL",
+                            "topic_score": 88,
+                            "palette": "warm ivory, muted clay, soft sage",
+                            "aspect_ratio": "4:3",
+                            "prompt": (
+                                f"4:3 high-resolution tactile {adj.lower()} {noun.lower()} studio surface texture "
+                                "with even soft daylight, refined organic grain, commercial backdrop quality, "
+                                "zero text, zero watermarks."
+                            ),
+                            "negative_prompt": "text, logos, watermark, faces",
+                            "research": {"buyer_use_case": "packaging background"},
+                        }
+                    )
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": f"chunk {len(chunk_sizes_seen)}", "items": items})}),
+                    stderr="",
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="texture_material",
+                count=25,
+                aspect_ratios="4:3",
+                allow_no_trends=True,
+                use_latest_trends=False,
+                write_output=False,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+
+            self.assertEqual(chunk_sizes_seen, [12, 12, 1])
+            self.assertEqual(len(existing_seen_per_chunk[0]), 0)
+            self.assertEqual(len(existing_seen_per_chunk[1]), 12)
+            self.assertEqual(len(existing_seen_per_chunk[2]), 24)
+            assert result.queue is not None
+            self.assertEqual(len(result.queue["assets"]), 25)
+            self.assertEqual(result.attempts, 3)
+
+    def test_multi_icon_sets_6_and_8_generate_grid_prompts_and_validate(self):
+        from stock_pipeline import manager_planner as mp
+
+        self.assertEqual(qp.recommend_icon_grid(6, "4:3"), (3, 2))
+        self.assertEqual(qp.recommend_icon_grid(6, "3:4"), (2, 3))
+        self.assertEqual(qp.recommend_icon_grid(8, "16:9"), (4, 2))
+        self.assertEqual(qp.recommend_icon_grid(8, "9:16"), (2, 4))
+        self.assertEqual(qp.recommend_icon_grid(9, "1:1"), (3, 3))
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+
+            def fake_8_icon_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                items = [
+                    {
+                        "domain": "Coffee & Bakery",
+                        "theme": "Artisan Coffee Brewing Essentials",
+                        "source_type": "EVERGREEN",
+                        "topic_score": 91,
+                        "icons": [
+                            "Pour over dripper",
+                            "Espresso portafilter",
+                            "Coffee bean",
+                            "Milk pitcher",
+                            "Gooseneck kettle",
+                            "Ceramic mug",
+                            "Burr grinder",
+                            "Digital scale",
+                        ],
+                        "palette": "espresso brown, warm cream, terracotta, sage",
+                        "aspect_ratio": "16:9",
+                        "research": {"buyer_use_case": "cafe menu and website section"},
+                    }
+                ]
+                return subprocess.CompletedProcess(
+                    cmd, 0, stdout=json.dumps({"response": json.dumps({"batch_notes": "8-icon pack", "items": items})}), stderr=""
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="icon_set",
+                icons_per_image=8,
+                count=1,
+                allow_no_trends=True,
+                use_latest_trends=False,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_8_icon_run,
+                progress=lambda _: None,
+            )
+            assert result.queue is not None and result.output_path is not None
+            asset = result.queue["assets"][0]
+            self.assertEqual(asset["asset_type"], "commercial_background")
+            self.assertEqual(asset["aspect_ratio"], "16:9")
+            self.assertIn("EXACTLY 8 separate", asset["prompt"])
+            self.assertIn("4x2 grid", asset["prompt"])
+            self.assertEqual(asset["research"]["icon_grid"], "4x2")
+            self.assertEqual(len(asset["research"]["icons"]), 8)
+            self.assertIn("包含图标 (8个 · 4x2)", mp.format_asset_research(asset))
+            sources = discover(root, "2026-12-02T11:30:00+08:00")
+            self.assertEqual(sources[0].error, "")
+
 
 if __name__ == "__main__":
     unittest.main()

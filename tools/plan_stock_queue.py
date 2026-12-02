@@ -40,13 +40,13 @@ def parse_args(argv=None):
         "--image-type",
         choices=VALID_IMAGE_TYPES,
         default="commercial_background",
-        help="For --kind image: `commercial_background` (default) or `icon_set`.",
+        help=f"For --kind image: {', '.join(VALID_IMAGE_TYPES)} (default: commercial_background).",
     )
     parser.add_argument(
         "--count",
         type=int,
         default=None,
-        help="Number of assets/videos to plan (default: 4 for image, 3 for video).",
+        help="Number of assets/videos to plan (any positive integer; large batches auto-chunk; default: 4 for image, 3 for video).",
     )
     parser.add_argument(
         "--trends",
@@ -69,7 +69,13 @@ def parse_args(argv=None):
     parser.add_argument(
         "--aspect-ratios",
         default=None,
-        help="Comma-separated allowed aspect ratios (default: '16:9,9:16' for commercial_background/video; '1:1' for icon_set).",
+        help="Comma-separated allowed aspect ratios (e.g. '16:9,9:16,1:1,4:3,3:4,3:2,2:3,4:5,5:4'; defaults to the selected type's recommended ratio).",
+    )
+    parser.add_argument(
+        "--icons-per-image",
+        type=int,
+        default=4,
+        help="For --image-type icon_set: number of icons per image (e.g. 4, 6, 8, 9, 12, 16; default: 4).",
     )
     parser.add_argument(
         "--video-model",
@@ -203,6 +209,7 @@ def main(argv=None) -> int:
         allow_no_trends=args.allow_no_trends,
         style_refs_dir=args.style_refs,
         aspect_ratios=args.aspect_ratios,
+        icons_per_image=args.icons_per_image,
         video_model=args.video_model,
         video_scale=args.video_scale,
         video_duration=args.video_duration,

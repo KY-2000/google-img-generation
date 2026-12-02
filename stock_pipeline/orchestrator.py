@@ -222,7 +222,7 @@ class StockPipeline:
         manifest = {field: asset[field] for field in fields}
         if asset.get("image_provider"):
             manifest["image_provider"] = asset["image_provider"]
-        if asset.get("asset_type") == "commercial_background":
+        if asset.get("asset_type") == "commercial_background" or asset.get("aspect_ratio"):
             manifest.update(json.loads(asset["asset_config_json"]))
         if asset.get("image_provider") == "gflow":
             if "resolution" in manifest:
@@ -258,7 +258,9 @@ class StockPipeline:
         current = self.registry.get_asset(asset_id)
         repair_reason = None
         background = current.get("asset_type") == "commercial_background"
-        aspect_ratio = current["aspect_ratio"] if background else self.aspect_ratio
+        explicit_aspect = str(current.get("aspect_ratio") or "").strip() or None
+        aspect_ratio = explicit_aspect if explicit_aspect else self.aspect_ratio
+        check_explicit_aspect = background or bool(explicit_aspect and explicit_aspect != "1:1")
         self._emit_progress(asset_id, f"processing status={current['status']}", stage="preparing")
         if force_image and current["generation_prompt"]:
             self.registry.reset_for_image(asset_id)
@@ -406,15 +408,15 @@ class StockPipeline:
             started = time.perf_counter()
             from_gflow = provider == "gflow"
             qc = inspect_image(asset_id, Path(current["image_path"]), self.minimum_resolution,
-                               aspect_ratio=aspect_ratio if background else None,
+                               aspect_ratio=aspect_ratio if check_explicit_aspect else None,
                                minimum_pixels=GFLOW_MINIMUM_PIXELS if from_gflow else None)
             (asset_dir / "qc.json").write_text(json.dumps(qc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             logger.event("image_qc", duration_seconds=round(time.perf_counter() - started, 3))
-            if not all((qc["image_valid"], qc["aspect_ratio_valid"] if background else qc["square"], qc["resolution_valid"], qc["format_valid"])):
-                edge = "long edge" if background else "each edge"
+            if not all((qc["image_valid"], qc["aspect_ratio_valid"] if check_explicit_aspect else qc["square"], qc["resolution_valid"], qc["format_valid"])):
+                edge = "long edge" if check_explicit_aspect else "each edge"
                 minimum = "4,000,000 pixels" if from_gflow else f"{edge}={self.minimum_resolution}px"
                 error = (f"image QC failed: actual={qc.get('width', '?')}x{qc.get('height', '?')}; "
-                         f"expected={'aspect ratio ' + aspect_ratio if background else 'square'}, "
+                         f"expected={'aspect ratio ' + aspect_ratio if check_explicit_aspect else 'square'}, "
                          f"minimum {minimum}; "
                          "original preserved; resume will recheck without regenerating")
                 self.registry.transition(asset_id, "IMAGE_QC_FAILED", error=error)

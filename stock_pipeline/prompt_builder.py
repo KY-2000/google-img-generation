@@ -30,6 +30,21 @@ def render_image_prompt(template: str, asset: dict[str, object], style: str = DE
     unresolved = PLACEHOLDER.findall(rendered)
     if unresolved:
         raise ValueError(f"unresolved prompt placeholders: {', '.join(unresolved)}")
+    ratio = str(asset.get("aspect_ratio") or "").strip()
+    if ratio and ratio != "1:1":
+        if ratio in ("16:9", "3:2"):
+            layout = f"ONE {ratio} wide horizontal commercial stock icon-set image containing EXACTLY FOUR separate icon groups evenly arranged in a clean 1x4 horizontal row (or balanced 2x2 grid)"
+        elif ratio in ("9:16", "2:3"):
+            layout = f"ONE {ratio} vertical commercial stock icon-set image containing EXACTLY FOUR separate icon groups evenly arranged in a balanced 2x2 grid or 4x1 vertical column"
+        else:
+            layout = f"ONE {ratio} commercial stock icon-set image containing EXACTLY FOUR separate icon groups in a balanced 2x2 grid"
+        square_phrase = (
+            "ONE square commercial stock icon-set image containing EXACTLY FOUR separate icon groups in a precise 2x2 grid"
+        )
+        if square_phrase in rendered:
+            rendered = rendered.replace(square_phrase, layout, 1)
+        else:
+            rendered = f"{rendered.strip()}\n\nCANVAS ASPECT RATIO:\n- {layout}"
     return rendered.strip()
 
 

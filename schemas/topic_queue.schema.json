@@ -50,7 +50,7 @@
           "asset_type": {"enum": ["icon_set", "commercial_background"]},
           "prompt": {"type": "string", "pattern": "\\S"},
           "negative_prompt": {"type": "string"},
-          "aspect_ratio": {"enum": ["16:9", "9:16"]},
+          "aspect_ratio": {"enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "4:5", "5:4"]},
           "resolution": {"const": "4K"},
           "remove_background": {"const": false},
           "research": {"type": "object"}
@@ -91,11 +91,6 @@
                   {
                     "required": [
                       "negative_prompt"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "aspect_ratio"
                     ]
                   },
                   {

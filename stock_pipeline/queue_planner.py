@@ -12,6 +12,7 @@ existing subscription login to propose fresh commercial concepts and prompts.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -28,7 +29,7 @@ from typing import Any, Callable, Iterable, Sequence
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from .contracts import validate_topic_queue
+from .contracts import VALID_STOCK_ASPECT_RATIOS, validate_topic_queue
 from .gflow_video import (
     DEFAULT_VIDEO_MODEL,
     DEFAULT_VIDEO_SCALE,
@@ -47,8 +48,105 @@ from .google_trends import (
 
 
 PLANNER_VERSION = "agy_planner_v1"
+PLANNER_MAX_ITEMS_PER_CALL = 12
 VALID_KINDS = ("image", "video")
-VALID_IMAGE_TYPES = ("commercial_background", "icon_set")
+IMAGE_TYPE_SPECS: dict[str, dict[str, Any]] = {
+    "commercial_background": {
+        "tag": "bg",
+        "default_aspects": ("16:9", "9:16"),
+        "default_domain": "Commercial Background",
+        "guidance": "",
+    },
+    "seamless_pattern": {
+        "tag": "pattern",
+        "default_aspects": ("1:1",),
+        "default_domain": "Patterns & Surface Design",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — SEAMLESS REPEATING PATTERN (`seamless_pattern`): "
+            "Design full-bleed, edge-to-edge repeating surface patterns (botanical, floral, geometric, "
+            "craft, textile, gift wrap, wallpaper, stationery). Do NOT leave a large empty copy-space zone; "
+            "instead maintain balanced all-over motif distribution, consistent scale, seamless repeat-friendly "
+            "edges, crisp tactile print/watercolor/gouache finish, and zero text or watermarks."
+        ),
+    },
+    "isolated_clipart": {
+        "tag": "clipart",
+        "default_aspects": ("1:1",),
+        "default_domain": "Clipart & Graphic Elements",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — ISOLATED CLIPART / STICKER ELEMENTS (`isolated_clipart`): "
+            "Design clean, high-utility commercial graphic elements or cohesive small sticker/clipart "
+            "collections cleanly isolated on a pure uniform white background (#FFFFFF) with generous clean "
+            "margins around every object so buyers can cut out and composite effortlessly in Canva, Photoshop, "
+            "or packaging. Zero cast-shadow clutter, zero background scene, zero text or trademarks."
+        ),
+    },
+    "editorial_illustration": {
+        "tag": "editorial",
+        "default_aspects": ("16:9", "4:3", "3:4"),
+        "default_domain": "Editorial & Conceptual Illustration",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — EDITORIAL / CONCEPTUAL COMMERCIAL ILLUSTRATION (`editorial_illustration`): "
+            "Design rich, complete, full-bleed commercial illustrations suitable for magazine features, "
+            "landing pages, book covers, brand campaigns, and packaging storytelling. Compose the full frame "
+            "expressively (do not force an artificial empty half-canvas unless helpful for balance), with "
+            "distinctive tactile art direction and zero readable text, logos, or recognizable people."
+        ),
+    },
+    "texture_material": {
+        "tag": "texture",
+        "default_aspects": ("16:9", "1:1"),
+        "default_domain": "Textures & Surfaces",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — TACTILE TEXTURE / MATERIAL SURFACE (`texture_material`): "
+            "Design full-frame, high-resolution commercial surface textures (handmade watercolor paper, "
+            "woven linen, limewash plaster, travertine stone, terrazzo, brushed brass, soft abstract gradient "
+            "wash, wood grain, frosted fluted glass) with even, usable studio lighting and zero distracting "
+            "foreground props, text, or branding."
+        ),
+    },
+    "mockup_stage": {
+        "tag": "mockup",
+        "default_aspects": ("4:3", "16:9", "1:1"),
+        "default_domain": "Product Stage & Mockup",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — EMPTY PRODUCT STAGE / MOCKUP SCENE (`mockup_stage`): "
+            "Design sunlit minimalist podiums, stone pedestals, linen tabletops, ceramic plinths, or blank "
+            "unbranded packaging/card/frame mockup stages with natural directional shadows and a clear focal "
+            "landing zone where commercial buyers can composite their own product or artwork. Strictly zero "
+            "brand names, labels, placeholder text, or recognizable commercial bottles."
+        ),
+    },
+    "card_frame_border": {
+        "tag": "frame",
+        "default_aspects": ("3:4", "4:3", "9:16"),
+        "default_domain": "Cards, Invitations & Borders",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — DECORATIVE CARD / INVITATION FRAME & BORDER (`card_frame_border`): "
+            "Design ornamental botanical, floral, geometric, or seasonal borders framing a generous, quiet, "
+            "completely blank central area (55-65% clean center) ready for wedding invitations, greeting cards, "
+            "menus, certificates, or event announcements. Zero text, dummy typography, dates, or monograms."
+        ),
+    },
+    "icon_set": {
+        "tag": "icon",
+        "default_aspects": ("1:1",),
+        "default_domain": "General Business",
+        "guidance": "",
+    },
+    "custom_freeform": {
+        "tag": "custom",
+        "default_aspects": ("16:9", "9:16", "1:1"),
+        "default_domain": "Commercial Visuals",
+        "guidance": (
+            "IMAGE TYPE OVERRIDE — CUSTOM FREEFORM COMMERCIAL ASSET (`custom_freeform`): "
+            "Follow the user's creative brief, art style, medium, and composition freely without forcing a "
+            "fixed copy-space split or grid layout. Keep every concept commercially licensable for Adobe Stock "
+            "(zero readable text, logos, trademarks, copyrighted characters, or identifiable real people)."
+        ),
+    },
+}
+VALID_IMAGE_TYPES = tuple(IMAGE_TYPE_SPECS.keys())
 VALID_PLANNERS = ("agy", "codex")
 VALID_BRIEF_MODES = ("auto", "inline", "file")
 
@@ -529,7 +627,95 @@ def collect_video_history(project_root: Path) -> dict[str, Any]:
     }
 
 
-def build_planner_output_schema(*, kind: str, image_type: str | None, count: int) -> dict[str, Any]:
+def recommend_icon_grid(icon_count: int, aspect_ratio: str = "1:1") -> tuple[int, int]:
+    """Choose a balanced (cols, rows) icon grid matching icon_count and canvas orientation."""
+    n = max(2, int(icon_count))
+    portrait = aspect_ratio in ("9:16", "2:3", "3:4", "4:5")
+    landscape = aspect_ratio in ("16:9", "3:2", "4:3", "5:4")
+    exact_pairs: dict[int, tuple[int, int]] = {
+        2: (2, 1),
+        3: (3, 1),
+        4: (4, 1) if aspect_ratio in ("16:9", "3:2") else (2, 2),
+        6: (3, 2),
+        8: (4, 2),
+        9: (3, 3),
+        10: (5, 2),
+        12: (4, 3),
+        15: (5, 3),
+        16: (4, 4),
+        18: (6, 3),
+        20: (5, 4),
+    }
+    if n in exact_pairs:
+        cols, rows = exact_pairs[n]
+    else:
+        cols = math.ceil(math.sqrt(n))
+        rows = math.ceil(n / cols)
+    if portrait and cols > rows:
+        cols, rows = rows, cols
+    elif landscape and rows > cols:
+        cols, rows = rows, cols
+    return cols, rows
+
+
+def default_icon_set_aspects(icons_per_image: int) -> tuple[str, ...]:
+    n = max(2, int(icons_per_image))
+    if n in (4, 9, 16):
+        return ("1:1",)
+    if n == 6:
+        return ("4:3", "3:4", "16:9")
+    if n == 8:
+        return ("16:9", "4:3", "9:16")
+    if n == 12:
+        return ("4:3", "3:4")
+    return ("16:9", "4:3", "1:1")
+
+
+def build_icon_set_prompt(
+    *,
+    theme: str,
+    icons: Sequence[str],
+    palette: str,
+    aspect_ratio: str = "1:1",
+    style: str = "clean 2D flat minimalist commercial illustration",
+) -> tuple[str, str]:
+    clean_icons = [str(item).strip() for item in icons if str(item).strip()]
+    n = len(clean_icons)
+    cols, rows = recommend_icon_grid(n, aspect_ratio)
+    numbered = "\n".join(f"{idx}. {label}" for idx, label in enumerate(clean_icons, start=1))
+    prompt = (
+        f"Create ONE {aspect_ratio} commercial stock icon-set image containing EXACTLY {n} separate, "
+        f"distinct icon groups neatly aligned in a precise {cols}x{rows} grid ({cols} columns by {rows} rows) "
+        f"on a pure uniform white background (#FFFFFF).\n\n"
+        f"THEME:\n{theme}\n\n"
+        f"EXACTLY {n} ICONS (left-to-right, top-to-bottom):\n{numbered}\n\n"
+        f"DESIGN SYSTEM:\n{style}\n"
+        f"Use front-facing construction, identical outline width, shared rounded geometry, equal visual density, "
+        f"equal cell occupancy, generous uniform margins and whitespace between icons, and a cohesive {palette} palette.\n\n"
+        f"STRICT CONSTRAINTS:\n"
+        f"- exactly {n} distinct icons matching the numbered list; no missing icons, no extra icons, no duplicates\n"
+        f"- pure solid white background, zero cast shadows, zero decorative frames, zero grid lines or divider rules\n"
+        f"- zero text, letters, numbers, labels, titles, logos, brands, trademarks, or watermarks\n"
+        f"- no 3D rendering, no photorealism, no noisy gradients, no human faces"
+    )
+    negative = (
+        "text, letters, numbers, labels, captions, logos, trademarks, watermarks, grid lines, borders, "
+        "frames, drop shadows, colored background, 3D render, gradients, duplicate icons, extra icons, missing icons"
+    )
+    return prompt, negative
+
+
+def build_planner_output_schema(
+    *,
+    kind: str,
+    image_type: str | None,
+    count: int,
+    allowed_aspects: Sequence[str] | None = None,
+    icons_per_image: int = 4,
+) -> dict[str, Any]:
+    aspect_enum = list(allowed_aspects) if allowed_aspects else (
+        list(VALID_VIDEO_ASPECTS) if kind == "video" else list(VALID_STOCK_ASPECT_RATIOS)
+    )
     if kind == "video":
         item_schema: dict[str, Any] = {
             "type": "object",
@@ -555,14 +741,57 @@ def build_planner_output_schema(*, kind: str, image_type: str | None, count: int
                         "seasonal_motion",
                     ],
                 },
-                "aspect_ratio": {"type": "string", "enum": list(VALID_VIDEO_ASPECTS)},
+                "aspect_ratio": {"type": "string", "enum": aspect_enum},
                 "duration": {"type": "integer", "minimum": 5, "maximum": 15},
                 "prompt": {"type": "string", "minLength": 40},
                 "trend_signal": {"type": "string", "minLength": 2},
                 "buyer_use_case": {"type": "string", "minLength": 3},
             },
         }
+    elif image_type == "icon_set" and int(icons_per_image) == 4:
+        include_aspect = any(ratio != "1:1" for ratio in aspect_enum)
+        icon_required = [
+            "domain",
+            "theme",
+            "source_type",
+            "topic_score",
+            "icon_1",
+            "icon_2",
+            "icon_3",
+            "icon_4",
+            "palette",
+            "research",
+        ]
+        icon_props: dict[str, Any] = {
+            "domain": {"type": "string", "minLength": 2},
+            "theme": {"type": "string", "minLength": 4},
+            "source_type": {"type": "string", "enum": ["TREND", "SEASONAL", "EVERGREEN"]},
+            "topic_score": {"type": "integer", "minimum": 70, "maximum": 98},
+            "icon_1": {"type": "string", "minLength": 2},
+            "icon_2": {"type": "string", "minLength": 2},
+            "icon_3": {"type": "string", "minLength": 2},
+            "icon_4": {"type": "string", "minLength": 2},
+            "palette": {"type": "string", "minLength": 3},
+            "research": {
+                "type": "object",
+                "properties": {
+                    "buyer_use_case": {"type": "string"},
+                    "trend_signal": {"type": "string"},
+                    "differentiation_reason": {"type": "string"},
+                },
+            },
+        }
+        if include_aspect:
+            icon_required.append("aspect_ratio")
+            icon_props["aspect_ratio"] = {"type": "string", "enum": aspect_enum}
+        item_schema = {
+            "type": "object",
+            "additionalProperties": False,
+            "required": icon_required,
+            "properties": icon_props,
+        }
     elif image_type == "icon_set":
+        n_icons = max(2, int(icons_per_image))
         item_schema = {
             "type": "object",
             "additionalProperties": False,
@@ -571,11 +800,9 @@ def build_planner_output_schema(*, kind: str, image_type: str | None, count: int
                 "theme",
                 "source_type",
                 "topic_score",
-                "icon_1",
-                "icon_2",
-                "icon_3",
-                "icon_4",
+                "icons",
                 "palette",
+                "aspect_ratio",
                 "research",
             ],
             "properties": {
@@ -583,11 +810,14 @@ def build_planner_output_schema(*, kind: str, image_type: str | None, count: int
                 "theme": {"type": "string", "minLength": 4},
                 "source_type": {"type": "string", "enum": ["TREND", "SEASONAL", "EVERGREEN"]},
                 "topic_score": {"type": "integer", "minimum": 70, "maximum": 98},
-                "icon_1": {"type": "string", "minLength": 2},
-                "icon_2": {"type": "string", "minLength": 2},
-                "icon_3": {"type": "string", "minLength": 2},
-                "icon_4": {"type": "string", "minLength": 2},
+                "icons": {
+                    "type": "array",
+                    "minItems": n_icons,
+                    "maxItems": n_icons,
+                    "items": {"type": "string", "minLength": 2},
+                },
                 "palette": {"type": "string", "minLength": 3},
+                "aspect_ratio": {"type": "string", "enum": aspect_enum},
                 "research": {
                     "type": "object",
                     "properties": {
@@ -622,7 +852,7 @@ def build_planner_output_schema(*, kind: str, image_type: str | None, count: int
                 },
                 "topic_score": {"type": "integer", "minimum": 70, "maximum": 98},
                 "palette": {"type": "string", "minLength": 5},
-                "aspect_ratio": {"type": "string", "enum": ["16:9", "9:16"]},
+                "aspect_ratio": {"type": "string", "enum": aspect_enum},
                 "prompt": {"type": "string", "minLength": 60},
                 "negative_prompt": {"type": "string", "minLength": 10},
                 "research": {
@@ -659,7 +889,14 @@ def build_planner_output_schema(*, kind: str, image_type: str | None, count: int
     }
 
 
-def _load_prompt_template(project_root: Path, *, kind: str, image_type: str | None) -> str:
+def _load_prompt_template(
+    project_root: Path,
+    *,
+    kind: str,
+    image_type: str | None,
+    allowed_aspects: Sequence[str] | None = None,
+    icons_per_image: int = 4,
+) -> str:
     if kind == "video":
         name = "planner_video_v1.txt"
     elif image_type == "icon_set":
@@ -667,7 +904,30 @@ def _load_prompt_template(project_root: Path, *, kind: str, image_type: str | No
     else:
         name = "planner_image_commercial_bg_v1.txt"
     path = project_root / "config" / "prompts" / name
-    return path.read_text(encoding="utf-8").strip()
+    base = path.read_text(encoding="utf-8").strip()
+    if kind == "image" and image_type in IMAGE_TYPE_SPECS:
+        extra_blocks: list[str] = []
+        guidance = str(IMAGE_TYPE_SPECS[image_type].get("guidance") or "").strip()
+        if guidance:
+            extra_blocks.append(guidance)
+        if image_type == "icon_set" and int(icons_per_image) != 4:
+            n_icons = max(2, int(icons_per_image))
+            extra_blocks.append(
+                f"ICON COUNT OVERRIDE: Each icon-set item MUST contain EXACTLY {n_icons} distinct, "
+                f"visually concrete, non-overlapping flat 2D icon concepts inside the `icons` array "
+                f"(length {n_icons}, instead of `icon_1..icon_4`). Every icon label should be 2-5 concise English words "
+                "with zero text-dependent symbols and zero duplicate metaphors across the set."
+            )
+        if allowed_aspects:
+            ratios_str = ", ".join(allowed_aspects)
+            extra_blocks.append(
+                f"ASPECT RATIO REQUIREMENT: Use ONLY aspect ratios from [{ratios_str}] "
+                "(do not restrict yourself to 16:9/9:16 or 1:1 if other ratios are listed here) "
+                "and make sure each prompt's composition explicitly matches its chosen `aspect_ratio`."
+            )
+        if extra_blocks:
+            base = base + "\n\n" + "\n\n".join(extra_blocks)
+    return base
 
 
 def discover_cli_executable(name: str) -> str | None:
@@ -1150,14 +1410,17 @@ def _assemble_and_validate_image_queue(
     stamp: str,
     user_topic_idea: str = "",
     web_research_enabled: bool = False,
+    icons_per_image: int = 4,
 ) -> dict[str, Any]:
     raw_items = payload.get("items")
     if not isinstance(raw_items, list) or len(raw_items) != count:
         got = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
         raise PlannerValidationError(f"expected exactly {count} planned image items, got {got}")
 
+    spec = IMAGE_TYPE_SPECS.get(image_type, IMAGE_TYPE_SPECS["commercial_background"])
     prefix = "TF_MANUAL" if user_topic_idea.strip() else "TF_AGY"
-    run_id = f"{prefix}_{'BG' if image_type == 'commercial_background' else 'ICON'}_{stamp}"
+    tag = str(spec["tag"]).upper()
+    run_id = f"{prefix}_{tag}_{stamp}"
     generated_at = now_kl_iso()
     assets: list[dict[str, Any]] = []
     batch_themes: list[str] = []
@@ -1173,7 +1436,7 @@ def _assemble_and_validate_image_queue(
             )
         batch_themes.append(theme)
 
-        domain = str(raw.get("domain") or ("Commercial Background" if image_type == "commercial_background" else "General Business")).strip()
+        domain = str(raw.get("domain") or spec["default_domain"]).strip()
         palette = str(raw.get("palette") or "").strip()
         if not palette:
             raise PlannerValidationError(f"items[{idx - 1}] is missing a non-empty palette")
@@ -1184,20 +1447,21 @@ def _assemble_and_validate_image_queue(
             score = 88
         score = max(0, min(100, score))
 
-        research = raw.get("research") if isinstance(raw.get("research"), dict) else {}
-        if image_type == "commercial_background":
+        research = dict(raw.get("research")) if isinstance(raw.get("research"), dict) else {}
+        if image_type != "icon_set":
+            research.setdefault("content_style", image_type)
             source_type = str(raw.get("source_type") or "TREND_COMMERCIAL").strip()
             aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
-            if aspect not in ("16:9", "9:16") or aspect not in allowed_aspects:
+            if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
                 raise PlannerValidationError(
-                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for commercial_background"
+                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for {image_type}"
                 )
             prompt = str(raw.get("prompt") or "").strip()
             negative_prompt = str(raw.get("negative_prompt") or "").strip()
             if len(prompt) < 40:
                 raise PlannerValidationError(f"items[{idx - 1}] prompt is too short ({len(prompt)} chars)")
             if not negative_prompt:
-                negative_prompt = "text, letters, numbers, logos, watermarks, brands, human faces, 4-panel grid"
+                negative_prompt = "text, letters, numbers, logos, watermarks, brands, human faces"
             asset: dict[str, Any] = {
                 "asset_type": "commercial_background",
                 "domain": domain,
@@ -1217,26 +1481,78 @@ def _assemble_and_validate_image_queue(
             }
         else:
             source_type = str(raw.get("source_type") or "TREND").strip()
-            icons = [str(raw.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
-            if any(not icon for icon in icons):
-                raise PlannerValidationError(f"items[{idx - 1}] icon_set requires non-empty icon_1..icon_4")
-            if len({icon.lower() for icon in icons}) < 4:
-                raise PlannerValidationError(f"items[{idx - 1}] icon_1..icon_4 must be 4 distinct concepts")
-            asset = {
-                "domain": domain,
-                "theme": theme,
-                "source_type": source_type,
-                "topic_score": score,
-                "topic_bucket": "APPROVED",
-                "icon_1": icons[0],
-                "icon_2": icons[1],
-                "icon_3": icons[2],
-                "icon_4": icons[3],
-                "palette": palette,
-                "status": "APPROVED",
-                "topic_finder_version": PLANNER_VERSION,
-                "research": research,
-            }
+            n_icons = max(2, int(icons_per_image))
+            aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
+                raise PlannerValidationError(
+                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for icon_set"
+                )
+            if n_icons == 4 and not isinstance(raw.get("icons"), list):
+                icons = [str(raw.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
+                if any(not icon for icon in icons):
+                    raise PlannerValidationError(f"items[{idx - 1}] icon_set requires non-empty icon_1..icon_4")
+                if len({icon.lower() for icon in icons}) < 4:
+                    raise PlannerValidationError(f"items[{idx - 1}] icon_1..icon_4 must be 4 distinct concepts")
+                asset = {
+                    "domain": domain,
+                    "theme": theme,
+                    "source_type": source_type,
+                    "topic_score": score,
+                    "topic_bucket": "APPROVED",
+                    "icon_1": icons[0],
+                    "icon_2": icons[1],
+                    "icon_3": icons[2],
+                    "icon_4": icons[3],
+                    "palette": palette,
+                    "status": "APPROVED",
+                    "topic_finder_version": PLANNER_VERSION,
+                    "research": research,
+                }
+                if aspect != "1:1":
+                    asset["aspect_ratio"] = aspect
+            else:
+                raw_icons = raw.get("icons")
+                if isinstance(raw_icons, list):
+                    icons = [str(v or "").strip() for v in raw_icons if str(v or "").strip()]
+                else:
+                    icons = [str(raw.get(f"icon_{n}") or "").strip() for n in range(1, n_icons + 1)]
+                    icons = [v for v in icons if v]
+                if len(icons) != n_icons:
+                    raise PlannerValidationError(
+                        f"items[{idx - 1}] icon_set requires exactly {n_icons} non-empty icons, got {len(icons)}"
+                    )
+                if len({icon.lower() for icon in icons}) < n_icons:
+                    raise PlannerValidationError(
+                        f"items[{idx - 1}] icon_set requires {n_icons} distinct icon concepts"
+                    )
+                cols, rows = recommend_icon_grid(n_icons, aspect)
+                prompt, negative_prompt = build_icon_set_prompt(
+                    theme=theme,
+                    icons=icons,
+                    palette=palette,
+                    aspect_ratio=aspect,
+                )
+                research["content_style"] = "icon_set"
+                research["icons_per_image"] = n_icons
+                research["icon_grid"] = f"{cols}x{rows}"
+                research["icons"] = icons
+                asset = {
+                    "asset_type": "commercial_background",
+                    "domain": domain,
+                    "theme": theme,
+                    "source_type": source_type,
+                    "topic_score": score,
+                    "topic_bucket": "APPROVED",
+                    "palette": palette,
+                    "status": "APPROVED",
+                    "topic_finder_version": PLANNER_VERSION,
+                    "prompt": prompt,
+                    "negative_prompt": negative_prompt,
+                    "aspect_ratio": aspect,
+                    "resolution": "4K",
+                    "remove_background": False,
+                    "research": research,
+                }
         assets.append(asset)
 
     # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
@@ -1316,11 +1632,13 @@ def validate_and_save_image_queue(
             raise PlannerValidationError(f"Item #{idx} ({theme}): Palette cannot be empty.")
         asset["palette"] = palette
 
-        is_bg = str(asset.get("asset_type") or "").strip().lower() == "commercial_background" or image_type == "commercial_background"
-        if is_bg:
+        is_direct = str(asset.get("asset_type") or "").strip().lower() == "commercial_background" or image_type != "icon_set"
+        if is_direct:
             aspect = str(asset.get("aspect_ratio") or "16:9").strip()
-            if aspect not in ("16:9", "9:16"):
-                raise PlannerValidationError(f"Item #{idx} ({theme}): Aspect ratio must be 16:9 or 9:16.")
+            if aspect not in VALID_STOCK_ASPECT_RATIOS:
+                raise PlannerValidationError(
+                    f"Item #{idx} ({theme}): Aspect ratio must be one of {', '.join(VALID_STOCK_ASPECT_RATIOS)}."
+                )
             prompt = str(asset.get("prompt") or "").strip()
             if len(prompt) < 20:
                 raise PlannerValidationError(f"Item #{idx} ({theme}): Prompt is too short ({len(prompt)} chars).")
@@ -1331,7 +1649,7 @@ def validate_and_save_image_queue(
                 resolution="4K",
                 remove_background=False,
                 prompt=prompt,
-                negative_prompt=neg or "text, letters, numbers, logos, watermarks, brands, human faces, 4-panel grid",
+                negative_prompt=neg or "text, letters, numbers, logos, watermarks, brands, human faces",
             )
         else:
             icons = [str(asset.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
@@ -1341,9 +1659,18 @@ def validate_and_save_image_queue(
                 raise PlannerValidationError(f"Item #{idx} ({theme}): icon_1..icon_4 must be 4 distinct concepts.")
             for n, icon in enumerate(icons, start=1):
                 asset[f"icon_{n}"] = icon
+            aspect = str(asset.get("aspect_ratio") or "1:1").strip()
+            if aspect not in VALID_STOCK_ASPECT_RATIOS:
+                raise PlannerValidationError(
+                    f"Item #{idx} ({theme}): Aspect ratio must be one of {', '.join(VALID_STOCK_ASPECT_RATIOS)}."
+                )
+            if aspect == "1:1":
+                asset.pop("aspect_ratio", None)
+            else:
+                asset["aspect_ratio"] = aspect
 
     stamp = now_kl_stamp()
-    tag = "bg" if image_type == "commercial_background" else "icon"
+    tag = str(IMAGE_TYPE_SPECS.get(image_type, IMAGE_TYPE_SPECS["commercial_background"])["tag"])
     cleaned["run_id"] = f"TF_MANUAL_{tag.upper()}_{stamp}"
     cleaned["generated_at"] = now_kl_iso()
     cleaned.setdefault("topic_finder_version", PLANNER_VERSION)
@@ -1460,6 +1787,7 @@ def plan_stock_queue(
     allow_no_trends: bool = False,
     style_refs_dir: Path | None = None,
     aspect_ratios: str | Sequence[str] | None = None,
+    icons_per_image: int = 4,
     video_model: str = DEFAULT_VIDEO_MODEL,
     video_scale: str = DEFAULT_VIDEO_SCALE,
     video_duration: int = 8,
@@ -1475,6 +1803,7 @@ def plan_stock_queue(
     write_output: bool = True,
     database_path: Path | None = None,
     max_attempts: int = 2,
+    max_items_per_call: int = PLANNER_MAX_ITEMS_PER_CALL,
     timeout_seconds: int = 300,
     dry_run_prompt: bool = False,
     executable: str | None = None,
@@ -1501,8 +1830,12 @@ def plan_stock_queue(
             raise ValueError(f"video_scale must be one of {VALID_ADOBE_VIDEO_SCALES}, got {video_scale!r}")
 
     eff_count = int(count if count is not None else (4 if norm_kind == "image" else 3))
-    if eff_count < 1 or eff_count > 20:
-        raise ValueError(f"count must be between 1 and 20, got {eff_count}")
+    if eff_count < 1:
+        raise ValueError(f"count must be a positive integer, got {eff_count}")
+    eff_icons_per_image = int(icons_per_image)
+    if norm_kind == "image" and eff_image_type == "icon_set" and eff_icons_per_image < 2:
+        raise ValueError(f"icons_per_image must be >= 2, got {eff_icons_per_image}")
+    chunk_limit = max(1, int(max_items_per_call))
 
     clean_idea = str(user_topic_idea or "").strip()
     if should_stop is not None and should_stop():
@@ -1554,16 +1887,30 @@ def plan_stock_queue(
         existing_themes = history["themes"]
         next_video_number = int(history["next_video_number"])
 
-    default_aspects = ("1:1",) if eff_image_type == "icon_set" else ("16:9", "9:16")
+    if eff_image_type == "icon_set":
+        default_aspects: tuple[str, ...] = default_icon_set_aspects(eff_icons_per_image)
+    elif eff_image_type is not None:
+        default_aspects = tuple(IMAGE_TYPE_SPECS[eff_image_type]["default_aspects"])
+    else:
+        default_aspects = ("16:9", "9:16")
     allowed_aspects = _parse_aspect_ratios(aspect_ratios, default=default_aspects)
+    valid_pool = VALID_VIDEO_ASPECTS if norm_kind == "video" else VALID_STOCK_ASPECT_RATIOS
+    bad_aspects = [ratio for ratio in allowed_aspects if ratio not in valid_pool]
+    if bad_aspects:
+        raise ValueError(f"unsupported aspect_ratio(s) {bad_aspects}; allowed: {', '.join(valid_pool)}")
 
     combined_avoid: list[str] = []
     if include_default_avoid:
         combined_avoid.extend(DEFAULT_AVOID_TOPICS)
     combined_avoid.extend(str(t).strip() for t in avoid_topics if str(t).strip())
 
-    instructions = _load_prompt_template(project_root, kind=norm_kind, image_type=eff_image_type)
-    output_schema = build_planner_output_schema(kind=norm_kind, image_type=eff_image_type, count=eff_count)
+    instructions = _load_prompt_template(
+        project_root,
+        kind=norm_kind,
+        image_type=eff_image_type,
+        allowed_aspects=allowed_aspects,
+        icons_per_image=eff_icons_per_image,
+    )
     stamp = now_kl_stamp()
 
     briefs_dir = project_root / "work_io" / "topic_finder" / "planner_briefs"
@@ -1571,35 +1918,57 @@ def plan_stock_queue(
     brief_path = briefs_dir / f"brief_{norm_kind}_{stamp}.json"
     schema_path = briefs_dir / f"schema_{norm_kind}_{stamp}.json"
 
-    base_brief: dict[str, Any] = {
-        "kind": norm_kind,
-        "image_type": eff_image_type,
-        "planning_mode": "manual_user_idea" if clean_idea else "autonomous_trends",
-        "user_topic_idea": clean_idea,
-        "web_research_enabled": bool(enable_web_research),
-        "requested_count": eff_count,
-        "allowed_aspect_ratios": allowed_aspects,
-        "seasonal_window": _seasonal_window_note(),
-        "trends_signals": trends_summary,
-        "style_refs": style_refs,
-        "avoid_topics": combined_avoid,
-        "extra_instructions": extra_instructions.strip(),
-        "existing_themes": existing_themes[:80],
-        "instructions": instructions,
-        "output_schema": output_schema,
-    }
-    if norm_kind == "video":
-        base_brief["video_defaults"] = {
-            "model": video_model,
-            "scale": video_scale,
-            "preferred_duration_seconds": video_duration,
-        }
+    chunk_counts: list[int] = []
+    remaining_items = eff_count
+    while remaining_items > 0:
+        batch_n = min(chunk_limit, remaining_items)
+        chunk_counts.append(batch_n)
+        remaining_items -= batch_n
 
-    write_json_atomic(base_brief, brief_path)
-    write_json_atomic(output_schema, schema_path)
-    inline_prompt = _build_inline_prompt(
+    def _make_brief_and_schema(sub_count: int, cur_existing: list[str], chunk_idx: int) -> tuple[dict[str, Any], dict[str, Any]]:
+        chunk_schema = build_planner_output_schema(
+            kind=norm_kind,
+            image_type=eff_image_type,
+            count=sub_count,
+            allowed_aspects=allowed_aspects,
+            icons_per_image=eff_icons_per_image,
+        )
+        chunk_brief: dict[str, Any] = {
+            "kind": norm_kind,
+            "image_type": eff_image_type,
+            "planning_mode": "manual_user_idea" if clean_idea else "autonomous_trends",
+            "user_topic_idea": clean_idea,
+            "web_research_enabled": bool(enable_web_research),
+            "requested_count": sub_count,
+            "total_requested_count": eff_count,
+            "chunk_index": chunk_idx,
+            "total_chunks": len(chunk_counts),
+            "allowed_aspect_ratios": allowed_aspects,
+            "seasonal_window": _seasonal_window_note(),
+            "trends_signals": trends_summary,
+            "style_refs": style_refs,
+            "avoid_topics": combined_avoid,
+            "extra_instructions": extra_instructions.strip(),
+            "existing_themes": cur_existing[:120],
+            "instructions": instructions,
+            "output_schema": chunk_schema,
+        }
+        if eff_image_type == "icon_set":
+            chunk_brief["icons_per_image"] = eff_icons_per_image
+        if norm_kind == "video":
+            chunk_brief["video_defaults"] = {
+                "model": video_model,
+                "scale": video_scale,
+                "preferred_duration_seconds": video_duration,
+            }
+        return chunk_brief, chunk_schema
+
+    first_brief, first_schema = _make_brief_and_schema(chunk_counts[0], existing_themes, 1)
+    write_json_atomic(first_brief, brief_path)
+    write_json_atomic(first_schema, schema_path)
+    first_prompt = _build_inline_prompt(
         instructions,
-        base_brief,
+        first_brief,
         enable_web_research=bool(enable_web_research),
     )
 
@@ -1616,124 +1985,193 @@ def plan_stock_queue(
             existing_theme_count=len(existing_themes),
             attempts=0,
             dry_run_prompt=True,
-            prompt_preview=inline_prompt,
+            prompt_preview=first_prompt,
             trends_summary=trends_summary,
             user_topic_idea=clean_idea,
             web_research_enabled=bool(enable_web_research),
         )
 
-    last_error: Exception | None = None
-    repair_feedback: str | None = None
+    working_existing = list(existing_themes)
+    merged_queue: dict[str, Any] | None = None
+    accumulated_notes: list[str] = []
+    total_attempts = 0
+    current_video_num = next_video_number
 
-    for attempt in range(1, max(1, max_attempts) + 1):
-        if should_stop is not None and should_stop():
-            raise PlannerCancelledError("Planning cancelled by user.")
-        attempt_brief = deepcopy(base_brief)
-        if repair_feedback:
-            attempt_brief["repair_feedback"] = (
-                f"Previous attempt failed strict validation: {repair_feedback}. "
-                "Generate completely fresh themes and fix every validation issue."
+    for chunk_idx, sub_count in enumerate(chunk_counts, start=1):
+        if len(chunk_counts) > 1:
+            done_so_far = len((merged_queue or {}).get("assets" if norm_kind == "image" else "videos") or [])
+            progress(
+                f"[planner] batch {chunk_idx}/{len(chunk_counts)}: planning {sub_count} item(s) "
+                f"({done_so_far}/{eff_count} prepared)..."
             )
-            write_json_atomic(attempt_brief, brief_path)
-            attempt_prompt = _build_inline_prompt(
+        chunk_brief, chunk_schema = (
+            (first_brief, first_schema)
+            if chunk_idx == 1
+            else _make_brief_and_schema(sub_count, working_existing, chunk_idx)
+        )
+        write_json_atomic(chunk_brief, brief_path)
+        write_json_atomic(chunk_schema, schema_path)
+        chunk_inline_prompt = (
+            first_prompt
+            if chunk_idx == 1
+            else _build_inline_prompt(
                 instructions,
-                attempt_brief,
+                chunk_brief,
                 enable_web_research=bool(enable_web_research),
             )
-        else:
-            attempt_prompt = inline_prompt
+        )
 
-        try:
-            if norm_planner == "agy":
-                raw_out = invoke_agy_planner(
-                    project_root=project_root,
-                    inline_prompt=attempt_prompt,
-                    brief_path=brief_path,
-                    schema_path=schema_path,
-                    model=planner_model,
-                    brief_mode=brief_mode,
+        last_error: Exception | None = None
+        repair_feedback: str | None = None
+        chunk_queue: dict[str, Any] | None = None
+
+        for attempt in range(1, max(1, max_attempts) + 1):
+            if should_stop is not None and should_stop():
+                raise PlannerCancelledError("Planning cancelled by user.")
+            total_attempts += 1
+            attempt_brief = deepcopy(chunk_brief)
+            if repair_feedback:
+                attempt_brief["repair_feedback"] = (
+                    f"Previous attempt failed strict validation: {repair_feedback}. "
+                    "Generate completely fresh themes and fix every validation issue."
+                )
+                write_json_atomic(attempt_brief, brief_path)
+                attempt_prompt = _build_inline_prompt(
+                    instructions,
+                    attempt_brief,
                     enable_web_research=bool(enable_web_research),
-                    executable=executable,
-                    timeout_seconds=timeout_seconds,
-                    run_fn=run_fn,
-                    should_stop=should_stop,
-                    progress=progress,
                 )
             else:
-                raw_out = invoke_codex_planner(
-                    project_root=project_root,
-                    inline_prompt=attempt_prompt,
-                    schema_path=schema_path,
-                    model=planner_model,
-                    executable=executable,
-                    timeout_seconds=timeout_seconds,
-                    run_fn=run_fn,
-                    should_stop=should_stop,
-                    progress=progress,
-                )
+                attempt_prompt = chunk_inline_prompt
 
-            payload = extract_json_payload(raw_out)
-            if norm_kind == "image":
-                queue = _assemble_and_validate_image_queue(
-                    project_root=project_root,
-                    payload=payload,
-                    image_type=eff_image_type or "commercial_background",
-                    count=eff_count,
-                    allowed_aspects=allowed_aspects,
-                    existing_themes=existing_themes,
-                    trends_files=[p.name for p in resolved_trends],
-                    planner=norm_planner,
-                    stamp=stamp,
-                    user_topic_idea=clean_idea,
-                    web_research_enabled=bool(enable_web_research),
-                )
-            else:
-                queue = _assemble_and_validate_video_queue(
-                    payload=payload,
-                    count=eff_count,
-                    allowed_aspects=allowed_aspects,
-                    video_model=video_model,
-                    video_scale=video_scale.lower(),
-                    default_duration=video_duration,
-                    next_video_number=next_video_number,
-                    existing_themes=existing_themes,
-                    trends_files=[p.name for p in resolved_trends],
-                    planner=norm_planner,
-                    stamp=stamp,
-                )
-
-            final_out: Path | None = None
-            if write_output:
-                if output_path is not None:
-                    final_out = output_path if output_path.is_absolute() else project_root / output_path
-                elif norm_kind == "image":
-                    tag = "bg" if eff_image_type == "commercial_background" else "icon"
-                    prefix = "manual_image" if clean_idea else "agy_image"
-                    final_out = project_root / "queues" / "incoming" / f"{prefix}_{tag}_{stamp}.json"
+            try:
+                if norm_planner == "agy":
+                    raw_out = invoke_agy_planner(
+                        project_root=project_root,
+                        inline_prompt=attempt_prompt,
+                        brief_path=brief_path,
+                        schema_path=schema_path,
+                        model=planner_model,
+                        brief_mode=brief_mode,
+                        enable_web_research=bool(enable_web_research),
+                        executable=executable,
+                        timeout_seconds=timeout_seconds,
+                        run_fn=run_fn,
+                        should_stop=should_stop,
+                        progress=progress,
+                    )
                 else:
-                    final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
-                write_json_atomic(queue, final_out)
+                    raw_out = invoke_codex_planner(
+                        project_root=project_root,
+                        inline_prompt=attempt_prompt,
+                        schema_path=schema_path,
+                        model=planner_model,
+                        executable=executable,
+                        timeout_seconds=timeout_seconds,
+                        run_fn=run_fn,
+                        should_stop=should_stop,
+                        progress=progress,
+                    )
 
-            return PlannerRunResult(
-                kind=norm_kind,
-                image_type=eff_image_type,
-                planner=norm_planner,
-                output_path=final_out,
-                brief_path=brief_path,
-                queue=queue,
-                trends_files=[p.name for p in resolved_trends],
-                style_ref_files=[r["file"] for r in style_refs],
-                existing_theme_count=len(existing_themes),
-                attempts=attempt,
-                trends_summary=trends_summary,
-                user_topic_idea=clean_idea,
-                web_research_enabled=bool(enable_web_research),
+                payload = extract_json_payload(raw_out)
+                if norm_kind == "image":
+                    chunk_queue = _assemble_and_validate_image_queue(
+                        project_root=project_root,
+                        payload=payload,
+                        image_type=eff_image_type or "commercial_background",
+                        count=sub_count,
+                        allowed_aspects=allowed_aspects,
+                        existing_themes=working_existing,
+                        trends_files=[p.name for p in resolved_trends],
+                        planner=norm_planner,
+                        stamp=stamp,
+                        user_topic_idea=clean_idea,
+                        web_research_enabled=bool(enable_web_research),
+                        icons_per_image=eff_icons_per_image,
+                    )
+                else:
+                    chunk_queue = _assemble_and_validate_video_queue(
+                        payload=payload,
+                        count=sub_count,
+                        allowed_aspects=allowed_aspects,
+                        video_model=video_model,
+                        video_scale=video_scale.lower(),
+                        default_duration=video_duration,
+                        next_video_number=current_video_num,
+                        existing_themes=working_existing,
+                        trends_files=[p.name for p in resolved_trends],
+                        planner=norm_planner,
+                        stamp=stamp,
+                    )
+                break
+            except PlannerCancelledError:
+                raise
+            except (PlannerError, PlannerValidationError, ValueError) as exc:
+                last_error = exc
+                repair_feedback = str(exc)
+                progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
+
+        if chunk_queue is None:
+            raise PlannerError(
+                f"Queue planning failed on batch {chunk_idx}/{len(chunk_counts)} "
+                f"after {max_attempts} attempt(s): {last_error}"
             )
-        except PlannerCancelledError:
-            raise
-        except (PlannerError, PlannerValidationError, ValueError) as exc:
-            last_error = exc
-            repair_feedback = str(exc)
-            progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
 
-    raise PlannerError(f"Queue planning failed after {max_attempts} attempt(s): {last_error}")
+        if norm_kind == "image":
+            chunk_note = str((chunk_queue.get("research") or {}).get("batch_notes") or "").strip()
+            if chunk_note:
+                accumulated_notes.append(chunk_note)
+            new_themes = [str(a.get("theme") or "").strip() for a in chunk_queue["assets"] if a.get("theme")]
+            working_existing = [*new_themes, *working_existing]
+            if merged_queue is None:
+                merged_queue = chunk_queue
+            else:
+                merged_queue["assets"].extend(chunk_queue["assets"])
+        else:
+            chunk_note = str(chunk_queue.get("notes") or "").strip()
+            if chunk_note:
+                accumulated_notes.append(chunk_note)
+            new_themes = [str(v.get("theme") or "").strip() for v in chunk_queue["videos"] if v.get("theme")]
+            working_existing = [*new_themes, *working_existing]
+            current_video_num += sub_count
+            if merged_queue is None:
+                merged_queue = chunk_queue
+            else:
+                merged_queue["videos"].extend(chunk_queue["videos"])
+
+    assert merged_queue is not None
+    if len(chunk_counts) > 1:
+        combined_note = " | ".join(dict.fromkeys(accumulated_notes))
+        if norm_kind == "image":
+            merged_queue["research"]["batch_notes"] = combined_note
+            _validate_unnumbered_image_queue(project_root, merged_queue)
+        else:
+            merged_queue["notes"] = combined_note
+
+    final_out: Path | None = None
+    if write_output:
+        if output_path is not None:
+            final_out = output_path if output_path.is_absolute() else project_root / output_path
+        elif norm_kind == "image":
+            tag = str(IMAGE_TYPE_SPECS[eff_image_type or "commercial_background"]["tag"])
+            prefix = "manual_image" if clean_idea else "agy_image"
+            final_out = project_root / "queues" / "incoming" / f"{prefix}_{tag}_{stamp}.json"
+        else:
+            final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
+        write_json_atomic(merged_queue, final_out)
+
+    return PlannerRunResult(
+        kind=norm_kind,
+        image_type=eff_image_type,
+        planner=norm_planner,
+        output_path=final_out,
+        brief_path=brief_path,
+        queue=merged_queue,
+        trends_files=[p.name for p in resolved_trends],
+        style_ref_files=[r["file"] for r in style_refs],
+        existing_theme_count=len(existing_themes),
+        attempts=total_attempts,
+        trends_summary=trends_summary,
+        user_topic_idea=clean_idea,
+        web_research_enabled=bool(enable_web_research),
+    )
