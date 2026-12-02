@@ -18,6 +18,7 @@ import shutil
 import sqlite3
 import subprocess
 import tempfile
+import time
 from collections import Counter
 from copy import deepcopy
 from dataclasses import dataclass
@@ -35,7 +36,14 @@ from .gflow_video import (
     VALID_ADOBE_VIDEO_SCALES,
     VALID_VIDEO_ASPECTS,
 )
-from .google_trends import now_kl_iso, now_kl_stamp, write_json_atomic
+from .google_trends import (
+    DEFAULT_CACHE_DIR,
+    GoogleTrendsCollector,
+    normalize_keywords,
+    now_kl_iso,
+    now_kl_stamp,
+    write_json_atomic,
+)
 
 
 PLANNER_VERSION = "agy_planner_v1"
@@ -106,6 +114,10 @@ class PlannerError(RuntimeError):
     """Raised when the local planner CLI fails or returns invalid output."""
 
 
+class PlannerCancelledError(PlannerError):
+    """Raised when a planning run is cancelled by the user."""
+
+
 class PlannerValidationError(ValueError):
     """Raised when candidate topics fail deduplication or repository contracts."""
 
@@ -124,6 +136,9 @@ class PlannerRunResult:
     attempts: int
     dry_run_prompt: bool = False
     prompt_preview: str = ""
+    trends_summary: dict[str, Any] | None = None
+    user_topic_idea: str = ""
+    web_research_enabled: bool = False
 
 
 def _seasonal_window_note() -> str:
@@ -796,14 +811,96 @@ def extract_json_payload(raw_output: str, *, _depth: int = 0) -> dict[str, Any]:
     raise PlannerError(f"planner CLI output did not contain a valid JSON object (preview: {cleaned[:240]!r})")
 
 
-def _build_inline_prompt(instructions: str, brief: dict[str, Any]) -> str:
-    brief_json = json.dumps(brief, ensure_ascii=False, separators=(",", ":"))
-    return (
-        f"{instructions}\n\n"
-        f"PLANNING BRIEF (JSON):\n{brief_json}\n\n"
-        "Respond with ONLY one valid JSON object matching `output_schema`. "
-        "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
+def parse_trends_keywords(raw: str | Sequence[str], *, max_keywords: int = 10) -> list[str]:
+    items = [raw] if isinstance(raw, str) else list(raw)
+    split_items: list[str] = []
+    for entry in items:
+        for part in re.split(r"[,，;；\r\n]+", str(entry or "")):
+            cleaned = " ".join(part.split()).strip()
+            if cleaned:
+                split_items.append(cleaned)
+    return normalize_keywords(split_items)[: max(1, int(max_keywords))]
+
+
+def run_manual_trends_research(
+    project_root: Path,
+    *,
+    keywords: str | Sequence[str],
+    geo: str = "US",
+    timeframe: str = "today 3-m",
+    backend: str = "trendspyg",
+    collector: GoogleTrendsCollector | None = None,
+    progress=print,
+) -> tuple[Path, dict[str, Any], list[str]]:
+    """Run an on-demand local Google Trends lookup for user-supplied keywords."""
+    clean_keywords = parse_trends_keywords(keywords, max_keywords=10)
+    if not clean_keywords:
+        raise ValueError("Provide at least one Trends keyword to research.")
+    norm_geo = "" if str(geo or "").strip().upper() in {"", "GLOBAL", "WORLDWIDE"} else str(geo).strip().upper()
+    progress(
+        f"[trends] researching {len(clean_keywords)} keyword(s) ({', '.join(clean_keywords)}) "
+        f"in {norm_geo or 'Worldwide'} via {backend}..."
     )
+    active_collector = collector or GoogleTrendsCollector(
+        cache_dir=project_root / DEFAULT_CACHE_DIR,
+        backend=backend,
+    )
+    report = active_collector.collect(
+        keywords=clean_keywords,
+        geo=norm_geo,
+        timeframe=timeframe,
+        include_rss=False,
+        include_related=True,
+        discovery_categories=[],
+    )
+    stamp = now_kl_stamp()
+    out_path = project_root / "work_io" / "topic_finder" / f"google_trends_manual_{stamp}.json"
+    write_json_atomic(report, out_path)
+    summary = compact_trends_reports([out_path])
+    warnings = [str(w) for w in (report.get("warnings") or []) if str(w).strip()]
+    return out_path, summary, warnings
+
+
+def _build_inline_prompt(
+    instructions: str,
+    brief: dict[str, Any],
+    *,
+    enable_web_research: bool = False,
+) -> str:
+    brief_json = json.dumps(brief, ensure_ascii=False, separators=(",", ":"))
+    extra_rules: list[str] = []
+    if str(brief.get("user_topic_idea") or "").strip():
+        extra_rules.append(
+            "USER MANUAL TOPIC MANDATE: The brief includes `user_topic_idea` (may be in Chinese or English). "
+            "Treat `user_topic_idea` as the PRIMARY creative direction for every item in this batch. "
+            "Conduct deep commercial buyer & positioning analysis around this idea, and create distinct, "
+            "non-overlapping sub-concepts, visual compositions, palettes, and buyer use cases centered on it "
+            "(while strictly avoiding `existing_themes`, obeying `avoid_topics`, and keeping all Adobe Stock "
+            "copy-space, no-text, and no-trademark rules). Write all asset fields (`theme`, `domain`, `palette`, "
+            "`prompt`, `negative_prompt`, `icon_1..icon_4`, `research`) in polished commercial English."
+        )
+    if enable_web_research:
+        extra_rules.append(
+            "OPTIONAL WEB RESEARCH ENABLED: Before composing the final JSON, you may perform brief read-only "
+            "web research on current visual design trends, color palettes, seasonal aesthetics, and commercial "
+            "buyer demand for the target topic. NEVER scrape or access stock.adobe.com, NEVER bypass CAPTCHAs, "
+            "NEVER run shell commands, and NEVER create or modify any files."
+        )
+        closing = (
+            "Respond with ONLY one valid JSON object matching `output_schema`. "
+            "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
+        )
+    else:
+        closing = (
+            "Respond with ONLY one valid JSON object matching `output_schema`. "
+            "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
+        )
+    parts = [instructions]
+    if extra_rules:
+        parts.append("\n\n".join(extra_rules))
+    parts.append(f"PLANNING BRIEF (JSON):\n{brief_json}")
+    parts.append(closing)
+    return "\n\n".join(parts)
 
 
 def _should_use_brief_file(executable: str, inline_prompt: str, brief_mode: str) -> bool:
@@ -817,6 +914,71 @@ def _should_use_brief_file(executable: str, inline_prompt: str, brief_mode: str)
     return len(inline_prompt) > 20000
 
 
+def _run_cancellable_command(
+    cmd: list[str],
+    *,
+    cwd: str,
+    input_text: str | None = None,
+    timeout_seconds: int = 300,
+    run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    should_stop: Callable[[], bool] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    if should_stop is not None and should_stop():
+        raise PlannerCancelledError("Planning cancelled by user.")
+    run_kwargs: dict[str, Any] = {
+        "cwd": cwd,
+        "capture_output": True,
+        "encoding": "utf-8",
+        "errors": "replace",
+        "timeout": timeout_seconds,
+        "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    }
+    if input_text is not None:
+        run_kwargs["input"] = input_text
+    else:
+        run_kwargs["stdin"] = subprocess.DEVNULL
+
+    if should_stop is None or run_fn is not subprocess.run:
+        proc = run_fn(cmd, **run_kwargs)
+        if should_stop is not None and should_stop():
+            raise PlannerCancelledError("Planning cancelled by user.")
+        return proc
+
+    popen_kwargs: dict[str, Any] = {
+        "cwd": cwd,
+        "stdin": subprocess.PIPE if input_text is not None else subprocess.DEVNULL,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+        "encoding": "utf-8",
+        "errors": "replace",
+        "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    }
+    deadline = time.monotonic() + max(1, int(timeout_seconds))
+    pending_input = input_text
+    with subprocess.Popen(cmd, **popen_kwargs) as child:
+        while True:
+            if should_stop():
+                child.terminate()
+                try:
+                    child.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait(timeout=3)
+                raise PlannerCancelledError("Planning cancelled by user.")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                child.kill()
+                stdout, stderr = child.communicate()
+                raise subprocess.TimeoutExpired(cmd, timeout_seconds, output=stdout, stderr=stderr)
+            try:
+                stdout, stderr = child.communicate(input=pending_input, timeout=min(0.25, remaining))
+                pending_input = None
+                return subprocess.CompletedProcess(cmd, child.returncode, stdout, stderr)
+            except subprocess.TimeoutExpired:
+                pending_input = None
+                continue
+
+
 def invoke_agy_planner(
     *,
     project_root: Path,
@@ -825,9 +987,11 @@ def invoke_agy_planner(
     schema_path: Path,
     model: str | None = None,
     brief_mode: str = "auto",
+    enable_web_research: bool = False,
     executable: str | None = None,
     timeout_seconds: int = 300,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    should_stop: Callable[[], bool] | None = None,
     progress=print,
 ) -> str:
     exe = executable or discover_cli_executable("agy")
@@ -847,9 +1011,15 @@ def invoke_agy_planner(
             rel_brief = brief_path.relative_to(project_root).as_posix()
         except ValueError:
             rel_brief = str(brief_path)
+        web_clause = (
+            " You may do brief read-only web research on visual trends and commercial demand first, "
+            "but never access stock.adobe.com, never bypass CAPTCHAs, never edit/create files, and never run shell commands."
+            if enable_web_research
+            else " Do not edit or create any files and do not run shell commands."
+        )
         prompt_arg = (
             f"Read the planning brief JSON file at {rel_brief} and return ONLY one valid JSON object "
-            "matching its output_schema. Do not edit or create any files and do not run shell commands."
+            f"matching its output_schema.{web_clause}"
         )
     else:
         prompt_arg = inline_prompt
@@ -870,33 +1040,28 @@ def invoke_agy_planner(
     cmd = _build_cmd(include_schema=supports_json_schema)
     progress(
         f"[planner] running agy ({'brief-file' if use_file else 'inline'}"
+        + (", web-research" if enable_web_research else "")
         + (f", model={model}" if model else "")
         + ")..."
     )
-    proc = run_fn(
+    proc = _run_cancellable_command(
         cmd,
         cwd=str(project_root),
-        stdin=subprocess.DEVNULL,
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=timeout_seconds,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        timeout_seconds=timeout_seconds,
+        run_fn=run_fn,
+        should_stop=should_stop,
     )
 
     if proc.returncode != 0 and supports_json_schema:
         combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
         if any(token in combined_err for token in ("json-schema", "schema", "unknown option", "unexpected argument")):
             progress("[planner] agy rejected --json-schema flag; retrying without --json-schema")
-            proc = run_fn(
+            proc = _run_cancellable_command(
                 _build_cmd(include_schema=False),
                 cwd=str(project_root),
-                stdin=subprocess.DEVNULL,
-                capture_output=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=timeout_seconds,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                timeout_seconds=timeout_seconds,
+                run_fn=run_fn,
+                should_stop=should_stop,
             )
 
     if proc.returncode != 0:
@@ -914,6 +1079,7 @@ def invoke_codex_planner(
     executable: str | None = None,
     timeout_seconds: int = 300,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    should_stop: Callable[[], bool] | None = None,
     progress=print,
 ) -> str:
     exe = executable or discover_cli_executable("codex")
@@ -940,15 +1106,13 @@ def invoke_codex_planner(
         cmd.append("-")
 
         progress(f"[planner] running codex exec (read-only{f', model={model}' if model else ''})...")
-        proc = run_fn(
+        proc = _run_cancellable_command(
             cmd,
             cwd=str(project_root),
-            input=inline_prompt,
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout_seconds,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            input_text=inline_prompt,
+            timeout_seconds=timeout_seconds,
+            run_fn=run_fn,
+            should_stop=should_stop,
         )
         if proc.returncode != 0:
             detail = (proc.stderr or proc.stdout or "").strip()
@@ -984,13 +1148,16 @@ def _assemble_and_validate_image_queue(
     trends_files: list[str],
     planner: str,
     stamp: str,
+    user_topic_idea: str = "",
+    web_research_enabled: bool = False,
 ) -> dict[str, Any]:
     raw_items = payload.get("items")
     if not isinstance(raw_items, list) or len(raw_items) != count:
         got = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
         raise PlannerValidationError(f"expected exactly {count} planned image items, got {got}")
 
-    run_id = f"TF_AGY_{'BG' if image_type == 'commercial_background' else 'ICON'}_{stamp}"
+    prefix = "TF_MANUAL" if user_topic_idea.strip() else "TF_AGY"
+    run_id = f"{prefix}_{'BG' if image_type == 'commercial_background' else 'ICON'}_{stamp}"
     generated_at = now_kl_iso()
     assets: list[dict[str, Any]] = []
     batch_themes: list[str] = []
@@ -1074,30 +1241,121 @@ def _assemble_and_validate_image_queue(
 
     # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
     # allocate guaranteed unique AST###### IDs atomically from SQLite.
+    research_meta: dict[str, Any] = {
+        "planner": planner,
+        "image_type": image_type,
+        "batch_notes": str(payload.get("batch_notes") or "").strip(),
+        "trends_files": trends_files,
+        "human_review_required": True,
+    }
+    if user_topic_idea.strip():
+        research_meta["user_topic_idea"] = user_topic_idea.strip()
+        research_meta["web_research_enabled"] = bool(web_research_enabled)
+
     queue: dict[str, Any] = {
         "run_id": run_id,
         "topic_finder_version": PLANNER_VERSION,
         "generated_at": generated_at,
-        "research": {
-            "planner": planner,
-            "image_type": image_type,
-            "batch_notes": str(payload.get("batch_notes") or "").strip(),
-            "trends_files": trends_files,
-            "human_review_required": True,
-        },
+        "research": research_meta,
         "assets": assets,
     }
 
+    _validate_unnumbered_image_queue(project_root, queue)
+    return queue
+
+
+def _validate_unnumbered_image_queue(project_root: Path, queue: dict[str, Any]) -> None:
+    assets = queue.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise PlannerValidationError("Queue must contain at least one asset.")
     provisional = deepcopy(queue)
     for idx, asset in enumerate(provisional["assets"], start=1):
+        if not isinstance(asset, dict):
+            raise PlannerValidationError(f"assets[{idx - 1}] must be an object.")
         asset["asset_id"] = f"AST{idx:06d}"
-
     schema_file = project_root / "schemas" / "topic_queue.schema.json"
     if schema_file.is_file():
         schema = json.loads(schema_file.read_text(encoding="utf-8"))
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(provisional)
     validate_topic_queue(provisional)
-    return queue
+
+
+def validate_and_save_image_queue(
+    project_root: Path,
+    queue_data: dict[str, Any],
+    *,
+    output_path: Path | None = None,
+    filename_prefix: str = "manual_image",
+) -> Path:
+    """Validate an edited draft image queue and atomically write it to queues/incoming/."""
+    cleaned = deepcopy(queue_data)
+    assets = cleaned.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise PlannerValidationError("At least one prompt item is required before saving.")
+
+    image_type = str((cleaned.get("research") or {}).get("image_type") or "").strip().lower()
+    if image_type not in VALID_IMAGE_TYPES:
+        first_type = str(assets[0].get("asset_type") or "").strip().lower()
+        image_type = "commercial_background" if first_type == "commercial_background" else "icon_set"
+
+    seen_themes: list[str] = []
+    for idx, asset in enumerate(assets, start=1):
+        if not isinstance(asset, dict):
+            raise PlannerValidationError(f"Item #{idx} must be an object.")
+        asset.pop("asset_id", None)
+        theme = str(asset.get("theme") or "").strip()
+        if not theme:
+            raise PlannerValidationError(f"Item #{idx}: Theme cannot be empty.")
+        if theme.lower() in {t.lower() for t in seen_themes}:
+            raise PlannerValidationError(f"Item #{idx}: Duplicate theme {theme!r} within the same queue.")
+        seen_themes.append(theme)
+        asset["theme"] = theme
+        asset["domain"] = str(asset.get("domain") or "Commercial Background").strip() or "Commercial Background"
+        palette = str(asset.get("palette") or "").strip()
+        if not palette:
+            raise PlannerValidationError(f"Item #{idx} ({theme}): Palette cannot be empty.")
+        asset["palette"] = palette
+
+        is_bg = str(asset.get("asset_type") or "").strip().lower() == "commercial_background" or image_type == "commercial_background"
+        if is_bg:
+            aspect = str(asset.get("aspect_ratio") or "16:9").strip()
+            if aspect not in ("16:9", "9:16"):
+                raise PlannerValidationError(f"Item #{idx} ({theme}): Aspect ratio must be 16:9 or 9:16.")
+            prompt = str(asset.get("prompt") or "").strip()
+            if len(prompt) < 20:
+                raise PlannerValidationError(f"Item #{idx} ({theme}): Prompt is too short ({len(prompt)} chars).")
+            neg = str(asset.get("negative_prompt") or "").strip()
+            asset.update(
+                asset_type="commercial_background",
+                aspect_ratio=aspect,
+                resolution="4K",
+                remove_background=False,
+                prompt=prompt,
+                negative_prompt=neg or "text, letters, numbers, logos, watermarks, brands, human faces, 4-panel grid",
+            )
+        else:
+            icons = [str(asset.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
+            if any(not icon for icon in icons):
+                raise PlannerValidationError(f"Item #{idx} ({theme}): All 4 icon labels (icon_1..icon_4) are required.")
+            if len({icon.lower() for icon in icons}) < 4:
+                raise PlannerValidationError(f"Item #{idx} ({theme}): icon_1..icon_4 must be 4 distinct concepts.")
+            for n, icon in enumerate(icons, start=1):
+                asset[f"icon_{n}"] = icon
+
+    stamp = now_kl_stamp()
+    tag = "bg" if image_type == "commercial_background" else "icon"
+    cleaned["run_id"] = f"TF_MANUAL_{tag.upper()}_{stamp}"
+    cleaned["generated_at"] = now_kl_iso()
+    cleaned.setdefault("topic_finder_version", PLANNER_VERSION)
+
+    _validate_unnumbered_image_queue(project_root, cleaned)
+
+    if output_path is not None:
+        final_out = output_path if output_path.is_absolute() else project_root / output_path
+    else:
+        final_out = project_root / "queues" / "incoming" / f"{filename_prefix}_{tag}_{stamp}.json"
+    write_json_atomic(cleaned, final_out)
+    return final_out
 
 
 def _assemble_and_validate_video_queue(
@@ -1198,6 +1456,7 @@ def plan_stock_queue(
     image_type: str = "commercial_background",
     count: int | None = None,
     trends_paths: Sequence[Path] = (),
+    use_latest_trends: bool = True,
     allow_no_trends: bool = False,
     style_refs_dir: Path | None = None,
     aspect_ratios: str | Sequence[str] | None = None,
@@ -1209,14 +1468,18 @@ def plan_stock_queue(
     brief_mode: str = "auto",
     avoid_topics: Sequence[str] = (),
     include_default_avoid: bool = True,
+    user_topic_idea: str = "",
+    enable_web_research: bool = False,
     extra_instructions: str = "",
     output_path: Path | None = None,
+    write_output: bool = True,
     database_path: Path | None = None,
     max_attempts: int = 2,
     timeout_seconds: int = 300,
     dry_run_prompt: bool = False,
     executable: str | None = None,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    should_stop: Callable[[], bool] | None = None,
     progress=print,
 ) -> PlannerRunResult:
     norm_kind = kind.strip().lower()
@@ -1241,26 +1504,30 @@ def plan_stock_queue(
     if eff_count < 1 or eff_count > 20:
         raise ValueError(f"count must be between 1 and 20, got {eff_count}")
 
+    clean_idea = str(user_topic_idea or "").strip()
+    if should_stop is not None and should_stop():
+        raise PlannerCancelledError("Planning cancelled by user.")
+
     resolved_trends: list[Path] = []
     for path in trends_paths:
         resolved = path if path.is_absolute() else project_root / path
         if not resolved.is_file():
             raise FileNotFoundError(f"Trends report not found: {resolved}")
         resolved_trends.append(resolved)
-    if not resolved_trends:
+    if not resolved_trends and use_latest_trends:
         latest = find_latest_trends_report(project_root, kind=norm_kind)
         if latest is not None:
             resolved_trends.append(latest)
-        elif not allow_no_trends:
-            hint_cmd = (
-                "python tools/fetch_google_trends.py --video --backend trendspyg --gprop youtube --geo US"
-                if norm_kind == "video"
-                else "python tools/fetch_google_trends.py --backend trendspyg --geo US"
-            )
-            raise FileNotFoundError(
-                f"No Google Trends report found for kind={norm_kind} under work_io/topic_finder/. "
-                f"Run `{hint_cmd}` first or pass `--allow-no-trends`."
-            )
+    if not resolved_trends and not allow_no_trends and not clean_idea:
+        hint_cmd = (
+            "python tools/fetch_google_trends.py --video --backend trendspyg --gprop youtube --geo US"
+            if norm_kind == "video"
+            else "python tools/fetch_google_trends.py --backend trendspyg --geo US"
+        )
+        raise FileNotFoundError(
+            f"No Google Trends report found for kind={norm_kind} under work_io/topic_finder/. "
+            f"Run `{hint_cmd}` first or pass `--allow-no-trends`."
+        )
 
     trends_summary = compact_trends_reports(resolved_trends) if resolved_trends else {
         "sources": [],
@@ -1307,6 +1574,9 @@ def plan_stock_queue(
     base_brief: dict[str, Any] = {
         "kind": norm_kind,
         "image_type": eff_image_type,
+        "planning_mode": "manual_user_idea" if clean_idea else "autonomous_trends",
+        "user_topic_idea": clean_idea,
+        "web_research_enabled": bool(enable_web_research),
         "requested_count": eff_count,
         "allowed_aspect_ratios": allowed_aspects,
         "seasonal_window": _seasonal_window_note(),
@@ -1327,7 +1597,11 @@ def plan_stock_queue(
 
     write_json_atomic(base_brief, brief_path)
     write_json_atomic(output_schema, schema_path)
-    inline_prompt = _build_inline_prompt(instructions, base_brief)
+    inline_prompt = _build_inline_prompt(
+        instructions,
+        base_brief,
+        enable_web_research=bool(enable_web_research),
+    )
 
     if dry_run_prompt:
         return PlannerRunResult(
@@ -1343,12 +1617,17 @@ def plan_stock_queue(
             attempts=0,
             dry_run_prompt=True,
             prompt_preview=inline_prompt,
+            trends_summary=trends_summary,
+            user_topic_idea=clean_idea,
+            web_research_enabled=bool(enable_web_research),
         )
 
     last_error: Exception | None = None
     repair_feedback: str | None = None
 
     for attempt in range(1, max(1, max_attempts) + 1):
+        if should_stop is not None and should_stop():
+            raise PlannerCancelledError("Planning cancelled by user.")
         attempt_brief = deepcopy(base_brief)
         if repair_feedback:
             attempt_brief["repair_feedback"] = (
@@ -1356,7 +1635,11 @@ def plan_stock_queue(
                 "Generate completely fresh themes and fix every validation issue."
             )
             write_json_atomic(attempt_brief, brief_path)
-            attempt_prompt = _build_inline_prompt(instructions, attempt_brief)
+            attempt_prompt = _build_inline_prompt(
+                instructions,
+                attempt_brief,
+                enable_web_research=bool(enable_web_research),
+            )
         else:
             attempt_prompt = inline_prompt
 
@@ -1369,9 +1652,11 @@ def plan_stock_queue(
                     schema_path=schema_path,
                     model=planner_model,
                     brief_mode=brief_mode,
+                    enable_web_research=bool(enable_web_research),
                     executable=executable,
                     timeout_seconds=timeout_seconds,
                     run_fn=run_fn,
+                    should_stop=should_stop,
                     progress=progress,
                 )
             else:
@@ -1383,6 +1668,7 @@ def plan_stock_queue(
                     executable=executable,
                     timeout_seconds=timeout_seconds,
                     run_fn=run_fn,
+                    should_stop=should_stop,
                     progress=progress,
                 )
 
@@ -1398,6 +1684,8 @@ def plan_stock_queue(
                     trends_files=[p.name for p in resolved_trends],
                     planner=norm_planner,
                     stamp=stamp,
+                    user_topic_idea=clean_idea,
+                    web_research_enabled=bool(enable_web_research),
                 )
             else:
                 queue = _assemble_and_validate_video_queue(
@@ -1414,15 +1702,18 @@ def plan_stock_queue(
                     stamp=stamp,
                 )
 
-            if output_path is not None:
-                final_out = output_path if output_path.is_absolute() else project_root / output_path
-            elif norm_kind == "image":
-                tag = "bg" if eff_image_type == "commercial_background" else "icon"
-                final_out = project_root / "queues" / "incoming" / f"agy_image_{tag}_{stamp}.json"
-            else:
-                final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
+            final_out: Path | None = None
+            if write_output:
+                if output_path is not None:
+                    final_out = output_path if output_path.is_absolute() else project_root / output_path
+                elif norm_kind == "image":
+                    tag = "bg" if eff_image_type == "commercial_background" else "icon"
+                    prefix = "manual_image" if clean_idea else "agy_image"
+                    final_out = project_root / "queues" / "incoming" / f"{prefix}_{tag}_{stamp}.json"
+                else:
+                    final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
+                write_json_atomic(queue, final_out)
 
-            write_json_atomic(queue, final_out)
             return PlannerRunResult(
                 kind=norm_kind,
                 image_type=eff_image_type,
@@ -1434,7 +1725,12 @@ def plan_stock_queue(
                 style_ref_files=[r["file"] for r in style_refs],
                 existing_theme_count=len(existing_themes),
                 attempts=attempt,
+                trends_summary=trends_summary,
+                user_topic_idea=clean_idea,
+                web_research_enabled=bool(enable_web_research),
             )
+        except PlannerCancelledError:
+            raise
         except (PlannerError, PlannerValidationError, ValueError) as exc:
             last_error = exc
             repair_feedback = str(exc)

@@ -559,5 +559,244 @@ class ImageCliGflowUpgradeTests(unittest.TestCase):
             )
 
 
+class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
+    def setUp(self):
+        qp._CLI_HELP_CACHE.clear()
+
+    def test_manual_topic_idea_draft_mode_and_web_research_guardrails(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            seen_prompts: list[str] = []
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_prompts.append(cmd[cmd.index("-p") + 1])
+                envelope = {
+                    "status": "SUCCESS",
+                    "response": json.dumps(
+                        {"batch_notes": "Matcha ceramic editorial concepts", "items": _sample_bg_items()}
+                    ),
+                }
+                return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(envelope), stderr="")
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="commercial_background",
+                count=2,
+                use_latest_trends=False,
+                allow_no_trends=True,
+                user_topic_idea="春日极简日系抹茶与手工陶瓷杯商业背景",
+                enable_web_research=True,
+                write_output=False,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+
+            self.assertIsNone(result.output_path)
+            self.assertIsNotNone(result.queue)
+            self.assertEqual(result.user_topic_idea, "春日极简日系抹茶与手工陶瓷杯商业背景")
+            self.assertTrue(result.web_research_enabled)
+            self.assertFalse((root / "queues" / "incoming").exists())
+            self.assertEqual(len(seen_prompts), 1)
+            self.assertIn("USER MANUAL TOPIC MANDATE", seen_prompts[0])
+            self.assertIn("春日极简日系抹茶与手工陶瓷杯商业背景", seen_prompts[0])
+            self.assertIn("OPTIONAL WEB RESEARCH ENABLED", seen_prompts[0])
+            self.assertIn("NEVER scrape or access stock.adobe.com", seen_prompts[0])
+
+    def test_parse_trends_keywords_and_manual_trends_research(self):
+        self.assertEqual(
+            qp.parse_trends_keywords("matcha ceramic， spring botanical;\nMatcha Ceramic, linen texture"),
+            ["matcha ceramic", "spring botanical", "linen texture"],
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            collector = mock.Mock()
+            collector.collect.return_value = _sample_trends_report()
+            report_path, summary, warnings = qp.run_manual_trends_research(
+                root,
+                keywords="matcha ceramic, linen texture",
+                geo="US",
+                collector=collector,
+                progress=lambda _: None,
+            )
+            self.assertTrue(report_path.is_file())
+            self.assertTrue(report_path.name.startswith("google_trends_manual_"))
+            self.assertEqual(warnings, [])
+            self.assertTrue(summary["radar_ranked"])
+            call_kwargs = collector.collect.call_args.kwargs
+            self.assertEqual(call_kwargs["keywords"], ["matcha ceramic", "linen texture"])
+            self.assertFalse(call_kwargs["include_rss"])
+            self.assertTrue(call_kwargs["include_related"])
+
+    def test_validate_and_save_edited_image_queue_is_discoverable_by_batch_manager(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            draft = {
+                "run_id": "TF_MANUAL_BG_OLD",
+                "topic_finder_version": qp.PLANNER_VERSION,
+                "generated_at": "2026-12-01T10:00:00+08:00",
+                "research": {"planner": "agy", "image_type": "commercial_background", "batch_notes": "notes"},
+                "assets": [
+                    {
+                        "asset_id": "AST000999",
+                        "asset_type": "commercial_background",
+                        "domain": "Culinary & Hospitality",
+                        "theme": "Edited Matcha Ceramic Cup Banner",
+                        "source_type": "TREND_COMMERCIAL",
+                        "topic_score": 91,
+                        "topic_bucket": "APPROVED",
+                        "palette": "warm cream, matcha green, stoneware clay",
+                        "status": "APPROVED",
+                        "topic_finder_version": qp.PLANNER_VERSION,
+                        "prompt": (
+                            "16:9 editorial matte gouache illustration with a handcrafted stoneware matcha bowl "
+                            "on the right third and 60 percent quiet warm cream linen copy space on the left, "
+                            "soft morning window light, no text, no logos."
+                        ),
+                        "negative_prompt": "text, logos, watermarks, faces",
+                        "aspect_ratio": "16:9",
+                        "resolution": "4K",
+                        "remove_background": False,
+                    }
+                ],
+            }
+            saved = qp.validate_and_save_image_queue(root, draft)
+            self.assertEqual(saved.parent, root / "queues" / "incoming")
+            self.assertTrue(saved.name.startswith("manual_image_bg_"))
+            persisted = json.loads(saved.read_text(encoding="utf-8"))
+            self.assertNotIn("asset_id", persisted["assets"][0])
+            self.assertNotEqual(persisted["run_id"], "TF_MANUAL_BG_OLD")
+
+            sources = discover(root, "2026-12-02T03:20:00+08:00")
+            self.assertEqual(len(sources), 1)
+            self.assertEqual(sources[0].error, "")
+            self.assertEqual(sources[0].queue_type, "PRODUCTION")
+
+            bad = json.loads(saved.read_text(encoding="utf-8"))
+            bad["assets"][0]["prompt"] = "too short"
+            with self.assertRaisesRegex(qp.PlannerValidationError, "Prompt is too short"):
+                qp.validate_and_save_image_queue(root, bad)
+
+    def test_execute_manual_plan_falls_back_when_trends_fails_and_supports_cancel(self):
+        from stock_pipeline import manager_planner as mp
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            captured: dict[str, object] = {}
+
+            def failing_trends(*_args, **_kwargs):
+                raise RuntimeError("429 rate limited")
+
+            def fake_planner(**kwargs):
+                captured.update(kwargs)
+                return qp.PlannerRunResult(
+                    kind="image",
+                    image_type="commercial_background",
+                    planner="agy",
+                    output_path=None,
+                    brief_path=root / "brief.json",
+                    queue={"research": {"batch_notes": "Focus on tactile linen"}, "assets": _sample_bg_items()},
+                    trends_files=[],
+                    style_ref_files=[],
+                    existing_theme_count=12,
+                    attempts=1,
+                    trends_summary={"radar_ranked": [], "related_rising": []},
+                    user_topic_idea=kwargs["user_topic_idea"],
+                    web_research_enabled=kwargs["enable_web_research"],
+                )
+
+            outcome = mp.execute_manual_plan(
+                project_root=root,
+                user_idea="极简奶油风亚麻纹理背景",
+                trends_keywords="linen texture",
+                trends_mode="auto",
+                trends_geo="US",
+                image_type="commercial_background",
+                count=2,
+                aspect_ratios="16:9,9:16",
+                planner="agy",
+                enable_web_research=True,
+                trends_runner=failing_trends,
+                planner_runner=fake_planner,
+                progress=lambda _: None,
+            )
+            self.assertFalse(captured["write_output"])
+            self.assertTrue(captured["allow_no_trends"])
+            self.assertTrue(captured["enable_web_research"])
+            self.assertTrue(outcome["trends_warnings"])
+            summary = mp.format_research_summary(
+                outcome["result"],
+                trends_note=outcome["trends_note"],
+                trends_warnings=outcome["trends_warnings"],
+            )
+            self.assertIn("已开启联网补充调研", summary)
+            self.assertIn("Focus on tactile linen", summary)
+            self.assertIn("买家画像", mp.format_asset_research(_sample_bg_items()[0]))
+
+            with self.assertRaises(qp.PlannerCancelledError):
+                mp.execute_manual_plan(
+                    project_root=root,
+                    user_idea="test",
+                    trends_keywords="",
+                    trends_mode="skip",
+                    trends_geo="US",
+                    image_type="commercial_background",
+                    count=1,
+                    aspect_ratios="16:9",
+                    planner="agy",
+                    enable_web_research=False,
+                    should_stop=lambda: True,
+                    progress=lambda _: None,
+                )
+
+    def test_desktop_handoff_planned_queue_switches_tab_disables_test_modes_and_preselects(self):
+        import stock_batch_manager
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            queue_path = root / "queues" / "incoming" / "manual_image_bg_20261202_r032000.json"
+            queue_path.parent.mkdir(parents=True)
+            queue_path.write_text("{}", encoding="utf-8")
+
+            desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+            desktop.active = False
+            desktop.pushing = False
+            desktop.pending_preselect_queue = None
+            desktop.main_tabs = mock.Mock()
+            desktop.batch_frame = object()
+            desktop.offline_test = mock.Mock()
+            desktop.local_test = mock.Mock()
+            desktop.append = mock.Mock()
+            desktop.refresh_start_button = mock.Mock()
+            desktop.refresh_generation_entries = mock.Mock()
+            desktop.reset_asset_cards = mock.Mock()
+            desktop.start = mock.Mock()
+
+            with mock.patch.object(stock_batch_manager, "ROOT", root):
+                stock_batch_manager.Desktop.handoff_planned_queue(desktop, queue_path)
+
+            desktop.main_tabs.select.assert_called_once_with(desktop.batch_frame)
+            desktop.offline_test.set.assert_called_once_with(False)
+            desktop.local_test.set.assert_called_once_with(False)
+            self.assertEqual(desktop.pending_preselect_queue, "queues/incoming/manual_image_bg_20261202_r032000.json")
+            desktop.start.assert_called_once()
+
+            # When Batch Manager is already running, handoff must not interrupt or double-start
+            desktop.active = True
+            desktop.start.reset_mock()
+            desktop.pending_preselect_queue = None
+            with mock.patch.object(stock_batch_manager, "ROOT", root):
+                stock_batch_manager.Desktop.handoff_planned_queue(desktop, queue_path)
+            desktop.start.assert_not_called()
+            self.assertIsNone(desktop.pending_preselect_queue)
+
+
 if __name__ == "__main__":
     unittest.main()

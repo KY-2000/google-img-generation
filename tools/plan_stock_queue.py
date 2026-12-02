@@ -16,7 +16,9 @@ from stock_pipeline.queue_planner import (
     VALID_IMAGE_TYPES,
     VALID_KINDS,
     VALID_PLANNERS,
+    parse_trends_keywords,
     plan_stock_queue,
+    run_manual_trends_research,
 )
 
 
@@ -115,6 +117,26 @@ def parse_args(argv=None):
         help="Disable the built-in avoid list (only use --avoid-topics).",
     )
     parser.add_argument(
+        "--idea",
+        default="",
+        help="Optional manual topic/creative direction (Chinese or English) for AI research and prompt generation.",
+    )
+    parser.add_argument(
+        "--trends-keywords",
+        default="",
+        help="Optional comma-separated English keywords to run live local Google Trends research before planning.",
+    )
+    parser.add_argument(
+        "--trends-geo",
+        default="US",
+        help="Region code for --trends-keywords live lookup (default: US; pass GLOBAL for worldwide).",
+    )
+    parser.add_argument(
+        "--web-research",
+        action="store_true",
+        help="Allow the planner CLI to perform brief read-only web research on design trends and demand (never stock.adobe.com).",
+    )
+    parser.add_argument(
         "--extra-instructions",
         default="",
         help="Optional extra art-direction or niche guidance for this batch.",
@@ -159,12 +181,25 @@ def parse_args(argv=None):
 def main(argv=None) -> int:
     args = parse_args(argv)
     log_fn = (lambda _msg: None) if args.quiet else (lambda msg: print(msg, flush=True))
+    trends_paths = list(args.trends)
+    if args.trends_keywords.strip():
+        kws = parse_trends_keywords(args.trends_keywords)
+        if kws:
+            report_path, _summary, warnings = run_manual_trends_research(
+                PROJECT_ROOT,
+                keywords=kws,
+                geo=args.trends_geo,
+                progress=log_fn,
+            )
+            trends_paths.insert(0, report_path)
+            for warning in warnings:
+                log_fn(f"[trends] warning: {warning}")
     result = plan_stock_queue(
         project_root=PROJECT_ROOT,
         kind=args.kind,
         image_type=args.image_type,
         count=args.count,
-        trends_paths=args.trends,
+        trends_paths=trends_paths,
         allow_no_trends=args.allow_no_trends,
         style_refs_dir=args.style_refs,
         aspect_ratios=args.aspect_ratios,
@@ -176,6 +211,8 @@ def main(argv=None) -> int:
         brief_mode=args.brief_mode,
         avoid_topics=args.avoid_topics,
         include_default_avoid=not args.no_default_avoid,
+        user_topic_idea=args.idea,
+        enable_web_research=args.web_research,
         extra_instructions=args.extra_instructions,
         output_path=args.output,
         database_path=args.database,

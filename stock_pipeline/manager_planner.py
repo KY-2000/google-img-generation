@@ -1,0 +1,885 @@
+"""Interactive Topic Research & Prompt Planner tab for Adobe Stock Batch Manager."""
+from __future__ import annotations
+
+import os
+import queue
+import threading
+from copy import deepcopy
+from pathlib import Path
+from typing import Any, Callable
+
+from .manager_runtime import redactor
+from .queue_planner import (
+    PlannerCancelledError,
+    PlannerRunResult,
+    PlannerValidationError,
+    find_latest_trends_report,
+    parse_trends_keywords,
+    plan_stock_queue,
+    run_manual_trends_research,
+    validate_and_save_image_queue,
+)
+
+IDEA_PLACEHOLDER = (
+    "输入你的主题想法（支持中文或英文），例如：春日极简日系抹茶与手工陶瓷杯商业背景，"
+    "柔和自然光，左侧留白适合放海报文案…"
+)
+
+IMAGE_TYPE_CHOICES: tuple[tuple[str, str], ...] = (
+    ("商业背景图 (16:9 / 9:16)", "commercial_background"),
+    ("4格图标集 (1:1)", "icon_set"),
+)
+ASPECT_CHOICES: tuple[tuple[str, str], ...] = (
+    ("16:9 + 9:16 混合", "16:9,9:16"),
+    ("仅 16:9 横图", "16:9"),
+    ("仅 9:16 竖图", "9:16"),
+)
+TRENDS_MODE_CHOICES: tuple[tuple[str, str], ...] = (
+    ("自动（填词查实时 Trends / 留空用最新本地）", "auto"),
+    ("仅复用最新本地 Trends", "latest"),
+    ("跳过 Trends（纯按我的想法）", "skip"),
+)
+GEO_CHOICES: tuple[str, ...] = ("US", "GB", "DE", "FR", "NL", "MY", "GLOBAL")
+PLANNER_CHOICES: tuple[str, ...] = ("agy", "codex")
+
+
+def execute_manual_plan(
+    *,
+    project_root: Path,
+    user_idea: str,
+    trends_keywords: str,
+    trends_mode: str,
+    trends_geo: str,
+    image_type: str,
+    count: int,
+    aspect_ratios: str,
+    planner: str,
+    enable_web_research: bool,
+    should_stop: Callable[[], bool] | None = None,
+    progress: Callable[[str], None] = print,
+    trends_runner=run_manual_trends_research,
+    planner_runner=plan_stock_queue,
+) -> dict[str, Any]:
+    """Run optional live Google Trends lookup + AI commercial planning without saving queue yet."""
+    clean_idea = user_idea.strip()
+    clean_keywords = parse_trends_keywords(trends_keywords) if trends_keywords.strip() else []
+    if not clean_idea and trends_mode == "skip":
+        raise ValueError("请输入主题想法，或开启 Google Trends 调研。")
+
+    if should_stop is not None and should_stop():
+        raise PlannerCancelledError("已取消本次调研与出词。")
+
+    trends_paths: list[Path] = []
+    trends_warnings: list[str] = []
+    trends_note = ""
+    use_latest_trends = trends_mode in {"auto", "latest"}
+    allow_no_trends = bool(clean_idea) or trends_mode == "skip"
+
+    if trends_mode == "auto" and clean_keywords:
+        progress(f"正在查询 Google Trends 实时词：{', '.join(clean_keywords)} ({trends_geo})…")
+        try:
+            report_path, _summary, warnings = trends_runner(
+                project_root,
+                keywords=clean_keywords,
+                geo=trends_geo,
+                progress=progress,
+            )
+            trends_paths.append(report_path)
+            trends_warnings.extend(warnings)
+            trends_note = f"实时 Google Trends 调研完成：{report_path.name}"
+        except Exception as exc:
+            trends_warnings.append(f"实时 Trends 查询受限，已自动回退：{exc}")
+            latest = find_latest_trends_report(project_root, kind="image")
+            if latest is not None:
+                trends_paths.append(latest)
+                trends_note = f"实时 Trends 受限，已回退使用本地最新报告：{latest.name}"
+            else:
+                trends_note = "实时 Trends 受限，已直接基于你的主题想法继续由 AI 调研。"
+                use_latest_trends = False
+                allow_no_trends = True
+    elif trends_mode == "skip":
+        use_latest_trends = False
+        allow_no_trends = True
+        trends_note = "已跳过 Google Trends（纯按手动主题想法规划）"
+    else:
+        latest = find_latest_trends_report(project_root, kind="image")
+        if latest is not None:
+            trends_paths.append(latest)
+            trends_note = f"复用本地最新 Trends 报告：{latest.name}"
+        elif clean_idea:
+            use_latest_trends = False
+            allow_no_trends = True
+            trends_note = "本地暂无 Trends 报告，直接基于你的主题想法规划"
+
+    if should_stop is not None and should_stop():
+        raise PlannerCancelledError("已取消本次调研与出词。")
+
+    web_label = " + 联网补充调研" if enable_web_research else ""
+    progress(f"正在调用 {planner} 进行商业调研、历史查重与提示词生成{web_label}…")
+    timeout_seconds = 420 if enable_web_research else 300
+
+    result: PlannerRunResult = planner_runner(
+        project_root=project_root,
+        kind="image",
+        image_type=image_type,
+        count=count,
+        trends_paths=trends_paths,
+        use_latest_trends=use_latest_trends,
+        allow_no_trends=allow_no_trends,
+        aspect_ratios=aspect_ratios,
+        planner=planner,
+        user_topic_idea=clean_idea,
+        enable_web_research=enable_web_research,
+        write_output=False,
+        timeout_seconds=timeout_seconds,
+        should_stop=should_stop,
+        progress=progress,
+    )
+    return {
+        "result": result,
+        "trends_note": trends_note,
+        "trends_warnings": trends_warnings,
+    }
+
+
+def format_research_summary(
+    result: PlannerRunResult,
+    *,
+    trends_note: str = "",
+    trends_warnings: list[str] | None = None,
+) -> str:
+    """Build a compact, scannable Chinese summary of Trends signals + AI batch strategy."""
+    lines: list[str] = []
+    web_tag = "已开启联网补充调研" if result.web_research_enabled else "本地离线快速规划"
+    refs = ", ".join(result.style_ref_files) if result.style_ref_files else "无（可点击“打开风格参考目录”添加）"
+    lines.append(
+        f"引擎：{result.planner}（尝试 {result.attempts} 次）  |  {web_tag}  |  "
+        f"历史查重：{result.existing_theme_count} 条  |  风格参考：{refs}"
+    )
+    if trends_note:
+        lines.append(f"Trends：{trends_note}")
+
+    summary = result.trends_summary or {}
+    radar = summary.get("radar_ranked") or []
+    if radar:
+        top_radar = []
+        for entry in radar[:5]:
+            kw = str(entry.get("keyword") or "").strip()
+            momentum = entry.get("momentum_pct")
+            m_str = f" {momentum:+.0f}%" if isinstance(momentum, (int, float)) else ""
+            if kw:
+                top_radar.append(f"{kw}({entry.get('latest')}{m_str})")
+        if top_radar:
+            lines.append("热门趋势词：" + " · ".join(top_radar))
+
+    rising = summary.get("related_rising") or []
+    if rising:
+        top_rising = [
+            f"{row.get('query')} ({row.get('growth')})"
+            for row in rising[:5]
+            if row.get("query")
+        ]
+        if top_rising:
+            lines.append("飙升相关词：" + " · ".join(top_rising))
+
+    batch_notes = str(((result.queue or {}).get("research") or {}).get("batch_notes") or "").strip()
+    if batch_notes:
+        lines.append(f"AI 批次调研策略：{batch_notes}")
+
+    for warning in (trends_warnings or [])[:2]:
+        lines.append(f"提示：{warning}")
+
+    return "\n".join(lines)
+
+
+def format_asset_research(asset: dict[str, Any]) -> str:
+    """Format one asset's structured AI research notes for the preview pane."""
+    research = asset.get("research") if isinstance(asset.get("research"), dict) else {}
+    pairs = (
+        ("买家画像", research.get("buyer_persona")),
+        ("使用场景", research.get("buyer_use_case")),
+        ("趋势依据", research.get("trend_signal")),
+        ("差异化卖点", research.get("differentiation_reason")),
+        ("美术与留白", " | ".join(filter(None, (research.get("art_direction"), research.get("copy_space"))))),
+    )
+    lines = [f"{label}：{str(value).strip()}" for label, value in pairs if str(value or "").strip()]
+    seeds = research.get("metadata_seed_keywords")
+    if isinstance(seeds, list) and seeds:
+        lines.append("关键词种子：" + ", ".join(str(s).strip() for s in seeds if str(s).strip()))
+    return "\n".join(lines) if lines else "暂无结构化调研说明。"
+
+
+class PlannerTab:
+    """Tab 1 workspace: manual topic idea -> Trends/AI research -> editable preview -> handoff."""
+
+    def __init__(
+        self,
+        parent,
+        root: Path,
+        *,
+        on_queue_ready: Callable[[Path], None],
+        on_log: Callable[[str], None] | None = None,
+    ):
+        import tkinter as tk
+        from tkinter import ttk
+
+        self.tk = tk
+        self.ttk = ttk
+        self.root = root
+        self.on_queue_ready = on_queue_ready
+        self.on_log = on_log
+        self.redact = redactor(root)
+
+        self.events: queue.Queue[dict[str, Any]] = queue.Queue()
+        self.running = False
+        self.cancel_event = threading.Event()
+        self.draft_queue: dict[str, Any] | None = None
+        self.original_assets: list[dict[str, Any]] = []
+        self.selected_index: int | None = None
+        self.saved_path: Path | None = None
+        self.dirty_since_save = False
+        self._loading_editor = False
+        self._placeholder_active = True
+
+        self.image_type_map = dict(IMAGE_TYPE_CHOICES)
+        self.aspect_map = dict(ASPECT_CHOICES)
+        self.trends_mode_map = dict(TRENDS_MODE_CHOICES)
+
+        self.image_type_label = tk.StringVar(value=IMAGE_TYPE_CHOICES[0][0])
+        self.count_var = tk.StringVar(value="4")
+        self.aspect_label = tk.StringVar(value=ASPECT_CHOICES[0][0])
+        self.planner_var = tk.StringVar(value="agy")
+        self.trends_mode_label = tk.StringVar(value=TRENDS_MODE_CHOICES[0][0])
+        self.trends_geo_var = tk.StringVar(value="US")
+        self.trends_keywords_var = tk.StringVar(value="")
+        self.web_research_var = tk.BooleanVar(value=False)
+        self.status_var = tk.StringVar(value="输入主题想法，点击「开始调研并生成提示词」")
+        self.saved_status_var = tk.StringVar(value="未保存（预览确认后再写入 queues/incoming/）")
+
+        self.edit_theme_var = tk.StringVar()
+        self.edit_domain_var = tk.StringVar()
+        self.edit_aspect_var = tk.StringVar(value="16:9")
+        self.edit_palette_var = tk.StringVar()
+        self.edit_icon_vars = [tk.StringVar() for _ in range(4)]
+
+        self.frame = ttk.Frame(parent, padding=(4, 8, 4, 4))
+        self.frame.pack(fill="both", expand=True)
+
+        self._build_input_card()
+        self._build_research_card()
+        self._build_editor_area()
+        self._build_footer()
+        self._sync_aspect_controls()
+        self._set_editor_state(enabled=False)
+        if self.frame.winfo_exists():
+            self.frame.after(100, self._poll)
+
+    def _build_input_card(self):
+        tk, ttk = self.tk, self.ttk
+        card = ttk.Frame(self.frame, style="Card.TFrame", padding=(14, 10))
+        card.pack(fill="x", pady=(0, 8))
+
+        header = ttk.Frame(card, style="Card.TFrame")
+        header.pack(fill="x", pady=(0, 4))
+        ttk.Label(header, text="主题想法（支持中文或英文，留空则按 Google Trends 自动选题）", style="AssetTitle.TLabel").pack(side="left")
+        self.style_refs_button = ttk.Button(header, text="打开风格参考目录", command=self._open_style_refs)
+        self.style_refs_button.pack(side="right")
+
+        idea_box = ttk.Frame(card, style="Card.TFrame")
+        idea_box.pack(fill="x", pady=(0, 6))
+        self.idea_text = tk.Text(
+            idea_box, height=3, wrap="word", font=("Segoe UI", 10),
+            background="#f7f9fb", foreground="#6b7a89", relief="solid", borderwidth=1, padx=8, pady=6,
+        )
+        idea_scroll = ttk.Scrollbar(idea_box, orient="vertical", command=self.idea_text.yview)
+        self.idea_text.configure(yscrollcommand=idea_scroll.set)
+        idea_scroll.pack(side="right", fill="y")
+        self.idea_text.pack(side="left", fill="x", expand=True)
+        self.idea_text.insert("1.0", IDEA_PLACEHOLDER)
+        self.idea_text.bind("<FocusIn>", self._on_idea_focus_in)
+        self.idea_text.bind("<FocusOut>", self._on_idea_focus_out)
+
+        kw_row = ttk.Frame(card, style="Card.TFrame")
+        kw_row.pack(fill="x", pady=(0, 6))
+        ttk.Label(kw_row, text="Trends 英文调研词（可选，逗号分隔）", style="Card.TLabel").pack(side="left", padx=(0, 8))
+        self.trends_kw_entry = ttk.Entry(kw_row, textvariable=self.trends_keywords_var)
+        self.trends_kw_entry.pack(side="left", fill="x", expand=True, padx=(0, 12))
+        ttk.Label(kw_row, text="地区", style="Card.TLabel").pack(side="left", padx=(0, 4))
+        self.geo_picker = ttk.Combobox(
+            kw_row, textvariable=self.trends_geo_var, values=GEO_CHOICES, width=7, state="readonly"
+        )
+        self.geo_picker.pack(side="left")
+
+        row1 = ttk.Frame(card, style="Card.TFrame")
+        row1.pack(fill="x", pady=(0, 6))
+        ttk.Label(row1, text="图片类型", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.type_picker = ttk.Combobox(
+            row1, textvariable=self.image_type_label, values=tuple(k for k, _ in IMAGE_TYPE_CHOICES),
+            width=21, state="readonly",
+        )
+        self.type_picker.pack(side="left", padx=(0, 14))
+        self.type_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_aspect_controls())
+
+        ttk.Label(row1, text="数量", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.count_picker = ttk.Combobox(
+            row1, textvariable=self.count_var, values=tuple(str(i) for i in range(1, 13)),
+            width=4, state="readonly",
+        )
+        self.count_picker.pack(side="left", padx=(0, 14))
+
+        ttk.Label(row1, text="画幅", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.aspect_picker = ttk.Combobox(
+            row1, textvariable=self.aspect_label, values=tuple(k for k, _ in ASPECT_CHOICES),
+            width=16, state="readonly",
+        )
+        self.aspect_picker.pack(side="left", padx=(0, 14))
+
+        ttk.Label(row1, text="AI 引擎", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.planner_picker = ttk.Combobox(
+            row1, textvariable=self.planner_var, values=PLANNER_CHOICES, width=7, state="readonly"
+        )
+        self.planner_picker.pack(side="left")
+
+        row2 = ttk.Frame(card, style="Card.TFrame")
+        row2.pack(fill="x", pady=(0, 8))
+        ttk.Label(row2, text="趋势调研", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.trends_mode_picker = ttk.Combobox(
+            row2, textvariable=self.trends_mode_label, values=tuple(k for k, _ in TRENDS_MODE_CHOICES),
+            width=36, state="readonly",
+        )
+        self.trends_mode_picker.pack(side="left", padx=(0, 16))
+        self.web_research_check = ttk.Checkbutton(
+            row2,
+            text="允许 AI 联网补充调研 (Web Search，不访问 Adobe Stock)",
+            variable=self.web_research_var,
+            style="Card.TCheckbutton",
+        )
+        self.web_research_check.pack(side="left")
+
+        actions = ttk.Frame(card, style="Card.TFrame")
+        actions.pack(fill="x")
+        self.generate_button = ttk.Button(
+            actions, text="开始调研并生成提示词", command=self.start_planning, style="Start.TButton"
+        )
+        self.generate_button.pack(side="left", padx=(0, 8))
+        self.stop_button = ttk.Button(actions, text="停止", command=self.cancel, state="disabled")
+        self.stop_button.pack(side="left", padx=(0, 12))
+        self.busy_bar = ttk.Progressbar(actions, mode="indeterminate", length=110)
+        self.status_label = ttk.Label(actions, textvariable=self.status_var, style="Card.TLabel", wraplength=520)
+        self.status_label.pack(side="left", padx=(6, 0))
+
+    def _build_research_card(self):
+        tk, ttk = self.tk, self.ttk
+        card = ttk.Frame(self.frame, style="Card.TFrame", padding=(12, 8))
+        card.pack(fill="x", pady=(0, 8))
+        ttk.Label(card, text="调研摘要与历史查重", style="AssetTitle.TLabel").pack(anchor="w", pady=(0, 4))
+        box = ttk.Frame(card, style="Card.TFrame")
+        box.pack(fill="x")
+        self.research_text = tk.Text(
+            box, height=4, wrap="word", font=("Segoe UI", 9),
+            background="#f5f8fa", foreground="#1f3142", relief="flat", padx=8, pady=6, state="disabled",
+        )
+        scroll = ttk.Scrollbar(box, orient="vertical", command=self.research_text.yview)
+        self.research_text.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.research_text.pack(side="left", fill="x", expand=True)
+
+    def _build_editor_area(self):
+        tk, ttk = self.tk, self.ttk
+        pane = ttk.Panedwindow(self.frame, orient="horizontal")
+        pane.pack(fill="both", expand=True, pady=(0, 8))
+
+        left = ttk.Frame(pane, style="Card.TFrame", padding=(10, 8))
+        pane.add(left, weight=1)
+        ttk.Label(left, text="候选提示词列表", style="AssetTitle.TLabel").pack(anchor="w", pady=(0, 4))
+        tree_box = ttk.Frame(left, style="Card.TFrame")
+        tree_box.pack(fill="both", expand=True)
+        self.tree = ttk.Treeview(
+            tree_box, show="headings", selectmode="browse", columns=("idx", "theme", "aspect", "score")
+        )
+        t_scroll = ttk.Scrollbar(tree_box, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=t_scroll.set)
+        t_scroll.pack(side="right", fill="y")
+        self.tree.pack(side="left", fill="both", expand=True)
+        for col, heading, width, anchor in (
+            ("idx", "#", 30, "center"),
+            ("theme", "Theme", 195, "w"),
+            ("aspect", "画幅", 48, "center"),
+            ("score", "分", 34, "center"),
+        ):
+            self.tree.heading(col, text=heading)
+            self.tree.column(col, width=width, minwidth=28, stretch=(col == "theme"), anchor=anchor)
+        self.tree.bind("<<TreeviewSelect>>", self._on_select_item)
+
+        left_btns = ttk.Frame(left, style="Card.TFrame")
+        left_btns.pack(fill="x", pady=(6, 0))
+        self.delete_item_button = ttk.Button(
+            left_btns, text="删除选中项", command=self._delete_selected_item, state="disabled"
+        )
+        self.delete_item_button.pack(side="left", padx=(0, 6))
+        self.reset_item_button = ttk.Button(
+            left_btns, text="恢复原提示词", command=self._reset_selected_item, state="disabled"
+        )
+        self.reset_item_button.pack(side="left")
+
+        right = ttk.Frame(pane, style="Card.TFrame", padding=(12, 8))
+        pane.add(right, weight=3)
+        ttk.Label(right, text="提示词预览与手动微调（修改自动生效）", style="AssetTitle.TLabel").pack(anchor="w", pady=(0, 6))
+
+        meta1 = ttk.Frame(right, style="Card.TFrame")
+        meta1.pack(fill="x", pady=(0, 5))
+        ttk.Label(meta1, text="Theme", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.theme_entry = ttk.Entry(meta1, textvariable=self.edit_theme_var)
+        self.theme_entry.pack(side="left", fill="x", expand=True, padx=(0, 10))
+        ttk.Label(meta1, text="Domain", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.domain_entry = ttk.Entry(meta1, textvariable=self.edit_domain_var, width=18)
+        self.domain_entry.pack(side="left", padx=(0, 10))
+        ttk.Label(meta1, text="画幅", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.item_aspect_picker = ttk.Combobox(
+            meta1, textvariable=self.edit_aspect_var, values=("16:9", "9:16"), width=6, state="readonly"
+        )
+        self.item_aspect_picker.pack(side="left")
+
+        meta2 = ttk.Frame(right, style="Card.TFrame")
+        meta2.pack(fill="x", pady=(0, 6))
+        ttk.Label(meta2, text="Palette", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.palette_entry = ttk.Entry(meta2, textvariable=self.edit_palette_var)
+        self.palette_entry.pack(side="left", fill="x", expand=True)
+
+        ttk.Label(right, text="AI 商业调研依据", style="Card.TLabel").pack(anchor="w", pady=(0, 2))
+        item_res_box = ttk.Frame(right, style="Card.TFrame")
+        item_res_box.pack(fill="x", pady=(0, 6))
+        self.item_research_text = tk.Text(
+            item_res_box, height=3, wrap="word", font=("Segoe UI", 9),
+            background="#f5f8fa", foreground="#2b3d4f", relief="flat", padx=8, pady=5, state="disabled",
+        )
+        ir_scroll = ttk.Scrollbar(item_res_box, orient="vertical", command=self.item_research_text.yview)
+        self.item_research_text.configure(yscrollcommand=ir_scroll.set)
+        ir_scroll.pack(side="right", fill="y")
+        self.item_research_text.pack(side="left", fill="x", expand=True)
+
+        self.bg_editor_frame = ttk.Frame(right, style="Card.TFrame")
+        self.bg_editor_frame.pack(fill="both", expand=True)
+        ttk.Label(self.bg_editor_frame, text="Image Prompt（英文生图提示词）", style="Card.TLabel").pack(anchor="w")
+        prompt_box = ttk.Frame(self.bg_editor_frame, style="Card.TFrame")
+        prompt_box.pack(fill="both", expand=True, pady=(2, 6))
+        self.prompt_text = tk.Text(
+            prompt_box, height=7, wrap="word", font=("Consolas", 10),
+            background="#ffffff", foreground="#162230", relief="solid", borderwidth=1, padx=8, pady=6,
+        )
+        p_scroll = ttk.Scrollbar(prompt_box, orient="vertical", command=self.prompt_text.yview)
+        self.prompt_text.configure(yscrollcommand=p_scroll.set)
+        p_scroll.pack(side="right", fill="y")
+        self.prompt_text.pack(side="left", fill="both", expand=True)
+
+        ttk.Label(self.bg_editor_frame, text="Negative Prompt（反向提示词）", style="Card.TLabel").pack(anchor="w")
+        self.neg_prompt_text = tk.Text(
+            self.bg_editor_frame, height=2, wrap="word", font=("Consolas", 9),
+            background="#ffffff", foreground="#162230", relief="solid", borderwidth=1, padx=8, pady=4,
+        )
+        self.neg_prompt_text.pack(fill="x", pady=(2, 0))
+
+        self.icon_editor_frame = ttk.Frame(right, style="Card.TFrame")
+        self.icon_entries = []
+        for idx, var in enumerate(self.edit_icon_vars, start=1):
+            row = ttk.Frame(self.icon_editor_frame, style="Card.TFrame")
+            row.pack(fill="x", pady=(0, 6))
+            ttk.Label(row, text=f"Icon {idx}", style="Card.TLabel", width=8).pack(side="left")
+            entry = ttk.Entry(row, textvariable=var)
+            entry.pack(side="left", fill="x", expand=True)
+            self.icon_entries.append(entry)
+        ttk.Label(
+            self.icon_editor_frame,
+            text="说明：4格图标集在生图阶段会自动套用 config/prompts/image_prompt_v1.txt 模板生成 2×2 纯白底平面图标提示词。",
+            style="Card.TLabel", wraplength=540,
+        ).pack(anchor="w", pady=(6, 0))
+
+        for var in (self.edit_theme_var, self.edit_domain_var, self.edit_aspect_var, self.edit_palette_var, *self.edit_icon_vars):
+            var.trace_add("write", lambda *_args: self._mark_dirty())
+        self.prompt_text.bind("<KeyRelease>", lambda _e: self._mark_dirty())
+        self.neg_prompt_text.bind("<KeyRelease>", lambda _e: self._mark_dirty())
+
+    def _build_footer(self):
+        ttk = self.ttk
+        footer = ttk.Frame(self.frame)
+        footer.pack(fill="x")
+        ttk.Label(footer, textvariable=self.saved_status_var).pack(side="left")
+        self.save_and_run_button = ttk.Button(
+            footer, text="保存并去生成 →", command=self._save_and_handoff, style="Start.TButton", state="disabled"
+        )
+        self.save_and_run_button.pack(side="right")
+        self.save_only_button = ttk.Button(
+            footer, text="仅保存队列 JSON", command=self._save_only, state="disabled"
+        )
+        self.save_only_button.pack(side="right", padx=(0, 8))
+
+    def _on_idea_focus_in(self, _event=None):
+        if self._placeholder_active:
+            self.idea_text.delete("1.0", "end")
+            self.idea_text.configure(foreground="#162230")
+            self._placeholder_active = False
+
+    def _on_idea_focus_out(self, _event=None):
+        if not self.idea_text.get("1.0", "end").strip():
+            self.idea_text.delete("1.0", "end")
+            self.idea_text.insert("1.0", IDEA_PLACEHOLDER)
+            self.idea_text.configure(foreground="#6b7a89")
+            self._placeholder_active = True
+
+    def get_user_idea(self) -> str:
+        if self._placeholder_active:
+            return ""
+        return self.idea_text.get("1.0", "end").strip()
+
+    def _open_style_refs(self):
+        folder = self.root / "work_io" / "style_refs" / "image"
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            os.startfile(str(folder))
+        except OSError as exc:
+            self.status_var.set(f"无法打开风格参考目录：{exc}")
+
+    def _sync_aspect_controls(self):
+        image_type = self.image_type_map.get(self.image_type_label.get(), "commercial_background")
+        if image_type == "icon_set":
+            self.aspect_picker.configure(values=("1:1",))
+            self.aspect_label.set("1:1")
+            self.aspect_picker.state(["disabled"])
+        else:
+            choices = tuple(k for k, _ in ASPECT_CHOICES)
+            self.aspect_picker.configure(values=choices)
+            if self.aspect_label.get() not in choices:
+                self.aspect_label.set(choices[0])
+            if not self.running:
+                self.aspect_picker.state(["!disabled"])
+
+    def _set_controls_running(self, running: bool):
+        self.running = running
+        state = ["disabled"] if running else ["!disabled"]
+        self.generate_button.state(state)
+        self.stop_button.state(["!disabled"] if running else ["disabled"])
+        for widget in (
+            self.trends_kw_entry, self.geo_picker, self.type_picker,
+            self.count_picker, self.planner_picker, self.trends_mode_picker, self.web_research_check,
+        ):
+            widget.state(state)
+        self.idea_text.configure(state="disabled" if running else "normal")
+        if running:
+            self.aspect_picker.state(["disabled"])
+            self.busy_bar.pack(side="left", before=self.status_label, padx=(0, 8))
+            self.busy_bar.start(12)
+        else:
+            self.busy_bar.stop()
+            self.busy_bar.pack_forget()
+            self._sync_aspect_controls()
+
+    def _set_readonly_text(self, widget, content: str):
+        widget.configure(state="normal")
+        widget.delete("1.0", "end")
+        widget.insert("1.0", content)
+        widget.configure(state="disabled")
+
+    def _set_editor_state(self, *, enabled: bool):
+        state = ["!disabled"] if enabled else ["disabled"]
+        for widget in (self.theme_entry, self.domain_entry, self.palette_entry, *self.icon_entries):
+            widget.state(state)
+        self.item_aspect_picker.state(state)
+        text_state = "normal" if enabled else "disabled"
+        self.prompt_text.configure(state=text_state)
+        self.neg_prompt_text.configure(state=text_state)
+        has_assets = bool(self.draft_queue and self.draft_queue.get("assets"))
+        self.delete_item_button.state(["!disabled"] if enabled and has_assets else ["disabled"])
+        self.reset_item_button.state(["!disabled"] if enabled and has_assets else ["disabled"])
+        self.save_only_button.state(["!disabled"] if has_assets else ["disabled"])
+        self.save_and_run_button.state(["!disabled"] if has_assets else ["disabled"])
+
+    def _mark_dirty(self):
+        if self._loading_editor or self.draft_queue is None:
+            return
+        self.dirty_since_save = True
+        if self.saved_path is not None:
+            self.saved_status_var.set("提示词已修改（尚未重新保存）")
+        if self.selected_index is not None and self.tree.exists(str(self.selected_index)):
+            self.tree.set(str(self.selected_index), "theme", self.edit_theme_var.get().strip())
+            self.tree.set(str(self.selected_index), "aspect", self.edit_aspect_var.get().strip())
+
+    def _commit_current_edits(self):
+        if self.draft_queue is None or self.selected_index is None:
+            return
+        assets = self.draft_queue.get("assets") or []
+        if not 0 <= self.selected_index < len(assets):
+            return
+        asset = assets[self.selected_index]
+        asset["theme"] = self.edit_theme_var.get().strip()
+        asset["domain"] = self.edit_domain_var.get().strip()
+        asset["palette"] = self.edit_palette_var.get().strip()
+        if self._is_bg_asset(asset):
+            asset["aspect_ratio"] = self.edit_aspect_var.get().strip() or "16:9"
+            asset["prompt"] = self.prompt_text.get("1.0", "end").strip()
+            asset["negative_prompt"] = self.neg_prompt_text.get("1.0", "end").strip()
+        else:
+            for idx, var in enumerate(self.edit_icon_vars, start=1):
+                asset[f"icon_{idx}"] = var.get().strip()
+
+    @staticmethod
+    def _is_bg_asset(asset: dict[str, Any]) -> bool:
+        return str(asset.get("asset_type") or "").strip().lower() == "commercial_background" or "prompt" in asset
+
+    def _load_draft(self, queue_data: dict[str, Any]):
+        self.draft_queue = deepcopy(queue_data)
+        self.original_assets = deepcopy(queue_data.get("assets") or [])
+        self.selected_index = None
+        self.saved_path = None
+        self.dirty_since_save = True
+        self.saved_status_var.set("未保存（可先预览/修改每条提示词，满意后保存并去生成）")
+        self._refresh_tree(select_idx=0 if self.original_assets else None)
+
+    def _refresh_tree(self, *, select_idx: int | None = None):
+        for iid in self.tree.get_children():
+            self.tree.delete(iid)
+        assets = (self.draft_queue or {}).get("assets") or []
+        for idx, asset in enumerate(assets):
+            aspect = asset.get("aspect_ratio") or "1:1"
+            score = asset.get("topic_score", "")
+            self.tree.insert("", "end", iid=str(idx), values=(idx + 1, asset.get("theme", ""), aspect, score))
+        if select_idx is not None and 0 <= select_idx < len(assets):
+            self.tree.selection_set(str(select_idx))
+            self.tree.focus(str(select_idx))
+            self._populate_editor(select_idx)
+        else:
+            self.selected_index = None
+            self._clear_editor()
+
+    def _clear_editor(self):
+        self._loading_editor = True
+        try:
+            self.edit_theme_var.set("")
+            self.edit_domain_var.set("")
+            self.edit_palette_var.set("")
+            self.edit_aspect_var.set("16:9")
+            for var in self.edit_icon_vars:
+                var.set("")
+            self._set_readonly_text(self.item_research_text, "")
+            self.prompt_text.configure(state="normal")
+            self.prompt_text.delete("1.0", "end")
+            self.neg_prompt_text.configure(state="normal")
+            self.neg_prompt_text.delete("1.0", "end")
+        finally:
+            self._loading_editor = False
+        self._set_editor_state(enabled=False)
+
+    def _populate_editor(self, idx: int):
+        assets = (self.draft_queue or {}).get("assets") or []
+        if not 0 <= idx < len(assets):
+            self._clear_editor()
+            return
+        self.selected_index = idx
+        asset = assets[idx]
+        is_bg = self._is_bg_asset(asset)
+        self._loading_editor = True
+        try:
+            self.edit_theme_var.set(str(asset.get("theme") or ""))
+            self.edit_domain_var.set(str(asset.get("domain") or ""))
+            self.edit_palette_var.set(str(asset.get("palette") or ""))
+            self._set_readonly_text(self.item_research_text, format_asset_research(asset))
+
+            if is_bg:
+                self.icon_editor_frame.pack_forget()
+                self.bg_editor_frame.pack(fill="both", expand=True)
+                self.item_aspect_picker.configure(values=("16:9", "9:16"))
+                self.edit_aspect_var.set(str(asset.get("aspect_ratio") or "16:9"))
+                self.prompt_text.configure(state="normal")
+                self.prompt_text.delete("1.0", "end")
+                self.prompt_text.insert("1.0", str(asset.get("prompt") or ""))
+                self.neg_prompt_text.configure(state="normal")
+                self.neg_prompt_text.delete("1.0", "end")
+                self.neg_prompt_text.insert("1.0", str(asset.get("negative_prompt") or ""))
+            else:
+                self.bg_editor_frame.pack_forget()
+                self.icon_editor_frame.pack(fill="both", expand=True)
+                self.item_aspect_picker.configure(values=("1:1",))
+                self.edit_aspect_var.set("1:1")
+                for n, var in enumerate(self.edit_icon_vars, start=1):
+                    var.set(str(asset.get(f"icon_{n}") or ""))
+        finally:
+            self._loading_editor = False
+        self._set_editor_state(enabled=True)
+        if not is_bg:
+            self.item_aspect_picker.state(["disabled"])
+
+    def _on_select_item(self, _event=None):
+        selection = self.tree.selection()
+        if not selection:
+            return
+        new_idx = int(selection[0])
+        if new_idx == self.selected_index:
+            return
+        self._commit_current_edits()
+        self._populate_editor(new_idx)
+
+    def _delete_selected_item(self):
+        if self.draft_queue is None or self.selected_index is None:
+            return
+        assets = self.draft_queue.get("assets") or []
+        if not 0 <= self.selected_index < len(assets):
+            return
+        removed_idx = self.selected_index
+        assets.pop(removed_idx)
+        if removed_idx < len(self.original_assets):
+            self.original_assets.pop(removed_idx)
+        self.dirty_since_save = True
+        self.saved_status_var.set("已删除条目（尚未保存）" if assets else "草稿已清空")
+        next_idx = min(removed_idx, len(assets) - 1) if assets else None
+        self.selected_index = None
+        self._refresh_tree(select_idx=next_idx)
+
+    def _reset_selected_item(self):
+        if self.draft_queue is None or self.selected_index is None:
+            return
+        assets = self.draft_queue.get("assets") or []
+        if not 0 <= self.selected_index < len(self.original_assets):
+            return
+        assets[self.selected_index] = deepcopy(self.original_assets[self.selected_index])
+        self.dirty_since_save = True
+        self._populate_editor(self.selected_index)
+        self.tree.set(str(self.selected_index), "theme", assets[self.selected_index].get("theme", ""))
+        self.tree.set(str(self.selected_index), "aspect", assets[self.selected_index].get("aspect_ratio") or "1:1")
+
+    def start_planning(self):
+        if self.running:
+            return
+        user_idea = self.get_user_idea()
+        trends_mode = self.trends_mode_map.get(self.trends_mode_label.get(), "auto")
+        if not user_idea and trends_mode == "skip":
+            self.status_var.set("请先输入主题想法，或将趋势调研切换为「自动」/「复用最新本地 Trends」。")
+            return
+
+        image_type = self.image_type_map.get(self.image_type_label.get(), "commercial_background")
+        aspect_ratios = "1:1" if image_type == "icon_set" else self.aspect_map.get(self.aspect_label.get(), "16:9,9:16")
+        try:
+            count = int(self.count_var.get())
+        except ValueError:
+            count = 4
+        planner = self.planner_var.get() or "agy"
+        trends_keywords = self.trends_keywords_var.get().strip()
+        trends_geo = self.trends_geo_var.get().strip() or "US"
+        enable_web = bool(self.web_research_var.get())
+
+        self.cancel_event = threading.Event()
+        self._set_controls_running(True)
+        self.status_var.set("准备启动主题调研与提示词规划…")
+        self._set_readonly_text(self.research_text, "正在调研与生成提示词，请稍候…")
+        if self.on_log:
+            self.on_log(
+                f"Planner started ({planner}, {image_type}, count={count}"
+                + (", web-research" if enable_web else "")
+                + ")"
+            )
+
+        def _worker():
+            def emit_progress(message: str):
+                self.events.put({"status": self.redact(message)})
+
+            try:
+                outcome = execute_manual_plan(
+                    project_root=self.root,
+                    user_idea=user_idea,
+                    trends_keywords=trends_keywords,
+                    trends_mode=trends_mode,
+                    trends_geo=trends_geo,
+                    image_type=image_type,
+                    count=count,
+                    aspect_ratios=aspect_ratios,
+                    planner=planner,
+                    enable_web_research=enable_web,
+                    should_stop=self.cancel_event.is_set,
+                    progress=emit_progress,
+                )
+            except PlannerCancelledError:
+                self.events.put({"cancelled": True})
+            except Exception as exc:
+                self.events.put({"error": self.redact(exc)})
+            else:
+                self.events.put({"done": outcome})
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def cancel(self):
+        if self.running:
+            self.cancel_event.set()
+            self.status_var.set("正在停止调研与规划任务…")
+            self.stop_button.state(["disabled"])
+
+    def _poll(self):
+        for _ in range(50):
+            try:
+                event = self.events.get_nowait()
+            except queue.Empty:
+                break
+            if "status" in event:
+                self.status_var.set(event["status"])
+            if event.get("cancelled"):
+                self._set_controls_running(False)
+                self.status_var.set("已停止本次提示词生成。")
+                if self.on_log:
+                    self.on_log("Prompt planning cancelled by user.")
+            elif "error" in event:
+                self._set_controls_running(False)
+                msg = str(event["error"])
+                self.status_var.set(f"规划失败：{msg}")
+                self._set_readonly_text(self.research_text, f"规划失败：\n{msg}")
+                if self.on_log:
+                    self.on_log(f"Prompt planning failed: {msg}")
+            elif "done" in event:
+                self._set_controls_running(False)
+                outcome = event["done"]
+                result: PlannerRunResult = outcome["result"]
+                summary = format_research_summary(
+                    result,
+                    trends_note=outcome.get("trends_note", ""),
+                    trends_warnings=outcome.get("trends_warnings"),
+                )
+                self._set_readonly_text(self.research_text, summary)
+                if result.queue:
+                    self._load_draft(result.queue)
+                    n_items = len(result.queue.get("assets") or [])
+                    self.status_var.set(f"已生成 {n_items} 条候选提示词，可逐条检查/修改后保存并进入生图。")
+                    if self.on_log:
+                        self.on_log(f"Planner generated {n_items} draft image prompt(s) via {result.planner}.")
+        if self.frame.winfo_exists():
+            self.frame.after(100, self._poll)
+
+    def _save_draft(self) -> Path | None:
+        if self.draft_queue is None:
+            return None
+        self._commit_current_edits()
+        if self.saved_path is not None and not self.dirty_since_save and self.saved_path.is_file():
+            return self.saved_path
+        try:
+            saved = validate_and_save_image_queue(self.root, self.draft_queue, filename_prefix="manual_image")
+        except (PlannerValidationError, ValueError, OSError) as exc:
+            self.status_var.set(f"保存校验失败：{exc}")
+            return None
+        self.saved_path = saved
+        self.dirty_since_save = False
+        try:
+            rel = saved.relative_to(self.root).as_posix()
+        except ValueError:
+            rel = str(saved)
+        self.saved_status_var.set(f"已保存：{rel}")
+        self.status_var.set(f"队列已保存到 {rel}（不会弄脏 Git 工作区）。")
+        return saved
+
+    def _save_only(self):
+        saved = self._save_draft()
+        if saved is not None and self.on_log:
+            try:
+                rel = saved.relative_to(self.root).as_posix()
+            except ValueError:
+                rel = str(saved)
+            self.on_log(f"Saved manual prompt queue: {rel}")
+
+    def _save_and_handoff(self):
+        saved = self._save_draft()
+        if saved is not None:
+            self.on_queue_ready(saved)

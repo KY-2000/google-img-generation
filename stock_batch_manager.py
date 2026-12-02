@@ -350,6 +350,8 @@ class Desktop:
         self.lane_totals = {}
         self.local_run = False
         self.worker_input = None
+        self.pending_preselect_queue = None
+        self.planner_tab = None
         self.offline_test = tk.BooleanVar(value=True)
         self.local_test = tk.BooleanVar(value=False)
         self.generation_route = tk.StringVar(value="Cloud")
@@ -376,8 +378,8 @@ class Desktop:
         self.count = tk.StringVar(value="0 / 0 assets prepared")
         self.metrics = {key: tk.StringVar(value="—") for key in ("total", "pending", "generated", "uploaded", "failed")}
         window.title(TITLE)
-        window.minsize(780, 785)
-        window.geometry("1000x875")
+        window.minsize(840, 810)
+        window.geometry("1040x920")
         window.configure(bg="#edf0f3")
         window.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -388,20 +390,39 @@ class Desktop:
         style.configure("TLabel", background="#edf0f3", foreground="#162230", font=("Segoe UI", 10))
         style.configure("Link.TLabel", foreground="#194f70", font=("Segoe UI", 10, "underline"))
         style.configure("Card.TLabel", background="#ffffff")
-        style.configure("Hero.TLabel", font=("Segoe UI Semibold", 24))
+        style.configure("Card.TCheckbutton", background="#ffffff")
+        style.configure("Hero.TLabel", font=("Segoe UI Semibold", 22))
         style.configure("Stage.TLabel", background="#ffffff", font=("Segoe UI Semibold", 15))
-        style.configure("AssetTitle.TLabel", background="#ffffff", font=("Segoe UI Semibold", 12))
+        style.configure("AssetTitle.TLabel", background="#ffffff", font=("Segoe UI Semibold", 11))
         style.configure("Metric.TLabel", background="#ffffff", font=("Segoe UI Semibold", 22))
         style.configure("TButton", font=("Segoe UI", 10), padding=(13, 7))
         style.configure("Start.TButton", background="#194f70", foreground="#ffffff",
-                        font=("Segoe UI Semibold", 12), padding=(23, 10), borderwidth=0)
+                        font=("Segoe UI Semibold", 11), padding=(20, 9), borderwidth=0)
         style.map("Start.TButton", background=[("disabled", "#a4b3bd"), ("active", "#246489")],
                   foreground=[("disabled", "#ffffff")])
         style.configure("Horizontal.TProgressbar", troughcolor="#e3ebef", background="#217b7d")
+        style.configure("TNotebook", background="#edf0f3")
+        style.configure("TNotebook.Tab", padding=(14, 6), font=("Segoe UI Semibold", 10))
 
-        container = ttk.Frame(window, padding=(24, 14))
-        container.pack(fill="both", expand=True)
-        ttk.Label(container, text=TITLE, style="Hero.TLabel").pack(anchor="w", pady=(0, 4))
+        shell = ttk.Frame(window, padding=(18, 10))
+        shell.pack(fill="both", expand=True)
+        ttk.Label(shell, text=TITLE, style="Hero.TLabel").pack(anchor="w", pady=(0, 6))
+        self.main_tabs = ttk.Notebook(shell)
+        self.main_tabs.pack(fill="both", expand=True)
+
+        self.planner_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
+        self.batch_frame = ttk.Frame(self.main_tabs, padding=(6, 8))
+        self.main_tabs.add(self.planner_frame, text="主题调研与提示词")
+        self.main_tabs.add(self.batch_frame, text="批量生图与上传")
+
+        from stock_pipeline.manager_planner import PlannerTab
+        self.planner_tab = PlannerTab(
+            self.planner_frame,
+            ROOT,
+            on_queue_ready=self.handoff_planned_queue,
+            on_log=self.append,
+        )
+        container = self.batch_frame
         links = ttk.Frame(container)
         links.pack(fill="x", pady=(0, 8))
         for label, var in (("GitHub", self.git_status), ("Adobe Browser", self.browser_status)):
@@ -1125,6 +1146,19 @@ class Desktop:
                            command=lambda lane=lane, all_files=all_files: select_lane(lane, all_files)).pack(side="left", padx=(0, 4))
             table.bind(f"<KeyPress-{lane[0]}>",
                        lambda _event, lane=lane: toggle(lane, table.focus()) if table.focus() else None)
+        preselect = getattr(self, "pending_preselect_queue", None)
+        self.pending_preselect_queue = None
+        if preselect:
+            for index, row in enumerate(visible):
+                if row["source_file"] == preselect:
+                    for lane in lanes:
+                        if preselect in eligible[lane]:
+                            selected[lane].add(preselect)
+                    table.selection_set(str(index))
+                    table.focus(str(index))
+                    table.see(str(index))
+                    show_details()
+                    break
         update_selection()
         dialog.protocol("WM_DELETE_WINDOW", close_preview)
         dialog.bind("<Escape>", lambda _event: close_preview())
@@ -1296,7 +1330,28 @@ class Desktop:
             self.append("Stopping the local image test." if self.local_run else
                         "Stop requested. Waiting for the current operation to reach a safe boundary.")
 
+    def handoff_planned_queue(self, queue_path: Path):
+        try:
+            rel = queue_path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            rel = queue_path.as_posix()
+        self.append(f"Prepared manual prompt queue: {rel}")
+        if getattr(self, "main_tabs", None) is not None and getattr(self, "batch_frame", None) is not None:
+            self.main_tabs.select(self.batch_frame)
+        if self.active or self.pushing:
+            self.append("A Batch Manager operation is already active; check this queue on the next Check Queues.")
+            return
+        self.pending_preselect_queue = rel
+        self.offline_test.set(False)
+        self.local_test.set(False)
+        self.refresh_start_button()
+        self.refresh_generation_entries()
+        self.reset_asset_cards()
+        self.start()
+
     def close(self):
+        if getattr(self, "planner_tab", None) is not None:
+            self.planner_tab.cancel()
         if self.active or self.pushing:
             self.closing = True
             if self.active:
