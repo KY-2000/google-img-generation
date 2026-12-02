@@ -29,6 +29,12 @@ from typing import Any, Callable, Iterable, Sequence
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from .cli_usage import (
+    CliUsageTracker,
+    compact_queue_usage_meta,
+    parse_agy_output_usage,
+    parse_codex_output_usage,
+)
 from .contracts import VALID_STOCK_ASPECT_RATIOS, validate_topic_queue
 from .gflow_video import (
     DEFAULT_VIDEO_MODEL,
@@ -149,6 +155,8 @@ IMAGE_TYPE_SPECS: dict[str, dict[str, Any]] = {
 VALID_IMAGE_TYPES = tuple(IMAGE_TYPE_SPECS.keys())
 VALID_PLANNERS = ("agy", "codex")
 VALID_BRIEF_MODES = ("auto", "inline", "file")
+VALID_REMIX_MODES = ("batch_swap", "style_expand")
+VALID_PALETTE_MODES = ("adapt_tone", "lock_exact")
 
 DEFAULT_AVOID_TOPICS: tuple[str, ...] = (
     "celebrities and public figures",
@@ -237,6 +245,10 @@ class PlannerRunResult:
     trends_summary: dict[str, Any] | None = None
     user_topic_idea: str = ""
     web_research_enabled: bool = False
+    remix_source_file: str = ""
+    remix_mode: str = ""
+    remix_palette_mode: str = ""
+    usage_report: dict[str, Any] | None = None
 
 
 def _seasonal_window_note() -> str:
@@ -625,6 +637,267 @@ def collect_video_history(project_root: Path) -> dict[str, Any]:
         "next_video_number": max_vid_number + 1,
         "total_unique_themes": len(themes),
     }
+
+
+def list_remixable_queue_files(project_root: Path, *, kind: str = "image") -> list[Path]:
+    """List existing image or video queue JSONs suitable as style-locked remix sources."""
+    norm_kind = kind.strip().lower()
+    rel_dirs = ("queues/video",) if norm_kind == "video" else ("queues/incoming", "queues/production")
+    found: list[Path] = []
+    seen: set[Path] = set()
+    for rel in rel_dirs:
+        folder = project_root / rel
+        if not folder.is_dir():
+            continue
+        for path in folder.rglob("*.json"):
+            if not path.is_file() or path.name.casefold().endswith(".example.json"):
+                continue
+            resolved = path.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            found.append(path)
+    found.sort(key=lambda p: (p.stat().st_mtime, p.name.casefold()), reverse=True)
+    return found
+
+
+def parse_remix_item_indices(spec: str | Sequence[int] | None, total: int) -> list[int]:
+    """Parse 1-based item selector ('all', '1', '1,3,5-7', '#2 · ...', or [1, 3])."""
+    if total < 1:
+        raise ValueError("Source queue contains no items.")
+    if spec is None:
+        return list(range(1, total + 1))
+    if isinstance(spec, str):
+        cleaned = spec.strip()
+        if not cleaned or cleaned.lower() in {"all", "*", "全部", "全部条目"}:
+            return list(range(1, total + 1))
+        m_dropdown = re.match(r"^#\s*(\d+)\s*·", cleaned)
+        if m_dropdown:
+            idx = int(m_dropdown.group(1))
+            if not 1 <= idx <= total:
+                raise ValueError(f"Selected item #{idx} is out of range (1..{total}).")
+            return [idx]
+        result: list[int] = []
+        for token in re.split(r"[,，;；\s]+", cleaned):
+            part = token.strip().lstrip("#")
+            if not part:
+                continue
+            if "-" in part:
+                bounds = part.split("-", 1)
+                if len(bounds) != 2 or not bounds[0].isdigit() or not bounds[1].isdigit():
+                    raise ValueError(f"Invalid item range {token!r}; use numbers like '1', '1,3', or '1-4'.")
+                start, end = int(bounds[0]), int(bounds[1])
+                if start > end or start < 1 or end > total:
+                    raise ValueError(f"Item range {token!r} is out of range (1..{total}).")
+                for n in range(start, end + 1):
+                    if n not in result:
+                        result.append(n)
+            elif part.isdigit():
+                n = int(part)
+                if not 1 <= n <= total:
+                    raise ValueError(f"Item #{n} is out of range (1..{total}).")
+                if n not in result:
+                    result.append(n)
+            else:
+                raise ValueError(f"Invalid item selector {token!r}; use 'all', '1', '1,3', or '1-4'.")
+        if not result:
+            raise ValueError("No valid item indices specified.")
+        return result
+
+    result = []
+    for raw in spec:
+        n = int(raw)
+        if not 1 <= n <= total:
+            raise ValueError(f"Item #{n} is out of range (1..{total}).")
+        if n not in result:
+            result.append(n)
+    if not result:
+        raise ValueError("No valid item indices specified.")
+    return result
+
+
+def _extract_art_direction_from_item(item: dict[str, Any], queue_research: dict[str, Any]) -> str:
+    research = item.get("research") if isinstance(item.get("research"), dict) else {}
+    for key in ("art_direction", "art_style", "style"):
+        val = str(research.get(key) or "").strip()
+        if val:
+            return val
+    prompt = str(item.get("prompt") or "")
+    m = re.search(r"Art Direction\s*:\s*([^\r\n]+)", prompt, flags=re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    top_dir = str(queue_research.get("creative_direction") or "").strip()
+    if top_dir:
+        return top_dir
+    return ""
+
+
+def _extract_icons_from_item(item: dict[str, Any]) -> list[str]:
+    research = item.get("research") if isinstance(item.get("research"), dict) else {}
+    if isinstance(research.get("icons"), list):
+        icons = [str(v or "").strip() for v in research["icons"] if str(v or "").strip()]
+        if icons:
+            return icons
+    legacy = [str(item.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
+    return [v for v in legacy if v]
+
+
+def load_remix_source_queue(path: Path) -> dict[str, Any]:
+    """Load any existing image queue, Finder candidate list, or video queue for style-locked remix."""
+    resolved = path.resolve()
+    if not resolved.is_file():
+        raise FileNotFoundError(f"Remix source JSON not found: {resolved}")
+    try:
+        doc = json.loads(resolved.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Failed to parse remix source JSON {resolved.name}: {exc}") from exc
+
+    queue_research: dict[str, Any] = {}
+    run_id = ""
+    if isinstance(doc, list):
+        kind = "image"
+        raw_items = [entry for entry in doc if isinstance(entry, dict)]
+        run_id = f"FINDER_{resolved.stem}"
+    elif isinstance(doc, dict) and isinstance(doc.get("assets"), list):
+        kind = "image"
+        raw_items = [entry for entry in doc["assets"] if isinstance(entry, dict)]
+        queue_research = doc.get("research") if isinstance(doc.get("research"), dict) else {}
+        run_id = str(doc.get("run_id") or resolved.stem)
+    elif isinstance(doc, dict) and isinstance(doc.get("videos"), list):
+        kind = "video"
+        raw_items = [entry for entry in doc["videos"] if isinstance(entry, dict)]
+        run_id = str(doc.get("run_id") or resolved.stem)
+    else:
+        raise ValueError(
+            f"Unsupported queue JSON format in {resolved.name}: expected an object with 'assets' or 'videos', "
+            "or a Finder candidate array."
+        )
+
+    if not raw_items:
+        raise ValueError(f"Remix source JSON {resolved.name} contains no items.")
+
+    normalized_items: list[dict[str, Any]] = []
+    aspect_list: list[str] = []
+    icon_counts: list[int] = []
+    content_styles: list[str] = []
+
+    for idx, raw in enumerate(raw_items, start=1):
+        research = raw.get("research") if isinstance(raw.get("research"), dict) else {}
+        icons = _extract_icons_from_item(raw) if kind == "image" else []
+        if icons:
+            icon_counts.append(len(icons))
+        default_aspect = "1:1" if (kind == "image" and icons and not raw.get("aspect_ratio")) else "16:9"
+        aspect = str(raw.get("aspect_ratio") or default_aspect).strip() or default_aspect
+        if aspect not in aspect_list:
+            aspect_list.append(aspect)
+        content_style = str(research.get("content_style") or "").strip().lower()
+        if content_style in VALID_IMAGE_TYPES and content_style not in content_styles:
+            content_styles.append(content_style)
+        art_dir = _extract_art_direction_from_item(raw, queue_research) if kind == "image" else ""
+        copy_space = str(research.get("copy_space") or "").strip() if kind == "image" else ""
+        buyer_use = str(
+            research.get("buyer_use_case") or raw.get("buyer_use_case") or ""
+        ).strip()
+        normalized_items.append(
+            {
+                "index": idx,
+                "asset_id": str(raw.get("asset_id") or raw.get("candidate_id") or "").strip(),
+                "theme": str(raw.get("theme") or f"Item #{idx}").strip(),
+                "domain": str(raw.get("domain") or raw.get("category_hint") or "").strip(),
+                "asset_type": str(
+                    raw.get("asset_type") or ("icon_set" if icons else ("video" if kind == "video" else "commercial_background"))
+                ).strip(),
+                "aspect_ratio": aspect,
+                "palette": str(raw.get("palette") or "").strip(),
+                "art_direction": art_dir,
+                "copy_space": copy_space,
+                "prompt": str(raw.get("prompt") or "").strip(),
+                "negative_prompt": str(raw.get("negative_prompt") or "").strip(),
+                "icons": icons,
+                "source_type": str(raw.get("source_type") or "").strip(),
+                "buyer_use_case": buyer_use,
+                "duration": raw.get("duration"),
+                "category_hint": str(raw.get("category_hint") or "").strip(),
+            }
+        )
+
+    detected_image_type: str | None = None
+    detected_icons_per_image = 4
+    if kind == "image":
+        top_type = str(queue_research.get("image_type") or "").strip().lower()
+        if top_type in VALID_IMAGE_TYPES:
+            detected_image_type = top_type
+        elif content_styles:
+            detected_image_type = content_styles[0]
+        elif all(bool(item["icons"]) for item in normalized_items):
+            detected_image_type = "icon_set"
+        else:
+            detected_image_type = "commercial_background"
+        if icon_counts:
+            detected_icons_per_image = max(2, icon_counts[0])
+
+    sample_style = next((item["art_direction"] for item in normalized_items if item["art_direction"]), "")
+    if not sample_style and detected_image_type == "icon_set":
+        sample_style = f"2D 扁平极简商业图标集（每张 {detected_icons_per_image} 格）"
+    ratios_str = "/".join(aspect_list) if aspect_list else "16:9"
+    style_summary = f"{len(normalized_items)} 条 · 画幅 {ratios_str}"
+    if sample_style:
+        short_style = sample_style if len(sample_style) <= 90 else sample_style[:87].rstrip() + "…"
+        style_summary += f" · 画风：{short_style}"
+
+    return {
+        "path": str(resolved),
+        "file_name": resolved.name,
+        "kind": kind,
+        "run_id": run_id,
+        "detected_image_type": detected_image_type,
+        "detected_icons_per_image": detected_icons_per_image,
+        "aspect_ratios": aspect_list,
+        "item_count": len(normalized_items),
+        "items": normalized_items,
+        "style_summary": style_summary,
+    }
+
+
+def select_remix_source_items(
+    loaded_source: dict[str, Any],
+    item_indices: str | Sequence[int] | None = None,
+) -> list[dict[str, Any]]:
+    items = loaded_source.get("items") or []
+    indices = parse_remix_item_indices(item_indices, len(items))
+    return [items[idx - 1] for idx in indices]
+
+
+def _compact_remix_source_item(item: dict[str, Any], *, kind: str) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "source_index": item["index"],
+        "theme": item["theme"],
+        "aspect_ratio": item["aspect_ratio"],
+    }
+    if item.get("asset_id"):
+        out["source_asset_id"] = item["asset_id"]
+    if item.get("domain"):
+        out["domain"] = item["domain"]
+    if item.get("palette"):
+        out["palette"] = item["palette"]
+    if item.get("art_direction"):
+        out["art_direction"] = item["art_direction"]
+    if item.get("copy_space"):
+        out["copy_space"] = item["copy_space"]
+    if item.get("prompt"):
+        out["prompt"] = item["prompt"]
+    if item.get("negative_prompt"):
+        out["negative_prompt"] = item["negative_prompt"]
+    if item.get("icons"):
+        out["icons"] = list(item["icons"])
+    if item.get("buyer_use_case"):
+        out["buyer_use_case"] = item["buyer_use_case"]
+    if kind == "video":
+        if item.get("category_hint"):
+            out["category_hint"] = item["category_hint"]
+        if item.get("duration"):
+            out["duration"] = item["duration"]
+    return out
 
 
 def recommend_icon_grid(icon_count: int, aspect_ratio: str = "1:1") -> tuple[int, int]:
@@ -1129,7 +1402,67 @@ def _build_inline_prompt(
 ) -> str:
     brief_json = json.dumps(brief, ensure_ascii=False, separators=(",", ":"))
     extra_rules: list[str] = []
-    if str(brief.get("user_topic_idea") or "").strip():
+    style_remix = brief.get("style_remix")
+    if isinstance(style_remix, dict) and style_remix:
+        mode = str(style_remix.get("mode") or "batch_swap")
+        palette_mode = str(style_remix.get("palette_mode") or "adapt_tone")
+        keep_aspect = bool(style_remix.get("keep_source_aspect_ratio"))
+        if mode == "batch_swap":
+            mode_rule = (
+                "REMIX MODE — 1:1 BATCH SWAP (`batch_swap`): Produce EXACTLY one remixed output item for each "
+                "entry in `style_remix.source_items`, in the EXACT SAME ORDER (`items[i]` remixes "
+                "`style_remix.source_items[i]`). "
+                + (
+                    "Strictly preserve each source item's exact `aspect_ratio` on the corresponding output item."
+                    if keep_aspect
+                    else "Adapt each remixed composition smoothly to the requested `allowed_aspect_ratios` while keeping the same visual style grammar."
+                )
+            )
+        else:
+            mode_rule = (
+                "REMIX MODE — STYLE TEMPLATE EXPANSION (`style_expand`): Treat `style_remix.source_items` as the "
+                "locked art-direction master template. Create `requested_count` completely distinct, non-overlapping "
+                "commercial concepts centered on `style_remix.swap_instruction` that look like an authentic visual "
+                "series produced by the exact same illustrator/art director."
+            )
+        if palette_mode == "lock_exact":
+            palette_rule = (
+                "PALETTE LOCK (`lock_exact`): Strictly preserve the EXACT source `palette` colors, hue family, "
+                "and tonal balance from `style_remix.source_items`, changing only the theme, subject/objects, and "
+                "contextual props."
+            )
+        else:
+            palette_rule = (
+                "PALETTE TONE ADAPTATION (`adapt_tone`): Harmoniously adapt hue accents to fit the new theme, "
+                "object, or holiday requested in `swap_instruction` (for example, shifting Christmas deep spruce/red "
+                "to Valentine's dusty rose/muted burgundy), while strictly preserving the source's saturation level, "
+                "muted/matte value range, paper warmth, and understated commercial restraint."
+            )
+        extra_rules.append(
+            "STYLE-LOCKED JSON REMIX MANDATE: The brief includes `style_remix` with reference item(s) from an "
+            "existing approved queue JSON and a `swap_instruction` (may be in Chinese or English).\n"
+            "1. LOCKED ART STYLE (DO NOT DRIFT): Strictly preserve the source item(s)' visual medium, surface/paper/"
+            "material texture, brushwork or paper-cut edge grammar, lighting direction and softness, perspective, "
+            "and overall copy-space / composition discipline.\n"
+            "2. COHERENT SUBJECT & THEME SWAP (ADOBE STOCK DISTINCTNESS): Genuinely replace the subject/object(s), "
+            "holiday/season, setting cues, and supporting props to fulfill `style_remix.swap_instruction` (e.g., "
+            "when changing cat to dog, also swap cat accessories for believable dog accessories; when changing "
+            "Christmas to Valentine's Day, replace spruce/pinecones/winter berries with romantic botanical/craft "
+            "elements). Never do a lazy single-word find-and-replace that leaves mismatched props or risks Adobe "
+            "Stock 'similar content' rejection.\n"
+            "3. FULL-FIELD CLEAN REWRITE: Rewrite EVERY field (`theme`, `domain`, `palette`, `prompt`, "
+            "`negative_prompt`, `icon_1..icon_4` or `icons`, and `research` including `buyer_persona`, "
+            "`buyer_use_case`, `differentiation_reason`, `art_direction`, `copy_space`, `metadata_seed_keywords`) "
+            "in polished commercial English so ZERO stale nouns or negative-prompt words from the old topic leak "
+            "through.\n"
+            "4. " + mode_rule + "\n"
+            "5. " + palette_rule + "\n"
+            "6. DEDUPLICATION & SAFETY: Never repeat any source item's original `theme` or any entry in "
+            "`existing_themes`. If `swap_instruction` explicitly requests a legal commercial subject (such as "
+            "pets/dogs/flowers/holidays), follow the user's subject while strictly keeping zero readable text, "
+            "letters, numbers, brand logos, trademarks, watermarks, copyrighted characters, or identifiable real people."
+        )
+    elif str(brief.get("user_topic_idea") or "").strip():
         extra_rules.append(
             "USER MANUAL TOPIC MANDATE: The brief includes `user_topic_idea` (may be in Chinese or English). "
             "Treat `user_topic_idea` as the PRIMARY creative direction for every item in this batch. "
@@ -1146,15 +1479,10 @@ def _build_inline_prompt(
             "buyer demand for the target topic. NEVER scrape or access stock.adobe.com, NEVER bypass CAPTCHAs, "
             "NEVER run shell commands, and NEVER create or modify any files."
         )
-        closing = (
-            "Respond with ONLY one valid JSON object matching `output_schema`. "
-            "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
-        )
-    else:
-        closing = (
-            "Respond with ONLY one valid JSON object matching `output_schema`. "
-            "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
-        )
+    closing = (
+        "Respond with ONLY one valid JSON object matching `output_schema`. "
+        "Do NOT wrap it in markdown fences, do NOT run shell commands, and do NOT create or modify any files."
+    )
     parts = [instructions]
     if extra_rules:
         parts.append("\n\n".join(extra_rules))
@@ -1253,6 +1581,7 @@ def invoke_agy_planner(
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
     should_stop: Callable[[], bool] | None = None,
     progress=print,
+    usage_sink: list[dict[str, Any]] | None = None,
 ) -> str:
     exe = executable or discover_cli_executable("agy")
     if not exe:
@@ -1304,6 +1633,7 @@ def invoke_agy_planner(
         + (f", model={model}" if model else "")
         + ")..."
     )
+    started = time.monotonic()
     proc = _run_cancellable_command(
         cmd,
         cwd=str(project_root),
@@ -1311,11 +1641,13 @@ def invoke_agy_planner(
         run_fn=run_fn,
         should_stop=should_stop,
     )
+    wall_s = time.monotonic() - started
 
     if proc.returncode != 0 and supports_json_schema:
         combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
         if any(token in combined_err for token in ("json-schema", "schema", "unknown option", "unexpected argument")):
             progress("[planner] agy rejected --json-schema flag; retrying without --json-schema")
+            started = time.monotonic()
             proc = _run_cancellable_command(
                 _build_cmd(include_schema=False),
                 cwd=str(project_root),
@@ -1323,10 +1655,24 @@ def invoke_agy_planner(
                 run_fn=run_fn,
                 should_stop=should_stop,
             )
+            wall_s = time.monotonic() - started
 
+    parsed_usage = parse_agy_output_usage(
+        proc.stdout or "",
+        requested_model=model or "",
+        wall_seconds=wall_s,
+        prompt_chars=len(prompt_arg),
+    )
     if proc.returncode != 0:
         detail = (proc.stderr or proc.stdout or "").strip()
+        if usage_sink is not None:
+            parsed_usage["status"] = "failed"
+            parsed_usage["error"] = detail[:400]
+            usage_sink.append(parsed_usage)
         raise PlannerError(f"agy planner failed (exit {proc.returncode}): {detail[:600]}")
+    if usage_sink is not None:
+        parsed_usage["status"] = "succeeded"
+        usage_sink.append(parsed_usage)
     return proc.stdout or ""
 
 
@@ -1341,6 +1687,7 @@ def invoke_codex_planner(
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
     should_stop: Callable[[], bool] | None = None,
     progress=print,
+    usage_sink: list[dict[str, Any]] | None = None,
 ) -> str:
     exe = executable or discover_cli_executable("codex")
     if not exe:
@@ -1349,38 +1696,79 @@ def invoke_codex_planner(
         )
     help_text = inspect_cli_help(exe, ("exec", "--help"), run_fn=run_fn)
     supports_ephemeral = "--ephemeral" in help_text
+    supports_json = "--json" in help_text
     supports_output_schema = "--output-schema" in help_text
     supports_output_last = "--output-last-message" in help_text
 
     with tempfile.TemporaryDirectory(prefix="stock-codex-planner-") as tmpdir:
         out_msg_path = Path(tmpdir) / "last_message.json"
-        cmd = [exe, "exec", "--sandbox", "read-only"]
-        if supports_ephemeral:
-            cmd.append("--ephemeral")
-        if model:
-            cmd.extend(["--model", model])
-        if supports_output_schema:
-            cmd.extend(["--output-schema", str(schema_path)])
-        if supports_output_last:
-            cmd.extend(["--output-last-message", str(out_msg_path)])
-        cmd.append("-")
+
+        def _build_cmd(include_json: bool) -> list[str]:
+            cmd = [exe, "exec", "--sandbox", "read-only"]
+            if supports_ephemeral:
+                cmd.append("--ephemeral")
+            if include_json:
+                cmd.append("--json")
+            if model:
+                cmd.extend(["--model", model])
+            if supports_output_schema:
+                cmd.extend(["--output-schema", str(schema_path)])
+            if supports_output_last:
+                cmd.extend(["--output-last-message", str(out_msg_path)])
+            cmd.append("-")
+            return cmd
 
         progress(f"[planner] running codex exec (read-only{f', model={model}' if model else ''})...")
+        started = time.monotonic()
         proc = _run_cancellable_command(
-            cmd,
+            _build_cmd(include_json=supports_json),
             cwd=str(project_root),
             input_text=inline_prompt,
             timeout_seconds=timeout_seconds,
             run_fn=run_fn,
             should_stop=should_stop,
         )
+        wall_s = time.monotonic() - started
+
+        if proc.returncode != 0 and supports_json:
+            combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
+            if any(token in combined_err for token in ("unknown option", "unexpected argument", "unrecognized", "--json")):
+                progress("[planner] codex rejected --json flag; retrying without --json")
+                started = time.monotonic()
+                proc = _run_cancellable_command(
+                    _build_cmd(include_json=False),
+                    cwd=str(project_root),
+                    input_text=inline_prompt,
+                    timeout_seconds=timeout_seconds,
+                    run_fn=run_fn,
+                    should_stop=should_stop,
+                )
+                wall_s = time.monotonic() - started
+
+        last_msg = ""
+        if supports_output_last and out_msg_path.is_file():
+            last_msg = out_msg_path.read_text(encoding="utf-8").strip()
+
+        parsed_usage, extracted_text = parse_codex_output_usage(
+            proc.stdout or "",
+            proc.stderr or "",
+            final_text=last_msg,
+            requested_model=model or "",
+            wall_seconds=wall_s,
+            prompt_chars=len(inline_prompt),
+        )
         if proc.returncode != 0:
             detail = (proc.stderr or proc.stdout or "").strip()
+            if usage_sink is not None:
+                parsed_usage["status"] = "failed"
+                parsed_usage["error"] = detail[:400]
+                usage_sink.append(parsed_usage)
             raise PlannerError(f"codex planner failed (exit {proc.returncode}): {detail[:600]}")
-        if supports_output_last and out_msg_path.is_file():
-            content = out_msg_path.read_text(encoding="utf-8").strip()
-            if content:
-                return content
+        if usage_sink is not None:
+            parsed_usage["status"] = "succeeded"
+            usage_sink.append(parsed_usage)
+        if extracted_text:
+            return extracted_text
         return proc.stdout or ""
 
 
@@ -1411,6 +1799,8 @@ def _assemble_and_validate_image_queue(
     user_topic_idea: str = "",
     web_research_enabled: bool = False,
     icons_per_image: int = 4,
+    remix_context: dict[str, Any] | None = None,
+    source_items_for_chunk: Sequence[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     raw_items = payload.get("items")
     if not isinstance(raw_items, list) or len(raw_items) != count:
@@ -1418,12 +1808,19 @@ def _assemble_and_validate_image_queue(
         raise PlannerValidationError(f"expected exactly {count} planned image items, got {got}")
 
     spec = IMAGE_TYPE_SPECS.get(image_type, IMAGE_TYPE_SPECS["commercial_background"])
-    prefix = "TF_MANUAL" if user_topic_idea.strip() else "TF_AGY"
+    prefix = "TF_REMIX" if remix_context else ("TF_MANUAL" if user_topic_idea.strip() else "TF_AGY")
     tag = str(spec["tag"]).upper()
     run_id = f"{prefix}_{tag}_{stamp}"
     generated_at = now_kl_iso()
     assets: list[dict[str, Any]] = []
     batch_themes: list[str] = []
+    enforce_per_item_aspect = bool(
+        remix_context
+        and remix_context.get("mode") == "batch_swap"
+        and remix_context.get("keep_source_aspect_ratio")
+        and source_items_for_chunk
+        and len(source_items_for_chunk) == count
+    )
 
     for idx, raw in enumerate(raw_items, start=1):
         if not isinstance(raw, dict):
@@ -1448,13 +1845,39 @@ def _assemble_and_validate_image_queue(
         score = max(0, min(100, score))
 
         research = dict(raw.get("research")) if isinstance(raw.get("research"), dict) else {}
+        for stale_key in ("asset_id", "original_asset_id", "previous_asset_id"):
+            research.pop(stale_key, None)
+        expected_aspect: str | None = None
+        if remix_context:
+            if remix_context.get("mode") == "batch_swap" and source_items_for_chunk and idx - 1 < len(source_items_for_chunk):
+                src_item = source_items_for_chunk[idx - 1]
+                research["remixed_from"] = {
+                    "source_file": remix_context["source_file"],
+                    "source_index": src_item.get("index"),
+                    "source_asset_id": src_item.get("asset_id") or "",
+                    "source_theme": src_item.get("theme") or "",
+                    "mode": "batch_swap",
+                }
+                if enforce_per_item_aspect and src_item.get("aspect_ratio") in VALID_STOCK_ASPECT_RATIOS:
+                    expected_aspect = str(src_item["aspect_ratio"])
+            else:
+                research["remixed_from"] = {
+                    "source_file": remix_context["source_file"],
+                    "source_indices": list(remix_context.get("source_item_indices") or []),
+                    "mode": str(remix_context.get("mode") or "style_expand"),
+                }
+
         if image_type != "icon_set":
             research.setdefault("content_style", image_type)
             source_type = str(raw.get("source_type") or "TREND_COMMERCIAL").strip()
-            aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
             if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
                 raise PlannerValidationError(
                     f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for {image_type}"
+                )
+            if expected_aspect and aspect != expected_aspect:
+                raise PlannerValidationError(
+                    f"items[{idx - 1}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
                 )
             prompt = str(raw.get("prompt") or "").strip()
             negative_prompt = str(raw.get("negative_prompt") or "").strip()
@@ -1482,10 +1905,14 @@ def _assemble_and_validate_image_queue(
         else:
             source_type = str(raw.get("source_type") or "TREND").strip()
             n_icons = max(2, int(icons_per_image))
-            aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
             if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
                 raise PlannerValidationError(
                     f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for icon_set"
+                )
+            if expected_aspect and aspect != expected_aspect:
+                raise PlannerValidationError(
+                    f"items[{idx - 1}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
                 )
             if n_icons == 4 and not isinstance(raw.get("icons"), list):
                 icons = [str(raw.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
@@ -1567,6 +1994,16 @@ def _assemble_and_validate_image_queue(
     if user_topic_idea.strip():
         research_meta["user_topic_idea"] = user_topic_idea.strip()
         research_meta["web_research_enabled"] = bool(web_research_enabled)
+    if remix_context:
+        research_meta["remix"] = {
+            "source_file": remix_context["source_file"],
+            "source_run_id": remix_context.get("source_run_id", ""),
+            "mode": remix_context["mode"],
+            "palette_mode": remix_context["palette_mode"],
+            "swap_instruction": remix_context["swap_instruction"],
+            "source_item_indices": list(remix_context.get("source_item_indices") or []),
+        }
+        research_meta["web_research_enabled"] = bool(web_research_enabled)
 
     queue: dict[str, Any] = {
         "run_id": run_id,
@@ -1619,6 +2056,9 @@ def validate_and_save_image_queue(
         if not isinstance(asset, dict):
             raise PlannerValidationError(f"Item #{idx} must be an object.")
         asset.pop("asset_id", None)
+        if isinstance(asset.get("research"), dict):
+            for stale_key in ("asset_id", "original_asset_id", "previous_asset_id"):
+                asset["research"].pop(stale_key, None)
         theme = str(asset.get("theme") or "").strip()
         if not theme:
             raise PlannerValidationError(f"Item #{idx}: Theme cannot be empty.")
@@ -1671,7 +2111,10 @@ def validate_and_save_image_queue(
 
     stamp = now_kl_stamp()
     tag = str(IMAGE_TYPE_SPECS.get(image_type, IMAGE_TYPE_SPECS["commercial_background"])["tag"])
-    cleaned["run_id"] = f"TF_MANUAL_{tag.upper()}_{stamp}"
+    is_remix = bool((cleaned.get("research") or {}).get("remix"))
+    run_prefix = "TF_REMIX" if is_remix else "TF_MANUAL"
+    eff_prefix = "remix_image" if (is_remix and filename_prefix == "manual_image") else filename_prefix
+    cleaned["run_id"] = f"{run_prefix}_{tag.upper()}_{stamp}"
     cleaned["generated_at"] = now_kl_iso()
     cleaned.setdefault("topic_finder_version", PLANNER_VERSION)
 
@@ -1680,7 +2123,7 @@ def validate_and_save_image_queue(
     if output_path is not None:
         final_out = output_path if output_path.is_absolute() else project_root / output_path
     else:
-        final_out = project_root / "queues" / "incoming" / f"{filename_prefix}_{tag}_{stamp}.json"
+        final_out = project_root / "queues" / "incoming" / f"{eff_prefix}_{tag}_{stamp}.json"
     write_json_atomic(cleaned, final_out)
     return final_out
 
@@ -1698,6 +2141,8 @@ def _assemble_and_validate_video_queue(
     trends_files: list[str],
     planner: str,
     stamp: str,
+    remix_context: dict[str, Any] | None = None,
+    source_items_for_chunk: Sequence[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     from tools.generate_stock_videos import normalize_and_validate_queue
 
@@ -1709,6 +2154,13 @@ def _assemble_and_validate_video_queue(
     max_dur = MODEL_MAX_DURATION.get(video_model.strip().lower(), 15)
     videos: list[dict[str, Any]] = []
     batch_themes: list[str] = []
+    enforce_per_item_aspect = bool(
+        remix_context
+        and remix_context.get("mode") == "batch_swap"
+        and remix_context.get("keep_source_aspect_ratio")
+        and source_items_for_chunk
+        and len(source_items_for_chunk) == count
+    )
 
     for idx, raw in enumerate(raw_items, start=1):
         if not isinstance(raw, dict):
@@ -1721,10 +2173,20 @@ def _assemble_and_validate_video_queue(
             )
         batch_themes.append(theme)
 
-        aspect = str(raw.get("aspect_ratio") or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+        expected_aspect: str | None = None
+        if enforce_per_item_aspect and source_items_for_chunk:
+            src_ratio = str(source_items_for_chunk[idx - 1].get("aspect_ratio") or "").strip()
+            if src_ratio in VALID_VIDEO_ASPECTS:
+                expected_aspect = src_ratio
+
+        aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
         if aspect not in VALID_VIDEO_ASPECTS or aspect not in allowed_aspects:
             raise PlannerValidationError(
                 f"items[{idx - 1}] invalid aspect_ratio {aspect!r}; expected one of {allowed_aspects}"
+            )
+        if expected_aspect and aspect != expected_aspect:
+            raise PlannerValidationError(
+                f"items[{idx - 1}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
             )
 
         raw_dur = raw.get("duration", default_duration)
@@ -1739,25 +2201,32 @@ def _assemble_and_validate_video_queue(
             raise PlannerValidationError(f"items[{idx - 1}] video prompt is too short ({len(prompt)} chars)")
 
         asset_id = f"VID{next_video_number + idx - 1:06d}"
-        videos.append(
-            {
-                "asset_id": asset_id,
-                "theme": theme,
-                "category_hint": str(raw.get("category_hint") or "motion_background").strip(),
-                "mode": "t2v",
-                "model": video_model,
-                "aspect_ratio": aspect,
-                "duration": duration,
-                "scale": video_scale,
-                "loop": False,
-                "prompt": prompt,
-                "trend_signal": str(raw.get("trend_signal") or "").strip(),
-                "buyer_use_case": str(raw.get("buyer_use_case") or "").strip(),
+        video_entry: dict[str, Any] = {
+            "asset_id": asset_id,
+            "theme": theme,
+            "category_hint": str(raw.get("category_hint") or "motion_background").strip(),
+            "mode": "t2v",
+            "model": video_model,
+            "aspect_ratio": aspect,
+            "duration": duration,
+            "scale": video_scale,
+            "loop": False,
+            "prompt": prompt,
+            "trend_signal": str(raw.get("trend_signal") or "").strip(),
+            "buyer_use_case": str(raw.get("buyer_use_case") or "").strip(),
+        }
+        if remix_context and remix_context.get("mode") == "batch_swap" and source_items_for_chunk and idx - 1 < len(source_items_for_chunk):
+            src_item = source_items_for_chunk[idx - 1]
+            video_entry["remixed_from"] = {
+                "source_file": remix_context["source_file"],
+                "source_index": src_item.get("index"),
+                "source_asset_id": src_item.get("asset_id") or "",
+                "source_theme": src_item.get("theme") or "",
             }
-        )
+        videos.append(video_entry)
 
     queue: dict[str, Any] = {
-        "run_id": f"VID_AGY_{stamp}",
+        "run_id": f"{'VID_REMIX' if remix_context else 'VID_AGY'}_{stamp}",
         "planner": planner,
         "planner_version": PLANNER_VERSION,
         "generated_at": now_kl_iso(),
@@ -1765,6 +2234,15 @@ def _assemble_and_validate_video_queue(
         "trends_files": trends_files,
         "videos": videos,
     }
+    if remix_context:
+        queue["remix"] = {
+            "source_file": remix_context["source_file"],
+            "source_run_id": remix_context.get("source_run_id", ""),
+            "mode": remix_context["mode"],
+            "palette_mode": remix_context["palette_mode"],
+            "swap_instruction": remix_context["swap_instruction"],
+            "source_item_indices": list(remix_context.get("source_item_indices") or []),
+        }
     normalize_and_validate_queue(
         queue,
         queue_dir=Path("."),
@@ -1780,14 +2258,14 @@ def plan_stock_queue(
     *,
     project_root: Path,
     kind: str,
-    image_type: str = "commercial_background",
+    image_type: str | None = None,
     count: int | None = None,
     trends_paths: Sequence[Path] = (),
     use_latest_trends: bool = True,
     allow_no_trends: bool = False,
     style_refs_dir: Path | None = None,
     aspect_ratios: str | Sequence[str] | None = None,
-    icons_per_image: int = 4,
+    icons_per_image: int | None = None,
     video_model: str = DEFAULT_VIDEO_MODEL,
     video_scale: str = DEFAULT_VIDEO_SCALE,
     video_duration: int = 8,
@@ -1799,8 +2277,16 @@ def plan_stock_queue(
     user_topic_idea: str = "",
     enable_web_research: bool = False,
     extra_instructions: str = "",
+    remix_from: Path | None = None,
+    remix_mode: str = "batch_swap",
+    remix_item_indices: str | Sequence[int] | None = None,
+    remix_instruction: str = "",
+    remix_palette_mode: str = "adapt_tone",
+    remix_keep_aspect: bool = True,
     output_path: Path | None = None,
     write_output: bool = True,
+    record_usage: bool = True,
+    usage_summary_out: Path | None = None,
     database_path: Path | None = None,
     max_attempts: int = 2,
     max_items_per_call: int = PLANNER_MAX_ITEMS_PER_CALL,
@@ -1820,24 +2306,83 @@ def plan_stock_queue(
     if brief_mode not in VALID_BRIEF_MODES:
         raise ValueError(f"brief_mode must be one of {VALID_BRIEF_MODES}, got {brief_mode!r}")
 
+    clean_idea = str(user_topic_idea or "").strip()
+    remix_source: dict[str, Any] | None = None
+    selected_remix_items: list[dict[str, Any]] = []
+    remix_context: dict[str, Any] | None = None
+    norm_remix_mode = ""
+    norm_palette_mode = ""
+
+    if remix_from is not None:
+        norm_remix_mode = str(remix_mode or "batch_swap").strip().lower()
+        if norm_remix_mode not in VALID_REMIX_MODES:
+            raise ValueError(f"remix_mode must be one of {VALID_REMIX_MODES}, got {remix_mode!r}")
+        norm_palette_mode = str(remix_palette_mode or "adapt_tone").strip().lower()
+        if norm_palette_mode not in VALID_PALETTE_MODES:
+            raise ValueError(f"remix_palette_mode must be one of {VALID_PALETTE_MODES}, got {remix_palette_mode!r}")
+        resolved_remix = remix_from if remix_from.is_absolute() else project_root / remix_from
+        remix_source = load_remix_source_queue(resolved_remix)
+        if remix_source["kind"] != norm_kind:
+            raise ValueError(
+                f"Remix source {remix_source['file_name']} is a {remix_source['kind']} queue, "
+                f"cannot remix with kind={norm_kind!r}."
+            )
+        eff_swap_instruction = str(remix_instruction or "").strip() or clean_idea
+        if not eff_swap_instruction:
+            raise ValueError(
+                "Style-locked remix requires a theme/object swap instruction "
+                "(e.g. '猫变成狗' or 'Christmas -> Valentine\\'s Day')."
+            )
+        selected_remix_items = select_remix_source_items(remix_source, remix_item_indices)
+        if norm_remix_mode == "batch_swap" and count is not None:
+            req_n = int(count)
+            if req_n < 1:
+                raise ValueError(f"count must be a positive integer, got {req_n}")
+            if req_n > len(selected_remix_items):
+                raise ValueError(
+                    f"batch_swap mode is 1:1 with the {len(selected_remix_items)} selected source item(s); "
+                    f"use remix_mode='style_expand' to generate {req_n} new items in the same style."
+                )
+            selected_remix_items = selected_remix_items[:req_n]
+        remix_context = {
+            "source_file": remix_source["file_name"],
+            "source_run_id": remix_source["run_id"],
+            "mode": norm_remix_mode,
+            "palette_mode": norm_palette_mode,
+            "swap_instruction": eff_swap_instruction,
+            "source_item_indices": [int(item["index"]) for item in selected_remix_items],
+            "keep_source_aspect_ratio": bool(remix_keep_aspect and not aspect_ratios),
+        }
+
     eff_image_type: str | None = None
     if norm_kind == "image":
-        eff_image_type = image_type.strip().lower()
+        chosen_type = image_type if image_type is not None else (
+            (remix_source or {}).get("detected_image_type") or "commercial_background"
+        )
+        eff_image_type = chosen_type.strip().lower()
         if eff_image_type not in VALID_IMAGE_TYPES:
-            raise ValueError(f"image_type must be one of {VALID_IMAGE_TYPES}, got {image_type!r}")
+            raise ValueError(f"image_type must be one of {VALID_IMAGE_TYPES}, got {chosen_type!r}")
     else:
         if video_scale.strip().lower() not in VALID_ADOBE_VIDEO_SCALES:
             raise ValueError(f"video_scale must be one of {VALID_ADOBE_VIDEO_SCALES}, got {video_scale!r}")
 
-    eff_count = int(count if count is not None else (4 if norm_kind == "image" else 3))
+    if remix_context is not None and norm_remix_mode == "batch_swap":
+        eff_count = len(selected_remix_items)
+    else:
+        eff_count = int(count if count is not None else (4 if norm_kind == "image" else 3))
     if eff_count < 1:
         raise ValueError(f"count must be a positive integer, got {eff_count}")
-    eff_icons_per_image = int(icons_per_image)
+
+    if icons_per_image is not None:
+        eff_icons_per_image = int(icons_per_image)
+    elif remix_source is not None and eff_image_type == "icon_set":
+        eff_icons_per_image = int(remix_source.get("detected_icons_per_image") or 4)
+    else:
+        eff_icons_per_image = 4
     if norm_kind == "image" and eff_image_type == "icon_set" and eff_icons_per_image < 2:
         raise ValueError(f"icons_per_image must be >= 2, got {eff_icons_per_image}")
     chunk_limit = max(1, int(max_items_per_call))
 
-    clean_idea = str(user_topic_idea or "").strip()
     if should_stop is not None and should_stop():
         raise PlannerCancelledError("Planning cancelled by user.")
 
@@ -1847,11 +2392,11 @@ def plan_stock_queue(
         if not resolved.is_file():
             raise FileNotFoundError(f"Trends report not found: {resolved}")
         resolved_trends.append(resolved)
-    if not resolved_trends and use_latest_trends:
+    if not resolved_trends and use_latest_trends and remix_context is None:
         latest = find_latest_trends_report(project_root, kind=norm_kind)
         if latest is not None:
             resolved_trends.append(latest)
-    if not resolved_trends and not allow_no_trends and not clean_idea:
+    if not resolved_trends and not allow_no_trends and not clean_idea and remix_context is None:
         hint_cmd = (
             "python tools/fetch_google_trends.py --video --backend trendspyg --gprop youtube --geo US"
             if norm_kind == "video"
@@ -1880,21 +2425,42 @@ def plan_stock_queue(
 
     if norm_kind == "image":
         history = collect_image_history(project_root, database_path=database_path)
-        existing_themes: list[str] = history["themes"]
+        existing_themes: list[str] = list(history["themes"])
         next_video_number = 1
     else:
         history = collect_video_history(project_root)
-        existing_themes = history["themes"]
+        existing_themes = list(history["themes"])
         next_video_number = int(history["next_video_number"])
 
-    if eff_image_type == "icon_set":
-        default_aspects: tuple[str, ...] = default_icon_set_aspects(eff_icons_per_image)
+    if remix_source is not None:
+        existing_keys = {normalize_theme_key(t) for t in existing_themes}
+        for src_item in remix_source["items"]:
+            src_theme = str(src_item.get("theme") or "").strip()
+            src_key = normalize_theme_key(src_theme)
+            if src_theme and src_key and src_key not in existing_keys:
+                existing_keys.add(src_key)
+                existing_themes.insert(0, src_theme)
+
+    valid_pool = VALID_VIDEO_ASPECTS if norm_kind == "video" else VALID_STOCK_ASPECT_RATIOS
+    if remix_source is not None and not aspect_ratios and remix_keep_aspect:
+        src_aspects = [
+            item["aspect_ratio"] for item in selected_remix_items if item["aspect_ratio"] in valid_pool
+        ]
+        if src_aspects:
+            default_aspects: tuple[str, ...] = tuple(dict.fromkeys(src_aspects))
+        elif eff_image_type == "icon_set":
+            default_aspects = default_icon_set_aspects(eff_icons_per_image)
+        elif eff_image_type is not None:
+            default_aspects = tuple(IMAGE_TYPE_SPECS[eff_image_type]["default_aspects"])
+        else:
+            default_aspects = ("16:9", "9:16")
+    elif eff_image_type == "icon_set":
+        default_aspects = default_icon_set_aspects(eff_icons_per_image)
     elif eff_image_type is not None:
         default_aspects = tuple(IMAGE_TYPE_SPECS[eff_image_type]["default_aspects"])
     else:
         default_aspects = ("16:9", "9:16")
     allowed_aspects = _parse_aspect_ratios(aspect_ratios, default=default_aspects)
-    valid_pool = VALID_VIDEO_ASPECTS if norm_kind == "video" else VALID_STOCK_ASPECT_RATIOS
     bad_aspects = [ratio for ratio in allowed_aspects if ratio not in valid_pool]
     if bad_aspects:
         raise ValueError(f"unsupported aspect_ratio(s) {bad_aspects}; allowed: {', '.join(valid_pool)}")
@@ -1918,32 +2484,62 @@ def plan_stock_queue(
     brief_path = briefs_dir / f"brief_{norm_kind}_{stamp}.json"
     schema_path = briefs_dir / f"schema_{norm_kind}_{stamp}.json"
 
-    chunk_counts: list[int] = []
+    chunk_specs: list[tuple[int, int]] = []
+    offset = 0
     remaining_items = eff_count
     while remaining_items > 0:
         batch_n = min(chunk_limit, remaining_items)
-        chunk_counts.append(batch_n)
+        chunk_specs.append((offset, batch_n))
+        offset += batch_n
         remaining_items -= batch_n
 
-    def _make_brief_and_schema(sub_count: int, cur_existing: list[str], chunk_idx: int) -> tuple[dict[str, Any], dict[str, Any]]:
+    def _chunk_source_items(chunk_offset: int, sub_count: int) -> list[dict[str, Any]]:
+        if remix_context is None:
+            return []
+        if norm_remix_mode == "batch_swap":
+            return selected_remix_items[chunk_offset : chunk_offset + sub_count]
+        return selected_remix_items[:6]
+
+    def _chunk_allowed_aspects(chunk_sources: list[dict[str, Any]]) -> list[str]:
+        if remix_context is not None and norm_remix_mode == "batch_swap" and remix_context["keep_source_aspect_ratio"]:
+            chunk_ratios = list(
+                dict.fromkeys(item["aspect_ratio"] for item in chunk_sources if item["aspect_ratio"] in valid_pool)
+            )
+            if chunk_ratios:
+                return chunk_ratios
+        return allowed_aspects
+
+    def _make_brief_and_schema(
+        chunk_offset: int,
+        sub_count: int,
+        cur_existing: list[str],
+        chunk_idx: int,
+    ) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]]:
+        chunk_sources = _chunk_source_items(chunk_offset, sub_count)
+        chunk_aspects = _chunk_allowed_aspects(chunk_sources)
         chunk_schema = build_planner_output_schema(
             kind=norm_kind,
             image_type=eff_image_type,
             count=sub_count,
-            allowed_aspects=allowed_aspects,
+            allowed_aspects=chunk_aspects,
             icons_per_image=eff_icons_per_image,
+        )
+        planning_mode = (
+            f"style_remix_{norm_remix_mode}"
+            if remix_context is not None
+            else ("manual_user_idea" if clean_idea else "autonomous_trends")
         )
         chunk_brief: dict[str, Any] = {
             "kind": norm_kind,
             "image_type": eff_image_type,
-            "planning_mode": "manual_user_idea" if clean_idea else "autonomous_trends",
+            "planning_mode": planning_mode,
             "user_topic_idea": clean_idea,
             "web_research_enabled": bool(enable_web_research),
             "requested_count": sub_count,
             "total_requested_count": eff_count,
             "chunk_index": chunk_idx,
-            "total_chunks": len(chunk_counts),
-            "allowed_aspect_ratios": allowed_aspects,
+            "total_chunks": len(chunk_specs),
+            "allowed_aspect_ratios": chunk_aspects,
             "seasonal_window": _seasonal_window_note(),
             "trends_signals": trends_summary,
             "style_refs": style_refs,
@@ -1953,6 +2549,16 @@ def plan_stock_queue(
             "instructions": instructions,
             "output_schema": chunk_schema,
         }
+        if remix_context is not None:
+            chunk_brief["style_remix"] = {
+                "mode": norm_remix_mode,
+                "source_file": remix_context["source_file"],
+                "source_run_id": remix_context["source_run_id"],
+                "swap_instruction": remix_context["swap_instruction"],
+                "palette_mode": norm_palette_mode,
+                "keep_source_aspect_ratio": remix_context["keep_source_aspect_ratio"],
+                "source_items": [_compact_remix_source_item(item, kind=norm_kind) for item in chunk_sources],
+            }
         if eff_image_type == "icon_set":
             chunk_brief["icons_per_image"] = eff_icons_per_image
         if norm_kind == "video":
@@ -1961,9 +2567,11 @@ def plan_stock_queue(
                 "scale": video_scale,
                 "preferred_duration_seconds": video_duration,
             }
-        return chunk_brief, chunk_schema
+        return chunk_brief, chunk_schema, chunk_sources, chunk_aspects
 
-    first_brief, first_schema = _make_brief_and_schema(chunk_counts[0], existing_themes, 1)
+    first_brief, first_schema, first_sources, first_aspects = _make_brief_and_schema(
+        chunk_specs[0][0], chunk_specs[0][1], existing_themes, 1
+    )
     write_json_atomic(first_brief, brief_path)
     write_json_atomic(first_schema, schema_path)
     first_prompt = _build_inline_prompt(
@@ -1987,8 +2595,11 @@ def plan_stock_queue(
             dry_run_prompt=True,
             prompt_preview=first_prompt,
             trends_summary=trends_summary,
-            user_topic_idea=clean_idea,
+            user_topic_idea=remix_context["swap_instruction"] if remix_context else clean_idea,
             web_research_enabled=bool(enable_web_research),
+            remix_source_file=remix_context["source_file"] if remix_context else "",
+            remix_mode=norm_remix_mode,
+            remix_palette_mode=norm_palette_mode,
         )
 
     working_existing = list(existing_themes)
@@ -1997,150 +2608,205 @@ def plan_stock_queue(
     total_attempts = 0
     current_video_num = next_video_number
 
-    for chunk_idx, sub_count in enumerate(chunk_counts, start=1):
-        if len(chunk_counts) > 1:
-            done_so_far = len((merged_queue or {}).get("assets" if norm_kind == "image" else "videos") or [])
-            progress(
-                f"[planner] batch {chunk_idx}/{len(chunk_counts)}: planning {sub_count} item(s) "
-                f"({done_so_far}/{eff_count} prepared)..."
-            )
-        chunk_brief, chunk_schema = (
-            (first_brief, first_schema)
-            if chunk_idx == 1
-            else _make_brief_and_schema(sub_count, working_existing, chunk_idx)
-        )
-        write_json_atomic(chunk_brief, brief_path)
-        write_json_atomic(chunk_schema, schema_path)
-        chunk_inline_prompt = (
-            first_prompt
-            if chunk_idx == 1
-            else _build_inline_prompt(
-                instructions,
-                chunk_brief,
-                enable_web_research=bool(enable_web_research),
-            )
-        )
+    task_type = f"remix_{norm_kind}" if remix_context else f"plan_{norm_kind}"
+    task_label_base = f"{eff_image_type or 'video'} x{eff_count}"
+    if remix_context:
+        task_label_base += f" ({remix_context['source_file']})"
+    elif clean_idea:
+        idea_short = clean_idea if len(clean_idea) <= 36 else clean_idea[:33].rstrip() + "..."
+        task_label_base += f" · {idea_short}"
+    usage_tracker = CliUsageTracker(
+        project_root=project_root,
+        tool=norm_planner,
+        task_type=task_type,
+        task_label=task_label_base,
+        task_id=f"{task_type.upper()}_{norm_planner.upper()}_{stamp}",
+        persist=bool(record_usage),
+    )
 
-        last_error: Exception | None = None
-        repair_feedback: str | None = None
-        chunk_queue: dict[str, Any] | None = None
-
-        for attempt in range(1, max(1, max_attempts) + 1):
-            if should_stop is not None and should_stop():
-                raise PlannerCancelledError("Planning cancelled by user.")
-            total_attempts += 1
-            attempt_brief = deepcopy(chunk_brief)
-            if repair_feedback:
-                attempt_brief["repair_feedback"] = (
-                    f"Previous attempt failed strict validation: {repair_feedback}. "
-                    "Generate completely fresh themes and fix every validation issue."
+    try:
+        for chunk_idx, (chunk_offset, sub_count) in enumerate(chunk_specs, start=1):
+            if len(chunk_specs) > 1:
+                done_so_far = len((merged_queue or {}).get("assets" if norm_kind == "image" else "videos") or [])
+                progress(
+                    f"[planner] batch {chunk_idx}/{len(chunk_specs)}: planning {sub_count} item(s) "
+                    f"({done_so_far}/{eff_count} prepared)..."
                 )
-                write_json_atomic(attempt_brief, brief_path)
-                attempt_prompt = _build_inline_prompt(
+            chunk_brief, chunk_schema, chunk_sources, chunk_aspects = (
+                (first_brief, first_schema, first_sources, first_aspects)
+                if chunk_idx == 1
+                else _make_brief_and_schema(chunk_offset, sub_count, working_existing, chunk_idx)
+            )
+            write_json_atomic(chunk_brief, brief_path)
+            write_json_atomic(chunk_schema, schema_path)
+            chunk_inline_prompt = (
+                first_prompt
+                if chunk_idx == 1
+                else _build_inline_prompt(
                     instructions,
-                    attempt_brief,
+                    chunk_brief,
                     enable_web_research=bool(enable_web_research),
                 )
-            else:
-                attempt_prompt = chunk_inline_prompt
-
-            try:
-                if norm_planner == "agy":
-                    raw_out = invoke_agy_planner(
-                        project_root=project_root,
-                        inline_prompt=attempt_prompt,
-                        brief_path=brief_path,
-                        schema_path=schema_path,
-                        model=planner_model,
-                        brief_mode=brief_mode,
-                        enable_web_research=bool(enable_web_research),
-                        executable=executable,
-                        timeout_seconds=timeout_seconds,
-                        run_fn=run_fn,
-                        should_stop=should_stop,
-                        progress=progress,
-                    )
-                else:
-                    raw_out = invoke_codex_planner(
-                        project_root=project_root,
-                        inline_prompt=attempt_prompt,
-                        schema_path=schema_path,
-                        model=planner_model,
-                        executable=executable,
-                        timeout_seconds=timeout_seconds,
-                        run_fn=run_fn,
-                        should_stop=should_stop,
-                        progress=progress,
-                    )
-
-                payload = extract_json_payload(raw_out)
-                if norm_kind == "image":
-                    chunk_queue = _assemble_and_validate_image_queue(
-                        project_root=project_root,
-                        payload=payload,
-                        image_type=eff_image_type or "commercial_background",
-                        count=sub_count,
-                        allowed_aspects=allowed_aspects,
-                        existing_themes=working_existing,
-                        trends_files=[p.name for p in resolved_trends],
-                        planner=norm_planner,
-                        stamp=stamp,
-                        user_topic_idea=clean_idea,
-                        web_research_enabled=bool(enable_web_research),
-                        icons_per_image=eff_icons_per_image,
-                    )
-                else:
-                    chunk_queue = _assemble_and_validate_video_queue(
-                        payload=payload,
-                        count=sub_count,
-                        allowed_aspects=allowed_aspects,
-                        video_model=video_model,
-                        video_scale=video_scale.lower(),
-                        default_duration=video_duration,
-                        next_video_number=current_video_num,
-                        existing_themes=working_existing,
-                        trends_files=[p.name for p in resolved_trends],
-                        planner=norm_planner,
-                        stamp=stamp,
-                    )
-                break
-            except PlannerCancelledError:
-                raise
-            except (PlannerError, PlannerValidationError, ValueError) as exc:
-                last_error = exc
-                repair_feedback = str(exc)
-                progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
-
-        if chunk_queue is None:
-            raise PlannerError(
-                f"Queue planning failed on batch {chunk_idx}/{len(chunk_counts)} "
-                f"after {max_attempts} attempt(s): {last_error}"
             )
 
-        if norm_kind == "image":
-            chunk_note = str((chunk_queue.get("research") or {}).get("batch_notes") or "").strip()
-            if chunk_note:
-                accumulated_notes.append(chunk_note)
-            new_themes = [str(a.get("theme") or "").strip() for a in chunk_queue["assets"] if a.get("theme")]
-            working_existing = [*new_themes, *working_existing]
-            if merged_queue is None:
-                merged_queue = chunk_queue
+            last_error: Exception | None = None
+            repair_feedback: str | None = None
+            chunk_queue: dict[str, Any] | None = None
+
+            for attempt in range(1, max(1, max_attempts) + 1):
+                if should_stop is not None and should_stop():
+                    raise PlannerCancelledError("Planning cancelled by user.")
+                total_attempts += 1
+                attempt_brief = deepcopy(chunk_brief)
+                if repair_feedback:
+                    attempt_brief["repair_feedback"] = (
+                        f"Previous attempt failed strict validation: {repair_feedback}. "
+                        "Generate completely fresh themes and fix every validation issue."
+                    )
+                    write_json_atomic(attempt_brief, brief_path)
+                    attempt_prompt = _build_inline_prompt(
+                        instructions,
+                        attempt_brief,
+                        enable_web_research=bool(enable_web_research),
+                    )
+                else:
+                    attempt_prompt = chunk_inline_prompt
+
+                usage_sink: list[dict[str, Any]] = []
+                attempt_status = "succeeded"
+                attempt_error = ""
+                try:
+                    if norm_planner == "agy":
+                        raw_out = invoke_agy_planner(
+                            project_root=project_root,
+                            inline_prompt=attempt_prompt,
+                            brief_path=brief_path,
+                            schema_path=schema_path,
+                            model=planner_model,
+                            brief_mode=brief_mode,
+                            enable_web_research=bool(enable_web_research),
+                            executable=executable,
+                            timeout_seconds=timeout_seconds,
+                            run_fn=run_fn,
+                            should_stop=should_stop,
+                            progress=progress,
+                            usage_sink=usage_sink,
+                        )
+                    else:
+                        raw_out = invoke_codex_planner(
+                            project_root=project_root,
+                            inline_prompt=attempt_prompt,
+                            schema_path=schema_path,
+                            model=planner_model,
+                            executable=executable,
+                            timeout_seconds=timeout_seconds,
+                            run_fn=run_fn,
+                            should_stop=should_stop,
+                            progress=progress,
+                            usage_sink=usage_sink,
+                        )
+
+                    payload = extract_json_payload(raw_out)
+                    if norm_kind == "image":
+                        chunk_queue = _assemble_and_validate_image_queue(
+                            project_root=project_root,
+                            payload=payload,
+                            image_type=eff_image_type or "commercial_background",
+                            count=sub_count,
+                            allowed_aspects=chunk_aspects,
+                            existing_themes=working_existing,
+                            trends_files=[p.name for p in resolved_trends],
+                            planner=norm_planner,
+                            stamp=stamp,
+                            user_topic_idea=clean_idea,
+                            web_research_enabled=bool(enable_web_research),
+                            icons_per_image=eff_icons_per_image,
+                            remix_context=remix_context,
+                            source_items_for_chunk=chunk_sources if remix_context else None,
+                        )
+                    else:
+                        chunk_queue = _assemble_and_validate_video_queue(
+                            payload=payload,
+                            count=sub_count,
+                            allowed_aspects=chunk_aspects,
+                            video_model=video_model,
+                            video_scale=video_scale.lower(),
+                            default_duration=video_duration,
+                            next_video_number=current_video_num,
+                            existing_themes=working_existing,
+                            trends_files=[p.name for p in resolved_trends],
+                            planner=norm_planner,
+                            stamp=stamp,
+                            remix_context=remix_context,
+                            source_items_for_chunk=chunk_sources if remix_context else None,
+                        )
+                except PlannerCancelledError:
+                    attempt_status = "cancelled"
+                    attempt_error = "Planning cancelled by user."
+                    raise
+                except (PlannerError, PlannerValidationError, ValueError) as exc:
+                    last_error = exc
+                    repair_feedback = str(exc)
+                    attempt_status = "validation_failed" if isinstance(exc, (PlannerValidationError, ValueError)) else "failed"
+                    attempt_error = repair_feedback
+                    progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
+                finally:
+                    for u_entry in usage_sink:
+                        eff_status = u_entry.get("status") if u_entry.get("status") == "failed" else attempt_status
+                        usage_tracker.record_call(
+                            u_entry,
+                            status=str(eff_status or attempt_status),
+                            chunk_index=chunk_idx,
+                            attempt=attempt,
+                            error=attempt_error or str(u_entry.get("error") or ""),
+                        )
+
+                if chunk_queue is not None:
+                    break
+
+            if chunk_queue is None:
+                raise PlannerError(
+                    f"Queue planning failed on batch {chunk_idx}/{len(chunk_specs)} "
+                    f"after {max_attempts} attempt(s): {last_error}"
+                )
+
+            if norm_kind == "image":
+                chunk_note = str((chunk_queue.get("research") or {}).get("batch_notes") or "").strip()
+                if chunk_note:
+                    accumulated_notes.append(chunk_note)
+                new_themes = [str(a.get("theme") or "").strip() for a in chunk_queue["assets"] if a.get("theme")]
+                working_existing = [*new_themes, *working_existing]
+                if merged_queue is None:
+                    merged_queue = chunk_queue
+                else:
+                    merged_queue["assets"].extend(chunk_queue["assets"])
             else:
-                merged_queue["assets"].extend(chunk_queue["assets"])
-        else:
-            chunk_note = str(chunk_queue.get("notes") or "").strip()
-            if chunk_note:
-                accumulated_notes.append(chunk_note)
-            new_themes = [str(v.get("theme") or "").strip() for v in chunk_queue["videos"] if v.get("theme")]
-            working_existing = [*new_themes, *working_existing]
-            current_video_num += sub_count
-            if merged_queue is None:
-                merged_queue = chunk_queue
-            else:
-                merged_queue["videos"].extend(chunk_queue["videos"])
+                chunk_note = str(chunk_queue.get("notes") or "").strip()
+                if chunk_note:
+                    accumulated_notes.append(chunk_note)
+                new_themes = [str(v.get("theme") or "").strip() for v in chunk_queue["videos"] if v.get("theme")]
+                working_existing = [*new_themes, *working_existing]
+                current_video_num += sub_count
+                if merged_queue is None:
+                    merged_queue = chunk_queue
+                else:
+                    merged_queue["videos"].extend(chunk_queue["videos"])
+    except BaseException as exc:
+        if usage_tracker.records:
+            fail_status = "cancelled" if isinstance(exc, PlannerCancelledError) else "failed"
+            partial_report = usage_tracker.finalize(
+                status=fail_status,
+                error=str(exc),
+                summary_out_path=usage_summary_out,
+            )
+            try:
+                setattr(exc, "usage_report", partial_report)
+            except Exception:
+                pass
+        raise
 
     assert merged_queue is not None
-    if len(chunk_counts) > 1:
+    if len(chunk_specs) > 1:
         combined_note = " | ".join(dict.fromkeys(accumulated_notes))
         if norm_kind == "image":
             merged_queue["research"]["batch_notes"] = combined_note
@@ -2154,10 +2820,24 @@ def plan_stock_queue(
             final_out = output_path if output_path.is_absolute() else project_root / output_path
         elif norm_kind == "image":
             tag = str(IMAGE_TYPE_SPECS[eff_image_type or "commercial_background"]["tag"])
-            prefix = "manual_image" if clean_idea else "agy_image"
+            prefix = "remix_image" if remix_context else ("manual_image" if clean_idea else "agy_image")
             final_out = project_root / "queues" / "incoming" / f"{prefix}_{tag}_{stamp}.json"
         else:
-            final_out = project_root / "queues" / "video" / f"agy_video_{stamp}.json"
+            v_prefix = "remix_video" if remix_context else "agy_video"
+            final_out = project_root / "queues" / "video" / f"{v_prefix}_{stamp}.json"
+
+    usage_report = usage_tracker.finalize(
+        status="succeeded",
+        output_file=str(final_out or ""),
+        summary_out_path=usage_summary_out,
+    )
+    compact_usage = compact_queue_usage_meta(usage_report)
+    if norm_kind == "image":
+        merged_queue.setdefault("research", {})["cli_usage"] = compact_usage
+    else:
+        merged_queue["cli_usage"] = compact_usage
+
+    if write_output and final_out is not None:
         write_json_atomic(merged_queue, final_out)
 
     return PlannerRunResult(
@@ -2172,6 +2852,10 @@ def plan_stock_queue(
         existing_theme_count=len(existing_themes),
         attempts=total_attempts,
         trends_summary=trends_summary,
-        user_topic_idea=clean_idea,
+        user_topic_idea=remix_context["swap_instruction"] if remix_context else clean_idea,
         web_research_enabled=bool(enable_web_research),
+        remix_source_file=remix_context["source_file"] if remix_context else "",
+        remix_mode=norm_remix_mode,
+        remix_palette_mode=norm_palette_mode,
+        usage_report=usage_report,
     )

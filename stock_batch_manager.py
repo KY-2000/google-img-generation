@@ -391,6 +391,7 @@ class Desktop:
         style.configure("Link.TLabel", foreground="#194f70", font=("Segoe UI", 10, "underline"))
         style.configure("Card.TLabel", background="#ffffff")
         style.configure("Card.TCheckbutton", background="#ffffff")
+        style.configure("Card.TRadiobutton", background="#ffffff")
         style.configure("Hero.TLabel", font=("Segoe UI Semibold", 22))
         style.configure("Stage.TLabel", background="#ffffff", font=("Segoe UI Semibold", 15))
         style.configure("AssetTitle.TLabel", background="#ffffff", font=("Segoe UI Semibold", 11))

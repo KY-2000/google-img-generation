@@ -8,6 +8,14 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Callable
 
+from .cli_usage import (
+    _format_duration,
+    _format_int,
+    _format_rate_limits_inline,
+    build_usage_summary,
+    format_gui_usage_line,
+    format_task_usage_report,
+)
 from .contracts import VALID_STOCK_ASPECT_RATIOS
 from .manager_runtime import redactor
 from .queue_planner import (
@@ -17,6 +25,9 @@ from .queue_planner import (
     PlannerValidationError,
     default_icon_set_aspects,
     find_latest_trends_report,
+    list_remixable_queue_files,
+    load_remix_source_queue,
+    parse_remix_item_indices,
     parse_trends_keywords,
     plan_stock_queue,
     run_manual_trends_research,
@@ -26,6 +37,15 @@ from .queue_planner import (
 IDEA_PLACEHOLDER = (
     "输入你的主题想法（支持中文或英文），例如：春日极简日系抹茶与手工陶瓷杯商业背景，"
     "柔和自然光，左侧留白适合放海报文案…"
+)
+REMIX_IDEA_PLACEHOLDER = (
+    "输入要替换的新主题 / 主体物件（支持中文或英文），例如：把圣诞节全部改成情人节浪漫干花手作；"
+    "或：保留同样的美术风格和留白构图，把猫换成不同品种的居家小狗…"
+)
+
+REMIX_MODE_CHOICES: tuple[tuple[str, str], ...] = (
+    ("整批 1:1 对应改写（按原条数逐条换主体）", "batch_swap"),
+    ("选作风格母版裂变（自由填张数生成新系列）", "style_expand"),
 )
 
 IMAGE_TYPE_CHOICES: tuple[tuple[str, str], ...] = (
@@ -77,15 +97,22 @@ def execute_manual_plan(
     planner: str,
     enable_web_research: bool,
     icons_per_image: int = 4,
+    remix_from: Path | None = None,
+    remix_mode: str = "batch_swap",
+    remix_item_indices: str | list[int] | None = None,
+    remix_palette_mode: str = "adapt_tone",
     should_stop: Callable[[], bool] | None = None,
     progress: Callable[[str], None] = print,
     trends_runner=run_manual_trends_research,
     planner_runner=plan_stock_queue,
 ) -> dict[str, Any]:
-    """Run optional live Google Trends lookup + AI commercial planning without saving queue yet."""
+    """Run optional live Google Trends lookup + AI commercial planning (or style-locked JSON remix)."""
     clean_idea = user_idea.strip()
     clean_keywords = parse_trends_keywords(trends_keywords) if trends_keywords.strip() else []
-    if not clean_idea and trends_mode == "skip":
+    is_remix = remix_from is not None
+    if is_remix and not clean_idea:
+        raise ValueError("请输入主题或主体替换要求（例如：猫变成狗、圣诞节变成情人节）。")
+    if not is_remix and not clean_idea and trends_mode == "skip":
         raise ValueError("请输入主题想法，或开启 Google Trends 调研。")
 
     if should_stop is not None and should_stop():
@@ -95,7 +122,7 @@ def execute_manual_plan(
     trends_warnings: list[str] = []
     trends_note = ""
     use_latest_trends = trends_mode in {"auto", "latest"}
-    allow_no_trends = bool(clean_idea) or trends_mode == "skip"
+    allow_no_trends = is_remix or bool(clean_idea) or trends_mode == "skip"
 
     if trends_mode == "auto" and clean_keywords:
         progress(f"正在查询 Google Trends 实时词：{', '.join(clean_keywords)} ({trends_geo})…")
@@ -122,42 +149,60 @@ def execute_manual_plan(
     elif trends_mode == "skip":
         use_latest_trends = False
         allow_no_trends = True
-        trends_note = "已跳过 Google Trends（纯按手动主题想法规划）"
+        trends_note = (
+            "已跳过 Google Trends（纯按旧 JSON 美术风格与替换要求改写）"
+            if is_remix
+            else "已跳过 Google Trends（纯按手动主题想法规划）"
+        )
     else:
         latest = find_latest_trends_report(project_root, kind="image")
         if latest is not None:
             trends_paths.append(latest)
             trends_note = f"复用本地最新 Trends 报告：{latest.name}"
-        elif clean_idea:
+        elif clean_idea or is_remix:
             use_latest_trends = False
             allow_no_trends = True
-            trends_note = "本地暂无 Trends 报告，直接基于你的主题想法规划"
+            trends_note = "本地暂无 Trends 报告，直接基于你的需求规划"
 
     if should_stop is not None and should_stop():
         raise PlannerCancelledError("已取消本次调研与出词。")
 
     web_label = " + 联网补充调研" if enable_web_research else ""
-    progress(f"正在调用 {planner} 进行商业调研、历史查重与提示词生成{web_label}…")
+    if is_remix:
+        mode_zh = "整批 1:1 改写" if remix_mode == "batch_swap" else f"风格母版裂变 {count} 条"
+        progress(f"正在调用 {planner} 按旧 JSON 风格执行「{mode_zh}」与历史查重{web_label}…")
+    else:
+        progress(f"正在调用 {planner} 进行商业调研、历史查重与提示词生成{web_label}…")
     timeout_seconds = 420 if enable_web_research else 300
 
-    result: PlannerRunResult = planner_runner(
-        project_root=project_root,
-        kind="image",
-        image_type=image_type,
-        count=count,
-        trends_paths=trends_paths,
-        use_latest_trends=use_latest_trends,
-        allow_no_trends=allow_no_trends,
-        aspect_ratios=aspect_ratios or None,
-        icons_per_image=icons_per_image,
-        planner=planner,
-        user_topic_idea=clean_idea,
-        enable_web_research=enable_web_research,
-        write_output=False,
-        timeout_seconds=timeout_seconds,
-        should_stop=should_stop,
-        progress=progress,
-    )
+    planner_kwargs: dict[str, Any] = {
+        "project_root": project_root,
+        "kind": "image",
+        "image_type": image_type,
+        "count": None if (is_remix and remix_mode == "batch_swap") else count,
+        "trends_paths": trends_paths,
+        "use_latest_trends": use_latest_trends,
+        "allow_no_trends": allow_no_trends,
+        "aspect_ratios": aspect_ratios or None,
+        "icons_per_image": icons_per_image,
+        "planner": planner,
+        "user_topic_idea": clean_idea,
+        "enable_web_research": enable_web_research,
+        "write_output": False,
+        "timeout_seconds": timeout_seconds,
+        "should_stop": should_stop,
+        "progress": progress,
+    }
+    if is_remix:
+        planner_kwargs.update(
+            remix_from=remix_from,
+            remix_mode=remix_mode,
+            remix_item_indices=remix_item_indices,
+            remix_instruction=clean_idea,
+            remix_palette_mode=remix_palette_mode,
+        )
+
+    result: PlannerRunResult = planner_runner(**planner_kwargs)
     return {
         "result": result,
         "trends_note": trends_note,
@@ -179,6 +224,13 @@ def format_research_summary(
         f"引擎：{result.planner}（尝试 {result.attempts} 次）  |  {web_tag}  |  "
         f"历史查重：{result.existing_theme_count} 条  |  风格参考：{refs}"
     )
+    if result.remix_source_file:
+        mode_zh = "整批 1:1 对应改写" if result.remix_mode == "batch_swap" else "风格母版裂变"
+        pal_zh = "严格锁死原配色" if result.remix_palette_mode == "lock_exact" else "按新主题微调色相（保留原质感）"
+        lines.append(f"旧 JSON 风格锁定：{result.remix_source_file}  |  模式：{mode_zh}  |  配色：{pal_zh}")
+    usage_text = format_gui_usage_line(result.usage_report)
+    if usage_text:
+        lines.append(usage_text)
     if trends_note:
         lines.append(f"Trends：{trends_note}")
 
@@ -218,6 +270,18 @@ def format_research_summary(
 def format_asset_research(asset: dict[str, Any]) -> str:
     """Format one asset's structured AI research notes for the preview pane."""
     research = asset.get("research") if isinstance(asset.get("research"), dict) else {}
+    lines: list[str] = []
+    remixed = research.get("remixed_from")
+    if isinstance(remixed, dict) and remixed.get("source_file"):
+        src_file = str(remixed.get("source_file"))
+        if remixed.get("source_theme"):
+            src_id = f" {remixed['source_asset_id']}" if remixed.get("source_asset_id") else ""
+            src_idx = f"#{remixed['source_index']}" if remixed.get("source_index") else ""
+            lines.append(f"风格改写自：{src_file} ({src_idx}{src_id} · {remixed['source_theme']})")
+        else:
+            indices = remixed.get("source_indices") or []
+            idx_str = f" · 参考条目 #{','.join(str(i) for i in indices)}" if indices else ""
+            lines.append(f"风格母版来源：{src_file}{idx_str}")
     pairs = (
         ("买家画像", research.get("buyer_persona")),
         ("使用场景", research.get("buyer_use_case")),
@@ -225,7 +289,7 @@ def format_asset_research(asset: dict[str, Any]) -> str:
         ("差异化卖点", research.get("differentiation_reason")),
         ("美术与留白", " | ".join(filter(None, (research.get("art_direction"), research.get("copy_space"))))),
     )
-    lines = [f"{label}：{str(value).strip()}" for label, value in pairs if str(value or "").strip()]
+    lines.extend(f"{label}：{str(value).strip()}" for label, value in pairs if str(value or "").strip())
     icons = research.get("icons")
     if isinstance(icons, list) and icons:
         grid = f" · {research['icon_grid']}" if research.get("icon_grid") else ""
@@ -270,10 +334,26 @@ class PlannerTab:
         self.dirty_since_save = False
         self._loading_editor = False
         self._placeholder_active = True
+        self.usage_window = None
+        self._usage_refresh_cb = None
 
         self.image_type_map = dict(IMAGE_TYPE_CHOICES)
+        self.image_type_reverse_map = {code: label for label, code in IMAGE_TYPE_CHOICES}
         self.aspect_map = dict(ASPECT_CHOICES)
+        self.aspect_map["沿用原 JSON 画幅"] = ""
         self.trends_mode_map = dict(TRENDS_MODE_CHOICES)
+        self.remix_mode_map = dict(REMIX_MODE_CHOICES)
+
+        self.planning_mode_var = tk.StringVar(value="fresh")
+        self.remix_file_choices: dict[str, Path] = {}
+        self.remix_file_label = tk.StringVar(value="")
+        self.remix_source_path: Path | None = None
+        self.remix_source_info: dict[str, Any] | None = None
+        self.remix_mode_label = tk.StringVar(value=REMIX_MODE_CHOICES[0][0])
+        self.remix_items_var = tk.StringVar(value="全部条目")
+        self.lock_palette_var = tk.BooleanVar(value=False)
+        self.remix_summary_var = tk.StringVar(value="请选择一份已有队列 JSON 作为美术风格来源")
+        self.idea_header_var = tk.StringVar(value="主题想法（支持中文或英文，留空则按 Google Trends 自动选题）")
 
         self.image_type_label = tk.StringVar(value=IMAGE_TYPE_CHOICES[0][0])
         self.icons_per_image_var = tk.StringVar(value="4")
@@ -310,11 +390,87 @@ class PlannerTab:
         card = ttk.Frame(self.frame, style="Card.TFrame", padding=(14, 10))
         card.pack(fill="x", pady=(0, 8))
 
-        header = ttk.Frame(card, style="Card.TFrame")
-        header.pack(fill="x", pady=(0, 4))
-        ttk.Label(header, text="主题想法（支持中文或英文，留空则按 Google Trends 自动选题）", style="AssetTitle.TLabel").pack(side="left")
-        self.style_refs_button = ttk.Button(header, text="打开风格参考目录", command=self._open_style_refs)
+        mode_row = ttk.Frame(card, style="Card.TFrame")
+        mode_row.pack(fill="x", pady=(0, 6))
+        ttk.Label(mode_row, text="出词模式", style="AssetTitle.TLabel").pack(side="left", padx=(0, 10))
+        self.fresh_radio = ttk.Radiobutton(
+            mode_row,
+            text="新主题调研出词",
+            value="fresh",
+            variable=self.planning_mode_var,
+            command=self._on_mode_changed,
+            style="Card.TRadiobutton",
+        )
+        self.fresh_radio.pack(side="left", padx=(0, 12))
+        self.remix_radio = ttk.Radiobutton(
+            mode_row,
+            text="沿用旧 JSON 美术风格换主题/主体（如猫→狗、圣诞→情人节）",
+            value="remix",
+            variable=self.planning_mode_var,
+            command=self._on_mode_changed,
+            style="Card.TRadiobutton",
+        )
+        self.remix_radio.pack(side="left")
+        self.style_refs_button = ttk.Button(mode_row, text="打开风格参考目录", command=self._open_style_refs)
         self.style_refs_button.pack(side="right")
+        self.cli_usage_button = ttk.Button(mode_row, text="CLI 用量监控", command=self.open_cli_usage_dialog)
+        self.cli_usage_button.pack(side="right", padx=(0, 6))
+
+        self.remix_panel = ttk.Frame(card, style="Card.TFrame")
+        remix_r1 = ttk.Frame(self.remix_panel, style="Card.TFrame")
+        remix_r1.pack(fill="x", pady=(0, 4))
+        ttk.Label(remix_r1, text="旧队列 JSON", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.remix_file_picker = ttk.Combobox(
+            remix_r1, textvariable=self.remix_file_label, width=48, state="readonly"
+        )
+        self.remix_file_picker.pack(side="left", fill="x", expand=True, padx=(0, 6))
+        self.remix_file_picker.bind("<<ComboboxSelected>>", self._on_remix_file_selected)
+        self.remix_browse_btn = ttk.Button(remix_r1, text="浏览…", command=self._browse_remix_file)
+        self.remix_browse_btn.pack(side="left", padx=(0, 4))
+        self.remix_refresh_btn = ttk.Button(remix_r1, text="刷新", command=self._refresh_remix_files)
+        self.remix_refresh_btn.pack(side="left")
+
+        remix_r2 = ttk.Frame(self.remix_panel, style="Card.TFrame")
+        remix_r2.pack(fill="x", pady=(0, 4))
+        ttk.Label(remix_r2, text="改写方式", style="Card.TLabel").pack(side="left", padx=(0, 6))
+        self.remix_mode_picker = ttk.Combobox(
+            remix_r2,
+            textvariable=self.remix_mode_label,
+            values=tuple(k for k, _ in REMIX_MODE_CHOICES),
+            width=33,
+            state="readonly",
+        )
+        self.remix_mode_picker.pack(side="left", padx=(0, 10))
+        self.remix_mode_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_aspect_controls())
+
+        ttk.Label(remix_r2, text="参考条目", style="Card.TLabel").pack(side="left", padx=(0, 5))
+        self.remix_items_picker = ttk.Combobox(
+            remix_r2, textvariable=self.remix_items_var, values=("全部条目",), width=26
+        )
+        self.remix_items_picker.pack(side="left", padx=(0, 10))
+        self.remix_items_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_aspect_controls())
+        self.remix_items_picker.bind("<KeyRelease>", lambda _e: self._sync_aspect_controls())
+
+        self.lock_palette_check = ttk.Checkbutton(
+            remix_r2,
+            text="严格锁死原配色",
+            variable=self.lock_palette_var,
+            command=self._sync_aspect_controls,
+            style="Card.TCheckbutton",
+        )
+        self.lock_palette_check.pack(side="left")
+
+        ttk.Label(
+            self.remix_panel,
+            textvariable=self.remix_summary_var,
+            style="Card.TLabel",
+            foreground="#2b5572",
+            wraplength=920,
+        ).pack(anchor="w", pady=(0, 6))
+
+        self.idea_header_row = ttk.Frame(card, style="Card.TFrame")
+        self.idea_header_row.pack(fill="x", pady=(0, 4))
+        ttk.Label(self.idea_header_row, textvariable=self.idea_header_var, style="AssetTitle.TLabel").pack(side="left")
 
         idea_box = ttk.Frame(card, style="Card.TFrame")
         idea_box.pack(fill="x", pady=(0, 6))
@@ -416,7 +572,7 @@ class PlannerTab:
         box = ttk.Frame(card, style="Card.TFrame")
         box.pack(fill="x")
         self.research_text = tk.Text(
-            box, height=4, wrap="word", font=("Segoe UI", 9),
+            box, height=5, wrap="word", font=("Segoe UI", 9),
             background="#f5f8fa", foreground="#1f3142", relief="flat", padx=8, pady=6, state="disabled",
         )
         scroll = ttk.Scrollbar(box, orient="vertical", command=self.research_text.yview)
@@ -553,6 +709,9 @@ class PlannerTab:
         )
         self.save_only_button.pack(side="right", padx=(0, 8))
 
+    def _current_placeholder(self) -> str:
+        return REMIX_IDEA_PLACEHOLDER if self.planning_mode_var.get() == "remix" else IDEA_PLACEHOLDER
+
     def _on_idea_focus_in(self, _event=None):
         if self._placeholder_active:
             self.idea_text.delete("1.0", "end")
@@ -562,9 +721,131 @@ class PlannerTab:
     def _on_idea_focus_out(self, _event=None):
         if not self.idea_text.get("1.0", "end").strip():
             self.idea_text.delete("1.0", "end")
-            self.idea_text.insert("1.0", IDEA_PLACEHOLDER)
+            self.idea_text.insert("1.0", self._current_placeholder())
             self.idea_text.configure(foreground="#6b7a89")
             self._placeholder_active = True
+
+    def _on_mode_changed(self):
+        is_remix = self.planning_mode_var.get() == "remix"
+        if is_remix:
+            if not self.remix_panel.winfo_ismapped():
+                self.remix_panel.pack(fill="x", before=self.idea_header_row)
+            self.idea_header_var.set(
+                "主题 / 主体替换要求（支持中文或英文，例如：猫变成狗；圣诞节变成情人节；咖啡馆改法式花店）"
+            )
+            self.generate_button.configure(text="按旧风格生成新提示词")
+            if self.trends_mode_label.get() == TRENDS_MODE_CHOICES[0][0] and not self.trends_keywords_var.get().strip():
+                self.trends_mode_label.set(TRENDS_MODE_CHOICES[2][0])
+            if not self.remix_file_choices:
+                self._refresh_remix_files()
+            elif self.remix_source_path is None and self.remix_file_label.get() in self.remix_file_choices:
+                self._load_remix_file(self.remix_file_choices[self.remix_file_label.get()])
+        else:
+            if self.remix_panel.winfo_ismapped():
+                self.remix_panel.pack_forget()
+            self.idea_header_var.set("主题想法（支持中文或英文，留空则按 Google Trends 自动选题）")
+            self.generate_button.configure(text="开始调研并生成提示词")
+            if self.trends_mode_label.get() == TRENDS_MODE_CHOICES[2][0]:
+                self.trends_mode_label.set(TRENDS_MODE_CHOICES[0][0])
+        if self._placeholder_active:
+            prev_state = str(self.idea_text.cget("state"))
+            if prev_state == "disabled":
+                self.idea_text.configure(state="normal")
+            self.idea_text.delete("1.0", "end")
+            self.idea_text.insert("1.0", self._current_placeholder())
+            self.idea_text.configure(foreground="#6b7a89")
+            if prev_state == "disabled":
+                self.idea_text.configure(state="disabled")
+        self._sync_aspect_controls()
+
+    def _refresh_remix_files(self):
+        files = list_remixable_queue_files(self.root, kind="image")
+        mapping: dict[str, Path] = {}
+        for path in files:
+            try:
+                rel = path.relative_to(self.root / "queues").as_posix()
+            except ValueError:
+                rel = path.name
+            mapping[rel] = path
+        if self.remix_source_path is not None and self.remix_source_path.is_file():
+            if self.remix_source_path not in mapping.values():
+                mapping[self.remix_source_path.name] = self.remix_source_path
+        self.remix_file_choices = mapping
+        labels = tuple(mapping.keys())
+        self.remix_file_picker.configure(values=labels)
+        if not labels:
+            self.remix_file_label.set("")
+            self.remix_source_path = None
+            self.remix_source_info = None
+            self.remix_summary_var.set("未在 queues/incoming/ 找到旧队列 JSON，可点击「浏览…」选择文件。")
+            return
+        current = self.remix_file_label.get()
+        chosen = current if current in mapping else labels[0]
+        self.remix_file_label.set(chosen)
+        self._load_remix_file(mapping[chosen])
+
+    def _on_remix_file_selected(self, _event=None):
+        chosen = self.remix_file_label.get()
+        path = self.remix_file_choices.get(chosen)
+        if path is not None:
+            self._load_remix_file(path)
+
+    def _browse_remix_file(self):
+        from tkinter import filedialog
+
+        init_dir = self.root / "queues" / "incoming"
+        if not init_dir.is_dir():
+            init_dir = self.root
+        selected = filedialog.askopenfilename(
+            title="选择作为风格来源的旧队列 JSON",
+            initialdir=str(init_dir),
+            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
+        )
+        if not selected:
+            return
+        path = Path(selected)
+        try:
+            label = path.relative_to(self.root / "queues").as_posix()
+        except ValueError:
+            label = path.name
+        self.remix_file_choices[label] = path
+        self.remix_file_picker.configure(values=tuple(self.remix_file_choices.keys()))
+        self.remix_file_label.set(label)
+        self._load_remix_file(path)
+
+    def _load_remix_file(self, path: Path):
+        try:
+            info = load_remix_source_queue(path)
+        except Exception as exc:
+            self.remix_source_path = None
+            self.remix_source_info = None
+            self.remix_summary_var.set(f"无法读取该 JSON：{exc}")
+            self.remix_items_picker.configure(values=("全部条目",))
+            self.remix_items_var.set("全部条目")
+            return
+        if info["kind"] != "image":
+            self.remix_source_path = None
+            self.remix_source_info = None
+            self.remix_summary_var.set("该文件是视频队列 JSON；Tab 1 仅用于图片队列改写（视频请使用 CLI --kind video --remix-from）。")
+            return
+        self.remix_source_path = path
+        self.remix_source_info = info
+        self.remix_summary_var.set(f"已加载：{info['style_summary']}")
+        item_choices = ["全部条目"]
+        for item in info["items"]:
+            aid = f"{item['asset_id']} · " if item.get("asset_id") else ""
+            theme = item["theme"] if len(item["theme"]) <= 38 else item["theme"][:35].rstrip() + "…"
+            item_choices.append(f"#{item['index']} · {aid}{theme}")
+        self.remix_items_picker.configure(values=tuple(item_choices))
+        self.remix_items_var.set("全部条目")
+
+        det_type = info.get("detected_image_type") or "commercial_background"
+        if det_type in self.image_type_reverse_map:
+            self.image_type_label.set(self.image_type_reverse_map[det_type])
+        if det_type == "icon_set":
+            self.icons_per_image_var.set(str(info.get("detected_icons_per_image") or 4))
+        self.aspect_label.set("沿用原 JSON 画幅")
+        self._sync_aspect_controls()
 
     def get_user_idea(self) -> str:
         if self._placeholder_active:
@@ -579,11 +860,217 @@ class PlannerTab:
         except OSError as exc:
             self.status_var.set(f"无法打开风格参考目录：{exc}")
 
+    def _open_usage_dir(self):
+        folder = self.root / "output" / "usage"
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            os.startfile(str(folder))
+        except OSError as exc:
+            self.status_var.set(f"无法打开用量台账目录：{exc}")
+
+    def open_cli_usage_dialog(self):
+        tk, ttk = self.tk, self.ttk
+        if self.usage_window is not None and self.usage_window.winfo_exists():
+            self.usage_window.lift()
+            if callable(self._usage_refresh_cb):
+                self._usage_refresh_cb()
+            return
+
+        dialog = self.usage_window = tk.Toplevel(self.frame.winfo_toplevel())
+        dialog.title("CLI 用量监控 · agy & codex")
+        dialog.geometry("1060x620")
+        dialog.minsize(840, 480)
+        dialog.transient(self.frame.winfo_toplevel())
+        dialog.bind("<Escape>", lambda _e: dialog.destroy())
+
+        panel = ttk.Frame(dialog, padding=12)
+        panel.pack(fill="both", expand=True)
+
+        include_machine_var = tk.BooleanVar(value=True)
+        tool_filter_var = tk.StringVar(value="全部 CLI")
+        meta_var = tk.StringVar(value="正在加载用量数据…")
+        alert_var = tk.StringVar(value="")
+
+        top_bar = ttk.Frame(panel)
+        top_bar.pack(fill="x", pady=(0, 8))
+        ttk.Checkbutton(
+            top_bar,
+            text="合并扫描本机全部 agy / codex 会话日志（自动按 session_id 去重）",
+            variable=include_machine_var,
+        ).pack(side="left", padx=(0, 12))
+        ttk.Label(top_bar, text="筛选").pack(side="left", padx=(0, 4))
+        filter_box = ttk.Combobox(
+            top_bar,
+            textvariable=tool_filter_var,
+            values=("全部 CLI", "仅 agy", "仅 codex"),
+            width=10,
+            state="readonly",
+        )
+        filter_box.pack(side="left", padx=(0, 10))
+        ttk.Button(top_bar, text="打开台账目录", command=self._open_usage_dir).pack(side="right")
+        refresh_btn = ttk.Button(top_bar, text="刷新")
+        refresh_btn.pack(side="right", padx=(0, 6))
+
+        ttk.Label(panel, textvariable=meta_var, wraplength=1000).pack(anchor="w", pady=(0, 4))
+        alert_label = ttk.Label(panel, textvariable=alert_var, foreground="#a33232", wraplength=1000)
+        alert_label.pack(anchor="w", pady=(0, 6))
+
+        ttk.Label(panel, text="分周期汇总（今日 / 近 7 天 / 近 30 天 / 全部累计）", style="AssetTitle.TLabel").pack(anchor="w", pady=(0, 4))
+        sum_cols = (
+            ("period", "周期", 92, "w"),
+            ("tool", "CLI", 72, "center"),
+            ("calls", "调用(成/败)", 90, "e"),
+            ("turns", "轮次", 55, "e"),
+            ("input", "Input", 96, "e"),
+            ("cached", "Cached", 96, "e"),
+            ("output", "Output", 86, "e"),
+            ("think", "Thinking", 86, "e"),
+            ("total", "Total Tokens", 110, "e"),
+            ("dur", "耗时", 74, "e"),
+        )
+        sum_box = ttk.Frame(panel)
+        sum_box.pack(fill="x", pady=(0, 10))
+        sum_tree = ttk.Treeview(
+            sum_box, show="headings", columns=[c[0] for c in sum_cols], height=9, selectmode="none"
+        )
+        sum_scroll = ttk.Scrollbar(sum_box, orient="vertical", command=sum_tree.yview)
+        sum_tree.configure(yscrollcommand=sum_scroll.set)
+        sum_scroll.pack(side="right", fill="y")
+        sum_tree.pack(side="left", fill="x", expand=True)
+        for col_id, heading, width, anchor in sum_cols:
+            sum_tree.heading(col_id, text=heading)
+            sum_tree.column(col_id, width=width, minwidth=48, stretch=(col_id == "total"), anchor=anchor)
+
+        ttk.Label(panel, text="最近任务明细（最新 50 条）", style="AssetTitle.TLabel").pack(anchor="w", pady=(0, 4))
+        task_cols = (
+            ("time", "时间", 136, "w"),
+            ("tool", "CLI", 56, "center"),
+            ("source", "来源", 84, "center"),
+            ("task", "任务 / 类型", 220, "w"),
+            ("model", "模型", 115, "w"),
+            ("calls", "调用", 48, "e"),
+            ("total", "Total Tokens", 104, "e"),
+            ("dur", "耗时", 68, "e"),
+            ("status", "状态", 84, "center"),
+        )
+        task_box = ttk.Frame(panel)
+        task_box.pack(fill="both", expand=True)
+        task_tree = ttk.Treeview(
+            task_box, show="headings", columns=[c[0] for c in task_cols], selectmode="browse"
+        )
+        task_scroll = ttk.Scrollbar(task_box, orient="vertical", command=task_tree.yview)
+        task_tree.configure(yscrollcommand=task_scroll.set)
+        task_scroll.pack(side="right", fill="y")
+        task_tree.pack(side="left", fill="both", expand=True)
+        for col_id, heading, width, anchor in task_cols:
+            task_tree.heading(col_id, text=heading)
+            task_tree.column(col_id, width=width, minwidth=44, stretch=(col_id == "task"), anchor=anchor)
+
+        source_zh = {
+            "project_ledger": "本项目",
+            "machine_codex_sessions": "本机 Codex",
+            "machine_agy_cli_transcript": "本机 agy",
+            "machine_agy_app_transcript": "AGY App",
+        }
+
+        def _refresh():
+            if not dialog.winfo_exists():
+                return
+            scope = "all" if include_machine_var.get() else "project"
+            filt = {"仅 agy": "agy", "仅 codex": "codex"}.get(tool_filter_var.get())
+            summary = build_usage_summary(self.root, scope=scope, tool_filter=filt, recent_limit=50)
+
+            meta_parts = [
+                f"更新时间：{summary['generated_at']}",
+                f"本项目记录：{summary['project_record_count']} 条",
+            ]
+            if scope == "all":
+                meta_parts.append(
+                    f"本机补充会话：{summary['machine_record_count']} 条"
+                    f"（已去重 {summary['machine_scan'].get('deduped_sessions', 0)} 条）"
+                )
+            rl_str = _format_rate_limits_inline(summary.get("codex_rate_limits"))
+            if rl_str:
+                meta_parts.append(f"Codex 本地限额：{rl_str}")
+            meta_var.set("  |  ".join(meta_parts))
+
+            warns = summary.get("warnings") or []
+            if warns:
+                alert_label.configure(foreground="#a33232")
+                alert_var.set("  ·  ".join(warns))
+            elif (summary.get("limits") or {}).get("configured"):
+                lim = summary["limits"]
+                alert_label.configure(foreground="#21634d")
+                alert_var.set(
+                    f"阈值监控正常：agy 日/周上限 {_format_int(lim['agy']['daily_tokens'])}/{_format_int(lim['agy']['weekly_tokens'])} · "
+                    f"codex 日/周上限 {_format_int(lim['codex']['daily_tokens'])}/{_format_int(lim['codex']['weekly_tokens'])}"
+                )
+            else:
+                alert_label.configure(foreground="#536879")
+                alert_var.set(
+                    "提示：可在 .env 设置 AGY_DAILY_TOKEN_LIMIT / CODEX_DAILY_TOKEN_LIMIT，或写入 work_io/cli_usage_limits.json 开启超额提醒。"
+                )
+
+            for iid in sum_tree.get_children():
+                sum_tree.delete(iid)
+            for p_label, p_key in (("今日", "today"), ("近 7 天", "last_7d"), ("近 30 天", "last_30d"), ("全部累计", "all_time")):
+                group = summary[p_key]
+                for tool_key, t_label in (("agy", "agy"), ("codex", "codex"), ("combined", "合计")):
+                    if filt and tool_key != filt:
+                        continue
+                    b = group[tool_key]
+                    sum_tree.insert(
+                        "",
+                        "end",
+                        values=(
+                            p_label,
+                            t_label,
+                            f"{b['calls']} ({b['succeeded_calls']}/{b['failed_calls']})",
+                            b["num_turns"],
+                            _format_int(b["input_tokens"]),
+                            _format_int(b["cached_tokens"]),
+                            _format_int(b["output_tokens"]),
+                            _format_int(b["thinking_tokens"]),
+                            _format_int(b["total_tokens"]),
+                            _format_duration(b["duration_seconds"]),
+                        ),
+                    )
+
+            for iid in task_tree.get_children():
+                task_tree.delete(iid)
+            for row in summary.get("recent_tasks") or []:
+                ts_short = str(row.get("timestamp") or "")[:19].replace("T", " ")
+                label = row.get("task_label") or row.get("task_type") or row.get("task_id")
+                task_tree.insert(
+                    "",
+                    "end",
+                    values=(
+                        ts_short,
+                        row["tool"],
+                        source_zh.get(row.get("source", ""), row.get("source", "")),
+                        label,
+                        row.get("model", "default"),
+                        row["calls"],
+                        _format_int(row["total_tokens"]),
+                        _format_duration(row["duration_seconds"]),
+                        row.get("status", ""),
+                    ),
+                )
+
+        self._usage_refresh_cb = _refresh
+        refresh_btn.configure(command=_refresh)
+        include_machine_var.trace_add("write", lambda *_args: _refresh())
+        filter_box.bind("<<ComboboxSelected>>", lambda _e: _refresh())
+        _refresh()
+
     def _sync_aspect_controls(self):
-        choices = tuple(k for k, _ in ASPECT_CHOICES)
+        is_remix = self.planning_mode_var.get() == "remix"
+        first_aspect = "沿用原 JSON 画幅" if is_remix else ASPECT_CHOICES[0][0]
+        choices = (first_aspect, *(k for k, _ in ASPECT_CHOICES[1:]))
         self.aspect_picker.configure(values=choices)
         if self.aspect_label.get() not in choices:
             self.aspect_label.set(choices[0])
+
         image_type = self.image_type_map.get(self.image_type_label.get(), "commercial_background")
         if image_type == "icon_set":
             if not self.icon_count_frame.winfo_ismapped():
@@ -599,11 +1086,33 @@ class PlannerTab:
                 self.icon_count_frame.pack_forget()
             rec = "/".join(IMAGE_TYPE_SPECS.get(image_type, {}).get("default_aspects", ("16:9", "9:16")))
             hint_extra = ""
+
+        remix_mode = self.remix_mode_map.get(self.remix_mode_label.get(), "batch_swap")
+        lock_batch_count = is_remix and remix_mode == "batch_swap"
+        if lock_batch_count:
+            self.count_label.configure(text="张数(1:1)")
+            if self.remix_source_info is not None:
+                try:
+                    selected_idxs = parse_remix_item_indices(
+                        self.remix_items_var.get(), self.remix_source_info["item_count"]
+                    )
+                    self.count_var.set(str(len(selected_idxs)))
+                except ValueError:
+                    pass
+        else:
+            self.count_label.configure(text="张数(可手填)")
+
         if not self.running:
             self.aspect_picker.state(["!disabled"])
             self.icon_count_picker.state(["!disabled"])
+            self.count_picker.state(["disabled"] if lock_batch_count else ["!disabled"])
             if not self.draft_queue:
-                self.status_var.set(f"当前类型默认推荐比例：{rec}{hint_extra}，画幅与张数均可自由调整")
+                if is_remix:
+                    pal_hint = "严格锁死原配色" if self.lock_palette_var.get() else "按新主题微调色相、保留原质感"
+                    mode_hint = "整批 1:1 对应改写" if lock_batch_count else "风格母版裂变（张数不设上限）"
+                    self.status_var.set(f"风格改写模式：{mode_hint} · 配色：{pal_hint}")
+                else:
+                    self.status_var.set(f"当前类型默认推荐比例：{rec}{hint_extra}，画幅与张数均可自由调整")
 
     def _set_controls_running(self, running: bool):
         self.running = running
@@ -611,6 +1120,9 @@ class PlannerTab:
         self.generate_button.state(state)
         self.stop_button.state(["!disabled"] if running else ["disabled"])
         for widget in (
+            self.fresh_radio, self.remix_radio,
+            self.remix_file_picker, self.remix_browse_btn, self.remix_refresh_btn,
+            self.remix_mode_picker, self.remix_items_picker, self.lock_palette_check,
             self.trends_kw_entry, self.geo_picker, self.type_picker, self.icon_count_picker,
             self.count_picker, self.planner_picker, self.trends_mode_picker, self.web_research_check,
         ):
@@ -803,9 +1315,33 @@ class PlannerTab:
     def start_planning(self):
         if self.running:
             return
+        is_remix = self.planning_mode_var.get() == "remix"
         user_idea = self.get_user_idea()
         trends_mode = self.trends_mode_map.get(self.trends_mode_label.get(), "auto")
-        if not user_idea and trends_mode == "skip":
+
+        remix_from: Path | None = None
+        remix_mode = "batch_swap"
+        remix_indices: list[int] | None = None
+        remix_palette_mode = "adapt_tone"
+
+        if is_remix:
+            if self.remix_source_path is None or self.remix_source_info is None:
+                self.status_var.set("请先选择一份有效的旧队列 JSON 作为美术风格来源。")
+                return
+            if not user_idea:
+                self.status_var.set("请输入主题或主体替换要求（例如：猫变成狗、圣诞节变成情人节）。")
+                return
+            remix_from = self.remix_source_path
+            remix_mode = self.remix_mode_map.get(self.remix_mode_label.get(), "batch_swap")
+            try:
+                remix_indices = parse_remix_item_indices(
+                    self.remix_items_var.get(), self.remix_source_info["item_count"]
+                )
+            except ValueError as exc:
+                self.status_var.set(f"参考条目填写有误：{exc}")
+                return
+            remix_palette_mode = "lock_exact" if self.lock_palette_var.get() else "adapt_tone"
+        elif not user_idea and trends_mode == "skip":
             self.status_var.set("请先输入主题想法，或将趋势调研切换为「自动」/「复用最新本地 Trends」。")
             return
 
@@ -820,14 +1356,17 @@ class PlannerTab:
             if icons_per_image < 2:
                 self.status_var.set("每张图标数必须为 ≥ 2 的整数（如 4、6、8、9、12、16）。")
                 return
-        raw_count = self.count_var.get().strip()
-        try:
-            count = int(raw_count)
-        except ValueError:
-            count = 0
-        if count < 1:
-            self.status_var.set("张数必须为正整数（如 4、15、30，不设上限；超过 12 条会自动分批去重生成）。")
-            return
+        if is_remix and remix_mode == "batch_swap" and remix_indices is not None:
+            count = len(remix_indices)
+        else:
+            raw_count = self.count_var.get().strip()
+            try:
+                count = int(raw_count)
+            except ValueError:
+                count = 0
+            if count < 1:
+                self.status_var.set("张数必须为正整数（如 4、15、30，不设上限；超过 12 条会自动分批去重生成）。")
+                return
         planner = self.planner_var.get() or "agy"
         trends_keywords = self.trends_keywords_var.get().strip()
         trends_geo = self.trends_geo_var.get().strip() or "US"
@@ -835,13 +1374,21 @@ class PlannerTab:
 
         self.cancel_event = threading.Event()
         self._set_controls_running(True)
-        self.status_var.set("准备启动主题调研与提示词规划…")
-        self._set_readonly_text(self.research_text, "正在调研与生成提示词，请稍候…")
+        self.status_var.set("准备启动旧风格换主题改写…" if is_remix else "准备启动主题调研与提示词规划…")
+        self._set_readonly_text(
+            self.research_text,
+            "正在提取旧 JSON 美术风格并改写新提示词，请稍候…" if is_remix else "正在调研与生成提示词，请稍候…",
+        )
         if self.on_log:
+            remix_tag = (
+                f", remix={remix_from.name}[{remix_mode}/{remix_palette_mode}]"
+                if remix_from is not None
+                else ""
+            )
             self.on_log(
                 f"Planner started ({planner}, {image_type}"
                 + (f"[{icons_per_image} icons]" if image_type == "icon_set" else "")
-                + f", count={count}"
+                + f", count={count}{remix_tag}"
                 + (", web-research" if enable_web else "")
                 + ")"
             )
@@ -863,13 +1410,17 @@ class PlannerTab:
                     planner=planner,
                     enable_web_research=enable_web,
                     icons_per_image=icons_per_image,
+                    remix_from=remix_from,
+                    remix_mode=remix_mode,
+                    remix_item_indices=remix_indices,
+                    remix_palette_mode=remix_palette_mode,
                     should_stop=self.cancel_event.is_set,
                     progress=emit_progress,
                 )
-            except PlannerCancelledError:
-                self.events.put({"cancelled": True})
+            except PlannerCancelledError as exc:
+                self.events.put({"cancelled": True, "usage_report": getattr(exc, "usage_report", None)})
             except Exception as exc:
-                self.events.put({"error": self.redact(exc)})
+                self.events.put({"error": self.redact(exc), "usage_report": getattr(exc, "usage_report", None)})
             else:
                 self.events.put({"done": outcome})
 
@@ -892,15 +1443,33 @@ class PlannerTab:
             if event.get("cancelled"):
                 self._set_controls_running(False)
                 self.status_var.set("已停止本次提示词生成。")
+                partial_usage = event.get("usage_report")
+                if partial_usage:
+                    self._set_readonly_text(
+                        self.research_text,
+                        "已停止本次提示词生成。\n" + format_gui_usage_line(partial_usage),
+                    )
                 if self.on_log:
                     self.on_log("Prompt planning cancelled by user.")
+                    if partial_usage:
+                        self.on_log(format_task_usage_report(partial_usage, compact=True))
+                if callable(self._usage_refresh_cb) and self.usage_window is not None and self.usage_window.winfo_exists():
+                    self._usage_refresh_cb()
             elif "error" in event:
                 self._set_controls_running(False)
                 msg = str(event["error"])
                 self.status_var.set(f"规划失败：{msg}")
-                self._set_readonly_text(self.research_text, f"规划失败：\n{msg}")
+                partial_usage = event.get("usage_report")
+                err_body = f"规划失败：\n{msg}"
+                if partial_usage:
+                    err_body += "\n\n" + format_gui_usage_line(partial_usage)
+                self._set_readonly_text(self.research_text, err_body)
                 if self.on_log:
                     self.on_log(f"Prompt planning failed: {msg}")
+                    if partial_usage:
+                        self.on_log(format_task_usage_report(partial_usage, compact=True))
+                if callable(self._usage_refresh_cb) and self.usage_window is not None and self.usage_window.winfo_exists():
+                    self._usage_refresh_cb()
             elif "done" in event:
                 self._set_controls_running(False)
                 outcome = event["done"]
@@ -917,6 +1486,10 @@ class PlannerTab:
                     self.status_var.set(f"已生成 {n_items} 条候选提示词，可逐条检查/修改后保存并进入生图。")
                     if self.on_log:
                         self.on_log(f"Planner generated {n_items} draft image prompt(s) via {result.planner}.")
+                        if result.usage_report:
+                            self.on_log(format_task_usage_report(result.usage_report, compact=True))
+                if callable(self._usage_refresh_cb) and self.usage_window is not None and self.usage_window.winfo_exists():
+                    self._usage_refresh_cb()
         if self.frame.winfo_exists():
             self.frame.after(100, self._poll)
 

@@ -10,12 +10,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from stock_pipeline.cli_usage import format_task_usage_report
 from stock_pipeline.gflow_video import DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_SCALE
 from stock_pipeline.queue_planner import (
     VALID_BRIEF_MODES,
     VALID_IMAGE_TYPES,
     VALID_KINDS,
     VALID_PLANNERS,
+    VALID_REMIX_MODES,
     parse_trends_keywords,
     plan_stock_queue,
     run_manual_trends_research,
@@ -39,8 +41,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--image-type",
         choices=VALID_IMAGE_TYPES,
-        default="commercial_background",
-        help=f"For --kind image: {', '.join(VALID_IMAGE_TYPES)} (default: commercial_background).",
+        default=None,
+        help=f"For --kind image: {', '.join(VALID_IMAGE_TYPES)} (default: commercial_background, or auto-detected from --remix-from).",
     )
     parser.add_argument(
         "--count",
@@ -74,8 +76,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--icons-per-image",
         type=int,
-        default=4,
-        help="For --image-type icon_set: number of icons per image (e.g. 4, 6, 8, 9, 12, 16; default: 4).",
+        default=None,
+        help="For --image-type icon_set: number of icons per image (e.g. 4, 6, 8, 9, 12, 16; default: 4 or auto-detected from --remix-from).",
     )
     parser.add_argument(
         "--video-model",
@@ -148,6 +150,33 @@ def parse_args(argv=None):
         help="Optional extra art-direction or niche guidance for this batch.",
     )
     parser.add_argument(
+        "--remix-from",
+        type=Path,
+        default=None,
+        help="Existing queue JSON path to lock art style from and generate a new queue with swapped theme/object(s).",
+    )
+    parser.add_argument(
+        "--remix-mode",
+        choices=VALID_REMIX_MODES,
+        default="batch_swap",
+        help="With --remix-from: `batch_swap` (1:1 rewrite per selected item) or `style_expand` (unlimited new items in same style).",
+    )
+    parser.add_argument(
+        "--remix-items",
+        default=None,
+        help="Optional 1-based item selector from --remix-from (e.g. 'all', '1', '1,3', '1-4'; default: all).",
+    )
+    parser.add_argument(
+        "--remix-instruction",
+        default="",
+        help="Theme/object/holiday swap instruction for --remix-from (Chinese or English; falls back to --idea).",
+    )
+    parser.add_argument(
+        "--lock-palette",
+        action="store_true",
+        help="With --remix-from: strictly lock exact source palette colors (default adapts hue to new theme while keeping tone/saturation).",
+    )
+    parser.add_argument(
         "--database",
         type=Path,
         default=None,
@@ -177,6 +206,17 @@ def parse_args(argv=None):
         help="Build and save the planning brief JSON and print prompt stats without invoking agy/codex.",
     )
     parser.add_argument(
+        "--usage-summary-out",
+        type=Path,
+        default=None,
+        help="Optional path to write this task's structured CLI usage report JSON (in addition to output/usage/cli_usage.jsonl).",
+    )
+    parser.add_argument(
+        "--no-usage-report",
+        action="store_true",
+        help="Suppress printing the post-task CLI usage report block (usage is still logged to output/usage/cli_usage.jsonl).",
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Print only the final generated queue JSON path to stdout (useful for shell/PowerShell chaining).",
@@ -200,34 +240,46 @@ def main(argv=None) -> int:
             trends_paths.insert(0, report_path)
             for warning in warnings:
                 log_fn(f"[trends] warning: {warning}")
-    result = plan_stock_queue(
-        project_root=PROJECT_ROOT,
-        kind=args.kind,
-        image_type=args.image_type,
-        count=args.count,
-        trends_paths=trends_paths,
-        allow_no_trends=args.allow_no_trends,
-        style_refs_dir=args.style_refs,
-        aspect_ratios=args.aspect_ratios,
-        icons_per_image=args.icons_per_image,
-        video_model=args.video_model,
-        video_scale=args.video_scale,
-        video_duration=args.video_duration,
-        planner=args.planner,
-        planner_model=args.planner_model,
-        brief_mode=args.brief_mode,
-        avoid_topics=args.avoid_topics,
-        include_default_avoid=not args.no_default_avoid,
-        user_topic_idea=args.idea,
-        enable_web_research=args.web_research,
-        extra_instructions=args.extra_instructions,
-        output_path=args.output,
-        database_path=args.database,
-        max_attempts=args.max_attempts,
-        timeout_seconds=args.timeout,
-        dry_run_prompt=args.dry_run_prompt,
-        progress=log_fn,
-    )
+    try:
+        result = plan_stock_queue(
+            project_root=PROJECT_ROOT,
+            kind=args.kind,
+            image_type=args.image_type,
+            count=args.count,
+            trends_paths=trends_paths,
+            allow_no_trends=args.allow_no_trends,
+            style_refs_dir=args.style_refs,
+            aspect_ratios=args.aspect_ratios,
+            icons_per_image=args.icons_per_image,
+            video_model=args.video_model,
+            video_scale=args.video_scale,
+            video_duration=args.video_duration,
+            planner=args.planner,
+            planner_model=args.planner_model,
+            brief_mode=args.brief_mode,
+            avoid_topics=args.avoid_topics,
+            include_default_avoid=not args.no_default_avoid,
+            user_topic_idea=args.idea,
+            enable_web_research=args.web_research,
+            extra_instructions=args.extra_instructions,
+            remix_from=args.remix_from,
+            remix_mode=args.remix_mode,
+            remix_item_indices=args.remix_items,
+            remix_instruction=args.remix_instruction,
+            remix_palette_mode="lock_exact" if args.lock_palette else "adapt_tone",
+            output_path=args.output,
+            usage_summary_out=args.usage_summary_out,
+            database_path=args.database,
+            max_attempts=args.max_attempts,
+            timeout_seconds=args.timeout,
+            dry_run_prompt=args.dry_run_prompt,
+            progress=log_fn,
+        )
+    except Exception as exc:
+        partial_usage = getattr(exc, "usage_report", None)
+        if partial_usage and not args.no_usage_report and not args.quiet:
+            print(format_task_usage_report(partial_usage), file=sys.stderr, flush=True)
+        raise
 
     if result.dry_run_prompt:
         if args.quiet:
@@ -249,10 +301,15 @@ def main(argv=None) -> int:
         return 0
 
     items = result.queue.get("assets") if result.kind == "image" else result.queue.get("videos")
+    remix_part = (
+        f" | Remix: {result.remix_source_file} ({result.remix_mode}/{result.remix_palette_mode})"
+        if result.remix_source_file
+        else ""
+    )
     print(f"Saved planned {result.kind} queue: {result.output_path}")
     print(
         f"Run ID: {result.queue['run_id']} | Items: {len(items or [])} | "
-        f"Planner: {result.planner} (attempts={result.attempts}) | "
+        f"Planner: {result.planner} (attempts={result.attempts}){remix_part} | "
         f"Trends: {', '.join(result.trends_files) or '(none)'} | "
         f"Deduplicated against {result.existing_theme_count} historical themes"
     )
@@ -261,6 +318,9 @@ def main(argv=None) -> int:
         aspect = item.get("aspect_ratio") or ("1:1" if result.image_type == "icon_set" else "")
         extra = f" | {item.get('duration')}s {item.get('scale')}" if result.kind == "video" else f" | {item.get('source_type')}"
         print(f"  - [{label}] ({aspect}{extra}) {item.get('theme')}")
+    if result.usage_report and not args.no_usage_report:
+        print()
+        print(format_task_usage_report(result.usage_report), flush=True)
     return 0
 
 

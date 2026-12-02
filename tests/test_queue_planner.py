@@ -1050,6 +1050,440 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             sources = discover(root, "2026-12-02T11:30:00+08:00")
             self.assertEqual(sources[0].error, "")
 
+    def test_parse_remix_item_indices_and_load_source_queues(self):
+        self.assertEqual(qp.parse_remix_item_indices("all", 4), [1, 2, 3, 4])
+        self.assertEqual(qp.parse_remix_item_indices("全部条目", 3), [1, 2, 3])
+        self.assertEqual(qp.parse_remix_item_indices("#2 · AST990024 · Christmas, winter border", 4), [2])
+        self.assertEqual(qp.parse_remix_item_indices("1, 3, 5-6", 6), [1, 3, 5, 6])
+        self.assertEqual(qp.parse_remix_item_indices([2, 4], 5), [2, 4])
+        with self.assertRaises(ValueError):
+            qp.parse_remix_item_indices("7", 5)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            bg_file = root / "xmas.json"
+            bg_file.write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_XMAS_01",
+                        "assets": [
+                            {
+                                "asset_id": "AST990024",
+                                "asset_type": "commercial_background",
+                                "domain": "Seasonal",
+                                "theme": "Nordic Christmas evergreen paper-cut border",
+                                "aspect_ratio": "9:16",
+                                "palette": "warm ivory, deep spruce, sage, muted copper",
+                                "prompt": "Vertical 9:16 Nordic paper-cut collage Christmas stationery background...",
+                                "research": {
+                                    "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                                    "copy_space": "Center-right 60% warm ivory field",
+                                },
+                            },
+                            {
+                                "asset_id": "AST990025",
+                                "asset_type": "commercial_background",
+                                "domain": "Seasonal",
+                                "theme": "Nordic Christmas pine wreath horizontal banner",
+                                "aspect_ratio": "16:9",
+                                "palette": "warm ivory, deep spruce, muted gold",
+                                "prompt": "Horizontal 16:9 Nordic paper-cut Christmas wreath banner...",
+                                "research": {
+                                    "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                                    "copy_space": "Left 58% quiet warm ivory field",
+                                },
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            loaded_bg = qp.load_remix_source_queue(bg_file)
+            self.assertEqual(loaded_bg["kind"], "image")
+            self.assertEqual(loaded_bg["detected_image_type"], "commercial_background")
+            self.assertEqual(loaded_bg["aspect_ratios"], ["9:16", "16:9"])
+            self.assertIn("Tactile Nordic cut-paper collage", loaded_bg["style_summary"])
+
+            icon_file = root / "icons8.json"
+            icon_file.write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_ICONS8",
+                        "assets": [
+                            {
+                                "asset_type": "commercial_background",
+                                "theme": "Cat Care 8-Icon Set",
+                                "aspect_ratio": "16:9",
+                                "palette": "teal, cream, rust",
+                                "prompt": "Create ONE 16:9 icon set...",
+                                "research": {
+                                    "content_style": "icon_set",
+                                    "icons": ["a", "b", "c", "d", "e", "f", "g", "h"],
+                                },
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            loaded_icons = qp.load_remix_source_queue(icon_file)
+            self.assertEqual(loaded_icons["detected_image_type"], "icon_set")
+            self.assertEqual(loaded_icons["detected_icons_per_image"], 8)
+
+            finder_file = root / "finder.json"
+            finder_file.write_text(
+                json.dumps(
+                    [
+                        {
+                            "candidate_id": "C1",
+                            "domain": "Pets",
+                            "theme": "Cat Grooming Routine",
+                            "icon_1": "Cat brush",
+                            "icon_2": "Nail clipper",
+                            "icon_3": "Shampoo bottle",
+                            "icon_4": "Towel wrap",
+                            "palette": "teal, sand",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            loaded_finder = qp.load_remix_source_queue(finder_file)
+            self.assertEqual(loaded_finder["detected_image_type"], "icon_set")
+            self.assertEqual(loaded_finder["detected_icons_per_image"], 4)
+
+    def test_style_locked_remix_batch_swap_preserves_aspects_strips_old_ids_and_discovers(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            inc = root / "queues" / "incoming"
+            inc.mkdir(parents=True)
+            src_queue = inc / "xmas_papercut.json"
+            src_queue.write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_XMAS_SOURCE",
+                        "topic_finder_version": "seasonal_background_finder_v1.0",
+                        "generated_at": "2026-10-27T09:00:00+08:00",
+                        "assets": [
+                            {
+                                "asset_id": "AST990024",
+                                "asset_type": "commercial_background",
+                                "domain": "Commercial Background",
+                                "theme": "Nordic Christmas evergreen paper-cut stationery border",
+                                "source_type": "SEASONAL_COMMERCIAL",
+                                "topic_score": 91,
+                                "topic_bucket": "APPROVED",
+                                "palette": "warm ivory, deep spruce, sage, muted copper",
+                                "status": "APPROVED",
+                                "topic_finder_version": "seasonal_background_finder_v1.0",
+                                "prompt": (
+                                    "Vertical 9:16 tactile Nordic cut-paper collage Christmas stationery background "
+                                    "with asymmetric evergreen spruce branches along the far-left edge and 60 percent "
+                                    "clean warm ivory copy space across the upper-right area, zero text."
+                                ),
+                                "negative_prompt": "Merry Christmas lettering, text, logos, 3D render",
+                                "aspect_ratio": "9:16",
+                                "resolution": "4K",
+                                "remove_background": False,
+                                "research": {
+                                    "asset_id": "SCB-001",
+                                    "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                                    "copy_space": "Upper-right 60% clean warm ivory paper field",
+                                },
+                            },
+                            {
+                                "asset_id": "AST990025",
+                                "asset_type": "commercial_background",
+                                "domain": "Commercial Background",
+                                "theme": "Nordic Christmas pine wreath horizontal hero banner",
+                                "source_type": "SEASONAL_COMMERCIAL",
+                                "topic_score": 90,
+                                "topic_bucket": "APPROVED",
+                                "palette": "warm ivory, deep spruce, muted copper, oatmeal",
+                                "status": "APPROVED",
+                                "topic_finder_version": "seasonal_background_finder_v1.0",
+                                "prompt": (
+                                    "Horizontal 16:9 tactile Nordic cut-paper collage Christmas banner with a minimal "
+                                    "pine wreath anchored on the far right and 58 percent quiet warm ivory copy space "
+                                    "on the left, soft matte handmade paper fibers, zero text."
+                                ),
+                                "negative_prompt": "Merry Christmas text, logos, watermark, photorealism",
+                                "aspect_ratio": "16:9",
+                                "resolution": "4K",
+                                "remove_background": False,
+                                "research": {
+                                    "asset_id": "SCB-002",
+                                    "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                                    "copy_space": "Left 58% quiet warm ivory paper field",
+                                },
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            seen_prompts: list[str] = []
+            attempt_num = {"n": 0}
+
+            def fake_remix_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_prompts.append(cmd[cmd.index("-p") + 1])
+                attempt_num["n"] += 1
+                # Attempt 1 intentionally violates 1:1 aspect ratio on item 1 (16:9 instead of 9:16) to test auto-repair
+                first_ratio = "16:9" if attempt_num["n"] == 1 else "9:16"
+                items = [
+                    {
+                        "domain": "Seasonal Stationery",
+                        "theme": "Nordic Valentine Pressed Rose Paper-Cut Stationery Border",
+                        "source_type": "SEASONAL_COMMERCIAL",
+                        "topic_score": 92,
+                        "palette": "warm ivory, dusty rose, muted burgundy, sage, oatmeal",
+                        "aspect_ratio": first_ratio,
+                        "prompt": (
+                            f"Vertical {first_ratio} tactile Nordic cut-paper collage Valentine stationery background "
+                            "with asymmetric layered pressed rose stems, delicate rosebuds, and linen ribbon cascading "
+                            "along the far-left edge on fibrous handmade paper, preserving 60 percent quiet warm ivory "
+                            "copy space across the upper-right area, zero text, zero logos."
+                        ),
+                        "negative_prompt": "Valentine lettering, heart balloons, text, logos, 3D render, collage",
+                        "research": {
+                            "buyer_persona": "Boutique stationery designer",
+                            "buyer_use_case": "Vertical Valentine greeting card and mobile story",
+                            "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                            "copy_space": "Upper-right 60% clean warm ivory paper field",
+                            "metadata_seed_keywords": ["valentine background", "paper cut rose", "copy space"],
+                        },
+                    },
+                    {
+                        "domain": "Seasonal Stationery",
+                        "theme": "Nordic Valentine Botanical Garland Horizontal Hero Banner",
+                        "source_type": "SEASONAL_COMMERCIAL",
+                        "topic_score": 90,
+                        "palette": "warm ivory, dusty rose, dried lavender, soft terracotta, oatmeal",
+                        "aspect_ratio": "16:9",
+                        "prompt": (
+                            "Horizontal 16:9 tactile Nordic cut-paper collage Valentine banner with a restrained "
+                            "dried-rose and eucalyptus botanical garland anchored cleanly on the far right on fibrous "
+                            "handmade paper, keeping the left 58 percent as a continuous quiet warm ivory copy field, "
+                            "zero text, zero logos."
+                        ),
+                        "negative_prompt": "Valentine text, glitter hearts, logos, watermark, photorealism",
+                        "research": {
+                            "buyer_persona": "Boutique florist and seasonal email marketer",
+                            "buyer_use_case": "Horizontal Valentine newsletter hero banner",
+                            "art_direction": "Tactile Nordic cut-paper collage on handmade cotton stock",
+                            "copy_space": "Left 58% quiet warm ivory paper field",
+                            "metadata_seed_keywords": ["valentine hero banner", "botanical paper cut", "copy space"],
+                        },
+                    },
+                ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "Christmas to Valentine paper-cut swap", "items": items})}),
+                    stderr="",
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                remix_from=src_queue,
+                remix_mode="batch_swap",
+                remix_instruction="圣诞节变成情人节",
+                remix_palette_mode="adapt_tone",
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_remix_run,
+                progress=lambda _: None,
+            )
+
+            self.assertEqual(result.attempts, 2)
+            self.assertEqual(result.remix_source_file, "xmas_papercut.json")
+            self.assertEqual(result.remix_mode, "batch_swap")
+            self.assertEqual(result.remix_palette_mode, "adapt_tone")
+            self.assertIn("STYLE-LOCKED JSON REMIX MANDATE", seen_prompts[0])
+            self.assertIn("PALETTE TONE ADAPTATION", seen_prompts[0])
+            self.assertIn("圣诞节变成情人节", seen_prompts[0])
+            assert result.output_path is not None and result.queue is not None
+            self.assertTrue(result.output_path.name.startswith("remix_image_bg_"))
+            self.assertTrue(result.queue["run_id"].startswith("TF_REMIX_BG_"))
+            self.assertEqual([a["aspect_ratio"] for a in result.queue["assets"]], ["9:16", "16:9"])
+            for asset in result.queue["assets"]:
+                self.assertNotIn("asset_id", asset)
+                self.assertNotIn("asset_id", asset["research"])
+            self.assertEqual(result.queue["assets"][0]["research"]["remixed_from"]["source_asset_id"], "AST990024")
+            self.assertEqual(result.queue["assets"][1]["research"]["remixed_from"]["source_asset_id"], "AST990025")
+
+            # Batch Manager must discover BOTH source and remixed queue cleanly with zero conflicts
+            sources = discover(root, "2026-12-02T12:20:00+08:00")
+            remix_sources = [s for s in sources if s.path.name == result.output_path.name]
+            self.assertEqual(len(remix_sources), 1)
+            self.assertEqual(remix_sources[0].error, "")
+
+            # Saving an edited remix draft preserves TF_REMIX_ and remix_image_ naming
+            resaved = qp.validate_and_save_image_queue(root, result.queue)
+            self.assertTrue(resaved.name.startswith("remix_image_bg_"))
+            resaved_doc = json.loads(resaved.read_text(encoding="utf-8"))
+            self.assertTrue(resaved_doc["run_id"].startswith("TF_REMIX_BG_"))
+
+    def test_style_locked_remix_style_expand_lock_palette_gui_helper_and_cli(self):
+        from stock_pipeline import manager_planner as mp
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            inc = root / "queues" / "incoming"
+            inc.mkdir(parents=True)
+            cat_queue = inc / "cat_gouache.json"
+            cat_queue.write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_CAT_01",
+                        "assets": [
+                            {
+                                "asset_id": "AST990501",
+                                "asset_type": "commercial_background",
+                                "domain": "Pet Care",
+                                "theme": "Cozy Reading Nook Tabby Cat Morning Sunbeam",
+                                "aspect_ratio": "16:9",
+                                "palette": "warm oatmeal, terracotta, dusty sage, soft charcoal",
+                                "prompt": (
+                                    "Horizontal 16:9 matte editorial gouache illustration of a cozy reading corner "
+                                    "on the right with a curled tabby cat beside a ceramic mug and knit throw, "
+                                    "left 58 percent quiet warm oatmeal plaster wall for copy space, zero text."
+                                ),
+                                "negative_prompt": "text, logos, faces, 3D render",
+                                "research": {
+                                    "art_direction": "Warm matte editorial gouache with soft morning window shadows",
+                                    "copy_space": "Left 58% quiet oatmeal plaster wall",
+                                },
+                            },
+                            {
+                                "asset_id": "AST990502",
+                                "asset_type": "commercial_background",
+                                "domain": "Pet Care",
+                                "theme": "Window Sill Sleeping Cat Potted Herbs",
+                                "aspect_ratio": "9:16",
+                                "palette": "cream, sage, warm wood",
+                                "prompt": "Vertical 9:16 gouache illustration of a sleeping cat by herbs...",
+                                "negative_prompt": "text, logos",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            seen_briefs: list[dict] = []
+
+            def fake_expand_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                briefs = sorted((root / "work_io" / "topic_finder" / "planner_briefs").glob("brief_image_*.json"))
+                seen_briefs.append(json.loads(briefs[-1].read_text(encoding="utf-8")))
+                items = [
+                    {
+                        "domain": "Pet Care",
+                        "theme": f"Cozy {breed} Dog Morning Corner Studio Backdrop",
+                        "source_type": "EVERGREEN_COMMERCIAL",
+                        "topic_score": 90,
+                        "palette": "warm oatmeal, terracotta, dusty sage, soft charcoal",
+                        "aspect_ratio": "16:9",
+                        "prompt": (
+                            f"Horizontal 16:9 matte editorial gouache illustration in warm morning sunlight showing a "
+                            f"relaxed {breed.lower()} dog resting on a woven rug on the far right beside a plain "
+                            f"terracotta water bowl and coiled leather leash, left 58 percent quiet warm oatmeal "
+                            f"plaster wall for copy space, zero text, zero logos."
+                        ),
+                        "negative_prompt": "text, logos, brand collar tag, people, faces, 3D render",
+                        "research": {
+                            "buyer_persona": "Pet wellness brand and local veterinary clinic",
+                            "buyer_use_case": "Pet care website hero banner",
+                            "art_direction": "Warm matte editorial gouache with soft morning window shadows",
+                            "copy_space": "Left 58% quiet oatmeal plaster wall",
+                        },
+                    }
+                    for breed in ("Golden Retriever", "Corgi", "Beagle")
+                ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "Cat to dog series", "items": items})}),
+                    stderr="",
+                )
+
+            outcome = mp.execute_manual_plan(
+                project_root=root,
+                user_idea="猫变成狗，生成3个不同犬种的居家温馨场景",
+                trends_keywords="",
+                trends_mode="skip",
+                trends_geo="US",
+                image_type="commercial_background",
+                count=3,
+                aspect_ratios="",
+                planner="agy",
+                enable_web_research=False,
+                remix_from=cat_queue,
+                remix_mode="style_expand",
+                remix_item_indices=[1],
+                remix_palette_mode="lock_exact",
+                planner_runner=lambda **kw: qp.plan_stock_queue(
+                    executable="C:/Tools/agy.exe",
+                    run_fn=fake_expand_run,
+                    **kw,
+                ),
+                progress=lambda _: None,
+            )
+            res = outcome["result"]
+            self.assertEqual(len(seen_briefs), 1)
+            self.assertEqual(seen_briefs[0]["style_remix"]["mode"], "style_expand")
+            self.assertEqual(seen_briefs[0]["style_remix"]["palette_mode"], "lock_exact")
+            self.assertEqual(len(seen_briefs[0]["style_remix"]["source_items"]), 1)
+            self.assertEqual(seen_briefs[0]["style_remix"]["source_items"][0]["source_asset_id"], "AST990501")
+            assert res.queue is not None
+            self.assertEqual(len(res.queue["assets"]), 3)
+            self.assertIn("旧 JSON 风格锁定：cat_gouache.json", mp.format_research_summary(res))
+            self.assertIn("严格锁死原配色", mp.format_research_summary(res))
+            self.assertIn("风格母版来源：cat_gouache.json", mp.format_asset_research(res.queue["assets"][0]))
+
+            # Empty swap instruction must raise a helpful error in remix mode
+            with self.assertRaisesRegex(ValueError, "替换要求"):
+                mp.execute_manual_plan(
+                    project_root=root,
+                    user_idea="",
+                    trends_keywords="",
+                    trends_mode="skip",
+                    trends_geo="US",
+                    image_type="commercial_background",
+                    count=2,
+                    aspect_ratios="",
+                    planner="agy",
+                    enable_web_research=False,
+                    remix_from=cat_queue,
+                    remix_mode="batch_swap",
+                    progress=lambda _: None,
+                )
+
+            # CLI dry-run smoke test with --remix-from + --lock-palette
+            with mock.patch.object(planner_cli, "PROJECT_ROOT", root):
+                rc = planner_cli.main(
+                    [
+                        "--kind", "image",
+                        "--remix-from", str(cat_queue),
+                        "--remix-mode", "style_expand",
+                        "--remix-items", "1",
+                        "--count", "3",
+                        "--lock-palette",
+                        "--remix-instruction", "猫变成狗",
+                        "--dry-run-prompt",
+                        "--quiet",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

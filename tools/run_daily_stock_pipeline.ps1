@@ -47,7 +47,7 @@ param(
     [ValidateSet("auto", "inline", "file")]
     [string]$BriefMode = "auto",
 
-    [ValidateSet("commercial_background", "icon_set")]
+    [ValidateSet("commercial_background", "seamless_pattern", "isolated_clipart", "editorial_illustration", "texture_material", "mockup_stage", "card_frame_border", "icon_set", "custom_freeform")]
     [string]$ImageType = "commercial_background",
 
     [int]$ImageCount = 4,
@@ -218,11 +218,34 @@ $Summary = [ordered]@{
     plan_only        = [bool]$PlanOnly
     dry_run          = [bool]$DryRun
     gflow_only       = [bool]$GflowOnly
-    log_file         = $LogFile
-    image_lane       = [ordered]@{ enabled = ($Mode -in @("both", "image")); status = "SKIPPED"; trends_path = $null; queue_path = $null; exit_code = $null; error = $null }
-    video_lane       = [ordered]@{ enabled = ($Mode -in @("both", "video")); status = "SKIPPED"; trends_path = $null; queue_path = $null; exit_code = $null; error = $null }
-    overall_exit_code = 0
+    log_file            = $LogFile
+    image_lane          = [ordered]@{ enabled = ($Mode -in @("both", "image")); status = "SKIPPED"; trends_path = $null; queue_path = $null; cli_usage = $null; exit_code = $null; error = $null }
+    video_lane          = [ordered]@{ enabled = ($Mode -in @("both", "video")); status = "SKIPPED"; trends_path = $null; queue_path = $null; cli_usage = $null; exit_code = $null; error = $null }
+    cli_usage           = $null
+    cli_usage_report_md = $null
+    overall_exit_code   = 0
 }
+
+function Read-LaneCliUsage {
+    param([string]$UsageFile, [string]$LaneLabel)
+    if (-not (Test-Path $UsageFile)) { return $null }
+    try {
+        $doc = Get-Content -Path $UsageFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        $u = $doc.task_usage
+        $models = if ($doc.models_used) { ($doc.models_used -join ",") } else { "default" }
+        Write-Log (
+            "[{0}][CLI USAGE] tool={1} status={2} model={3} calls={4} turns={5} tokens: in={6} cached={7} out={8} think={9} total={10} time={11}s" -f
+            $LaneLabel, $doc.tool, $doc.status, $models, $u.calls, $u.num_turns,
+            $u.input_tokens, $u.cached_tokens, $u.output_tokens, $u.thinking_tokens, $u.total_tokens, $u.duration_seconds
+        )
+        return $doc
+    } catch {
+        Write-Log "Failed to read CLI usage summary $UsageFile : $($_.Exception.Message)" "WARN"
+        return $null
+    }
+}
+
+$PythonExe = $null
 
 try {
     $PythonExe = Resolve-PythonExe
@@ -271,6 +294,7 @@ try {
                 }
             }
 
+            $imageUsagePath = Join-Path $RunDir "image_cli_usage.json"
             $planArgs = @(
                 "tools/plan_stock_queue.py",
                 "--kind", "image",
@@ -279,6 +303,8 @@ try {
                 "--planner", $Planner,
                 "--brief-mode", $BriefMode,
                 "--allow-no-trends",
+                "--usage-summary-out", $imageUsagePath,
+                "--no-usage-report",
                 "--quiet"
             )
             if ($PlannerModel) { $planArgs += @("--planner-model", $PlannerModel) }
@@ -286,6 +312,7 @@ try {
             if ($ExtraInstructions) { $planArgs += @("--extra-instructions", $ExtraInstructions) }
 
             $planRes = Invoke-LoggedProcess -Executable $PythonExe -Arguments $planArgs -Label "image_plan" -CaptureStdout
+            $Summary.image_lane.cli_usage = Read-LaneCliUsage -UsageFile $imageUsagePath -LaneLabel "image_plan"
             if ($planRes.ExitCode -ne 0 -or -not $planRes.Stdout) {
                 throw "Image queue planning failed (exit $($planRes.ExitCode))."
             }
@@ -363,6 +390,7 @@ try {
                 }
             }
 
+            $videoUsagePath = Join-Path $RunDir "video_cli_usage.json"
             $vPlanArgs = @(
                 "tools/plan_stock_queue.py",
                 "--kind", "video",
@@ -372,6 +400,8 @@ try {
                 "--planner", $Planner,
                 "--brief-mode", $BriefMode,
                 "--allow-no-trends",
+                "--usage-summary-out", $videoUsagePath,
+                "--no-usage-report",
                 "--quiet"
             )
             if ($PlannerModel) { $vPlanArgs += @("--planner-model", $PlannerModel) }
@@ -379,6 +409,7 @@ try {
             if ($ExtraInstructions) { $vPlanArgs += @("--extra-instructions", $ExtraInstructions) }
 
             $vPlanRes = Invoke-LoggedProcess -Executable $PythonExe -Arguments $vPlanArgs -Label "video_plan" -CaptureStdout
+            $Summary.video_lane.cli_usage = Read-LaneCliUsage -UsageFile $videoUsagePath -LaneLabel "video_plan"
             if ($vPlanRes.ExitCode -ne 0 -or -not $vPlanRes.Stdout) {
                 throw "Video queue planning failed (exit $($vPlanRes.ExitCode))."
             }
@@ -426,9 +457,67 @@ try {
     $Summary.overall_exit_code = 1
     Write-Log "FATAL: $($_.Exception.Message)" "ERROR"
 } finally {
+    $laneUsageDocs = @()
+    if ($null -ne $Summary.image_lane.cli_usage) { $laneUsageDocs += $Summary.image_lane.cli_usage }
+    if ($null -ne $Summary.video_lane.cli_usage) { $laneUsageDocs += $Summary.video_lane.cli_usage }
+    if ($laneUsageDocs.Count -gt 0) {
+        $runCalls = 0; $runTurns = 0; $runIn = 0; $runCached = 0; $runOut = 0; $runThink = 0; $runTotal = 0; $runDur = 0.0
+        foreach ($doc in $laneUsageDocs) {
+            $u = $doc.task_usage
+            $runCalls += [int]$u.calls
+            $runTurns += [int]$u.num_turns
+            $runIn += [int]$u.input_tokens
+            $runCached += [int]$u.cached_tokens
+            $runOut += [int]$u.output_tokens
+            $runThink += [int]$u.thinking_tokens
+            $runTotal += [int]$u.total_tokens
+            $runDur += [double]$u.duration_seconds
+        }
+        $latestDoc = $laneUsageDocs[-1]
+        $Summary.cli_usage = [ordered]@{
+            planner            = $Planner
+            run_calls          = $runCalls
+            run_turns          = $runTurns
+            run_input_tokens   = $runIn
+            run_cached_tokens  = $runCached
+            run_output_tokens  = $runOut
+            run_thinking_tokens = $runThink
+            run_total_tokens   = $runTotal
+            run_duration_seconds = [math]::Round($runDur, 3)
+            today_totals       = $latestDoc.today_totals
+            last_7d_totals     = $latestDoc.last_7d_totals
+            codex_rate_limits  = $latestDoc.codex_rate_limits
+            warnings           = @($latestDoc.warnings)
+            ledger_path        = $latestDoc.ledger_path
+        }
+        Write-Log "========== CLI USAGE REPORT ($Planner) =========="
+        Write-Log ("This Run : calls={0} turns={1} | in={2} (cached={3}) out={4} think={5} total={6} | time={7}s" -f $runCalls, $runTurns, $runIn, $runCached, $runOut, $runThink, $runTotal, [math]::Round($runDur, 1))
+        if ($null -ne $latestDoc.today_totals) {
+            $agyT = $latestDoc.today_totals.agy
+            $cdxT = $latestDoc.today_totals.codex
+            Write-Log ("Today    : agy={0} tok ({1} calls) | codex={2} tok ({3} calls)" -f $agyT.total_tokens, $agyT.calls, $cdxT.total_tokens, $cdxT.calls)
+        }
+        if ($null -ne $latestDoc.last_7d_totals) {
+            $agyW = $latestDoc.last_7d_totals.agy
+            $cdxW = $latestDoc.last_7d_totals.codex
+            Write-Log ("Last 7d  : agy={0} tok ({1} calls) | codex={2} tok ({3} calls)" -f $agyW.total_tokens, $agyW.calls, $cdxW.total_tokens, $cdxW.calls)
+        }
+        foreach ($w in @($latestDoc.warnings)) {
+            if ($w) { Write-Log "Alert    : $w" "WARN" }
+        }
+        Write-Log "================================================"
+    }
+    if ($PythonExe -and (Test-Path (Join-Path $RepoRoot "tools\cli_usage_report.py"))) {
+        $usageMdPath = Join-Path $RunDir "cli_usage_report.md"
+        $repRes = Invoke-LoggedProcess -Executable $PythonExe -Arguments @("tools/cli_usage_report.py", "--scope", "all", "--markdown", "--out", $usageMdPath, "--quiet") -Label "cli_usage_report" -CaptureStdout
+        if ($repRes.ExitCode -eq 0 -and (Test-Path $usageMdPath)) {
+            $Summary.cli_usage_report_md = $usageMdPath
+            Write-Log "CLI usage Markdown report saved: $usageMdPath"
+        }
+    }
     $Summary.finished_at = (Get-Date -Format "o")
     $SummaryPath = Join-Path $RunDir "summary.json"
-    $Summary | ConvertTo-Json -Depth 6 | Set-Content -Path $SummaryPath -Encoding UTF8
+    $Summary | ConvertTo-Json -Depth 8 | Set-Content -Path $SummaryPath -Encoding UTF8
     Write-Log "Summary written to: $SummaryPath"
     if (Test-Path $LockFile) {
         Remove-Item -Path $LockFile -Force -ErrorAction SilentlyContinue
