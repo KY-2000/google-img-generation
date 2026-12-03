@@ -1,0 +1,3766 @@
+{
+  "run_id": "TF_category_crawler_20261203_r045905",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-03T04:59:05+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://www.adobe.com/express/templates/presentation",
+      "https://sustainability.flysfo.com/water-filling-stations/",
+      "https://www.changiairport.com/en/help/assistance/faq.html",
+      "https://www.lawa.org/media/18170#page=10",
+      "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+      "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+      "https://scied.ucar.edu/activity/climate-discovery/planet-magnet",
+      "https://www.epa.gov/recycle/composting-home",
+      "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+      "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+      "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Backgrounds",
+        "cn": "背景",
+        "base": "方格纸、蓝图底纹与演示排版",
+        "rotation": "重访。旧批已核对蓝色网格和纸张，这次用演示用途检索验证同质化，并查看是否能将印刷网格与正文分区。",
+        "demand": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+        "sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "supply": "宽词显示 464，演示用途词显示 47，两词均有同款蓝网。有效样本以满版细格、浅纸纹或光晕为主，另见已排好图表的误匹配。折片方案的供给未知。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "饮用水补给设施及使用导视",
+        "rotation": "重访。此前有寄存开门、无障碍路径及通用符号，本轮找单一饮用水补给动作，常青且可用于公共或商业场馆。",
+        "demand": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+        "sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "supply": "水补给图标页回退为相近素材，精确供给未知。用途词无卡。饮水喷泉补查显示 71，视觉样本为喷柱、水形或装饰喷泉；实际补给动作细分供给未知。"
+      },
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "磁铁、铁屑实验与指南针读向",
+        "rotation": "重访。旧队列研究光学投影与折射，本轮验证一个不同物理过程和单点读向版式。",
+        "demand": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+        "sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "supply": "宽词显示 245，样本出现商业获客和马蹄磁铁。用途词无卡。磁场补查显示 156，样本偏向地磁、磁星与抽象光带。单个磁铁旁指南针读向细分供给未知。"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "cn": "可持续与环境",
+        "base": "家庭堆肥和覆盖厨余的操作说明",
+        "rotation": "重访。上次研究椅子固定和纸板回收，本轮看厨余如何覆盖，不使用已经排除的零售补充瓶场景。",
+        "demand": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+        "sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "supply": "宽词显示 50，补查堆肥桶显示 80，出现投料动作、组件图集与过程图。用途词未提取卡片。局部覆盖浅口袋的细分供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Backgrounds",
+        "query": "grid paper background",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=grid+paper+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:06+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 464,
+        "cards": [
+          {
+            "asset_id": "838395450",
+            "position": 1,
+            "title": "Blue print background or millimeter paper pattern with grid lines for design projects and animations. Technical looking backdrop for presentation of mechanical or acrchitecture early design.",
+            "detail_url": "https://stock.adobe.com/my/images/blue-print-background-or-millimeter-paper-pattern-with-grid-lines-for-design-projects-and-animations-technical-looking-backdrop-for-presentation-of-mechanical-or-acrchitecture-early-design/838395450",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/38/39/54/360_F_838395450_jY8gjL5nmYZ53m3SJ8k6fTznQapTch8o.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "直接相关",
+            "visual_observation": "深蓝横幅被均匀亮蓝网格覆盖，中心更亮，适合技术底纹；两个词均出现，中心淡网格方案近邻。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "329039746",
+            "position": 2,
+            "title": "Seamless texture of graph paper, grid line paper sheet, gray straight lines on white background, Illustration business office and the bathroom wall and education.",
+            "detail_url": "https://stock.adobe.com/my/images/seamless-texture-of-graph-paper-grid-line-paper-sheet-gray-straight-lines-on-white-background-illustration-business-office-and-the-bathroom-wall-and-education/329039746",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/29/03/97/360_F_329039746_hD7HbP94EzYtIihe3bpZLYQazFRKl9vJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "直接相关",
+            "visual_observation": "白底灰色等距粗细线延伸到边缘，整页均可作轻底纹，未见实体定位件。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "372636552",
+            "position": 3,
+            "title": "blue dots on white background",
+            "detail_url": "https://stock.adobe.com/my/images/blue-dots-on-white-background/372636552",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/72/63/65/360_F_372636552_3S4PpyOJtpRfclhv8I9QmQXYqFpflLbe.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "413087269",
+            "position": 4,
+            "title": "grid paper template with small squares, black lines. digital illustration",
+            "detail_url": "https://stock.adobe.com/my/images/grid-paper-template-with-small-squares-black-lines-digital-illustration/413087269",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/13/08/72/360_F_413087269_CAXHXZTurOLaRxVUoBa1XNImxMqOdZ3f.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "直接相关",
+            "visual_observation": "淡灰细密小方格覆盖整张，纹理很轻；没有独立标题区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "315296989",
+            "position": 5,
+            "title": "graph paper. seamless pattern. architect background. millimeter grid.",
+            "detail_url": "https://stock.adobe.com/my/images/graph-paper-seamless-pattern-architect-background-millimeter-grid/315296989",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/15/29/69/360_F_315296989_HgbHte4InQQqjSBZyJ9HogEnfaPU5nJD.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "直接相关",
+            "visual_observation": "浅蓝细格印在有皱褶的浅色纸上，折痕提供材料感，整面仍是连续栅格。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "81326863",
+            "position": 6,
+            "title": "Blueprint paper background",
+            "detail_url": "https://stock.adobe.com/my/images/blueprint-paper-background/81326863",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/32/68/360_F_81326863_QLoe9C4ACkSo4wHzDXh8Cch9Rw2l0Q0G.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "815101525",
+            "position": 7,
+            "title": "Torn piece of graph paper isolated on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/torn-piece-of-graph-paper-isolated-on-transparent-background/815101525",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/15/10/15/360_F_815101525_BSrmMfIwUuRGflGO6gzYpaft5kM8VP0Y.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "639613098",
+            "position": 8,
+            "title": "Transparent grid lines background, Graph paper",
+            "detail_url": "https://stock.adobe.com/my/images/transparent-grid-lines-background-graph-paper/639613098",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/39/61/30/360_F_639613098_tPfBZhJy2ONdqArf6AORsQXIxQi34Hwm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "627620013",
+            "position": 9,
+            "title": "High-resolution illustration of checker pattern for notebook and sketchbook. Sketchbook style. Checkered grid for notebook. Checkered illustration. Right angle grid for designers and illustrators.",
+            "detail_url": "https://stock.adobe.com/my/images/high-resolution-illustration-of-checker-pattern-for-notebook-and-sketchbook-sketchbook-style-checkered-grid-for-notebook-checkered-illustration-right-angle-grid-for-designers-and-illustrators/627620013",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/27/62/00/360_F_627620013_TN3reErk9NzW602WwzbaZJfkCQJv2cPj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "726750376",
+            "position": 10,
+            "title": "3d Pattern square white and black line background poster. Geometric abstract inspiration sketch minimalistic web net math science pattern texture",
+            "detail_url": "https://stock.adobe.com/my/images/3d-pattern-square-white-and-black-line-background-poster-geometric-abstract-inspiration-sketch-minimalistic-web-net-math-science-pattern-texture/726750376",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/26/75/03/360_F_726750376_0URiG5N5eQsJ9KpBTgt9ADX2TgORAFYF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "grid paper background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:06+08:00",
+            "displayed_results": 464,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "464 results for grid paper background in images"
+        ]
+      },
+      {
+        "category": "Backgrounds",
+        "query": "graph paper background for presentations",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=graph+paper+background+for+presentations&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:13+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 47,
+        "cards": [
+          {
+            "asset_id": "838395450",
+            "position": 1,
+            "title": "Blue print background or millimeter paper pattern with grid lines for design projects and animations. Technical looking backdrop for presentation of mechanical or acrchitecture early design.",
+            "detail_url": "https://stock.adobe.com/my/images/blue-print-background-or-millimeter-paper-pattern-with-grid-lines-for-design-projects-and-animations-technical-looking-backdrop-for-presentation-of-mechanical-or-acrchitecture-early-design/838395450",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/38/39/54/360_F_838395450_jY8gjL5nmYZ53m3SJ8k6fTznQapTch8o.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "547413013",
+            "position": 2,
+            "title": "Note Grid Pattern with Transparent Background",
+            "detail_url": "https://stock.adobe.com/my/images/note-grid-pattern-with-transparent-background/547413013",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/47/41/30/360_F_547413013_9Q5rg8DTRRGFWyhGM2wXvurNNrGturI0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "规则浅蓝密格铺满画布，近似实验绘图纸，叠正文前要检查字格冲突。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "982384146",
+            "position": 3,
+            "title": "Papers with business report and magnifying glass",
+            "detail_url": "https://stock.adobe.com/my/images/papers-with-business-report-and-magnifying-glass/982384146",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/82/38/41/360_F_982384146_ilAlcM87ymXi6noxrwff3OzcxaqTqYD7.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "误匹配",
+            "visual_observation": "放大镜覆盖报告和彩色柱饼折线图，中心已被占满，属于分析插图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "194454706",
+            "position": 4,
+            "title": "bar graph, pie chart and report paper isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/bar-graph-pie-chart-and-report-paper-isolated-on-white/194454706",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/94/45/47/360_F_194454706_cUZYMqvpWY9vDXXaekEBS4vtuq252GcV.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "284171061",
+            "position": 5,
+            "title": "Graph paper is used for writing work or for school education.",
+            "detail_url": "https://stock.adobe.com/my/images/graph-paper-is-used-for-writing-work-or-for-school-education/284171061",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/84/17/10/360_F_284171061_ywX7Ty6G9OEDPCw9lvzTYnMmSvrGy08n.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "几乎白色的小网格横贯画幅，低对比有助于覆盖文案，未见真实纸折片。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "203996196",
+            "position": 6,
+            "title": "3D rendering of the texture based on the layers of concrete and stone. Background with a bright and complex color scheme. Ideal for a bright, non-trivial presentation",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-the-texture-based-on-the-layers-of-concrete-and-stone-background-with-a-bright-and-complex-color-scheme-ideal-for-a-bright-non-trivial-presentation/203996196",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/03/99/61/360_F_203996196_6dEMPMuco4nVWEuP9hng416xxUmDHSnE.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "58223567",
+            "position": 7,
+            "title": "Origami continents scrapbooking.",
+            "detail_url": "https://stock.adobe.com/my/images/origami-continents-scrapbooking/58223567",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/58/22/35/360_F_58223567_rPGiHUTaTfFyGSQSW7tMQQJItQVuT6EA.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "294199808",
+            "position": 8,
+            "title": "Blueprint paper background.",
+            "detail_url": "https://stock.adobe.com/my/images/blueprint-paper-background/294199808",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/94/19/98/360_F_294199808_iVKkhLOnlSyGFnBXf15sFx9LEW6gF9en.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "中心深蓝柔光区，比斜向边缘网格更干净，具备中心文字区且与蓝图近邻。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "103910270",
+            "position": 9,
+            "title": "colorful paper craft infographics . business theme",
+            "detail_url": "https://stock.adobe.com/my/images/colorful-paper-craft-infographics-business-theme/103910270",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/03/91/02/360_F_103910270_UTBsIDgWjXOpr0aZJcLQJGIOPLS5jDn4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "504813512",
+            "position": 10,
+            "title": "Abstract background with flowing grid line. Dynamic waves",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-background-with-flowing-grid-line-dynamic-waves/504813512",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/04/81/35/360_F_504813512_c4KYveFFObFJOLInW8sWHWtFwbQWk5mK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "graph paper background for presentations",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:13+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "47 results for graph paper background for presentations in images"
+        ]
+      },
+      {
+        "category": "Icons",
+        "query": "water refill icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=water+refill+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:23+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "15248541",
+            "position": 1,
+            "title": "Recycled water",
+            "detail_url": "https://stock.adobe.com/my/images/recycled-water/15248541",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/15/24/85/360_F_15248541_Rul8GB4lqeyj44dOZONKyrGpUuBiKZKc.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "蓝色水滴被三个亮绿色箭头围绕，适合再生水符号；没有瓶口或出水设施。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "54129137",
+            "position": 2,
+            "title": "eco leaves and water illustration design",
+            "detail_url": "https://stock.adobe.com/my/images/eco-leaves-and-water-illustration-design/54129137",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/54/12/91/360_F_54129137_M4pMaf42w3r3H3hLO15cWRikQfHYJPZW.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "误匹配",
+            "visual_observation": "水滴加绿色弧线、叶芽及高光，像节水或品牌图形，没有操作信息。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "327079487",
+            "position": 3,
+            "title": "Landing page Water Resource, the concept of men carrying bottles of mineral water, can be used for landing pages, webs, UIs, banners, templates, backgrounds, web development.",
+            "detail_url": "https://stock.adobe.com/my/images/landing-page-water-resource-the-concept-of-men-carrying-bottles-of-mineral-water-can-be-used-for-landing-pages-webs-uis-banners-templates-backgrounds-web-development/327079487",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/27/07/94/360_F_327079487_FxNYEIP0VDV92EqPO1RcI2Jpf3joaktf.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "一人持封口大瓶，水龙头在右方形成地面积水；两者脱节，不能读出接水。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "283859891",
+            "position": 4,
+            "title": "Recycling sign made of water splashes on blue background",
+            "detail_url": "https://stock.adobe.com/my/images/recycling-sign-made-of-water-splashes-on-blue-background/283859891",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/83/85/98/360_F_283859891_ps7vOyZ6mvb1RRg1zSvHMs8NB04sc21I.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "322726995",
+            "position": 5,
+            "title": "水に関連したアイコンセット",
+            "detail_url": "https://stock.adobe.com/my/images/%E6%B0%B4%E3%81%AB%E9%96%A2%E9%80%A3%E3%81%97%E3%81%9F%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88/322726995",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/22/72/69/360_F_322726995_JdZn4y7jOniE88s9kAcv1wh9n1ue1QLA.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "580914259",
+            "position": 6,
+            "title": "WATER DAY / DIA DEL AGUA",
+            "detail_url": "https://stock.adobe.com/my/images/water-day-dia-del-agua/580914259",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/80/91/42/360_F_580914259_GMXRO5oXu77NVqgfOGreAvEdoDQSvK2X.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "7699260",
+            "position": 7,
+            "title": "The last drop of water in the World",
+            "detail_url": "https://stock.adobe.com/my/images/the-last-drop-of-water-in-the-world/7699260",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/07/69/92/360_F_7699260_EeSpbanXWst5hZBfgVvQg9jurrIXWaGb.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "676233477",
+            "position": 8,
+            "title": "Save water 1",
+            "detail_url": "https://stock.adobe.com/my/images/save-water-1/676233477",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/76/23/34/360_F_676233477_UX02Lgmqf6nZsorHRgo2NjqvQpBKssN3.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "62057822",
+            "position": 9,
+            "title": "europe in water drop - isolated",
+            "detail_url": "https://stock.adobe.com/my/images/europe-in-water-drop-isolated/62057822",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/62/05/78/360_F_62057822_leZkDyfjyJCJGQGnLYaqWXU8IbEpIXmt.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "41977550",
+            "position": 10,
+            "title": "Earth Water Drop(no bottom glare)",
+            "detail_url": "https://stock.adobe.com/my/images/earth-water-drop-no-bottom-glare/41977550",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/41/97/75/360_F_41977550_1BwAl7TeqJrjnaIXNSKbH0NqanowsxVj.jpg",
+            "site_match_status": "相关结果",
+            "query": "water refill icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:23+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for water refill icon. Related results are shown below."
+        ]
+      },
+      {
+        "category": "Icons",
+        "query": "water refill station signage",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=water+refill+station+signage&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:31+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Education",
+        "query": "magnet illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=magnet+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:40+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 245,
+        "cards": [
+          {
+            "asset_id": "857047008",
+            "position": 1,
+            "title": "3D illustration of a red magnet attracting user icons, symbolizing customer acquisition, marketing, and business strategy.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-a-red-magnet-attracting-user-icons-symbolizing-customer-acquisition-marketing-and-business-strategy/857047008",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/57/04/70/360_F_857047008_wByodKRogMN4D388eIokXRPBWhcLqv5I.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "误匹配",
+            "visual_observation": "红色马蹄形磁铁吸引三个用户头像，商业获客主题，无实验要素。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "334075805",
+            "position": 2,
+            "title": "pink background 3d rendering red magnet",
+            "detail_url": "https://stock.adobe.com/my/images/pink-background-3d-rendering-red-magnet/334075805",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/34/07/58/360_F_334075805_TYHgfLlklRCUgZynSvopqQF3PLugivQ2.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "部分相关",
+            "visual_observation": "粉色台面上的直立红色 U 形磁铁和金属珠，剪影易读，缺课堂可读的铁屑纹路。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "600621754",
+            "position": 3,
+            "title": "Blank Pin Badges Mockup Template. Souvenir magnet badge pin button. Round plastic pin, emblem, volunteer label. 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-pin-badges-mockup-template-souvenir-magnet-badge-pin-button-round-plastic-pin-emblem-volunteer-label-3d-rendering/600621754",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/00/62/17/360_F_600621754_FZXHkSsRWP39n7e8suQwJVlXkmvlqs0K.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "374487966",
+            "position": 4,
+            "title": "3d illustration. Cartoon businessman character hand holds a large magnet.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-cartoon-businessman-character-hand-holds-a-large-magnet/374487966",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/74/48/79/360_F_374487966_ITnBgclPldZi7FWl7qrPmaY1qiNQwKT5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "572499838",
+            "position": 5,
+            "title": "3D Isometric Flat  Conceptual Illustration of Customer Attraction",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-customer-attraction/572499838",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/72/49/98/360_F_572499838_z7x0IclR98iKmlWSqBXewThqyuBZuo04.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "731508148",
+            "position": 6,
+            "title": "Businessman holding magnet with coins. Concept of attraction coins. Financial metaphor,revealing the concept of making money. Supports PNG files with transparent backgrounds.long arms concept.",
+            "detail_url": "https://stock.adobe.com/my/images/businessman-holding-magnet-with-coins-concept-of-attraction-coins-financial-metaphor-revealing-the-concept-of-making-money-supports-png-files-with-transparent-backgrounds-long-arms-concept/731508148",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/31/50/81/360_F_731508148_MVaTyrkN46rNUNszS08Rm99aFwRKuMdb.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "254878137",
+            "position": 7,
+            "title": "Consistency leads to success, attracts achievements and progress -  this abstract idea and relation pictured as two objects, magnet attracting a ball, labelled with English words, 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/consistency-leads-to-success-attracts-achievements-and-progress-this-abstract-idea-and-relation-pictured-as-two-objects-magnet-attracting-a-ball-labelled-with-english-words-3d-illustration/254878137",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/54/87/81/360_F_254878137_NhzzxlPUMEahRtfphQvnPiKiFzrqd2Nq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "38238380",
+            "position": 8,
+            "title": "Horseshoe magnet",
+            "detail_url": "https://stock.adobe.com/my/images/horseshoe-magnet/38238380",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/38/23/83/360_F_38238380_jF5jfMHHgIsRc7Ihbre4NP2maGnST8h3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "部分相关",
+            "visual_observation": "红蓝亮面马蹄形磁铁金属极头清楚，孤立器材无指南针和局部方向。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "56708009",
+            "position": 9,
+            "title": "money magnet",
+            "detail_url": "https://stock.adobe.com/my/images/money-magnet/56708009",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/56/70/80/360_F_56708009_5uyPvhfQhDBLOHW4HtfcRQkeRsbd5LD1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "310545691",
+            "position": 10,
+            "title": "Man holds a giant magnet with which he attracts two candidates. isolated",
+            "detail_url": "https://stock.adobe.com/my/images/man-holds-a-giant-magnet-with-which-he-attracts-two-candidates-isolated/310545691",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/10/54/56/360_F_310545691_3APmCSSeOS5RgwX9H0wPrqsXGilLJuvC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnet illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:40+08:00",
+            "displayed_results": 245,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "245 results for magnet illustration in images"
+        ]
+      },
+      {
+        "category": "Education",
+        "query": "magnetic field iron filings diagram",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=magnetic+field+iron+filings+diagram&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:48+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "compost illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=compost+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T04:59:58+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 50,
+        "cards": [
+          {
+            "asset_id": "565470434",
+            "position": 1,
+            "title": "Woman throw waste in compost bin",
+            "detail_url": "https://stock.adobe.com/my/images/woman-throw-waste-in-compost-bin/565470434",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/65/47/04/360_F_565470434_hY8Ewi6TXXTvGEQ60HWUAidf2RsH0cS1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "直接相关",
+            "visual_observation": "人物将食品残余倒进有字的桶，动作容易识别；视角朝人和桶前方，看不到盖料细节。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "579893081",
+            "position": 2,
+            "title": "cute worms with smiling faces",
+            "detail_url": "https://stock.adobe.com/my/images/cute-worms-with-smiling-faces/579893081",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/79/89/30/360_F_579893081_j55Ci5s3Adfe7t4yd5P02Bw4l6MiQHtH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "部分相关",
+            "visual_observation": "白底单条粉色卡通蚯蚓，只能用于堆肥生物相关教材，与盖料步骤不相符。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "412941788",
+            "position": 3,
+            "title": "agricultural countryside landscape, set of hand-drawn illustrations",
+            "detail_url": "https://stock.adobe.com/my/images/agricultural-countryside-landscape-set-of-hand-drawn-illustrations/412941788",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/12/94/17/360_F_412941788_lX9ltfmr1LVgX2e7hPMCKk4yWC9gDAuo.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "783360038",
+            "position": 4,
+            "title": "3D Isometric Flat  Illustration of Compost Life Cycle, Sustainable Organic Rubbish and Waste Management",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-illustration-of-compost-life-cycle-sustainable-organic-rubbish-and-waste-management/783360038",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/83/36/00/360_F_783360038_kTFud81gayVBlazcR4waerSDPS2OHSqn.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "直接相关",
+            "visual_observation": "多格横排从餐食到种植的循环，阶段容易扫读；单步过小且未画覆盖动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "415409945",
+            "position": 5,
+            "title": "set of garden composters for bio recycling of natural biodegradable waste, organic garbage like food leavings. illustration. wooden compost box, plastic bin, bag full of fertile soil with worms.",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-garden-composters-for-bio-recycling-of-natural-biodegradable-waste-organic-garbage-like-food-leavings-illustration-wooden-compost-box-plastic-bin-bag-full-of-fertile-soil-with-worms/415409945",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/15/40/99/360_F_415409945_q7ZnhiKc3TgqSmK5cD2LPnFoKM6ZchOI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "直接相关",
+            "visual_observation": "木箱、绿桶、果蔬皮和袋子多为独立元素，适合作材料概览，无法交代覆盖先后。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "332714333",
+            "position": 6,
+            "title": "Illustration of a Hügelkultur in permaculture with companions. Tomatoes basil carrots radishes lettuces and flowers like marigold calendula and borage",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-a-hugelkultur-in-permaculture-with-companions-tomatoes-basil-carrots-radishes-lettuces-and-flowers-like-marigold-calendula-and-borage/332714333",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/32/71/43/360_F_332714333_G61UAnwYn2GojqhBcIvEsohJtrmXzQS6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "542435040",
+            "position": 7,
+            "title": "Soil layer infographics, earth texture horizon, subsoil land and underground, vector cross section. Geology soil layer and ground structure diagram with organic topsoil, weathered rock and bedrock",
+            "detail_url": "https://stock.adobe.com/my/images/soil-layer-infographics-earth-texture-horizon-subsoil-land-and-underground-vector-cross-section-geology-soil-layer-and-ground-structure-diagram-with-organic-topsoil-weathered-rock-and-bedrock/542435040",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/42/43/50/360_F_542435040_zV5NnnB4kWA0BrrBg146WkeNQ3XmU9Ft.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "576006294",
+            "position": 8,
+            "title": "Bitten apple icon for concept of organic waste flat vector illustration isolated.",
+            "detail_url": "https://stock.adobe.com/my/images/bitten-apple-icon-for-concept-of-organic-waste-flat-vector-illustration-isolated/576006294",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/76/00/62/360_F_576006294_Xej8xmuNMvDNv3r90NvrzCMGxIgk95WQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "565474704",
+            "position": 9,
+            "title": "Man throwing organic trash in compost bin",
+            "detail_url": "https://stock.adobe.com/my/images/man-throwing-organic-trash-in-compost-bin/565474704",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/47/47/360_F_565474704_NKwPFWH68JJWDX7X8DVEOdPaLvld16ik.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "297270529",
+            "position": 10,
+            "title": "fertilizer bag isolated icon",
+            "detail_url": "https://stock.adobe.com/my/images/fertilizer-bag-isolated-icon/297270529",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/97/27/05/360_F_297270529_qSSXMRAIIfzKhjZsr0ZVERDXQjBKbMOH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T04:59:58+08:00",
+            "displayed_results": 50,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "50 results for compost illustration in images"
+        ]
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "compost bin setup illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=compost+bin+setup+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T05:00:06+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": []
+      },
+      {
+        "category": "Icons",
+        "query": "drinking water fountain",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=drinking+water+fountain&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T05:01:22+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 71,
+        "cards": [
+          {
+            "asset_id": "176379952",
+            "position": 1,
+            "title": "Jet of water upward stream on white background 3d",
+            "detail_url": "https://stock.adobe.com/my/images/jet-of-water-upward-stream-on-white-background-3d/176379952",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/76/37/99/360_F_176379952_69lU0IqXSLK2yNT88al1oVO1Lwxmb1YX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "误匹配",
+            "visual_observation": "横版白底三束向上喷射的水柱，无器物，用于喷泉材质示意而非饮用补给。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "235358007",
+            "position": 2,
+            "title": "3d render, abstract water design element, illustration, heart shape splashing, blue liquid splash isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-abstract-water-design-element-illustration-heart-shape-splashing-blue-liquid-splash-isolated-on-white-background/235358007",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/35/35/80/360_F_235358007_IIZxlgA6RUdcbr3BeSu8KuSguTjeduum.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "误匹配",
+            "visual_observation": "两股水流围成心形，中心空白是图形形状，无饮水设备。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "9229072",
+            "position": 3,
+            "title": "Ice Cold Drink",
+            "detail_url": "https://stock.adobe.com/my/images/ice-cold-drink/9229072",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/09/22/90/360_F_9229072_fgEOU4qaOohhSbSnj3eob2L6i1ogKJjq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "422650914",
+            "position": 4,
+            "title": "3d render, blue wave, water wavy splash clip art isolated on white background. Natural splashing liquid shape",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-blue-wave-water-wavy-splash-clip-art-isolated-on-white-background-natural-splashing-liquid-shape/422650914",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/22/65/09/360_F_422650914_60KauYUc2HU1SqwD9PDOqKtiHJzO7al4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "197296258",
+            "position": 5,
+            "title": "spiral blue water splash isolated on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/spiral-blue-water-splash-isolated-on-a-white-background/197296258",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/97/29/62/360_F_197296258_cCz3TjMEthhPSVHMSs3zQ2Su4Z2ZQ5Kt.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "560400122",
+            "position": 6,
+            "title": "Logo aislado con cifra número 1 con forma de tira de película retro. Filmstrip. Rollo de tira de película de vídeo. Tira de cinta de película fotográfica",
+            "detail_url": "https://stock.adobe.com/my/images/logo-aislado-con-cifra-numero-1-con-forma-de-tira-de-pelicula-retro-filmstrip-rollo-de-tira-de-pelicula-de-video-tira-de-cinta-de-pelicula-fotografica/560400122",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/60/40/01/360_F_560400122_kgkFAfv80ybDlrgCi1MVU9DLOTjvNXWq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "575133073",
+            "position": 7,
+            "title": "Fuente realizada con pintura en spray negra. Alfabeto de letras minúsculas, tipografías stencil  sobre fondo transparente. Recurso tipográfico creativo tipo graffiti para póster, banner, flyer, etc.",
+            "detail_url": "https://stock.adobe.com/my/images/fuente-realizada-con-pintura-en-spray-negra-alfabeto-de-letras-minusculas-tipografias-stencil-sobre-fondo-transparente-recurso-tipografico-creativo-tipo-graffiti-para-poster-banner-flyer-etc/575133073",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/75/13/30/360_F_575133073_4aHCQJewScYFYtLDQZ1a7NBOClFxkuYV.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "253525018",
+            "position": 8,
+            "title": "Fountain icon or logo",
+            "detail_url": "https://stock.adobe.com/my/images/fountain-icon-or-logo/253525018",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/53/52/50/360_F_253525018_D3qW76AMtGfQiVvx89w5gn6Zjm1fY98b.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "误匹配",
+            "visual_observation": "黑色上下叠碗和对称喷弧为装饰性喷泉图标，没有瓶子或落水线。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "366513937",
+            "position": 9,
+            "title": "波としぶきの抽象的な背景",
+            "detail_url": "https://stock.adobe.com/my/images/%E6%B3%A2%E3%81%A8%E3%81%97%E3%81%B6%E3%81%8D%E3%81%AE%E6%8A%BD%E8%B1%A1%E7%9A%84%E3%81%AA%E8%83%8C%E6%99%AF/366513937",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/66/51/39/360_F_366513937_sAgt2UGHuUBXBcnTMIgub1PEROaat0Eb.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "35453098",
+            "position": 10,
+            "title": "Water icon",
+            "detail_url": "https://stock.adobe.com/my/images/water-icon/35453098",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/35/45/30/360_F_35453098_GmxQuqpWBKygsZx5AM5rgxutJUNo2GX9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "drinking water fountain",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:22+08:00",
+            "displayed_results": 71,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "71 results for drinking water fountain in images"
+        ]
+      },
+      {
+        "category": "Education",
+        "query": "magnetic field",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=magnetic+field&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T05:01:31+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 156,
+        "cards": [
+          {
+            "asset_id": "128863151",
+            "position": 1,
+            "title": "Blue glowing magnetic field fractal",
+            "detail_url": "https://stock.adobe.com/my/images/blue-glowing-magnetic-field-fractal/128863151",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/28/86/31/360_F_128863151_8l0Sv9ukUuxCUOxzzg0ENFFxLRcvMLiK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "部分相关",
+            "visual_observation": "蓝色发光对称线在中央交汇，能表达场线概念，抽象图没有器材及局部读向。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "49372340",
+            "position": 2,
+            "title": "planet Earth's magnetic field against Sun's solar wind",
+            "detail_url": "https://stock.adobe.com/my/images/planet-earth-s-magnetic-field-against-sun-s-solar-wind/49372340",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/49/37/23/360_F_49372340_krMBsbp8baDs9A8GEmMmHttNZozfcCMD.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "误匹配",
+            "visual_observation": "地球置于太阳风与磁层横幅中，适合地球物理语境，不能当桌面实验图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "256271578",
+            "position": 3,
+            "title": "Magnetar - neutron star with an extremely powerful magnetic field",
+            "detail_url": "https://stock.adobe.com/my/images/magnetar-neutron-star-with-an-extremely-powerful-magnetic-field/256271578",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/56/27/15/360_F_256271578_inCSbBgiZkmSnmBfGgo0f3ViNQZFXKe5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "误匹配",
+            "visual_observation": "星体和紫光画出磁星的极向，适用天体科普，无课堂器材。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "39146472",
+            "position": 4,
+            "title": "Earth's magnetic field",
+            "detail_url": "https://stock.adobe.com/my/images/earth-s-magnetic-field/39146472",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/39/14/64/360_F_39146472_3naGyNLfjUJM7NITLparSNU3p0heRb1K.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "误匹配",
+            "visual_observation": "地球及蓝色透明状磁层包络适合全球磁场题材，无可见铁屑和指南针。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "218945976",
+            "position": 5,
+            "title": "Sustainable high particle energy flow through a torus. Magnetic field, singularity, gravitational waves and spacetime concept",
+            "detail_url": "https://stock.adobe.com/my/images/sustainable-high-particle-energy-flow-through-a-torus-magnetic-field-singularity-gravitational-waves-and-spacetime-concept/218945976",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/18/94/59/360_F_218945976_EM4r9HyDuxR9m97u6mxIFEVELbrsIlbM.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "78254780",
+            "position": 6,
+            "title": "red magnet",
+            "detail_url": "https://stock.adobe.com/my/images/red-magnet/78254780",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/78/25/47/360_F_78254780_3VOwocgIBLgZY6ip17uZSZELeNwaqYbk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "267007477",
+            "position": 7,
+            "title": "Circular Radiance Discharge - Electromagnetic Force Fields Torus Lines - Science Physics Model Background",
+            "detail_url": "https://stock.adobe.com/my/images/circular-radiance-discharge-electromagnetic-force-fields-torus-lines-science-physics-model-background/267007477",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/67/00/74/360_F_267007477_v4QJMVB54PmBDWPHB9rsueOx7cnQDJjz.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "339977641",
+            "position": 8,
+            "title": "3d rendering wireframe neon glowing symbol of magnet on black background with reflection",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-wireframe-neon-glowing-symbol-of-magnet-on-black-background-with-reflection/339977641",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/39/97/76/360_F_339977641_jusqCCpCMAthqQcp39sLiuid67gWSxJ1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "261393592",
+            "position": 9,
+            "title": "Bright blue electromagnetic field in space isolated on black background.",
+            "detail_url": "https://stock.adobe.com/my/images/bright-blue-electromagnetic-field-in-space-isolated-on-black-background/261393592",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/61/39/35/360_F_261393592_VQNNarBZkRVie1FxRGEIJe14altMUKiq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "173668312",
+            "position": 10,
+            "title": "Magnetosphere or magnetic field around Earth. 3D rendered illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/magnetosphere-or-magnetic-field-around-earth-3d-rendered-illustration/173668312",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/73/66/83/360_F_173668312_TUQuhZOHJEmfIq1lDYzMEV8vZcsVQ8rk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "magnetic field",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:31+08:00",
+            "displayed_results": 156,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "156 results for magnetic field in images"
+        ]
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "compost bin",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=compost+bin&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-03T05:01:40+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 80,
+        "cards": [
+          {
+            "asset_id": "565470434",
+            "position": 1,
+            "title": "Woman throw waste in compost bin",
+            "detail_url": "https://stock.adobe.com/my/images/woman-throw-waste-in-compost-bin/565470434",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/65/47/04/360_F_565470434_hY8Ewi6TXXTvGEQ60HWUAidf2RsH0cS1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "783360038",
+            "position": 2,
+            "title": "3D Isometric Flat  Illustration of Compost Life Cycle, Sustainable Organic Rubbish and Waste Management",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-illustration-of-compost-life-cycle-sustainable-organic-rubbish-and-waste-management/783360038",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/83/36/00/360_F_783360038_kTFud81gayVBlazcR4waerSDPS2OHSqn.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "417080490",
+            "position": 3,
+            "title": "wooden compost box, bin with food waste illustration. garden composter for organic recycling of kitchen, natural household garbage. composted fertile soil, earth worms and biodegradable trash.",
+            "detail_url": "https://stock.adobe.com/my/images/wooden-compost-box-bin-with-food-waste-illustration-garden-composter-for-organic-recycling-of-kitchen-natural-household-garbage-composted-fertile-soil-earth-worms-and-biodegradable-trash/417080490",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/17/08/04/360_F_417080490_isVLBEje3k8Ppw6ijhw3KV6KbcSqVyu4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "直接相关",
+            "visual_observation": "木箱正面和短小内部俯视边沿明确；大量果皮从顶部落入，步骤表现是投料。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "565474704",
+            "position": 4,
+            "title": "Man throwing organic trash in compost bin",
+            "detail_url": "https://stock.adobe.com/my/images/man-throwing-organic-trash-in-compost-bin/565474704",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/47/47/360_F_565474704_NKwPFWH68JJWDX7X8DVEOdPaLvld16ik.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "直接相关",
+            "visual_observation": "人物将较大的厨余从手提桶倒入木箱，手势和落料清楚，箱中已有棕料不可见。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1001434321",
+            "position": 5,
+            "title": "Food Waste in a Black Garbage Bag: A Call for Sustainability",
+            "detail_url": "https://stock.adobe.com/my/images/food-waste-in-a-black-garbage-bag-a-call-for-sustainability/1001434321",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/01/43/43/360_F_1001434321_35q2xBORyth6WoxHipTUsKy4ODSqog2U.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "185135621",
+            "position": 6,
+            "title": "Compost Concept",
+            "detail_url": "https://stock.adobe.com/my/images/compost-concept/185135621",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/85/13/56/360_F_185135621_Q122D2nd5EY9pyCPOyRuJyZNIDcZD6oT.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "部分相关",
+            "visual_observation": "厨余和土壤组成巨大字母 C，自然材料清晰；文字占主体，不能用作盖料步骤卡。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "579893081",
+            "position": 7,
+            "title": "cute worms with smiling faces",
+            "detail_url": "https://stock.adobe.com/my/images/cute-worms-with-smiling-faces/579893081",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/79/89/30/360_F_579893081_j55Ci5s3Adfe7t4yd5P02Bw4l6MiQHtH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "613878185",
+            "position": 8,
+            "title": "Close-up of fertile loam for the background",
+            "detail_url": "https://stock.adobe.com/my/images/close-up-of-fertile-loam-for-the-background/613878185",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/13/87/81/360_F_613878185_MJl5A8x6bztuuIQ5RvV0GpYB4nfIr7fZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "121173657",
+            "position": 9,
+            "title": "Cross section of a raised bed",
+            "detail_url": "https://stock.adobe.com/my/images/cross-section-of-a-raised-bed/121173657",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/21/17/36/360_F_121173657_1Bx0L1nerOy3k9ioFC4ZEgtltFDMxDso.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "576006294",
+            "position": 10,
+            "title": "Bitten apple icon for concept of organic waste flat vector illustration isolated.",
+            "detail_url": "https://stock.adobe.com/my/images/bitten-apple-icon-for-concept-of-organic-waste-flat-vector-illustration-isolated/576006294",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/76/00/62/360_F_576006294_Xej8xmuNMvDNv3r90NvrzCMGxIgk95WQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "compost bin",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-03T05:01:40+08:00",
+            "displayed_results": 80,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "80 results for compost bin in images"
+        ]
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "grid paper background",
+          "asset_ids": [
+            "838395450",
+            "329039746",
+            "413087269",
+            "315296989"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "graph paper background for presentations",
+          "asset_ids": [
+            "547413013",
+            "982384146",
+            "284171061",
+            "294199808"
+          ],
+          "positions": [
+            2,
+            3,
+            5,
+            8
+          ]
+        },
+        {
+          "query": "water refill icon",
+          "asset_ids": [
+            "15248541",
+            "54129137",
+            "327079487"
+          ],
+          "positions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "query": "water refill station signage",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "magnet illustration",
+          "asset_ids": [
+            "857047008",
+            "334075805",
+            "38238380"
+          ],
+          "positions": [
+            1,
+            2,
+            8
+          ]
+        },
+        {
+          "query": "magnetic field iron filings diagram",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "compost illustration",
+          "asset_ids": [
+            "565470434",
+            "579893081",
+            "783360038",
+            "415409945"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "compost bin setup illustration",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "drinking water fountain",
+          "asset_ids": [
+            "176379952",
+            "235358007",
+            "253525018"
+          ],
+          "positions": [
+            1,
+            2,
+            8
+          ]
+        },
+        {
+          "query": "magnetic field",
+          "asset_ids": [
+            "128863151",
+            "49372340",
+            "256271578",
+            "39146472"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "compost bin",
+          "asset_ids": [
+            "417080490",
+            "565474704",
+            "185135621"
+          ],
+          "positions": [
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "additional_sampling": []
+    },
+    "statistics": {
+      "raw_cards": 80,
+      "unique_assets": 74,
+      "preview_attempted": 28,
+      "preview_completed": 28,
+      "preview_failed_or_unclear": 0,
+      "preview_not_attempted": 46,
+      "visual_coverage_percent": 37.8,
+      "per_category": {
+        "Backgrounds": {
+          "raw_cards": 20,
+          "unique_assets": 19,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 11,
+          "coverage_percent": 42.1
+        },
+        "Icons": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 6,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 14,
+          "coverage_percent": 30.0
+        },
+        "Education": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 7,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 13,
+          "coverage_percent": 35.0
+        },
+        "Sustainability and Environment": {
+          "raw_cards": 20,
+          "unique_assets": 15,
+          "preview_attempted": 7,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 8,
+          "coverage_percent": 46.7
+        }
+      },
+      "repeated_ids": {
+        "838395450": 2,
+        "565470434": 2,
+        "579893081": 2,
+        "783360038": 2,
+        "576006294": 2,
+        "565474704": 2
+      }
+    },
+    "history": {
+      "verified_main": "ce0e74f14a091a92df2cc35d740515fa6739a718",
+      "incoming_files": 39,
+      "incoming_assets": 365,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 65,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录的页面依次低频请求。饮水立牌、铁屑实验图、堆肥桶设置三个用途词未提取到 Adobe 卡，供给未知。饮水图标页为相关结果，精确结果数未知。JPG 样本仅支持已观察的构图，未确认透明通道、边缘接缝或原图细节。四项外部视觉仅对照真实设计任务，不计入 Adobe 样本。官方征集为资产方向，机场及教育机构材料为实际使用证据；均未提供销量、下载或市场规模。",
+    "external_visual_evidence": [
+      {
+        "reference_id": "I-EXT-01",
+        "url": "https://www.lawa.org/media/18170#page=10",
+        "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+      },
+      {
+        "reference_id": "E-EXT-01",
+        "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+        "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+      },
+      {
+        "reference_id": "E-EXT-02",
+        "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+        "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+      },
+      {
+        "reference_id": "S-EXT-01",
+        "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+        "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+      }
+    ],
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Notebook Grid Transition Into a Chart Margin",
+        "target_buyer": "技术演示设计师和课程版式编辑",
+        "design_reuse_cases": [
+          "工程提案章节页",
+          "练习表页眉"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "将栅格印在纸张低矮的单独折舌上，主平面承接图表",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "还需核实印刷笔记与演示实际使用任务，折叠纸张与历史商品展台有重叠风险",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "技术演示设计师和课程版式编辑可在工程提案章节页、练习表页眉使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "将栅格印在纸张低矮的单独折舌上，主平面承接图表",
+          "decision": "还需核实印刷笔记与演示实际使用任务，折叠纸张与历史商品展台有重叠风险"
+        }
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Dotted Calculation Island on Neutral Paper",
+        "target_buyer": "工程课程作者及产品演示编辑",
+        "design_reuse_cases": [
+          "算法笔记章节",
+          "技术周报页"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "只在一块物理纸嵌片上印等距点阵，对齐正文区",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需验证嵌片解决编排需求，参考或旧设计仍需排除平铺图层近邻",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "工程课程作者及产品演示编辑可在算法笔记章节、技术周报页使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "只在一块物理纸嵌片上印等距点阵，对齐正文区",
+          "decision": "需验证嵌片解决编排需求，参考或旧设计仍需排除平铺图层近邻"
+        }
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Foldout Grid With Equation Strip",
+        "target_buyer": "教案设计与印刷产品编辑",
+        "design_reuse_cases": [
+          "公式讲解页",
+          "工程练习宣传卡"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "利用外翻纸折页为图形和等式提供不同的书写面",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查特定双用途版式实例，避免与旧书页和纸折台共用视觉",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "教案设计与印刷产品编辑可在公式讲解页、工程练习宣传卡使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "利用外翻纸折页为图形和等式提供不同的书写面",
+          "decision": "需查特定双用途版式实例，避免与旧书页和纸折台共用视觉"
+        }
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Graph Paper With Registration Corner",
+        "target_buyer": "平面制作和工程出版社",
+        "design_reuse_cases": [
+          "印刷打样封面",
+          "技术章节页"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "用实体定位块将格线与纸缘连起来",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 7,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "旧 Embossed Blind Deboss Cotton Paper with Offset Registration Wells 已用纸面定位，需验证另一种操作目的",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "平面制作和工程出版社可在印刷打样封面、技术章节页使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "用实体定位块将格线与纸缘连起来",
+          "decision": "旧 Embossed Blind Deboss Cotton Paper with Offset Registration Wells 已用纸面定位，需验证另一种操作目的"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W47_r02.json"
+        ]
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Blueprint With a Lightened Center",
+        "target_buyer": "工程公司演示编辑和技术博客作者",
+        "design_reuse_cases": [
+          "提案页眉",
+          "技术文章封面"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "现成均匀方格中间减淡",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 838395450 两个查询都出现，蓝色网格及中心减淡已有近邻",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "工程公司演示编辑和技术博客作者可在提案页眉、技术文章封面使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "现成均匀方格中间减淡",
+          "decision": "Adobe 838395450 两个查询都出现，蓝色网格及中心减淡已有近邻"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/blue-print-background-or-millimeter-paper-pattern-with-grid-lines-for-design-projects-and-animations-technical-looking-backdrop-for-presentation-of-mechanical-or-acrchitecture-early-design/838395450"
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Dense Gray Millimeter Paper",
+        "target_buyer": "文具电商设计与物理教师",
+        "design_reuse_cases": [
+          "笔记本样式预告",
+          "绘图练习背景"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "替换粗细线间隔并转灰",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 329039746 的白底灰网格近似，换线重不足且未证实平铺",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "文具电商设计与物理教师可在笔记本样式预告、绘图练习背景使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "替换粗细线间隔并转灰",
+          "decision": "Adobe 329039746 的白底灰网格近似，换线重不足且未证实平铺"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/seamless-texture-of-graph-paper-grid-line-paper-sheet-gray-straight-lines-on-white-background-illustration-business-office-and-the-bathroom-wall-and-education/329039746"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Transparent Grid Overlay for a Dashboard",
+        "target_buyer": "仪表板 UI 作者与视频模板编辑",
+        "design_reuse_cases": [
+          "屏幕叠加图层",
+          "动画注释层"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "独立输出格线供可变底色叠加",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 639613098 标题已有透明网格，设计任务要求真透明",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "仪表板 UI 作者与视频模板编辑可在屏幕叠加图层、动画注释层使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "独立输出格线供可变底色叠加",
+          "decision": "Adobe 639613098 标题已有透明网格，设计任务要求真透明"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/transparent-grid-lines-background-graph-paper/639613098"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Backgrounds",
+        "base_topic": "方格纸、蓝图底纹与演示排版",
+        "theme": "Washi Grid Horizon",
+        "target_buyer": "行政简报编辑和文化机构设计师",
+        "design_reuse_cases": [
+          "商务简报封面",
+          "研讨会引图"
+        ],
+        "reference_asset_ids": [
+          "838395450",
+          "329039746",
+          "315296989",
+          "294199808"
+        ],
+        "observed_useful_features": "淡网格能衬托文案，纸皱可提示实体介质，斜边网格允许中心排版。",
+        "observed_similarity_risk": "满幅等距细网格或中央光晕已出现，改颜色或改间距容易重复。",
+        "distinctiveness": "在叠纸地平线加网纹",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "近似历史 Layered Handmade Washi Paper Horizon and Mist Wash Slide Background，叠加纹理没有独立用途",
+        "demand_context_sources": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://www.adobe.com/express/templates/presentation"
+        ],
+        "external_visual_references": [],
+        "score_reasoning": {
+          "task": "行政简报编辑和文化机构设计师可在商务简报封面、研讨会引图使用。",
+          "evidence": "Artist Hub 将实用背景与纹理列为设计组件方向，Adobe Express 的演示模板支持提案、课堂和商业展示等版式场景。具体方格结构的需求仍缺买家实例。",
+          "difference": "在叠纸地平线加网纹",
+          "decision": "近似历史 Layered Handmade Washi Paper Horizon and Mist Wash Slide Background，叠加纹理没有独立用途"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r143358.json"
+        ]
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Bottle Mouth Aligned Below a Water Refill Nozzle",
+        "target_buyer": "场馆导视设计与访客服务内容团队",
+        "design_reuse_cases": [
+          "饮水补给立牌",
+          "游客设施指南"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "用瓶口、短水柱和出水嘴的同轴留缝画出正在接水，另留场馆规则区",
+        "topic_score": 90,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "历史 Daypack Crossing an Open Locker Door 依赖柜口遮挡，SC-009 是商店商品补充台；本案为无柜门的瓶口与饮用水喷嘴对位",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "场馆导视设计与访客服务内容团队可在饮水补给立牌、游客设施指南使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "用瓶口、短水柱和出水嘴的同轴留缝画出正在接水，另留场馆规则区",
+          "decision": "历史 Daypack Crossing an Open Locker Door 依赖柜口遮挡，SC-009 是商店商品补充台；本案为无柜门的瓶口与饮用水喷嘴对位"
+        },
+        "known_similarity_registry": {
+          "id": "SC-009",
+          "url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Refill Bottle Under a Sensor Window",
+        "target_buyer": "机场设施通信编辑和校区导视团队",
+        "design_reuse_cases": [
+          "触发传感器教学",
+          "饮水机帮助牌"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "让传感器窗口与瓶肩高度关系明确",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "设备细节因型号而异，和 C09 同买家任务且换触发机制不一定可理解",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "机场设施通信编辑和校区导视团队可在触发传感器教学、饮水机帮助牌使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "让传感器窗口与瓶肩高度关系明确",
+          "decision": "设备细节因型号而异，和 C09 同买家任务且换触发机制不一定可理解"
+        }
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Bottle Filling Height Gauge",
+        "target_buyer": "物业服务与体育中心视觉员",
+        "design_reuse_cases": [
+          "水站操作牌",
+          "体育馆访客准备页"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "用无数值参考外框表现容器在饮水区的位置",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需确认真实设备限制以及独立于 C09 的信息需求",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "物业服务与体育中心视觉员可在水站操作牌、体育馆访客准备页使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "用无数值参考外框表现容器在饮水区的位置",
+          "decision": "需确认真实设备限制以及独立于 C09 的信息需求"
+        }
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Refill Point at the End of a Venue Corridor",
+        "target_buyer": "场馆地图组与公共设施运营",
+        "design_reuse_cases": [
+          "到达页眉",
+          "设施分布插图"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "沿室内视线展示饮水点作为明确终点",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "实际位置因场馆而异；与历史 Continuous Step Free Path from Drop Off to a Venue Plaza 的空间引导邻近",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "场馆地图组与公共设施运营可在到达页眉、设施分布插图使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "沿室内视线展示饮水点作为明确终点",
+          "decision": "实际位置因场馆而异；与历史 Continuous Step Free Path from Drop Off to a Venue Plaza 的空间引导邻近"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Recycled Water Circular Arrows",
+        "target_buyer": "品牌传播与校园活动设计师",
+        "design_reuse_cases": [
+          "节水海报图章",
+          "活动通讯"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "微调蓝绿循环箭头",
+        "topic_score": 68,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 13,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 15248541 的循环水标识为近邻，且图形易将饮水补充读成再生水",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "品牌传播与校园活动设计师可在节水海报图章、活动通讯使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "微调蓝绿循环箭头",
+          "decision": "Adobe 15248541 的循环水标识为近邻，且图形易将饮水补充读成再生水"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/recycled-water/15248541"
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Bottle and Leaf Refill Shop Counter",
+        "target_buyer": "商家广告设计和可持续活动编辑",
+        "design_reuse_cases": [
+          "零售摊位横幅",
+          "环保市场宣传"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "改变补给瓶数量并用绿色代替木色",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "SC-009 明确排除水彩瓶罐补充站及分装构图",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "商家广告设计和可持续活动编辑可在零售摊位横幅、环保市场宣传使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "改变补给瓶数量并用绿色代替木色",
+          "decision": "SC-009 明确排除水彩瓶罐补充站及分装构图"
+        },
+        "known_similarity_registry": {
+          "id": "SC-009",
+          "url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+        }
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Independent Transparent Dispenser Glyphs",
+        "target_buyer": "界面设计师与导览图编辑",
+        "design_reuse_cases": [
+          "地图覆层",
+          "多语言图形组件"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "把水、瓶和机器拆为可组合元素",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "需要真透明或矢量，当前栅格队列不能兑现核心用途",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "界面设计师与导览图编辑可在地图覆层、多语言图形组件使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "把水、瓶和机器拆为可组合元素",
+          "decision": "需要真透明或矢量，当前栅格队列不能兑现核心用途"
+        }
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "theme": "Water Drop Wrapped Around a Globe",
+        "target_buyer": "环保活动视觉与通讯编辑",
+        "design_reuse_cases": [
+          "主题日海报",
+          "在线通讯页眉"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "变换地球视角与水滴反光",
+        "topic_score": 68,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 13,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 41977550 和 62057822 有地球水滴母题，未解决方向或使用操作",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "环保活动视觉与通讯编辑可在主题日海报、在线通讯页眉使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "变换地球视角与水滴反光",
+          "decision": "Adobe 41977550 和 62057822 有地球水滴母题，未解决方向或使用操作"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/earth-water-drop-no-bottom-glare/41977550"
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Compass Tangent to a Bar Magnet Filing Pattern",
+        "target_buyer": "物理工作纸作者与博物馆教育设计师",
+        "design_reuse_cases": [
+          "磁场观察实验卡",
+          "科学展项活动页"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "将真实铁屑纹路与一个偏离中轴的指南针放在统一大图，展示局部针向与纹路切线",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "科罗拉多大学参考主要呈现单磁铁全幅纹样或磁铁组合；本案新增定点读方向，同时避开旧折射和双组影子实验版式",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "物理工作纸作者与博物馆教育设计师可在磁场观察实验卡、科学展项活动页使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "将真实铁屑纹路与一个偏离中轴的指南针放在统一大图，展示局部针向与纹路切线",
+          "decision": "科罗拉多大学参考主要呈现单磁铁全幅纹样或磁铁组合；本案新增定点读方向，同时避开旧折射和双组影子实验版式"
+        }
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Centered Gap Between Opposite Magnetic Poles",
+        "target_buyer": "物理课编辑和科学馆讲解员",
+        "design_reuse_cases": [
+          "吸引活动课件",
+          "展项预测卡"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "将桥接纹路与两磁极间隙放大并留预测字段",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "科罗拉多大学已有连桥典型照片；需与 C17 的单处方向解读区分并核实更实质改动",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "物理课编辑和科学馆讲解员可在吸引活动课件、展项预测卡使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "将桥接纹路与两磁极间隙放大并留预测字段",
+          "decision": "科罗拉多大学已有连桥典型照片；需与 C17 的单处方向解读区分并核实更实质改动"
+        }
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Like Pole Gap With a Quiet Filing Zone",
+        "target_buyer": "学校教材和科学展台编辑",
+        "design_reuse_cases": [
+          "排斥教学卡",
+          "实验记录页"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "以低铁屑密度的中间区域强调排斥关系",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "照片可能会显现复杂磁场，需查实验材料和合适布置；同时与 C18 为双磁铁近邻",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "学校教材和科学展台编辑可在排斥教学卡、实验记录页使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "以低铁屑密度的中间区域强调排斥关系",
+          "decision": "照片可能会显现复杂磁场，需查实验材料和合适布置；同时与 C18 为双磁铁近邻"
+        }
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Sealed Tray Window Above a Magnet",
+        "target_buyer": "实验器材说明作者和学生教案组",
+        "design_reuse_cases": [
+          "器材步骤单",
+          "课堂活动图"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "用局部剖边显示装铁屑的薄盒和下方分开磁铁",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查结构避免误读为铁屑接触磁铁；与 C17 共用器材，目的需再分开",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "实验器材说明作者和学生教案组可在器材步骤单、课堂活动图使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "用局部剖边显示装铁屑的薄盒和下方分开磁铁",
+          "decision": "需查结构避免误读为铁屑接触磁铁；与 C17 共用器材，目的需再分开"
+        }
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Iron Filings Attracted by a Horseshoe Magnet",
+        "target_buyer": "初中实验编辑和科学馆传播",
+        "design_reuse_cases": [
+          "磁力入门课件",
+          "互动区域说明"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "用 U 形磁铁渲染铁屑靠近两端",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 13,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补与现实实验对齐的字段和铁屑图；全幅排法可能仍过于常见",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "初中实验编辑和科学馆传播可在磁力入门课件、互动区域说明使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "用 U 形磁铁渲染铁屑靠近两端",
+          "decision": "需补与现实实验对齐的字段和铁屑图；全幅排法可能仍过于常见"
+        }
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Red Magnet Pulling User Icons",
+        "target_buyer": "商业培训和客户工具营销团队",
+        "design_reuse_cases": [
+          "获客宣传条",
+          "课程缩图"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "把右侧人物图标换成不同剪影",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 857047008 已有红色磁铁吸用户图标构图，换肖像不足",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "商业培训和客户工具营销团队可在获客宣传条、课程缩图使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "把右侧人物图标换成不同剪影",
+          "decision": "Adobe 857047008 已有红色磁铁吸用户图标构图，换肖像不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-illustration-of-a-red-magnet-attracting-user-icons-symbolizing-customer-acquisition-marketing-and-business-strategy/857047008"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Bar Magnet with Identical Field Arc Lines",
+        "target_buyer": "科学教案和学术海报排版师",
+        "design_reuse_cases": [
+          "物理课程配图",
+          "单元卡"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "换底色和平移标准对称磁力线",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "科罗拉多大学及多套讲义均用对称偶极关系，轻调不足",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "科学教案和学术海报排版师可在物理课程配图、单元卡使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "换底色和平移标准对称磁力线",
+          "decision": "科罗拉多大学及多套讲义均用对称偶极关系，轻调不足"
+        }
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "theme": "Refraction Pencil Passing a Liquid Surface",
+        "target_buyer": "物理教师和儿童博物馆编辑",
+        "design_reuse_cases": [
+          "活动卡",
+          "课堂讲义"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "换容器及角度",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Pencil Refraction at a Single Water Surface 已覆盖同机制与用途",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "物理教师和儿童博物馆编辑可在活动卡、课堂讲义使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "换容器及角度",
+          "decision": "历史 Pencil Refraction at a Single Water Surface 已覆盖同机制与用途"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Dry Leaves Covering a Compost Scrap Pocket",
+        "target_buyer": "市政减废宣传和园艺推广设计师",
+        "design_reuse_cases": [
+          "家庭堆肥步骤卡",
+          "共享堆肥点告示"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "近看一只桶中既有干叶层下的浅口袋，最后一铲干叶落下即将盖住边缘少量残果皮",
+        "topic_score": 94,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 417080490 与 565474704 表现投入裸露厨余，Texas 的海报为多层剖面，历史 A Shipping Carton Being Flattened for Recycling 为折箱回收，本案只表现盖住一小块已放置厨余的局部动作",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "市政减废宣传和园艺推广设计师可在家庭堆肥步骤卡、共享堆肥点告示使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "近看一只桶中既有干叶层下的浅口袋，最后一铲干叶落下即将盖住边缘少量残果皮",
+          "decision": "Adobe 417080490 与 565474704 表现投入裸露厨余，Texas 的海报为多层剖面，历史 A Shipping Carton Being Flattened for Recycling 为折箱回收，本案只表现盖住一小块已放置厨余的局部动作"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/wooden-compost-box-bin-with-food-waste-illustration-garden-composter-for-organic-recycling-of-kitchen-natural-household-garbage-composted-fertile-soil-earth-worms-and-biodegradable-trash/417080490",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Aeration Hole Along a Compost Bin Wall",
+        "target_buyer": "社区园艺讲师和桶体售后编辑",
+        "design_reuse_cases": [
+          "堆肥课程页",
+          "桶体结构说明"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "剖开单个通风侧孔显示气隙和物料不堵",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需确定不同桶体通风结构与适用尺度，不宜通用化",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "社区园艺讲师和桶体售后编辑可在堆肥课程页、桶体结构说明使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "剖开单个通风侧孔显示气隙和物料不堵",
+          "decision": "需确定不同桶体通风结构与适用尺度，不宜通用化"
+        }
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "A Small Handful of Finished Compost",
+        "target_buyer": "家居园艺编辑和减废课程教案组",
+        "design_reuse_cases": [
+          "成熟阶段卡",
+          "种植土改良简报"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "用筛网显示筛上粗片与手中细粒",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要可核实成熟判断实例，单图不宜推导何时安全或适用于所有场景",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "家居园艺编辑和减废课程教案组可在成熟阶段卡、种植土改良简报使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "用筛网显示筛上粗片与手中细粒",
+          "decision": "需要可核实成熟判断实例，单图不宜推导何时安全或适用于所有场景"
+        }
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Sticks Holding an Air Gap at the Base",
+        "target_buyer": "社区堆肥运营和环保宣传组",
+        "design_reuse_cases": [
+          "堆肥箱启动步骤",
+          "庭院课程讲义"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "在一个底层局部突出枝条间的真实空隙",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 9,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与多层堆肥示意近似，需确认独立用途及正确底层结构",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "社区堆肥运营和环保宣传组可在堆肥箱启动步骤、庭院课程讲义使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "在一个底层局部突出枝条间的真实空隙",
+          "decision": "与多层堆肥示意近似，需确认独立用途及正确底层结构"
+        }
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Brown and Green Materials as Transparent Stickers",
+        "target_buyer": "教育模板组与视频包装组",
+        "design_reuse_cases": [
+          "堆肥课件标签",
+          "减废短视频覆层"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "分别设计可叠加落叶与残果材质",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "组件用途需要真透明，Texas 海报也已覆盖棕绿材料识别",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "教育模板组与视频包装组可在堆肥课件标签、减废短视频覆层使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "分别设计可叠加落叶与残果材质",
+          "decision": "组件用途需要真透明，Texas 海报也已覆盖棕绿材料识别"
+        }
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Complete Layered Compost Bin Diagram",
+        "target_buyer": "园艺教材和市政培训设计师",
+        "design_reuse_cases": [
+          "社区课程全图",
+          "宣传展板"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "更换分层颜色和桶体外形",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Texas 堆肥海报为直接布局近邻，分层图改色无实质变化",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "园艺教材和市政培训设计师可在社区课程全图、宣传展板使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "更换分层颜色和桶体外形",
+          "decision": "Texas 堆肥海报为直接布局近邻，分层图改色无实质变化"
+        }
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Countertop Zero Waste Jars",
+        "target_buyer": "减废零售编辑与社区工作坊",
+        "design_reuse_cases": [
+          "门店宣传",
+          "环保手册页眉"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "调整分装瓶数及盖色",
+        "topic_score": 68,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "SC-009 及历史 Zero-waste household refill shop sustainable retail campaign 同题",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "减废零售编辑与社区工作坊可在门店宣传、环保手册页眉使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "调整分装瓶数及盖色",
+          "decision": "SC-009 及历史 Zero-waste household refill shop sustainable retail campaign 同题"
+        },
+        "known_similarity_registry": {
+          "id": "SC-009",
+          "url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/commercial_background_queue_2026W44_r02.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "theme": "Peeling a Broccoli Stalk for Less Food Waste",
+        "target_buyer": "食谱编辑和市政减废宣传员",
+        "design_reuse_cases": [
+          "剩食活动宣传",
+          "菜谱页眉"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "换削皮器色并移手势",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Peeled Broccoli Stem Preparation 已覆盖同一去皮镜头和任务",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "食谱编辑和市政减废宣传员可在剩食活动宣传、菜谱页眉使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "换削皮器色并移手势",
+          "decision": "历史 Peeled Broccoli Stem Preparation 已覆盖同一去皮镜头和任务"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ]
+      }
+    ],
+    "candidate_counts": {
+      "WATCHLIST": 14,
+      "EXCLUDED": 15,
+      "APPROVED": 3
+    },
+    "next_round": "轮换自然、植物与花卉、技术和时尚。优先验证公共自然场地导引、植物养护安排、线缆收纳步骤及衣物修护的买家任务；另补查饮水设施的直接 Adobe 近邻与方格纸折片的用途。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bottle Mouth Aligned Below a Water Refill Nozzle",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "ink navy, muted teal, mineral white, soft slate",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one vertical opaque 4K illustration for a public drinking water refill sign and a mobile venue amenities guide. Show a plain reusable bottle with the cap removed, upright under a short generic downward facing spout. Invent a simple shallow dispenser recess with an open front and a discreet drip tray. Leave a clear air gap between the nozzle and the bottle mouth, with one narrow vertical stream bridging that gap and disappearing inside the opening. Make the nozzle, mouth and flow share one center line. Group the action in the middle and lower half with generous side margins. Reserve the upper third as an uninterrupted mineral white field for venue instructions. Use simple navy outlines, muted teal water and a subtle slate contact shadow beneath the bottle. Keep the lighting soft and the main silhouettes readable from a distance. Deliver a single 9:16 composition without typography, brand marks or interface details.",
+      "negative_prompt": "soda dispenser, water recycling arrows, branded bottle, closed cap, mouth touching nozzle, overflowing bottle, sideways stream, spray droplets, people, recognizable fixture branding, lettering, numbers, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "饮用水补给设施及使用导视",
+        "target_buyer": "场馆导视设计与访客服务内容团队",
+        "design_reuse_cases": [
+          "饮水补给立牌",
+          "游客设施指南"
+        ],
+        "reference_asset_ids": [
+          "15248541",
+          "327079487",
+          "253525018"
+        ],
+        "observed_useful_features": "水滴、瓶形和适度简化轮廓在缩小尺寸易识别；LAX 照片验证竖长板的实际位置。",
+        "observed_similarity_risk": "循环箭头、水滴和装饰喷泉容易误读。LAX 设施只核对刷牌实际用途，机身和品牌不得沿用。",
+        "distinctiveness": "用瓶口、短水柱和出水嘴的同轴留缝画出正在接水，另留场馆规则区",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "历史 Daypack Crossing an Open Locker Door 依赖柜口遮挡，SC-009 是商店商品补充台；本案为无柜门的瓶口与饮用水喷嘴对位",
+        "demand_context_sources": [
+          "https://sustainability.flysfo.com/water-filling-stations/",
+          "https://www.changiairport.com/en/help/assistance/faq.html",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.lawa.org/media/18170#page=10",
+            "visual": "资料第10页的右侧照片有独立竖长引导牌、墙面补给设施及瓶子轮廓；只用于核对场馆任务和视线层级，品牌及设备外壳不采用。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "场馆导视设计与访客服务内容团队可在饮水补给立牌、游客设施指南使用。",
+          "evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+          "difference": "用瓶口、短水柱和出水嘴的同轴留缝画出正在接水，另留场馆规则区",
+          "decision": "历史 Daypack Crossing an Open Locker Door 依赖柜口遮挡，SC-009 是商店商品补充台；本案为无柜门的瓶口与饮用水喷嘴对位"
+        },
+        "known_similarity_registry": {
+          "id": "SC-009",
+          "url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "demand_evidence": "旧金山机场公开说明补水站位置、站型和无接触补给，樟宜机场 FAQ 回答旅客自带瓶补水。洛杉矶机场资料的现场照确有专用引导牌，支持机场、体育和校园设施内容的复用方向。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/recycled-water/15248541",
+          "https://stock.adobe.com/my/images/landing-page-water-resource-the-concept-of-men-carrying-bottles-of-mineral-water-can-be-used-for-landing-pages-webs-uis-banners-templates-backgrounds-web-development/327079487",
+          "https://stock.adobe.com/my/images/fountain-icon-or-logo/253525018",
+          "https://www.lawa.org/media/18170#page=10"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 150,
+        "production_visual_checks_and_scoring": "跨场馆任务与竖牌留白对应。缩为手机宽度仍应先读到瓶口、互相分离的出水嘴和二者间细水柱。需保持真实出水方向和清楚的留缝，避免误解为瓶口碰嘴。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Compass Tangent to a Bar Magnet Filing Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "biscuit white, charcoal, muted red, dusty blue, aluminium",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K teaching illustration for a magnetic field observation card and a science museum worksheet. From directly overhead, show one short horizontal bar magnet beneath a thin sealed clear tray containing fine dark iron filings. Give the north end muted red pigment on the right and the south end dusty blue on the left. Render small separated grains clustering near the ends and arranging into believable curved strands outside the bar. Place one small plotting compass beside an outer strand above and slightly beyond the right end, leaving the adjoining curve visible. Align its red needle tip tangent to the local strand, facing along the field away from the nearby north end. Keep the equipment in the left two thirds and reserve a blank biscuit white right third for educator copy. Use soft diffuse classroom light and restrained charcoal and gouache texture. Deliver a single 16:9 image with a blank compass face and no printed labels.",
+      "negative_prompt": "magnetic field arrows, idealized painted field curves, compass letters, needle perpendicular to filings, second compass, extra magnet, levitating particles, filings touching bare magnet, false poles, branding, numbers, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "磁铁、铁屑实验与指南针读向",
+        "target_buyer": "物理工作纸作者与博物馆教育设计师",
+        "design_reuse_cases": [
+          "磁场观察实验卡",
+          "科学展项活动页"
+        ],
+        "reference_asset_ids": [
+          "857047008",
+          "334075805",
+          "38238380",
+          "128863151"
+        ],
+        "observed_useful_features": "红蓝极头辨识快；大学照片提供近极细、弯曲、稀释渐变的铁屑痕迹。",
+        "observed_similarity_risk": "孤立磁铁、获客构图和抽象场线重复度高；参考中常见的对称中心图未留实用文案区。",
+        "distinctiveness": "将真实铁屑纹路与一个偏离中轴的指南针放在统一大图，展示局部针向与纹路切线",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 10,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "科罗拉多大学参考主要呈现单磁铁全幅纹样或磁铁组合；本案新增定点读方向，同时避开旧折射和双组影子实验版式",
+        "demand_context_sources": [
+          "https://physicslabs.colorado.edu/demos/electricity-and-magnetism/magnetic-fields-and-forces/magnetic-fields/magnetic-slides/",
+          "https://spark.iop.org/magnetic-fields-due-arrangements-magnets",
+          "https://scied.ucar.edu/activity/climate-discovery/planet-magnet"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+            "visual": "俯视单条蓝红磁铁，细铁屑贴近两端更密并向外形成细弧，图中没有指南针或文字区。"
+          },
+          {
+            "reference_id": "E-EXT-02",
+            "url": "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg",
+            "visual": "两根共线磁铁之间有铁屑密度变化，双器材及中央间隙是主要信息。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "物理工作纸作者与博物馆教育设计师可在磁场观察实验卡、科学展项活动页使用。",
+          "evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+          "difference": "将真实铁屑纹路与一个偏离中轴的指南针放在统一大图，展示局部针向与纹路切线",
+          "decision": "科罗拉多大学参考主要呈现单磁铁全幅纹样或磁铁组合；本案新增定点读方向，同时避开旧折射和双组影子实验版式"
+        },
+        "demand_evidence": "科罗拉多大学提供磁铁铁屑课堂演示，英国物理学会给出用小指南针绘制磁场的练习，UCAR 有指南针与磁性活动。教材、课堂实验页和科学馆讲解皆有具体任务。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/3d-illustration-of-a-red-magnet-attracting-user-icons-symbolizing-customer-acquisition-marketing-and-business-strategy/857047008",
+          "https://stock.adobe.com/my/images/pink-background-3d-rendering-red-magnet/334075805",
+          "https://stock.adobe.com/my/images/horseshoe-magnet/38238380",
+          "https://stock.adobe.com/my/images/blue-glowing-magnetic-field-fractal/128863151",
+          "https://physicslabs.colorado.edu/media/images/5H10_7OCnnHo.30_2.max-1200x800.jpg",
+          "https://physicslabs.colorado.edu/media/images/5H10_9uHF6sr.30_3.max-1200x800.jpg"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 157,
+        "production_visual_checks_and_scoring": "用途跨课堂和科学馆。检查铁屑在磁极密度合理、指南针中心能和附近磁力切线读为一致、北端指向沿外部场从右极向左极绕行，没有机械分支或文字。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dry Leaves Covering a Compost Scrap Pocket",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, dry ochre, chestnut, dark earth, dusty sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a vertical opaque 4K editorial illustration for a household compost instruction card and a shared garden notice. View one open unbranded backyard compost bin from a shallow overhead angle. Place the near rim and a bed of dry brown leaves in the lower half. Inside the existing leaf bed, show a shallow pocket with a small partly covered piece of fruit peel visible just at its edge. From the lower right, tip one plain short scoop and show a few dry leaf pieces falling into the pocket as the final cover. Keep the leaf bed continuous, with believable curled edges, small veins and soft contact shadows. Render the bin in quiet dusty sage with warm ochre leaves and diffuse outdoor light. Leave the upper third uniformly warm ivory for a heading and short instructions. Deliver one 9:16 picture with no diagrams, lettering, branding or decorative borders.",
+      "negative_prompt": "layered cutaway diagram, labels, exposed pile of food, meat, dairy, branded bin, plastic packaging, wet leaves, decorative forest foliage, repeated scoops, complex background, letters, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Sustainability and Environment",
+        "base_topic": "家庭堆肥和覆盖厨余的操作说明",
+        "target_buyer": "市政减废宣传和园艺推广设计师",
+        "design_reuse_cases": [
+          "家庭堆肥步骤卡",
+          "共享堆肥点告示"
+        ],
+        "reference_asset_ids": [
+          "565470434",
+          "783360038",
+          "417080490",
+          "565474704"
+        ],
+        "observed_useful_features": "桶沿加下落物能快速表明动作；Texas 讲义显示叶片与果皮可明确区分。",
+        "observed_similarity_risk": "投厨余、物料集合、多阶段顺序和整桶层次是样本中的近邻。",
+        "distinctiveness": "近看一只桶中既有干叶层下的浅口袋，最后一铲干叶落下即将盖住边缘少量残果皮",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "Adobe 417080490 与 565474704 表现投入裸露厨余，Texas 的海报为多层剖面，历史 A Shipping Carton Being Flattened for Recycling 为折箱回收，本案只表现盖住一小块已放置厨余的局部动作",
+        "demand_context_sources": [
+          "https://www.epa.gov/recycle/composting-home",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1",
+            "visual": "第1页中心为木箱多层剖面，左右是绿料、棕料、避免项图例。图适合纵览材料，未展示厨余浅口袋和盖料动作。"
+          }
+        ],
+        "score_reasoning": {
+          "task": "市政减废宣传和园艺推广设计师可在家庭堆肥步骤卡、共享堆肥点告示使用。",
+          "evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+          "difference": "近看一只桶中既有干叶层下的浅口袋，最后一铲干叶落下即将盖住边缘少量残果皮",
+          "decision": "Adobe 417080490 与 565474704 表现投入裸露厨余，Texas 的海报为多层剖面，历史 A Shipping Carton Being Flattened for Recycling 为折箱回收，本案只表现盖住一小块已放置厨余的局部动作"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/wooden-compost-box-bin-with-food-waste-illustration-garden-composter-for-organic-recycling-of-kitchen-natural-household-garbage-composted-fertile-soil-earth-worms-and-biodegradable-trash/417080490",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "EPA 家庭堆肥指南建议放入厨余后以足量棕料覆盖，Texas 的教育讲义用于解释材料选择和堆肥结构。可用于家庭减废说明、园艺活动与共享设施告示。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/woman-throw-waste-in-compost-bin/565470434",
+          "https://stock.adobe.com/my/images/3d-isometric-flat-illustration-of-compost-life-cycle-sustainable-organic-rubbish-and-waste-management/783360038",
+          "https://stock.adobe.com/my/images/wooden-compost-box-bin-with-food-waste-illustration-garden-composter-for-organic-recycling-of-kitchen-natural-household-garbage-composted-fertile-soil-earth-worms-and-biodegradable-trash/417080490",
+          "https://stock.adobe.com/my/images/man-throwing-organic-trash-in-compost-bin/565474704",
+          "https://takecareoftexas.org/sites/default/files/publication_files/M-119%20Anatomy%20of%20Compost%20Pile%20Handout.pdf#page=1"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/commercial_background_queue_2026W44_r02.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 145,
+        "production_visual_checks_and_scoring": "覆盖动作可复用于家庭册和共享堆肥点。检查叶片确实即将盖住既有棕料浅口袋内的厨余，残皮面积小、干叶材质清楚、无厨余堆在桶边或悬浮、上方留字。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        }
+      }
+    }
+  ]
+}
