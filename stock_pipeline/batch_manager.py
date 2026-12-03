@@ -17,6 +17,19 @@ from uuid import uuid4
 import main as legacy
 
 from .ai_usage import UsageLedger
+from .cli_metadata import (
+    AGY_CLI_MODEL,
+    AGY_CLI_PROVIDER,
+    AUTO_METADATA_CHAIN_PRESET,
+    CODEX_CLI_MODEL,
+    CODEX_CLI_PROVIDER,
+    DEFAULT_AGY_EFFORT,
+    DEFAULT_AGY_MODEL,
+    active_metadata_chain_ids,
+    format_metadata_chain_short,
+    load_metadata_chain_config,
+    parse_metadata_chain_spec,
+)
 from .gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
 from .manager_baseline import TEST_QUEUE
@@ -276,6 +289,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 sources: list[QueueSource] | None = None, max_workers: int = 1,
                 receipt_subdir: str | None = None, upload_slot=None, image_thinking_level: str | None = None,
                 metadata_fallback: Event | None = None, nim_unavailable: dict[str, Event] | None = None,
+                metadata_chain: list[str] | tuple[str, ...] | str | None = None,
+                metadata_unavailable: dict[str, Event] | None = None,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
                 gflow_pacing: GFlowPacing | None = None) -> dict:
     start = time.monotonic()
@@ -495,14 +510,49 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
-            if not metadata_provider:
+            resolved_chain: list[str] | None = None
+            cli_metadata_options: dict[str, str] = {}
+            chain_cfg = load_metadata_chain_config(root)
+            if metadata_chain is not None:
+                resolved_chain = parse_metadata_chain_spec(metadata_chain)
+                if not resolved_chain:
+                    resolved_chain = active_metadata_chain_ids(chain_cfg)
+            elif str(selected_metadata or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET or str(metadata_provider or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET:
+                resolved_chain = active_metadata_chain_ids(chain_cfg)
+
+            if resolved_chain:
+                metadata_provider = AUTO_METADATA_CHAIN_PRESET
+                selected_metadata = format_metadata_chain_short(resolved_chain)
+                cli_metadata_options = {
+                    "codex_model": chain_cfg.get("codex_model", ""),
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_model": chain_cfg.get("agy_model", DEFAULT_AGY_MODEL),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+            elif not metadata_provider:
                 if metadata_model:
-                    metadata_provider = {
-                        NIM_METADATA_PRESET: "nim",
-                        NEMOTRON_VL_MODEL: "nim",
-                    }.get(selected_metadata.removeprefix("models/"), "vertex")
+                    norm_meta = selected_metadata.removeprefix("models/").strip().lower()
+                    if norm_meta in {CODEX_CLI_MODEL, CODEX_CLI_PROVIDER}:
+                        metadata_provider = CODEX_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("codex_model") or CODEX_CLI_MODEL
+                        cli_metadata_options = {"codex_effort": chain_cfg.get("codex_effort", "low")}
+                    elif norm_meta in {AGY_CLI_MODEL, AGY_CLI_PROVIDER}:
+                        metadata_provider = AGY_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("agy_model") or AGY_CLI_MODEL
+                        cli_metadata_options = {"agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT)}
+                    else:
+                        metadata_provider = {
+                            NIM_METADATA_PRESET: "nim",
+                            NEMOTRON_VL_MODEL: "nim",
+                        }.get(selected_metadata.removeprefix("models/"), "vertex")
                 else:
                     metadata_provider = legacy.get_default_metadata_provider(root)
+            elif metadata_provider in {CODEX_CLI_PROVIDER, AGY_CLI_PROVIDER}:
+                cli_metadata_options = {
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+
             if not should_stop() and any(
                 record["completed_assets"] < len(ids) for _, _, ids, record in prepared
             ):
@@ -510,7 +560,11 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     legacy.get_gemini_developer_api_key(root)
                 elif metadata_provider == "nim" and selected_metadata in {NIM_METADATA_PRESET, NEMOTRON_VL_MODEL}:
                     legacy.get_nim_api_key(root)
+                elif resolved_chain == ["nim"]:
+                    legacy.get_nim_api_key(root)
             report.update(metadata_model=selected_metadata, metadata_provider=metadata_provider)
+            if resolved_chain:
+                report["metadata_chain"] = list(resolved_chain)
             log(f"Image model: {selected_model}", "Generation", overview=overview())
             gflow_model = selected_model.rsplit("/", 1)[-1]
             if image_thinking_level is not None:
@@ -520,7 +574,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             log(f"Max new images: {max_images if max_images is not None else 'unlimited'}; "
                 + (f"Temperature: {temperature:g}; Top-p: {top_p:g}" if sampling else "sampling controls not sent"),
                 "Generation")
-            log(f"Metadata model: {selected_metadata} ({metadata_provider})", "Metadata")
+            if resolved_chain:
+                log(f"Metadata chain: {selected_metadata}", "Metadata")
+            else:
+                log(f"Metadata model: {selected_metadata} ({metadata_provider})", "Metadata")
             pipeline_options = dict(
                 project_root=root, config=config,
                 image_model=selected_model,
@@ -532,6 +589,18 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             )
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
+            if resolved_chain:
+                pipeline_options["metadata_chain"] = resolved_chain
+                pipeline_options["metadata_unavailable"] = (
+                    metadata_unavailable
+                    if metadata_unavailable is not None
+                    else {
+                        key: Event()
+                        for key in ("codex_cli", "agy_cli", "vertex:gemini-4-hydrogen", "vertex:gemini-3.8-flash")
+                    }
+                )
+            if cli_metadata_options:
+                pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
                 pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact, pacing=pacing,

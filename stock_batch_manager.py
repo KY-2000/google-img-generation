@@ -17,6 +17,16 @@ from datetime import datetime
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from stock_pipeline.cli_metadata import (
+    AGY_CLI_MODEL,
+    AUTO_METADATA_CHAIN_PRESET,
+    CODEX_CLI_MODEL,
+    active_metadata_chain_ids,
+    format_auto_chain_dropdown_label,
+    load_metadata_chain_config,
+    open_metadata_chain_dialog,
+)
+from stock_pipeline.cli_models import scan_all_cli_models
 from stock_pipeline.gflow_image import GFlowPacing
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
@@ -33,8 +43,10 @@ IMAGE_MODELS = {
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
-METADATA_MODELS = (DEFAULT_METADATA_MODEL, "gemini-3.8-flash", "gemini-4-hydrogen")
+METADATA_MODELS = (DEFAULT_METADATA_MODEL, "Codex CLI", "AGY CLI", "gemini-3.8-flash", "gemini-4-hydrogen")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
+LAST_FAILED_SELECTION_FILE = Path("output/stock_manager/last_failed_selection.json")
+FAILED_RUN_STATUSES = frozenset({"FAILED", "UPLOAD_INCOMPLETE", "BLOCKED", "RATE_LIMITED"})
 CHAT_LINK_PREFIX = "codex://threads/"
 GITHUB_COMMIT_PREFIX = "https://github.com/KY-2000/google-img-generation/commit/"
 
@@ -181,9 +193,97 @@ def reviewed_selection(selection, rows, lanes):
     return selected
 
 
+def load_failed_selection(root: Path) -> dict | None:
+    path = root / LAST_FAILED_SELECTION_FILE
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    raw_selected = data.get("selected")
+    if not isinstance(raw_selected, dict):
+        return None
+    cleaned = {}
+    for lane, items in raw_selected.items():
+        if isinstance(lane, str) and isinstance(items, list):
+            paths = [str(item) for item in items if isinstance(item, str) and item.strip()]
+            if paths:
+                cleaned[lane] = sorted(set(paths))
+    if not cleaned:
+        return None
+    platform = str(data.get("upload_platform") or "adobe").strip().lower()
+    return {
+        "upload_platform": platform,
+        "status": str(data.get("status") or "FAILED"),
+        "saved_at": str(data.get("saved_at") or ""),
+        "selected": cleaned,
+    }
+
+
+def save_failed_selection(root: Path, upload_platform: str, selected_by_lane: dict, *, status: str = "FAILED") -> dict | None:
+    cleaned = {}
+    for lane, items in (selected_by_lane or {}).items():
+        if isinstance(lane, str):
+            paths = sorted({str(item) for item in (items or ()) if isinstance(item, str) and item.strip()})
+            if paths:
+                cleaned[lane] = paths
+    if not cleaned:
+        return None
+    payload = {
+        "upload_platform": str(upload_platform or "adobe").strip().lower(),
+        "status": str(status or "FAILED"),
+        "saved_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "selected": cleaned,
+    }
+    target = root / LAST_FAILED_SELECTION_FILE
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(target.suffix + f".{uuid4().hex}.tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(target)
+    except OSError:
+        pass
+    return payload
+
+
+def clear_failed_selection(root: Path) -> None:
+    target = root / LAST_FAILED_SELECTION_FILE
+    try:
+        if target.is_file():
+            target.unlink()
+    except OSError:
+        pass
+
+
+def resolve_preview_preselection(lanes, eligible, upload_platform="adobe", *,
+                                 explicit_queue=None, failed_selection=None) -> tuple[dict[str, set[str]], str]:
+    preselected = {lane: set() for lane in lanes}
+    if explicit_queue:
+        for lane in lanes:
+            if explicit_queue in eligible.get(lane, ()):
+                preselected[lane].add(explicit_queue)
+        if any(preselected.values()):
+            return preselected, "handoff"
+    if isinstance(failed_selection, dict):
+        saved_platform = str(failed_selection.get("upload_platform") or "adobe").strip().lower()
+        cur_platform = str(upload_platform or "adobe").strip().lower()
+        saved_selected = failed_selection.get("selected")
+        if saved_platform == cur_platform and isinstance(saved_selected, dict):
+            for lane in lanes:
+                for path in saved_selected.get(lane) or ():
+                    if path in eligible.get(lane, ()):
+                        preselected[lane].add(path)
+            if any(preselected.values()):
+                return preselected, "retry_failed"
+    return preselected, ""
+
+
 def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bool = False,
            image_model: str | None = None, metadata_model: str | None = None, *,
-           metadata_provider: str | None = None, temperature: float = 1.0,
+           metadata_provider: str | None = None, metadata_chain: str | None = None, temperature: float = 1.0,
            top_p: float = 0.95, max_images: int | None = None, max_workers: int = 1,
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
@@ -197,6 +297,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
     redact = redactor(ROOT)
     started = time.monotonic()
     sha = ""
+    confirmed_selection = None
 
     def emit(event):
         print(json.dumps(event, ensure_ascii=True), flush=True)
@@ -287,6 +388,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                 log("Queue preview closed.", phase="Preview closed")
                 return 0
             selected = reviewed_selection(selection, rows, lanes)
+            confirmed_selection = {lane: sorted(paths) for lane, paths in selected.items()}
             counts = ", ".join(f"{lane.title()} {len(paths)} JSON" for lane, paths in selected.items())
             log(f"Confirmed {counts}. Verifying the preview before starting…", phase="Verifying queues")
             verify_reviewed_checkout(ROOT, sha)
@@ -303,16 +405,24 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                 log("Adobe will use the persistent browser profile at the upload stage", browser="Profile mode")
             report = run_lanes(ROOT, sha, commit_time, run_dir, should_stop=stop.exists, emit=emit,
                                  cdp=cdp, profile=profile, stop_file=stop, image_model=image_model,
-                                 metadata_model=metadata_model, metadata_provider=metadata_provider, temperature=temperature,
+                                 metadata_model=metadata_model, metadata_provider=metadata_provider,
+                                 metadata_chain=metadata_chain, temperature=temperature,
                                  top_p=top_p, max_images=max_images, max_workers=max_workers,
                                  sources=sources, route=generation_route, selected_by_lane=selected,
                                  text_encoder=text_encoder, image_quant=image_quant,
                                  image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing, **platform_options)
             from stock_pipeline.batch_manager import write_report
             write_report({**report, "log_path": str(run_dir / "activity.log")}, run_dir)
+            if confirmed_selection:
+                if report["status"] in FAILED_RUN_STATUSES:
+                    save_failed_selection(ROOT, upload_platform, confirmed_selection, status=report["status"])
+                elif report["status"] in {"COMPLETE", "NO_WORK"}:
+                    clear_failed_selection(ROOT)
             log(report["status"].replace("_", " ").title(), report=report)
         return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"} else 1
     except Exception as exc:
+        if confirmed_selection:
+            save_failed_selection(ROOT, upload_platform, confirmed_selection, status="FAILED")
         error = redact(exc)
         if isinstance(exc, ModuleNotFoundError):
             error += " — run .venv\\Scripts\\python.exe -m pip install -r requirements.txt"
@@ -335,6 +445,7 @@ class Desktop:
         self.events = queue.Queue()
         self.active = False
         self.pushing = False
+        self.scanning_cli_models = False
         self.closing = False
         self.run_dir = None
         self.preview_window = None
@@ -351,7 +462,11 @@ class Desktop:
         self.local_run = False
         self.worker_input = None
         self.pending_preselect_queue = None
+        self.active_run_selection = None
+        self.active_run_status = None
+        self.last_failed_selection = load_failed_selection(ROOT)
         self.planner_tab = None
+        self.video_tab = None
         self.offline_test = tk.BooleanVar(value=True)
         self.local_test = tk.BooleanVar(value=False)
         self.generation_route = tk.StringVar(value="Cloud")
@@ -362,7 +477,9 @@ class Desktop:
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
         self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
-        self.metadata_model = tk.StringVar(value=DEFAULT_METADATA_MODEL)
+        self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
+        self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
+        self.metadata_model = tk.StringVar(value=self.metadata_auto_label)
         self.temperature = tk.StringVar(value="1.0")
         self.top_p = tk.StringVar(value="0.95")
         self.max_images = tk.StringVar()
@@ -413,15 +530,27 @@ class Desktop:
 
         self.planner_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
         self.batch_frame = ttk.Frame(self.main_tabs, padding=(6, 8))
+        self.video_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
         self.main_tabs.add(self.planner_frame, text="主题调研与提示词")
         self.main_tabs.add(self.batch_frame, text="批量生图与上传")
+        self.main_tabs.add(self.video_frame, text="批量视频生成与上传 (gflow)")
 
         from stock_pipeline.manager_planner import PlannerTab
+        from stock_pipeline.manager_video import VideoManagerTab
         self.planner_tab = PlannerTab(
             self.planner_frame,
             ROOT,
             on_queue_ready=self.handoff_planned_queue,
+            on_video_queue_ready=self.handoff_planned_video_queue,
             on_log=self.append,
+            on_cli_models_updated=self.on_cli_models_scanned,
+        )
+        self.video_tab = VideoManagerTab(
+            self.video_frame,
+            ROOT,
+            on_log=self.append,
+            on_metadata_chain_changed=self.refresh_metadata_chain_ui,
+            on_models_scanned=self.on_cli_models_scanned,
         )
         container = self.batch_frame
         links = ttk.Frame(container)
@@ -436,6 +565,8 @@ class Desktop:
         self.commit_link.bind("<Return>", lambda _event: self.open_commit())
         self.push_button = ttk.Button(links, text="Push to main", command=self.push_code)
         self.push_button.pack(side="right")
+        self.scan_cli_models_button = ttk.Button(links, text="扫描 CLI 模型", command=self.scan_cli_models)
+        self.scan_cli_models_button.pack(side="right", padx=(0, 8))
         stats = ttk.Frame(container)
         stats.pack(fill="x", pady=(0, 8))
         for index, key in enumerate(self.metrics):
@@ -483,10 +614,14 @@ class Desktop:
         self.model_picker = ttk.Combobox(options, values=tuple(IMAGE_MODELS),
                                          textvariable=self.image_model, state="readonly", width=19)
         self.model_picker.pack(side="left", padx=(0, 16))
-        ttk.Label(options, text="Metadata model").pack(side="left", padx=(0, 8))
-        self.metadata_picker = ttk.Combobox(options, values=METADATA_MODELS,
-                                            textvariable=self.metadata_model, width=23)
-        self.metadata_picker.pack(side="left", padx=(0, 16))
+        ttk.Label(options, text="Metadata").pack(side="left", padx=(0, 6))
+        self.metadata_picker = ttk.Combobox(options, values=self._metadata_dropdown_values(),
+                                            textvariable=self.metadata_model, width=32)
+        self.metadata_picker.pack(side="left", padx=(0, 6))
+        self.metadata_order_button = ttk.Button(
+            options, text="调整顺序…", padding=(8, 4), command=self.open_metadata_order_dialog
+        )
+        self.metadata_order_button.pack(side="left", padx=(0, 14))
         ttk.Label(options, text="Parallel assets").pack(side="left", padx=(0, 8))
         self.worker_picker = ttk.Combobox(options, values=("1", "2", "3"), textvariable=self.max_workers,
                                           width=3, state="readonly")
@@ -617,6 +752,7 @@ class Desktop:
         operations = {"image_generation": "Image generation", "image_upscale": "Image upscale",
                       "metadata_generation": "Metadata"}
         providers = {"vertex": "Vertex AI", "gflow": "gflow", "nim": "NIM", "local": "Local",
+                     "codex_cli": "Codex CLI", "agy_cli": "AGY CLI", "auto_chain": "Auto Chain",
                      "gemini-developer": "Gemini API", "openrouter": "OpenRouter"}
         ttk.Label(panel, text="Each retry counts separately. Reused files count as zero.").pack(anchor="w", pady=(0, 8))
         columns = [("step", "Step", 143), ("source", "Source", 108), ("model", "Model", 410),
@@ -755,6 +891,56 @@ class Desktop:
 
         threading.Thread(target=push, daemon=True).start()
 
+    def _metadata_dropdown_values(self) -> tuple[str, ...]:
+        return (self.metadata_auto_label, "Codex CLI", "AGY CLI", *METADATA_MODELS[:1], *METADATA_MODELS[3:])
+
+    def refresh_metadata_chain_ui(self, cfg: dict | None = None):
+        was_auto = self.metadata_model.get() == self.metadata_auto_label or self.metadata_model.get().startswith("Auto Chain:")
+        self.metadata_chain_cfg = cfg if cfg is not None else load_metadata_chain_config(ROOT)
+        self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
+        self.metadata_picker.configure(values=self._metadata_dropdown_values())
+        if was_auto:
+            self.metadata_model.set(self.metadata_auto_label)
+        if getattr(self, "video_tab", None) is not None and hasattr(self.video_tab, "refresh_metadata_chain_ui"):
+            self.video_tab.refresh_metadata_chain_ui(self.metadata_chain_cfg)
+
+    def on_cli_models_scanned(self, scan_result: dict, *, from_self: bool = False):
+        state = scan_result.get("state") if isinstance(scan_result, dict) else None
+        summary_text = str(scan_result.get("summary_text") or "").strip() if isinstance(scan_result, dict) else ""
+        if state is not None and getattr(self, "planner_tab", None) is not None:
+            self.planner_tab.apply_cli_models_state(state, summary_text=summary_text)
+        if from_self and summary_text:
+            self.append(summary_text)
+            self.current.set(summary_text)
+
+    def scan_cli_models(self):
+        if self.scanning_cli_models:
+            return
+        self.scanning_cli_models = True
+        self.scan_cli_models_button.configure(text="扫描中…", state="disabled")
+        self.append("Scanning local codex CLI and agy CLI for available / new models…")
+
+        def _worker():
+            try:
+                res = scan_all_cli_models(ROOT)
+            except Exception as exc:
+                self.events.put({"cli_scan_done": True, "cli_scan_error": redactor(ROOT)(exc)})
+            else:
+                self.events.put({"cli_scan_done": True, "cli_scan_result": res})
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def open_metadata_order_dialog(self):
+        def _on_saved(saved_cfg):
+            self.refresh_metadata_chain_ui(saved_cfg)
+            self.metadata_model.set(self.metadata_auto_label)
+            self.append(f"Updated Metadata fallback order: {self.metadata_auto_label}")
+
+        def _on_scanned(scan_res):
+            self.on_cli_models_scanned(scan_res, from_self=True)
+
+        open_metadata_chain_dialog(self.window, ROOT, on_saved=_on_saved, on_models_scanned=_on_scanned)
+
     def choose_image_model(self, _event=None):
         label = self.image_model.get()
         if label.startswith("MiniMax H3 Image "):
@@ -799,6 +985,7 @@ class Desktop:
         self.endpoint_entry.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
         self.metadata_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
+        self.metadata_order_button.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
         self.worker_picker.state(["disabled" if self.active or local else "!disabled"])
         for index, entry in enumerate(self.generation_entries):
             entry.state(["disabled" if self.active or (index < 2 and (local or not pro)) else "!disabled"])
@@ -829,9 +1016,21 @@ class Desktop:
             local = self.local_test.get()
             testing = self.offline_test.get() and not local
             live = not (testing or local)
-            metadata_model = self.metadata_model.get().strip()
-            if metadata_model.casefold() == NIM_METADATA_PRESET:
+            raw_meta_choice = self.metadata_model.get().strip()
+            metadata_chain_arg = None
+            if raw_meta_choice == self.metadata_auto_label or raw_meta_choice.startswith("Auto Chain:") or raw_meta_choice.casefold() == AUTO_METADATA_CHAIN_PRESET:
+                self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
+                active_ids = active_metadata_chain_ids(self.metadata_chain_cfg)
+                metadata_model = AUTO_METADATA_CHAIN_PRESET
+                metadata_chain_arg = ",".join(active_ids)
+            elif raw_meta_choice.casefold() in {"codex cli", "codex-cli", "codex_cli"}:
+                metadata_model = CODEX_CLI_MODEL
+            elif raw_meta_choice.casefold() in {"agy cli", "agy-cli", "agy_cli"}:
+                metadata_model = AGY_CLI_MODEL
+            elif raw_meta_choice.casefold() == NIM_METADATA_PRESET:
                 metadata_model = NIM_METADATA_PRESET
+            else:
+                metadata_model = raw_meta_choice
             if live and not metadata_model:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
@@ -884,6 +1083,8 @@ class Desktop:
             return
         self.active = True
         self.local_run = local
+        self.active_run_selection = None
+        self.active_run_status = None
         self.reset_asset_cards()
         self.lane_overviews.clear()
         self.lane_totals.clear()
@@ -923,6 +1124,8 @@ class Desktop:
             args.append("--offline-test")
         else:
             args.extend(("--metadata-model", metadata_model))
+            if metadata_chain_arg:
+                args.extend(("--metadata-chain", metadata_chain_arg))
             if self.generation_route.get() != "Local":
                 args.extend(("--image-model", IMAGE_MODELS[self.image_model.get()]))
                 if self.image_thinking_level.get() != "Default":
@@ -967,6 +1170,16 @@ class Desktop:
         pending = [row for row in rows if row["selectable"]]
         eligible = {lane: {row["source_file"] for row in pending if row["lanes"][lane]["selectable"]} for lane in lanes}
         selected = {lane: set() for lane in lanes}
+        upload_platform = preview.get("upload_platform", "adobe")
+        preselect = getattr(self, "pending_preselect_queue", None)
+        self.pending_preselect_queue = None
+        failed_selection = getattr(self, "last_failed_selection", None) or load_failed_selection(ROOT)
+        preselected, preselect_reason = resolve_preview_preselection(
+            lanes, eligible, upload_platform, explicit_queue=preselect, failed_selection=failed_selection,
+        )
+        for lane in lanes:
+            selected[lane].update(preselected[lane])
+        restored_files = {path for paths in preselected.values() for path in paths}
         new = sum(row["git_change"] == "New" for row in rows)
         updated = sum(row["git_change"] == "Updated" for row in rows)
         invalid = sum(any(data["status"] == "Invalid" for data in row["lanes"].values()) for row in rows)
@@ -982,10 +1195,17 @@ class Desktop:
         ttk.Label(panel, text=f"Pulled {new} new and {updated} updated JSON files  •  "
                              f"{len(pending)} runnable queues / {runnable_images} images"
                              f"  •  {invalid} invalid").pack(anchor="w")
-        platform = "Dreamstime" if preview.get("upload_platform") == "dreamstime" else "Adobe Stock"
+        platform = "Dreamstime" if upload_platform == "dreamstime" else "Adobe Stock"
         backfill = any(row["lanes"][lane].get("backfill") for row in pending for lane in lanes)
         hint = "  •  Select older queues to generate new Dreamstime images" if backfill else ""
         ttk.Label(panel, text=f"Start Selected uploads to {platform}{hint}").pack(anchor="w")
+        if preselect_reason == "retry_failed" and restored_files:
+            ttk.Label(
+                panel,
+                text=f"已自动勾选上次上传失败的 {len(restored_files)} 个队列 JSON（可直接点 Start Selected 重试，也可手动增减）",
+                foreground="#194f70",
+            ).pack(anchor="w")
+            self.append(f"Auto-selected {len(restored_files)} queue(s) from the previous failed run.")
         route_label = " + ".join(lane.title() for lane in lanes)
         legend = f"Generated / To generate / Uploaded ({route_label})  •  — = unavailable"
         ttk.Label(panel, text=legend).pack(anchor="w", pady=(0, 10))
@@ -1085,15 +1305,18 @@ class Desktop:
         def confirm():
             if not any(selected.values()):
                 return
+            confirmed_payload = {lane: sorted(paths) for lane, paths in selected.items()}
             try:
                 stream = self.worker_input
                 if stream is None or stream.closed:
                     raise OSError("The worker is no longer waiting for confirmation.")
-                stream.write(json.dumps({lane: sorted(paths) for lane, paths in selected.items()}) + "\n")
+                stream.write(json.dumps(confirmed_payload) + "\n")
                 stream.flush()
             except (OSError, ValueError) as exc:
                 self.append(f"Could not start: {exc}")
                 return
+            self.active_run_selection = {"upload_platform": upload_platform, "selected": confirmed_payload}
+            self.active_run_status = None
             self.dismiss_preview()
             self.stage.set("Starting selected queues")
 
@@ -1147,17 +1370,12 @@ class Desktop:
                            command=lambda lane=lane, all_files=all_files: select_lane(lane, all_files)).pack(side="left", padx=(0, 4))
             table.bind(f"<KeyPress-{lane[0]}>",
                        lambda _event, lane=lane: toggle(lane, table.focus()) if table.focus() else None)
-        preselect = getattr(self, "pending_preselect_queue", None)
-        self.pending_preselect_queue = None
-        if preselect:
-            for index, row in enumerate(visible):
-                if row["source_file"] == preselect:
-                    for lane in lanes:
-                        if preselect in eligible[lane]:
-                            selected[lane].add(preselect)
-                    table.selection_set(str(index))
-                    table.focus(str(index))
-                    table.see(str(index))
+        if restored_files:
+            for item_id in table.get_children():
+                if visible[int(item_id)]["source_file"] in restored_files:
+                    table.selection_set(item_id)
+                    table.focus(item_id)
+                    table.see(item_id)
                     show_details()
                     break
         update_selection()
@@ -1196,6 +1414,27 @@ class Desktop:
             winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
         except (ImportError, RuntimeError):
             self.window.bell()
+
+    def _record_run_outcome(self, *, status=None, exit_code=None):
+        active = getattr(self, "active_run_selection", None)
+        if status is not None:
+            self.active_run_status = status
+            if active:
+                if status in FAILED_RUN_STATUSES:
+                    self.last_failed_selection = save_failed_selection(
+                        ROOT, active["upload_platform"], active["selected"], status=status,
+                    )
+                elif status in {"COMPLETE", "NO_WORK"}:
+                    clear_failed_selection(ROOT)
+                    self.last_failed_selection = None
+        if exit_code is not None:
+            if exit_code and active and getattr(self, "active_run_status", None) not in {"COMPLETE", "NO_WORK"}:
+                self.last_failed_selection = save_failed_selection(
+                    ROOT, active["upload_platform"], active["selected"],
+                    status=getattr(self, "active_run_status", None) or "FAILED",
+                )
+            self.active_run_selection = None
+            self.active_run_status = None
 
     def poll(self):
         for _ in range(100):
@@ -1242,6 +1481,15 @@ class Desktop:
                 pushed_commit = event.get("pushed_commit")
                 if pushed_commit and (not self.active or self.commit_sha == pushed_commit):
                     self.set_commit(pushed_commit, True)
+            if event.get("cli_scan_done"):
+                self.scanning_cli_models = False
+                self.scan_cli_models_button.configure(text="扫描 CLI 模型", state="normal")
+                if event.get("cli_scan_error"):
+                    err = event["cli_scan_error"]
+                    self.append(f"CLI model scan failed: {err}")
+                    self.current.set(f"模型扫描失败：{err}")
+                elif event.get("cli_scan_result"):
+                    self.on_cli_models_scanned(event["cli_scan_result"], from_self=True)
             if event.get("source"):
                 self.current.set(event["source"])
             if "total" in event:
@@ -1265,6 +1513,7 @@ class Desktop:
                     if panel:
                         panel.finish(report["status"], report.get("last_error", ""))
                     continue
+                self._record_run_outcome(status=report.get("status"))
                 if "model_calls" in report:
                     self.model_calls = report["model_calls"]
                     total_calls = sum(row["calls"] for row in self.model_calls)
@@ -1291,6 +1540,7 @@ class Desktop:
             if event.get("preview") and not (self.closing or (self.run_dir / "stop.request").exists()):
                 self.show_preview(event["preview"])
             if "exit" in event:
+                self._record_run_outcome(exit_code=event["exit"])
                 for panel in self.progress_panels.values():
                     panel.clear_countdowns()
                     for asset_id in list(panel.asset_slots):
@@ -1350,9 +1600,22 @@ class Desktop:
         self.reset_asset_cards()
         self.start()
 
+    def handoff_planned_video_queue(self, queue_path: Path):
+        try:
+            rel = queue_path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            rel = queue_path.as_posix()
+        self.append(f"Prepared manual video queue: {rel}")
+        if getattr(self, "main_tabs", None) is not None and getattr(self, "video_frame", None) is not None:
+            self.main_tabs.select(self.video_frame)
+        if getattr(self, "video_tab", None) is not None:
+            self.video_tab.select_queue_file(queue_path)
+
     def close(self):
         if getattr(self, "planner_tab", None) is not None:
             self.planner_tab.cancel()
+        if getattr(self, "video_tab", None) is not None:
+            self.video_tab.stop()
         if self.active or self.pushing:
             self.closing = True
             if self.active:
@@ -1410,7 +1673,8 @@ def main():
     parser.add_argument("--image-model", choices=tuple(IMAGE_MODELS.values()), help=argparse.SUPPRESS)
     parser.add_argument("--image-thinking-level", choices=("MINIMAL", "MEDIUM", "HIGH"), help=argparse.SUPPRESS)
     parser.add_argument("--metadata-model", help=argparse.SUPPRESS)
-    parser.add_argument("--metadata-provider", choices=("vertex", "gemini-developer", "nim"),
+    parser.add_argument("--metadata-chain", help=argparse.SUPPRESS)
+    parser.add_argument("--metadata-provider", choices=("auto_chain", "codex_cli", "agy_cli", "vertex", "gemini-developer", "nim"),
                         help=argparse.SUPPRESS)
     parser.add_argument("--temperature", type=float, default=1.0, help=argparse.SUPPRESS)
     parser.add_argument("--top-p", type=float, default=0.95, help=argparse.SUPPRESS)
@@ -1433,7 +1697,8 @@ def main():
         except ValueError as exc:
             parser.error(str(exc))
         return worker(args.worker, args.cdp, args.profile, args.offline_test, args.image_model, args.metadata_model,
-                      metadata_provider=args.metadata_provider, temperature=args.temperature,
+                      metadata_provider=args.metadata_provider, metadata_chain=args.metadata_chain,
+                      temperature=args.temperature,
                       top_p=args.top_p, max_images=args.max_images, max_workers=args.max_workers,
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,

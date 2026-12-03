@@ -33,6 +33,8 @@ def _copy_repo_contracts(dest_root: Path) -> None:
         "planner_video_v1.txt",
     ):
         shutil.copy2(REPO_ROOT / "config" / "prompts" / name, dest_root / "config" / "prompts" / name)
+    for name in ("camera_motions.json", "visual_styles.json"):
+        shutil.copy2(REPO_ROOT / "config" / name, dest_root / "config" / name)
 
 
 def _sample_trends_report(*, gprop: str = "") -> dict:
@@ -1483,6 +1485,394 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc, 0)
+
+    def test_video_modes_types_gui_planner_and_video_tab_manager(self):
+        import stock_batch_manager
+        from stock_pipeline import manager_planner as mp
+        from stock_pipeline import manager_video as mv
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            ref_img = root / "output" / "sample_ref.png"
+            ref_img.parent.mkdir(parents=True)
+            ref_img.write_bytes(b"fake-png")
+
+            seen_prompts: list[str] = []
+
+            def fake_video_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_prompts.append(cmd[cmd.index("-p") + 1])
+                items = [
+                    {
+                        "theme": "Sunlit Travertine Pedestal Dappled Window Shadows Motion",
+                        "category_hint": "product_stage_motion",
+                        "aspect_ratio": "9:16",
+                        "duration": 14,  # Exceeds 10s loop limit -> must be clamped to 10s
+                        "prompt": (
+                            "Locked static tripod vertical 9:16 shot of a sunlit minimalist travertine stone "
+                            "pedestal on a linen surface with gentle cyclical olive leaf shadows swaying softly "
+                            "and returning seamlessly to the opening frame, clean center landing zone, zero text."
+                        ),
+                        "trend_signal": "product mockup reels video",
+                        "buyer_use_case": "Skincare and beverage vertical ad compositing stage",
+                    }
+                ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "i2v loop stage clip", "items": items})}),
+                    stderr="",
+                )
+
+            # 1) Plan i2v_loop + product_stage_motion via Tab 1 execute_manual_plan (kind="video")
+            outcome = mp.execute_manual_plan(
+                project_root=root,
+                kind="video",
+                user_idea="阳光洞石展示台光影无缝循环竖屏视频",
+                trends_keywords="",
+                trends_mode="skip",
+                trends_geo="US",
+                count=1,
+                aspect_ratios="9:16",
+                video_mode="i2v_loop",
+                video_type="product_stage_motion",
+                video_model="omni-1.2-flash",
+                video_scale="1080p",
+                video_duration=8,
+                planner="agy",
+                enable_web_research=False,
+                planner_runner=lambda **kw: qp.plan_stock_queue(
+                    executable="C:/Tools/agy.exe",
+                    run_fn=fake_video_run,
+                    **kw,
+                ),
+                progress=lambda _: None,
+            )
+            res = outcome["result"]
+            self.assertEqual(res.kind, "video")
+            self.assertEqual(res.video_mode, "i2v_loop")
+            self.assertEqual(res.video_type, "product_stage_motion")
+            self.assertIn("SEAMLESS LOOP IMAGE-TO-VIDEO", seen_prompts[0])
+            self.assertIn("EMPTY PRODUCT STAGE / MOCKUP MOTION", seen_prompts[0])
+            assert res.queue is not None
+            clip = res.queue["videos"][0]
+            self.assertEqual(clip["mode"], "i2v")
+            self.assertTrue(clip["loop"])
+            self.assertEqual(clip["duration"], 10)  # clamped to END_FRAME_MAX_DURATION
+            self.assertEqual(clip["category_hint"], "product_stage_motion")
+            self.assertIn("视频 (i2v_loop · product_stage_motion)", mp.format_research_summary(res))
+            self.assertIn("gflow i2v (无缝循环)", mp.format_asset_research(clip))
+
+            # 2) Save edited video draft without initial_frame yet -> must save to queues/video/ cleanly
+            saved_video_q = qp.validate_and_save_video_queue(root, res.queue, filename_prefix="manual_video")
+            self.assertEqual(saved_video_q.parent, root / "queues" / "video")
+            self.assertTrue(saved_video_q.name.startswith("manual_video_loop_"))
+
+            # 3) Tab 3 inspect_video_queue_state detects missing initial_frame cleanly
+            listed = mv.list_video_queue_files(root)
+            self.assertEqual(listed, [saved_video_q])
+            state = mv.inspect_video_queue_state(root, saved_video_q)
+            self.assertEqual(state["total"], 1)
+            self.assertEqual(state["missing_media_count"], 1)
+            self.assertTrue(state["clips"][0]["media_missing"])
+            self.assertEqual(state["clips"][0]["mode_display"], "i2v↻")
+
+            # 4) Attach initial_frame & save in-place -> preserves run_id & clears missing_media_count
+            orig_run_id = state["run_id"]
+            state["queue_data"]["videos"][0]["initial_frame"] = "output/sample_ref.png"
+            mv.save_video_queue_media_updates(root, saved_video_q, state["queue_data"])
+            state2 = mv.inspect_video_queue_state(root, saved_video_q)
+            self.assertEqual(state2["run_id"], orig_run_id)
+            self.assertEqual(state2["missing_media_count"], 0)
+            self.assertFalse(state2["clips"][0]["media_missing"])
+
+            # 5) Test Desktop.handoff_planned_video_queue switches to Tab 3 and loads queue
+            desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+            desktop.main_tabs = mock.Mock()
+            desktop.video_frame = object()
+            desktop.video_tab = mock.Mock()
+            desktop.append = mock.Mock()
+            with mock.patch.object(stock_batch_manager, "ROOT", root):
+                stock_batch_manager.Desktop.handoff_planned_video_queue(desktop, saved_video_q)
+            desktop.main_tabs.select.assert_called_once_with(desktop.video_frame)
+            desktop.video_tab.select_queue_file.assert_called_once_with(saved_video_q)
+
+            # 6) Test manual video Trends uses gprop="youtube" and google_trends_video_manual_ filename
+            collector = mock.Mock()
+            collector.collect.return_value = _sample_trends_report(gprop="youtube")
+            vt_path, _vt_sum, _vt_warn = qp.run_manual_trends_research(
+                root,
+                keywords="motion background, coffee b roll",
+                geo="US",
+                kind="video",
+                collector=collector,
+                progress=lambda _: None,
+            )
+            self.assertTrue(vt_path.name.startswith("google_trends_video_manual_"))
+            self.assertEqual(collector.collect.call_args.kwargs.get("gprop"), "youtube")
+
+            # 7) CLI dry-run with --kind video --video-mode r2v --video-type abstract_3d_loop --reference-image
+            with mock.patch.object(planner_cli, "PROJECT_ROOT", root):
+                rc = planner_cli.main(
+                    [
+                        "--kind", "video",
+                        "--video-mode", "r2v",
+                        "--video-type", "abstract_3d_loop",
+                        "--reference-image", str(ref_img),
+                        "--count", "2",
+                        "--allow-no-trends",
+                        "--dry-run-prompt",
+                        "--quiet",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            briefs = sorted((root / "work_io" / "topic_finder" / "planner_briefs").glob("brief_video_*.json"))
+            latest_brief = json.loads(briefs[-1].read_text(encoding="utf-8"))
+            self.assertEqual(latest_brief["video_mode"], "r2v")
+            self.assertEqual(latest_brief["video_type"], "abstract_3d_loop")
+            self.assertEqual(latest_brief["video_defaults"]["reference_image_count"], 1)
+
+    def test_camera_motions_and_shared_visual_styles_catalogs_image_video_and_cli(self):
+        import io
+        from contextlib import redirect_stdout
+        from stock_pipeline import creative_catalogs as cc
+        from stock_pipeline import manager_planner as mp
+
+        # 1) Validate real JSON catalogs in repo config/
+        cam_cat = cc.load_camera_motions_catalog(REPO_ROOT)
+        style_cat = cc.load_visual_styles_catalog(REPO_ROOT)
+        self.assertGreaterEqual(len(cam_cat["camera_motions"]), 24)
+        self.assertGreaterEqual(len(cam_cat["subject_motions"]), 8)
+        self.assertGreaterEqual(len(style_cat["visual_styles"]), 18)
+        self.assertIn("orbit_360", cam_cat["camera_by_id"])
+        self.assertIn("turntable_spin_loop", cam_cat["camera_by_id"])
+        self.assertIn("claymation_3d", style_cat["style_by_id"])
+        self.assertIn("wool_felt_plush", style_cat["style_by_id"])
+        self.assertIn("editorial_gouache", style_cat["style_by_id"])
+        self.assertEqual(cc.get_camera_motion_choices(REPO_ROOT)[0][1], "auto")
+        self.assertEqual(cc.get_camera_motion_choices(REPO_ROOT)[1][1], "mix_variety")
+        self.assertEqual(cc.get_visual_style_choices(REPO_ROOT, kind="image")[0][1], "auto")
+        self.assertEqual(cc.get_visual_style_choices(REPO_ROOT, kind="video")[1][1], "mix_variety")
+
+        # Loop-safe filtering for i2v_loop + mix_variety
+        _blocks, loop_meta = cc.build_creative_guidance(
+            REPO_ROOT,
+            kind="video",
+            camera_motion="mix_variety",
+            video_mode="i2v_loop",
+            video_type="character_mascot",
+        )
+        self.assertTrue(loop_meta["camera_motion_pool"])
+        for cid in loop_meta["camera_motion_pool"]:
+            self.assertTrue(cam_cat["camera_by_id"][cid]["loop_safe"])
+
+        # Unknown preset IDs must fail fast with ValueError
+        with self.assertRaises(ValueError):
+            cc.normalize_camera_motion_id(REPO_ROOT, "nonexistent_camera_move")
+        with self.assertRaises(ValueError):
+            cc.normalize_visual_style_id(REPO_ROOT, "nonexistent_visual_style", kind="image")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+
+            # 2) Video planning with character_mascot + orbit_360 + idle_cute_alive + claymation_3d
+            seen_video_prompts: list[str] = []
+
+            def fake_character_video_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_video_prompts.append(cmd[cmd.index("-p") + 1])
+                items = [
+                    {
+                        "theme": "Hand-Sculpted Clay Shiba Puppy 360 Orbit Studio Showcase",
+                        "category_hint": "character_mascot",
+                        "aspect_ratio": "16:9",
+                        "duration": 8,
+                        "camera_motion": "orbit_360",
+                        "subject_motion": "idle_cute_alive",
+                        "visual_style": "claymation_3d",
+                        "prompt": (
+                            "Smooth constant-speed 360-degree circular orbital camera movement gliding around a "
+                            "hand-sculpted matte polymer clay original Shiba Inu puppy sitting on a warm cream "
+                            "miniature studio plinth, gentle breathing, soft ear twitch and cheerful blink, soft "
+                            "diffused studio lighting, creamy bokeh backdrop, zero text, zero logos, zero cuts."
+                        ),
+                        "trend_signal": "3d clay character loop commercial",
+                        "buyer_use_case": "Pet brand hero mascot video and cheerful app intro",
+                    }
+                ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "Clay animal 360 orbit", "items": items})}),
+                    stderr="",
+                )
+
+            v_outcome = mp.execute_manual_plan(
+                project_root=root,
+                kind="video",
+                user_idea="软陶黏土小柴犬 360 度环绕展示",
+                trends_keywords="",
+                trends_mode="skip",
+                trends_geo="US",
+                count=1,
+                aspect_ratios="16:9",
+                video_mode="t2v",
+                video_type="character_mascot",
+                camera_motion="orbit_360",
+                subject_motion="idle_cute_alive",
+                visual_style="claymation_3d",
+                planner="agy",
+                planner_runner=lambda **kw: qp.plan_stock_queue(
+                    executable="C:/Tools/agy.exe",
+                    run_fn=fake_character_video_run,
+                    **kw,
+                ),
+                progress=lambda _: None,
+            )
+            v_res = v_outcome["result"]
+            self.assertEqual(v_res.video_type, "character_mascot")
+            self.assertEqual(v_res.camera_motion, "orbit_360")
+            self.assertEqual(v_res.subject_motion, "idle_cute_alive")
+            self.assertEqual(v_res.visual_style, "claymation_3d")
+            self.assertIn("CAMERA MOTION OVERRIDE (`orbit_360`", seen_video_prompts[0])
+            self.assertIn("SUBJECT / ENTITY MOTION MANDATE (`idle_cute_alive`", seen_video_prompts[0])
+            self.assertIn("VISUAL STYLE MANDATE (`claymation_3d`", seen_video_prompts[0])
+            self.assertIn("STYLIZED CHARACTER, ANIMAL & MASCOT SHOWCASE", seen_video_prompts[0])
+
+            # Default cartoon-animal cliché avoid rule must be relaxed while copyright safety remains!
+            v_brief = json.loads(v_res.brief_path.read_text(encoding="utf-8"))
+            self.assertFalse(any("cartoon animals" in t.lower() for t in v_brief["avoid_topics"]))
+            self.assertTrue(any("copyrighted fictional characters" in t.lower() for t in v_brief["avoid_topics"]))
+            self.assertEqual(v_brief["creative_direction"]["camera_motion"], "orbit_360")
+            self.assertEqual(v_brief["creative_direction"]["visual_style"], "claymation_3d")
+
+            assert v_res.queue is not None
+            self.assertEqual(v_res.queue["camera_motion"], "orbit_360")
+            self.assertEqual(v_res.queue["visual_style"], "claymation_3d")
+            clip = v_res.queue["videos"][0]
+            self.assertEqual(clip["camera_motion"], "orbit_360")
+            self.assertEqual(clip["subject_motion"], "idle_cute_alive")
+            self.assertEqual(clip["visual_style"], "claymation_3d")
+            self.assertIn("orbit_360", mp.format_research_summary(v_res))
+            self.assertIn("claymation_3d", mp.format_asset_research(clip))
+
+            saved_vq = qp.validate_and_save_video_queue(root, v_res.queue)
+            reloaded_vq = json.loads(saved_vq.read_text(encoding="utf-8"))
+            self.assertEqual(reloaded_vq["videos"][0]["camera_motion"], "orbit_360")
+            self.assertEqual(reloaded_vq["videos"][0]["visual_style"], "claymation_3d")
+
+            # 3) Shared visual_style applied to IMAGE planning (must pass topic_queue.schema.json!)
+            seen_img_prompts: list[str] = []
+
+            def fake_styled_image_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format --json-schema -p", stderr="")
+                seen_img_prompts.append(cmd[cmd.index("-p") + 1])
+                items = [
+                    {
+                        "domain": "Seasonal Craft & Pet Care",
+                        "theme": "Needle-Felted Wool Fox Autumn Woodland Copy-Space Backdrop",
+                        "source_type": "SEASONAL_COMMERCIAL",
+                        "topic_score": 91,
+                        "palette": "warm oatmeal, burnt cinnamon, sage green, cream wool, soft ochre",
+                        "aspect_ratio": "16:9",
+                        "prompt": (
+                            "Horizontal 16:9 artisanal needle-felted wool craft scene anchored on the right side "
+                            "showing a cozy handcrafted wool-felt fox beside tiny felt acorns and autumn leaves on "
+                            "warm oatmeal linen, preserving 58 percent quiet cream wool backdrop copy space on the "
+                            "left, backlit soft wool fibers, shallow macro depth of field, zero text, zero logos."
+                        ),
+                        "negative_prompt": "text, letters, logos, watermark, wet fur, creepy doll, copyrighted character",
+                        "research": {
+                            "buyer_persona": "Children's book publisher and boutique stationery brand",
+                            "buyer_use_case": "Autumn campaign hero banner and storybook poster",
+                            "art_direction": "Needle-felted wool and soft handmade plush craft",
+                            "visual_style": "wool_felt_plush",
+                            "copy_space": "Left 58% quiet warm cream backdrop",
+                            "metadata_seed_keywords": ["wool felt fox", "handmade craft background", "copy space"],
+                        },
+                    }
+                ]
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "Wool felt image test", "items": items})}),
+                    stderr="",
+                )
+
+            i_outcome = mp.execute_manual_plan(
+                project_root=root,
+                kind="image",
+                user_idea="羊毛毡手工小狐狸秋季留白商业背景",
+                trends_keywords="",
+                trends_mode="skip",
+                trends_geo="US",
+                image_type="commercial_background",
+                count=1,
+                aspect_ratios="16:9",
+                visual_style="wool_felt_plush",
+                planner="agy",
+                planner_runner=lambda **kw: qp.plan_stock_queue(
+                    executable="C:/Tools/agy.exe",
+                    run_fn=fake_styled_image_run,
+                    **kw,
+                ),
+                progress=lambda _: None,
+            )
+            i_res = i_outcome["result"]
+            self.assertEqual(i_res.visual_style, "wool_felt_plush")
+            self.assertIn("VISUAL STYLE MANDATE (`wool_felt_plush`", seen_img_prompts[0])
+            assert i_res.queue is not None
+            self.assertEqual(i_res.queue["research"]["visual_style"], "wool_felt_plush")
+            self.assertEqual(i_res.queue["assets"][0]["research"]["visual_style"], "wool_felt_plush")
+            self.assertIn("wool_felt_plush", mp.format_research_summary(i_res))
+            self.assertIn("wool_felt_plush", mp.format_asset_research(i_res.queue["assets"][0]))
+
+            saved_iq = qp.validate_and_save_image_queue(root, i_res.queue)
+            self.assertTrue(saved_iq.is_file())
+
+            # 4) CLI smoke tests: --list-styles, --list-camera-motions, and dry-run with new flags
+            with mock.patch.object(planner_cli, "PROJECT_ROOT", root):
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc_list = planner_cli.main(["--list-styles", "--list-camera-motions"])
+                self.assertEqual(rc_list, 0)
+                listed_text = buf.getvalue()
+                self.assertIn("claymation_3d", listed_text)
+                self.assertIn("orbit_360", listed_text)
+                self.assertIn("idle_cute_alive", listed_text)
+
+                rc_vid = planner_cli.main(
+                    [
+                        "--kind", "video",
+                        "--video-type", "hero_object_showcase",
+                        "--camera-motion", "orbit_180_arc",
+                        "--subject-motion", "hero_showcase_turn",
+                        "--visual-style", "ceramic_travertine_minimal",
+                        "--count", "2",
+                        "--allow-no-trends",
+                        "--dry-run-prompt",
+                        "--quiet",
+                    ]
+                )
+                self.assertEqual(rc_vid, 0)
+
+                rc_img = planner_cli.main(
+                    [
+                        "--kind", "image",
+                        "--image-type", "editorial_illustration",
+                        "--visual-style", "risograph_print",
+                        "--count", "2",
+                        "--allow-no-trends",
+                        "--dry-run-prompt",
+                        "--quiet",
+                    ]
+                )
+                self.assertEqual(rc_img, 0)
 
 
 if __name__ == "__main__":

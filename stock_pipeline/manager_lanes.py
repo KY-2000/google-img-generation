@@ -12,7 +12,12 @@ from .batch_manager import model_call_rows, preview_queues, run_manager
 from .local_image_test import ANSI_ESCAPE, LOCAL_IMAGE_MODELS, STEP_LINE, STEPS, local_command, run_sd_cli
 from .manager_queues import adopt_existing_finder_run, dreamstime_sources, runtime_queue, unnumbered_variant
 from .manager_runtime import redactor
-from .metadata_generator import NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET
+from .metadata_generator import (
+    AUTO_METADATA_CHAIN_PRESET,
+    NEMOTRON_VL_MODEL,
+    NIM_METADATA_MODELS,
+    NIM_METADATA_PRESET,
+)
 from .orchestrator import StockPipeline
 from .registry import Registry, now_iso
 
@@ -137,7 +142,8 @@ class LocalStockPipeline(StockPipeline):
 def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, should_stop, stop_file,
               cdp, profile, image_model, metadata_model, metadata_provider, temperature, top_p,
               max_images, max_workers, selected_by_lane=None, text_encoder=None, image_quant="Q4",
-              image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None):
+              image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None,
+              metadata_chain=None):
     lanes = ("cloud", "local") if route == "both" else (route,)
     plans = {lane: [source for source in sources
                     if selected_by_lane is None or source.source_file in selected_by_lane[lane]] for lane in lanes}
@@ -161,7 +167,17 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
     event_lock = Lock()
     upload_lock = Lock()
     metadata_fallback = Event() if metadata_model == NEMOTRON_VL_MODEL else None
-    nim_unavailable = {model: Event() for model in NIM_METADATA_MODELS} if metadata_model == NIM_METADATA_PRESET else None
+    is_chain = bool(metadata_chain) or metadata_model == AUTO_METADATA_CHAIN_PRESET or metadata_provider == AUTO_METADATA_CHAIN_PRESET
+    nim_unavailable = (
+        {model: Event() for model in NIM_METADATA_MODELS}
+        if (metadata_model == NIM_METADATA_PRESET or is_chain)
+        else None
+    )
+    metadata_unavailable = (
+        {key: Event() for key in ("codex_cli", "agy_cli", "vertex:gemini-4-hydrogen", "vertex:gemini-3.8-flash")}
+        if is_chain
+        else None
+    )
 
     @contextmanager
     def upload_slot(on_wait):
@@ -199,6 +215,10 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             options["metadata_fallback"] = metadata_fallback
         if nim_unavailable is not None:
             options["nim_unavailable"] = nim_unavailable
+        if metadata_chain is not None:
+            options["metadata_chain"] = metadata_chain
+        if metadata_unavailable is not None:
+            options["metadata_unavailable"] = metadata_unavailable
         if lane == "local":
             options.update(pipeline_factory=lambda **kwargs: LocalStockPipeline(
                                should_stop=should_stop, text_encoder=text_encoder, image_quant=image_quant, **kwargs),

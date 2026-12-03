@@ -36,10 +36,22 @@ from .cli_usage import (
     parse_codex_output_usage,
 )
 from .contracts import VALID_STOCK_ASPECT_RATIOS, validate_topic_queue
+from .creative_catalogs import (
+    AUTO_PRESET_ID,
+    MIX_VARIETY_PRESET_ID,
+    build_creative_guidance,
+    normalize_camera_motion_id,
+    normalize_subject_motion_id,
+    normalize_visual_style_id,
+    resolve_visual_style_spec,
+    should_relax_cartoon_animal_avoid,
+)
 from .gflow_video import (
     DEFAULT_VIDEO_MODEL,
     DEFAULT_VIDEO_SCALE,
+    END_FRAME_MAX_DURATION,
     MODEL_MAX_DURATION,
+    MODEL_REF_CAP,
     VALID_ADOBE_VIDEO_SCALES,
     VALID_VIDEO_ASPECTS,
 )
@@ -153,6 +165,215 @@ IMAGE_TYPE_SPECS: dict[str, dict[str, Any]] = {
     },
 }
 VALID_IMAGE_TYPES = tuple(IMAGE_TYPE_SPECS.keys())
+
+VIDEO_MODE_SPECS: dict[str, dict[str, Any]] = {
+    "t2v": {
+        "gflow_mode": "t2v",
+        "loop": False,
+        "tag": "t2v",
+        "guidance": (
+            "VIDEO GENERATION MODE — TEXT-TO-VIDEO (`t2v`): "
+            "Write self-contained English single-shot prompts describing camera stability, exact composition, "
+            "subject, continuous gentle physical motion, lighting/color grading, copy space, and strict exclusions."
+        ),
+    },
+    "i2v": {
+        "gflow_mode": "i2v",
+        "loop": False,
+        "tag": "i2v",
+        "guidance": (
+            "VIDEO GENERATION MODE — IMAGE-TO-VIDEO (`i2v`, start keyframe driven, optional end frame): "
+            "Write prompts specifically engineered to animate a still starting keyframe (`initial_frame`) cleanly "
+            "on Google Flow without morphing or breaking geometry. Clearly specify what stays anchored/static, "
+            "which subtle natural elements move (e.g. gentle breeze, soft shadow drift, slow steam, rippling light, "
+            "ultra-slow steady dolly push-in), consistent lighting/exposure, and zero sudden cuts or object hallucination."
+        ),
+    },
+    "i2v_loop": {
+        "gflow_mode": "i2v",
+        "loop": True,
+        "tag": "loop",
+        "guidance": (
+            "VIDEO GENERATION MODE — SEAMLESS LOOP IMAGE-TO-VIDEO (`i2v_loop`, start frame = end frame, MAX 10s): "
+            "Design strictly cyclical, reversible, continuous ambient motion (gentle water ripples, swaying leaf "
+            "shadows, softly drifting light ribbons, steady subtle steam, breathing abstract glass refraction) that "
+            "returns seamlessly to its exact opening frame with zero visible seam, jump, or one-way displacement. "
+            "Keep `duration` strictly between 5 and 10 seconds (prefer 6 or 8 seconds)."
+        ),
+    },
+    "r2v": {
+        "gflow_mode": "r2v",
+        "loop": False,
+        "tag": "r2v",
+        "guidance": (
+            "VIDEO GENERATION MODE — REFERENCE-TO-VIDEO / INGREDIENTS (`r2v`, driven by 1-7 reference images): "
+            "Write prompts that integrate the supplied reference image subject(s), material texture, props, or art "
+            "style consistently into a single continuous commercial shot. Preserve the referenced subject's visual "
+            "identity, palette, and craftsmanship while directing smooth, realistic motion, steady studio/natural "
+            "lighting, uncluttered copy space where appropriate, and zero brand text or warping."
+        ),
+    },
+}
+VALID_VIDEO_PLANNER_MODES = tuple(VIDEO_MODE_SPECS.keys())
+
+VIDEO_TYPE_SPECS: dict[str, dict[str, Any]] = {
+    "mixed_commercial": {
+        "tag": "mix",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "motion_background",
+        "guidance": "",
+    },
+    "motion_background": {
+        "tag": "mbg",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "motion_background",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — COMMERCIAL MOTION BACKGROUND (`motion_background`): "
+            "Design sleek, uncluttered abstract or architectural motion backdrops (frosted fluted glass light "
+            "ribbons, soft silk gradient waves, subtle sunlit wall caustics, muted geometric refraction) with "
+            "generous clean copy space for corporate titles, SaaS hero banners, and presentation decks. "
+            "Set `category_hint` to `motion_background`."
+        ),
+    },
+    "reels_backdrop": {
+        "tag": "reels",
+        "default_aspects": ("9:16",),
+        "default_hint": "reels_backdrop",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — VERTICAL REELS / SHORTS BACKDROP (`reels_backdrop`): "
+            "Design vertical 9:16 aesthetic backgrounds tailored for Instagram Reels, YouTube Shorts, and TikTok "
+            "quote/typography overlays (dappled botanical shadows on limewash plaster, soft morning linen curtains, "
+            "calm sunlit ceramic nook) leaving 55-65% quiet central/upper copy space. "
+            "Set `category_hint` to `reels_backdrop`."
+        ),
+    },
+    "broll_lifestyle": {
+        "tag": "broll",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "broll_lifestyle",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — SLOW-MOTION CULINARY & LIFESTYLE B-ROLL (`broll_lifestyle`): "
+            "Design tactile, locked-tripod slow-motion editorial B-roll clips (matcha whisking, espresso pour, "
+            "ceramic studio steam, artisan desk ambiance, sunlit wellness objects) with unbranded props, realistic "
+            "physics, rich depth of field, and zero human faces or fingers. "
+            "Set `category_hint` to `broll_lifestyle`."
+        ),
+    },
+    "nature_ambient": {
+        "tag": "nature",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "nature_ambient",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — NATURE & AMBIENT ATMOSPHERE (`nature_ambient`): "
+            "Design meditative, authentic nature ambiance (slow raindrops gliding down glass, golden-hour leaf "
+            "breeze, calm water ripples, drifting mist through pines, sunlit dust motes) with steady exposure, "
+            "organic motion, and zero jitter or flickering. Set `category_hint` to `nature_ambient`."
+        ),
+    },
+    "abstract_3d_loop": {
+        "tag": "abs3d",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "abstract_3d_loop",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — MINIMALIST 3D / GLASS FLUID MOTION (`abstract_3d_loop`): "
+            "Design high-end minimalist 3D studio motion graphics (translucent curved glass ribs, matte ceramic "
+            "ribbon waves, iridescent pearl fluid folds, soft travertine/opal geometric motion) with clean luxury "
+            "studio lighting and calm pacing suitable for tech/beauty/design brands. "
+            "Set `category_hint` to `abstract_3d_loop`."
+        ),
+    },
+    "product_stage_motion": {
+        "tag": "stage",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "product_stage_motion",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — EMPTY PRODUCT STAGE / MOCKUP MOTION (`product_stage_motion`): "
+            "Design sunlit minimalist stone pedestals, travertine podiums, or linen tabletops with gently swaying "
+            "window-shadow caustics and a clean empty hero landing zone where commercial buyers can composite "
+            "their own product. Strictly zero bottles, brand labels, or placeholder text. "
+            "Set `category_hint` to `product_stage_motion`."
+        ),
+    },
+    "tech_data_visual": {
+        "tag": "tech",
+        "default_aspects": ("16:9",),
+        "default_hint": "tech_data_visual",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — CLEAN TECH / ABSTRACT DATA LIGHT FLOW (`tech_data_visual`): "
+            "Design refined, non-text enterprise tech motion backgrounds (smooth luminous optical fiber currents, "
+            "soft crystalline prism wave grids, calm deep-navy/teal light pulses) with clean negative space and "
+            "strictly zero illegible fake HUD text, numbers, UI widgets, or strobing flicker. "
+            "Set `category_hint` to `tech_data_visual`."
+        ),
+    },
+    "seasonal_motion": {
+        "tag": "season",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "seasonal_motion",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — SEASONAL & HOLIDAY MOTION SCENE (`seasonal_motion`): "
+            "Design tasteful commercial seasonal footage aligned with the upcoming 6-14 week buyer lead window "
+            "(spring blossom petals drifting, soft warm candle bokeh, botanical festive wreath shadow sway, "
+            "autumn golden leaves) with clean typography space and strictly zero text or greetings. "
+            "Set `category_hint` to `seasonal_motion`."
+        ),
+    },
+    "character_mascot": {
+        "tag": "char",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "character_mascot",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — STYLIZED CHARACTER, ANIMAL & MASCOT SHOWCASE (`character_mascot`): "
+            "Design 100% original, charming stylized animals, whimsical creatures, or friendly non-IP brand mascots "
+            "(for example hand-sculpted clay, needle-felted wool, matte vinyl collectible, or storybook 2D animals "
+            "performing cozy idle motions, gentle walks, or playful simple activities) framed with clean cinema "
+            "camera moves (such as 360°/180°/45° orbit, slow dolly push-in, turntable spin, or smooth side tracking). "
+            "Keep silhouettes simple and solid so anatomy stays coherent throughout camera movement; strictly zero "
+            "copyrighted characters, zero brand logos, and zero text. Set `category_hint` to `character_mascot`."
+        ),
+    },
+    "hero_object_showcase": {
+        "tag": "hero",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "hero_object_showcase",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — HERO OBJECT / SCULPTURAL ENTITY SHOWCASE (`hero_object_showcase`): "
+            "Design striking commercial close-up or orbital showcases of one unbranded hero entity — artisanal "
+            "ceramic vessels, sculptural botanicals, miniature architectural objects, sleek futuristic unbranded "
+            "hardware, glass sculptures, or luxury craft props — using purposeful camera moves (orbit, gentle arc, "
+            "macro push-in, rack focus, or turntable rotation) with rich sculpted lighting and strictly zero "
+            "trademarks, labels, or text. Set `category_hint` to `hero_object_showcase`."
+        ),
+    },
+    "diorama_architecture": {
+        "tag": "diorama",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "diorama_architecture",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — MINIATURE DIORAMA & ARCHITECTURAL WORLD (`diorama_architecture`): "
+            "Design enchanting miniature worlds, cozy cutaway rooms, paper-cut shadowboxes, or tilt-shift "
+            "architectural micro-scenes (tiny bakery village, botanical greenhouse, serene zen courtyard, seasonal "
+            "floating island) paired with deliberate dimensional camera moves (crane up, gentle orbit, slow dolly "
+            "out reveal, top-down rotation, or micro-FPV glide). Zero recognizable real landmarks, zero signage text, "
+            "and zero trademarks. Set `category_hint` to `diorama_architecture`."
+        ),
+    },
+    "custom_freeform": {
+        "tag": "custom",
+        "default_aspects": ("16:9", "9:16"),
+        "default_hint": "custom_freeform",
+        "guidance": (
+            "VIDEO TYPE OVERRIDE — CUSTOM FREEFORM COMMERCIAL VIDEO (`custom_freeform`): "
+            "Follow the user's creative direction, genre, subject, and pacing freely while preserving Google Flow "
+            "single-shot stability, steady exposure, and Adobe Stock legal safety (zero readable text, logos, "
+            "trademarks, watermarks, copyrighted characters, or recognizable real people). "
+            "Set `category_hint` to `custom_freeform`."
+        ),
+    },
+}
+VALID_VIDEO_TYPES = tuple(VIDEO_TYPE_SPECS.keys())
+VIDEO_CATEGORY_HINTS = tuple(key for key in VALID_VIDEO_TYPES if key != "mixed_commercial")
+
 VALID_PLANNERS = ("agy", "codex")
 VALID_BRIEF_MODES = ("auto", "inline", "file")
 VALID_REMIX_MODES = ("batch_swap", "style_expand")
@@ -249,6 +470,13 @@ class PlannerRunResult:
     remix_mode: str = ""
     remix_palette_mode: str = ""
     usage_report: dict[str, Any] | None = None
+    video_mode: str | None = None
+    video_type: str | None = None
+    visual_style: str = ""
+    camera_motion: str = ""
+    subject_motion: str = ""
+    planner_model: str = ""
+    planner_effort: str = ""
 
 
 def _seasonal_window_note() -> str:
@@ -818,11 +1046,38 @@ def load_remix_source_queue(path: Path) -> dict[str, Any]:
                 "buyer_use_case": buyer_use,
                 "duration": raw.get("duration"),
                 "category_hint": str(raw.get("category_hint") or "").strip(),
+                "mode": str(raw.get("mode") or "").strip().lower(),
+                "loop": bool(raw.get("loop", False)),
+                "model": str(raw.get("model") or "").strip(),
+                "scale": str(raw.get("scale") or "").strip().lower(),
+                "visual_style": str(
+                    raw.get("visual_style") or research.get("visual_style") or ""
+                ).strip().lower(),
+                "camera_motion": str(raw.get("camera_motion") or "").strip().lower(),
+                "subject_motion": str(raw.get("subject_motion") or "").strip().lower(),
             }
         )
 
     detected_image_type: str | None = None
     detected_icons_per_image = 4
+    detected_video_mode: str | None = None
+    detected_video_type: str | None = None
+    detected_video_model: str | None = None
+    detected_video_scale: str | None = None
+    detected_video_duration: int | None = None
+    detected_visual_style = str(
+        (doc.get("visual_style") if isinstance(doc, dict) else "")
+        or queue_research.get("visual_style")
+        or next((item["visual_style"] for item in normalized_items if item.get("visual_style")), "")
+    ).strip().lower()
+    detected_camera_motion = str(
+        (doc.get("camera_motion") if isinstance(doc, dict) else "")
+        or next((item["camera_motion"] for item in normalized_items if item.get("camera_motion")), "")
+    ).strip().lower()
+    detected_subject_motion = str(
+        (doc.get("subject_motion") if isinstance(doc, dict) else "")
+        or next((item["subject_motion"] for item in normalized_items if item.get("subject_motion")), "")
+    ).strip().lower()
     if kind == "image":
         top_type = str(queue_research.get("image_type") or "").strip().lower()
         if top_type in VALID_IMAGE_TYPES:
@@ -835,13 +1090,44 @@ def load_remix_source_queue(path: Path) -> dict[str, Any]:
             detected_image_type = "commercial_background"
         if icon_counts:
             detected_icons_per_image = max(2, icon_counts[0])
+    else:
+        top_vmode = str(doc.get("video_mode") or "").strip().lower() if isinstance(doc, dict) else ""
+        if top_vmode in VALID_VIDEO_PLANNER_MODES:
+            detected_video_mode = top_vmode
+        else:
+            first_mode = normalized_items[0].get("mode") or "t2v"
+            first_loop = bool(normalized_items[0].get("loop", False))
+            if first_mode == "i2v" and first_loop:
+                detected_video_mode = "i2v_loop"
+            elif first_mode in VALID_VIDEO_PLANNER_MODES:
+                detected_video_mode = first_mode
+            else:
+                detected_video_mode = "t2v"
+        top_vtype = str(doc.get("video_type") or "").strip().lower() if isinstance(doc, dict) else ""
+        if top_vtype in VALID_VIDEO_TYPES:
+            detected_video_type = top_vtype
+        else:
+            hints = [item["category_hint"] for item in normalized_items if item.get("category_hint") in VIDEO_CATEGORY_HINTS]
+            if hints and len(set(hints)) == 1:
+                detected_video_type = hints[0]
+            else:
+                detected_video_type = "mixed_commercial"
+        detected_video_model = next((item["model"] for item in normalized_items if item.get("model")), DEFAULT_VIDEO_MODEL)
+        detected_video_scale = next((item["scale"] for item in normalized_items if item.get("scale") in VALID_ADOBE_VIDEO_SCALES), DEFAULT_VIDEO_SCALE)
+        first_dur = normalized_items[0].get("duration")
+        try:
+            detected_video_duration = int(first_dur) if first_dur is not None else 8
+        except (TypeError, ValueError):
+            detected_video_duration = 8
 
     sample_style = next((item["art_direction"] for item in normalized_items if item["art_direction"]), "")
     if not sample_style and detected_image_type == "icon_set":
         sample_style = f"2D 扁平极简商业图标集（每张 {detected_icons_per_image} 格）"
     ratios_str = "/".join(aspect_list) if aspect_list else "16:9"
     style_summary = f"{len(normalized_items)} 条 · 画幅 {ratios_str}"
-    if sample_style:
+    if kind == "video":
+        style_summary += f" · 模式 {detected_video_mode} · {detected_video_model} ({detected_video_scale}, {detected_video_duration}s)"
+    elif sample_style:
         short_style = sample_style if len(sample_style) <= 90 else sample_style[:87].rstrip() + "…"
         style_summary += f" · 画风：{short_style}"
 
@@ -852,6 +1138,14 @@ def load_remix_source_queue(path: Path) -> dict[str, Any]:
         "run_id": run_id,
         "detected_image_type": detected_image_type,
         "detected_icons_per_image": detected_icons_per_image,
+        "detected_video_mode": detected_video_mode,
+        "detected_video_type": detected_video_type,
+        "detected_video_model": detected_video_model,
+        "detected_video_scale": detected_video_scale,
+        "detected_video_duration": detected_video_duration,
+        "detected_visual_style": detected_visual_style,
+        "detected_camera_motion": detected_camera_motion,
+        "detected_subject_motion": detected_subject_motion,
         "aspect_ratios": aspect_list,
         "item_count": len(normalized_items),
         "items": normalized_items,
@@ -892,11 +1186,17 @@ def _compact_remix_source_item(item: dict[str, Any], *, kind: str) -> dict[str, 
         out["icons"] = list(item["icons"])
     if item.get("buyer_use_case"):
         out["buyer_use_case"] = item["buyer_use_case"]
+    if item.get("visual_style"):
+        out["visual_style"] = item["visual_style"]
     if kind == "video":
         if item.get("category_hint"):
             out["category_hint"] = item["category_hint"]
         if item.get("duration"):
             out["duration"] = item["duration"]
+        if item.get("camera_motion"):
+            out["camera_motion"] = item["camera_motion"]
+        if item.get("subject_motion"):
+            out["subject_motion"] = item["subject_motion"]
     return out
 
 
@@ -985,11 +1285,16 @@ def build_planner_output_schema(
     count: int,
     allowed_aspects: Sequence[str] | None = None,
     icons_per_image: int = 4,
+    video_mode: str = "t2v",
+    video_max_duration: int = 15,
 ) -> dict[str, Any]:
     aspect_enum = list(allowed_aspects) if allowed_aspects else (
         list(VALID_VIDEO_ASPECTS) if kind == "video" else list(VALID_STOCK_ASPECT_RATIOS)
     )
     if kind == "video":
+        eff_max_dur = max(5, min(15, int(video_max_duration)))
+        if video_mode == "i2v_loop":
+            eff_max_dur = min(eff_max_dur, END_FRAME_MAX_DURATION)
         item_schema: dict[str, Any] = {
             "type": "object",
             "additionalProperties": False,
@@ -1006,19 +1311,16 @@ def build_planner_output_schema(
                 "theme": {"type": "string", "minLength": 5},
                 "category_hint": {
                     "type": "string",
-                    "enum": [
-                        "motion_background",
-                        "reels_backdrop",
-                        "broll_lifestyle",
-                        "nature_ambient",
-                        "seasonal_motion",
-                    ],
+                    "enum": list(VIDEO_CATEGORY_HINTS),
                 },
                 "aspect_ratio": {"type": "string", "enum": aspect_enum},
-                "duration": {"type": "integer", "minimum": 5, "maximum": 15},
+                "duration": {"type": "integer", "minimum": 5, "maximum": eff_max_dur},
                 "prompt": {"type": "string", "minLength": 40},
                 "trend_signal": {"type": "string", "minLength": 2},
                 "buyer_use_case": {"type": "string", "minLength": 3},
+                "camera_motion": {"type": "string"},
+                "subject_motion": {"type": "string"},
+                "visual_style": {"type": "string"},
             },
         }
     elif image_type == "icon_set" and int(icons_per_image) == 4:
@@ -1136,6 +1438,7 @@ def build_planner_output_schema(
                         "trend_signal": {"type": "string"},
                         "differentiation_reason": {"type": "string"},
                         "art_direction": {"type": "string"},
+                        "visual_style": {"type": "string"},
                         "copy_space": {"type": "string"},
                         "metadata_seed_keywords": {
                             "type": "array",
@@ -1169,6 +1472,10 @@ def _load_prompt_template(
     image_type: str | None,
     allowed_aspects: Sequence[str] | None = None,
     icons_per_image: int = 4,
+    video_mode: str = "t2v",
+    video_type: str | None = None,
+    video_scale: str = DEFAULT_VIDEO_SCALE,
+    creative_blocks: Sequence[str] = (),
 ) -> str:
     if kind == "video":
         name = "planner_video_v1.txt"
@@ -1198,6 +1505,29 @@ def _load_prompt_template(
                 "(do not restrict yourself to 16:9/9:16 or 1:1 if other ratios are listed here) "
                 "and make sure each prompt's composition explicitly matches its chosen `aspect_ratio`."
             )
+        extra_blocks.extend(str(b).strip() for b in creative_blocks if str(b).strip())
+        if extra_blocks:
+            base = base + "\n\n" + "\n\n".join(extra_blocks)
+    elif kind == "video":
+        extra_blocks = []
+        mode_guidance = str((VIDEO_MODE_SPECS.get(video_mode) or {}).get("guidance") or "").strip()
+        if mode_guidance:
+            extra_blocks.append(mode_guidance)
+        if video_type in VIDEO_TYPE_SPECS:
+            type_guidance = str(VIDEO_TYPE_SPECS[video_type].get("guidance") or "").strip()
+            if type_guidance:
+                extra_blocks.append(type_guidance)
+        extra_blocks.extend(str(b).strip() for b in creative_blocks if str(b).strip())
+        if allowed_aspects:
+            ratios_str = ", ".join(allowed_aspects)
+            extra_blocks.append(
+                f"VIDEO ASPECT RATIO REQUIREMENT: Use ONLY aspect ratios from [{ratios_str}] and make sure "
+                "each clip's camera framing explicitly matches its chosen `aspect_ratio`."
+            )
+        if str(video_scale).strip().lower() == "4k":
+            extra_blocks.append("TARGET RESOLUTION: Exporting at 4K UHD via gflow-cli.")
+        else:
+            extra_blocks.append("TARGET RESOLUTION: Exporting at 1080p Full HD via gflow-cli; do NOT claim '4K' in prompts.")
         if extra_blocks:
             base = base + "\n\n" + "\n\n".join(extra_blocks)
     return base
@@ -1362,6 +1692,7 @@ def run_manual_trends_research(
     geo: str = "US",
     timeframe: str = "today 3-m",
     backend: str = "trendspyg",
+    kind: str = "image",
     collector: GoogleTrendsCollector | None = None,
     progress=print,
 ) -> tuple[Path, dict[str, Any], list[str]]:
@@ -1369,25 +1700,30 @@ def run_manual_trends_research(
     clean_keywords = parse_trends_keywords(keywords, max_keywords=10)
     if not clean_keywords:
         raise ValueError("Provide at least one Trends keyword to research.")
+    norm_kind = str(kind or "image").strip().lower()
     norm_geo = "" if str(geo or "").strip().upper() in {"", "GLOBAL", "WORLDWIDE"} else str(geo).strip().upper()
     progress(
-        f"[trends] researching {len(clean_keywords)} keyword(s) ({', '.join(clean_keywords)}) "
+        f"[trends] researching {len(clean_keywords)} {norm_kind} keyword(s) ({', '.join(clean_keywords)}) "
         f"in {norm_geo or 'Worldwide'} via {backend}..."
     )
     active_collector = collector or GoogleTrendsCollector(
         cache_dir=project_root / DEFAULT_CACHE_DIR,
         backend=backend,
     )
-    report = active_collector.collect(
-        keywords=clean_keywords,
-        geo=norm_geo,
-        timeframe=timeframe,
-        include_rss=False,
-        include_related=True,
-        discovery_categories=[],
-    )
+    collect_kwargs: dict[str, Any] = {
+        "keywords": clean_keywords,
+        "geo": norm_geo,
+        "timeframe": timeframe,
+        "include_rss": False,
+        "include_related": True,
+        "discovery_categories": [],
+    }
+    if norm_kind == "video":
+        collect_kwargs["gprop"] = "youtube"
+    report = active_collector.collect(**collect_kwargs)
     stamp = now_kl_stamp()
-    out_path = project_root / "work_io" / "topic_finder" / f"google_trends_manual_{stamp}.json"
+    prefix = "google_trends_video_manual" if norm_kind == "video" else "google_trends_manual"
+    out_path = project_root / "work_io" / "topic_finder" / f"{prefix}_{stamp}.json"
     write_json_atomic(report, out_path)
     summary = compact_trends_reports([out_path])
     warnings = [str(w) for w in (report.get("warnings") or []) if str(w).strip()]
@@ -1574,6 +1910,7 @@ def invoke_agy_planner(
     brief_path: Path,
     schema_path: Path,
     model: str | None = None,
+    effort: str | None = None,
     brief_mode: str = "auto",
     enable_web_research: bool = False,
     executable: str | None = None,
@@ -1592,7 +1929,13 @@ def invoke_agy_planner(
     supports_output_format = ("--output-format" in help_text) or (not help_text)
     supports_json_schema = "--json-schema" in help_text
     supports_model = ("--model" in help_text) or (not help_text)
+    supports_effort = ("--effort" in help_text) or (not help_text)
     supports_disable_slash = "--disable-slash-commands" in help_text
+
+    eff_model = str(model or "").strip()
+    eff_effort = str(effort or "").strip().lower()
+    if eff_effort in {"", "default"}:
+        eff_effort = ""
 
     use_file = _should_use_brief_file(exe, inline_prompt, brief_mode)
     if use_file:
@@ -1613,24 +1956,27 @@ def invoke_agy_planner(
     else:
         prompt_arg = inline_prompt
 
-    def _build_cmd(include_schema: bool) -> list[str]:
+    def _build_cmd(include_schema: bool, include_effort: bool) -> list[str]:
         cmd = [exe]
         if supports_output_format:
             cmd.extend(["--output-format", "json"])
         if supports_disable_slash:
             cmd.append("--disable-slash-commands")
-        if model and supports_model:
-            cmd.extend(["--model", model])
+        if eff_model and supports_model:
+            cmd.extend(["--model", eff_model])
+        if include_effort and eff_effort and supports_effort:
+            cmd.extend(["--effort", eff_effort])
         if include_schema and supports_json_schema:
             cmd.extend(["--json-schema", str(schema_path)])
         cmd.extend(["-p", prompt_arg])
         return cmd
 
-    cmd = _build_cmd(include_schema=supports_json_schema)
+    cmd = _build_cmd(include_schema=supports_json_schema, include_effort=bool(eff_effort))
     progress(
         f"[planner] running agy ({'brief-file' if use_file else 'inline'}"
         + (", web-research" if enable_web_research else "")
-        + (f", model={model}" if model else "")
+        + (f", model={eff_model}" if eff_model else "")
+        + (f", effort={eff_effort}" if eff_effort else "")
         + ")..."
     )
     started = time.monotonic()
@@ -1643,13 +1989,18 @@ def invoke_agy_planner(
     )
     wall_s = time.monotonic() - started
 
-    if proc.returncode != 0 and supports_json_schema:
+    if proc.returncode != 0 and (supports_json_schema or (eff_effort and supports_effort)):
         combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
-        if any(token in combined_err for token in ("json-schema", "schema", "unknown option", "unexpected argument")):
-            progress("[planner] agy rejected --json-schema flag; retrying without --json-schema")
+        if any(token in combined_err for token in ("json-schema", "schema", "effort", "unknown option", "unexpected argument")):
+            drop_effort = "effort" in combined_err or "unknown option" in combined_err or "unexpected argument" in combined_err
+            drop_schema = "json-schema" in combined_err or "schema" in combined_err or "unknown option" in combined_err or "unexpected argument" in combined_err
+            progress("[planner] agy rejected optional flag(s); retrying with compatible flags")
             started = time.monotonic()
             proc = _run_cancellable_command(
-                _build_cmd(include_schema=False),
+                _build_cmd(
+                    include_schema=supports_json_schema and not drop_schema,
+                    include_effort=bool(eff_effort) and not drop_effort,
+                ),
                 cwd=str(project_root),
                 timeout_seconds=timeout_seconds,
                 run_fn=run_fn,
@@ -1659,7 +2010,7 @@ def invoke_agy_planner(
 
     parsed_usage = parse_agy_output_usage(
         proc.stdout or "",
-        requested_model=model or "",
+        requested_model=eff_model,
         wall_seconds=wall_s,
         prompt_chars=len(prompt_arg),
     )
@@ -1682,6 +2033,7 @@ def invoke_codex_planner(
     inline_prompt: str,
     schema_path: Path,
     model: str | None = None,
+    effort: str | None = None,
     executable: str | None = None,
     timeout_seconds: int = 300,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
@@ -1700,17 +2052,24 @@ def invoke_codex_planner(
     supports_output_schema = "--output-schema" in help_text
     supports_output_last = "--output-last-message" in help_text
 
+    eff_model = str(model or "").strip()
+    eff_effort = str(effort or "").strip().lower()
+    if eff_effort in {"", "default"}:
+        eff_effort = ""
+
     with tempfile.TemporaryDirectory(prefix="stock-codex-planner-") as tmpdir:
         out_msg_path = Path(tmpdir) / "last_message.json"
 
-        def _build_cmd(include_json: bool) -> list[str]:
+        def _build_cmd(include_json: bool, include_effort: bool) -> list[str]:
             cmd = [exe, "exec", "--sandbox", "read-only"]
             if supports_ephemeral:
                 cmd.append("--ephemeral")
             if include_json:
                 cmd.append("--json")
-            if model:
-                cmd.extend(["--model", model])
+            if eff_model:
+                cmd.extend(["--model", eff_model])
+            if include_effort and eff_effort:
+                cmd.extend(["-c", f'model_reasoning_effort="{eff_effort}"'])
             if supports_output_schema:
                 cmd.extend(["--output-schema", str(schema_path)])
             if supports_output_last:
@@ -1718,10 +2077,15 @@ def invoke_codex_planner(
             cmd.append("-")
             return cmd
 
-        progress(f"[planner] running codex exec (read-only{f', model={model}' if model else ''})...")
+        progress(
+            "[planner] running codex exec (read-only"
+            + (f", model={eff_model}" if eff_model else "")
+            + (f", effort={eff_effort}" if eff_effort else "")
+            + ")..."
+        )
         started = time.monotonic()
         proc = _run_cancellable_command(
-            _build_cmd(include_json=supports_json),
+            _build_cmd(include_json=supports_json, include_effort=bool(eff_effort)),
             cwd=str(project_root),
             input_text=inline_prompt,
             timeout_seconds=timeout_seconds,
@@ -1730,13 +2094,13 @@ def invoke_codex_planner(
         )
         wall_s = time.monotonic() - started
 
-        if proc.returncode != 0 and supports_json:
+        if proc.returncode != 0 and (supports_json or eff_effort):
             combined_err = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
-            if any(token in combined_err for token in ("unknown option", "unexpected argument", "unrecognized", "--json")):
-                progress("[planner] codex rejected --json flag; retrying without --json")
+            if any(token in combined_err for token in ("unknown option", "unexpected argument", "unrecognized", "--json", "reasoning_effort")):
+                progress("[planner] codex rejected optional flag(s); retrying with compatible flags")
                 started = time.monotonic()
                 proc = _run_cancellable_command(
-                    _build_cmd(include_json=False),
+                    _build_cmd(include_json=False, include_effort=False),
                     cwd=str(project_root),
                     input_text=inline_prompt,
                     timeout_seconds=timeout_seconds,
@@ -1753,7 +2117,7 @@ def invoke_codex_planner(
             proc.stdout or "",
             proc.stderr or "",
             final_text=last_msg,
-            requested_model=model or "",
+            requested_model=eff_model,
             wall_seconds=wall_s,
             prompt_chars=len(inline_prompt),
         )
@@ -1799,6 +2163,8 @@ def _assemble_and_validate_image_queue(
     user_topic_idea: str = "",
     web_research_enabled: bool = False,
     icons_per_image: int = 4,
+    visual_style: str = AUTO_PRESET_ID,
+    visual_style_directive: str = "",
     remix_context: dict[str, Any] | None = None,
     source_items_for_chunk: Sequence[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -1847,6 +2213,11 @@ def _assemble_and_validate_image_queue(
         research = dict(raw.get("research")) if isinstance(raw.get("research"), dict) else {}
         for stale_key in ("asset_id", "original_asset_id", "previous_asset_id"):
             research.pop(stale_key, None)
+        item_vstyle = str(research.get("visual_style") or raw.get("visual_style") or "").strip().lower()
+        if item_vstyle:
+            research["visual_style"] = item_vstyle
+        elif visual_style and visual_style not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}:
+            research["visual_style"] = visual_style
         expected_aspect: str | None = None
         if remix_context:
             if remix_context.get("mode") == "batch_swap" and source_items_for_chunk and idx - 1 < len(source_items_for_chunk):
@@ -1953,11 +2324,17 @@ def _assemble_and_validate_image_queue(
                         f"items[{idx - 1}] icon_set requires {n_icons} distinct icon concepts"
                     )
                 cols, rows = recommend_icon_grid(n_icons, aspect)
+                icon_style = (
+                    visual_style_directive
+                    if visual_style_directive
+                    else "clean 2D flat minimalist commercial illustration"
+                )
                 prompt, negative_prompt = build_icon_set_prompt(
                     theme=theme,
                     icons=icons,
                     palette=palette,
                     aspect_ratio=aspect,
+                    style=icon_style,
                 )
                 research["content_style"] = "icon_set"
                 research["icons_per_image"] = n_icons
@@ -1991,6 +2368,8 @@ def _assemble_and_validate_image_queue(
         "trends_files": trends_files,
         "human_review_required": True,
     }
+    if visual_style and visual_style != AUTO_PRESET_ID:
+        research_meta["visual_style"] = visual_style
     if user_topic_idea.strip():
         research_meta["user_topic_idea"] = user_topic_idea.strip()
         research_meta["web_research_enabled"] = bool(web_research_enabled)
@@ -2128,8 +2507,24 @@ def validate_and_save_image_queue(
     return final_out
 
 
+def _format_media_ref_path(project_root: Path, raw_path: Path | str | None) -> str:
+    if raw_path is None:
+        return ""
+    text = str(raw_path).strip()
+    if not text:
+        return ""
+    p = Path(text)
+    if p.is_absolute():
+        try:
+            return p.resolve().relative_to(project_root.resolve()).as_posix()
+        except ValueError:
+            return p.as_posix()
+    return p.as_posix()
+
+
 def _assemble_and_validate_video_queue(
     *,
+    project_root: Path,
     payload: dict[str, Any],
     count: int,
     allowed_aspects: list[str],
@@ -2141,6 +2536,16 @@ def _assemble_and_validate_video_queue(
     trends_files: list[str],
     planner: str,
     stamp: str,
+    video_mode: str = "t2v",
+    video_type: str = "mixed_commercial",
+    video_initial_frame: Path | str | None = None,
+    video_end_frame: Path | str | None = None,
+    video_reference_images: Sequence[Path | str] = (),
+    camera_motion: str = AUTO_PRESET_ID,
+    subject_motion: str = AUTO_PRESET_ID,
+    visual_style: str = AUTO_PRESET_ID,
+    user_topic_idea: str = "",
+    web_research_enabled: bool = False,
     remix_context: dict[str, Any] | None = None,
     source_items_for_chunk: Sequence[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -2151,7 +2556,31 @@ def _assemble_and_validate_video_queue(
         got = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
         raise PlannerValidationError(f"expected exactly {count} planned video items, got {got}")
 
+    mode_spec = VIDEO_MODE_SPECS.get(video_mode, VIDEO_MODE_SPECS["t2v"])
+    gflow_mode = str(mode_spec["gflow_mode"])
+    is_loop = bool(mode_spec["loop"])
+    type_spec = VIDEO_TYPE_SPECS.get(video_type, VIDEO_TYPE_SPECS["mixed_commercial"])
+    default_hint = str(type_spec.get("default_hint") or "motion_background")
+
+    init_frame_str = _format_media_ref_path(project_root, video_initial_frame) if gflow_mode == "i2v" else ""
+    end_frame_str = (
+        _format_media_ref_path(project_root, video_end_frame)
+        if (gflow_mode == "i2v" and not is_loop)
+        else ""
+    )
+    ref_images_list = (
+        [
+            formatted
+            for formatted in (_format_media_ref_path(project_root, p) for p in (video_reference_images or ()))
+            if formatted
+        ]
+        if gflow_mode == "r2v"
+        else []
+    )
+
     max_dur = MODEL_MAX_DURATION.get(video_model.strip().lower(), 15)
+    if is_loop or end_frame_str:
+        max_dur = min(max_dur, END_FRAME_MAX_DURATION)
     videos: list[dict[str, Any]] = []
     batch_themes: list[str] = []
     enforce_per_item_aspect = bool(
@@ -2200,21 +2629,47 @@ def _assemble_and_validate_video_queue(
         if len(prompt) < 40:
             raise PlannerValidationError(f"items[{idx - 1}] video prompt is too short ({len(prompt)} chars)")
 
+        raw_hint = str(raw.get("category_hint") or "").strip()
+        eff_hint = raw_hint if raw_hint in VIDEO_CATEGORY_HINTS else default_hint
+
         asset_id = f"VID{next_video_number + idx - 1:06d}"
         video_entry: dict[str, Any] = {
             "asset_id": asset_id,
             "theme": theme,
-            "category_hint": str(raw.get("category_hint") or "motion_background").strip(),
-            "mode": "t2v",
+            "category_hint": eff_hint,
+            "mode": gflow_mode,
             "model": video_model,
             "aspect_ratio": aspect,
             "duration": duration,
             "scale": video_scale,
-            "loop": False,
+            "loop": is_loop,
             "prompt": prompt,
             "trend_signal": str(raw.get("trend_signal") or "").strip(),
             "buyer_use_case": str(raw.get("buyer_use_case") or "").strip(),
         }
+        item_cam = str(raw.get("camera_motion") or "").strip().lower()
+        if not item_cam and camera_motion not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}:
+            item_cam = camera_motion
+        if item_cam:
+            video_entry["camera_motion"] = item_cam
+        item_subj = str(raw.get("subject_motion") or "").strip().lower()
+        if not item_subj and subject_motion not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}:
+            item_subj = subject_motion
+        if item_subj:
+            video_entry["subject_motion"] = item_subj
+        item_vstyle = str(raw.get("visual_style") or "").strip().lower()
+        if not item_vstyle and visual_style not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}:
+            item_vstyle = visual_style
+        if item_vstyle:
+            video_entry["visual_style"] = item_vstyle
+        if gflow_mode == "i2v":
+            if init_frame_str:
+                video_entry["initial_frame"] = init_frame_str
+            if end_frame_str:
+                video_entry["end_frame"] = end_frame_str
+        elif gflow_mode == "r2v" and ref_images_list:
+            video_entry["reference_images"] = list(ref_images_list)
+
         if remix_context and remix_context.get("mode") == "batch_swap" and source_items_for_chunk and idx - 1 < len(source_items_for_chunk):
             src_item = source_items_for_chunk[idx - 1]
             video_entry["remixed_from"] = {
@@ -2225,15 +2680,27 @@ def _assemble_and_validate_video_queue(
             }
         videos.append(video_entry)
 
+    run_prefix = "VID_REMIX" if remix_context else ("VID_MANUAL" if user_topic_idea.strip() else "VID_AGY")
     queue: dict[str, Any] = {
-        "run_id": f"{'VID_REMIX' if remix_context else 'VID_AGY'}_{stamp}",
+        "run_id": f"{run_prefix}_{stamp}",
         "planner": planner,
         "planner_version": PLANNER_VERSION,
         "generated_at": now_kl_iso(),
+        "video_mode": video_mode,
+        "video_type": video_type,
         "notes": str(payload.get("batch_notes") or "").strip(),
         "trends_files": trends_files,
         "videos": videos,
     }
+    if camera_motion and camera_motion != AUTO_PRESET_ID:
+        queue["camera_motion"] = camera_motion
+    if subject_motion and subject_motion != AUTO_PRESET_ID:
+        queue["subject_motion"] = subject_motion
+    if visual_style and visual_style != AUTO_PRESET_ID:
+        queue["visual_style"] = visual_style
+    if user_topic_idea.strip():
+        queue["user_topic_idea"] = user_topic_idea.strip()
+        queue["web_research_enabled"] = bool(web_research_enabled)
     if remix_context:
         queue["remix"] = {
             "source_file": remix_context["source_file"],
@@ -2243,15 +2710,180 @@ def _assemble_and_validate_video_queue(
             "swap_instruction": remix_context["swap_instruction"],
             "source_item_indices": list(remix_context.get("source_item_indices") or []),
         }
+        queue["web_research_enabled"] = bool(web_research_enabled)
     normalize_and_validate_queue(
         queue,
-        queue_dir=Path("."),
+        queue_dir=project_root / "queues" / "video",
         default_model=video_model,
         default_scale=video_scale,
         default_max_credits=None,
         check_files_exist=False,
+        require_media_inputs=False,
     )
     return queue
+
+
+def validate_and_save_video_queue(
+    project_root: Path,
+    queue_data: dict[str, Any],
+    *,
+    output_path: Path | None = None,
+    filename_prefix: str = "manual_video",
+) -> Path:
+    """Validate an edited draft video queue and atomically write it to queues/video/."""
+    from tools.generate_stock_videos import ASSET_ID_RE, normalize_and_validate_queue
+
+    cleaned = deepcopy(queue_data)
+    raw_videos = cleaned.get("videos")
+    if not isinstance(raw_videos, list) or not raw_videos:
+        raise PlannerValidationError("至少需要保留 1 条视频提示词后再保存。")
+
+    history = collect_video_history(project_root)
+    next_vid_num = int(history["next_video_number"])
+    existing_ids: set[str] = set()
+    video_dir = project_root / "queues" / "video"
+    if video_dir.is_dir():
+        for existing_path in video_dir.rglob("*.json"):
+            if output_path is not None and existing_path.resolve() == (
+                output_path.resolve() if output_path.is_absolute() else (project_root / output_path).resolve()
+            ):
+                continue
+            try:
+                doc = json.loads(existing_path.read_text(encoding="utf-8-sig"))
+                for item in (doc.get("videos") or []) if isinstance(doc, dict) else ():
+                    if isinstance(item, dict) and item.get("asset_id"):
+                        existing_ids.add(str(item["asset_id"]).strip())
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+
+    seen_ids: set[str] = set()
+    seen_themes: set[str] = set()
+    cleaned_videos: list[dict[str, Any]] = []
+
+    for idx, raw in enumerate(raw_videos, start=1):
+        if not isinstance(raw, dict):
+            raise PlannerValidationError(f"第 {idx} 条视频数据格式无效。")
+        item = dict(raw)
+        theme = str(item.get("theme") or "").strip()
+        if not theme:
+            raise PlannerValidationError(f"第 {idx} 条：Theme 不能为空。")
+        if theme.lower() in seen_themes:
+            raise PlannerValidationError(f"第 {idx} 条：同一队列内存在重复 Theme：{theme!r}")
+        seen_themes.add(theme.lower())
+        item["theme"] = theme
+
+        prompt = str(item.get("prompt") or "").strip()
+        if len(prompt) < 20:
+            raise PlannerValidationError(f"第 {idx} 条 ({theme})：视频提示词太短（{len(prompt)} 字符）。")
+        item["prompt"] = prompt
+
+        raw_mode = str(item.get("mode") or "t2v").strip().lower()
+        loop = bool(item.get("loop", False))
+        if raw_mode == "i2v_loop":
+            raw_mode = "i2v"
+            loop = True
+        if raw_mode not in ("t2v", "i2v", "r2v"):
+            raise PlannerValidationError(f"第 {idx} 条 ({theme})：不支持的视频模式 {raw_mode!r}。")
+        item["mode"] = raw_mode
+        item["loop"] = loop if raw_mode == "i2v" else False
+
+        model = str(item.get("model") or DEFAULT_VIDEO_MODEL).strip() or DEFAULT_VIDEO_MODEL
+        scale = str(item.get("scale") or DEFAULT_VIDEO_SCALE).strip().lower() or DEFAULT_VIDEO_SCALE
+        aspect = str(item.get("aspect_ratio") or "16:9").strip() or "16:9"
+        try:
+            duration = int(item.get("duration") if item.get("duration") is not None else 8)
+        except (TypeError, ValueError) as exc:
+            raise PlannerValidationError(f"第 {idx} 条 ({theme})：时长必须是整数秒。") from exc
+        item["model"] = model
+        item["scale"] = scale
+        item["aspect_ratio"] = aspect
+        item["duration"] = duration
+        for opt_key in ("camera_motion", "subject_motion", "visual_style"):
+            opt_val = str(item.get(opt_key) or "").strip().lower()
+            if opt_val:
+                item[opt_key] = opt_val
+            else:
+                item.pop(opt_key, None)
+
+        if raw_mode == "i2v":
+            init_str = _format_media_ref_path(project_root, item.get("initial_frame"))
+            end_str = "" if item["loop"] else _format_media_ref_path(project_root, item.get("end_frame"))
+            if init_str:
+                item["initial_frame"] = init_str
+            else:
+                item.pop("initial_frame", None)
+            if end_str:
+                item["end_frame"] = end_str
+            else:
+                item.pop("end_frame", None)
+            item.pop("reference_images", None)
+        elif raw_mode == "r2v":
+            raw_refs = item.get("reference_images")
+            if isinstance(raw_refs, str):
+                ref_entries = [part.strip() for part in re.split(r"[;\r\n]+", raw_refs) if part.strip()]
+            elif isinstance(raw_refs, list):
+                ref_entries = [str(part).strip() for part in raw_refs if str(part).strip()]
+            else:
+                ref_entries = []
+            formatted_refs = [_format_media_ref_path(project_root, p) for p in ref_entries]
+            formatted_refs = [p for p in formatted_refs if p]
+            if formatted_refs:
+                item["reference_images"] = formatted_refs
+            else:
+                item.pop("reference_images", None)
+            item.pop("initial_frame", None)
+            item.pop("end_frame", None)
+        else:
+            item.pop("initial_frame", None)
+            item.pop("end_frame", None)
+            item.pop("reference_images", None)
+
+        asset_id = str(item.get("asset_id") or "").strip()
+        if (
+            not asset_id
+            or not ASSET_ID_RE.fullmatch(asset_id)
+            or asset_id in seen_ids
+            or (output_path is None and asset_id in existing_ids)
+        ):
+            while f"VID{next_vid_num:06d}" in seen_ids or f"VID{next_vid_num:06d}" in existing_ids:
+                next_vid_num += 1
+            asset_id = f"VID{next_vid_num:06d}"
+            next_vid_num += 1
+        seen_ids.add(asset_id)
+        item["asset_id"] = asset_id
+        cleaned_videos.append(item)
+
+    cleaned["videos"] = cleaned_videos
+    stamp = now_kl_stamp()
+    is_remix = bool(cleaned.get("remix"))
+    if output_path is None or not str(cleaned.get("run_id") or "").strip():
+        run_prefix = "VID_REMIX" if is_remix else "VID_MANUAL"
+        cleaned["run_id"] = f"{run_prefix}_{stamp}"
+    cleaned["generated_at"] = now_kl_iso()
+    cleaned.setdefault("planner_version", PLANNER_VERSION)
+
+    try:
+        normalize_and_validate_queue(
+            cleaned,
+            queue_dir=project_root / "queues" / "video",
+            default_model=DEFAULT_VIDEO_MODEL,
+            default_scale=DEFAULT_VIDEO_SCALE,
+            default_max_credits=None,
+            check_files_exist=False,
+            require_media_inputs=False,
+        )
+    except ValueError as exc:
+        raise PlannerValidationError(str(exc)) from exc
+
+    vmode_key = str(cleaned.get("video_mode") or cleaned_videos[0].get("mode") or "t2v").strip().lower()
+    tag = str((VIDEO_MODE_SPECS.get(vmode_key) or {}).get("tag") or "t2v")
+    eff_prefix = "remix_video" if (is_remix and filename_prefix == "manual_video") else filename_prefix
+    if output_path is not None:
+        final_out = output_path if output_path.is_absolute() else project_root / output_path
+    else:
+        final_out = project_root / "queues" / "video" / f"{eff_prefix}_{tag}_{stamp}.json"
+    write_json_atomic(cleaned, final_out)
+    return final_out
 
 
 def plan_stock_queue(
@@ -2266,11 +2898,20 @@ def plan_stock_queue(
     style_refs_dir: Path | None = None,
     aspect_ratios: str | Sequence[str] | None = None,
     icons_per_image: int | None = None,
+    video_mode: str | None = None,
+    video_type: str | None = None,
     video_model: str = DEFAULT_VIDEO_MODEL,
     video_scale: str = DEFAULT_VIDEO_SCALE,
     video_duration: int = 8,
+    video_initial_frame: Path | str | None = None,
+    video_end_frame: Path | str | None = None,
+    video_reference_images: Sequence[Path | str] = (),
+    visual_style: str = AUTO_PRESET_ID,
+    camera_motion: str = AUTO_PRESET_ID,
+    subject_motion: str = AUTO_PRESET_ID,
     planner: str = "agy",
     planner_model: str | None = None,
+    planner_effort: str | None = None,
     brief_mode: str = "auto",
     avoid_topics: Sequence[str] = (),
     include_default_avoid: bool = True,
@@ -2355,6 +2996,8 @@ def plan_stock_queue(
         }
 
     eff_image_type: str | None = None
+    eff_video_mode: str | None = None
+    eff_video_type: str | None = None
     if norm_kind == "image":
         chosen_type = image_type if image_type is not None else (
             (remix_source or {}).get("detected_image_type") or "commercial_background"
@@ -2365,6 +3008,26 @@ def plan_stock_queue(
     else:
         if video_scale.strip().lower() not in VALID_ADOBE_VIDEO_SCALES:
             raise ValueError(f"video_scale must be one of {VALID_ADOBE_VIDEO_SCALES}, got {video_scale!r}")
+        chosen_vmode = video_mode if video_mode is not None else (
+            (remix_source or {}).get("detected_video_mode") or "t2v"
+        )
+        eff_video_mode = chosen_vmode.strip().lower()
+        if eff_video_mode not in VALID_VIDEO_PLANNER_MODES:
+            raise ValueError(f"video_mode must be one of {VALID_VIDEO_PLANNER_MODES}, got {chosen_vmode!r}")
+        chosen_vtype = video_type if video_type is not None else (
+            (remix_source or {}).get("detected_video_type") or "mixed_commercial"
+        )
+        eff_video_type = chosen_vtype.strip().lower()
+        if eff_video_type not in VALID_VIDEO_TYPES:
+            raise ValueError(f"video_type must be one of {VALID_VIDEO_TYPES}, got {chosen_vtype!r}")
+        if eff_video_mode == "r2v":
+            ref_cap = MODEL_REF_CAP.get(video_model.strip().lower(), 3)
+            if ref_cap <= 0:
+                raise ValueError(f"video_model {video_model!r} does not support r2v reference images")
+            if len(list(video_reference_images or ())) > ref_cap:
+                raise ValueError(
+                    f"video_reference_images exceeds model {video_model!r} cap of {ref_cap}"
+                )
 
     if remix_context is not None and norm_remix_mode == "batch_swap":
         eff_count = len(selected_remix_items)
@@ -2452,12 +3115,16 @@ def plan_stock_queue(
             default_aspects = default_icon_set_aspects(eff_icons_per_image)
         elif eff_image_type is not None:
             default_aspects = tuple(IMAGE_TYPE_SPECS[eff_image_type]["default_aspects"])
+        elif eff_video_type is not None:
+            default_aspects = tuple(VIDEO_TYPE_SPECS[eff_video_type]["default_aspects"])
         else:
             default_aspects = ("16:9", "9:16")
     elif eff_image_type == "icon_set":
         default_aspects = default_icon_set_aspects(eff_icons_per_image)
     elif eff_image_type is not None:
         default_aspects = tuple(IMAGE_TYPE_SPECS[eff_image_type]["default_aspects"])
+    elif eff_video_type is not None:
+        default_aspects = tuple(VIDEO_TYPE_SPECS[eff_video_type]["default_aspects"])
     else:
         default_aspects = ("16:9", "9:16")
     allowed_aspects = _parse_aspect_ratios(aspect_ratios, default=default_aspects)
@@ -2466,8 +3133,42 @@ def plan_stock_queue(
         raise ValueError(f"unsupported aspect_ratio(s) {bad_aspects}; allowed: {', '.join(valid_pool)}")
 
     combined_avoid: list[str] = []
+    eff_visual_style = normalize_visual_style_id(project_root, visual_style, kind=norm_kind)
+    eff_camera_motion = (
+        normalize_camera_motion_id(project_root, camera_motion) if norm_kind == "video" else ""
+    )
+    eff_subject_motion = (
+        normalize_subject_motion_id(project_root, subject_motion) if norm_kind == "video" else ""
+    )
+    creative_blocks, creative_meta = build_creative_guidance(
+        project_root,
+        kind=norm_kind,
+        visual_style=eff_visual_style,
+        camera_motion=eff_camera_motion or AUTO_PRESET_ID,
+        subject_motion=eff_subject_motion or AUTO_PRESET_ID,
+        video_mode=eff_video_mode or "t2v",
+        video_type=eff_video_type,
+    )
+    vstyle_spec = (
+        resolve_visual_style_spec(project_root, eff_visual_style)
+        if eff_visual_style not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}
+        else None
+    )
+    eff_vstyle_image_dir = str((vstyle_spec or {}).get("image_prompt_directive") or "").strip()
+
+    relax_cartoon_avoid = should_relax_cartoon_animal_avoid(
+        kind=norm_kind,
+        video_type=eff_video_type,
+        visual_style=eff_visual_style,
+        subject_motion=eff_subject_motion,
+        user_topic_idea=clean_idea,
+        remix_instruction=(remix_context or {}).get("swap_instruction", ""),
+    )
     if include_default_avoid:
-        combined_avoid.extend(DEFAULT_AVOID_TOPICS)
+        for topic in DEFAULT_AVOID_TOPICS:
+            if relax_cartoon_avoid and "cartoon animals" in topic.lower():
+                continue
+            combined_avoid.append(topic)
     combined_avoid.extend(str(t).strip() for t in avoid_topics if str(t).strip())
 
     instructions = _load_prompt_template(
@@ -2476,6 +3177,10 @@ def plan_stock_queue(
         image_type=eff_image_type,
         allowed_aspects=allowed_aspects,
         icons_per_image=eff_icons_per_image,
+        video_mode=eff_video_mode or "t2v",
+        video_type=eff_video_type,
+        video_scale=video_scale,
+        creative_blocks=creative_blocks,
     )
     stamp = now_kl_stamp()
 
@@ -2523,6 +3228,11 @@ def plan_stock_queue(
             count=sub_count,
             allowed_aspects=chunk_aspects,
             icons_per_image=eff_icons_per_image,
+            video_mode=eff_video_mode or "t2v",
+            video_max_duration=min(
+                MODEL_MAX_DURATION.get(video_model.strip().lower(), 15),
+                END_FRAME_MAX_DURATION if (eff_video_mode == "i2v_loop" or video_end_frame) else 15,
+            ),
         )
         planning_mode = (
             f"style_remix_{norm_remix_mode}"
@@ -2561,11 +3271,27 @@ def plan_stock_queue(
             }
         if eff_image_type == "icon_set":
             chunk_brief["icons_per_image"] = eff_icons_per_image
+        if creative_meta:
+            chunk_brief["creative_direction"] = creative_meta
         if norm_kind == "video":
+            eff_dur = min(
+                int(video_duration),
+                MODEL_MAX_DURATION.get(video_model.strip().lower(), 15),
+                END_FRAME_MAX_DURATION if (eff_video_mode == "i2v_loop" or video_end_frame) else 15,
+            )
+            chunk_brief["video_mode"] = eff_video_mode or "t2v"
+            chunk_brief["video_type"] = eff_video_type or "mixed_commercial"
             chunk_brief["video_defaults"] = {
+                "mode": eff_video_mode or "t2v",
+                "gflow_mode": VIDEO_MODE_SPECS[eff_video_mode or "t2v"]["gflow_mode"],
+                "loop": bool(VIDEO_MODE_SPECS[eff_video_mode or "t2v"]["loop"]),
+                "video_type": eff_video_type or "mixed_commercial",
                 "model": video_model,
                 "scale": video_scale,
-                "preferred_duration_seconds": video_duration,
+                "preferred_duration_seconds": max(5, eff_dur),
+                "has_initial_frame": bool(video_initial_frame),
+                "has_end_frame": bool(video_end_frame),
+                "reference_image_count": len(list(video_reference_images or ())),
             }
         return chunk_brief, chunk_schema, chunk_sources, chunk_aspects
 
@@ -2600,6 +3326,13 @@ def plan_stock_queue(
             remix_source_file=remix_context["source_file"] if remix_context else "",
             remix_mode=norm_remix_mode,
             remix_palette_mode=norm_palette_mode,
+            video_mode=eff_video_mode,
+            video_type=eff_video_type,
+            visual_style="" if eff_visual_style == AUTO_PRESET_ID else eff_visual_style,
+            camera_motion="" if eff_camera_motion in {"", AUTO_PRESET_ID} else eff_camera_motion,
+            subject_motion="" if eff_subject_motion in {"", AUTO_PRESET_ID} else eff_subject_motion,
+            planner_model=str(planner_model or "").strip(),
+            planner_effort=str(planner_effort or "").strip().lower(),
         )
 
     working_existing = list(existing_themes)
@@ -2609,7 +3342,10 @@ def plan_stock_queue(
     current_video_num = next_video_number
 
     task_type = f"remix_{norm_kind}" if remix_context else f"plan_{norm_kind}"
-    task_label_base = f"{eff_image_type or 'video'} x{eff_count}"
+    if norm_kind == "video":
+        task_label_base = f"video:{eff_video_mode}/{eff_video_type} x{eff_count}"
+    else:
+        task_label_base = f"{eff_image_type or 'image'} x{eff_count}"
     if remix_context:
         task_label_base += f" ({remix_context['source_file']})"
     elif clean_idea:
@@ -2683,6 +3419,7 @@ def plan_stock_queue(
                             brief_path=brief_path,
                             schema_path=schema_path,
                             model=planner_model,
+                            effort=planner_effort,
                             brief_mode=brief_mode,
                             enable_web_research=bool(enable_web_research),
                             executable=executable,
@@ -2698,6 +3435,7 @@ def plan_stock_queue(
                             inline_prompt=attempt_prompt,
                             schema_path=schema_path,
                             model=planner_model,
+                            effort=planner_effort,
                             executable=executable,
                             timeout_seconds=timeout_seconds,
                             run_fn=run_fn,
@@ -2721,11 +3459,14 @@ def plan_stock_queue(
                             user_topic_idea=clean_idea,
                             web_research_enabled=bool(enable_web_research),
                             icons_per_image=eff_icons_per_image,
+                            visual_style=eff_visual_style,
+                            visual_style_directive=eff_vstyle_image_dir,
                             remix_context=remix_context,
                             source_items_for_chunk=chunk_sources if remix_context else None,
                         )
                     else:
                         chunk_queue = _assemble_and_validate_video_queue(
+                            project_root=project_root,
                             payload=payload,
                             count=sub_count,
                             allowed_aspects=chunk_aspects,
@@ -2737,6 +3478,16 @@ def plan_stock_queue(
                             trends_files=[p.name for p in resolved_trends],
                             planner=norm_planner,
                             stamp=stamp,
+                            video_mode=eff_video_mode or "t2v",
+                            video_type=eff_video_type or "mixed_commercial",
+                            video_initial_frame=video_initial_frame,
+                            video_end_frame=video_end_frame,
+                            video_reference_images=video_reference_images,
+                            camera_motion=eff_camera_motion or AUTO_PRESET_ID,
+                            subject_motion=eff_subject_motion or AUTO_PRESET_ID,
+                            visual_style=eff_visual_style,
+                            user_topic_idea=clean_idea,
+                            web_research_enabled=bool(enable_web_research),
                             remix_context=remix_context,
                             source_items_for_chunk=chunk_sources if remix_context else None,
                         )
@@ -2858,4 +3609,11 @@ def plan_stock_queue(
         remix_mode=norm_remix_mode,
         remix_palette_mode=norm_palette_mode,
         usage_report=usage_report,
+        video_mode=eff_video_mode,
+        video_type=eff_video_type,
+        visual_style="" if eff_visual_style == AUTO_PRESET_ID else eff_visual_style,
+        camera_motion="" if eff_camera_motion in {"", AUTO_PRESET_ID} else eff_camera_motion,
+        subject_motion="" if eff_subject_motion in {"", AUTO_PRESET_ID} else eff_subject_motion,
+        planner_model=str(planner_model or "").strip(),
+        planner_effort=str(planner_effort or "").strip().lower(),
     )

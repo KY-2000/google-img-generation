@@ -435,6 +435,197 @@ class GenerateStockVideosCLITests(unittest.TestCase):
             self.assertEqual(upload_calls[0]["cdp"], "http://127.0.0.1:9222")
             self.assertFalse(upload_calls[0]["dry_run"])
 
+    def test_r2v_validation_args_and_selected_stop_events(self):
+        media_id = "22345678-1234-5678-1234-567812345678"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            ref1 = tmp / "ref1.png"
+            ref2 = tmp / "ref2.png"
+            ref1.write_bytes(b"png1")
+            ref2.write_bytes(b"png2")
+
+            # Valid r2v with 2 references on omni-1.2-flash
+            self.assertEqual(
+                gv.validate_video_generation_request(
+                    mode="r2v",
+                    model="omni-1.2-flash",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    scale="1080p",
+                    reference_images=[ref1, ref2],
+                ),
+                [],
+            )
+
+            # Planning draft mode allows missing media inputs before user attaches them
+            self.assertEqual(
+                gv.validate_video_generation_request(
+                    mode="r2v",
+                    model="omni-1.2-flash",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    scale="1080p",
+                    reference_images=[],
+                    check_files_exist=False,
+                    require_media_inputs=False,
+                ),
+                [],
+            )
+
+            # Runtime validation requires at least one reference image
+            with self.assertRaisesRegex(ValueError, "at least one reference_images"):
+                gv.validate_video_generation_request(
+                    mode="r2v",
+                    model="omni-1.2-flash",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    scale="1080p",
+                    reference_images=[],
+                )
+
+            # Reject exceeding model ref_cap (veo-lite cap is 3)
+            with self.assertRaisesRegex(ValueError, "at most 3 reference"):
+                gv.validate_video_generation_request(
+                    mode="r2v",
+                    model="veo-lite",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    scale="4k",
+                    reference_images=[ref1, ref2, ref1, ref2],
+                )
+
+            # Reject veo-quality (ref_cap == 0)
+            with self.assertRaisesRegex(ValueError, "does not support reference images"):
+                gv.validate_video_generation_request(
+                    mode="r2v",
+                    model="veo-quality",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    scale="1080p",
+                    reference_images=[ref1],
+                )
+
+            # Verify GFlowVideos.generate builds r2v command with repeated --ref flags
+            seen_cmds: list[list[str]] = []
+
+            def fake_r2v_run(cmd, **_kw):
+                seen_cmds.append(list(cmd))
+                if "--help" in cmd:
+                    if "upscale" in cmd:
+                        return subprocess.CompletedProcess(cmd, 0, stdout="--scale --out-dir", stderr="")
+                    return subprocess.CompletedProcess(cmd, 0, stdout="Usage: gflow video r2v --ref PATH --out-dir PATH", stderr="")
+                if "r2v" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout=f"{media_id}\n", stderr="")
+                if "upscale" in cmd:
+                    out_dir = Path(cmd[cmd.index("--out-dir") + 1]) / "videos" / "p1"
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    (out_dir / f"{media_id}_1080p.mp4").write_bytes(b"r2v-1080p")
+                    return subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr="")
+                raise AssertionError(cmd)
+
+            runner = gv.GFlowVideos(
+                model="omni-1.2-flash",
+                scale="1080p",
+                pacing=gv.GFlowVideoPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_videos=0),
+                executable="gflow",
+            )
+            out_mp4 = tmp / "out_r2v.mp4"
+            with mock.patch.object(gv.subprocess, "run", side_effect=fake_r2v_run):
+                res = runner.generate(
+                    asset_id="VID000010",
+                    prompt="smooth studio rotation around ceramic mug",
+                    output_path=out_mp4,
+                    mode="r2v",
+                    aspect_ratio="16:9",
+                    duration=8,
+                    reference_images=[ref1, ref2],
+                    progress=lambda _m: None,
+                )
+            self.assertEqual(res.mode, "r2v")
+            self.assertEqual(out_mp4.read_bytes(), b"r2v-1080p")
+            r2v_cmd = next(c for c in seen_cmds if "r2v" in c and "--help" not in c)
+            self.assertEqual(r2v_cmd.count("--ref"), 2)
+            self.assertIn(str(ref1), r2v_cmd)
+            self.assertIn(str(ref2), r2v_cmd)
+
+            # Verify run_video_queue selected_asset_ids, on_event, and graceful should_stop
+            q_path = tmp / "r2v_queue.json"
+            q_path.write_text(
+                json.dumps(
+                    {
+                        "run_id": "VID_R2V_TEST",
+                        "videos": [
+                            {
+                                "asset_id": "VID000010",
+                                "theme": "Ceramic Mug R2V Clip",
+                                "mode": "r2v",
+                                "model": "omni-1.2-flash",
+                                "aspect_ratio": "16:9",
+                                "duration": 8,
+                                "scale": "1080p",
+                                "reference_images": [str(ref1), str(ref2)],
+                                "prompt": "Locked studio shot animating ceramic mug in soft warm morning light, no text.",
+                            },
+                            {
+                                "asset_id": "VID000011",
+                                "theme": "Second Skipped Clip",
+                                "mode": "t2v",
+                                "model": "omni-1.2-flash",
+                                "aspect_ratio": "16:9",
+                                "duration": 8,
+                                "scale": "1080p",
+                                "prompt": "Locked static shot of linen curtains swaying gently, no text.",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            events: list[dict] = []
+            seen_refs: list[list[Path]] = []
+
+            class FakeR2VRunner:
+                def generate(self, *, asset_id, output_path, model, mode, scale, aspect_ratio, duration, reference_images=None, **_kw):
+                    seen_refs.append(list(reference_images or []))
+                    output_path.parent.mkdir(parents=True, exist_ok=True)
+                    output_path.write_bytes(b"mp4")
+                    return gv.GFlowVideoResult(
+                        media_id=f"u-{asset_id}", output_path=output_path,
+                        model=model, mode=mode, scale=scale, aspect_ratio=aspect_ratio, duration=duration,
+                    )
+
+            summary = cli.run_video_queue(
+                queue_path=q_path,
+                output_dir=tmp / "run_out",
+                selected_asset_ids={"VID000010"},
+                on_event=events.append,
+                video_runner=FakeR2VRunner(),
+                prepare_fn=lambda src, dst, **_kw: (dst.parent.mkdir(parents=True, exist_ok=True), dst.write_bytes(b"clean"), dst)[2],
+                inspect_fn=lambda aid, p, aspect_ratio=None, require_no_audio=True: vqc.inspect_video(
+                    aid, p, aspect_ratio=aspect_ratio, require_no_audio=require_no_audio,
+                    probe_data=_sample_probe(width=1920, height=1080),
+                ),
+                contact_sheet_fn=lambda _v, s, **_kw: (s.parent.mkdir(parents=True, exist_ok=True), s.write_bytes(b"jpg"), s)[2],
+                metadata_fn=lambda **kw: _valid_metadata_json(title=f"R2V Video {kw['asset_id']}"),
+                progress=lambda _m: None,
+            )
+            self.assertEqual(summary["status"], "COMPLETE")
+            self.assertEqual(summary["total"], 1)
+            self.assertEqual(summary["succeeded"], 1)
+            self.assertEqual(len(seen_refs[0]), 2)
+            self.assertTrue(any(ev.get("asset_id") == "VID000010" for ev in events))
+
+            stopped_summary = cli.run_video_queue(
+                queue_path=q_path,
+                output_dir=tmp / "run_stopped",
+                should_stop=lambda: True,
+                video_runner=FakeR2VRunner(),
+                progress=lambda _m: None,
+            )
+            self.assertEqual(stopped_summary["status"], "STOPPED")
+            self.assertTrue(stopped_summary["stopped"])
+            self.assertEqual(stopped_summary["succeeded"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

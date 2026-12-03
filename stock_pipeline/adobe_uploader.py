@@ -66,17 +66,22 @@ def upload_video_draft(
     csv_path: Path | None = None,
     cdp: str | None = None,
     user_data_dir: str | None = None,
+    resume_after: int = 0,
     timeout_ms: int = 300000,
     dry_run: bool = False,
+    should_stop=None,
+    progress=None,
 ) -> None:
     """Reuse Adobe Playwright uploader for MP4 videos (omits Photos/Illustrations --file-type)."""
+    log_fn = progress or (lambda message: print(message, flush=True))
+    stop_fn = should_stop or (lambda: False)
     if cdp and not dry_run:
         ensure_edge_cdp(
             project_root,
             cdp,
             user_data_dir,
-            log=lambda message, **_kw: print(f"[adobe-video-upload] {message}", flush=True),
-            should_stop=lambda: False,
+            log=lambda message, **_kw: log_fn(f"[adobe-video-upload] {message}"),
+            should_stop=stop_fn,
         )
     resolved_csv = csv_path or (staging_dir / "adobe_stock_video_metadata.csv")
     command = build_upload_command(
@@ -84,12 +89,39 @@ def upload_video_draft(
         staging_dir,
         cdp=cdp,
         user_data_dir=user_data_dir,
+        resume_after=max(0, int(resume_after or 0)),
         dry_run=dry_run,
         file_type=None,
         timeout_ms=timeout_ms,
         local_cdp_files=bool(cdp),
     )
-    subprocess.run(command, cwd=project_root, check=True)
+    if progress is None and should_stop is None:
+        subprocess.run(command, cwd=project_root, check=True)
+        return
+    with subprocess.Popen(
+        command,
+        cwd=project_root,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    ) as child:
+        assert child.stdout is not None
+        for line in child.stdout:
+            text = line.rstrip()
+            if text:
+                log_fn(f"[adobe-video-upload] {text}")
+            if stop_fn():
+                child.terminate()
+                break
+        rc = child.wait()
+    if stop_fn():
+        raise InterruptedError("Adobe video draft upload stopped by user.")
+    if rc != 0:
+        raise subprocess.CalledProcessError(rc, command)
 
 
 def mark_batch_uploaded_draft(registry: Registry, batch_dir: Path) -> list[str]:

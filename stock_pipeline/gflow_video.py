@@ -12,6 +12,7 @@ from pathlib import Path
 from random import randint
 from threading import Lock
 from time import monotonic, sleep
+from typing import Sequence
 from uuid import UUID
 
 from .gflow_image import FlowActivityRejected, GFlowDeferred
@@ -20,7 +21,7 @@ from .video_qc import ADOBE_VIDEO_MIN_DURATION_SECONDS
 
 DEFAULT_VIDEO_MODEL = "omni-1.2-flash"
 DEFAULT_VIDEO_SCALE = "1080p"
-VALID_VIDEO_MODES = ("t2v", "i2v")
+VALID_VIDEO_MODES = ("t2v", "i2v", "r2v")
 VALID_VIDEO_ASPECTS = ("16:9", "9:16")
 VALID_ADOBE_VIDEO_SCALES = ("1080p", "4k")
 
@@ -56,6 +57,22 @@ MODEL_MAX_DURATION: dict[str, int] = {
     "veo-fast": 8,
     "veo_3_1_quality": 8,
     "veo-quality": 8,
+}
+
+MODEL_REF_CAP: dict[str, int] = {
+    "omni_1_2_flash": 7,
+    "omni-1.2-flash": 7,
+    "omni-1.2": 7,
+    "omni_flash": 7,
+    "omni-flash": 7,
+    "veo_3_1_lite": 3,
+    "veo-lite": 3,
+    "veo_3_1_lite_lower_priority": 3,
+    "veo-lite-lp": 3,
+    "veo_3_1_fast": 3,
+    "veo-fast": 3,
+    "veo_3_1_quality": 0,
+    "veo-quality": 0,
 }
 
 END_FRAME_MAX_DURATION = 10
@@ -103,15 +120,18 @@ def validate_video_generation_request(
     scale: str,
     initial_frame: Path | None = None,
     end_frame: Path | None = None,
+    reference_images: Sequence[Path] | None = None,
     loop: bool = False,
     max_credits: int | None = None,
     check_files_exist: bool = True,
+    require_media_inputs: bool = True,
 ) -> list[str]:
     """Validate a gflow video request against Flow & Adobe Stock constraints before spending credits."""
     warnings: list[str] = []
     norm_mode = mode.strip().lower()
     norm_model = model.strip().lower()
     norm_scale = scale.strip().lower()
+    refs = list(reference_images or ())
 
     if norm_mode not in VALID_VIDEO_MODES:
         raise ValueError(f"mode must be one of {VALID_VIDEO_MODES}, got {mode!r}")
@@ -140,24 +160,72 @@ def validate_video_generation_request(
 
     effective_end_frame = initial_frame if (loop and end_frame is None) else end_frame
     if norm_mode == "i2v":
+        if refs:
+            raise ValueError("reference_images are only valid in r2v mode")
         if initial_frame is None:
-            raise ValueError("i2v mode requires initial_frame")
-        if check_files_exist and not initial_frame.is_file():
+            if require_media_inputs:
+                raise ValueError("i2v mode requires initial_frame")
+        elif check_files_exist and not initial_frame.is_file():
             raise ValueError(f"initial_frame does not exist: {initial_frame}")
-        if effective_end_frame is not None:
-            if check_files_exist and not effective_end_frame.is_file():
+        if effective_end_frame is not None or loop:
+            if effective_end_frame is not None and check_files_exist and not effective_end_frame.is_file():
                 raise ValueError(f"end_frame does not exist: {effective_end_frame}")
             if duration > END_FRAME_MAX_DURATION:
                 raise ValueError(
                     f"duration with end_frame/loop cannot exceed {END_FRAME_MAX_DURATION}s on Flow, got {duration}s"
                 )
-    elif loop or initial_frame is not None or end_frame is not None:
-        raise ValueError("initial_frame, end_frame, and loop=True are only valid in i2v mode")
+    elif norm_mode == "r2v":
+        if loop or initial_frame is not None or end_frame is not None:
+            raise ValueError("initial_frame, end_frame, and loop=True are only valid in i2v mode")
+        ref_cap = MODEL_REF_CAP.get(norm_model, 3)
+        if ref_cap <= 0:
+            raise ValueError(f"model {model!r} does not support reference images (r2v mode)")
+        if not refs:
+            if require_media_inputs:
+                raise ValueError("r2v mode requires at least one reference_images file")
+        else:
+            if len(refs) > ref_cap:
+                raise ValueError(
+                    f"r2v mode accepts at most {ref_cap} reference image(s) for model {model!r}, got {len(refs)}"
+                )
+            if check_files_exist:
+                for ref in refs:
+                    if not ref.is_file():
+                        raise ValueError(f"reference_image does not exist: {ref}")
+    else:
+        if loop or initial_frame is not None or end_frame is not None:
+            raise ValueError("initial_frame, end_frame, and loop=True are only valid in i2v mode")
+        if refs:
+            raise ValueError("reference_images are only valid in r2v mode")
 
     if max_credits is not None and max_credits < 0:
         raise ValueError(f"max_credits must be >= 0, got {max_credits}")
 
     return warnings
+
+
+def check_gflow_auth(executable: str | None = None, *, timeout_seconds: int = 20) -> tuple[bool, str]:
+    """Check whether gflow-cli is installed and authenticated."""
+    exe = executable or _discover_gflow_executable()
+    if not exe:
+        return False, "未找到 gflow 可执行文件（请确认已安装 gflow-cli 并在 PATH 或 .venv/Scripts 中）"
+    try:
+        proc = subprocess.run(
+            [exe, "auth", "status"],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_seconds,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except Exception as exc:
+        return False, f"检查 gflow 登录失败：{exc}"
+    detail = (proc.stdout or proc.stderr or "").strip()
+    first_line = next((line.strip() for line in detail.splitlines() if line.strip()), "")
+    if proc.returncode == 0:
+        return True, first_line or "gflow auth OK"
+    return False, first_line or f"gflow auth status exited {proc.returncode}"
 
 
 def _discover_gflow_executable() -> str | None:
@@ -240,6 +308,7 @@ class GFlowVideos:
         self._pause_until = 0.0
         self._help_cache: dict[str, str] = {}
         self._i2v_frame_flag: str | None = None
+        self._r2v_ref_flag: str | None = None
 
     def _error_output(self, stderr, stdout) -> str:
         blocks = []
@@ -308,6 +377,25 @@ class GFlowVideos:
             self._i2v_frame_flag = "--initial-frame"
         return self._i2v_frame_flag
 
+    def _detect_r2v_ref_flag(self) -> str:
+        """Inspect `gflow video r2v --help` once to choose --ref / --reference / --reference-image / positional."""
+        if self._r2v_ref_flag is not None:
+            return self._r2v_ref_flag
+        help_text = self._get_subcommand_help("r2v")
+        if "--reference-image" in help_text:
+            self._r2v_ref_flag = "--reference-image"
+        elif "--reference" in help_text:
+            self._r2v_ref_flag = "--reference"
+        elif re.search(r"--ref(?![-\w])", help_text):
+            self._r2v_ref_flag = "--ref"
+        elif re.search(r"--image(?![-\w])", help_text):
+            self._r2v_ref_flag = "--image"
+        elif help_text:
+            self._r2v_ref_flag = "positional"
+        else:
+            self._r2v_ref_flag = "--ref"
+        return self._r2v_ref_flag
+
     def _wait_until(self, deadline: float) -> None:
         while not self.should_stop():
             remaining = deadline - monotonic() if deadline else 0
@@ -338,6 +426,7 @@ class GFlowVideos:
         model: str | None = None,
         initial_frame: Path | None = None,
         end_frame: Path | None = None,
+        reference_images: Sequence[Path] | None = None,
         loop: bool = False,
         max_credits: int | None = None,
     ) -> list[str]:
@@ -367,6 +456,18 @@ class GFlowVideos:
         if norm_mode == "t2v":
             return ["t2v", *common, "--", prompt]
 
+        if norm_mode == "r2v":
+            refs = list(reference_images or ())
+            if not refs:
+                raise ValueError("r2v mode requires at least one reference_images file")
+            ref_flag = self._detect_r2v_ref_flag()
+            if ref_flag == "positional":
+                return ["r2v", *common, "--", *(str(ref) for ref in refs), prompt]
+            ref_args: list[str] = []
+            for ref in refs:
+                ref_args.extend([ref_flag, str(ref)])
+            return ["r2v", *ref_args, *common, "--", prompt]
+
         if initial_frame is None:
             raise ValueError("i2v mode requires initial_frame")
         frame_flag = self._detect_i2v_frame_flag()
@@ -389,12 +490,14 @@ class GFlowVideos:
         model: str | None = None,
         initial_frame: Path | None = None,
         end_frame: Path | None = None,
+        reference_images: Sequence[Path] | None = None,
         loop: bool = False,
         max_credits: int | None = None,
         progress=print,
     ) -> GFlowVideoResult:
         eff_model = model or self.model
         eff_scale = (scale or self.scale).lower()
+        refs = list(reference_images or ())
         warnings = validate_video_generation_request(
             mode=mode,
             model=eff_model,
@@ -403,6 +506,7 @@ class GFlowVideos:
             scale=eff_scale,
             initial_frame=initial_frame,
             end_frame=end_frame,
+            reference_images=refs,
             loop=loop,
             max_credits=self.max_credits if max_credits is None else max_credits,
             check_files_exist=True,
@@ -428,12 +532,14 @@ class GFlowVideos:
                     model=eff_model,
                     initial_frame=initial_frame,
                     end_frame=end_frame,
+                    reference_images=refs,
                     loop=loop,
                     max_credits=max_credits,
                 )
+                extra_info = f" refs={len(refs)}" if refs else f" loop={loop}"
                 progress(
                     f"[{asset_id}] gflow video {mode}: model={eff_model} aspect={aspect_ratio} "
-                    f"duration={duration}s loop={loop}"
+                    f"duration={duration}s{extra_info}"
                 )
                 stdout = self._run_with_activity_retry("gflow video generation", *gen_args, progress=progress)
                 media_id = _extract_media_id(stdout)

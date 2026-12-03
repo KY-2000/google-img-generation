@@ -1998,3 +1998,67 @@ class GitAndPrivacyTests(unittest.TestCase):
             cleaned = redactor(root)("provider unique-test-key; authorization: Bearer other-key; token=last-secret")
             for secret in ("unique-test-key", "other-key", "last-secret"):
                 self.assertNotIn(secret, cleaned)
+
+    def test_failed_run_selection_persists_and_auto_preselects_remaining_eligible_queues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saved = stock_batch_manager.save_failed_selection(
+                root,
+                "adobe",
+                {"cloud": ["queues/incoming/q_done.json", "queues/incoming/q_failed.json"], "local": ["queues/incoming/q_local.json"]},
+                status="UPLOAD_INCOMPLETE",
+            )
+            self.assertIsNotNone(saved)
+            loaded = stock_batch_manager.load_failed_selection(root)
+            self.assertEqual(loaded["upload_platform"], "adobe")
+            self.assertEqual(loaded["selected"]["cloud"], ["queues/incoming/q_done.json", "queues/incoming/q_failed.json"])
+
+            # q_done.json already finished uploading so it is no longer eligible; only q_failed.json & q_local.json are auto-selected.
+            eligible = {
+                "cloud": {"queues/incoming/q_failed.json", "queues/incoming/q_other.json"},
+                "local": {"queues/incoming/q_local.json"},
+            }
+            preselected, reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud", "local"), eligible, "adobe", failed_selection=loaded,
+            )
+            self.assertEqual(reason, "retry_failed")
+            self.assertEqual(preselected["cloud"], {"queues/incoming/q_failed.json"})
+            self.assertEqual(preselected["local"], {"queues/incoming/q_local.json"})
+
+            # Explicit Tab 1 handoff takes priority over previous failed selection.
+            handoff_sel, handoff_reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud",), eligible, "adobe",
+                explicit_queue="queues/incoming/q_other.json", failed_selection=loaded,
+            )
+            self.assertEqual(handoff_reason, "handoff")
+            self.assertEqual(handoff_sel["cloud"], {"queues/incoming/q_other.json"})
+
+            # Switching to a different upload platform does not leak Adobe's failed selection.
+            other_sel, other_reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud",), eligible, "dreamstime", failed_selection=loaded,
+            )
+            self.assertEqual(other_reason, "")
+            self.assertEqual(other_sel["cloud"], set())
+
+            # Desktop._record_run_outcome persists on failure/crash, preserves on canceled preview, and clears on COMPLETE.
+            desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+            desktop.active_run_selection = {"upload_platform": "adobe", "selected": {"cloud": ["queues/incoming/q_failed.json"]}}
+            desktop.active_run_status = None
+            desktop.last_failed_selection = None
+            with patch.object(stock_batch_manager, "ROOT", root):
+                stock_batch_manager.Desktop._record_run_outcome(desktop, status="UPLOAD_INCOMPLETE")
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=1)
+                self.assertEqual(desktop.last_failed_selection["selected"]["cloud"], ["queues/incoming/q_failed.json"])
+                self.assertIsNotNone(stock_batch_manager.load_failed_selection(root))
+
+                # Canceling the next preview (no active_run_selection, exit 0) preserves the failed selection.
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=0)
+                self.assertIsNotNone(desktop.last_failed_selection)
+                self.assertIsNotNone(stock_batch_manager.load_failed_selection(root))
+
+                # Completing the retry clears the saved failed selection.
+                desktop.active_run_selection = {"upload_platform": "adobe", "selected": {"cloud": ["queues/incoming/q_failed.json"]}}
+                stock_batch_manager.Desktop._record_run_outcome(desktop, status="COMPLETE")
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=0)
+                self.assertIsNone(desktop.last_failed_selection)
+                self.assertIsNone(stock_batch_manager.load_failed_selection(root))

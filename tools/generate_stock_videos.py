@@ -8,7 +8,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -16,6 +16,20 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from stock_pipeline.adobe_csv import build_adobe_csv, validate_csv_videos
 from stock_pipeline.adobe_uploader import upload_video_draft
+from stock_pipeline.cli_metadata import (
+    AGY_CLI_MODEL,
+    AGY_CLI_PROVIDER,
+    AUTO_METADATA_CHAIN_PRESET,
+    CLI_METADATA_PROVIDERS,
+    CODEX_CLI_MODEL,
+    CODEX_CLI_PROVIDER,
+    DEFAULT_AGY_EFFORT,
+    active_metadata_chain_ids,
+    expand_metadata_chain_routes,
+    load_metadata_chain_config,
+    parse_metadata_chain_spec,
+)
+from stock_pipeline.gflow_image import GFlowDeferred
 from stock_pipeline.gflow_video import (
     DEFAULT_VIDEO_MODEL,
     DEFAULT_VIDEO_SCALE,
@@ -51,7 +65,7 @@ ADOBE_VIDEO_METADATA_ROUTES: tuple[tuple[str, str], ...] = (
 
 
 def load_video_queue(queue_path: Path) -> dict[str, Any]:
-    data = json.loads(queue_path.read_text(encoding="utf-8"))
+    data = json.loads(queue_path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict):
         raise ValueError("video queue JSON must be an object with 'run_id' and 'videos'")
     run_id = str(data.get("run_id") or "").strip()
@@ -75,6 +89,21 @@ def _resolve_optional_path(raw: str | None, *, base_dir: Path) -> Path | None:
     return PROJECT_ROOT / p
 
 
+def _resolve_reference_images(raw: Any, *, base_dir: Path) -> list[Path]:
+    if not raw:
+        return []
+    entries = [raw] if isinstance(raw, (str, Path)) else list(raw) if isinstance(raw, (list, tuple)) else []
+    resolved: list[Path] = []
+    for entry in entries:
+        text = str(entry or "").strip()
+        if not text:
+            continue
+        p = _resolve_optional_path(text, base_dir=base_dir)
+        if p is not None:
+            resolved.append(p)
+    return resolved
+
+
 def normalize_and_validate_queue(
     queue: dict[str, Any],
     *,
@@ -83,6 +112,9 @@ def normalize_and_validate_queue(
     default_scale: str,
     default_max_credits: int | None,
     check_files_exist: bool = True,
+    require_media_inputs: bool = True,
+    override_model: str | None = None,
+    override_scale: str | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     seen_ids: set[str] = set()
     normalized: list[dict[str, Any]] = []
@@ -107,8 +139,8 @@ def normalize_and_validate_queue(
             raise ValueError(f"{asset_id}: 'theme' and 'prompt' are required")
 
         mode = str(raw.get("mode") or "t2v").strip().lower()
-        model = str(raw.get("model") or default_model).strip()
-        scale = str(raw.get("scale") or default_scale).strip().lower()
+        model = str(override_model or raw.get("model") or default_model).strip()
+        scale = str(override_scale or raw.get("scale") or default_scale).strip().lower()
         aspect_ratio = str(raw.get("aspect_ratio") or "16:9").strip()
         duration = int(raw.get("duration") if raw.get("duration") is not None else 8)
         loop = bool(raw.get("loop", False))
@@ -117,6 +149,7 @@ def normalize_and_validate_queue(
         )
         initial_frame = _resolve_optional_path(raw.get("initial_frame"), base_dir=queue_dir)
         end_frame = _resolve_optional_path(raw.get("end_frame"), base_dir=queue_dir)
+        reference_images = _resolve_reference_images(raw.get("reference_images"), base_dir=queue_dir)
 
         warnings = validate_video_generation_request(
             mode=mode,
@@ -126,9 +159,11 @@ def normalize_and_validate_queue(
             scale=scale,
             initial_frame=initial_frame,
             end_frame=end_frame,
+            reference_images=reference_images,
             loop=loop,
             max_credits=item_max_credits,
             check_files_exist=check_files_exist,
+            require_media_inputs=require_media_inputs,
         )
         all_warnings.extend(f"[{asset_id}] {w}" for w in warnings)
 
@@ -151,6 +186,7 @@ def normalize_and_validate_queue(
                 "loop": loop,
                 "initial_frame": initial_frame,
                 "end_frame": initial_frame if (loop and end_frame is None) else end_frame,
+                "reference_images": reference_images,
                 "max_credits": item_max_credits,
                 "upload_filename": upload_filename,
             }
@@ -160,6 +196,8 @@ def normalize_and_validate_queue(
 
 
 def _build_metadata_client(provider: str) -> Any:
+    if provider in CLI_METADATA_PROVIDERS:
+        return None
     import main as legacy
 
     if provider in {"google", "vertex"}:
@@ -223,12 +261,17 @@ def generate_validated_video_metadata(
     categories: dict[int, str],
     category_text: str,
     system_prompt: str,
+    metadata_chain: Sequence[str] | str | None = None,
+    project_root: Path | None = None,
+    unavailable_providers: set[str] | None = None,
     metadata_fn: Callable[..., str] | None = None,
     client_factory: Callable[[str], Any] | None = None,
     progress=print,
 ) -> tuple[dict[str, Any], str]:
     """Run vision metadata on the 3-frame contact sheet and validate against Adobe Stock rules."""
     asset_id = item["asset_id"]
+    eff_root = project_root or PROJECT_ROOT
+    chain_cfg = load_metadata_chain_config(eff_root)
     spec_context = (
         f"Video technical spec (verified by ffprobe): "
         f"resolution={qc_report.get('width')}x{qc_report.get('height')}, "
@@ -240,8 +283,30 @@ def generate_validated_video_metadata(
         f"Video generation prompt:\n{item['prompt']}"
     )
 
-    if metadata_provider == NIM_METADATA_PRESET and not metadata_model:
-        routes: list[tuple[str, str]] = list(ADOBE_VIDEO_METADATA_ROUTES)
+    if metadata_chain is not None or metadata_provider == AUTO_METADATA_CHAIN_PRESET:
+        chain_ids = (
+            parse_metadata_chain_spec(metadata_chain)
+            if metadata_chain is not None
+            else active_metadata_chain_ids(chain_cfg)
+        )
+        if not chain_ids:
+            chain_ids = active_metadata_chain_ids(chain_cfg)
+        routes: list[tuple[str, str]] = expand_metadata_chain_routes(
+            chain_ids,
+            platform="adobe",
+            codex_model=chain_cfg.get("codex_model", ""),
+            agy_model=chain_cfg.get("agy_model", ""),
+        )
+        if len(routes) == 1:
+            routes = routes * 2
+    elif metadata_provider == CODEX_CLI_PROVIDER:
+        resolved_model = metadata_model or chain_cfg.get("codex_model") or CODEX_CLI_MODEL
+        routes = [(CODEX_CLI_PROVIDER, resolved_model)] * 2
+    elif metadata_provider == AGY_CLI_PROVIDER:
+        resolved_model = metadata_model or chain_cfg.get("agy_model") or AGY_CLI_MODEL
+        routes = [(AGY_CLI_PROVIDER, resolved_model)] * 2
+    elif metadata_provider == NIM_METADATA_PRESET and not metadata_model:
+        routes = list(ADOBE_VIDEO_METADATA_ROUTES)
     else:
         resolved_model = metadata_model or (
             STEP_5_PREVIEW_MODEL if metadata_provider == "nim" else "gemini-3.8-flash"
@@ -251,10 +316,13 @@ def generate_validated_video_metadata(
     generator = metadata_fn or generate_metadata_for_asset
     make_client = client_factory or _build_metadata_client
     clients: dict[str, Any] = {}
+    skipped = unavailable_providers if unavailable_providers is not None else set()
     repair_reason: str | None = None
     last_error: Exception | None = None
 
     for provider, model in routes:
+        if provider in skipped or f"{provider}:{model}" in skipped:
+            continue
         prompt_text = system_prompt
         if repair_reason:
             prompt_text += (
@@ -265,21 +333,28 @@ def generate_validated_video_metadata(
             if provider not in clients:
                 clients[provider] = make_client(provider) if metadata_fn is None else object()
             progress(f"[{asset_id}] metadata -> {provider}:{model}")
-            raw = generator(
-                client=clients[provider],
-                provider=provider,
-                image_path=contact_sheet_path,
-                theme=item["theme"],
-                generation_prompt=spec_context,
-                category_list=category_text,
-                system_prompt=prompt_text,
-                model=model,
-                temperature=0.2,
-                top_p=0.9,
-                asset_id=asset_id,
-                project_root=PROJECT_ROOT,
-                platform="Adobe Stock",
-            )
+            call_kwargs: dict[str, Any] = {
+                "client": clients[provider],
+                "provider": provider,
+                "image_path": contact_sheet_path,
+                "theme": item["theme"],
+                "generation_prompt": spec_context,
+                "category_list": category_text,
+                "system_prompt": prompt_text,
+                "model": model,
+                "temperature": 0.2,
+                "top_p": 0.9,
+                "asset_id": asset_id,
+                "project_root": eff_root,
+                "platform": "Adobe Stock",
+            }
+            if provider in CLI_METADATA_PROVIDERS and metadata_fn is None:
+                call_kwargs["effort"] = (
+                    chain_cfg.get("codex_effort", "low")
+                    if provider == CODEX_CLI_PROVIDER
+                    else chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT)
+                )
+            raw = generator(**call_kwargs)
             parsed = sanitize_video_metadata_tags(
                 parse_metadata_json(raw),
                 qc_report=qc_report,
@@ -298,6 +373,10 @@ def generate_validated_video_metadata(
         except Exception as exc:
             last_error = exc
             repair_reason = str(exc)
+            if provider in CLI_METADATA_PROVIDERS and getattr(exc, "cli_unavailable", False):
+                skipped.add(provider)
+            elif provider == "nim" and getattr(exc, "code", None) in {403, 404, 410, 429}:
+                skipped.add(f"{provider}:{model}")
             progress(f"[{asset_id}] metadata attempt {provider}:{model} failed: {repair_reason}")
 
     raise RuntimeError(f"[{asset_id}] metadata generation failed across all routes: {last_error}")
@@ -349,14 +428,19 @@ def parse_args(argv=None):
     )
     parser.add_argument(
         "--metadata-provider",
-        choices=("nim", "vertex", "google", "openrouter", "skip"),
-        default="nim",
-        help="Vision metadata provider for 3-frame contact sheet tagging (default: nim).",
+        choices=("auto_chain", "codex_cli", "agy_cli", "nim", "vertex", "google", "openrouter", "skip"),
+        default="auto_chain",
+        help="Vision metadata provider for 3-frame contact sheet tagging (default: auto_chain = saved order, Codex CLI -> AGY CLI -> NIM).",
+    )
+    parser.add_argument(
+        "--metadata-chain",
+        default=None,
+        help="Optional comma-separated metadata fallback order override, e.g. 'codex_cli,agy_cli,nim'.",
     )
     parser.add_argument(
         "--metadata-model",
         default=None,
-        help="Optional explicit metadata model override (defaults to Adobe fallback chain when provider=nim).",
+        help="Optional explicit metadata model override.",
     )
     parser.add_argument(
         "--keep-audio",
@@ -394,6 +478,12 @@ def parse_args(argv=None):
         default=300000,
         help="Playwright timeout in ms for Adobe video upload/CSV processing (default: 300000).",
     )
+    parser.add_argument(
+        "--upload-resume-after",
+        type=int,
+        default=0,
+        help="Skip uploading the first N MP4s that are already in Adobe drafts and resume CSV/AI/save.",
+    )
     return parser.parse_args(argv)
 
 
@@ -402,10 +492,13 @@ def run_video_queue(
     queue_path: Path,
     default_model: str = DEFAULT_VIDEO_MODEL,
     default_scale: str = DEFAULT_VIDEO_SCALE,
+    override_model: str | None = None,
+    override_scale: str | None = None,
     max_credits: int | None = None,
     pacing: GFlowVideoPacing = GFlowVideoPacing(),
-    metadata_provider: str = "nim",
+    metadata_provider: str = "auto_chain",
     metadata_model: str | None = None,
+    metadata_chain: Sequence[str] | str | None = None,
     strip_audio: bool = True,
     auto_fix_fps: bool = False,
     output_dir: Path | None = None,
@@ -413,9 +506,13 @@ def run_video_queue(
     dry_run: bool = False,
     upload_draft: bool = False,
     upload_dry_run: bool = False,
+    upload_resume_after: int = 0,
     cdp: str | None = None,
     user_data_dir: str | None = None,
     upload_timeout_ms: int = 300000,
+    selected_asset_ids: set[str] | None = None,
+    should_stop: Callable[[], bool] | None = None,
+    on_event: Callable[[dict[str, Any]], None] | None = None,
     video_runner: GFlowVideos | None = None,
     prepare_fn: Callable[..., Path] = prepare_adobe_video,
     inspect_fn: Callable[..., dict[str, Any]] = inspect_video,
@@ -425,9 +522,24 @@ def run_video_queue(
     upload_fn: Callable[..., None] = upload_video_draft,
     progress=print,
 ) -> dict[str, Any]:
+    stop_fn = should_stop or (lambda: False)
+
+    def _emit(payload: dict[str, Any]) -> None:
+        if on_event is not None:
+            on_event(payload)
+
     resolved_queue = queue_path if queue_path.is_absolute() else PROJECT_ROOT / queue_path
     queue = load_video_queue(resolved_queue)
     run_id = str(queue["run_id"]).strip()
+    if selected_asset_ids is not None:
+        filtered_videos = [
+            v for v in queue["videos"]
+            if isinstance(v, dict) and str(v.get("asset_id") or "").strip() in selected_asset_ids
+        ]
+        if not filtered_videos:
+            raise ValueError("No selected video clips matched the queue.")
+        queue = {**queue, "videos": filtered_videos}
+
     items, warnings = normalize_and_validate_queue(
         queue,
         queue_dir=resolved_queue.parent,
@@ -435,6 +547,8 @@ def run_video_queue(
         default_scale=default_scale,
         default_max_credits=max_credits,
         check_files_exist=not dry_run,
+        override_model=override_model,
+        override_scale=override_scale,
     )
     for warning in warnings:
         progress(f"WARNING: {warning}")
@@ -448,26 +562,30 @@ def run_video_queue(
     if dry_run:
         progress(f"Dry run OK: run_id={run_id}, videos={len(items)}, output={out_root}")
         for item in items:
+            extra = f" | refs={len(item['reference_images'])}" if item["reference_images"] else f" | loop={item['loop']}"
             progress(
                 f"  - {item['asset_id']} | mode={item['mode']} | model={item['model']} | "
                 f"aspect={item['aspect_ratio']} | duration={item['duration']}s | "
-                f"scale={item['scale']} | loop={item['loop']} | file={item['upload_filename']}"
+                f"scale={item['scale']}{extra} | file={item['upload_filename']}"
             )
         return {
             "run_id": run_id,
             "dry_run": True,
+            "status": "DRY_RUN_OK",
             "total": len(items),
             "succeeded": len(items),
             "failed": 0,
+            "stopped": False,
             "warnings": warnings,
             "output_dir": str(out_root),
         }
 
     runner = video_runner or GFlowVideos(
-        model=default_model,
-        scale=default_scale,
+        model=override_model or default_model,
+        scale=override_scale or default_scale,
         max_credits=max_credits,
         pacing=pacing,
+        should_stop=stop_fn,
     )
 
     category_text = (PROJECT_ROOT / "category-code.txt").read_text(encoding="utf-8")
@@ -483,8 +601,24 @@ def run_video_queue(
     manifest_items: list[dict[str, Any]] = []
     succeeded = 0
     failed = 0
+    generated_count = 0
+    stopped = False
 
-    for item in items:
+    _emit({
+        "phase": "Preparing video queue",
+        "total": len(items),
+        "completed": 0,
+        "generated": 0,
+        "succeeded": 0,
+        "failed": 0,
+    })
+
+    unavailable_metadata: set[str] = set()
+    for idx, item in enumerate(items, start=1):
+        if stop_fn():
+            stopped = True
+            progress("[video] stop requested; halting before next clip.")
+            break
         asset_id = item["asset_id"]
         asset_dir = assets_root / asset_id
         asset_dir.mkdir(parents=True, exist_ok=True)
@@ -498,25 +632,42 @@ def run_video_queue(
         try:
             media_id: str | None = None
             if not (resume and raw_video_path.is_file()):
-                gen_result = runner.generate(
-                    asset_id=asset_id,
-                    prompt=item["prompt"],
-                    output_path=raw_video_path,
-                    mode=item["mode"],
-                    aspect_ratio=item["aspect_ratio"],
-                    duration=item["duration"],
-                    scale=item["scale"],
-                    model=item["model"],
-                    initial_frame=item["initial_frame"],
-                    end_frame=item["end_frame"],
-                    loop=item["loop"],
-                    max_credits=item["max_credits"],
-                    progress=progress,
-                )
+                _emit({
+                    "phase": f"Generating {asset_id} via gflow ({item['mode']})",
+                    "asset_id": asset_id,
+                    "clip_status": f"生成中 ({item['mode']})",
+                    "index": idx,
+                    "total": len(items),
+                })
+                gen_kwargs: dict[str, Any] = {
+                    "asset_id": asset_id,
+                    "prompt": item["prompt"],
+                    "output_path": raw_video_path,
+                    "mode": item["mode"],
+                    "aspect_ratio": item["aspect_ratio"],
+                    "duration": item["duration"],
+                    "scale": item["scale"],
+                    "model": item["model"],
+                    "initial_frame": item["initial_frame"],
+                    "end_frame": item["end_frame"],
+                    "loop": item["loop"],
+                    "max_credits": item["max_credits"],
+                    "progress": progress,
+                }
+                if item["reference_images"]:
+                    gen_kwargs["reference_images"] = item["reference_images"]
+                gen_result = runner.generate(**gen_kwargs)
                 media_id = gen_result.media_id
             else:
                 progress(f"[{asset_id}] resuming with existing raw video {raw_video_path.name}")
+            generated_count += 1
 
+            _emit({
+                "phase": f"Stripping audio & Adobe QC ({asset_id})",
+                "asset_id": asset_id,
+                "clip_status": "音轨处理与 QC",
+                "generated": generated_count,
+            })
             if not (resume and final_video_path.is_file()):
                 prepare_fn(raw_video_path, final_video_path, strip_audio=strip_audio, normalize_fps=None)
 
@@ -553,6 +704,11 @@ def run_video_queue(
 
             metadata: dict[str, Any] | None = None
             if metadata_provider != "skip":
+                _emit({
+                    "phase": f"Generating 3-frame metadata ({asset_id})",
+                    "asset_id": asset_id,
+                    "clip_status": "生成 Metadata",
+                })
                 if resume and meta_path.is_file():
                     cached_meta = json.loads(meta_path.read_text(encoding="utf-8"))
                     metadata = validate_metadata(
@@ -571,6 +727,8 @@ def run_video_queue(
                         contact_sheet_path=sheet_path,
                         metadata_provider=metadata_provider,
                         metadata_model=metadata_model,
+                        metadata_chain=metadata_chain,
+                        unavailable_providers=unavailable_metadata,
                         categories=categories,
                         category_text=category_text,
                         system_prompt=system_prompt,
@@ -610,6 +768,28 @@ def run_video_queue(
             )
             succeeded += 1
             progress(f"[{asset_id}] READY_FOR_SFTP -> {staged_video.name}")
+            _emit({
+                "asset_id": asset_id,
+                "clip_status": "已就绪 (QC通过)",
+                "completed": succeeded + failed,
+                "generated": generated_count,
+                "succeeded": succeeded,
+                "failed": failed,
+                "total": len(items),
+            })
+        except GFlowDeferred:
+            stopped = True
+            progress(f"[{asset_id}] deferred due to stop request.")
+            _emit({
+                "asset_id": asset_id,
+                "clip_status": "已停止",
+                "completed": succeeded + failed,
+                "generated": generated_count,
+                "succeeded": succeeded,
+                "failed": failed,
+                "total": len(items),
+            })
+            break
         except Exception as exc:
             failed += 1
             manifest_items.append(
@@ -620,41 +800,62 @@ def run_video_queue(
                 }
             )
             progress(f"[{asset_id}] FAILED: {exc}")
+            _emit({
+                "asset_id": asset_id,
+                "clip_status": "失败",
+                "completed": succeeded + failed,
+                "generated": generated_count,
+                "succeeded": succeeded,
+                "failed": failed,
+                "total": len(items),
+            })
 
     csv_path: Path | None = None
     if staged_records:
         csv_path = staging_dir / "adobe_stock_video_metadata.csv"
         build_adobe_csv(staged_records, csv_path)
-        if failed == 0 and len(staged_records) == len(items):
+        if failed == 0 and not stopped and len(staged_records) == len(items):
             validate_csv_videos(csv_path, staging_dir)
 
     uploaded_draft = False
-    if upload_draft or upload_dry_run:
+    if (upload_draft or upload_dry_run) and not stopped:
         if failed > 0:
             progress("[video] Adobe draft upload skipped: one or more videos failed processing/QC.")
         elif csv_path is None:
             progress("[video] Adobe draft upload skipped: no metadata CSV was generated.")
         else:
             validate_csv_videos(csv_path, staging_dir)
+            _emit({"phase": "Uploading Adobe Stock video drafts (never clicks Submit)"})
             progress(
                 f"[video] launching Adobe Playwright uploader ({'dry-run' if upload_dry_run else 'draft upload'}) "
                 f"for {len(staged_records)} clip(s)..."
             )
-            upload_fn(
-                PROJECT_ROOT,
-                staging_dir,
-                csv_path=csv_path,
-                cdp=cdp,
-                user_data_dir=user_data_dir,
-                timeout_ms=upload_timeout_ms,
-                dry_run=upload_dry_run,
-            )
-            uploaded_draft = not upload_dry_run
+            upload_kwargs: dict[str, Any] = {
+                "csv_path": csv_path,
+                "cdp": cdp,
+                "user_data_dir": user_data_dir,
+                "timeout_ms": upload_timeout_ms,
+                "dry_run": upload_dry_run,
+            }
+            if upload_resume_after > 0:
+                upload_kwargs["resume_after"] = int(upload_resume_after)
+            if upload_fn is upload_video_draft:
+                upload_kwargs["should_stop"] = stop_fn
+                upload_kwargs["progress"] = progress
+            try:
+                upload_fn(PROJECT_ROOT, staging_dir, **upload_kwargs)
+                uploaded_draft = not upload_dry_run
+            except InterruptedError:
+                stopped = True
+                progress("[video] Adobe draft upload stopped by user.")
 
+    status = "STOPPED" if stopped else ("COMPLETE" if failed == 0 else "FAILED")
     summary = {
         "run_id": run_id,
         "generated_at": now_kl_iso(),
         "dry_run": False,
+        "status": status,
+        "stopped": stopped,
         "total": len(items),
         "succeeded": succeeded,
         "failed": failed,
@@ -667,6 +868,15 @@ def run_video_queue(
         "items": manifest_items,
     }
     write_json_atomic(summary, staging_dir / "batch_manifest.json")
+    _emit({
+        "phase": status.title(),
+        "completed": succeeded + failed,
+        "generated": generated_count,
+        "succeeded": succeeded,
+        "failed": failed,
+        "total": len(items),
+        "summary": summary,
+    })
     return summary
 
 
@@ -685,6 +895,7 @@ def main(argv=None) -> int:
         pacing=pacing,
         metadata_provider=args.metadata_provider,
         metadata_model=args.metadata_model,
+        metadata_chain=args.metadata_chain,
         strip_audio=not args.keep_audio,
         auto_fix_fps=args.auto_fix_fps,
         output_dir=args.output_dir,
@@ -692,6 +903,7 @@ def main(argv=None) -> int:
         dry_run=args.dry_run,
         upload_draft=args.upload_draft,
         upload_dry_run=args.upload_dry_run,
+        upload_resume_after=args.upload_resume_after,
         cdp=args.cdp,
         user_data_dir=args.user_data_dir,
         upload_timeout_ms=args.upload_timeout,

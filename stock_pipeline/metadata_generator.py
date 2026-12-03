@@ -13,6 +13,9 @@ NEMOTRON_VL_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 MISTRAL_LARGE_4_MODEL = "mistralai/mistral-large-4-1t-a52b"
 STEP_5_PREVIEW_MODEL = "stepfun-ai/step-5-preview"
 NIM_METADATA_PRESET = "nim"
+AUTO_METADATA_CHAIN_PRESET = "auto_chain"
+CODEX_CLI_METADATA_MODEL = "codex-cli"
+AGY_CLI_METADATA_MODEL = "agy-cli"
 NIM_METADATA_MODELS = (
     MISTRAL_LARGE_4_MODEL,
     STEP_5_PREVIEW_MODEL,
@@ -71,10 +74,40 @@ def generate_metadata_for_asset(
     usage_callback: Callable[[dict[str, int | float]], None] | None = None,
     platform: str = "Adobe Stock",
     response_progress: Callable[[str], None] | None = None,
+    effort: str | None = None,
 ) -> str:
+    user_prompt = build_metadata_user_prompt(theme, generation_prompt, category_list, platform)
+    if provider == "codex_cli":
+        from .cli_metadata import generate_codex_cli_metadata_text
+
+        return generate_codex_cli_metadata_text(
+            image_path=image_path,
+            user_prompt=user_prompt,
+            system_prompt=system_prompt,
+            model=model,
+            effort=effort or "low",
+            platform=platform,
+            asset_id=asset_id,
+            project_root=project_root,
+            usage_callback=usage_callback,
+        )
+    if provider == "agy_cli":
+        from .cli_metadata import generate_agy_cli_metadata_text
+
+        return generate_agy_cli_metadata_text(
+            image_path=image_path,
+            user_prompt=user_prompt,
+            system_prompt=system_prompt,
+            model=model,
+            effort=effort or "low",
+            platform=platform,
+            asset_id=asset_id,
+            project_root=project_root,
+            usage_callback=usage_callback,
+        )
+
     import main as legacy
 
-    user_prompt = build_metadata_user_prompt(theme, generation_prompt, category_list, platform)
     providers = {
         "google": legacy.generate_google_metadata_text,
         "vertex": legacy.generate_google_metadata_text,

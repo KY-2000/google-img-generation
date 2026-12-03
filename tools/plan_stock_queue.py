@@ -10,7 +10,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from stock_pipeline.cli_models import (
+    VALID_CLI_EFFORTS,
+    format_cli_models_report,
+    load_cli_models_state,
+    scan_all_cli_models,
+)
 from stock_pipeline.cli_usage import format_task_usage_report
+from stock_pipeline.creative_catalogs import AUTO_PRESET_ID, format_catalog_listing
 from stock_pipeline.gflow_video import DEFAULT_VIDEO_MODEL, DEFAULT_VIDEO_SCALE
 from stock_pipeline.queue_planner import (
     VALID_BRIEF_MODES,
@@ -18,6 +25,8 @@ from stock_pipeline.queue_planner import (
     VALID_KINDS,
     VALID_PLANNERS,
     VALID_REMIX_MODES,
+    VALID_VIDEO_PLANNER_MODES,
+    VALID_VIDEO_TYPES,
     parse_trends_keywords,
     plan_stock_queue,
     run_manual_trends_research,
@@ -35,8 +44,23 @@ def parse_args(argv=None):
     parser.add_argument(
         "--kind",
         choices=VALID_KINDS,
-        required=True,
-        help="Target queue type: `image` (queues/incoming/) or `video` (queues/video/).",
+        default=None,
+        help="Target queue type: `image` (queues/incoming/) or `video` (queues/video/). Required unless listing catalogs.",
+    )
+    parser.add_argument(
+        "--list-styles",
+        action="store_true",
+        help="Print all available visual style presets from config/visual_styles.json and exit.",
+    )
+    parser.add_argument(
+        "--list-camera-motions",
+        action="store_true",
+        help="Print all available camera & subject motion presets from config/camera_motions.json and exit.",
+    )
+    parser.add_argument(
+        "--scan-cli-models",
+        action="store_true",
+        help="Scan local `agy` CLI and `codex` CLI for available/new models, save to output/stock_manager/cli_models.json, and exit.",
     )
     parser.add_argument(
         "--image-type",
@@ -80,6 +104,18 @@ def parse_args(argv=None):
         help="For --image-type icon_set: number of icons per image (e.g. 4, 6, 8, 9, 12, 16; default: 4 or auto-detected from --remix-from).",
     )
     parser.add_argument(
+        "--video-mode",
+        choices=VALID_VIDEO_PLANNER_MODES,
+        default=None,
+        help=f"For --kind video: {', '.join(VALID_VIDEO_PLANNER_MODES)} (default: t2v, or auto-detected from --remix-from).",
+    )
+    parser.add_argument(
+        "--video-type",
+        choices=VALID_VIDEO_TYPES,
+        default=None,
+        help=f"For --kind video: {', '.join(VALID_VIDEO_TYPES)} (default: mixed_commercial, or auto-detected from --remix-from).",
+    )
+    parser.add_argument(
         "--video-model",
         default=DEFAULT_VIDEO_MODEL,
         help=f"For --kind video: gflow video model (default: {DEFAULT_VIDEO_MODEL}).",
@@ -94,7 +130,41 @@ def parse_args(argv=None):
         "--video-duration",
         type=int,
         default=8,
-        help="For --kind video: preferred duration in seconds (5-15, default: 8).",
+        help="For --kind video: preferred duration in seconds (5-15, default: 8; max 10 for i2v_loop/end-frame).",
+    )
+    parser.add_argument(
+        "--initial-frame",
+        type=Path,
+        default=None,
+        help="Optional starting keyframe image path for --kind video --video-mode i2v/i2v_loop.",
+    )
+    parser.add_argument(
+        "--end-frame",
+        type=Path,
+        default=None,
+        help="Optional ending keyframe image path for --kind video --video-mode i2v.",
+    )
+    parser.add_argument(
+        "--reference-image",
+        type=Path,
+        action="append",
+        default=[],
+        help="Optional reference/ingredient image path for --kind video --video-mode r2v (repeatable, up to model ref_cap).",
+    )
+    parser.add_argument(
+        "--visual-style",
+        default=AUTO_PRESET_ID,
+        help="Shared visual style preset ID from config/visual_styles.json (works for BOTH image and video; e.g. auto, mix_variety, claymation_3d, wool_felt_plush, editorial_gouache). Run --list-styles to see all.",
+    )
+    parser.add_argument(
+        "--camera-motion",
+        default=AUTO_PRESET_ID,
+        help="For --kind video: camera motion preset ID from config/camera_motions.json (e.g. auto, mix_variety, orbit_360, slow_dolly_in, tracking_side_follow). Run --list-camera-motions to see all.",
+    )
+    parser.add_argument(
+        "--subject-motion",
+        default=AUTO_PRESET_ID,
+        help="For --kind video: subject/entity motion preset ID from config/camera_motions.json (e.g. auto, idle_cute_alive, walking_striding, hero_showcase_turn).",
     )
     parser.add_argument(
         "--planner",
@@ -105,7 +175,13 @@ def parse_args(argv=None):
     parser.add_argument(
         "--planner-model",
         default=None,
-        help="Optional explicit model override passed to `agy --model` or `codex --model`.",
+        help="Optional explicit model override passed to `agy --model` or `codex --model` (defaults to saved CLI preference; AGY defaults to gemini-4-neon).",
+    )
+    parser.add_argument(
+        "--planner-effort",
+        choices=VALID_CLI_EFFORTS,
+        default=None,
+        help="Optional thinking/reasoning effort passed to `agy --effort` or `codex -c model_reasoning_effort=...` (AGY defaults to high).",
     )
     parser.add_argument(
         "--brief-mode",
@@ -221,12 +297,38 @@ def parse_args(argv=None):
         action="store_true",
         help="Print only the final generated queue JSON path to stdout (useful for shell/PowerShell chaining).",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if not args.kind and not args.list_styles and not args.list_camera_motions and not args.scan_cli_models:
+        parser.error("the following arguments are required: --kind")
+    return args
 
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    if args.scan_cli_models:
+        scan_res = scan_all_cli_models(PROJECT_ROOT)
+        print(format_cli_models_report(scan_res))
+        return 0
+    if args.list_styles or args.list_camera_motions:
+        if args.list_styles:
+            print(format_catalog_listing(PROJECT_ROOT, catalog="styles"))
+        if args.list_styles and args.list_camera_motions:
+            print()
+        if args.list_camera_motions:
+            print(format_catalog_listing(PROJECT_ROOT, catalog="camera"))
+        return 0
     log_fn = (lambda _msg: None) if args.quiet else (lambda msg: print(msg, flush=True))
+    prefs = load_cli_models_state(PROJECT_ROOT).get("planner_prefs") or {}
+    eff_planner_model = (
+        args.planner_model
+        if args.planner_model is not None
+        else (prefs.get(f"{args.planner}_model") or None)
+    )
+    eff_planner_effort = (
+        args.planner_effort
+        if args.planner_effort is not None
+        else (prefs.get(f"{args.planner}_effort") or None)
+    )
     trends_paths = list(args.trends)
     if args.trends_keywords.strip():
         kws = parse_trends_keywords(args.trends_keywords)
@@ -235,6 +337,7 @@ def main(argv=None) -> int:
                 PROJECT_ROOT,
                 keywords=kws,
                 geo=args.trends_geo,
+                kind=args.kind,
                 progress=log_fn,
             )
             trends_paths.insert(0, report_path)
@@ -251,11 +354,20 @@ def main(argv=None) -> int:
             style_refs_dir=args.style_refs,
             aspect_ratios=args.aspect_ratios,
             icons_per_image=args.icons_per_image,
+            video_mode=args.video_mode,
+            video_type=args.video_type,
             video_model=args.video_model,
             video_scale=args.video_scale,
             video_duration=args.video_duration,
+            video_initial_frame=args.initial_frame,
+            video_end_frame=args.end_frame,
+            video_reference_images=args.reference_image,
+            visual_style=args.visual_style,
+            camera_motion=args.camera_motion,
+            subject_motion=args.subject_motion,
             planner=args.planner,
-            planner_model=args.planner_model,
+            planner_model=eff_planner_model,
+            planner_effort=eff_planner_effort,
             brief_mode=args.brief_mode,
             avoid_topics=args.avoid_topics,
             include_default_avoid=not args.no_default_avoid,
@@ -316,7 +428,15 @@ def main(argv=None) -> int:
     for idx, item in enumerate(items or [], start=1):
         label = item.get("asset_id") or f"#{idx}"
         aspect = item.get("aspect_ratio") or ("1:1" if result.image_type == "icon_set" else "")
-        extra = f" | {item.get('duration')}s {item.get('scale')}" if result.kind == "video" else f" | {item.get('source_type')}"
+        if result.kind == "video":
+            vmode = f"{item.get('mode', 't2v')}{'-loop' if item.get('loop') else ''}"
+            cam_part = f" | cam={item['camera_motion']}" if item.get("camera_motion") else ""
+            style_part = f" | style={item['visual_style']}" if item.get("visual_style") else ""
+            extra = f" | {vmode} {item.get('duration')}s {item.get('scale')}{cam_part}{style_part}"
+        else:
+            item_style = (item.get("research") or {}).get("visual_style") if isinstance(item.get("research"), dict) else ""
+            style_part = f" | style={item_style}" if item_style else ""
+            extra = f" | {item.get('source_type')}{style_part}"
         print(f"  - [{label}] ({aspect}{extra}) {item.get('theme')}")
     if result.usage_report and not args.no_usage_report:
         print()

@@ -5,8 +5,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Event
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
+from .cli_metadata import (
+    AGY_CLI_PROVIDER,
+    CLI_METADATA_PROVIDERS,
+    CODEX_CLI_PROVIDER,
+    expand_metadata_chain_routes,
+)
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
 from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowDeferred, GFlowImages
@@ -50,6 +56,9 @@ class StockPipeline:
         redact_error: Callable[[str], str] = str,
         metadata_fallback: Event | None = None,
         nim_unavailable: dict[str, Event] | None = None,
+        metadata_chain: Sequence[str] | None = None,
+        metadata_unavailable: dict[str, Event] | None = None,
+        cli_metadata_options: dict[str, str] | None = None,
         on_image_rate_limit: Callable[[str], bool] | None = None,
         asset_stage: Callable[..., None] | None = None,
         metadata_platform: str = "adobe",
@@ -63,10 +72,13 @@ class StockPipeline:
         self.metadata_provider = metadata_provider
         self.metadata_model = metadata_model
         self.metadata_platform = metadata_platform
+        self.metadata_chain = list(metadata_chain) if metadata_chain else None
+        self.cli_metadata_options = dict(cli_metadata_options or {})
         self._metadata_fallback = metadata_fallback if metadata_fallback is not None else Event()
         self._nim_unavailable = nim_unavailable if nim_unavailable is not None else {
             model: Event() for model in NIM_METADATA_MODELS
         }
+        self._metadata_unavailable = metadata_unavailable if metadata_unavailable is not None else {}
         self.on_image_rate_limit = on_image_rate_limit
         self.asset_stage = asset_stage
         config = config or {}
@@ -91,6 +103,7 @@ class StockPipeline:
         self.model_call_recorder = model_call_recorder
         self._image_client: Any = None
         self._metadata_client: Any = None
+        self._metadata_clients: dict[str, Any] = {}
         self.source_root = Path(__file__).resolve().parents[1]
 
     def _emit_progress(self, asset_id: str, message: str, *, stage: str | None = None) -> None:
@@ -198,19 +211,26 @@ class StockPipeline:
     def _get_metadata_client(self, provider: str) -> Any:
         if self.metadata_generate_text is not None:
             return object()
+        if provider in CLI_METADATA_PROVIDERS:
+            return None
         if provider in {"google", "vertex"}:
             return self._get_google_client()
         import main as legacy
-        if self._metadata_client is None:
+        if provider not in self._metadata_clients:
             if provider == "gemini-developer":
-                self._metadata_client = legacy.build_gemini_developer_client(self.project_root)
+                self._metadata_clients[provider] = legacy.build_gemini_developer_client(self.project_root)
             elif provider == "openrouter":
-                self._metadata_client = legacy.build_openrouter_metadata_client(legacy.get_openrouter_api_key(self.project_root))
+                self._metadata_clients[provider] = legacy.build_openrouter_metadata_client(
+                    legacy.get_openrouter_api_key(self.project_root)
+                )
             elif provider == "nim":
-                self._metadata_client = legacy.build_nim_metadata_client(legacy.get_nim_api_key(self.project_root))
+                self._metadata_clients[provider] = legacy.build_nim_metadata_client(
+                    legacy.get_nim_api_key(self.project_root)
+                )
             else:
                 raise ValueError(f"unsupported metadata provider: {provider}")
-        return self._metadata_client
+            self._metadata_client = self._metadata_clients[provider]
+        return self._metadata_clients[provider]
 
     def _manifest(self, asset_id: str) -> None:
         asset = self.registry.get_asset(asset_id)
@@ -443,7 +463,8 @@ class StockPipeline:
                 system_prompt = self._resource("config/prompts/metadata_v2.txt").read_text(encoding="utf-8").strip()
             generator = self.metadata_generate_text or generate_metadata_for_asset
             metadata_phase = "Dreamstime metadata prompt 1/1" if dreamstime else "metadata prompt 1/1"
-            nim_chain = self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
+            custom_chain = bool(self.metadata_chain)
+            nim_chain = (not custom_chain) and self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
             adobe_nim_chain = nim_chain and not dreamstime
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
@@ -462,6 +483,10 @@ class StockPipeline:
                     metadata_kwargs["platform"] = "Dreamstime"
                 if provider == "nim" and self.metadata_generate_text is None:
                     metadata_kwargs["response_progress"] = lambda message: self._emit_progress(asset_id, message)
+                if provider in CLI_METADATA_PROVIDERS and self.metadata_generate_text is None:
+                    effort_key = "codex_effort" if provider == CODEX_CLI_PROVIDER else "agy_effort"
+                    if self.cli_metadata_options.get(effort_key):
+                        metadata_kwargs["effort"] = self.cli_metadata_options[effort_key]
                 if self.usage_recorder is not None:
                     metadata_kwargs["usage_callback"] = lambda usage: self._record_usage(
                         asset_id=asset_id, operation="metadata_generation", provider=provider, model=model,
@@ -471,24 +496,46 @@ class StockPipeline:
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
                     on_failure=lambda: self._record_model_call("metadata_generation", provider, model, "failed"),
                     fallback_on_429=(
-                        (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
+                        custom_chain
+                        or (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
                         or (adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK)
                     ),
                 )
 
             validation_error = None
+            last_provider_error = None
             attempts = 1 if repair_reason else 2
             routes = [(self.metadata_provider, self.metadata_model)] * attempts
-            if nim_chain:
+            if custom_chain:
+                routes = expand_metadata_chain_routes(
+                    self.metadata_chain or (),
+                    platform=self.metadata_platform,
+                    codex_model=self.cli_metadata_options.get("codex_model", ""),
+                    agy_model=self.cli_metadata_options.get("agy_model", ""),
+                )
+                if len(routes) == 1:
+                    routes = routes * attempts
+            elif nim_chain:
                 routes = [("nim", model) for model in NIM_METADATA_MODELS
                           if not adobe_nim_chain or model != MISTRAL_LARGE_4_MODEL]
                 if adobe_nim_chain:
                     routes.append(HYDROGEN_METADATA_FALLBACK)
                 routes.extend([FLASH_METADATA_FALLBACK] * attempts)
-            for provider, model in routes:
-                if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
+
+            def _is_route_unavailable(provider: str, model: str) -> bool:
+                if provider == "nim" and model in self._nim_unavailable and self._nim_unavailable[model].is_set():
+                    return True
+                if provider in self._metadata_unavailable and self._metadata_unavailable[provider].is_set():
+                    return True
+                route_key = f"{provider}:{model}"
+                if route_key in self._metadata_unavailable and self._metadata_unavailable[route_key].is_set():
+                    return True
+                return False
+
+            for route_idx, (provider, model) in enumerate(routes):
+                if (nim_chain or custom_chain) and _is_route_unavailable(provider, model):
                     continue
-                if self._metadata_fallback.is_set():
+                if not custom_chain and self._metadata_fallback.is_set():
                     provider, model = FLASH_METADATA_FALLBACK
                 prompt = system_prompt
                 if repair_reason:
@@ -510,6 +557,24 @@ class StockPipeline:
                         raw = request_metadata(provider, model, prompt)
                     except Exception as exc:
                         code = getattr(exc, "code", None)
+                        if custom_chain:
+                            last_provider_error = exc
+                            if provider == "nim" and code in {403, 404, 410, 429} and model in self._nim_unavailable:
+                                self._nim_unavailable[model].set()
+                            elif provider in CLI_METADATA_PROVIDERS and getattr(exc, "cli_unavailable", False):
+                                self._metadata_unavailable.setdefault(provider, Event()).set()
+                            elif provider == "vertex" and code in {429, 503}:
+                                self._metadata_unavailable.setdefault(f"{provider}:{model}", Event()).set()
+                            has_remaining = any(
+                                not _is_route_unavailable(np, nm) for np, nm in routes[route_idx + 1:]
+                            )
+                            if has_remaining:
+                                self._emit_progress(
+                                    asset_id,
+                                    f"Metadata route {provider} ({model}) failed; trying next configured provider",
+                                )
+                                continue
+                            raise
                         if nim_chain and provider == "nim":
                             if code in {403, 404, 410, 429}:
                                 self._nim_unavailable[model].set()
@@ -566,8 +631,10 @@ class StockPipeline:
                         self._record_model_call("metadata_generation", provider, model, "succeeded")
                     break
             else:
-                self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
-                raise validation_error
+                if validation_error is not None:
+                    self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
+                    raise validation_error
+                raise last_provider_error or RuntimeError("All configured metadata providers failed or were unavailable")
             if dreamstime:
                 store_metadata(dreamstime_path, model_output)
                 self.registry.update_asset(asset_id, metadata_prompt_version=METADATA_VERSION)
