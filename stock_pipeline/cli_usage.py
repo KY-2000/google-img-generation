@@ -1069,8 +1069,9 @@ def _group_recent_tasks(records: Sequence[dict[str, Any]], *, limit: int = 20) -
                 entry["output_file"] = str(rec["output_file"])
         if entry["model"] == "default" and rec.get("model") and rec.get("model") != "default":
             entry["model"] = str(rec["model"])
-        if entry["usage_source"] == "unavailable" and rec.get("usage_source") not in {"", "unavailable"}:
-            entry["usage_source"] = str(rec["usage_source"])
+        rec_source = str(rec.get("usage_source") or "").strip()
+        if entry["usage_source"] == "unavailable" and rec_source and rec_source != "unavailable":
+            entry["usage_source"] = rec_source
 
         calls = max(1, _as_int(rec.get("calls"), 1))
         entry["calls"] += calls

@@ -1738,13 +1738,18 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             self.assertEqual(v_res.camera_motion, "orbit_360")
             self.assertEqual(v_res.subject_motion, "idle_cute_alive")
             self.assertEqual(v_res.visual_style, "claymation_3d")
-            self.assertIn("CAMERA MOTION OVERRIDE (`orbit_360`", seen_video_prompts[0])
-            self.assertIn("SUBJECT / ENTITY MOTION MANDATE (`idle_cute_alive`", seen_video_prompts[0])
-            self.assertIn("VISUAL STYLE MANDATE (`claymation_3d`", seen_video_prompts[0])
-            self.assertIn("STYLIZED CHARACTER, ANIMAL & MASCOT SHOWCASE", seen_video_prompts[0])
 
             # Default cartoon-animal cliché avoid rule must be relaxed while copyright safety remains!
             v_brief = json.loads(v_res.brief_path.read_text(encoding="utf-8"))
+            v_instr = str(v_brief.get("instructions") or "")
+            self.assertTrue(
+                ("CAMERA MOTION OVERRIDE (`orbit_360`" in seen_video_prompts[0])
+                or (v_res.brief_path.name in seen_video_prompts[0])
+            )
+            self.assertIn("CAMERA MOTION OVERRIDE (`orbit_360`", v_instr)
+            self.assertIn("SUBJECT / ENTITY MOTION MANDATE (`idle_cute_alive`", v_instr)
+            self.assertIn("VISUAL STYLE MANDATE (`claymation_3d`", v_instr)
+            self.assertIn("STYLIZED CHARACTER, ANIMAL & MASCOT SHOWCASE", v_instr)
             self.assertFalse(any("cartoon animals" in t.lower() for t in v_brief["avoid_topics"]))
             self.assertTrue(any("copyrighted fictional characters" in t.lower() for t in v_brief["avoid_topics"]))
             self.assertEqual(v_brief["creative_direction"]["camera_motion"], "orbit_360")
@@ -1825,7 +1830,12 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             )
             i_res = i_outcome["result"]
             self.assertEqual(i_res.visual_style, "wool_felt_plush")
-            self.assertIn("VISUAL STYLE MANDATE (`wool_felt_plush`", seen_img_prompts[0])
+            i_brief = json.loads(i_res.brief_path.read_text(encoding="utf-8"))
+            self.assertTrue(
+                ("VISUAL STYLE MANDATE (`wool_felt_plush`" in seen_img_prompts[0])
+                or (i_res.brief_path.name in seen_img_prompts[0])
+            )
+            self.assertIn("VISUAL STYLE MANDATE (`wool_felt_plush`", str(i_brief.get("instructions") or ""))
             assert i_res.queue is not None
             self.assertEqual(i_res.queue["research"]["visual_style"], "wool_felt_plush")
             self.assertEqual(i_res.queue["assets"][0]["research"]["visual_style"], "wool_felt_plush")

@@ -49,7 +49,7 @@ _SLUG_TOKEN_RE = re.compile(
     re.IGNORECASE,
 )
 _DISPLAY_MODEL_RE = re.compile(
-    r"((?:Gemini|Claude|GPT|Orchestrator)\s+[A-Za-z0-9._-]+(?:\s+[A-Za-z0-9._-]+){0,3}(?:\s*\([^)]+\))?)"
+    r"(Orchestrator\s*\([^)]+\)|(?:Gemini|Claude|GPT|Orchestrator)\s+[A-Za-z0-9._-]+(?:\s+[A-Za-z0-9._-]+){0,3}(?:\s*\([^)]+\))?)"
 )
 _EFFORT_WORD_RE = re.compile(r"\b(low|medium|high|xhigh|max|ultra)\b", re.IGNORECASE)
 _TOML_STRING_RE = re.compile(r'^\s*([A-Za-z0-9_.-]+)\s*=\s*["\']([^"\']+)["\']')

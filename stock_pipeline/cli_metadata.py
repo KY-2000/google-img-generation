@@ -234,7 +234,7 @@ def parse_metadata_chain_spec(raw: str | Sequence[str] | None) -> list[str]:
         "vertex": "vertex_flash",
     }
     for entry in tokens:
-        for part in re.split(r"[,;\s>+→]+", str(entry or "").strip()):
+        for part in re.split(r"(?:->|=>|[,;\s>+→])+", str(entry or "").strip()):
             key = aliases.get(part.strip().lower(), part.strip().lower())
             if not key:
                 continue
