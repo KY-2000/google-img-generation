@@ -269,6 +269,43 @@ def clear_failed_selection(root: Path) -> None:
         pass
 
 
+def format_platform_progress(platform_lanes) -> str:
+    """Render concise, self-explanatory Chinese progress for one platform column."""
+    known = [data for data in platform_lanes if data.get("generated") is not None]
+    if not known:
+        return "—"
+    generated = sum(int(data["generated"]) for data in known)
+    uploaded = sum(int(data["uploaded"]) for data in known)
+    upcoming = [data for data in known if data.get("status") != "Previously handled"]
+    if not upcoming:
+        total = sum(int(data.get("total") or 0) for data in known)
+        if total > 0 and uploaded >= total:
+            return f"✓ 历史 {uploaded}/{total}"
+        if generated > 0 and uploaded >= generated and total == 0:
+            return f"✓ 历史 {uploaded}/{generated}"
+        return f"生{generated} · 传{uploaded} (历史)"
+    remaining = sum(int(data.get("new_images") or 0) for data in upcoming)
+    total = generated + remaining
+    if total > 0 and uploaded >= total and remaining == 0:
+        return f"✓ 已传 {uploaded}/{total}"
+    return f"生{generated}/{total} · 传{uploaded}/{total}"
+
+
+def format_platform_detail(data: dict) -> str:
+    """Render detailed Chinese progress text for the preview bottom panel."""
+    if data.get("generated") is None:
+        return "—"
+    generated = int(data["generated"])
+    uploaded = int(data["uploaded"])
+    if data.get("status") == "Previously handled":
+        return f"已生图 {generated} · 已上传 {uploaded}（历史基线）"
+    remaining = int(data.get("new_images") or 0)
+    total = generated + remaining
+    if total > 0 and uploaded >= total and remaining == 0:
+        return f"已全部完成（已生图 {generated}/{total} · 已上传 {uploaded}/{total}）"
+    return f"已生图 {generated}/{total}（还待生 {remaining}） · 已上传 {uploaded}/{total}"
+
+
 def load_gflow_fallback_pref(root: Path) -> str:
     path = root / GFLOW_FALLBACK_PREF_FILE
     if not path.is_file():
@@ -1249,8 +1286,8 @@ class Desktop:
         runnable_images = sum(data["total"] for row in pending for data in row["lanes"].values() if data["selectable"])
         dialog = self.preview_window = self.tk.Toplevel(self.window)
         dialog.title("Queue Preview")
-        dialog.geometry("1180x682")
-        dialog.minsize(760, 537)
+        dialog.geometry("1260x690")
+        dialog.minsize(820, 537)
         dialog.transient(self.window)
         dialog.grab_set()
         panel = ttk.Frame(dialog, padding=16)
@@ -1270,12 +1307,13 @@ class Desktop:
             ).pack(anchor="w")
             self.append(f"Auto-selected {len(restored_files)} queue(s) from the previous failed run.")
         route_label = " + ".join(lane.title() for lane in lanes)
-        legend = f"Generated / To generate / Uploaded ({route_label})  •  — = unavailable"
+        legend = f"平台进度说明（{route_label}）：生a/b = 已生图 a 张（共 b 张） · 传c/b = 已上传 c 张 · ✓ = 全部已传 · — = 不适用"
         ttk.Label(panel, text=legend).pack(anchor="w", pady=(0, 10))
         table_box = ttk.Frame(panel)
         table_box.pack(fill="both", expand=True)
         platforms = ("adobe", "dreamstime")
         platform_names = {"adobe": "Adobe Stock", "dreamstime": "Dreamstime"}
+        platform_headers = {"adobe": "Adobe Stock (生图/上传)", "dreamstime": "Dreamstime (生图/上传)"}
         columns = ("file", "date", "themes", "git", *lanes, *platforms)
         table = ttk.Treeview(table_box, show="headings", selectmode="browse", columns=columns)
         scroll = ttk.Scrollbar(table_box, orient="vertical", command=table.yview)
@@ -1287,24 +1325,15 @@ class Desktop:
         scroll.grid(row=0, column=1, sticky="ns")
         horizontal.grid(row=1, column=0, sticky="ew")
         for key, title, width in (
-            ("file", "JSON file", 260), ("date", "Queue date (local)", 155),
-            ("themes", "Themes", 225), ("git", "Git", 60),
-            *((lane, f"{lane.title()} status", 140) for lane in lanes),
-            *((key, platform_names[key], 125) for key in platforms),
+            ("file", "JSON file", 250), ("date", "Queue date (local)", 150),
+            ("themes", "Themes", 220), ("git", "Git", 55),
+            *((lane, f"{lane.title()} status", 135) for lane in lanes),
+            *((key, platform_headers[key], 160) for key in platforms),
         ):
             table.heading(key, text=title)
             table.column(key, width=width, minwidth=55, stretch=key in {"file", "themes"},
                          anchor="center" if key in platforms else "w")
         table.tag_configure("planned", background="#dcecf3")
-
-        def progress_counts(platform_lanes):
-            known = [data for data in platform_lanes if data["generated"] is not None]
-            upcoming = [data for data in known if data["status"] != "Previously handled"]
-            return (
-                sum(data["generated"] for data in known) if known else "—",
-                sum(data["new_images"] for data in upcoming) if upcoming else "—",
-                sum(data["uploaded"] for data in known) if known else "—",
-            )
 
         visible = rows
         queue_times = {}
@@ -1316,7 +1345,7 @@ class Desktop:
                 row["source_file"].removeprefix("queues/incoming/"), queue_time.strftime("%Y-%m-%d %H:%M:%S"),
                 ", ".join(row["themes"]),
                 row["git_change"], *(row["lanes"][lane]["status"] for lane in lanes),
-                *(" / ".join(map(str, progress_counts(row["platform_progress"][key].values()))) for key in platforms),
+                *(format_platform_progress(row["platform_progress"][key].values()) for key in platforms),
             ))
 
         def sort_by_date(newest_first):
@@ -1346,8 +1375,7 @@ class Desktop:
                         label = platform_names[key]
                         if len(lanes) > 1:
                             label += f" ({lane.title()})"
-                        done, remaining, uploaded = progress_counts((data,))
-                        lines.append(f"{label}  •  {data['status']}  •  Generated {done} / To generate {remaining} / Uploaded {uploaded}")
+                        lines.append(f"{label}  •  {data['status']}  •  {format_platform_detail(data)}")
                 lines.append("")
                 lines.extend(f"{number}. {theme}" for number, theme in enumerate(row["themes"], start=1))
                 if row["error"]:

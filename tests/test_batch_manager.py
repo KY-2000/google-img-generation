@@ -2237,3 +2237,41 @@ class GitAndPrivacyTests(unittest.TestCase):
                 stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=0)
                 self.assertIsNone(desktop.last_failed_selection)
                 self.assertIsNone(stock_batch_manager.load_failed_selection(root))
+
+    def test_preview_platform_progress_formatting_is_human_readable(self):
+        fmt = stock_batch_manager.format_platform_progress
+        detail = stock_batch_manager.format_platform_detail
+        self.assertEqual(fmt([{"status": "Example", "generated": None, "new_images": 0, "uploaded": None}]), "—")
+        self.assertEqual(
+            fmt([{"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 5}]),
+            "✓ 历史 5/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 0}]),
+            "生5 · 传0 (历史)",
+        )
+        self.assertEqual(
+            fmt([{"status": "Not started", "total": 5, "generated": 0, "new_images": 5, "uploaded": 0}]),
+            "生0/5 · 传0/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "In progress", "total": 5, "generated": 3, "new_images": 2, "uploaded": 1}]),
+            "生3/5 · 传1/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "Uploaded draft", "total": 6, "generated": 6, "new_images": 0, "uploaded": 6}]),
+            "✓ 已传 6/6",
+        )
+        self.assertEqual(
+            detail({"status": "Not started", "total": 5, "generated": 0, "new_images": 5, "uploaded": 0}),
+            "已生图 0/5（还待生 5） · 已上传 0/5",
+        )
+        self.assertEqual(
+            detail({"status": "Uploaded draft", "total": 2, "generated": 2, "new_images": 0, "uploaded": 2}),
+            "已全部完成（已生图 2/2 · 已上传 2/2）",
+        )
+        self.assertEqual(
+            detail({"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 5}),
+            "已生图 5 · 已上传 5（历史基线）",
+        )
+        self.assertEqual(detail({"status": "Example", "generated": None}), "—")
