@@ -27,7 +27,12 @@ from stock_pipeline.cli_metadata import (
     open_metadata_chain_dialog,
 )
 from stock_pipeline.cli_models import scan_all_cli_models
-from stock_pipeline.gflow_image import GFlowPacing
+from stock_pipeline.gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_VERTEX,
+    GFlowPacing,
+)
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
     verify_reviewed_checkout,
@@ -43,6 +48,12 @@ IMAGE_MODELS = {
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
+GFLOW_FALLBACK_OPTIONS = {
+    "Vertex AI API": GFLOW_FALLBACK_VERTEX,
+    "本地生图 4K (Q8 · Encoder Q4)": GFLOW_FALLBACK_LOCAL,
+}
+GFLOW_FALLBACK_LABELS = {value: label for label, value in GFLOW_FALLBACK_OPTIONS.items()}
+GFLOW_FALLBACK_PREF_FILE = Path("output/stock_manager/gflow_fallback.json")
 METADATA_MODELS = (DEFAULT_METADATA_MODEL, "Codex CLI", "AGY CLI", "gemini-3.8-flash", "gemini-4-hydrogen")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
 LAST_FAILED_SELECTION_FILE = Path("output/stock_manager/last_failed_selection.json")
@@ -258,6 +269,39 @@ def clear_failed_selection(root: Path) -> None:
         pass
 
 
+def load_gflow_fallback_pref(root: Path) -> str:
+    path = root / GFLOW_FALLBACK_PREF_FILE
+    if not path.is_file():
+        return GFLOW_FALLBACK_VERTEX
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, ValueError):
+        return GFLOW_FALLBACK_VERTEX
+    if not isinstance(data, dict):
+        return GFLOW_FALLBACK_VERTEX
+    mode = str(data.get("gflow_fallback") or GFLOW_FALLBACK_VERTEX).strip().lower()
+    return mode if mode in GFLOW_FALLBACK_MODES else GFLOW_FALLBACK_VERTEX
+
+
+def save_gflow_fallback_pref(root: Path, mode: str) -> str:
+    normalized = str(mode or GFLOW_FALLBACK_VERTEX).strip().lower()
+    if normalized not in GFLOW_FALLBACK_MODES:
+        raise ValueError(f"Unsupported gflow fallback mode: {mode!r}")
+    target = root / GFLOW_FALLBACK_PREF_FILE
+    payload = {
+        "gflow_fallback": normalized,
+        "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(target.suffix + f".{uuid4().hex}.tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(target)
+    except OSError:
+        pass
+    return normalized
+
+
 def resolve_preview_preselection(lanes, eligible, upload_platform="adobe", *,
                                  explicit_queue=None, failed_selection=None) -> tuple[dict[str, set[str]], str]:
     preselected = {lane: set() for lane in lanes}
@@ -287,7 +331,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            top_p: float = 0.95, max_images: int | None = None, max_workers: int = 1,
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
-           upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None) -> int:
+           upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None,
+           gflow_fallback: str = GFLOW_FALLBACK_VERTEX) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -410,7 +455,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                                  top_p=top_p, max_images=max_images, max_workers=max_workers,
                                  sources=sources, route=generation_route, selected_by_lane=selected,
                                  text_encoder=text_encoder, image_quant=image_quant,
-                                 image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing, **platform_options)
+                                 image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing,
+                                 gflow_fallback=gflow_fallback, **platform_options)
             from stock_pipeline.batch_manager import write_report
             write_report({**report, "log_path": str(run_dir / "activity.log")}, run_dir)
             if confirmed_selection:
@@ -476,6 +522,7 @@ class Desktop:
         self.image_model = tk.StringVar(value="Nano Banana Pro")
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
+        self.gflow_fallback = tk.StringVar(value=GFLOW_FALLBACK_LABELS[load_gflow_fallback_pref(ROOT)])
         self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
         self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
         self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
@@ -643,7 +690,6 @@ class Desktop:
         self.thinking_picker = ttk.Combobox(model_settings, textvariable=self.image_thinking_level,
                                             width=10, state="readonly")
         self.thinking_picker.pack(side="left")
-        self.cloud_source_hint = ttk.Label(model_settings, text="Cloud source: gflow → Vertex AI API")
         encoder_settings = ttk.Frame(model_settings)
         encoder_settings.pack(side="left", padx=(16, 0))
         ttk.Label(encoder_settings, text="Local text encoder").pack(side="left", padx=(0, 6))
@@ -651,6 +697,18 @@ class Desktop:
                                                 values=("Q2", "Q4"), width=4, state="readonly")
         self.text_encoder_picker.pack(side="left")
         self.text_encoder_picker.state(["disabled"])
+        self.gflow_fallback_box = ttk.Frame(model_settings)
+        self.gflow_fallback_box.pack(side="left", padx=(16, 0))
+        ttk.Label(self.gflow_fallback_box, text="gflow 异常回退").pack(side="left", padx=(0, 6))
+        self.gflow_fallback_picker = ttk.Combobox(
+            self.gflow_fallback_box,
+            textvariable=self.gflow_fallback,
+            values=tuple(GFLOW_FALLBACK_OPTIONS),
+            width=28,
+            state="readonly",
+        )
+        self.gflow_fallback_picker.pack(side="left")
+        self.gflow_fallback_picker.bind("<<ComboboxSelected>>", self.choose_gflow_fallback)
         self.gflow_entries = []
         for labels, values, hint in (
             (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
@@ -941,6 +999,12 @@ class Desktop:
 
         open_metadata_chain_dialog(self.window, ROOT, on_saved=_on_saved, on_models_scanned=_on_scanned)
 
+    def choose_gflow_fallback(self, _event=None):
+        label = self.gflow_fallback.get()
+        mode = GFLOW_FALLBACK_OPTIONS.get(label, GFLOW_FALLBACK_VERTEX)
+        save_gflow_fallback_pref(ROOT, mode)
+        self.append(f"gflow fallback set to: {label}")
+
     def choose_image_model(self, _event=None):
         label = self.image_model.get()
         if label.startswith("MiniMax H3 Image "):
@@ -977,10 +1041,7 @@ class Desktop:
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
         self.thinking_picker.state(["disabled" if self.active or local else "!disabled"])
-        if local or self.offline_test.get():
-            self.cloud_source_hint.pack_forget()
-        else:
-            self.cloud_source_hint.pack(side="left", padx=(16, 0))
+        self.gflow_fallback_picker.state(["disabled" if self.active or local else "!disabled"])
         pro = self.image_model.get() == "Nano Banana Pro"
         self.endpoint_entry.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
@@ -1041,7 +1102,9 @@ class Desktop:
                     raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
                 pacing = GFlowPacing(*pacing_values)
                 values = tuple(map(str, astuple(pacing)))
-                generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:]))
+                fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
+                generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:],
+                                        "--gflow-fallback", fallback_mode))
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1682,6 +1745,8 @@ def main():
     parser.add_argument("--max-workers", type=int, choices=(1, 2, 3), default=1, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-pacing", nargs=5, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-activity-pause", nargs=2, type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
+                        help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
     args = parser.parse_args()
@@ -1703,7 +1768,7 @@ def main():
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,
                       image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform,
-                      gflow_pacing=pacing)
+                      gflow_pacing=pacing, gflow_fallback=args.gflow_fallback)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"

@@ -9,7 +9,16 @@ from threading import Event, Lock
 import time
 
 from .batch_manager import model_call_rows, preview_queues, run_manager
-from .local_image_test import ANSI_ESCAPE, LOCAL_IMAGE_MODELS, STEP_LINE, STEPS, local_command, run_sd_cli
+from .gflow_image import GFLOW_FALLBACK_VERTEX
+from .local_image_test import (
+    ANSI_ESCAPE,
+    LOCAL_IMAGE_MODELS,
+    STEP_LINE,
+    STEPS,
+    generate_local_image_bytes,
+    local_command,
+    run_sd_cli,
+)
 from .manager_queues import adopt_existing_finder_run, dreamstime_sources, runtime_queue, unnumbered_variant
 from .manager_runtime import redactor
 from .metadata_generator import (
@@ -72,10 +81,11 @@ def local_sources(sources):
 class LocalStockPipeline(StockPipeline):
     image_generation_provider = "local"
 
-    def __init__(self, *, should_stop, text_encoder=None, image_quant="Q4", **kwargs):
+    def __init__(self, *, should_stop, text_encoder=None, image_quant="Q4", local_gpu_lock=None, **kwargs):
         self.should_stop = should_stop
         self.text_encoder = text_encoder
         self.image_quant = image_quant
+        self.local_gpu_lock = local_gpu_lock
         self.local_started = 0
         self.local_step = 0
         kwargs.update(image_model=LOCAL_IMAGE_MODELS[image_quant], image_generate_bytes=self.generate_local)
@@ -94,56 +104,34 @@ class LocalStockPipeline(StockPipeline):
         super()._emit_progress(asset_id, message)
 
     def generate_local(self, *, prompt, aspect_ratio, resolution, **_kwargs):
-        cli, command = local_command(self.project_root, self.text_encoder, self.image_quant)
-        sizes = {
-            "16:9": (4096, 2304),
-            "9:16": (2304, 4096),
-            "1:1": (4096, 4096),
-            "4:3": (4096, 3072),
-            "3:4": (3072, 4096),
-            "3:2": (4096, 2752),
-            "2:3": (2752, 4096),
-            "4:5": (3264, 4096),
-            "5:4": (4096, 3264),
-        }
-        width, height = sizes[aspect_ratio]
-        if resolution != "4K":
-            scale = {"512": 0.125, "1K": 0.25, "2K": 0.5}[resolution]
-            width, height = int(width * scale), int(height * scale)
-        oom = False
+        def on_stage(stage, *, step, steps, elapsed_seconds):
+            self.local_step = step
+            if self.asset_stage is not None:
+                self.asset_stage(self.local_aid, stage, local=True, step=step, steps=steps,
+                                 elapsed_seconds=elapsed_seconds)
 
-        def on_line(line):
-            nonlocal oom
-            line = ANSI_ESCAPE.sub("", line)
-            oom |= "out of memory" in line.lower()
-            match = STEP_LINE.search(line)
-            stage = None
-            if match and int(match[2]) == STEPS and self.local_step < int(match[1]) <= STEPS:
-                self.local_step = int(match[1])
-                stage = "local_decoding" if self.local_step == STEPS else "local_sampling"
-            self._emit_progress(self.local_aid, line, stage=stage)
-
-        folder = self._asset_dir(self.local_aid)
-        with TemporaryDirectory(prefix="local-", dir=folder) as temporary:
-            directory = Path(temporary)
-            prompt_file, output = directory / "prompt.txt", directory / "image.png"
-            prompt_file.write_text(prompt, encoding="utf-8")
-            self._emit_progress(self.local_aid, "Loading local model", stage="local_loading")
-            status = run_sd_cli([*command, "--prompt-file", str(prompt_file), "-W", str(width), "-H", str(height),
-                                 "-o", str(output)], cli.parent, self.should_stop, on_line)
-            if status is None:
-                raise RuntimeError("Local image generation stopped")
-            if status:
-                reason = "CUDA memory exhausted" if oom else f"sd-cli exited with code {status}"
-                raise RuntimeError(reason + ". See Activity Log.")
-            return output.read_bytes()
+        return generate_local_image_bytes(
+            project_root=self.project_root,
+            work_dir=self._asset_dir(self.local_aid),
+            prompt=prompt,
+            aspect_ratio=aspect_ratio,
+            resolution=resolution,
+            text_encoder=self.text_encoder,
+            image_quant=self.image_quant,
+            should_stop=self.should_stop,
+            on_stage=on_stage,
+            on_line=lambda line: super(LocalStockPipeline, self)._emit_progress(self.local_aid, line),
+            command_builder=local_command,
+            runner=run_sd_cli,
+            gpu_lock=self.local_gpu_lock,
+        )
 
 
 def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, should_stop, stop_file,
               cdp, profile, image_model, metadata_model, metadata_provider, temperature, top_p,
               max_images, max_workers, selected_by_lane=None, text_encoder=None, image_quant="Q4",
               image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None,
-              metadata_chain=None):
+              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX):
     lanes = ("cloud", "local") if route == "both" else (route,)
     plans = {lane: [source for source in sources
                     if selected_by_lane is None or source.source_file in selected_by_lane[lane]] for lane in lanes}
@@ -166,6 +154,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                         source.error = redact(exc)
     event_lock = Lock()
     upload_lock = Lock()
+    local_gpu_lock = Lock()
     metadata_fallback = Event() if metadata_model == NEMOTRON_VL_MODEL else None
     is_chain = bool(metadata_chain) or metadata_model == AUTO_METADATA_CHAIN_PRESET or metadata_provider == AUTO_METADATA_CHAIN_PRESET
     nim_unavailable = (
@@ -221,12 +210,16 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             options["metadata_unavailable"] = metadata_unavailable
         if lane == "local":
             options.update(pipeline_factory=lambda **kwargs: LocalStockPipeline(
-                               should_stop=should_stop, text_encoder=text_encoder, image_quant=image_quant, **kwargs),
+                               should_stop=should_stop, text_encoder=text_encoder, image_quant=image_quant,
+                               local_gpu_lock=local_gpu_lock, **kwargs),
                            image_model=LOCAL_IMAGE_MODELS[image_quant], receipt_subdir="local")
         else:
             options.update(image_model=image_model, prefer_gflow=bool(image_model))
             if gflow_pacing is not None:
                 options["gflow_pacing"] = gflow_pacing
+            if gflow_fallback != GFLOW_FALLBACK_VERTEX:
+                options["gflow_fallback"] = gflow_fallback
+                options["local_gpu_lock"] = local_gpu_lock
             if image_thinking_level is not None:
                 options["image_thinking_level"] = image_thinking_level
         try:

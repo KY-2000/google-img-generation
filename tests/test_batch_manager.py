@@ -660,6 +660,181 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(asset["status"], "PROMPT_READY")
             self.assertIsNone(asset["image_path"])
 
+    def test_gflow_fallback_local_switches_directly_to_q8_encoder_q4_4k_without_vertex(self):
+        queue = self.production("FlowToLocal", two=True)
+        background = queue["assets"][0]
+        for key in ("icon_1", "icon_2", "icon_3", "icon_4"):
+            del background[key]
+        background.update(asset_type="commercial_background", aspect_ratio="16:9", resolution="4K",
+                          remove_background=False, prompt="Minimalist sunlit plaster wall", negative_prompt="text")
+        self.write("flow_local.json", queue)
+        # Deliberately set config resolution=2K to verify local fallback still forces 4K directly.
+        (self.root / "config/stock_icon_pipeline.json").write_text(
+            '{"image":{"minimum_resolution":4096,"resolution":"2K"}}', encoding="utf-8",
+        )
+        sd_cli = self.root / "sd-cli.exe"
+        dit_q4 = self.root / "minimax-h3-q4.gguf"
+        dit_q8 = self.root / "minimax-h3-q8.gguf"
+        enc_q2 = self.root / "encoder-q2.gguf"
+        enc_q4 = self.root / "encoder-q4.gguf"
+        vae = self.root / "vae.safetensors"
+        for file_path in (sd_cli, dit_q4, dit_q8, enc_q2, enc_q4, vae):
+            file_path.touch()
+        (self.root / ".env").write_text(
+            f"LOCAL_SD_CLI={sd_cli}\n"
+            f"LOCAL_H3_DIT_Q4={dit_q4}\n"
+            f"LOCAL_H3_DIT_Q8={dit_q8}\n"
+            f"LOCAL_H3_TEXT_ENCODER_Q2={enc_q2}\n"
+            f"LOCAL_H3_TEXT_ENCODER_Q4={enc_q4}\n"
+            f"LOCAL_H3_VAE={vae}\n",
+            encoding="utf-8",
+        )
+        self.generate = Mock(side_effect=self.generate)
+        sd_calls = []
+
+        def fake_sd_cli(command, _cwd, _should_stop, on_line):
+            width = int(command[command.index("-W") + 1])
+            height = int(command[command.index("-H") + 1])
+            sd_calls.append({
+                "diffusion_model": Path(command[command.index("--diffusion-model") + 1]).name,
+                "llm": Path(command[command.index("--llm") + 1]).name,
+                "size": (width, height),
+            })
+            on_line(" |===>| 3/6 - 1.20s/it")
+            on_line(" |====>| 6/6 - 1.20s/it")
+            Image.new("RGB", (width, height)).save(command[command.index("-o") + 1], format="PNG")
+            return 0
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(
+                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
+              )) as gflow_proc,
+              patch("stock_pipeline.gflow_image.sleep") as gflow_sleep,
+              patch("stock_pipeline.local_image_test.run_sd_cli", side_effect=fake_sd_cli)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image",
+                prefer_gflow=True,
+                gflow_fallback="local",
+            )
+
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(report["gflow_fallback"], "local")
+        # gflow fails once on asset 1 and switches directly to local for the rest of the run (no 30-60 min sleep).
+        gflow_proc.assert_called_once()
+        gflow_sleep.assert_not_called()
+        self.generate.assert_not_called()
+        self.assertEqual(sd_calls, [
+            {"diffusion_model": "minimax-h3-q8.gguf", "llm": "encoder-q4.gguf", "size": (4096, 2304)},
+            {"diffusion_model": "minimax-h3-q8.gguf", "llm": "encoder-q4.gguf", "size": (4096, 4096)},
+        ])
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            rows = registry.list_assets()
+            self.assertEqual([row["image_provider"] for row in rows], ["local", "local"])
+            self.assertEqual([row["image_model"] for row in rows], ["minimax-h3-image-Q8", "minimax-h3-image-Q8"])
+            for row, expected_size in zip(rows, ((4096, 2304), (4096, 4096))):
+                with Image.open(row["image_path"]) as img:
+                    self.assertEqual(img.size, expected_size)
+                manifest = json.loads(Path(row["image_path"]).with_name("manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["image_provider"], "local")
+                self.assertEqual(manifest["image_model"], "minimax-h3-image-Q8")
+                self.assertEqual(manifest["resolution"], "4K")
+        image_calls = {
+            (row["provider"], row["model"]): (row["calls"], row["succeeded"], row["failed"])
+            for row in report["model_calls"] if row["operation"] == "image_generation"
+        }
+        self.assertEqual(image_calls, {
+            ("gflow", "gemini-3-pro-image"): (1, 0, 1),
+            ("local", "minimax-h3-image-Q8"): (2, 2, 0),
+        })
+        timers = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertFalse(any(t["key"] == "gflow:cooldown" for t in timers))
+        local_stages = [e["asset_progress"]["stage"] for e in self.events
+                        if e.get("asset_progress", {}).get("local")]
+        self.assertIn("local_loading", local_stages)
+        self.assertIn("local_sampling", local_stages)
+        self.assertIn("local_decoding", local_stages)
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        self.assertIn("switching directly to local image generation", activity)
+        self.assertNotIn("source=Vertex AI API", activity)
+
+    def test_gflow_fallback_local_serializes_gpu_and_persists_gui_and_cli_options(self):
+        import time as _time
+        import run_stock_pipeline
+        from threading import Lock
+        from stock_pipeline.manager_lanes import run_lanes
+        from stock_pipeline.manager_queues import discover
+
+        # 1) GUI preference persistence
+        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "vertex")
+        self.assertEqual(stock_batch_manager.save_gflow_fallback_pref(self.root, "local"), "local")
+        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "local")
+        with self.assertRaises(ValueError):
+            stock_batch_manager.save_gflow_fallback_pref(self.root, "invalid")
+
+        # 2) CLI flag parsing & validation
+        cli_args = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-fallback", "local"])
+        self.assertTrue(cli_args.prefer_gflow)
+        self.assertEqual(cli_args.gflow_fallback, "local")
+        with self.assertRaises(SystemExit):
+            run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-only", "--gflow-fallback", "local"])
+
+        # 3) Parallel workers (max_workers=2) serialize sd-cli via GPU lock
+        self.write("parallel_local.json", self.production("ParallelLocal", two=True))
+        state_lock = Lock()
+        active_sd = 0
+        peak_sd = 0
+
+        def serialized_sd_cli(command, _cwd, _should_stop, on_line):
+            nonlocal active_sd, peak_sd
+            with state_lock:
+                active_sd += 1
+                peak_sd = max(peak_sd, active_sd)
+            try:
+                _time.sleep(0.05)
+                width = int(command[command.index("-W") + 1])
+                height = int(command[command.index("-H") + 1])
+                on_line(" |====>| 6/6 - 1.00s/it")
+                Image.new("RGB", (width, height)).save(command[command.index("-o") + 1], format="PNG")
+                return 0
+            finally:
+                with state_lock:
+                    active_sd -= 1
+
+        self.generate = Mock(side_effect=self.generate)
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="gflow crash")),
+              patch("stock_pipeline.local_image_test.local_command",
+                    return_value=(self.root / "sd-cli.exe", ["sd-cli"])),
+              patch("stock_pipeline.local_image_test.run_sd_cli", side_effect=serialized_sd_cli)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image",
+                prefer_gflow=True,
+                gflow_fallback="local",
+                max_workers=2,
+            )
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(peak_sd, 1)
+        self.generate.assert_not_called()
+
+        # 4) run_lanes forwards gflow_fallback="local" and shared local_gpu_lock to cloud lane
+        captured = {}
+
+        def fake_manager(_root, _commit, _time, lane_dir, **options):
+            captured[lane_dir.name] = options
+            return {"status": "COMPLETE"}
+
+        self.write("lane_check.json", self.production("LaneCheck"))
+        lane_result = run_lanes(
+            self.root, COMMIT, TIME, new_run_dir(self.root), discover(self.root, TIME),
+            route="cloud", emit=lambda _: None, should_stop=lambda: False, stop_file=None,
+            cdp=None, profile=None, image_model="gemini-3-pro-image", metadata_model=None,
+            metadata_provider=None, temperature=1.0, top_p=0.95, max_images=None, max_workers=1,
+            gflow_fallback="local", manager=fake_manager,
+        )
+        self.assertEqual(lane_result["status"], "COMPLETE")
+        self.assertEqual(captured["cloud"]["gflow_fallback"], "local")
+        self.assertIsNotNone(captured["cloud"]["local_gpu_lock"])
+
     def test_parallel_metadata_retry_sends_and_clears_countdown(self):
         self.write("retry.json", self.production("Metadata", two=True))
         response = json.dumps(sample_model_metadata())

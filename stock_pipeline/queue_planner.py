@@ -2412,6 +2412,13 @@ def _validate_unnumbered_image_queue(project_root: Path, queue: dict[str, Any]) 
     validate_topic_queue(provisional)
 
 
+def _apply_planner_filename_prefix(prefix: str, planner: str | None) -> str:
+    clean_prefix = str(prefix or "").strip()
+    if str(planner or "").strip().lower() == "agy" and not clean_prefix.lower().startswith("agy_"):
+        return f"agy_{clean_prefix}" if clean_prefix else "agy"
+    return clean_prefix
+
+
 def validate_and_save_image_queue(
     project_root: Path,
     queue_data: dict[str, Any],
@@ -2490,9 +2497,12 @@ def validate_and_save_image_queue(
 
     stamp = now_kl_stamp()
     tag = str(IMAGE_TYPE_SPECS.get(image_type, IMAGE_TYPE_SPECS["commercial_background"])["tag"])
-    is_remix = bool((cleaned.get("research") or {}).get("remix"))
+    research_dict = cleaned.get("research") if isinstance(cleaned.get("research"), dict) else {}
+    is_remix = bool(research_dict.get("remix"))
+    planner_name = str(research_dict.get("planner") or cleaned.get("planner") or "").strip().lower()
     run_prefix = "TF_REMIX" if is_remix else "TF_MANUAL"
     eff_prefix = "remix_image" if (is_remix and filename_prefix == "manual_image") else filename_prefix
+    eff_prefix = _apply_planner_filename_prefix(eff_prefix, planner_name)
     cleaned["run_id"] = f"{run_prefix}_{tag.upper()}_{stamp}"
     cleaned["generated_at"] = now_kl_iso()
     cleaned.setdefault("topic_finder_version", PLANNER_VERSION)
@@ -2877,7 +2887,9 @@ def validate_and_save_video_queue(
 
     vmode_key = str(cleaned.get("video_mode") or cleaned_videos[0].get("mode") or "t2v").strip().lower()
     tag = str((VIDEO_MODE_SPECS.get(vmode_key) or {}).get("tag") or "t2v")
+    planner_name = str(cleaned.get("planner") or "").strip().lower()
     eff_prefix = "remix_video" if (is_remix and filename_prefix == "manual_video") else filename_prefix
+    eff_prefix = _apply_planner_filename_prefix(eff_prefix, planner_name)
     if output_path is not None:
         final_out = output_path if output_path.is_absolute() else project_root / output_path
     else:
@@ -3571,10 +3583,12 @@ def plan_stock_queue(
             final_out = output_path if output_path.is_absolute() else project_root / output_path
         elif norm_kind == "image":
             tag = str(IMAGE_TYPE_SPECS[eff_image_type or "commercial_background"]["tag"])
-            prefix = "remix_image" if remix_context else ("manual_image" if clean_idea else "agy_image")
+            prefix = "remix_image" if remix_context else ("manual_image" if clean_idea else f"{norm_planner}_image")
+            prefix = _apply_planner_filename_prefix(prefix, norm_planner)
             final_out = project_root / "queues" / "incoming" / f"{prefix}_{tag}_{stamp}.json"
         else:
-            v_prefix = "remix_video" if remix_context else "agy_video"
+            v_prefix = "remix_video" if remix_context else ("manual_video" if clean_idea else f"{norm_planner}_video")
+            v_prefix = _apply_planner_filename_prefix(v_prefix, norm_planner)
             final_out = project_root / "queues" / "video" / f"{v_prefix}_{stamp}.json"
 
     usage_report = usage_tracker.finalize(

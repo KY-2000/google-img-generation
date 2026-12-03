@@ -10,7 +10,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from queue import Empty, Queue
-from threading import Thread
+from tempfile import TemporaryDirectory
+from threading import Lock, Thread
 
 from .image_qc import inspect_image
 from .manager_queues import discover
@@ -20,6 +21,35 @@ from .prompt_builder import render_image_prompt_file
 STEPS = 6
 STEP_LINE = re.compile(r"\|\s*(\d+)\s*/\s*(\d+)\s*-\s*[\d.]+\s*(?:s/it|it/s)")
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+LOCAL_GPU_LOCK = Lock()
+
+LOCAL_4K_SIZES = {
+    "16:9": (4096, 2304),
+    "9:16": (2304, 4096),
+    "1:1": (4096, 4096),
+    "4:3": (4096, 3072),
+    "3:4": (3072, 4096),
+    "3:2": (4096, 2752),
+    "2:3": (2752, 4096),
+    "4:5": (3264, 4096),
+    "5:4": (4096, 3264),
+}
+
+
+class LocalGenerationStopped(RuntimeError):
+    """Local sd-cli generation was stopped before completing."""
+
+    def __init__(self, message: str = "Local image generation stopped", *, started: bool = False):
+        super().__init__(message)
+        self.started = started
+
+
+def local_dimensions(aspect_ratio: str, resolution: str = "4K") -> tuple[int, int]:
+    width, height = LOCAL_4K_SIZES[aspect_ratio]
+    if resolution != "4K":
+        scale = {"512": 0.125, "1K": 0.25, "2K": 0.5}[resolution]
+        width, height = int(width * scale), int(height * scale)
+    return width, height
 
 
 def preview_size(aspect_ratio: str) -> tuple[int, int]:
@@ -137,6 +167,70 @@ def local_command(root, text_encoder=None, image_quant="Q4"):
                "--vae-tile-size", "1024x1024"]
 
     return cli, command
+
+
+def generate_local_image_bytes(
+    *,
+    project_root: Path,
+    work_dir: Path,
+    prompt: str,
+    aspect_ratio: str,
+    resolution: str = "4K",
+    text_encoder: str | None = None,
+    image_quant: str = "Q4",
+    should_stop=lambda: False,
+    on_stage=None,
+    on_line=None,
+    command_builder=None,
+    runner=None,
+    gpu_lock: Lock | None = None,
+) -> bytes:
+    """Run sd-cli serially under a GPU lock to render one PNG image in memory."""
+    lock = gpu_lock if gpu_lock is not None else LOCAL_GPU_LOCK
+    with lock:
+        if should_stop():
+            raise LocalGenerationStopped("Local image generation stopped", started=False)
+        cli, command = (command_builder or local_command)(project_root, text_encoder, image_quant)
+        width, height = local_dimensions(aspect_ratio, resolution)
+        started = time.monotonic()
+        local_step = 0
+        oom = False
+
+        def emit_update(message: str, *, stage: str | None = None) -> None:
+            if stage is not None and on_stage is not None:
+                on_stage(stage, step=local_step, steps=STEPS, elapsed_seconds=time.monotonic() - started)
+            if on_line is not None:
+                on_line(message)
+
+        def handle_line(line: str) -> None:
+            nonlocal local_step, oom
+            line = ANSI_ESCAPE.sub("", line)
+            oom |= "out of memory" in line.lower()
+            match = STEP_LINE.search(line)
+            stage = None
+            if match and int(match[2]) == STEPS and local_step < int(match[1]) <= STEPS:
+                local_step = int(match[1])
+                stage = "local_decoding" if local_step == STEPS else "local_sampling"
+            emit_update(line, stage=stage)
+
+        work_dir.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix="local-", dir=work_dir) as temporary:
+            directory = Path(temporary)
+            prompt_file, output = directory / "prompt.txt", directory / "image.png"
+            prompt_file.write_text(prompt, encoding="utf-8")
+            emit_update("Loading local model", stage="local_loading")
+            status = (runner or run_sd_cli)(
+                [*command, "--prompt-file", str(prompt_file), "-W", str(width), "-H", str(height), "-o", str(output)],
+                cli.parent,
+                should_stop,
+                handle_line,
+            )
+            if status is None:
+                raise LocalGenerationStopped("Local image generation stopped", started=True)
+            if status:
+                reason = "CUDA memory exhausted" if oom else f"sd-cli exited with code {status}"
+                raise RuntimeError(reason + ". See Activity Log.")
+            return output.read_bytes()
 
 
 def run_local_image_test(root, queue_path, run_dir, limit, should_stop, log, *, text_encoder=None, image_quant="Q4"):

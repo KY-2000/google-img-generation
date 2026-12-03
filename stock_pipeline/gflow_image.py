@@ -23,6 +23,12 @@ GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nan
 GFLOW_RESOLUTION = "2K"
 GFLOW_MINIMUM_PIXELS = 4_000_000
 GFLOW_RETRY_MINUTES = 5
+GFLOW_FALLBACK_VERTEX = "vertex"
+GFLOW_FALLBACK_LOCAL = "local"
+GFLOW_FALLBACK_MODES = (GFLOW_FALLBACK_VERTEX, GFLOW_FALLBACK_LOCAL)
+GFLOW_LOCAL_FALLBACK_QUANT = "Q8"
+GFLOW_LOCAL_FALLBACK_ENCODER = "Q4"
+GFLOW_LOCAL_FALLBACK_RESOLUTION = "4K"
 
 
 @dataclass(frozen=True)
@@ -60,13 +66,17 @@ class FlowThinkingControlUnavailable(RuntimeError):
 
 class GFlowImages:
     def __init__(self, model: str, *, redact=str, pacing=GFlowPacing(), should_stop=lambda: False,
-                 on_defer=lambda: None, allow_fallback: bool = True):
+                 on_defer=lambda: None, allow_fallback: bool = True,
+                 fallback_mode: str = GFLOW_FALLBACK_VERTEX):
+        if fallback_mode not in GFLOW_FALLBACK_MODES:
+            raise ValueError(f"Unsupported gflow fallback mode: {fallback_mode!r}")
         self.model = GFLOW_MODELS[model]
         self.redact = redact
         self.pacing = pacing
         self.should_stop = should_stop
         self.on_defer = on_defer
         self.allow_fallback = allow_fallback
+        self.fallback_mode = fallback_mode
         self._executable = shutil.which("gflow")
         if self._executable is None:
             script_name = "gflow.exe" if os.name == "nt" else "gflow"
@@ -82,6 +92,15 @@ class GFlowImages:
         self._finished_since_pause = 0
         self._pause_until = 0.0
         self._thinking_control_unavailable = False
+
+    @property
+    def switched_to_local(self) -> bool:
+        return (
+            self.allow_fallback
+            and self.fallback_mode == GFLOW_FALLBACK_LOCAL
+            and self._retry_at is not None
+            and monotonic() < self._retry_at
+        )
 
     def _error_output(self, stderr, stdout) -> str:
         blocks = []
@@ -127,6 +146,8 @@ class GFlowImages:
         try:
             return self._run(stage, *args)
         except FlowActivityRejected as exc:
+            if self.allow_fallback and self.fallback_mode == GFLOW_FALLBACK_LOCAL:
+                raise
             if on_result is not None:
                 on_result(operation, "failed")
             minutes = randint(self.pacing.activity_min_minutes, self.pacing.activity_max_minutes)
@@ -228,7 +249,14 @@ class GFlowImages:
                         self._retry_at = float("inf")
                     progress(f"{self.redact(exc)}\nVertex AI fallback disabled (--gflow-only); failing asset.")
                     raise
-                if self._executable is None or isinstance(exc, FlowActivityRejected):
+                if self.fallback_mode == GFLOW_FALLBACK_LOCAL:
+                    self._retry_at = float("inf")
+                    fallback = (
+                        "gflow failed; switching directly to local image generation "
+                        f"(MiniMax H3 {GFLOW_LOCAL_FALLBACK_QUANT}, text encoder {GFLOW_LOCAL_FALLBACK_ENCODER}, "
+                        f"{GFLOW_LOCAL_FALLBACK_RESOLUTION}) for the rest of this run"
+                    )
+                elif self._executable is None or isinstance(exc, FlowActivityRejected):
                     self._retry_at = float("inf")
                     fallback = "gflow paused for the rest of this run; using Vertex AI API"
                 else:

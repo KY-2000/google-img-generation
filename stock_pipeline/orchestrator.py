@@ -15,9 +15,18 @@ from .cli_metadata import (
 )
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
-from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowDeferred, GFlowImages
+from .gflow_image import (
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MINIMUM_PIXELS,
+    GFLOW_RESOLUTION,
+    GFlowDeferred,
+    GFlowImages,
+)
 from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
+from .local_image_test import LOCAL_IMAGE_MODELS, LocalGenerationStopped
 from .logging import AssetLogger
 from .metadata_generator import (
     MISTRAL_LARGE_4_MODEL, NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET,
@@ -62,11 +71,19 @@ class StockPipeline:
         on_image_rate_limit: Callable[[str], bool] | None = None,
         asset_stage: Callable[..., None] | None = None,
         metadata_platform: str = "adobe",
+        local_fallback_generate: Callable[..., bytes] | None = None,
+        local_fallback_model: str | None = None,
+        local_fallback_encoder: str = GFLOW_LOCAL_FALLBACK_ENCODER,
+        local_fallback_resolution: str = GFLOW_LOCAL_FALLBACK_RESOLUTION,
     ):
         self.project_root = project_root
         self.registry = registry
         self.image_generate_bytes = image_generate_bytes
         self.gflow = gflow
+        self.local_fallback_generate = local_fallback_generate
+        self.local_fallback_model = local_fallback_model or LOCAL_IMAGE_MODELS[GFLOW_LOCAL_FALLBACK_QUANT]
+        self.local_fallback_encoder = local_fallback_encoder
+        self.local_fallback_resolution = local_fallback_resolution
         self.metadata_generate_text = metadata_generate_text
         self.image_model = image_model
         self.metadata_provider = metadata_provider
@@ -248,6 +265,10 @@ class StockPipeline:
             if "resolution" in manifest:
                 manifest["queue_resolution"] = manifest["resolution"]
             manifest["resolution"] = GFLOW_RESOLUTION
+        elif asset.get("image_provider") == "local":
+            if "resolution" in manifest and manifest["resolution"] != self.local_fallback_resolution:
+                manifest["queue_resolution"] = manifest["resolution"]
+            manifest["resolution"] = self.local_fallback_resolution
         (self._asset_dir(asset_id) / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -350,16 +371,23 @@ class StockPipeline:
 
             def begin_image():
                 nonlocal image_begun
-                self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
+                switched_local = (
+                    self.gflow is not None
+                    and self.local_fallback_generate is not None
+                    and getattr(self.gflow, "switched_to_local", False)
+                )
+                active_model = self.local_fallback_model if switched_local else self.image_model
+                self._emit_progress(asset_id, f"image 1/1 started model={active_model}", stage="image")
                 # Record a new target before the request so resume can reuse an atomic write.
                 # An older image left by an explicit force run is not that target.
-                self.registry.update_asset(asset_id, image_model=self.image_model,
+                self.registry.update_asset(asset_id, image_model=active_model,
                                            image_path=str(original_path) if not original_path.exists() else None)
                 self.registry.transition(asset_id, "IMAGE_GENERATING")
                 image_begun = True
 
             started = time.perf_counter()
             flow_bytes = None
+            used_local_fallback = False
             if self.gflow is None:
                 begin_image()
             else:
@@ -384,6 +412,43 @@ class StockPipeline:
             if flow_bytes is not None:
                 self.registry.update_asset(asset_id, image_provider="gflow")
                 save_original_image(flow_bytes, original_path)
+            elif self.gflow is not None and self.local_fallback_generate is not None:
+                used_local_fallback = True
+                fallback_model = self.local_fallback_model
+                fallback_resolution = self.local_fallback_resolution
+                self.registry.update_asset(asset_id, image_provider="local", image_model=fallback_model)
+                self._emit_progress(
+                    asset_id,
+                    f"image source=Local ({fallback_model}, encoder {self.local_fallback_encoder}): "
+                    f"generating directly at {fallback_resolution}",
+                )
+                try:
+                    local_bytes = self.local_fallback_generate(
+                        asset_id=asset_id,
+                        asset_dir=asset_dir,
+                        prompt=current["generation_prompt"],
+                        aspect_ratio=aspect_ratio,
+                        resolution=fallback_resolution,
+                        on_stage=lambda stage, **fields: (
+                            self.asset_stage(asset_id, stage, local=True, **fields)
+                            if self.asset_stage is not None else None
+                        ),
+                        on_line=lambda message: self._emit_progress(asset_id, message),
+                    )
+                    save_original_image(local_bytes, original_path)
+                except LocalGenerationStopped as exc:
+                    if exc.started:
+                        self._record_model_call("image_generation", "local", fallback_model, "cancelled")
+                    elif self.gflow.on_defer is not None:
+                        self.gflow.on_defer()
+                    if image_begun:
+                        self.registry.reset_for_image(asset_id)
+                    self._manifest(asset_id)
+                    return
+                except Exception:
+                    self._record_model_call("image_generation", "local", fallback_model, "failed")
+                    raise
+                self._record_model_call("image_generation", "local", fallback_model, "succeeded")
             else:
                 api_resolution = current["resolution"] if background else self.resolution
                 if self.gflow is not None:
@@ -416,13 +481,18 @@ class StockPipeline:
             self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
             self.registry.transition(asset_id, "IMAGE_READY")
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
-            source = f" source=gflow resolution={GFLOW_RESOLUTION}" if flow_bytes is not None else ""
+            if flow_bytes is not None:
+                source = f" source=gflow resolution={GFLOW_RESOLUTION}"
+            elif used_local_fallback:
+                source = f" source=local model={self.local_fallback_model} resolution={self.local_fallback_resolution}"
+            else:
+                source = ""
             self._emit_progress(asset_id, f"image 1/1 completed{source} path={original_path}")
             current = self.registry.get_asset(asset_id)
 
         if current["status"] == "IMAGE_READY":
             provider = current.get("image_provider")
-            source = {"gflow": "gflow", "vertex": "Vertex AI API"}.get(provider)
+            source = {"gflow": "gflow", "vertex": "Vertex AI API", "local": "Local MiniMax H3"}.get(provider)
             self._emit_progress(asset_id, f"image QC started source={source}" if source else "image QC started",
                                 stage="qc")
             started = time.perf_counter()

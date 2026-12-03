@@ -30,7 +30,23 @@ from .cli_metadata import (
     load_metadata_chain_config,
     parse_metadata_chain_spec,
 )
-from .gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
+from .gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_VERTEX,
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MODELS,
+    GFlowImages,
+    GFlowPacing,
+)
+from . import local_image_test
+from .local_image_test import (
+    LOCAL_GPU_LOCK,
+    LOCAL_IMAGE_MODELS,
+    generate_local_image_bytes,
+)
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
@@ -292,7 +308,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 metadata_chain: list[str] | tuple[str, ...] | str | None = None,
                 metadata_unavailable: dict[str, Event] | None = None,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
-                gflow_pacing: GFlowPacing | None = None) -> dict:
+                gflow_pacing: GFlowPacing | None = None,
+                gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+                local_gpu_lock: Lock | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -403,6 +421,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             raise ValueError("Max new images must be a positive whole number, or blank.")
         if type(max_workers) is not int or not 1 <= max_workers <= 3:
             raise ValueError("Parallel assets must be 1, 2, or 3.")
+        if gflow_fallback not in GFLOW_FALLBACK_MODES:
+            raise ValueError(f"Unsupported gflow fallback mode: {gflow_fallback!r}")
         log(f"Scanning queues at {commit}", "Discovery")
         if sources is None:
             sources = discover(root, commit_time, read_baseline=upload_platform == "dreamstime")
@@ -603,16 +623,65 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
-                pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact, pacing=pacing,
-                                                        should_stop=stop_generation,
-                                                        on_defer=release_image_reservation)
-                log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
+                pipeline_options["gflow"] = GFlowImages(
+                    gflow_model, redact=redact, pacing=pacing,
+                    should_stop=stop_generation,
+                    on_defer=release_image_reservation,
+                    fallback_mode=gflow_fallback,
+                )
+                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                    fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
+                    fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
+                    fallback_resolution = GFLOW_LOCAL_FALLBACK_RESOLUTION
+                    fallback_model_id = LOCAL_IMAGE_MODELS[fallback_quant]
+                    gpu_lock = local_gpu_lock if local_gpu_lock is not None else LOCAL_GPU_LOCK
+
+                    def _local_fallback_generate(
+                        *, asset_id, asset_dir, prompt, aspect_ratio, resolution, on_stage=None, on_line=None
+                    ):
+                        return generate_local_image_bytes(
+                            project_root=root,
+                            work_dir=asset_dir,
+                            prompt=prompt,
+                            aspect_ratio=aspect_ratio,
+                            resolution=resolution,
+                            text_encoder=fallback_encoder,
+                            image_quant=fallback_quant,
+                            should_stop=stop_generation,
+                            on_stage=on_stage,
+                            on_line=on_line,
+                            gpu_lock=gpu_lock,
+                        )
+
+                    pipeline_options["local_fallback_generate"] = _local_fallback_generate
+                    pipeline_options["local_fallback_model"] = fallback_model_id
+                    pipeline_options["local_fallback_encoder"] = fallback_encoder
+                    pipeline_options["local_fallback_resolution"] = fallback_resolution
+                    report["gflow_fallback"] = gflow_fallback
+                    log(
+                        f"Cloud image source: gflow with 2K upscale; fallback: Local MiniMax H3 "
+                        f"{fallback_quant} (Encoder {fallback_encoder}, {fallback_resolution})",
+                        "Generation",
+                    )
+                    try:
+                        local_image_test.local_command(root, fallback_encoder, fallback_quant)
+                    except ValueError as exc:
+                        log(
+                            f"Warning: local fallback ({fallback_quant} / Encoder {fallback_encoder}) "
+                            f"preflight note: {redact(exc)}",
+                            "Generation",
+                        )
+                else:
+                    log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
                 log(f"gflow pacing: {pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; "
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
-                log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
-                    f"{pacing.activity_max_minutes} minutes before one retry", "Generation")
+                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                    log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
+                else:
+                    log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
+                        f"{pacing.activity_max_minutes} minutes before one retry", "Generation")
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":

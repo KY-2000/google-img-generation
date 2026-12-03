@@ -517,8 +517,9 @@ class QueuePlannerEndToEndTests(unittest.TestCase):
             )
             self.assertEqual(len(seen_stdin), 1)
             self.assertIn("PLANNING BRIEF", seen_stdin[0])
-            assert result.queue is not None
+            assert result.queue is not None and result.output_path is not None
             self.assertEqual([v["asset_id"] for v in result.queue["videos"]], ["VID000001", "VID000002"])
+            self.assertFalse(result.output_path.name.startswith("agy_"))
 
     def test_dry_run_prompt_cli_builds_brief_without_calling_subprocess(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -670,7 +671,13 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             }
             saved = qp.validate_and_save_image_queue(root, draft)
             self.assertEqual(saved.parent, root / "queues" / "incoming")
-            self.assertTrue(saved.name.startswith("manual_image_bg_"))
+            self.assertTrue(saved.name.startswith("agy_manual_image_bg_"))
+
+            codex_draft = json.loads(json.dumps(draft))
+            codex_draft["research"]["planner"] = "codex"
+            codex_saved = qp.validate_and_save_image_queue(root, codex_draft)
+            self.assertTrue(codex_saved.name.startswith("manual_image_bg_"))
+            codex_saved.unlink()
             persisted = json.loads(saved.read_text(encoding="utf-8"))
             self.assertNotIn("asset_id", persisted["assets"][0])
             self.assertNotEqual(persisted["run_id"], "TF_MANUAL_BG_OLD")
@@ -1310,7 +1317,7 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             self.assertIn("PALETTE TONE ADAPTATION", seen_prompts[0])
             self.assertIn("圣诞节变成情人节", seen_prompts[0])
             assert result.output_path is not None and result.queue is not None
-            self.assertTrue(result.output_path.name.startswith("remix_image_bg_"))
+            self.assertTrue(result.output_path.name.startswith("agy_remix_image_bg_"))
             self.assertTrue(result.queue["run_id"].startswith("TF_REMIX_BG_"))
             self.assertEqual([a["aspect_ratio"] for a in result.queue["assets"]], ["9:16", "16:9"])
             for asset in result.queue["assets"]:
@@ -1325,9 +1332,9 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             self.assertEqual(len(remix_sources), 1)
             self.assertEqual(remix_sources[0].error, "")
 
-            # Saving an edited remix draft preserves TF_REMIX_ and remix_image_ naming
+            # Saving an edited remix draft preserves TF_REMIX_ and agy_remix_image_ naming
             resaved = qp.validate_and_save_image_queue(root, result.queue)
-            self.assertTrue(resaved.name.startswith("remix_image_bg_"))
+            self.assertTrue(resaved.name.startswith("agy_remix_image_bg_"))
             resaved_doc = json.loads(resaved.read_text(encoding="utf-8"))
             self.assertTrue(resaved_doc["run_id"].startswith("TF_REMIX_BG_"))
 
@@ -1568,7 +1575,7 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
             # 2) Save edited video draft without initial_frame yet -> must save to queues/video/ cleanly
             saved_video_q = qp.validate_and_save_video_queue(root, res.queue, filename_prefix="manual_video")
             self.assertEqual(saved_video_q.parent, root / "queues" / "video")
-            self.assertTrue(saved_video_q.name.startswith("manual_video_loop_"))
+            self.assertTrue(saved_video_q.name.startswith("agy_manual_video_loop_"))
 
             # 3) Tab 3 inspect_video_queue_state detects missing initial_frame cleanly
             listed = mv.list_video_queue_files(root)

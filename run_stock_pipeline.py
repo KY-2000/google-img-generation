@@ -19,7 +19,18 @@ from stock_pipeline.ai_usage import UsageLedger
 from stock_pipeline.billing_reconciler import BigQueryBillingReconciler
 from stock_pipeline.candidate_conversion import convert_candidates, write_queue_atomic
 from stock_pipeline.contracts import load_topic_queue
-from stock_pipeline.gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
+from stock_pipeline.gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_VERTEX,
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MODELS,
+    GFlowImages,
+    GFlowPacing,
+)
+from stock_pipeline.local_image_test import LOCAL_IMAGE_MODELS, generate_local_image_bytes
 from stock_pipeline.metadata_generator import NIM_METADATA_PRESET
 from stock_pipeline.queue_ids import prepare_queue_asset_ids
 from stock_pipeline.logging import AssetLogger
@@ -69,6 +80,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Generate images via gflow CLI only; never silently fall back to paid Vertex AI API.",
     )
     parser.add_argument(
+        "--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
+        help="Fallback when gflow fails (default: vertex; 'local' switches directly to local MiniMax H3 Q8 + Encoder Q4 at 4K).",
+    )
+    parser.add_argument(
         "--max-images", type=int, default=None,
         help="Maximum number of newly generated images in this run (existing images on disk do not count).",
     )
@@ -89,7 +104,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         parser.error("--max-workers must be at least 1")
     if args.max_images is not None and args.max_images < 1:
         parser.error("--max-images must be at least 1")
-    if args.gflow_only:
+    if args.gflow_only and args.gflow_fallback != GFLOW_FALLBACK_VERTEX:
+        parser.error("--gflow-only cannot be combined with --gflow-fallback local")
+    if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
         args.prefer_gflow = True
     if args.gflow_only and args.image_model.rsplit("/", 1)[-1] not in GFLOW_MODELS:
         parser.error(
@@ -151,6 +168,8 @@ def main(argv: list[str] | None = None) -> int:
         metadata_model = legacy.resolve_metadata_model_alias(legacy.get_default_metadata_model(project_root))
 
     gflow_client = None
+    local_fallback_generate = None
+    local_fallback_model = None
     gflow_model_key = image_model.rsplit("/", 1)[-1]
     if args.prefer_gflow and not args.dry_run and not args.skip_image_generation:
         if gflow_model_key in GFLOW_MODELS:
@@ -163,8 +182,32 @@ def main(argv: list[str] | None = None) -> int:
                 gflow_model_key,
                 pacing=pacing,
                 allow_fallback=not args.gflow_only,
+                fallback_mode=args.gflow_fallback,
             )
-            mode_label = "gflow-only (no Vertex fallback)" if args.gflow_only else "gflow first -> Vertex fallback"
+            if args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                local_fallback_model = LOCAL_IMAGE_MODELS[GFLOW_LOCAL_FALLBACK_QUANT]
+
+                def local_fallback_generate(
+                    *, asset_id, asset_dir, prompt, aspect_ratio, resolution, on_stage=None, on_line=None
+                ):
+                    return generate_local_image_bytes(
+                        project_root=project_root,
+                        work_dir=asset_dir,
+                        prompt=prompt,
+                        aspect_ratio=aspect_ratio,
+                        resolution=resolution,
+                        text_encoder=GFLOW_LOCAL_FALLBACK_ENCODER,
+                        image_quant=GFLOW_LOCAL_FALLBACK_QUANT,
+                        on_stage=on_stage,
+                        on_line=on_line,
+                    )
+
+                mode_label = (
+                    f"gflow first -> Local MiniMax H3 {GFLOW_LOCAL_FALLBACK_QUANT} "
+                    f"(Encoder {GFLOW_LOCAL_FALLBACK_ENCODER}, {GFLOW_LOCAL_FALLBACK_RESOLUTION})"
+                )
+            else:
+                mode_label = "gflow-only (no Vertex fallback)" if args.gflow_only else "gflow first -> Vertex fallback"
             print(f"[pipeline] image_source={mode_label} (2K upscale)", flush=True)
         else:
             print(
@@ -201,6 +244,8 @@ def main(argv: list[str] | None = None) -> int:
             pipeline = StockPipeline(
                 project_root=project_root, registry=registry,
                 gflow=gflow_client,
+                local_fallback_generate=local_fallback_generate,
+                local_fallback_model=local_fallback_model,
                 image_model=image_model, metadata_provider=metadata_provider,
                 metadata_model=metadata_model,
                 minimum_resolution=config["image"]["minimum_resolution"],
