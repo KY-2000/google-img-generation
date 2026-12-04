@@ -586,6 +586,99 @@ class StatisticsAndRecoveryTests(unittest.TestCase):
         self.assertEqual(stats["uploaded_images"], 1)
         self.assertEqual(stats["image_model_calls"], 2)
 
+    def test_collect_statistics_splits_image_and_metadata_model_calls_by_provider(self):
+        self._seed_queue("TF_SPLIT", sample_asset("AST000001"))
+        now = datetime(2026, 12, 4, 14, 0, 0, tzinfo=timezone(timedelta(hours=8)))
+        ts = now.isoformat()
+        with Registry(self.db) as registry:
+            # Mixed image calls across local, vertex (google alias normalized), gflow gen & upscale
+            registry.record_model_call(
+                operation="image_generation", provider="local", model="MiniMax-H3-Image-Q4",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="image_generation", provider="local", model="MiniMax-H3-Image-Q4",
+                outcome="cancelled", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="image_generation", provider="google", model="gemini-3-pro-image",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="image_generation", provider="gflow", model="gemini-3-pro-image",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="image_generation", provider="gflow", model="gemini-3-pro-image",
+                outcome="failed", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="image_upscale", provider="gflow", model="gemini-3-pro-image",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            # Mixed metadata calls across vertex, nim, agy_cli, codex_cli
+            registry.record_model_call(
+                operation="metadata_generation", provider="vertex", model="gemini-3.8-flash",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="metadata_generation", provider="nim", model="nvidia/nemotron-nano-12b-v2-vl",
+                outcome="failed", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="metadata_generation", provider="agy_cli", model="gemini-3.8-flash",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+            registry.record_model_call(
+                operation="metadata_generation", provider="codex_cli", model="gpt-5.4-mini",
+                outcome="succeeded", asset_id="AST000001", run_id="TF_SPLIT", recorded_at=ts,
+            )
+
+        stats = collect_statistics(self.root, "all_time", now=now)
+        image_rows = stats["image_model_calls_rows"]
+        meta_rows = stats["metadata_model_calls_rows"]
+
+        # Image rows sorted deterministically: gflow (gen -> upscale), vertex, local
+        self.assertEqual(
+            [(r["provider"], r["operation"], r["model"], r["calls"]) for r in image_rows],
+            [
+                ("gflow", "image_generation", "gemini-3-pro-image", 2),
+                ("gflow", "image_upscale", "gemini-3-pro-image", 1),
+                ("vertex", "image_generation", "gemini-3-pro-image", 1),
+                ("local", "image_generation", "MiniMax-H3-Image-Q4", 2),
+            ],
+        )
+        # Metadata rows sorted deterministically: codex_cli, agy_cli, nim, vertex
+        self.assertEqual(
+            [(r["provider"], r["operation"], r["model"], r["calls"]) for r in meta_rows],
+            [
+                ("codex_cli", "metadata_generation", "gpt-5.4-mini", 1),
+                ("agy_cli", "metadata_generation", "gemini-3.8-flash", 1),
+                ("nim", "metadata_generation", "nvidia/nemotron-nano-12b-v2-vl", 1),
+                ("vertex", "metadata_generation", "gemini-3.8-flash", 1),
+            ],
+        )
+
+        img_by_p = stats["image_calls_by_provider"]
+        self.assertEqual(
+            img_by_p["gflow"],
+            {"calls": 3, "succeeded": 2, "failed": 1, "cancelled": 0, "generation": 2, "upscale": 1},
+        )
+        self.assertEqual(
+            img_by_p["vertex"],
+            {"calls": 1, "succeeded": 1, "failed": 0, "cancelled": 0, "generation": 1, "upscale": 0},
+        )
+        self.assertEqual(
+            img_by_p["local"],
+            {"calls": 2, "succeeded": 1, "failed": 0, "cancelled": 1, "generation": 2, "upscale": 0},
+        )
+
+        meta_by_p = stats["metadata_calls_by_provider"]
+        self.assertEqual(list(meta_by_p.keys()), ["codex_cli", "agy_cli", "nim", "vertex"])
+        self.assertEqual(meta_by_p["nim"], {"calls": 1, "succeeded": 0, "failed": 1, "cancelled": 0})
+        self.assertEqual(stats["metrics"]["image_model_calls"], 6)
+        self.assertEqual(stats["metrics"]["metadata_model_calls"], 4)
+        self.assertEqual(stats["metrics"]["total_model_calls"], 10)
 
 
 class DesktopStatsTabUITests(unittest.TestCase):
@@ -631,13 +724,29 @@ class DesktopStatsTabUITests(unittest.TestCase):
             )
             registry.set_status_for_test("AST000003", "READY_TO_STAGE")
 
-            # Record some today & old events to verify range switching
+            # Record today image calls (gflow gen+upscale, vertex, local) & 40-day-old metadata calls
             now = datetime.now().astimezone()
             old = (now - timedelta(days=40)).isoformat()
             today = now.isoformat()
             registry.record_model_call(
+                operation="image_generation", provider="gflow", model="gemini-3-pro-image",
+                outcome="succeeded", asset_id="AST000003", run_id="TF_UI", recorded_at=today,
+            )
+            registry.record_model_call(
+                operation="image_upscale", provider="gflow", model="gemini-3-pro-image",
+                outcome="succeeded", asset_id="AST000003", run_id="TF_UI", recorded_at=today,
+            )
+            registry.record_model_call(
                 operation="image_generation", provider="vertex", model="gemini-3-pro-image",
                 outcome="succeeded", asset_id="AST000003", run_id="TF_UI", recorded_at=today,
+            )
+            registry.record_model_call(
+                operation="image_generation", provider="local", model="MiniMax-H3-Image-Q4",
+                outcome="succeeded", asset_id="AST000003", run_id="TF_UI", recorded_at=today,
+            )
+            registry.record_model_call(
+                operation="metadata_generation", provider="codex_cli", model="gpt-5.4-mini",
+                outcome="succeeded", asset_id="AST000003", run_id="TF_UI", recorded_at=old,
             )
             registry.record_model_call(
                 operation="metadata_generation", provider="nim", model="qwen",
@@ -664,10 +773,31 @@ class DesktopStatsTabUITests(unittest.TestCase):
             tab_titles = [app.main_tabs.tab(tab_id, "text") for tab_id in app.main_tabs.tabs()]
             self.assertEqual(tab_titles, ["主题调研与提示词", "批量生图与上传", "批量视频生成与上传 (gflow)", "统计与失败重跑"])
 
-            # All Time metrics & recovery counts
+            # All Time metrics, separated model tables, provider pills & recovery counts
             tab = app.stats_tab
-            self.assertEqual(tab.kpi_values["image_model_calls"].get(), "1")
-            self.assertEqual(tab.kpi_values["metadata_model_calls"].get(), "1")
+            self.assertEqual(tab.kpi_values["image_model_calls"].get(), "4")
+            self.assertEqual(tab.kpi_subtitles["image_model_calls"].get(), "gflow 2  ·  Vertex 1  ·  本地 1")
+            self.assertEqual(tab.kpi_values["metadata_model_calls"].get(), "2")
+            self.assertEqual(tab.kpi_subtitles["metadata_model_calls"].get(), "Codex 1  ·  NIM 1")
+
+            # Image section renders gflow, Vertex AI, and Local pills and separated rows
+            self.assertEqual(list(tab.image_provider_pills.keys()), ["gflow", "vertex", "local"])
+            self.assertIn("生图 1 · 放大 1", tab.image_provider_pills["gflow"].cget("text"))
+            self.assertIn("Vertex AI", tab.image_provider_pills["vertex"].cget("text"))
+            self.assertIn("本地 Local", tab.image_provider_pills["local"].cget("text"))
+
+            img_items = tab.image_calls_tree.get_children()
+            self.assertEqual(len(img_items), 4)
+            img_tags = [tab.image_calls_tree.item(iid, "tags")[0] for iid in img_items]
+            self.assertEqual(img_tags, ["provider_gflow", "provider_gflow", "provider_vertex", "provider_local"])
+
+            # Metadata section renders Codex CLI and NIM separately from image models
+            self.assertEqual(list(tab.metadata_provider_pills.keys()), ["codex_cli", "nim"])
+            meta_items = tab.metadata_calls_tree.get_children()
+            self.assertEqual(len(meta_items), 2)
+            meta_tags = [tab.metadata_calls_tree.item(iid, "tags")[0] for iid in meta_items]
+            self.assertEqual(meta_tags, ["provider_codex_cli", "provider_nim"])
+
             self.assertEqual(tab.recovery_buttons["images"].cget("text"), "Retry Failed Images (1)")
             self.assertEqual(tab.recovery_buttons["metadata"].cget("text"), "Retry Failed Metadata (1)")
             self.assertEqual(tab.recovery_buttons["uploads"].cget("text"), "Retry Uploads (1)")
@@ -675,15 +805,22 @@ class DesktopStatsTabUITests(unittest.TestCase):
             for btn in tab.recovery_buttons.values():
                 self.assertTrue(btn.instate(["!disabled"]))
 
-            # Switch to Last 7 Days: 40-day-old metadata call drops to 0, today's image call stays 1
+            # Switch to Last 7 Days: 40-day-old metadata calls drop to 0, today's image calls stay 4
             tab.select_range("last_7_days")
             self.assertEqual(tab.selected_window(), "last_7_days")
-            self.assertEqual(tab.kpi_values["image_model_calls"].get(), "1")
+            self.assertEqual(tab.kpi_values["image_model_calls"].get(), "4")
             self.assertEqual(tab.kpi_values["metadata_model_calls"].get(), "0")
+            meta_empty_items = tab.metadata_calls_tree.get_children()
+            self.assertEqual(len(meta_empty_items), 1)
+            self.assertEqual(tab.metadata_calls_tree.item(meta_empty_items[0], "tags"), ("empty",))
+            self.assertEqual(list(tab.metadata_provider_pills.keys()), ["codex_cli", "agy_cli", "nim", "vertex"])
 
-            # Switch to Yesterday: today's call drops to 0
+            # Switch to Yesterday: today's calls drop to 0
             tab.select_range("yesterday")
             self.assertEqual(tab.kpi_values["image_model_calls"].get(), "0")
+            img_empty_items = tab.image_calls_tree.get_children()
+            self.assertEqual(len(img_empty_items), 1)
+            self.assertEqual(tab.image_calls_tree.item(img_empty_items[0], "tags"), ("empty",))
 
             # Busy locking disables all 4 buttons and restores them cleanly
             tab.set_busy(True)

@@ -492,8 +492,59 @@ def collect_statistics(
             uploaded_dreamstime += 1
 
     rows = model_call_rows(model_counts)
-    image_call_rows = [r for r in rows if r["operation"] in {"image_generation", "image_upscale"}]
-    metadata_call_rows = [r for r in rows if r["operation"] == "metadata_generation"]
+    image_provider_order = {"gflow": 0, "vertex": 1, "local": 2}
+    image_op_order = {"image_generation": 0, "image_upscale": 1}
+    metadata_provider_order = {
+        "codex_cli": 0,
+        "agy_cli": 1,
+        "nim": 2,
+        "vertex": 3,
+        "gemini-developer": 4,
+        "openrouter": 5,
+    }
+    image_call_rows = sorted(
+        (r for r in rows if r["operation"] in {"image_generation", "image_upscale"}),
+        key=lambda r: (
+            image_provider_order.get(r["provider"], 99),
+            r["provider"],
+            image_op_order.get(r["operation"], 99),
+            r["model"],
+        ),
+    )
+    metadata_call_rows = sorted(
+        (r for r in rows if r["operation"] == "metadata_generation"),
+        key=lambda r: (
+            metadata_provider_order.get(r["provider"], 99),
+            r["provider"],
+            r["model"],
+        ),
+    )
+
+    image_calls_by_provider: dict[str, dict[str, int]] = {}
+    for row in image_call_rows:
+        bucket = image_calls_by_provider.setdefault(
+            row["provider"],
+            {"calls": 0, "succeeded": 0, "failed": 0, "cancelled": 0, "generation": 0, "upscale": 0},
+        )
+        bucket["calls"] += int(row.get("calls", 0))
+        bucket["succeeded"] += int(row.get("succeeded", 0))
+        bucket["failed"] += int(row.get("failed", 0))
+        bucket["cancelled"] += int(row.get("cancelled", 0))
+        if row["operation"] == "image_upscale":
+            bucket["upscale"] += int(row.get("calls", 0))
+        else:
+            bucket["generation"] += int(row.get("calls", 0))
+
+    metadata_calls_by_provider: dict[str, dict[str, int]] = {}
+    for row in metadata_call_rows:
+        bucket = metadata_calls_by_provider.setdefault(
+            row["provider"],
+            {"calls": 0, "succeeded": 0, "failed": 0, "cancelled": 0},
+        )
+        bucket["calls"] += int(row.get("calls", 0))
+        bucket["succeeded"] += int(row.get("succeeded", 0))
+        bucket["failed"] += int(row.get("failed", 0))
+        bucket["cancelled"] += int(row.get("cancelled", 0))
 
     def sum_calls(items: list[dict], field: str) -> int:
         return sum(int(item.get(field, 0)) for item in items)
@@ -526,6 +577,10 @@ def collect_statistics(
             "total_model_calls": sum_calls(rows, "calls"),
         },
         "model_calls": rows,
+        "image_model_calls_rows": image_call_rows,
+        "metadata_model_calls_rows": metadata_call_rows,
+        "image_calls_by_provider": image_calls_by_provider,
+        "metadata_calls_by_provider": metadata_calls_by_provider,
         "recovery": recovery,
     }
 
