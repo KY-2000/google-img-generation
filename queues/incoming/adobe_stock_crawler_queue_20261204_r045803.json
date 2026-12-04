@@ -1,0 +1,3912 @@
+{
+  "run_id": "TF_category_crawler_20261204_r045803",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-04T04:58:03+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+      "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+      "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm",
+      "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+      "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+      "https://www.extension.umd.edu/resource/watering-indoor-plants",
+      "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+      "https://www.youtube.com/watch?v=lftvu-Po2cw",
+      "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+      "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+      "https://www.ifixit.com/Guide/Sew+a+Button/19501",
+      "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+      "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+      "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "徒步步道分岔与公园导引",
+        "rotation": "重访。前一轮做自然场景中的其他过程，本轮研究到达岔路时如何读标牌，与既有无障碍入口区分。",
+        "demand": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+        "sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "supply": "宽词显示 973，实看包含选择隐喻、单路风景和误匹配；导引词返回相关卡，精确供给未知，具体岔路补查未提取卡。"
+      },
+      {
+        "category": "Plants and Flowers",
+        "cn": "植物与花卉",
+        "base": "室内盆栽插画与浇水前检查",
+        "rotation": "重访。前期覆盖花卉组件与盆栽陈设，本轮研究实际养护判断。",
+        "demand": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+        "sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "supply": "宽词显示 474，补查浇水显示 2,205；样本以盆栽静物、花卉和隐喻为主。浇水指南词无卡，土湿检查供给未知。"
+      },
+      {
+        "category": "Technology",
+        "cn": "技术",
+        "base": "设备线材与卷线收纳",
+        "rotation": "重访。前一轮为充电触点，本轮验证小型配件收纳和设备交接。",
+        "demand": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+        "sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "supply": "宽词页面标题显示 3 且混排相关结果，收纳带用途词无卡。补查线圈标题显示 43 且混排相关结果，样本中常见工业线轴、裸线轮廓；手持闭合扣带供给未知。"
+      },
+      {
+        "category": "Fashion illustrations",
+        "cn": "时尚",
+        "base": "纽扣、门襟与成衣修护",
+        "rotation": "重访。前一轮平晾羊毛衫，本轮聚焦没有缝线时如何定位替换扣，避免与牛仔补片构图重合。",
+        "demand": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+        "sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "supply": "宽词标题显示 65 且混排相关结果，用途词显示 9，样本见单纽扣、针线组件、装饰画框；通过门襟的粉笔定位供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Nature",
+        "query": "hiking trail illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=hiking+trail+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:58:50+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 973,
+        "cards": [
+          {
+            "asset_id": "502143942",
+            "position": 1,
+            "title": "Conceptual painting with a doubtful person at a crossroad choosing the correct path between left and right. The road to success, way choice concept. Difficult decision, life dilemma",
+            "detail_url": "https://stock.adobe.com/my/images/conceptual-painting-with-a-doubtful-person-at-a-crossroad-choosing-the-correct-path-between-left-and-right-the-road-to-success-way-choice-concept-difficult-decision-life-dilemma/502143942",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/02/14/39/360_F_502143942_ncH9RWvenOhTtBfj2xsEfP1MccRw52aV.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "部分相关",
+            "visual_observation": "竖幅底部中央人物站在草地土路分叉，上方天空宽；分叉读作概念选择，缺实际方向牌。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "119634796",
+            "position": 2,
+            "title": "Bumpy road with ups and downs isolated on white background. 3d r",
+            "detail_url": "https://stock.adobe.com/my/images/bumpy-road-with-ups-and-downs-isolated-on-white-background-3d-r/119634796",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/19/63/47/360_F_119634796_9LBs8FgOGdAfak7bh3zkl46yiVymIPuH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "误匹配",
+            "visual_observation": "白底波浪弯曲深灰公路和黄中线，暂无自然步道交会或导引。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "708925157",
+            "position": 3,
+            "title": "Forest Background Vector with road cartoon background with road vector background for cartoon vector",
+            "detail_url": "https://stock.adobe.com/my/images/forest-background-vector-with-road-cartoon-background-with-road-vector-background-for-cartoon-vector/708925157",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/08/92/51/360_F_708925157_CdJjSlMAOPmDfsi5FSjiw5CQRHsqhsAu.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "部分相关",
+            "visual_observation": "绿色自然场景中连续浅色 S 形土路，边界清楚；没有分叉和牌，适合一般背景。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "603463353",
+            "position": 4,
+            "title": "Paw foot trail print on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/paw-foot-trail-print-on-transparent-background/603463353",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/03/46/33/360_F_603463353_knfVNKUrtGKU3SVRyNr5ntaHMIZj4fEQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "误匹配",
+            "visual_observation": "对角线黑色动物足印构成行进方向；无地面、路线牌或人行步道。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "127412487",
+            "position": 5,
+            "title": "Old town panorama painted illustration",
+            "detail_url": "https://stock.adobe.com/my/images/old-town-panorama-painted-illustration/127412487",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/27/41/24/360_F_127412487_P1MOkMnALYmQ3bMygpKVzZLIr3kd1nRH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "777920009",
+            "position": 6,
+            "title": "3d illustration with cut of the ground and the desert road floating in the air, isolated on white background, png",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-with-cut-of-the-ground-and-the-desert-road-floating-in-the-air-isolated-on-white-background-png/777920009",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/77/92/00/360_F_777920009_LAJr6XMqAAwJr4G8yaW4YvOwxjOC0E9I.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "242335830",
+            "position": 7,
+            "title": "Winter snow road watercolor background. Forest landscape",
+            "detail_url": "https://stock.adobe.com/my/images/winter-snow-road-watercolor-background-forest-landscape/242335830",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/42/33/58/360_F_242335830_3XV5NiODSH2fNe1GFuOYMVcQmKVeQ0lK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "331511325",
+            "position": 8,
+            "title": "Dark cityscape with switched on lights illustration. City sidewalk with street lights. Large settlement illustration",
+            "detail_url": "https://stock.adobe.com/my/images/dark-cityscape-with-switched-on-lights-illustration-city-sidewalk-with-street-lights-large-settlement-illustration/331511325",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/31/51/13/360_F_331511325_OH1Btut9r98xDt46FzYfNvtYNTEDRs7f.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "251741982",
+            "position": 9,
+            "title": "Dirty grunge tire tracks on white background",
+            "detail_url": "https://stock.adobe.com/my/images/dirty-grunge-tire-tracks-on-white-background/251741982",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/51/74/19/360_F_251741982_6fGTqmYnZHONENJedTRMNDnC9sqJ9Kv5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "921327007",
+            "position": 10,
+            "title": "Set of different animal paw",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-different-animal-paw/921327007",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/21/32/70/360_F_921327007_DQAt30WhCM67tClbWEwqR3406scxNvk1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "hiking trail illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:50+08:00",
+            "displayed_results": 973,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "973 results for hiking trail illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "trail map wayfinding illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=trail+map+wayfinding+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:58:58+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "213271780",
+            "position": 1,
+            "title": "route to a mountain peak. dotted line and pointer.",
+            "detail_url": "https://stock.adobe.com/my/images/route-to-a-mountain-peak-dotted-line-and-pointer/213271780",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/13/27/17/360_F_213271780_McDC1E5FGDBRSA49z1Ggw1irBJmXImzU.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "低多边形山体、弯曲红色点线和峰顶定位针清楚表达图上线路，画面不含实景分路。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "565794384",
+            "position": 2,
+            "title": "Continuous one line drawing of path and Location pointers. Simple pin between two points in thin Linear style. Gps Navigation and Travel concept in doodle style",
+            "detail_url": "https://stock.adobe.com/my/images/continuous-one-line-drawing-of-path-and-location-pointers-simple-pin-between-two-points-in-thin-linear-style-gps-navigation-and-travel-concept-in-doodle-style/565794384",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/79/43/360_F_565794384_xVBmGbbjRzfS270GY5EBfb0iJfczGZOV.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "细黑折曲线连接两个定位针，中间用箭头标示走向，适合抽象路线说明。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "588796137",
+            "position": 3,
+            "title": "Dashed flight path. Plane route. Black airplane trip",
+            "detail_url": "https://stock.adobe.com/my/images/dashed-flight-path-plane-route-black-airplane-trip/588796137",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/88/79/61/360_F_588796137_IUuAd3LOYPsLxOuKy4GydMcDSRQyTF6k.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "572501212",
+            "position": 4,
+            "title": "3D Isometric Flat  Conceptual Illustration of Workflow",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-workflow/572501212",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/72/50/12/360_F_572501212_UVSnFDPx68knlKtg8ldSDiolTmEKFqgF.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "117438489",
+            "position": 5,
+            "title": "Wegweiser Digital Internet",
+            "detail_url": "https://stock.adobe.com/my/images/wegweiser-digital-internet/117438489",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/17/43/84/360_F_117438489_RbO8WXFkCS20B8gp7UntlyRUhpjZdLau.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "23971481",
+            "position": 6,
+            "title": "Curvy Way",
+            "detail_url": "https://stock.adobe.com/my/images/curvy-way/23971481",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/23/97/14/360_F_23971481_rSOAyx8u9vKwDQlNdSEAu49chhkK6qin.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "748790658",
+            "position": 7,
+            "title": "目標達成へのロードマップのイラスト",
+            "detail_url": "https://stock.adobe.com/my/images/%E7%9B%AE%E6%A8%99%E9%81%94%E6%88%90%E3%81%B8%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E3%81%AE%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88/748790658",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/48/79/06/360_F_748790658_o14Wbym6jgVTBPZervM9cb4IISvjmctH.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "559013213",
+            "position": 8,
+            "title": "Mid Century Retro Googie Shapes",
+            "detail_url": "https://stock.adobe.com/my/images/mid-century-retro-googie-shapes/559013213",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/59/01/32/360_F_559013213_O1F6vF26d1YJ6WAZtb4o5P9p4DQbrFly.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "630490260",
+            "position": 9,
+            "title": "Curved hand drawn dotted arrow. Doodle outline black stroke. Simple cartoon swirl scribble",
+            "detail_url": "https://stock.adobe.com/my/images/curved-hand-drawn-dotted-arrow-doodle-outline-black-stroke-simple-cartoon-swirl-scribble/630490260",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/30/49/02/360_F_630490260_uusx5MjIoxvihlmIf0ai6azP8QAdsD6E.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1356410262",
+            "position": 10,
+            "title": "My Journey to My Dream Job",
+            "detail_url": "https://stock.adobe.com/my/images/my-journey-to-my-dream-job/1356410262",
+            "preview_url": "https://t3.ftcdn.net/jpg/13/56/41/02/360_F_1356410262_uES2fQMVErvc9gjqGrm9xx4oSLwjnCtq.jpg",
+            "site_match_status": "相关结果",
+            "query": "trail map wayfinding illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:58:58+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for trail map wayfinding illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "仅相关结果"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "houseplant illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=houseplant+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:05+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 474,
+        "cards": [
+          {
+            "asset_id": "141764841",
+            "position": 1,
+            "title": "Abutilon (left) and Tropaeolum or Nasturtium (right) / vintage illustration",
+            "detail_url": "https://stock.adobe.com/my/images/abutilon-left-and-tropaeolum-or-nasturtium-right-vintage-illustration/141764841",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/41/76/48/360_F_141764841_fEsHcd8Q46MumTAOYiSmbB6WDvzsGRwm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "部分相关",
+            "visual_observation": "历史植物学图版，两类花枝并列，细叶脉清楚；题目是品种图，没有盆栽操作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "681758155",
+            "position": 2,
+            "title": "Side view of potted houseplant - Areca Palm",
+            "detail_url": "https://stock.adobe.com/my/images/side-view-of-potted-houseplant-areca-palm/681758155",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/81/75/81/360_F_681758155_opiapod8rHFJjOIEovrTAdVWVomls583.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "直接相关",
+            "visual_observation": "白底正视高棕榈盆栽，盆和叶清楚，盆口土面无法用于浇水检查说明。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "667095824",
+            "position": 3,
+            "title": "collection with home plants, houseplants, tropical and exotic plants in pots. Potted flowers. Hand painted isolated clipart illustration",
+            "detail_url": "https://stock.adobe.com/my/images/collection-with-home-plants-houseplants-tropical-and-exotic-plants-in-pots-potted-flowers-hand-painted-isolated-clipart-illustration/667095824",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/67/09/58/360_F_667095824_J5uOrFgitt29zZDeEegO7cokSSfchtYW.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "直接相关",
+            "visual_observation": "白底分散许多不同形状盆栽和枝叶，可做品种资产概览，缺单一养护动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "765705966",
+            "position": 4,
+            "title": "Ivy branch with green leaves. Hand drawn watercolor illustration, isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/ivy-branch-with-green-leaves-hand-drawn-watercolor-illustration-isolated-on-white-background/765705966",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/65/70/59/360_F_765705966_l7Ldpo0LiduoJFUOCDR3IN8YbFgtGDFB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "部分相关",
+            "visual_observation": "一条横向常春藤枝，鲜绿叶轮廓有节奏，不含盆、土或手。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "625880915",
+            "position": 5,
+            "title": "Flower, plant with leaves in pot. Gardening concept. 3D icon. Cartoon style. House plant, Indoor plant. Transparent 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/flower-plant-with-leaves-in-pot-gardening-concept-3d-icon-cartoon-style-house-plant-indoor-plant-transparent-3d-illustration/625880915",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/25/88/09/360_F_625880915_PsQhkf8mhnPfjZbElVLCVGHOwrEafaxv.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "318896566",
+            "position": 6,
+            "title": "Jasmine flowers in colourful illustration isolated on white background. Suits with essential oil, fragrance, houseplant and garden contents.",
+            "detail_url": "https://stock.adobe.com/my/images/jasmine-flowers-in-colourful-illustration-isolated-on-white-background-suits-with-essential-oil-fragrance-houseplant-and-garden-contents/318896566",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/18/89/65/360_F_318896566_yhP9NXdiXdY0LhNbWP35cbkhNrvW4Y4s.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "363858094",
+            "position": 7,
+            "title": "Hand drawn watercolor illustration of living room composition with gray sofa, wooden stool, potted house plant and decor. Cosy home decor items. Isolated objects on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-of-living-room-composition-with-gray-sofa-wooden-stool-potted-house-plant-and-decor-cosy-home-decor-items-isolated-objects-on-white-background/363858094",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/63/85/80/360_F_363858094_v1Psj5WKU5pheJWx1RjM8hpcfIn7bxaM.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "473510364",
+            "position": 8,
+            "title": "Therapy Session in a blue room with a therapist in a wheel chair and a sad person",
+            "detail_url": "https://stock.adobe.com/my/images/therapy-session-in-a-blue-room-with-a-therapist-in-a-wheel-chair-and-a-sad-person/473510364",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/73/51/03/360_F_473510364_UKb1c7GZNs3sII1NRnQiabqIpSHr6fxO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "360666545",
+            "position": 9,
+            "title": "Set wicker pots",
+            "detail_url": "https://stock.adobe.com/my/images/set-wicker-pots/360666545",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/60/66/65/360_F_360666545_7VI6mWcNkdgnq0F0ZvgRJ6X0qkeDnw1l.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "578350557",
+            "position": 10,
+            "title": "Stone path watercolor illustration",
+            "detail_url": "https://stock.adobe.com/my/images/stone-path-watercolor-illustration/578350557",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/78/35/05/360_F_578350557_WhOjuwA1pUUVea86NN9XtHlmcKC27Eqm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "houseplant illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:05+08:00",
+            "displayed_results": 474,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "474 results for houseplant illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "watering houseplants guide",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=watering+houseplants+guide&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:12+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Technology",
+        "query": "cable management illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=cable+management+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:19+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3,
+        "cards": [
+          {
+            "asset_id": "676915977",
+            "position": 1,
+            "title": "Business woman falls in office after tripping over computer cable and risks injury",
+            "detail_url": "https://stock.adobe.com/my/images/business-woman-falls-in-office-after-tripping-over-computer-cable-and-risks-injury/676915977",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/76/91/59/360_F_676915977_QtVsucJE0J4fTXMLMXmw1aN0pTCDaGPI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "部分相关",
+            "visual_observation": "办公桌电脑和电缆绊人，线材状态可辨；重心是事故情境，不能说明扣带的闭合。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "107683252",
+            "position": 2,
+            "title": "Server rack database. Telecommunication equipment.",
+            "detail_url": "https://stock.adobe.com/my/images/server-rack-database-telecommunication-equipment/107683252",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/07/68/32/360_F_107683252_Bl6HLFfyZXlEsoauitqRZybXb0n4iKoj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "误匹配",
+            "visual_observation": "黑色数据设备机架交错，状态灯整列排列，未显示卷线和整理手势。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "390431371",
+            "position": 3,
+            "title": "3d illustration of young funny office man, isolated",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-young-funny-office-man-isolated/390431371",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/90/43/13/360_F_390431371_cUEDK2wM5ALDnhV5hRImvkMFXCklVQrx.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "368790020",
+            "position": 4,
+            "title": "Cloud network with connection cables",
+            "detail_url": "https://stock.adobe.com/my/images/cloud-network-with-connection-cables/368790020",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/68/79/00/360_F_368790020_EBkdZrAt0nXx1QjAYjKMcTw2ktaeEnXI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "部分相关",
+            "visual_observation": "并列多组云端节点和交叉线材，占满画面，表达连接关系，无可辨线束。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "589314513",
+            "position": 5,
+            "title": "Fiber optic cable for internet LAN connection and data transfer in network. Concept of internet of things, cloud servers and advanced technology",
+            "detail_url": "https://stock.adobe.com/my/images/fiber-optic-cable-for-internet-lan-connection-and-data-transfer-in-network-concept-of-internet-of-things-cloud-servers-and-advanced-technology/589314513",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/89/31/45/360_F_589314513_Drjd1TnT3o4kKxasdoKwdmaJF4B04xjU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "部分相关",
+            "visual_observation": "高亮接头与密集彩色网络线缆，辨识端头靠发光色，无单线成束或留白。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "73920581",
+            "position": 6,
+            "title": "Cable",
+            "detail_url": "https://stock.adobe.com/my/images/cable/73920581",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/73/92/05/360_F_73920581_CrXgNTeUbXv33TqO1fpzMCw5S4HAbFvd.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "64834035",
+            "position": 7,
+            "title": "Energy",
+            "detail_url": "https://stock.adobe.com/my/images/energy/64834035",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/64/83/40/360_F_64834035_lTngCgsu7meAAK4htjdHWomVNn7b8mdj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "602403494",
+            "position": 8,
+            "title": "Power plug with wire. Electric mechanism element icon",
+            "detail_url": "https://stock.adobe.com/my/images/power-plug-with-wire-electric-mechanism-element-icon/602403494",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/02/40/34/360_F_602403494_Ved6mAS5XA8sml3EcuHuVMZHJ7cu2pAT.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "201894382",
+            "position": 9,
+            "title": "Concept image of cables and connections for data transfer in the digital world.3d rendering.",
+            "detail_url": "https://stock.adobe.com/my/images/concept-image-of-cables-and-connections-for-data-transfer-in-the-digital-world-3d-rendering/201894382",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/01/89/43/360_F_201894382_2hA4tKDySSmw3pGgN2N0g9AQWjRqChu4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "409832595",
+            "position": 10,
+            "title": "Bundles of abstract optical fiber lines. Bright light signals quickly transmit data for high speed internet connection. Technology and internet concept. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/bundles-of-abstract-optical-fiber-lines-bright-light-signals-quickly-transmit-data-for-high-speed-internet-connection-technology-and-internet-concept-3d-illustration/409832595",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/09/83/25/360_F_409832595_eEnON1JARAzHoFkfXJu9UhuSWrxhWn00.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable management illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:19+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3 results for cable management illustration in images",
+          "We found few exact matches for cable management illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Technology",
+        "query": "cable organizer strap",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=cable+organizer+strap&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:27+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "sewing button illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=sewing+button+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:34+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 65,
+        "cards": [
+          {
+            "asset_id": "555126709",
+            "position": 1,
+            "title": "Clothes button, icon. Detailed realistic plastic sewing button orange color isolated. Png",
+            "detail_url": "https://stock.adobe.com/my/images/clothes-button-icon-detailed-realistic-plastic-sewing-button-orange-color-isolated-png/555126709",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/55/12/67/360_F_555126709_Dly8Vc5UZe8tqrEYdh9YRP821BngSJSt.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "直接相关",
+            "visual_observation": "矩形画幅中心为单个黄色圆扣，孔中有十字缝线，辨识度高，缺门襟和定位。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "605101105",
+            "position": 2,
+            "title": "clasper button 3d set",
+            "detail_url": "https://stock.adobe.com/my/images/clasper-button-3d-set/605101105",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/05/10/11/360_F_605101105_Y7YGU1mBjaGQpjTqb0wO656MlDaHPyCv.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "直接相关",
+            "visual_observation": "四枚木纹浅深不同的扣沿横向等间距排列，适合扣件识别，未展示用途。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "838611032",
+            "position": 3,
+            "title": "Spool of thread and measuring tape with flowers for tailor’s atelier design. Hand drawn watercolor painting of in vintage style. Pink sewing tool of dressmaker illustration. Sewing supplies hobby.",
+            "detail_url": "https://stock.adobe.com/my/images/spool-of-thread-and-measuring-tape-with-flowers-for-tailorrs-atelier-design-hand-drawn-watercolor-painting-of-in-vintage-style-pink-sewing-tool-of-dressmaker-illustration-sewing-supplies-hobby/838611032",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/38/61/10/360_F_838611032_e3j6Uv9i0UIbpgrw1vJ2cgj0cBKSTuXC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "部分相关",
+            "visual_observation": "两组线轴、粉色软尺和花叶形成手作静物，柔和留白可排字，未显示补扣行为。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "81151282",
+            "position": 4,
+            "title": "Seamless pattern with illustrations of sewing tools",
+            "detail_url": "https://stock.adobe.com/my/images/seamless-pattern-with-illustrations-of-sewing-tools/81151282",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/15/12/360_F_81151282_LSscwuultjx8Zfq1CgJwDMEM7Ft3lCJw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "部分相关",
+            "visual_observation": "剪刀、扣子、线轴与软尺密铺全幅，适合缝纫纹样，不支持单步说明或真实接缝判断。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "587996398",
+            "position": 5,
+            "title": "Hand-drawn watercolor knitting elements corner border frame clipart. crafts and Hobbies border illustration, needles",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-knitting-elements-corner-border-frame-clipart-crafts-and-hobbies-border-illustration-needles/587996398",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/87/99/63/360_F_587996398_TmvHbditK5HDOeZZpDpGhhVKHtbeAIKh.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "291993433",
+            "position": 6,
+            "title": "watercolour sewing and embroidery set",
+            "detail_url": "https://stock.adobe.com/my/images/watercolour-sewing-and-embroidery-set/291993433",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/91/99/34/360_F_291993433_VinwHL6F8hGFtSP2GB79K3HinhEzxP1J.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "60577892",
+            "position": 7,
+            "title": "sewing equipment",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-equipment/60577892",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/60/57/78/360_F_60577892_kWK6JuI0RbPHtg7OMGh2ZPjV1IKXoVoO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "415884405",
+            "position": 8,
+            "title": "Sewing, seamstress, needlework, knitting, crocheting, embroidery, sewing machine set on a white background.",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-seamstress-needlework-knitting-crocheting-embroidery-sewing-machine-set-on-a-white-background/415884405",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/15/88/44/360_F_415884405_NnFz6Y6YBaZh4clbNFxFIljCf0wO4yyH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "587722377",
+            "position": 9,
+            "title": "Sewing Tools watercolor png",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-tools-watercolor-png/587722377",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/87/72/23/360_F_587722377_5FdPukEZgGIlcLt20yRRe6mwYZicrbuf.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "330786118",
+            "position": 10,
+            "title": "Watercolor sewing seamless border, frame on white background. Vintage sewing frame.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-sewing-seamless-border-frame-on-white-background-vintage-sewing-frame/330786118",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/30/78/61/360_F_330786118_ks7ySxUHvJ24F2gMwy5YbpvGyifhKJVu.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:34+08:00",
+            "displayed_results": 65,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "65 results for sewing button illustration in images",
+          "We found few exact matches for sewing button illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "sewing button repair",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=sewing+button+repair&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T04:59:43+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 9,
+        "cards": [
+          {
+            "asset_id": "60577892",
+            "position": 1,
+            "title": "sewing equipment",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-equipment/60577892",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/60/57/78/360_F_60577892_kWK6JuI0RbPHtg7OMGh2ZPjV1IKXoVoO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "黑白线描复古剪刀、针线、包装瓶与四角边框，工具类别清楚，属于静态合集。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "587996398",
+            "position": 2,
+            "title": "Hand-drawn watercolor knitting elements corner border frame clipart. crafts and Hobbies border illustration, needles",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-knitting-elements-corner-border-frame-clipart-crafts-and-hobbies-border-illustration-needles/587996398",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/87/99/63/360_F_587996398_TmvHbditK5HDOeZZpDpGhhVKHtbeAIKh.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "右下堆叠针线和毛线球的水彩边角，大面积空白适合标题，步骤联系缺失。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "589113922",
+            "position": 3,
+            "title": "One single yellow orange button isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/one-single-yellow-orange-button-isolated-on-white-background/589113922",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/89/11/39/360_F_589113922_EeFEOqsl1VRN3bxkUczv8Egz8cyclLeU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "近看黄棕色双孔扣的正面和釉状反光，属于单件配料图，不能交代通过衣片扣眼定位。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "561377131",
+            "position": 4,
+            "title": "Sewing needle, rope and button on transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-needle-rope-and-button-on-transparent-background/561377131",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/61/37/71/360_F_561377131_p6esyKPs4ipthuQTBtdjFDJ2kBJAS0e1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "灰色四孔扣、竖直长针和红线形成中心图案，针的方向显眼；没有衣片，透明通道未经核实。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "219876686",
+            "position": 5,
+            "title": "watercolor set of sewing tools",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-set-of-sewing-tools/219876686",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/19/87/66/360_F_219876686_r4Cw3ftauMldMUcDK3yXj2HbLdCtJJf0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "193330335",
+            "position": 6,
+            "title": "Watercolor sewing set for design. Watercolor hand-drawn illustration on white isolated background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-sewing-set-for-design-watercolor-hand-drawn-illustration-on-white-isolated-background/193330335",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/93/33/03/360_F_193330335_PjfWNP95qpro6CnYeZQ05Vf8BJM7JKuY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "83344667",
+            "position": 7,
+            "title": "sewing and knitting on white background",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-and-knitting-on-white-background/83344667",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/83/34/46/360_F_83344667_b0rOM2U42bjJBp4XJvtaPlic5uLR9Oqa.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "350208739",
+            "position": 8,
+            "title": "Sewing Kit Watercolor Set",
+            "detail_url": "https://stock.adobe.com/my/images/sewing-kit-watercolor-set/350208739",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/50/20/87/360_F_350208739_88yTeWVQCc0DqeiRJXYi6RL4ZDkekA0i.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "702119030",
+            "position": 9,
+            "title": "Hand-drawn watercolor knitting elements in the basket illustration set. Yarn balls clipart, crafts and Hobbies  clip arts, graphic needles",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-knitting-elements-in-the-basket-illustration-set-yarn-balls-clipart-crafts-and-hobbies-clip-arts-graphic-needles/702119030",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/02/11/90/360_F_702119030_PB1THfAB5p7JNgLOjw4lYN8t10PPYg8X.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sewing button repair",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T04:59:43+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "9 results for sewing button repair in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "forest trail junction",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=forest+trail+junction&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T05:00:12+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "watering plants",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=watering+plants&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T05:00:18+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2205,
+        "cards": [
+          {
+            "asset_id": "580953057",
+            "position": 1,
+            "title": "Watercolor lavender flower illustration. Farmhouse vintage style. Rusty iron pitcher, watering can, wheel. Provence hand painted set for print, sticker, scrapbooking, rustic wedding design",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-lavender-flower-illustration-farmhouse-vintage-style-rusty-iron-pitcher-watering-can-wheel-provence-hand-painted-set-for-print-sticker-scrapbooking-rustic-wedding-design/580953057",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/80/95/30/360_F_580953057_wqVHdtMoQxaZA4NazYNgERuRLhio069r.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "误匹配",
+            "visual_observation": "几枝小型薰衣草沿左下弧布置并留白；实际预览中看不到浇水动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "948359807",
+            "position": 2,
+            "title": "Watercolor pink lotuses on a white background. Water lilies are hand painted. A composition with a lotus. A template for the design of postcards. A bundle for the clipart of spa salons and zen design",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-pink-lotuses-on-a-white-background-water-lilies-are-hand-painted-a-composition-with-a-lotus-a-template-for-the-design-of-postcards-a-bundle-for-the-clipart-of-spa-salons-and-zen-design/948359807",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/48/35/98/360_F_948359807_bGO6jcNyrkOgpbMZUsyBHvemgHGmuyHv.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "误匹配",
+            "visual_observation": "荷花与荷叶围合半圆，适合花卉装饰，没有盆栽或土面检查。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "583857865",
+            "position": 3,
+            "title": "Woman watering plants that symbolize happy thoughts",
+            "detail_url": "https://stock.adobe.com/my/images/woman-watering-plants-that-symbolize-happy-thoughts/583857865",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/83/85/78/360_F_583857865_oHv6Gk12CK9xRHRLa4dYJEJTLMgyo1Cw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "误匹配",
+            "visual_observation": "人物拿水壶在头顶浇象征性的花朵，适合心理话题，无真实根区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "674452780",
+            "position": 4,
+            "title": "Plants growing from the soil in the forest with a blurred background.",
+            "detail_url": "https://stock.adobe.com/my/images/plants-growing-from-the-soil-in-the-forest-with-a-blurred-background/674452780",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/74/45/27/360_F_674452780_YLkanM7RPq6sgFDCBBSoyhIg9ctquVOF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "部分相关",
+            "visual_observation": "幼苗从近景深色土中长出，右侧阳光清晰，识别土壤材质有用，缺盆栽养护动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "502950749",
+            "position": 5,
+            "title": "Leaf Watercolor illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/leaf-watercolor-illustration/502950749",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/02/95/07/360_F_502950749_8pr9UtRc1S6YA8SZkD8pnpKaI50kDA3A.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "361557396",
+            "position": 6,
+            "title": "Water transport system in plants",
+            "detail_url": "https://stock.adobe.com/my/images/water-transport-system-in-plants/361557396",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/61/55/73/360_F_361557396_bNKu6jhGj11HEdkx0SZtrYTqWXEKee96.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "51988977",
+            "position": 7,
+            "title": "Isoalted watering can",
+            "detail_url": "https://stock.adobe.com/my/images/isoalted-watering-can/51988977",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/51/98/89/360_F_51988977_U46ptQwF2bGExa9L5Ji0Sa1B1kiJANMU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "627995415",
+            "position": 8,
+            "title": "Watercolor illustration of cattail isolated on transparent background made by hand",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-illustration-of-cattail-isolated-on-transparent-background-made-by-hand/627995415",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/27/99/54/360_F_627995415_YvxDKA3nPoOA621WLHmQfaNpU2oOvrKT.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "42265871",
+            "position": 9,
+            "title": "3d Green metal watering can pouring",
+            "detail_url": "https://stock.adobe.com/my/images/3d-green-metal-watering-can-pouring/42265871",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/42/26/58/360_F_42265871_u1dPiG1CO02DN1RasFQrotKHj3PLRJoC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "649441458",
+            "position": 10,
+            "title": "Bouquet with pink Lotus flower, Buds. Delicate blooming Water Lily, Indian Lotus, Sacred Lotus. Watercolor illustration. Hand drawn composition for poster, cards, greeting, invitation",
+            "detail_url": "https://stock.adobe.com/my/images/bouquet-with-pink-lotus-flower-buds-delicate-blooming-water-lily-indian-lotus-sacred-lotus-watercolor-illustration-hand-drawn-composition-for-poster-cards-greeting-invitation/649441458",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/49/44/14/360_F_649441458_4rh077Ba6FKHnjvrzQ6AnQxWm8VjFvra.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "watering plants",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:18+08:00",
+            "displayed_results": 2205,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2,205 results for watering plants in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Technology",
+        "query": "cable coil",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=cable+coil&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-04T05:00:25+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 43,
+        "cards": [
+          {
+            "asset_id": "811986615",
+            "position": 1,
+            "title": "Wire electric cable on wooden coil or spool in warehouse.",
+            "detail_url": "https://stock.adobe.com/my/images/wire-electric-cable-on-wooden-coil-or-spool-in-warehouse/811986615",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/11/98/66/360_F_811986615_RkEPVB7dl5ikAE40kUqwYynNUKzuKaTs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "部分相关",
+            "visual_observation": "仓库工业木线轴多组缠绕，大量线材需要储运；不适合单根手束线。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "231706716",
+            "position": 2,
+            "title": "3d rendering of a single curved spiral cable lying on a white background.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-a-single-curved-spiral-cable-lying-on-a-white-background/231706716",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/31/70/67/360_F_231706716_Ph8AgSKgWXvBtSGrFe0fYxN03kb348OK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "部分相关",
+            "visual_observation": "单根黑色螺旋电缆形成横向几段环弧，线的连续性易读，未聚束或出现扣带。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "559635382",
+            "position": 3,
+            "title": "Twisted wavy cooper wires isolated on white background. Industrial design elements. 3D rendered image.",
+            "detail_url": "https://stock.adobe.com/my/images/twisted-wavy-cooper-wires-isolated-on-white-background-industrial-design-elements-3d-rendered-image/559635382",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/59/63/53/360_F_559635382_G2dHXSyLbhZK920pLZWTpPmWadrJ3Dat.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "409753508",
+            "position": 4,
+            "title": "Gun metallic steel wire rope. 3D illustration. 3D high quality rendering. 3D CG.",
+            "detail_url": "https://stock.adobe.com/my/images/gun-metallic-steel-wire-rope-3d-illustration-3d-high-quality-rendering-3d-cg/409753508",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/09/75/35/360_F_409753508_oiO2zG9asnJhySIenp42PaMnHSNq68Hk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "368445492",
+            "position": 5,
+            "title": "Empty wooden coil for cable. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/empty-wooden-coil-for-cable-3d-illustration/368445492",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/68/44/54/360_F_368445492_xd4fwTFojWRHqAIE6ktQ6um1zGlaivgW.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "误匹配",
+            "visual_observation": "三个空木线轴视图，呈现设备造型，无线也无收纳操作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "386342745",
+            "position": 6,
+            "title": "Large spools of cable isolated on white background. 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/large-spools-of-cable-isolated-on-white-background-3d-illustration/386342745",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/86/34/27/360_F_386342745_QuhMp3NJ34asuiRPjVdAfQEPOji0trEA.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "部分相关",
+            "visual_observation": "浅色木轴上密卷厚黑线，有单线端头，重点是工业储运。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "123889839",
+            "position": 7,
+            "title": "electric spark",
+            "detail_url": "https://stock.adobe.com/my/images/electric-spark/123889839",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/23/88/98/360_F_123889839_UcV4jQN8rYVp7esPtpqsPDs78SXtkL55.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "69946226",
+            "position": 8,
+            "title": "Spools with color electric power cables",
+            "detail_url": "https://stock.adobe.com/my/images/spools-with-color-electric-power-cables/69946226",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/69/94/62/360_F_69946226_ml2I6evxODpK8vsY70rJMQNj3SGwvukY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "83789908",
+            "position": 9,
+            "title": "coil electric wire",
+            "detail_url": "https://stock.adobe.com/my/images/coil-electric-wire/83789908",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/83/78/99/360_F_83789908_VfvapHqCwu37vGYjzNxv1UQr48y5Uotq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "126218788",
+            "position": 10,
+            "title": "Claw Arcade Game",
+            "detail_url": "https://stock.adobe.com/my/images/claw-arcade-game/126218788",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/26/21/87/360_F_126218788_uNeo60HSIRNAD3hGVctwkeVPzfEqx1th.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "cable coil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-04T05:00:25+08:00",
+            "displayed_results": 43,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "43 results for cable coil in images",
+          "We found few exact matches for cable coil. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "hiking trail illustration",
+          "asset_ids": [
+            "502143942",
+            "119634796",
+            "708925157",
+            "603463353"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "trail map wayfinding illustration",
+          "asset_ids": [
+            "213271780",
+            "565794384"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "houseplant illustration",
+          "asset_ids": [
+            "141764841",
+            "681758155",
+            "667095824",
+            "765705966"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "watering houseplants guide",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "cable management illustration",
+          "asset_ids": [
+            "676915977",
+            "107683252",
+            "368790020",
+            "589314513"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "cable organizer strap",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "sewing button illustration",
+          "asset_ids": [
+            "555126709",
+            "605101105",
+            "838611032",
+            "81151282"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "sewing button repair",
+          "asset_ids": [
+            "60577892",
+            "587996398",
+            "589113922",
+            "561377131"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "forest trail junction",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "watering plants",
+          "asset_ids": [
+            "580953057",
+            "948359807",
+            "583857865",
+            "674452780"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "cable coil",
+          "asset_ids": [
+            "811986615",
+            "231706716",
+            "368445492",
+            "386342745"
+          ],
+          "positions": [
+            1,
+            2,
+            5,
+            6
+          ]
+        }
+      ],
+      "additional_sampling": []
+    },
+    "statistics": {
+      "raw_cards": 79,
+      "unique_assets": 77,
+      "preview_attempted": 30,
+      "preview_completed": 30,
+      "preview_failed_or_unclear": 0,
+      "preview_not_attempted": 47,
+      "visual_coverage_percent": 39.0,
+      "per_category": {
+        "Nature": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 6,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 14,
+          "coverage_percent": 30.0
+        },
+        "Plants and Flowers": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 12,
+          "coverage_percent": 40.0
+        },
+        "Technology": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 12,
+          "coverage_percent": 40.0
+        },
+        "Fashion illustrations": {
+          "raw_cards": 19,
+          "unique_assets": 17,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 9,
+          "coverage_percent": 47.1
+        }
+      },
+      "repeated_ids": {
+        "587996398": 2,
+        "60577892": 2
+      }
+    },
+    "history": {
+      "verified_main": "df4cd20b9f5d20c272a5053b34d7ace8a3175f8c",
+      "incoming_files": 40,
+      "incoming_assets": 368,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 80,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录页面低频顺序读取。室内植物浇水指南、线材收纳带、林间岔路三个查询没有可提取卡，细分供给未知。平台对部分有数字的查询提示混排相关结果，保留页面原文及数字；不能把有位置的每张卡认定为精确相关。仅从样本判断实际构图。JPG 不能核实真实透明、四边接缝或原图材质。已实看 4 项外部资料，独立于 Adobe 样本；林务局的一份 PDF 预览下载超时，以已检索指南内容作需求说明，未计为已实看。可见结果数、排名、征集与机构指南均未用于估算销量。",
+    "external_visual_evidence": [
+      {
+        "reference_id": "N-EXT-01",
+        "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+        "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+      },
+      {
+        "reference_id": "T-EXT-01",
+        "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+        "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+      },
+      {
+        "reference_id": "F-EXT-01",
+        "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+        "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+      },
+      {
+        "reference_id": "F-EXT-02",
+        "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+        "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+      }
+    ],
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Trail Marker Aligned With One Branch of a Meadow Fork",
+        "target_buyer": "公园游客服务与户外路线编辑",
+        "design_reuse_cases": [
+          "行前指南横幅",
+          "步道导引说明卡"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "用略俯视视角同时展示真实分叉、两条连续步道和贴近目标支路的单向木牌，左方留出导引说明",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 502143942 是人物中心的两难分叉，N-EXT-01 是多行文字牌特写；旧 Continuous Step Free Path from Drop Off to a Venue Plaza 是铺装通行线，本案为右偏的真实岔路加单箭头对应接续土路",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "公园游客服务与户外路线编辑可在行前指南横幅、步道导引说明卡使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "用略俯视视角同时展示真实分叉、两条连续步道和贴近目标支路的单向木牌，左方留出导引说明",
+          "decision": "Adobe 502143942 是人物中心的两难分叉，N-EXT-01 是多行文字牌特写；旧 Continuous Step Free Path from Drop Off to a Venue Plaza 是铺装通行线，本案为右偏的真实岔路加单箭头对应接续土路"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/conceptual-painting-with-a-doubtful-person-at-a-crossroad-choosing-the-correct-path-between-left-and-right-the-road-to-success-way-choice-concept-difficult-decision-life-dilemma/502143942",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Return Waypoint Seen From the Opposite Direction",
+        "target_buyer": "户外安全教育与公园编辑",
+        "design_reuse_cases": [
+          "返程提醒",
+          "徒步活动准备页"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "在回程视角突出标记牌背面和一段对向土路",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补实际双向标记约定与有效通行任务；和 C01 都以单块标记牌判断路线",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "户外安全教育与公园编辑可在返程提醒、徒步活动准备页使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "在回程视角突出标记牌背面和一段对向土路",
+          "decision": "需补实际双向标记约定与有效通行任务；和 C01 都以单块标记牌判断路线"
+        }
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Boardwalk Approach Beyond a Wet Meadow",
+        "target_buyer": "保护区传播与户外教育编辑",
+        "design_reuse_cases": [
+          "木栈道启用公告",
+          "湿地参观说明"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "用短接合段同时组织旱路边缘、水草与木板上行方向",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核对真实板路接合标准与买家使用；与旧无障碍路径和场地导引在构图上相邻",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "保护区传播与户外教育编辑可在木栈道启用公告、湿地参观说明使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "用短接合段同时组织旱路边缘、水草与木板上行方向",
+          "decision": "需核对真实板路接合标准与买家使用；与旧无障碍路径和场地导引在构图上相邻"
+        }
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Short Spur to a Scenic Bench",
+        "target_buyer": "景点营销与民宿旅行内容编辑",
+        "design_reuse_cases": [
+          "景观设施图文",
+          "徒步休息点说明"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "把一条短支路和终端座位如实放在低坡上，预留距离文案",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "座位距离与通达性需实例；短支路也可能和 C01 的路口主体重叠",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "景点营销与民宿旅行内容编辑可在景观设施图文、徒步休息点说明使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "把一条短支路和终端座位如实放在低坡上，预留距离文案",
+          "decision": "座位距离与通达性需实例；短支路也可能和 C01 的路口主体重叠"
+        }
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Map Fold Showing a Side Loop",
+        "target_buyer": "步道地图编辑与户外书籍设计师",
+        "design_reuse_cases": [
+          "支线说明",
+          "徒步指南页眉"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "用实体折页和相邻淡色环线表达主路与短环路",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查可证实的实体地图版式；避免和旧 River Valley Contour Lines with Open Legend Area 的地图留图例重复",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "步道地图编辑与户外书籍设计师可在支线说明、徒步指南页眉使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "用实体折页和相邻淡色环线表达主路与短环路",
+          "decision": "需查可证实的实体地图版式；避免和旧 River Valley Contour Lines with Open Legend Area 的地图留图例重复"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json"
+        ]
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Two Roads With a Person Between Them",
+        "target_buyer": "培训编辑和旅游博客作者",
+        "design_reuse_cases": [
+          "封面插图",
+          "活动宣传页"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "调整中央人物颜色和两侧路宽",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 502143942 有中央人面对分叉的表达，轻调会继续读作人生选择",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "培训编辑和旅游博客作者可在封面插图、活动宣传页使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "调整中央人物颜色和两侧路宽",
+          "decision": "Adobe 502143942 有中央人面对分叉的表达，轻调会继续读作人生选择"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/conceptual-painting-with-a-doubtful-person-at-a-crossroad-choosing-the-correct-path-between-left-and-right-the-road-to-success-way-choice-concept-difficult-decision-life-dilemma/502143942"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Mountain Pin and Dotted Route",
+        "target_buyer": "旅行 App 设计及旅程编辑",
+        "design_reuse_cases": [
+          "路线说明",
+          "行程标题"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "将山峰轮廓和定位针另行着色",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 213271780 已用山尖、定位针和虚线路线，配色变化不足",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "旅行 App 设计及旅程编辑可在路线说明、行程标题使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "将山峰轮廓和定位针另行着色",
+          "decision": "Adobe 213271780 已用山尖、定位针和虚线路线，配色变化不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/route-to-a-mountain-peak-dotted-line-and-pointer/213271780"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "theme": "Printable Transparent Trail Direction Arrow",
+        "target_buyer": "登山地图与导视制作人员",
+        "design_reuse_cases": [
+          "地图覆层",
+          "导视素材库"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "把箭头独立为单一可叠加素材",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "核心指定真透明，当前不透明栅格无法作为覆层",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "登山地图与导视制作人员可在地图覆层、导视素材库使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "把箭头独立为单一可叠加素材",
+          "decision": "核心指定真透明，当前不透明栅格无法作为覆层"
+        }
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Fingertip Checking Soil Beside a Houseplant Stem",
+        "target_buyer": "园艺店养护编辑与社区课程设计师",
+        "design_reuse_cases": [
+          "买后养护卡",
+          "室内植物浇水章节"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "近看指尖探入靠盆沿的土面，叶片抬出操作区，右侧留出根据盆土决定是否浇水的文案区",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 681758155 为正面盆栽静物；旧 Window Sill with Houseplants and Rainy Light Blur 为氛围静物，旧 Spreading Mint in a Dedicated Pot 为栽植隔离，本案突出浇水前的湿度检查",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "园艺店养护编辑与社区课程设计师可在买后养护卡、室内植物浇水章节使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "近看指尖探入靠盆沿的土面，叶片抬出操作区，右侧留出根据盆土决定是否浇水的文案区",
+          "decision": "Adobe 681758155 为正面盆栽静物；旧 Window Sill with Houseplants and Rainy Light Blur 为氛围静物，旧 Spreading Mint in a Dedicated Pot 为栽植隔离，本案突出浇水前的湿度检查"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/side-view-of-potted-houseplant-areca-palm/681758155",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Watering Can Held Back Above a Saucer",
+        "target_buyer": "园艺课与植物订阅内容编辑",
+        "design_reuse_cases": [
+          "浇水决策卡",
+          "养护网页插画"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "使未倾倒水壶退到土面后方，小托盘显露出水空间",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可能只读出等待浇水；需核对可视的判断依据，与 C09 相近",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "园艺课与植物订阅内容编辑可在浇水决策卡、养护网页插画使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "使未倾倒水壶退到土面后方，小托盘显露出水空间",
+          "decision": "可能只读出等待浇水；需核对可视的判断依据，与 C09 相近"
+        }
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Two Pots on a Drying Comparison Shelf",
+        "target_buyer": "花园中心和花盆产品教育编辑",
+        "design_reuse_cases": [
+          "浇水讲义",
+          "栽培介质入门"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "在一层搁架对照两盆干湿及朝光方向",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "表面色差不能独自判断根区含水，需补真实对照和代表性预览",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "花园中心和花盆产品教育编辑可在浇水讲义、栽培介质入门使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "在一层搁架对照两盆干湿及朝光方向",
+          "decision": "表面色差不能独自判断根区含水，需补真实对照和代表性预览"
+        }
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Drain Holes Above a Removable Saucer",
+        "target_buyer": "花盆包装与家居园艺作者",
+        "design_reuse_cases": [
+          "配件说明",
+          "养护 FAQ"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "从低角度拉离托盘，呈现盆底与浅托盘对位",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核实适用花盆结构，避免误读为底盘通用拆卸操作",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "花盆包装与家居园艺作者可在配件说明、养护 FAQ使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "从低角度拉离托盘，呈现盆底与浅托盘对位",
+          "decision": "需核实适用花盆结构，避免误读为底盘通用拆卸操作"
+        }
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Lifted Nursery Pot Above a Cachepot",
+        "target_buyer": "室内植物零售与租摆服务",
+        "design_reuse_cases": [
+          "运输后拆盆说明",
+          "办公室养护卡"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "展示内盆的手指支撑边和外盆深度",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需实例验证内盆提起是浇水还是移栽，后续查厂商说明",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "室内植物零售与租摆服务可在运输后拆盆说明、办公室养护卡使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "展示内盆的手指支撑边和外盆深度",
+          "decision": "需实例验证内盆提起是浇水还是移栽，后续查厂商说明"
+        }
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Rainy Window With Four Potted Plants",
+        "target_buyer": "咖啡馆视觉和平面编辑",
+        "design_reuse_cases": [
+          "活动横幅",
+          "植物清单开场页"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "更换盆形并改变窗外雾量",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Window Sill with Houseplants and Rainy Light Blur 已覆盖同场景和纸面用途",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "咖啡馆视觉和平面编辑可在活动横幅、植物清单开场页使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "更换盆形并改变窗外雾量",
+          "decision": "历史 Window Sill with Houseplants and Rainy Light Blur 已覆盖同场景和纸面用途"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Assorted Watercolor Potted Leaves",
+        "target_buyer": "植物店平面与笔记模板作者",
+        "design_reuse_cases": [
+          "概览封面",
+          "社交图引导"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "用新颜色重复几盆植物并排",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 667095824 展示盆栽组合，改配色和行距不足",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "植物店平面与笔记模板作者可在概览封面、社交图引导使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "用新颜色重复几盆植物并排",
+          "decision": "Adobe 667095824 展示盆栽组合，改配色和行距不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/collection-with-home-plants-houseplants-tropical-and-exotic-plants-in-pots-potted-flowers-hand-painted-isolated-clipart-illustration/667095824"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "theme": "Plant Care Icons on a Transparent Sheet",
+        "target_buyer": "植物应用运营与社交模板团队",
+        "design_reuse_cases": [
+          "叠加提示",
+          "操作调用图标"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "拆分水滴和日照标志为可复用组件",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "交付任务依赖真透明或可编辑路径，当前流程不可满足",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "植物应用运营与社交模板团队可在叠加提示、操作调用图标使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "拆分水滴和日照标志为可复用组件",
+          "decision": "交付任务依赖真透明或可编辑路径，当前流程不可满足"
+        }
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Reusable Fabric Strap Closing Around a Cable Coil",
+        "target_buyer": "设备整理内容与影音操作编辑",
+        "design_reuse_cases": [
+          "培训步骤卡",
+          "线材收纳说明页"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "让一只手按下反折的带尾，未贴段显露钩面，已贴段横跨成束线圈，右侧留使用文案",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 231706716 是横向螺旋线，T-EXT-01 是已绑好的成品；旧 Earbud Settling onto Two Charging Contacts 为对针充电，Copper Wire Mesh Ribbon in an Untied Mechanical S Curve 为裸网材料，本案以纺织扣带闭合实现收纳操作",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "设备整理内容与影音操作编辑可在培训步骤卡、线材收纳说明页使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "让一只手按下反折的带尾，未贴段显露钩面，已贴段横跨成束线圈，右侧留使用文案",
+          "decision": "Adobe 231706716 是横向螺旋线，T-EXT-01 是已绑好的成品；旧 Earbud Settling onto Two Charging Contacts 为对针充电，Copper Wire Mesh Ribbon in an Untied Mechanical S Curve 为裸网材料，本案以纺织扣带闭合实现收纳操作"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-rendering-of-a-single-curved-spiral-cable-lying-on-a-white-background/231706716",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_stylegrammar_r02.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Loose Connector Parked Inside a Coil",
+        "target_buyer": "器材租赁店与办公支持编辑",
+        "design_reuse_cases": [
+          "入包检查卡",
+          "器材归还说明"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "通过同一线的端头退入中心空隙降低伸出",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需证明具体线材能这样收纳，仍和 C17 共享整体线圈剪影",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "器材租赁店与办公支持编辑可在入包检查卡、器材归还说明使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "通过同一线的端头退入中心空隙降低伸出",
+          "decision": "需证明具体线材能这样收纳，仍和 C17 共享整体线圈剪影"
+        }
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Under-Desk Cable Tray from One Open End",
+        "target_buyer": "办公安装手册与家具营销",
+        "design_reuse_cases": [
+          "桌下安装须知",
+          "工作位收纳封面"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "从走线槽一端看见束线如何跨入托盘",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "不同产品入口差异大，需补可通用的实际关键信息",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "办公安装手册与家具营销可在桌下安装须知、工作位收纳封面使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "从走线槽一端看见束线如何跨入托盘",
+          "decision": "不同产品入口差异大，需补可通用的实际关键信息"
+        }
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Desk Cable Loop Loosened at a Clip",
+        "target_buyer": "家具配件编辑与居家办公作者",
+        "design_reuse_cases": [
+          "桌夹安装页",
+          "桌面维护卡"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "在夹件两侧保留长度松弛量，图只显示拆夹瞬间",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需证明操作步骤适用于真实扣件，和 C17 容易被读成同一种整理",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "家具配件编辑与居家办公作者可在桌夹安装页、桌面维护卡使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "在夹件两侧保留长度松弛量，图只显示拆夹瞬间",
+          "decision": "需证明操作步骤适用于真实扣件，和 C17 容易被读成同一种整理"
+        }
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Edge Slot Holding a Cable Connector in Reach",
+        "target_buyer": "器材店与居家工作设计师",
+        "design_reuse_cases": [
+          "桌边收纳商品指南",
+          "工位整理清单"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "将夹槽与一个留在桌边高度的接头有序对比",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "通用规格和留位需求须更多实例，需查类似插图",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "器材店与居家工作设计师可在桌边收纳商品指南、工位整理清单使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "将夹槽与一个留在桌边高度的接头有序对比",
+          "decision": "通用规格和留位需求须更多实例，需查类似插图"
+        }
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Colorful Data Wires Radiating on Black",
+        "target_buyer": "技术演示编辑和电商广告设计",
+        "design_reuse_cases": [
+          "演示章节页",
+          "网络设备广告"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "换光纤发光颜色并移中心点",
+        "topic_score": 68,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 409832595 标题指抽象发光光纤，换发光颜色不说明整理步骤",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "技术演示编辑和电商广告设计可在演示章节页、网络设备广告使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "换光纤发光颜色并移中心点",
+          "decision": "Adobe 409832595 标题指抽象发光光纤，换发光颜色不说明整理步骤"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/bundles-of-abstract-optical-fiber-lines-bright-light-signals-quickly-transmit-data-for-high-speed-internet-connection-technology-and-internet-concept-3d-illustration/409832595"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Wireless Ear Bud Reaching Charging Contacts",
+        "target_buyer": "配件营销和快速安装编辑",
+        "design_reuse_cases": [
+          "说明套页",
+          "电商辅助图"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "将旧接触式充电设备换为浅色",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Earbud Settling onto Two Charging Contacts 已覆盖同一机制和用途",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "配件营销和快速安装编辑可在说明套页、电商辅助图使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "将旧接触式充电设备换为浅色",
+          "decision": "历史 Earbud Settling onto Two Charging Contacts 已覆盖同一机制和用途"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "theme": "Cable Components as Transparent Cutouts",
+        "target_buyer": "配件商和演示素材编辑",
+        "design_reuse_cases": [
+          "产品图层",
+          "设备标注层"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "拆分接头及扎带以便无限覆层",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "真透明和可拆组件是用途前提",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "配件商和演示素材编辑可在产品图层、设备标注层使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "拆分接头及扎带以便无限覆层",
+          "decision": "真透明和可拆组件是用途前提"
+        }
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Tailor Chalk Finding a Button Position Through a Placket",
+        "target_buyer": "服装修护内容与缝纫课程设计师",
+        "design_reuse_cases": [
+          "补扣前定位步骤卡",
+          "售后养护插页"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "将双门襟错层斜俯视，前片孔里只见接触背片的粉笔尖，下方布托稳，右边可排步骤",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 Backing Patch Under a Torn Denim Knee 聚焦补洞，iFixit 第2步用满幅格纹照片分两张分别展示落笔和标记，Adobe 561377131 是针线穿扣剪影，本案侧俯视展示两片重叠中的单次粉笔定位，右侧留白",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "服装修护内容与缝纫课程设计师可在补扣前定位步骤卡、售后养护插页使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "将双门襟错层斜俯视，前片孔里只见接触背片的粉笔尖，下方布托稳，右边可排步骤",
+          "decision": "旧 Backing Patch Under a Torn Denim Knee 聚焦补洞，iFixit 第2步用满幅格纹照片分两张分别展示落笔和标记，Adobe 561377131 是针线穿扣剪影，本案侧俯视展示两片重叠中的单次粉笔定位，右侧留白"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/sewing-needle-rope-and-button-on-transparent-background/561377131",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Thread Spacer on a Flat Coat Button",
+        "target_buyer": "修护服务营销和裁缝教案组",
+        "design_reuse_cases": [
+          "厚衣补扣课件",
+          "修补目录小插图"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "焦点上移到扣与厚布之间的小垫隙",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补所用材料和扣型举例；出图容易把缝线结理解为填补破损",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "修护服务营销和裁缝教案组可在厚衣补扣课件、修补目录小插图使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "焦点上移到扣与厚布之间的小垫隙",
+          "decision": "需补所用材料和扣型举例；出图容易把缝线结理解为填补破损"
+        }
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Backside Loop of a Shank Button",
+        "target_buyer": "服装制作讲师与针线用品店",
+        "design_reuse_cases": [
+          "扣型辨识卡",
+          "缝纫工具讲义"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "以侧视显示扣身、背环和一次穿线",
+        "topic_score": 84,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 17,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核对比例及切角是否保留纯图可理解的背环，优先完善素材",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "服装制作讲师与针线用品店可在扣型辨识卡、缝纫工具讲义使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "以侧视显示扣身、背环和一次穿线",
+          "decision": "需核对比例及切角是否保留纯图可理解的背环，优先完善素材"
+        }
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Replacement Button Tested at a Buttonhole",
+        "target_buyer": "二手服装整理和手作课程编辑",
+        "design_reuse_cases": [
+          "扣型选择步骤",
+          "服装翻新文章"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "用未固定扣子的局部试穿位置简化尺码判断",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可能被当作普通扣扣子，与 C25 都以扣眼为首要画面，需验证更独立任务",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "二手服装整理和手作课程编辑可在扣型选择步骤、服装翻新文章使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "用未固定扣子的局部试穿位置简化尺码判断",
+          "decision": "可能被当作普通扣扣子，与 C25 都以扣眼为首要画面，需验证更独立任务"
+        }
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Spare Button Sewn to the Inside Hem",
+        "target_buyer": "服装消费教育与修护社群",
+        "design_reuse_cases": [
+          "寻找备用扣说明",
+          "照护文章页眉"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "翻起侧边一角露出备用扣固定处和织边",
+        "topic_score": 84,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "备用扣位置因厂商而异，仍需真实例子支持",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "服装消费教育与修护社群可在寻找备用扣说明、照护文章页眉使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "翻起侧边一角露出备用扣固定处和织边",
+          "decision": "备用扣位置因厂商而异，仍需真实例子支持"
+        }
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Colorful Button Grid on a Plain Field",
+        "target_buyer": "手工用品商家与图案设计师",
+        "design_reuse_cases": [
+          "耗材菜单",
+          "课程附录"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "交错排列同形扣的几种新颜色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 555126709 和 605101105 是扣件本体示意近邻，改色与排布不足",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "手工用品商家与图案设计师可在耗材菜单、课程附录使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "交错排列同形扣的几种新颜色",
+          "decision": "Adobe 555126709 和 605101105 是扣件本体示意近邻，改色与排布不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/clothes-button-icon-detailed-realistic-plastic-sewing-button-orange-color-isolated-png/555126709"
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Sewing Tools Flat Lay With Thread Spools",
+        "target_buyer": "针线零售广告与手作编辑",
+        "design_reuse_cases": [
+          "课程封面",
+          "商店横幅"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "微改线轴数量及背景材质",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 838611032 与历史 Naturally Dyed Silk Thread Spools in an Open Asymmetric Cluster 都已有常见工具或线轴中心",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "针线零售广告与手作编辑可在课程封面、商店横幅使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "微改线轴数量及背景材质",
+          "decision": "Adobe 838611032 与历史 Naturally Dyed Silk Thread Spools in an Open Asymmetric Cluster 都已有常见工具或线轴中心"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/spool-of-thread-and-measuring-tape-with-flowers-for-tailorrs-atelier-design-hand-drawn-watercolor-painting-of-in-vintage-style-pink-sewing-tool-of-dressmaker-illustration-sewing-supplies-hobby/838611032",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_stylegrammar_r02.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "theme": "Transparent Buttonhole and Needle Overlays",
+        "target_buyer": "缝纫视频后期和教案排版",
+        "design_reuse_cases": [
+          "步骤视频覆层",
+          "印刷装饰组件"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "把扣眼和针裁为可独立使用的叠层",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "当前队列不交付此任务所需的真透明",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "缝纫视频后期和教案排版可在步骤视频覆层、印刷装饰组件使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "把扣眼和针裁为可独立使用的叠层",
+          "decision": "当前队列不交付此任务所需的真透明"
+        }
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 4,
+      "WATCHLIST": 16,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换食物、背景、幽默和图标。优先验证餐饮标签或菜单留白、零售促销文案版式、日常买家能复用的无字漫画与设施导视；补查本轮的盆土检查与束线近邻。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Trail Marker Aligned With One Branch of a Meadow Fork",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "sage grass, pine green, honey wood, pale sand, muted sky blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K illustration for a park visitor guide and a hiking orientation card. View an invented dry meadow trail from a slightly elevated approach, as if a visitor is just about to reach a fork. Place the junction in the right half. The continuous sandy approach enters from the lower middle and splits into two believable narrow branches around a grassy island. Set one plain upright wooden marker at the beginning of the branch that bends right. Paint a single simple right pointing arrow on its face at a readable angle, positioned so sight naturally moves from the arrow into that branch. Keep the other branch visibly passable. Use flat gouache shapes, subtle worn wood grain, sparse grasses and soft bright overcast light. Leave the upper and middle left as a low contrast sky and meadow area for copy. Deliver one 16:9 image without hikers, place names, route numbers, official emblems, or typography.",
+      "negative_prompt": "person facing a symbolic crossroad, pointing sign aimed left, opposite direction arrows, closed trail, disappearing path, distorted junction, official trail badge, identifiable park names, map pins, dotted lines, words, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "徒步步道分岔与公园导引",
+        "target_buyer": "公园游客服务与户外路线编辑",
+        "design_reuse_cases": [
+          "行前指南横幅",
+          "步道导引说明卡"
+        ],
+        "reference_asset_ids": [
+          "502143942",
+          "708925157",
+          "213271780",
+          "565794384"
+        ],
+        "observed_useful_features": "起始路径和两条边缘有助于识别分叉。空天空及浅场地可排标题，山路点线的指向方式容易读。",
+        "observed_similarity_risk": "中央人物配对称分叉可能变成选择隐喻；定位针虚线和单条 S 形路不表达现场读牌。",
+        "distinctiveness": "用略俯视视角同时展示真实分叉、两条连续步道和贴近目标支路的单向木牌，左方留出导引说明",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 502143942 是人物中心的两难分叉，N-EXT-01 是多行文字牌特写；旧 Continuous Step Free Path from Drop Off to a Venue Plaza 是铺装通行线，本案为右偏的真实岔路加单箭头对应接续土路",
+        "demand_context_sources": [
+          "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232816/pdf07232816dpi72pt12.pdf#page=7",
+          "https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/02-TrailPhotosHandout_Sec508_01-24-17_150dpi.pdf#page=8",
+          "https://www.nps.gov/bibe/learn/management/publicinvolvement.htm"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300",
+            "visual": "公园实拍以标牌为中心，箭头和真实地名分行，背景只见山和天空，分路地面被裁出。方案改为单箭头与对应土路在同一幅中可见。"
+          }
+        ],
+        "same_round_similarity_check": "八项中只有 C01 同时画出分叉地形和匹配的现场指向。其他近邻 C02、C04 因证据不足保留观察。",
+        "score_reasoning": {
+          "task": "公园游客服务与户外路线编辑可在行前指南横幅、步道导引说明卡使用。",
+          "evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+          "difference": "用略俯视视角同时展示真实分叉、两条连续步道和贴近目标支路的单向木牌，左方留出导引说明",
+          "decision": "Adobe 502143942 是人物中心的两难分叉，N-EXT-01 是多行文字牌特写；旧 Continuous Step Free Path from Drop Off to a Venue Plaza 是铺装通行线，本案为右偏的真实岔路加单箭头对应接续土路"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/conceptual-painting-with-a-doubtful-person-at-a-crossroad-choosing-the-correct-path-between-left-and-right-the-road-to-success-way-choice-concept-difficult-decision-life-dilemma/502143942",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "美国林务局的步道指南列出在交会点识别路线的任务，国家公园管理局展示真实步道岔口牌，可用于访客指南、活动行前准备和步道解说。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/conceptual-painting-with-a-doubtful-person-at-a-crossroad-choosing-the-correct-path-between-left-and-right-the-road-to-success-way-choice-concept-difficult-decision-life-dilemma/502143942",
+          "https://stock.adobe.com/my/images/forest-background-vector-with-road-cartoon-background-with-road-vector-background-for-cartoon-vector/708925157",
+          "https://stock.adobe.com/my/images/route-to-a-mountain-peak-dotted-line-and-pointer/213271780",
+          "https://stock.adobe.com/my/images/continuous-one-line-drawing-of-path-and-location-pointers-simple-pin-between-two-points-in-thin-linear-style-gps-navigation-and-travel-concept-in-doodle-style/565794384",
+          "https://www.nps.gov/bibe/planyourvisit/images/trail-junction-03_1.jpg?autorotate=false&format=webp&maxheight=1300&maxwidth=1300"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 154,
+        "production_visual_checks_and_scoring": "主任务是到达分叉时把木牌方向与路面对应。缩小后两支路、分叉及右行箭头仍需可区分，确保箭头与右支路同向且可由形状识别。左侧文字区不应盖住来路。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-002 为潮池海岸与野花，场景与视线围绕潮池；本项为干草甸岔路和现场指向牌。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Fingertip Checking Soil Beside a Houseplant Stem",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "forest green, terracotta, warm ivory, walnut soil, sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a houseplant care insert and an indoor gardening lesson. Show one modest broad leaf plant in a plain unglazed terracotta pot from a close three quarter overhead viewpoint. Place the pot on the left half with its front rim and dark potting mix fully visible. A relaxed adult hand reaches in from above. Show the index fingertip slipping just below the soil surface near the inner rim, away from the stem, while the other fingers remain outside the pot. Keep the small contact point visible and let two leaves rise behind it without crossing the hand. Establish believable pottery pores, loosely granular soil, matte foliage and soft diffuse indoor daylight. Reserve the right two fifths as a quiet warm ivory area for watering instructions. Deliver one 16:9 composition with natural anatomy, restrained shadows, and no water stream, measuring marks, text, branding, or watermark.",
+      "negative_prompt": "watering can, water being poured, saturated dripping soil, soil meter, hand grabbing stems, obscured fingertip, extra fingers, swollen knuckles, false root cutaway, printed measurements, logos, typography, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Plants and Flowers",
+        "base_topic": "室内盆栽插画与浇水前检查",
+        "target_buyer": "园艺店养护编辑与社区课程设计师",
+        "design_reuse_cases": [
+          "买后养护卡",
+          "室内植物浇水章节"
+        ],
+        "reference_asset_ids": [
+          "681758155",
+          "667095824",
+          "674452780",
+          "583857865"
+        ],
+        "observed_useful_features": "单盆与白底使轮廓好读，幼苗图土粒清楚。",
+        "observed_similarity_risk": "静物、贴图合集及用水壶表达的心理隐喻都易重复；若没有接触点会漏掉实际养护动作。",
+        "distinctiveness": "近看指尖探入靠盆沿的土面，叶片抬出操作区，右侧留出根据盆土决定是否浇水的文案区",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 681758155 为正面盆栽静物；旧 Window Sill with Houseplants and Rainy Light Blur 为氛围静物，旧 Spreading Mint in a Dedicated Pot 为栽植隔离，本案突出浇水前的湿度检查",
+        "demand_context_sources": [
+          "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+          "https://www.rhs.org.uk/advice/understanding-plants/how-plants-absorb-water",
+          "https://www.extension.umd.edu/resource/watering-indoor-plants"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 只涉及土内检查，区别于同轮 C10 浇水容器、C11 干湿对照和 C12–C13 的盆底结构。",
+        "score_reasoning": {
+          "task": "园艺店养护编辑与社区课程设计师可在买后养护卡、室内植物浇水章节使用。",
+          "evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+          "difference": "近看指尖探入靠盆沿的土面，叶片抬出操作区，右侧留出根据盆土决定是否浇水的文案区",
+          "decision": "Adobe 681758155 为正面盆栽静物；旧 Window Sill with Houseplants and Rainy Light Blur 为氛围静物，旧 Spreading Mint in a Dedicated Pot 为栽植隔离，本案突出浇水前的湿度检查"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/side-view-of-potted-houseplant-areca-palm/681758155",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ],
+        "demand_evidence": "RHS 室内植物养护指南建议确认盆土需要水后再浇，RHS 和马里兰大学推广部门另说明可用手指检查表面下的土壤湿度。这是植物零售养护卡和普及课程的可核实任务。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/side-view-of-potted-houseplant-areca-palm/681758155",
+          "https://stock.adobe.com/my/images/collection-with-home-plants-houseplants-tropical-and-exotic-plants-in-pots-potted-flowers-hand-painted-isolated-clipart-illustration/667095824",
+          "https://stock.adobe.com/my/images/plants-growing-from-the-soil-in-the-forest-with-a-blurred-background/674452780",
+          "https://stock.adobe.com/my/images/woman-watering-plants-that-symbolize-happy-thoughts/583857865"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r050515.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 149,
+        "production_visual_checks_and_scoring": "触土动作应先于配文。检查指尖确实浅入靠盆沿可见土面，其他手指在盆外，叶片清楚且不挡接触点，土粒和低反光陶泥符合实物；不生成统一浇水深度或时间。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-001 为孤立开花木兰枝配纸面；本项为盆栽容器内测湿动作，主体与用途改变。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Reusable Fabric Strap Closing Around a Cable Coil",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "charcoal rubber, pale slate, muted brick, oatmeal, soft gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for an equipment storage guide and an office or audiovisual training card. On the left half, draw one disconnected dark flexible cable loosely coiled into a broad oval on a matte pale slate worktop. Both unbranded connector ends remain visible outside the coil, with generous bends and consistent cable thickness. At the near edge one reusable woven strap wraps around all turns. Show an adult thumb about to press its returning end flat onto the strap itself. A short raised lip reveals the fine hook texture underneath, while the receiving loop surface remains visible beside it. The material contact and the bundle should read clearly at small scale. Use restrained gouache, fine woven highlights, soft side light and believable contact shadows. Leave the right two fifths low contrast and clear for instructions. Deliver one 16:9 image with no label, branding, electronic interface, or type.",
+      "negative_prompt": "powered cable, sharp kinks, impossible cable crossings, oversized connector, cable spool, glossy package, zip tie, ratchet teeth, metal clasp, multiple straps, floating hand, extra fingers, logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Technology",
+        "base_topic": "设备线材与卷线收纳",
+        "target_buyer": "设备整理内容与影音操作编辑",
+        "design_reuse_cases": [
+          "培训步骤卡",
+          "线材收纳说明页"
+        ],
+        "reference_asset_ids": [
+          "676915977",
+          "231706716",
+          "811986615",
+          "386342745"
+        ],
+        "observed_useful_features": "独立线与平滑弧线在小图容易辨认；卷线和木轴显示明确缠绕秩序。",
+        "observed_similarity_risk": "工业轴、接头发光或绊倒事故能抢占主意；纯线圈及已束好的静态画面无法表现扣合步骤。",
+        "distinctiveness": "让一只手按下反折的带尾，未贴段显露钩面，已贴段横跨成束线圈，右侧留使用文案",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 231706716 是横向螺旋线，T-EXT-01 是已绑好的成品；旧 Earbud Settling onto Two Charging Contacts 为对针充电，Copper Wire Mesh Ribbon in an Untied Mechanical S Curve 为裸网材料，本案以纺织扣带闭合实现收纳操作",
+        "demand_context_sources": [
+          "https://www.velcro.com/products/electronics-organization/one-wrap-ties/",
+          "https://www.youtube.com/watch?v=lftvu-Po2cw",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1",
+            "visual": "资料首面包装图上角可辨成束线材被蓝色宽织带束起，页底有较小的动手示范缩略图。核对收纳关系，包装、色彩和商标均不用作设计。"
+          }
+        ],
+        "same_round_similarity_check": "C17 是闭合扣带的一刻，区别于 C18 收拢接头及 C19–C21 固定设备。",
+        "score_reasoning": {
+          "task": "设备整理内容与影音操作编辑可在培训步骤卡、线材收纳说明页使用。",
+          "evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+          "difference": "让一只手按下反折的带尾，未贴段显露钩面，已贴段横跨成束线圈，右侧留使用文案",
+          "decision": "Adobe 231706716 是横向螺旋线，T-EXT-01 是已绑好的成品；旧 Earbud Settling onto Two Charging Contacts 为对针充电，Copper Wire Mesh Ribbon in an Untied Mechanical S Curve 为裸网材料，本案以纺织扣带闭合实现收纳操作"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/3d-rendering-of-a-single-curved-spiral-cable-lying-on-a-white-background/231706716",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_stylegrammar_r02.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ],
+        "demand_evidence": "线束带制造商给出可复用束带回贴在自身上的操作，资料将此任务用于线材收纳及消费电子整理。可作为办公设备收纳说明和活动影音整理培训的通用形态。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/business-woman-falls-in-office-after-tripping-over-computer-cable-and-risks-injury/676915977",
+          "https://stock.adobe.com/my/images/3d-rendering-of-a-single-curved-spiral-cable-lying-on-a-white-background/231706716",
+          "https://stock.adobe.com/my/images/wire-electric-cable-on-wooden-coil-or-spool-in-warehouse/811986615",
+          "https://stock.adobe.com/my/images/large-spools-of-cable-isolated-on-white-background-3d-illustration/386342745",
+          "https://cdn.gescan.com/PIM_Docs/Docs/STEP_ASSETS_PDF/160507813.pdf#page=1"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_stylegrammar_r02.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 149,
+        "production_visual_checks_and_scoring": "器材培训和收纳页共用一个动作。检查线圈属于一条独立线，两端断电且自然，扣带横跨线束，中段已绕回、带尾只稍抬并能看见相应接合面。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-003 为多件摄影附件台面陈列；本项仅有一条已断开连接的线和一个正被闭合的织带。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Tailor Chalk Finding a Button Position Through a Placket",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "indigo cotton, oatmeal chalk, smoky blue, pale stone, warm gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for an apparel repair insert and a beginner sewing lesson. At the left of the frame, show two overlapping sections of one plain woven shirt placket from a close three quarter view. Let the upper flap curve upward slightly at its free edge while one stitched oval buttonhole lies directly above a flat area of the lower flap. One hand holds a small pointed piece of pale tailor chalk. Its tip passes through the hole to place a single faint dot on the fabric below. Use the overlap, visible lower cloth through the opening and a gentle contact shadow to clarify exactly which layer receives the dot. Keep the stitch scale believable and distinguish the soft fabric from the dry matte chalk. Use even window light and reserve the right two fifths for care copy. Deliver one 16:9 image without labels or typography.",
+      "negative_prompt": "sewing needle, finished button, chalk mark on upper flap, multiple buttonholes, torn knee, overlapping shirt collars, fake stitch loops, mangled hand, chalk dust cloud, logos, text, labels, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "纽扣、门襟与成衣修护",
+        "target_buyer": "服装修护内容与缝纫课程设计师",
+        "design_reuse_cases": [
+          "补扣前定位步骤卡",
+          "售后养护插页"
+        ],
+        "reference_asset_ids": [
+          "555126709",
+          "605101105",
+          "561377131",
+          "60577892",
+          "587996398"
+        ],
+        "observed_useful_features": "纽扣孔、针线和边缘缝迹可提供尺度；右下装饰样本示范了可排标题的留白。",
+        "observed_similarity_risk": "扣件孤立图、缝纫工具陈列、成品扣线均较常见，无法读出两片布与粉笔尖对位。",
+        "distinctiveness": "将双门襟错层斜俯视，前片孔里只见接触背片的粉笔尖，下方布托稳，右边可排步骤",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 Backing Patch Under a Torn Denim Knee 聚焦补洞，iFixit 第2步用满幅格纹照片分两张分别展示落笔和标记，Adobe 561377131 是针线穿扣剪影，本案侧俯视展示两片重叠中的单次粉笔定位，右侧留白",
+        "demand_context_sources": [
+          "https://www.patagonia.com/stories/guides/care-repair/how-to-sew-a-button/story-173214.html",
+          "https://www.ifixit.com/Guide/Sew+a+Button/19501"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+            "visual": "公开第2步第一幅为近距离衣片与手部，重点落在粉笔、重叠门襟和狭长扣眼的对位。"
+          },
+          {
+            "reference_id": "F-EXT-02",
+            "url": "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium",
+            "visual": "第2步第二幅近景将格纹衣片打开并露出蓝色粉笔痕，需配合前一张理解操作。"
+          }
+        ],
+        "same_round_similarity_check": "C25 是落笔画点，区别于 C26–C27 缝线与扣型及 C28 试扣。",
+        "score_reasoning": {
+          "task": "服装修护内容与缝纫课程设计师可在补扣前定位步骤卡、售后养护插页使用。",
+          "evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+          "difference": "将双门襟错层斜俯视，前片孔里只见接触背片的粉笔尖，下方布托稳，右边可排步骤",
+          "decision": "旧 Backing Patch Under a Torn Denim Knee 聚焦补洞，iFixit 第2步用满幅格纹照片分两张分别展示落笔和标记，Adobe 561377131 是针线穿扣剪影，本案侧俯视展示两片重叠中的单次粉笔定位，右侧留白"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/sewing-needle-rope-and-button-on-transparent-background/561377131",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ],
+        "demand_evidence": "服饰维修指南的纽扣章节和 iFixit 的实际步骤明确使用原扣眼作定位，在下层布上标记；可用于售后说明、入门缝纫课和维修工作坊。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/clothes-button-icon-detailed-realistic-plastic-sewing-button-orange-color-isolated-png/555126709",
+          "https://stock.adobe.com/my/images/clasper-button-3d-set/605101105",
+          "https://stock.adobe.com/my/images/sewing-needle-rope-and-button-on-transparent-background/561377131",
+          "https://stock.adobe.com/my/images/sewing-equipment/60577892",
+          "https://stock.adobe.com/my/images/hand-drawn-watercolor-knitting-elements-corner-border-frame-clipart-crafts-and-hobbies-border-illustration-needles/587996398",
+          "https://guide-images.cdn.ifixit.com/igi/xHDiqMCGNLIONvIX.medium",
+          "https://guide-images.cdn.ifixit.com/igi/IYlNPtYPidjEDlJ3.medium"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 148,
+        "production_visual_checks_and_scoring": "让无字图解释标记扣位。检查衣服两层是相对重叠的门襟，从扣眼能看见下片，粉笔尖下落在下片而未画在孔边，针线及扣子都没有抢焦；右边可排列后续缝扣说明。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌或产品界面。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-010 为自行车维修台、轮胎和气泵；同为维修用途，本项实际任务为门襟扣眼定位及裁缝粉笔落点。"
+      }
+    }
+  ]
+}
