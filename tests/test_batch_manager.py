@@ -1298,6 +1298,52 @@ class ManagerTests(unittest.TestCase):
         run.assert_not_called()
         self.assertIn("changed since it was added", (run_dir / "report.json").read_text(encoding="utf-8"))
 
+    def test_local_production_can_be_selected_directly_for_the_next_task(self):
+        import tkinter as tk
+
+        try:
+            window = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(f"No Tk display available: {exc}")
+        window.withdraw()
+
+        def close_window():
+            for job in window.tk.call("after", "info"):
+                window.tk.call("after", "cancel", job)
+            window.destroy()
+
+        self.addCleanup(close_window)
+
+        with patch.object(stock_batch_manager, "ROOT", self.root):
+            desktop = stock_batch_manager.Desktop(window)
+            container = desktop.model_picker.master.master
+            local_button = next((widget for row in container.pack_slaves() for widget in row.winfo_children()
+                                 if widget.winfo_class() == "TRadiobutton" and widget.cget("value") == "Local"), None)
+            self.assertIsNotNone(local_button, "Local production must have a directly selectable option")
+            self.assertLess(container.pack_slaves().index(local_button.master),
+                            container.pack_slaves().index(desktop.model_picker.master))
+
+            desktop.offline_test.set(False)
+            desktop.run_settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "adobe", False, False, "")
+            desktop.active = True
+            desktop.run_dir = new_run_dir(self.root)
+            desktop.refresh_generation_entries()
+            self.assertTrue(local_button.instate(["!disabled"]))
+            local_button.invoke()
+            self.assertEqual(desktop.generation_route.get(), "Local")
+            self.assertEqual(desktop.run_settings.route, "cloud")
+            self.assertEqual(set(desktop.progress_panels), {"cloud"})
+
+            desktop.active_run_selection = {"upload_platform": "adobe", "selected": {"cloud": ["a.json"]}}
+            desktop.run_commit_time = TIME
+            desktop.refresh_generation_entries()
+            with patch.object(stock_batch_manager.threading, "Thread"):
+                desktop.start()
+            settings = desktop.task_draft.settings
+            self.assertEqual(settings.route, "local")
+            self.assertIn("--local-image-model", settings.args)
+            self.assertNotIn("--gflow-pacing", settings.args)
+
     def test_preview_worker_reports_idle_queue_handoff_without_starting_production(self):
         self.write("a.json", self.production("Coffee"))
         run_dir = new_run_dir(self.root)

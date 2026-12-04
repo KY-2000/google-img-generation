@@ -181,7 +181,7 @@ Use **Pause Run Queue** to request a stop at a safe boundary. A stopped or faile
 
 ### Production generation routes
 
-Choose **Cloud**, **Local**, or **Both** under **Production images model**. Both routes
+Choose **Cloud**, **Local (MiniMax)**, or **Both** under **Production images**. Both routes
 let you select their JSON queues independently and share the existing QC, metadata, staging,
 and draft upload pipeline. Cloud uses the selected Google image model and
 metadata model. Local generates with MiniMax H3 Image at the queue's resolution

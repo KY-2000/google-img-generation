@@ -1042,6 +1042,21 @@ class Desktop:
         self.upload_picker.pack(side="left")
         self.task_queue_button = ttk.Button(settings, text="任务队列 (0)", command=self.show_task_queue)
         self.task_queue_button.pack(side="right")
+
+        production = ttk.Frame(container)
+        production.pack(fill="x", pady=(0, 5))
+        self.route_label = ttk.Label(production, text="Production images")
+        self.route_label.pack(side="left", padx=(0, 8))
+        for route, label in (("Cloud", "Cloud"), ("Local", "Local (MiniMax)"), ("Both", "Both")):
+            ttk.Radiobutton(production, text=label, value=route, variable=self.generation_route,
+                            command=self.refresh_route).pack(side="left", padx=(0, 12))
+        self.both_local_model = ttk.Frame(production)
+        ttk.Label(self.both_local_model, text="Local model").pack(side="left", padx=(0, 6))
+        self.local_model_picker = ttk.Combobox(self.both_local_model, textvariable=self.local_image_quant,
+                                               state="readonly", width=5)
+        self.local_model_picker.pack(side="left")
+        self.local_model_picker.bind("<<ComboboxSelected>>", lambda _event: self.reset_asset_cards())
+
         options = ttk.Frame(container)
         options.pack(fill="x", pady=(0, 3))
         self.image_model_label = ttk.Label(options, text="Image model")
@@ -1217,17 +1232,6 @@ class Desktop:
         self.local_check = ttk.Checkbutton(modes, text="Local Image Test (MiniMax H3)", variable=self.local_test,
                                           command=lambda: self.select_test_mode(self.local_test, self.offline_test))
         self.local_check.pack(side="left")
-        ttk.Label(modes, text="Production images model").pack(side="left", padx=(16, 6))
-        self.route_picker = ttk.Combobox(modes, textvariable=self.generation_route, values=("Cloud", "Local", "Both"),
-                                          state="readonly", width=8)
-        self.route_picker.pack(side="left")
-        self.route_picker.bind("<<ComboboxSelected>>", lambda _event: self.refresh_route())
-        self.both_local_model = ttk.Frame(modes)
-        ttk.Label(self.both_local_model, text="Local model").pack(side="left", padx=(0, 6))
-        self.local_model_picker = ttk.Combobox(self.both_local_model, textvariable=self.local_image_quant,
-                                               state="readonly", width=5)
-        self.local_model_picker.pack(side="left")
-        self.local_model_picker.bind("<<ComboboxSelected>>", lambda _event: self.reset_asset_cards())
         self.progress_tabs = ttk.Notebook(container)
         self.progress_tabs.pack(fill="x", pady=(0, 3))
         self.reset_asset_cards()
@@ -1954,8 +1958,8 @@ class Desktop:
         appending = self.can_append_task()
         locked = self.active and not appending
         self.upload_label.configure(text="Next task · Upload to" if appending else "Upload to")
+        self.route_label.configure(text="Next task · Production images" if self.active else "Production images")
         encoder_enabled = not locked and (local or self.generation_route.get() == "Both")
-        self.route_picker.state(["disabled" if locked else "!disabled"])
         self.text_encoder_picker.state(["!disabled" if encoder_enabled else "disabled"])
         if self.image_model.get() in IMAGE_MODELS:
             self.cloud_image_model = self.image_model.get()
