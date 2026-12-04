@@ -40,6 +40,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowImages,
     GFlowPacing,
 )
@@ -675,6 +676,7 @@ def run_recovery(
     prefer_gflow: bool = False,
     gflow_pacing: GFlowPacing | None = None,
     gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+    gflow_profiles: tuple[str, ...] = (),
     local_gpu_lock=None,
     metadata_fallback: Event | None = None,
     nim_unavailable: dict[str, Event] | None = None,
@@ -989,6 +991,8 @@ def run_recovery(
             gflow_model = selected_model.rsplit("/", 1)[-1]
             if prefer_gflow and gflow_model in GFLOW_MODELS and image_ids:
                 pacing = gflow_pacing or GFlowPacing()
+                if gflow_profiles:
+                    gflow_fallback = GFLOW_FALLBACK_LOCAL
                 cloud_image_options["gflow"] = GFlowImages(
                     gflow_model,
                     redact=redact,
@@ -996,6 +1000,9 @@ def run_recovery(
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
                     fallback_mode=gflow_fallback,
+                    profiles=gflow_profiles,
+                    cooldown_path=root / GFLOW_PROFILE_COOLDOWN_FILE,
+                    on_profiles=lambda status: emit({"gflow_profiles": status}),
                 )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT

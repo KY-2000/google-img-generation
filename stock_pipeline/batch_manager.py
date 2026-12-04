@@ -38,6 +38,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowImages,
     GFlowPacing,
 )
@@ -310,6 +311,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
                 gflow_pacing: GFlowPacing | None = None,
                 gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+                gflow_profiles: tuple[str, ...] = (),
                 local_gpu_lock: Lock | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
@@ -623,11 +625,16 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
+                if gflow_profiles:
+                    gflow_fallback = GFLOW_FALLBACK_LOCAL
                 pipeline_options["gflow"] = GFlowImages(
                     gflow_model, redact=redact, pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
                     fallback_mode=gflow_fallback,
+                    profiles=gflow_profiles,
+                    cooldown_path=root / GFLOW_PROFILE_COOLDOWN_FILE,
+                    on_profiles=lambda status: emit({"gflow_profiles": status}),
                 )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
@@ -677,7 +684,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
-                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                if gflow_profiles:
+                    log("gflow profiles: a 403 pauses Flow and activates local 4K generation during cooldown", "Generation")
+                elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
                 else:
                     log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"

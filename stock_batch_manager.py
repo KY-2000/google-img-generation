@@ -31,7 +31,10 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowPacing,
+    parse_gflow_profiles,
+    read_gflow_profile_cooldown,
 )
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
@@ -56,6 +59,8 @@ GFLOW_FALLBACK_OPTIONS = {
 }
 GFLOW_FALLBACK_LABELS = {value: label for label, value in GFLOW_FALLBACK_OPTIONS.items()}
 GFLOW_FALLBACK_PREF_FILE = Path("output/stock_manager/gflow_fallback.json")
+GFLOW_PROFILES_PREF_FILE = Path("output/stock_manager/gflow_profiles.txt")
+GFLOW_PROFILE_LABELS = {"unverified": "待验证", "active": "使用中", "ok": "正常", "failed": "失败", "blocked": "HTTP 403"}
 METADATA_MODELS = (DEFAULT_METADATA_MODEL, "Codex CLI", "AGY CLI", "gemini-3.8-flash", "gemini-4-hydrogen")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
 LAST_FAILED_SELECTION_FILE = Path("output/stock_manager/last_failed_selection.json")
@@ -379,6 +384,13 @@ def save_gflow_fallback_pref(root: Path, mode: str) -> str:
     return normalized
 
 
+def load_gflow_profiles_pref(root: Path) -> str:
+    try:
+        return (root / GFLOW_PROFILES_PREF_FILE).read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return ""
+
+
 def resolve_preview_preselection(lanes, eligible, upload_platform="adobe", *,
                                  explicit_queue=None, failed_selection=None) -> tuple[dict[str, set[str]], str]:
     preselected = {lane: set() for lane in lanes}
@@ -409,7 +421,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
            upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None,
-           gflow_fallback: str = GFLOW_FALLBACK_VERTEX, recovery_mode: str | None = None) -> int:
+           gflow_fallback: str = GFLOW_FALLBACK_VERTEX, gflow_profiles: tuple[str, ...] = (),
+           recovery_mode: str | None = None) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -473,7 +486,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                     max_images=max_images, max_workers=max_workers, text_encoder=text_encoder,
                     image_quant=image_quant, image_thinking_level=image_thinking_level,
                     upload_platform=upload_platform, prefer_gflow=bool(image_model),
-                    gflow_pacing=gflow_pacing, gflow_fallback=gflow_fallback,
+                    gflow_pacing=gflow_pacing, gflow_fallback=gflow_fallback, gflow_profiles=gflow_profiles,
                 )
             return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"} else 1
         if offline_test:
@@ -567,7 +580,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                                    sources=sources, route=generation_route, selected_by_lane=selected,
                                    text_encoder=text_encoder, image_quant=image_quant,
                                    image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing,
-                                   gflow_fallback=gflow_fallback, **platform_options)
+                                   gflow_fallback=gflow_fallback, gflow_profiles=gflow_profiles, **platform_options)
             else:
                 report = {"status": "NO_WORK", "git_commit": sha, "upload_platform": upload_platform,
                           "last_error": "All selected queues are already uploaded."}
@@ -650,6 +663,10 @@ class Desktop:
         self.image_thinking_level = tk.StringVar(value="Default")
         self.gflow_fallback = tk.StringVar(value=GFLOW_FALLBACK_LABELS[load_gflow_fallback_pref(ROOT)])
         self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
+        self.gflow_profiles = tk.StringVar(value=load_gflow_profiles_pref(ROOT))
+        self.gflow_profile_summary = tk.StringVar()
+        blocked_profile, blocked_until = read_gflow_profile_cooldown(ROOT / GFLOW_PROFILE_COOLDOWN_FILE)
+        self.gflow_profile_snapshot = {"profiles": {}, "blocked_profile": blocked_profile, "blocked_until": blocked_until}
         self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
         self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
         self.metadata_model = tk.StringVar(value=self.metadata_auto_label)
@@ -844,7 +861,7 @@ class Desktop:
         for labels, values, hint in (
             (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
              self.gflow_values[:5], "0 images disables batch pause"),
-            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], ""),
+            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], "多 profile 最少冷却 30 分钟"),
         ):
             pacing_row = ttk.Frame(container)
             pacing_row.pack(fill="x", pady=(0, 8))
@@ -855,6 +872,17 @@ class Desktop:
                 self.gflow_entries.append(entry)
             if hint:
                 ttk.Label(pacing_row, text=hint).pack(side="left")
+        profiles_row = ttk.Frame(container)
+        profiles_row.pack(fill="x", pady=(0, 4))
+        ttk.Label(profiles_row, text="gflow Profiles").pack(side="left", padx=(0, 6))
+        profile_entry = ttk.Entry(profiles_row, textvariable=self.gflow_profiles, width=34)
+        profile_entry.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        self.gflow_entries.append(profile_entry)
+        ttk.Label(profiles_row, text="填写已登录的名称，用逗号分隔。留空使用默认 profile。").pack(side="left")
+        ttk.Label(container, textvariable=self.gflow_profile_summary, wraplength=770,
+                  justify="left").pack(fill="x", pady=(0, 8))
+        self.gflow_profiles.trace_add("write", lambda *_: self.refresh_gflow_profiles())
+        self.show_gflow_profile_snapshot(self.gflow_profile_snapshot)
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
         modes = ttk.Frame(container)
         modes.pack(fill="x", pady=(0, 8))
@@ -1181,6 +1209,56 @@ class Desktop:
         save_gflow_fallback_pref(ROOT, mode)
         self.append(f"gflow fallback set to: {label}")
 
+    def refresh_gflow_profiles(self):
+        try:
+            profiles = parse_gflow_profiles(self.gflow_profiles.get())
+        except ValueError as exc:
+            self.gflow_profile_summary.set(str(exc))
+            return
+        snapshot = self.gflow_profile_snapshot
+        blocked = snapshot["blocked_profile"]
+        until = snapshot["blocked_until"]
+        paused = time.time() < until
+        statuses = []
+        for name in profiles:
+            status = snapshot["profiles"].get(name, "unverified")
+            if paused:
+                label = "HTTP 403 · 冷却中" if name == blocked else "Flow 已暂停"
+            else:
+                label = GFLOW_PROFILE_LABELS["unverified" if status == "blocked" else status]
+            statuses.append(f"{name} · {label}")
+        if paused:
+            until_text = datetime.fromtimestamp(until).strftime("%m-%d %H:%M")
+            statuses.append(f"Flow 冷却至 {until_text}（{blocked} 返回 HTTP 403）")
+        elif profiles:
+            statuses.append("Flow 失败时使用 MiniMax 4K")
+        self.gflow_profile_summary.set("  |  ".join(statuses) if statuses else "使用 gflow 默认 profile")
+
+    def show_gflow_profile_snapshot(self, snapshot):
+        self.gflow_profile_snapshot = snapshot
+        self.refresh_gflow_profiles()
+        remaining = snapshot["blocked_until"] - time.time()
+        if remaining > 0:
+            self.window.after(int(remaining * 1000) + 1, self.refresh_gflow_profiles)
+
+    def gflow_worker_args(self):
+        try:
+            pacing_values = [int(value.get()) for value in self.gflow_values]
+        except ValueError as exc:
+            raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
+        values = tuple(map(str, astuple(GFlowPacing(*pacing_values))))
+        profiles = parse_gflow_profiles(self.gflow_profiles.get())
+        names = ", ".join(profiles)
+        if names != load_gflow_profiles_pref(ROOT):
+            path = ROOT / GFLOW_PROFILES_PREF_FILE
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(names + "\n", encoding="utf-8")
+        fallback = GFLOW_FALLBACK_LOCAL if profiles else GFLOW_FALLBACK_OPTIONS[self.gflow_fallback.get()]
+        args = ["--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:], "--gflow-fallback", fallback]
+        if profiles:
+            args.extend(("--gflow-profiles", names))
+        return args
+
     def choose_image_model(self, _event=None):
         label = self.image_model.get()
         if label.startswith("MiniMax H3 Image "):
@@ -1276,15 +1354,7 @@ class Desktop:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
             if live and self.generation_route.get() != "Local":
-                try:
-                    pacing_values = [int(value.get()) for value in self.gflow_values]
-                except ValueError as exc:
-                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
-                pacing = GFlowPacing(*pacing_values)
-                values = tuple(map(str, astuple(pacing)))
-                fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
-                generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:],
-                                        "--gflow-fallback", fallback_mode))
+                generation_args.extend(self.gflow_worker_args())
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1446,18 +1516,7 @@ class Desktop:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
             if needs_images:
-                try:
-                    pacing_values = [int(value.get()) for value in self.gflow_values]
-                except ValueError as exc:
-                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
-                pacing = GFlowPacing(*pacing_values)
-                values = tuple(map(str, astuple(pacing)))
-                fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
-                generation_args.extend((
-                    "--gflow-pacing", *values[:5],
-                    "--gflow-activity-pause", *values[5:],
-                    "--gflow-fallback", fallback_mode,
-                ))
+                generation_args.extend(self.gflow_worker_args())
                 limit = self.max_images.get().strip()
                 if limit:
                     try:
@@ -2073,6 +2132,8 @@ class Desktop:
                 panel.update_asset_card(event["asset_progress"])
             if event.get("countdown") and panel:
                 panel.update_countdown(event["countdown"])
+            if "gflow_profiles" in event:
+                self.show_gflow_profile_snapshot(event["gflow_profiles"])
             if upload_progress := event.get("upload_progress"):
                 if panel:
                     panel.update_upload_panel(upload_progress)
@@ -2330,6 +2391,7 @@ def main():
     parser.add_argument("--gflow-activity-pause", nargs=2, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
                         help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-profiles", type=parse_gflow_profiles, default=(), help=argparse.SUPPRESS)
     parser.add_argument("--recovery-mode", choices=("images", "metadata", "uploads", "all"), help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
@@ -2352,7 +2414,8 @@ def main():
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,
                       image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform,
-                      gflow_pacing=pacing, gflow_fallback=args.gflow_fallback, recovery_mode=args.recovery_mode)
+                      gflow_pacing=pacing, gflow_fallback=args.gflow_fallback, gflow_profiles=args.gflow_profiles,
+                      recovery_mode=args.recovery_mode)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"

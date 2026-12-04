@@ -131,7 +131,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
               cdp, profile, image_model, metadata_model, metadata_provider, temperature, top_p,
               max_images, max_workers, selected_by_lane=None, text_encoder=None, image_quant="Q4",
               image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None,
-              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX):
+              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX, gflow_profiles=()):
     lanes = ("cloud", "local") if route == "both" else (route,)
     plans = {lane: [source for source in sources
                     if selected_by_lane is None or source.source_file in selected_by_lane[lane]] for lane in lanes}
@@ -217,7 +217,9 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             options.update(image_model=image_model, prefer_gflow=bool(image_model))
             if gflow_pacing is not None:
                 options["gflow_pacing"] = gflow_pacing
-            if gflow_fallback != GFLOW_FALLBACK_VERTEX:
+            if gflow_profiles:
+                options["gflow_profiles"] = gflow_profiles
+            if gflow_fallback != GFLOW_FALLBACK_VERTEX or gflow_profiles:
                 options["gflow_fallback"] = gflow_fallback
                 options["local_gpu_lock"] = local_gpu_lock
             if image_thinking_level is not None:
