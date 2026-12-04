@@ -94,7 +94,8 @@ class StatisticsAndRecoveryTests(unittest.TestCase):
             registry.register_queue(queue)
         return queue
 
-    def _write_good_asset_files(self, registry: Registry, aid: str, *, with_metadata: bool = True, dreamstime: bool = False):
+    def _write_good_asset_files(self, registry: Registry, aid: str, *, with_metadata: bool = True,
+                                dreamstime: bool = False, keyword_count: int | None = None):
         asset_dir = self.root / "output/assets" / aid
         asset_dir.mkdir(parents=True, exist_ok=True)
         img = asset_dir / "original.png"
@@ -127,6 +128,9 @@ class StatisticsAndRecoveryTests(unittest.TestCase):
 
                 categories = parse_categories((self.root / "category-code.txt").read_text(encoding="utf-8"))
                 validated = validate_metadata(enrich_metadata(meta, aid), aid, categories)
+                if keyword_count is not None:
+                    validated["keywords"] = validated["keywords"][:keyword_count]
+                    validated["keyword_count"] = len(validated["keywords"])
                 (asset_dir / "metadata.json").write_text(json.dumps(validated), encoding="utf-8")
                 registry.update_asset(
                     aid,
@@ -346,6 +350,68 @@ class StatisticsAndRecoveryTests(unittest.TestCase):
         self.assertEqual([x["asset_id"] for x in dt["uploads"]], ["AST000010"])
         self.assertEqual(dt["counts"], {"images": 0, "metadata": 0, "uploads": 1, "all": 1})
         self.assertEqual(dt["other_platform_count"], 7)
+
+    def test_retry_uploads_regenerates_short_keyword_lists_before_staging(self):
+        short, valid = "AST000001", "AST000002"
+        self._seed_queue("TF_SHORT_KEYWORDS", sample_asset(short), sample_asset(valid))
+        with Registry(self.db) as registry:
+            for aid, count in ((short, 29), (valid, 35)):
+                self._write_good_asset_files(registry, aid, keyword_count=count)
+                registry.set_status_for_test(aid, "READY_TO_UPLOAD")
+
+        metadata_calls = []
+
+        def generate_metadata(**kwargs):
+            metadata_calls.append(kwargs["asset_id"])
+            return json.dumps(sample_model_metadata())
+
+        def generate_image(**_kwargs):
+            self.fail("Upload retry must reuse the existing image")
+
+        def pipeline(**kwargs):
+            return StockPipeline(**kwargs, image_generate_bytes=generate_image, metadata_generate_text=generate_metadata)
+
+        def upload(_root, batch, receipts, **_kwargs):
+            _write_receipts(batch, receipts)
+
+        report = run_recovery(
+            self.root, new_run_dir(self.root), mode="uploads", pipeline_factory=pipeline, uploader=upload,
+            metadata_model="gemini-3.8-flash", metadata_provider="vertex",
+        )
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(report["uploaded"], 2)
+        self.assertEqual(report["generated"], 0)
+        self.assertEqual(metadata_calls, [short])
+
+    def test_retry_uploads_excludes_metadata_that_still_fails_after_regeneration(self):
+        short, valid = "AST000001", "AST000002"
+        self._seed_queue("TF_SHORT_KEYWORDS", sample_asset(short), sample_asset(valid))
+        with Registry(self.db) as registry:
+            self._write_good_asset_files(registry, short, keyword_count=30)
+            self._write_good_asset_files(registry, valid, keyword_count=35)
+            for aid in (short, valid):
+                registry.set_status_for_test(aid, "READY_TO_UPLOAD")
+
+        def generate_metadata(**_kwargs):
+            metadata = sample_model_metadata()
+            metadata["keywords"] = metadata["keywords"][:30]
+            return json.dumps(metadata)
+
+        def pipeline(**kwargs):
+            return StockPipeline(**kwargs, metadata_generate_text=generate_metadata)
+
+        def upload(_root, batch, receipts, **_kwargs):
+            _write_receipts(batch, receipts)
+
+        report = run_recovery(
+            self.root, new_run_dir(self.root), mode="uploads", pipeline_factory=pipeline, uploader=upload,
+            metadata_model="gemini-3.8-flash", metadata_provider="vertex", max_workers=2,
+        )
+        self.assertEqual(report["uploaded"], 1, report)
+        self.assertIn(short, report["last_error"])
+        with Registry(self.db, read_only=True) as registry:
+            self.assertEqual(registry.get_asset(short)["status"], "METADATA_QC_FAILED")
+            self.assertEqual(registry.get_asset(valid)["status"], "UPLOADED_DRAFT")
 
     def test_recovery_modes_images_metadata_uploads_step_by_step(self):
         self._seed_queue(

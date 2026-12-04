@@ -45,7 +45,7 @@ from .gflow_image import (
     GFlowPacing,
 )
 from .local_image_test import LOCAL_GPU_LOCK, LOCAL_IMAGE_MODELS, generate_local_image_bytes
-from .managed_adobe import build_combined_batch, reconcile_receipts
+from .managed_adobe import build_combined_batch, reconcile_receipts, short_keyword_message
 from .managed_dreamstime import assets_with_sent_csv, upload_dreamstime, uploaded_assets, uploaded_assets_with_timestamps
 from .manager_lanes import LocalStockPipeline
 from .manager_runtime import redactor
@@ -809,6 +809,12 @@ def run_recovery(
             queue_state = QueueState(registry)
             rows_by_id = {aid: registry.get_asset(aid) for aid in target_ids}
             rows_by_id = {aid: row for aid, row in rows_by_id.items() if row is not None}
+            if upload_platform == "adobe":
+                for aid in upload_ids:
+                    row = rows_by_id.get(aid)
+                    if row and (repair := short_keyword_message(row, config)):
+                        metadata_ids.append(aid)
+                        log(repair, "Metadata", asset=aid)
             touched_run_ids = {row["run_id"] for row in rows_by_id.values()}
             original_generated_at = {aid: row.get("generated_at") for aid, row in rows_by_id.items()}
 

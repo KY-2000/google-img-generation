@@ -193,6 +193,31 @@ class ManagerTests(unittest.TestCase):
         upload_log.assert_any_call("step 2 action: opening uploads")
         upload_log.assert_any_call("", upload_progress=progress)
 
+    def test_resumed_adobe_batch_regenerates_short_metadata_on_existing_image(self):
+        self.write("short.json", self.production("ShortKeywords"))
+        self.incomplete_without_error = True
+        report = self.run_batch()
+        self.assertEqual(report["status"], "UPLOAD_INCOMPLETE", report)
+
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            row = registry.list_assets()[0]
+            aid = row["asset_id"]
+            path = Path(row["image_path"]).with_name("metadata.json")
+            metadata = json.loads(path.read_text(encoding="utf-8"))
+            metadata["keywords"] = metadata["keywords"][:29]
+            metadata["keyword_count"] = 29
+            path.write_text(json.dumps(metadata), encoding="utf-8")
+            registry.update_asset(aid, keywords_json=json.dumps(metadata["keywords"]))
+
+        self.incomplete_without_error = False
+        self.metadata = Mock(side_effect=self.metadata)
+        report = self.run_batch()
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(report["uploaded"], 1)
+        self.assertEqual(report["generated"], 0)
+        self.assertEqual(len(self.calls), 1)
+        self.metadata.assert_called_once()
+
     def test_selected_image_model_overrides_config_and_reaches_generator(self):
         self.write("model.json", self.production("Model"))
         (self.root / ".env").write_text("IMAGE_MODEL=gemini-3-pro-image\n")

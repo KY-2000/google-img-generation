@@ -32,7 +32,7 @@ from .metadata_generator import (
     MISTRAL_LARGE_4_MODEL, NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET,
     generate_metadata_for_asset, parse_metadata_json,
 )
-from .metadata_validator import enrich_metadata, parse_categories, validate_metadata
+from .metadata_validator import DEFAULT_MIN_KEYWORDS, enrich_metadata, parse_categories, validate_metadata
 from .pipeline import process_batch
 from .prompt_builder import render_image_prompt_file
 from .registry import Registry, now_iso
@@ -106,7 +106,7 @@ class StockPipeline:
         self.aspect_ratio = str(image_config.get("aspect_ratio", "1:1"))
         self.resolution = str(image_config.get("resolution", "2K"))
         self.max_title_chars = int(metadata_config.get("max_title_chars", 70))
-        self.min_expected_keywords = int(metadata_config.get("min_expected_keywords", 35))
+        self.min_expected_keywords = int(metadata_config.get("min_expected_keywords", DEFAULT_MIN_KEYWORDS))
         self.hard_max_keywords = int(metadata_config.get("hard_max_keywords", 49))
         self.max_filename_chars = int(adobe_config.get("max_filename_chars", 30))
         self.temperature = temperature
