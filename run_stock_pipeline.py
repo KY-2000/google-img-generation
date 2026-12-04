@@ -105,6 +105,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--gflow-profiles", default=None,
         help="Comma-separated gflow profile names for random rotation & per-profile 403 cooldown (e.g. p1,p2,p3,p4).",
     )
+    parser.add_argument(
+        "--gflow-profile-switch-min", type=int, default=2,
+        help="Minimum random cooldown in minutes between gflow profile transitions (default: 2; 0 disables).",
+    )
+    parser.add_argument(
+        "--gflow-profile-switch-max", type=int, default=5,
+        help="Maximum random cooldown in minutes between gflow profile transitions (default: 5; 0 disables).",
+    )
     args = parser.parse_args(argv)
     if args.gflow_profiles is not None:
         try:
@@ -190,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
                 upscale_min_seconds=args.gflow_upscale_min,
                 upscale_max_seconds=args.gflow_upscale_max,
                 pause_after_images=args.gflow_pause_every,
+                profile_switch_min_minutes=args.gflow_profile_switch_min,
+                profile_switch_max_minutes=args.gflow_profile_switch_max,
             )
             gflow_client = GFlowImages(
                 gflow_model_key,

@@ -413,11 +413,38 @@ def load_gflow_profiles_pref(root: Path) -> tuple[str, ...]:
     return ()
 
 
+def load_gflow_profile_switch_pref(root: Path) -> tuple[int, int]:
+    defaults = GFlowPacing()
+    default_pair = (defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes)
+    path = root / GFLOW_PROFILES_PREF_FILE
+    if not path.is_file():
+        return default_pair
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, ValueError):
+        return default_pair
+    if not isinstance(data, dict):
+        return default_pair
+    if "profile_switch_min_minutes" not in data or "profile_switch_max_minutes" not in data:
+        return default_pair
+    try:
+        minimum = int(data["profile_switch_min_minutes"])
+        maximum = int(data["profile_switch_max_minutes"])
+    except (TypeError, ValueError):
+        return default_pair
+    if not 0 <= minimum <= maximum:
+        return default_pair
+    return minimum, maximum
+
+
 def save_gflow_profiles_pref(root: Path, profiles) -> tuple[str, ...]:
     normalized = parse_gflow_profiles(profiles)
     target = root / GFLOW_PROFILES_PREF_FILE
+    sw_min, sw_max = load_gflow_profile_switch_pref(root)
     payload = {
         "gflow_profiles": list(normalized),
+        "profile_switch_min_minutes": sw_min,
+        "profile_switch_max_minutes": sw_max,
         "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
     }
     try:
@@ -428,6 +455,28 @@ def save_gflow_profiles_pref(root: Path, profiles) -> tuple[str, ...]:
     except OSError:
         pass
     return normalized
+
+
+def save_gflow_profile_switch_pref(root: Path, minimum: int, maximum: int) -> tuple[int, int]:
+    min_val, max_val = int(minimum), int(maximum)
+    if not 0 <= min_val <= max_val:
+        raise ValueError("gflow profile rotation cooldown must have 0 ≤ minimum ≤ maximum (minutes).")
+    profiles = load_gflow_profiles_pref(root)
+    target = root / GFLOW_PROFILES_PREF_FILE
+    payload = {
+        "gflow_profiles": list(profiles),
+        "profile_switch_min_minutes": min_val,
+        "profile_switch_max_minutes": max_val,
+        "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(target.suffix + f".{uuid4().hex}.tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(target)
+    except OSError:
+        pass
+    return min_val, max_val
 
 
 def resolve_preview_preselection(lanes, eligible, upload_platform="adobe", *,
@@ -711,9 +760,16 @@ class Desktop:
         self.gflow_profiles_var = tk.StringVar(value=", ".join(initial_profiles))
         self.gflow_profile_states: list[dict] = []
         self.gflow_profile_pills: dict[str, dict] = {}
+        self.gflow_rotation_deadline: float | None = None
         self.detecting_gflow_profiles = False
         self._last_profile_tick = 0.0
-        self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
+        sw_min, sw_max = load_gflow_profile_switch_pref(ROOT)
+        initial_pacing = replace(
+            GFlowPacing(),
+            profile_switch_min_minutes=sw_min,
+            profile_switch_max_minutes=sw_max,
+        )
+        self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(initial_pacing))
         self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
         self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
         self.metadata_model = tk.StringVar(value=self.metadata_auto_label)
@@ -920,17 +976,22 @@ class Desktop:
         for labels, values, hint in (
             (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
              self.gflow_values[:5], "0 images disables batch pause"),
-            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], "单 profile 触发 403 时的冷却时长"),
+            (("gflow 403 pause (min)", "to", "Profile 流转冷却 (min)", "to"),
+             self.gflow_values[5:9], "0 = 不等待"),
         ):
             pacing_row = ttk.Frame(container)
             pacing_row.pack(fill="x", pady=(0, 4))
-            for label, value in zip(labels, values):
-                ttk.Label(pacing_row, text=label).pack(side="left", padx=(0, 6))
+            for idx, (label, value) in enumerate(zip(labels, values)):
+                left_pad = 10 if label.startswith("Profile ") else 0
+                ttk.Label(pacing_row, text=label).pack(side="left", padx=(left_pad, 6))
                 entry = ttk.Entry(pacing_row, textvariable=value, width=5)
                 entry.pack(side="left", padx=(0, 8))
                 self.gflow_entries.append(entry)
             if hint:
                 ttk.Label(pacing_row, text=hint, foreground="#536879").pack(side="left")
+        for entry in self.gflow_entries[7:9]:
+            entry.bind("<FocusOut>", self.save_gflow_profile_switch_input)
+            entry.bind("<Return>", self.save_gflow_profile_switch_input)
 
         # Multi-profile gflow configuration & live health/403 status card
         self.gflow_profiles_card = tk.Frame(
@@ -1354,6 +1415,18 @@ class Desktop:
             self._reset_gflow_profile_status(profiles)
         return profiles
 
+    def save_gflow_profile_switch_input(self, _event=None):
+        try:
+            sw_min = int(self.gflow_values[7].get())
+            sw_max = int(self.gflow_values[8].get())
+            saved = save_gflow_profile_switch_pref(ROOT, sw_min, sw_max)
+        except ValueError as exc:
+            self.append(str(exc))
+            self.gflow_pool_summary.configure(text=str(exc), fg="#b91c1c")
+            return None
+        self._update_gflow_pool_summary(time.time())
+        return saved
+
     def gflow_worker_args(self) -> list[str]:
         try:
             pacing_values = [int(value.get()) for value in self.gflow_values]
@@ -1361,6 +1434,7 @@ class Desktop:
             raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
         pacing = GFlowPacing(*pacing_values)
         values = tuple(map(str, astuple(pacing)))
+        save_gflow_profile_switch_pref(ROOT, pacing.profile_switch_min_minutes, pacing.profile_switch_max_minutes)
         gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
         self._maybe_default_fallback_for_profiles(gflow_profiles)
         fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
@@ -1369,7 +1443,8 @@ class Desktop:
             self.gflow_profiles_var.set(formatted_profiles)
         args = [
             "--gflow-pacing", *values[:5],
-            "--gflow-activity-pause", *values[5:],
+            "--gflow-activity-pause", *values[5:7],
+            "--gflow-profile-switch", *values[7:9],
             "--gflow-fallback", fallback_mode,
         ]
         if gflow_profiles:
@@ -1393,6 +1468,7 @@ class Desktop:
         threading.Thread(target=_worker, daemon=True).start()
 
     def _reset_gflow_profile_status(self, profiles=None):
+        self.gflow_rotation_deadline = None
         if profiles is None:
             try:
                 profiles = parse_gflow_profiles(self.gflow_profiles_var.get())
@@ -1555,15 +1631,25 @@ class Desktop:
                 hit_403 += 1
             elif eff_status == "cooldown_error":
                 err_cd += 1
+        rot_suffix = ""
+        if self.gflow_rotation_deadline is not None:
+            rem_rot = int(round(self.gflow_rotation_deadline - time.monotonic()))
+            if rem_rot > 0:
+                rot_suffix = f" · 轮转冷却 {self._format_profile_countdown(rem_rot)}"
+            else:
+                self.gflow_rotation_deadline = None
         if healthy == total:
-            self.gflow_pool_summary.configure(text=f"● 可用 {healthy}/{total} · 随机轮转", fg="#15803d")
+            self.gflow_pool_summary.configure(
+                text=f"● 可用 {healthy}/{total} · 随机轮转{rot_suffix}",
+                fg="#0369a1" if rot_suffix else "#15803d",
+            )
         elif healthy > 0:
             parts = [f"可用 {healthy}/{total}"]
             if hit_403:
                 parts.append(f"{hit_403} 个 Hit 403")
             if err_cd:
                 parts.append(f"{err_cd} 个异常冷却")
-            self.gflow_pool_summary.configure(text="● " + " · ".join(parts), fg="#b45309")
+            self.gflow_pool_summary.configure(text="● " + " · ".join(parts) + rot_suffix, fg="#b45309")
         else:
             fallback_label = "MiniMax 回退" if GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get()) == GFLOW_FALLBACK_LOCAL else "Vertex 回退"
             reason = f"全部 Hit 403（{fallback_label}）" if hit_403 == total else f"全部冷却中（{fallback_label}）"
@@ -2474,8 +2560,13 @@ class Desktop:
             panel = self.progress_panels.get(lane)
             if event.get("asset_progress") and panel:
                 panel.update_asset_card(event["asset_progress"])
-            if event.get("countdown") and panel:
-                panel.update_countdown(event["countdown"])
+            if event.get("countdown"):
+                cd_ev = event["countdown"]
+                if panel:
+                    panel.update_countdown(cd_ev)
+                if cd_ev.get("key") == "gflow:rotation":
+                    self.gflow_rotation_deadline = cd_ev.get("deadline")
+                    self._update_gflow_pool_summary(time.time())
             if "gflow_profiles" in event:
                 self.update_gflow_profile_status(event["gflow_profiles"])
             if "gflow_profiles_detected" in event:
@@ -2610,6 +2701,8 @@ class Desktop:
                 self.active = False
                 self.recovery_run = False
                 self.recovery_title = ""
+                self.gflow_rotation_deadline = None
+                self._update_gflow_pool_summary(time.time())
                 self.refresh_generation_entries()
                 self.push_button.state(["disabled" if self.task_draft else "!disabled"])
                 self.retry_button.state(["!disabled"] if exit_code and not self.running_task else ["disabled"])
@@ -2754,6 +2847,7 @@ def main():
     parser.add_argument("--max-workers", type=int, choices=(1, 2, 3), default=1, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-pacing", nargs=5, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-activity-pause", nargs=2, type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-profile-switch", nargs=2, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
                         help=argparse.SUPPRESS)
     parser.add_argument("--gflow-profiles", default=None, help=argparse.SUPPRESS)
@@ -2770,6 +2864,13 @@ def main():
             if args.gflow_activity_pause is not None:
                 minimum, maximum = args.gflow_activity_pause
                 pacing = replace(pacing or GFlowPacing(), activity_min_minutes=minimum, activity_max_minutes=maximum)
+            if args.gflow_profile_switch is not None:
+                sw_min, sw_max = args.gflow_profile_switch
+                pacing = replace(
+                    pacing or GFlowPacing(),
+                    profile_switch_min_minutes=sw_min,
+                    profile_switch_max_minutes=sw_max,
+                )
             parsed_profiles = parse_gflow_profiles(args.gflow_profiles) if args.gflow_profiles else ()
         except ValueError as exc:
             parser.error(str(exc))

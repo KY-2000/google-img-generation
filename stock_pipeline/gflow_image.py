@@ -324,6 +324,8 @@ class GFlowPacing:
     pause_max_minutes: int = 30
     activity_min_minutes: int = 30
     activity_max_minutes: int = 60
+    profile_switch_min_minutes: int = 2
+    profile_switch_max_minutes: int = 5
 
     def __post_init__(self):
         if not 0 <= self.upscale_min_seconds <= self.upscale_max_seconds:
@@ -334,6 +336,8 @@ class GFlowPacing:
             raise ValueError("gflow batch pause must have minimum ≤ maximum (nonnegative minutes).")
         if not 1 <= self.activity_min_minutes <= self.activity_max_minutes:
             raise ValueError("gflow unusual activity pause must have 1 ≤ minimum ≤ maximum (minutes).")
+        if not 0 <= self.profile_switch_min_minutes <= self.profile_switch_max_minutes:
+            raise ValueError("gflow profile rotation cooldown must have 0 ≤ minimum ≤ maximum (minutes).")
 
 
 @dataclass
@@ -442,6 +446,7 @@ class GFlowImages:
         self._retry_at: float | None = None
         self._finished_since_pause = 0
         self._pause_until = 0.0
+        self._next_profile_switch_at = 0.0
         self._thinking_control_unavailable: set[str | None] = set()
         self._upscale_profile_flag_unsupported = False
         self._profile_states: dict[str, GFlowProfileState] = {
@@ -465,6 +470,39 @@ class GFlowImages:
                 state.hits_403 = int(entry.get("hits_403") or 0)
                 state.last_stage = str(entry.get("last_stage") or "Hit 403")
                 state.last_error = str(entry.get("last_error") or "")
+
+    def _schedule_profile_switch_cooldown(self, now: float) -> int:
+        min_sec = self.pacing.profile_switch_min_minutes * 60
+        max_sec = self.pacing.profile_switch_max_minutes * 60
+        if max_sec <= 0:
+            self._next_profile_switch_at = 0.0
+            return 0
+        delay = randint(min_sec, max_sec)
+        self._next_profile_switch_at = now + delay
+        return delay
+
+    def _wait_for_profile_switch(self, *, asset_id: str, progress, on_wait, reason: str = "") -> None:
+        deadline = self._next_profile_switch_at
+        if not deadline:
+            return
+        now = monotonic()
+        remaining = deadline - now
+        if remaining <= 0:
+            self._next_profile_switch_at = 0.0
+            return
+        mins, secs = divmod(max(1, int(round(remaining))), 60)
+        label = f"gflow 轮转冷却 · {reason}" if reason else "gflow 轮转冷却 · 等待切换下一个 profile"
+        if not self.should_stop():
+            progress(
+                f"gflow profile rotation cooldown: waiting {mins}m{secs:02d}s "
+                f"before switching profile for {asset_id}"
+            )
+        on_wait("rotation", label, deadline)
+        try:
+            self._wait_until(deadline)
+        finally:
+            on_wait("rotation", "", None)
+        self._next_profile_switch_at = 0.0
 
     def _save_profile_cooldowns(self, now_mono: float, progress=None) -> None:
         if self.cooldown_path is None or not self._profile_states:
@@ -713,6 +751,22 @@ class GFlowImages:
         self._refresh_profiles(now, progress=progress)
         self._wait_until(0)
 
+        # Wait out any inter-image profile rotation cooldown before claiming the next asset,
+        # unless every profile is already in 403/error cooldown (where we fall back immediately).
+        if (
+            self._executable is not None
+            and self._next_profile_switch_at > now
+            and not self._all_profiles_unhealthy(now)
+        ):
+            self._wait_for_profile_switch(
+                asset_id=asset_id,
+                progress=progress,
+                on_wait=on_wait,
+                reason="等待流转到下一个 profile",
+            )
+            now = monotonic()
+            self._refresh_profiles(now, progress=progress)
+
         # If no profile is immediately ready, but some are only in voluntary batch pause (not 403/error),
         # wait for the earliest batch pause to expire instead of falling back unnecessarily.
         ready_now = [s for s in self._profile_states.values() if s.is_ready(now)]
@@ -818,12 +872,21 @@ class GFlowImages:
                 )
                 self._emit_profile_status()
                 if remaining_ready > 0:
+                    switch_delay = self._schedule_profile_switch_cooldown(now)
                     progress(
                         f"gflow profile [{chosen.name}] hit 403 / unusual activity; cooling down {minutes} min. "
                         f"Switching to remaining {remaining_ready} healthy profile(s) for {asset_id}.\n"
                         f"{self.redact(exc)}"
                     )
+                    if switch_delay > 0:
+                        self._wait_for_profile_switch(
+                            asset_id=asset_id,
+                            progress=progress,
+                            on_wait=on_wait,
+                            reason=f"{chosen.name} Hit 403，等待切下一个 profile",
+                        )
                 else:
+                    self._next_profile_switch_at = 0.0
                     progress(
                         f"gflow profile [{chosen.name}] hit 403 / unusual activity; cooling down {minutes} min. "
                         f"No healthy gflow profiles left for {asset_id}.\n"
@@ -848,12 +911,21 @@ class GFlowImages:
                 )
                 self._emit_profile_status()
                 if remaining_ready > 0:
+                    switch_delay = self._schedule_profile_switch_cooldown(now)
                     progress(
                         f"gflow profile [{chosen.name}] failed; cooling down {GFLOW_RETRY_MINUTES} min. "
                         f"Switching to remaining {remaining_ready} healthy profile(s) for {asset_id}.\n"
                         f"{self.redact(exc)}"
                     )
+                    if switch_delay > 0:
+                        self._wait_for_profile_switch(
+                            asset_id=asset_id,
+                            progress=progress,
+                            on_wait=on_wait,
+                            reason=f"{chosen.name} 异常，等待切下一个 profile",
+                        )
                 else:
+                    self._next_profile_switch_at = 0.0
                     progress(
                         f"gflow profile [{chosen.name}] failed; cooling down {GFLOW_RETRY_MINUTES} min. "
                         f"No healthy gflow profiles left for {asset_id}.\n"
@@ -891,6 +963,13 @@ class GFlowImages:
             else:
                 chosen.status = "ready"
                 chosen.last_stage = "正常"
+            switch_delay = self._schedule_profile_switch_cooldown(now)
+            if switch_delay > 0:
+                mins, secs = divmod(switch_delay, 60)
+                progress(
+                    f"gflow profile [{chosen.name}] finished {asset_id}; "
+                    f"next profile rotation cooldown set to {mins}m{secs:02d}s"
+                )
             self._emit_profile_status()
             return image_bytes
 

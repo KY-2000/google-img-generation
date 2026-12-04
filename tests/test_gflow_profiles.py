@@ -130,7 +130,7 @@ class GFlowMultiProfileRotationTests(unittest.TestCase):
             return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
 
         snapshots_seen: list[list[dict]] = []
-        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
         def fake_pick(cands):
             target = next(picked_order)
             return next(s for s in cands if s.name == target)
@@ -184,7 +184,7 @@ class GFlowMultiProfileRotationTests(unittest.TestCase):
             _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
             return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
 
-        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
         with (
             mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
             mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
@@ -259,6 +259,8 @@ class GFlowMultiProfileRotationTests(unittest.TestCase):
             pause_after_images=0,
             activity_min_minutes=30,
             activity_max_minutes=30,
+            profile_switch_min_minutes=0,
+            profile_switch_max_minutes=0,
         )
         with (
             mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
@@ -393,7 +395,7 @@ class OrchestratorMultiProfileFallbackTests(unittest.TestCase):
                 _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
                 return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
 
-            pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+            pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
             with (
                 mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
                 mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
@@ -635,6 +637,8 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
             pause_after_images=0,
             activity_min_minutes=30,
             activity_max_minutes=30,
+            profile_switch_min_minutes=0,
+            profile_switch_max_minutes=0,
         )
         with tempfile.TemporaryDirectory() as tmp:
             cd_path = Path(tmp) / "gflow_profile_cooldown.json"
@@ -712,7 +716,7 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
             _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
             return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
 
-        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
 
         def pick_next(cands):
             target = next(picked)
@@ -792,6 +796,164 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
                         worker_args[worker_args.index("--gflow-profiles") + 1],
                         "flow-1,flow-2,flow-3,flow-4,flow-5",
                     )
+                    self.assertEqual(
+                        worker_args[worker_args.index("--gflow-profile-switch") + 1 : worker_args.index("--gflow-profile-switch") + 3],
+                        ["2", "5"],
+                    )
+            finally:
+                root_tk.destroy()
+
+    def test_global_profile_rotation_cooldown_between_images_and_403_switches_and_stop(self):
+        defaults = GFlowPacing()
+        self.assertEqual((defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes), (2, 5))
+        with self.assertRaises(ValueError):
+            GFlowPacing(profile_switch_min_minutes=6, profile_switch_max_minutes=2)
+
+        now = [1000.0]
+        waited_events: list[tuple[str, str, float | None]] = []
+        sleep_durations: list[float] = []
+        fail_403: set[str] = set()
+        stop_flag = [False]
+
+        def fake_sleep(dt: float):
+            sleep_durations.append(dt)
+            now[0] += dt
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            profile = _arg_value(cmd, "--profile")
+            if subcmd == "t2i":
+                if profile in fail_403:
+                    return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            activity_min_minutes=30,
+            activity_max_minutes=30,
+            profile_switch_min_minutes=2,
+            profile_switch_max_minutes=5,
+        )
+        # randint returns 180s (3m00s) for rotation delays and 30 for activity_min_minutes
+        def fake_randint(lo: int, hi: int) -> int:
+            return 180 if (lo, hi) == (120, 300) else lo
+
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "monotonic", side_effect=lambda: now[0]),
+            mock.patch.object(gflow_image, "sleep", side_effect=fake_sleep),
+            mock.patch.object(gflow_image, "randint", side_effect=fake_randint),
+            mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages(
+                "gemini-3-pro-image",
+                pacing=pacing,
+                should_stop=lambda: stop_flag[0],
+                fallback_mode=GFLOW_FALLBACK_LOCAL,
+                profiles=("p1", "p2"),
+            )
+
+            # Image 1: starts IMMEDIATELY with zero rotation sleep, then schedules 180s for next image
+            img1 = client.generate(
+                asset_id="AST000001", prompt="p1", aspect_ratio="1:1",
+                thinking_level=None, progress=lambda *_: None,
+                on_wait=lambda k, l, d: waited_events.append((k, l, d)),
+            )
+            self.assertIsNotNone(img1)
+            self.assertEqual(sum(sleep_durations), 0.0)
+            self.assertEqual(now[0], 1000.0)
+
+            # Simulate 30s elapsed doing metadata/upload before Image 2 starts -> only waits remaining 150s!
+            now[0] += 30.0
+            sleep_durations.clear()
+            waited_events.clear()
+            fail_403.add("p1")  # On Image 2: p1 hits 403 -> waits 180s -> switches to p2 -> succeeds!
+            img2 = client.generate(
+                asset_id="AST000002", prompt="p2", aspect_ratio="1:1",
+                thinking_level=None, progress=lambda *_: None,
+                on_wait=lambda k, l, d: waited_events.append((k, l, d)),
+            )
+            self.assertIsNotNone(img2)
+            self.assertEqual(client.last_used_profile, "p2")
+            # 150s inter-image wait + 180s 403-to-p2 switch wait = 330s total
+            self.assertAlmostEqual(sum(sleep_durations), 330.0, places=2)
+            rotation_starts = [ev for ev in waited_events if ev[0] == "rotation" and ev[2] is not None]
+            rotation_clears = [ev for ev in waited_events if ev[0] == "rotation" and ev[2] is None]
+            self.assertEqual(len(rotation_starts), 2)
+            self.assertEqual(len(rotation_clears), 2)
+
+            # Image 3: p2 also hits 403 -> NO healthy profiles remain -> NO extra 180s wait before MiniMax fallback!
+            now[0] += 180.0  # inter-image cooldown already elapsed
+            sleep_durations.clear()
+            fail_403.add("p2")
+            img3 = client.generate(
+                asset_id="AST000003", prompt="p3", aspect_ratio="1:1",
+                thinking_level=None, progress=lambda *_: None,
+                on_wait=lambda k, l, d: waited_events.append((k, l, d)),
+            )
+            self.assertIsNone(img3)
+            self.assertEqual(sum(sleep_durations), 0.0)
+
+            # Stop request during rotation cooldown raises GFlowDeferred cleanly
+            now[0] += 2000.0  # both profiles recover from 30m 403 cooldown
+            fail_403.clear()
+            client._next_profile_switch_at = now[0] + 180.0
+            stop_flag[0] = True
+            with self.assertRaises(gflow_image.GFlowDeferred):
+                client.generate(
+                    asset_id="AST000004", prompt="p4", aspect_ratio="1:1",
+                    thinking_level=None, progress=lambda *_: None,
+                )
+
+    def test_gui_and_cli_persist_and_forward_profile_rotation_cooldown(self):
+        import time as _time
+        import tkinter as tk
+
+        cli_default = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4"])
+        self.assertEqual((cli_default.gflow_profile_switch_min, cli_default.gflow_profile_switch_max), (2, 5))
+        cli_custom = run_stock_pipeline.parse_args([
+            "--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4",
+            "--gflow-profile-switch-min", "3", "--gflow-profile-switch-max", "7",
+        ])
+        self.assertEqual((cli_custom.gflow_profile_switch_min, cli_custom.gflow_profile_switch_max), (3, 7))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (2, 5))
+            stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
+            stock_batch_manager.save_gflow_profile_switch_pref(tmp_root, 3, 6)
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 6))
+            # Saving profiles later preserves the saved rotation cooldown range
+            stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 6))
+
+            try:
+                root_tk = tk.Tk()
+            except tk.TclError as exc:
+                self.skipTest(f"Tk display unavailable: {exc}")
+            try:
+                root_tk.withdraw()
+                with (
+                    mock.patch.object(stock_batch_manager, "ROOT", tmp_root),
+                    mock.patch.object(stock_batch_manager.Desktop, "poll", lambda self: None),
+                ):
+                    app = stock_batch_manager.Desktop(root_tk)
+                    self.assertEqual((app.gflow_values[7].get(), app.gflow_values[8].get()), ("3", "6"))
+                    args = app.gflow_worker_args()
+                    sw_idx = args.index("--gflow-profile-switch")
+                    self.assertEqual(args[sw_idx + 1 : sw_idx + 3], ["3", "6"])
+                    act_idx = args.index("--gflow-activity-pause")
+                    self.assertEqual(args[act_idx + 1 : act_idx + 3], ["30", "60"])
+
+                    # Live rotation countdown renders in pool summary
+                    app.gflow_rotation_deadline = _time.monotonic() + 145.0
+                    app._update_gflow_pool_summary(_time.time())
+                    self.assertIn("轮转冷却", app.gflow_pool_summary.cget("text"))
             finally:
                 root_tk.destroy()
 

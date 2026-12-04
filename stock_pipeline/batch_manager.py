@@ -704,10 +704,16 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
                 if resolved_gflow_profiles:
+                    rotation_note = (
+                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min between profile switches"
+                        if pacing.profile_switch_max_minutes > 0
+                        else "disabled"
+                    )
                     log(
                         f"gflow 403 handling: cool down rejected profile for {pacing.activity_min_minutes}–"
                         f"{pacing.activity_max_minutes} min (persisted across restarts) and switch to other healthy "
-                        f"profiles; fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable",
+                        f"profiles; fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable "
+                        f"(profile rotation cooldown: {rotation_note})",
                         "Generation",
                     )
                 elif gflow_fallback == GFLOW_FALLBACK_LOCAL:

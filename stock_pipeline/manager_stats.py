@@ -1017,9 +1017,14 @@ def run_recovery(
                 if resolved_gflow_profiles:
                     report["gflow_profiles"] = list(resolved_gflow_profiles)
                     emit({"gflow_profiles": gflow_client.profile_snapshots()})
+                    rotation_note = (
+                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min"
+                        if pacing.profile_switch_max_minutes > 0
+                        else "disabled"
+                    )
                     log(
                         f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
-                        f"({len(resolved_gflow_profiles)} configured)",
+                        f"({len(resolved_gflow_profiles)} configured; rotation cooldown: {rotation_note})",
                         "Generation",
                     )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
