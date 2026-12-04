@@ -60,6 +60,7 @@ TIME_RANGES: tuple[tuple[str, str], ...] = (
     ("last_7_days", "Last 7 Days"),
     ("last_3_days", "Last 3 Days"),
     ("yesterday", "Yesterday"),
+    ("today", "Today"),
 )
 TIME_RANGE_KEYS = {key for key, _ in TIME_RANGES}
 RECOVERY_MODES = ("images", "metadata", "uploads", "all")
@@ -83,6 +84,8 @@ def time_window_bounds(
     if current.tzinfo is None:
         current = current.astimezone()
     today_start = current.replace(hour=0, minute=0, second=0, microsecond=0)
+    if range_key == "today":
+        return today_start, None
     if range_key == "yesterday":
         return today_start - timedelta(days=1), today_start
     days_map = {
@@ -103,7 +106,7 @@ def format_time_window_label(range_key: str, *, now: datetime | None = None) -> 
     current = now if now is not None else datetime.now().astimezone()
     if current.tzinfo is None:
         current = current.astimezone()
-    if end is not None:
+    if end is not None or start.date() == current.date():
         return f"{start.strftime('%Y-%m-%d')} (local)"
     return f"{start.strftime('%Y-%m-%d')} – {current.strftime('%Y-%m-%d')} (local)"
 

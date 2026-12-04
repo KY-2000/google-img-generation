@@ -18,6 +18,7 @@ from stock_pipeline.manager_stats import (
     TIME_RANGES,
     classify_recovery_assets,
     collect_statistics,
+    format_time_window_label,
     run_recovery,
     time_window_bounds,
 )
@@ -53,18 +54,21 @@ def _write_receipts(batch: Path, receipts: Path) -> None:
 
 
 class TimeWindowTests(unittest.TestCase):
-    def test_six_windows_monotonic_and_local_boundaries(self):
+    def test_seven_windows_monotonic_and_local_boundaries(self):
         tz = timezone(timedelta(hours=8))
         now = datetime(2026, 12, 4, 15, 30, 0, tzinfo=tz)
         today_start = datetime(2026, 12, 4, 0, 0, 0, tzinfo=tz)
 
-        self.assertEqual(len(TIME_RANGES), 6)
+        self.assertEqual(len(TIME_RANGES), 7)
         self.assertEqual(time_window_bounds("all_time", now=now), (None, None))
+        self.assertEqual(time_window_bounds("today", now=now), (today_start, None))
         self.assertEqual(time_window_bounds("yesterday", now=now), (today_start - timedelta(days=1), today_start))
         self.assertEqual(time_window_bounds("last_3_days", now=now), (today_start - timedelta(days=2), None))
         self.assertEqual(time_window_bounds("last_7_days", now=now), (today_start - timedelta(days=6), None))
         self.assertEqual(time_window_bounds("last_14_days", now=now), (today_start - timedelta(days=13), None))
         self.assertEqual(time_window_bounds("last_30_days", now=now), (today_start - timedelta(days=29), None))
+        self.assertEqual(format_time_window_label("today", now=now), "2026-12-04 (local)")
+        self.assertEqual(format_time_window_label("yesterday", now=now), "2026-12-03 (local)")
 
         with self.assertRaises(ValueError):
             time_window_bounds("last_99_days", now=now)
@@ -219,6 +223,13 @@ class StatisticsAndRecoveryTests(unittest.TestCase):
         self.assertEqual(all_stats["uploaded_images"], 3)
         self.assertEqual(all_stats["image_model_calls"], 2)
         self.assertEqual(all_stats["metadata_model_calls"], 1)
+
+        today_stats = collect_statistics(self.root, "today", now=now)["metrics"]
+        self.assertEqual(today_stats["attempted_images"], 1)  # today IMAGE_QC_FAILED only
+        self.assertEqual(today_stats["images_generated"], 0)
+        self.assertEqual(today_stats["metadata_generated"], 0)
+        self.assertEqual(today_stats["uploaded_images"], 0)
+        self.assertEqual(today_stats["image_model_calls"], 0)  # yesterday's legacy report excluded
 
         yest_stats = collect_statistics(self.root, "yesterday", now=now)["metrics"]
         self.assertEqual(yest_stats["attempted_images"], 1)
@@ -821,6 +832,15 @@ class DesktopStatsTabUITests(unittest.TestCase):
             img_empty_items = tab.image_calls_tree.get_children()
             self.assertEqual(len(img_empty_items), 1)
             self.assertEqual(tab.image_calls_tree.item(img_empty_items[0], "tags"), ("empty",))
+
+            # Switch to Today: today's 4 image calls reappear while 40-day-old metadata calls remain 0
+            self.assertIn("today", tab.range_buttons)
+            self.assertEqual(tab.range_buttons["today"].cget("text"), "Today")
+            tab.select_range("today")
+            self.assertEqual(tab.selected_window(), "today")
+            self.assertEqual(tab.kpi_values["image_model_calls"].get(), "4")
+            self.assertEqual(tab.kpi_values["metadata_model_calls"].get(), "0")
+            self.assertEqual(len(tab.image_calls_tree.get_children()), 4)
 
             # Busy locking disables all 4 buttons and restores them cleanly
             tab.set_busy(True)

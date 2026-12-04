@@ -179,7 +179,7 @@ class StatsRecoveryTab:
         style.configure("CardMuted.TLabel", background="#ffffff", foreground="#536879", font=("Segoe UI", 9))
         style.configure("CardTitle.TLabel", background="#ffffff", foreground="#162230", font=("Segoe UI Semibold", 11))
         style.configure("StatsMetric.TLabel", background="#ffffff", foreground="#162230", font=("Segoe UI Semibold", 18))
-        style.configure("Range.TButton", background="#ffffff", foreground="#162230", font=("Segoe UI", 9), padding=(10, 4))
+        style.configure("Range.TButton", background="#ffffff", foreground="#162230", font=("Segoe UI", 9), padding=(10, 4), width=0)
         style.map("Range.TButton", background=[("active", "#dce7ee")])
         style.configure(
             "RangeActive.TButton",
@@ -187,6 +187,7 @@ class StatsRecoveryTab:
             foreground="#ffffff",
             font=("Segoe UI Semibold", 9),
             padding=(10, 4),
+            width=0,
         )
         style.map("RangeActive.TButton", background=[("active", "#246489")], foreground=[("active", "#ffffff")])
         style.configure("Recover.TButton", font=("Segoe UI Semibold", 9), padding=(11, 6))
