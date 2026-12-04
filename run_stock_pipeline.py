@@ -20,6 +20,9 @@ from stock_pipeline.billing_reconciler import BigQueryBillingReconciler
 from stock_pipeline.candidate_conversion import convert_candidates, write_queue_atomic
 from stock_pipeline.contracts import load_topic_queue
 from stock_pipeline.gflow_image import (
+    GFLOW_BROWSER_ENGINES,
+    GFLOW_BROWSER_VISIBILITIES,
+    GFLOW_ENGINE_PLAYWRIGHT,
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
@@ -28,6 +31,10 @@ from stock_pipeline.gflow_image import (
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
     GFLOW_PROFILE_COOLDOWN_FILE,
+    GFLOW_PROFILE_PROJECTS_FILE,
+    GFLOW_TRANSPORT_AUTO,
+    GFLOW_TRANSPORTS,
+    GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
     parse_gflow_profiles,
@@ -112,6 +119,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--gflow-profile-switch-max", type=int, default=5,
         help="Maximum random cooldown in minutes between gflow profile transitions (default: 5; 0 disables).",
+    )
+    parser.add_argument(
+        "--gflow-browser-visibility", choices=GFLOW_BROWSER_VISIBILITIES, default=GFLOW_VISIBILITY_AUTO,
+        help="gflow Chrome visibility policy (headed recommended against 403; default: auto).",
+    )
+    parser.add_argument(
+        "--gflow-browser-engine", choices=GFLOW_BROWSER_ENGINES, default=GFLOW_ENGINE_PLAYWRIGHT,
+        help="gflow browser engine (patchright avoids Runtime.enable CDP leak on headed path; default: playwright).",
+    )
+    parser.add_argument(
+        "--gflow-transport", choices=GFLOW_TRANSPORTS, default=GFLOW_TRANSPORT_AUTO,
+        help="gflow transport strategy (auto or ui_automation; default: auto).",
+    )
+    parser.add_argument(
+        "--gflow-no-reuse-project", action="store_true",
+        help="Disable per-profile standing --project reuse (not recommended; increases project churn).",
     )
     args = parser.parse_args(argv)
     if args.gflow_profiles is not None:
@@ -208,6 +231,13 @@ def main(argv: list[str] | None = None) -> int:
                 fallback_mode=args.gflow_fallback,
                 profiles=args.gflow_profiles,
                 cooldown_path=(project_root / GFLOW_PROFILE_COOLDOWN_FILE) if args.gflow_profiles else None,
+                project_store_path=(
+                    (project_root / GFLOW_PROFILE_PROJECTS_FILE)
+                    if (args.gflow_profiles and not args.gflow_no_reuse_project) else None
+                ),
+                browser_visibility=args.gflow_browser_visibility,
+                browser_engine=args.gflow_browser_engine,
+                transport=args.gflow_transport,
             )
             if args.gflow_profiles:
                 print(

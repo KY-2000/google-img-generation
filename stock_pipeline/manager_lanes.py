@@ -9,7 +9,12 @@ from threading import Event, Lock
 import time
 
 from .batch_manager import model_call_rows, preview_queues, run_manager
-from .gflow_image import GFLOW_FALLBACK_VERTEX
+from .gflow_image import (
+    GFLOW_ENGINE_PLAYWRIGHT,
+    GFLOW_FALLBACK_VERTEX,
+    GFLOW_TRANSPORT_AUTO,
+    GFLOW_VISIBILITY_AUTO,
+)
 from .local_image_test import (
     ANSI_ESCAPE,
     LOCAL_IMAGE_MODELS,
@@ -131,7 +136,11 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
               cdp, profile, image_model, metadata_model, metadata_provider, temperature, top_p,
               max_images, max_workers, selected_by_lane=None, text_encoder=None, image_quant="Q4",
               image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None,
-              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX, gflow_profiles=None):
+              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX, gflow_profiles=None,
+              gflow_browser_visibility=GFLOW_VISIBILITY_AUTO,
+              gflow_browser_engine=GFLOW_ENGINE_PLAYWRIGHT,
+              gflow_transport=GFLOW_TRANSPORT_AUTO,
+              gflow_reuse_project=True):
     lanes = ("cloud", "local") if route == "both" else (route,)
     plans = {lane: [source for source in sources
                     if selected_by_lane is None or source.source_file in selected_by_lane[lane]] for lane in lanes}
@@ -219,6 +228,14 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                 options["gflow_pacing"] = gflow_pacing
             if gflow_profiles:
                 options["gflow_profiles"] = gflow_profiles
+            if gflow_browser_visibility != GFLOW_VISIBILITY_AUTO:
+                options["gflow_browser_visibility"] = gflow_browser_visibility
+            if gflow_browser_engine != GFLOW_ENGINE_PLAYWRIGHT:
+                options["gflow_browser_engine"] = gflow_browser_engine
+            if gflow_transport != GFLOW_TRANSPORT_AUTO:
+                options["gflow_transport"] = gflow_transport
+            if not gflow_reuse_project:
+                options["gflow_reuse_project"] = False
             if gflow_fallback != GFLOW_FALLBACK_VERTEX or gflow_profiles:
                 options["gflow_fallback"] = gflow_fallback
                 options["local_gpu_lock"] = local_gpu_lock

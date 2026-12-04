@@ -31,6 +31,7 @@ from .cli_metadata import (
     parse_metadata_chain_spec,
 )
 from .gflow_image import (
+    GFLOW_ENGINE_PLAYWRIGHT,
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
@@ -39,6 +40,9 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
     GFLOW_PROFILE_COOLDOWN_FILE,
+    GFLOW_PROFILE_PROJECTS_FILE,
+    GFLOW_TRANSPORT_AUTO,
+    GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
     parse_gflow_profiles,
@@ -313,6 +317,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 gflow_pacing: GFlowPacing | None = None,
                 gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
                 gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
+                gflow_browser_visibility: str = GFLOW_VISIBILITY_AUTO,
+                gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
+                gflow_transport: str = GFLOW_TRANSPORT_AUTO,
+                gflow_reuse_project: bool = True,
                 local_gpu_lock: Lock | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
@@ -641,6 +649,13 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     fallback_mode=gflow_fallback,
                     profiles=resolved_gflow_profiles,
                     cooldown_path=(root / GFLOW_PROFILE_COOLDOWN_FILE) if resolved_gflow_profiles else None,
+                    project_store_path=(
+                        (root / GFLOW_PROFILE_PROJECTS_FILE)
+                        if (resolved_gflow_profiles and gflow_reuse_project) else None
+                    ),
+                    browser_visibility=gflow_browser_visibility,
+                    browser_engine=gflow_browser_engine,
+                    transport=gflow_transport,
                     on_profile_status=(
                         (lambda snapshots: emit({"gflow_profiles": snapshots}))
                         if resolved_gflow_profiles else None
@@ -652,7 +667,19 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     emit({"gflow_profiles": gflow_client.profile_snapshots()})
                     log(
                         f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
-                        f"({len(resolved_gflow_profiles)} configured)",
+                        f"({len(resolved_gflow_profiles)} configured; "
+                        f"visibility={gflow_browser_visibility}, engine={gflow_browser_engine}, "
+                        f"transport={gflow_transport}, standing_project={'on' if gflow_reuse_project else 'off'})",
+                        "Generation",
+                    )
+                elif (
+                    gflow_browser_visibility != GFLOW_VISIBILITY_AUTO
+                    or gflow_browser_engine != GFLOW_ENGINE_PLAYWRIGHT
+                    or gflow_transport != GFLOW_TRANSPORT_AUTO
+                ):
+                    log(
+                        f"gflow browser policy: visibility={gflow_browser_visibility}, "
+                        f"engine={gflow_browser_engine}, transport={gflow_transport}",
                         "Generation",
                     )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:

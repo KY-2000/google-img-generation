@@ -958,5 +958,427 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
                 root_tk.destroy()
 
 
+class GFlowAntiWafTests(unittest.TestCase):
+    def test_standing_project_reuse_discovery_pinning_stale_invalidation_and_flag_fallback(self):
+        calls: list[list[str]] = []
+        catalog: dict[str, list[dict]] = {
+            "p1": [
+                {"project_id": "proj-other-1111", "title": "random"},
+                {"project_id": "proj-batch-p1", "title": "stock-batch-p1"},
+            ],
+            "p2": [],
+            "p3": [],
+        }
+        fail_stale_once = [True]
+
+        def fake_run(cmd, **kwargs):
+            calls.append(list(cmd))
+            if cmd[1:3] == ["project", "list"]:
+                prof = _arg_value(cmd, "--profile")
+                return subprocess.CompletedProcess(
+                    cmd, 0, json.dumps({"status": "ok", "projects": catalog.get(prof, [])}), ""
+                )
+            subcmd = cmd[2]
+            prof = _arg_value(cmd, "--profile")
+            proj = _arg_value(cmd, "--project")
+            if subcmd == "t2i":
+                if prof == "p2" and proj is None:
+                    catalog["p2"] = [{"project_id": "proj-new-p2", "title": "stock-batch-p2"}]
+                if prof == "p3" and proj == "proj-stale-p3" and fail_stale_once[0]:
+                    fail_stale_once[0] = False
+                    return subprocess.CompletedProcess(cmd, 12, "", "Error: Project not found")
+                if prof == "p3" and proj is None:
+                    catalog["p3"] = [{"project_id": "proj-fresh-p3", "title": "stock-batch-p3"}]
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            profile_switch_min_minutes=0,
+            profile_switch_max_minutes=0,
+        )
+        pick_order = iter(["p1", "p2", "p2", "p3"])
+
+        def pick_next(cands):
+            target = next(pick_order)
+            return next(s for s in cands if s.name == target)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "gflow_profile_projects.json"
+            gflow_image.write_gflow_profile_projects(store, {"p3": "proj-stale-p3"})
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "choice", side_effect=pick_next),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                client = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    profiles=("p1", "p2", "p3"),
+                    project_store_path=store,
+                )
+                for idx in range(4):
+                    img = client.generate(
+                        asset_id=f"AST00000{idx + 1}",
+                        prompt=f"prompt {idx}",
+                        aspect_ratio="1:1",
+                        thinking_level=None,
+                        progress=lambda *_: None,
+                    )
+                    self.assertIsNotNone(img)
+
+            saved = gflow_image.read_gflow_profile_projects(store)
+            self.assertEqual(saved, {"p1": "proj-batch-p1", "p2": "proj-new-p2", "p3": "proj-fresh-p3"})
+
+        t2i_cmds = [c for c in calls if c[1:3] == ["image", "t2i"]]
+        upscale_cmds = [c for c in calls if c[1:3] == ["image", "upscale"]]
+        # p1 adopted existing stock-batch-p1 project immediately for both t2i & upscale
+        self.assertEqual(_arg_value(t2i_cmds[0], "--project"), "proj-batch-p1")
+        self.assertEqual(_arg_value(upscale_cmds[0], "--project"), "proj-batch-p1")
+        # p2 created with --project-name stock-batch-p2 on first t2i, then pinned for upscale + second t2i
+        self.assertIsNone(_arg_value(t2i_cmds[1], "--project"))
+        self.assertEqual(_arg_value(t2i_cmds[1], "--project-name"), "stock-batch-p2")
+        self.assertEqual(_arg_value(upscale_cmds[1], "--project"), "proj-new-p2")
+        self.assertEqual(_arg_value(t2i_cmds[2], "--project"), "proj-new-p2")
+        # p3 hit stale project error, invalidated, retried with --project-name stock-batch-p3, pinned fresh
+        self.assertEqual(_arg_value(t2i_cmds[3], "--project"), "proj-stale-p3")
+        self.assertIsNone(_arg_value(t2i_cmds[4], "--project"))
+        self.assertEqual(_arg_value(t2i_cmds[4], "--project-name"), "stock-batch-p3")
+        self.assertEqual(_arg_value(upscale_cmds[3], "--project"), "proj-fresh-p3")
+
+        # Unknown --project option degrades cleanly without failing the image
+        unknown_calls: list[list[str]] = []
+
+        def fake_unknown_project(cmd, **kwargs):
+            unknown_calls.append(list(cmd))
+            if cmd[1:3] == ["image", "t2i"] and "--project" in cmd:
+                return subprocess.CompletedProcess(cmd, 2, "", "Error: No such option: --project")
+            if cmd[1:3] == ["image", "t2i"]:
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store2 = Path(tmp) / "projects.json"
+            gflow_image.write_gflow_profile_projects(store2, {"p1": "proj-1"})
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_unknown_project),
+            ):
+                client2 = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    profiles=("p1",),
+                    project_store_path=store2,
+                )
+                img = client2.generate(
+                    asset_id="AST000010", prompt="p", aspect_ratio="1:1", thinking_level=None, progress=lambda *_: None
+                )
+                self.assertIsNotNone(img)
+                self.assertTrue(client2._project_flag_unsupported)
+                self.assertFalse(any("--project" in c for c in unknown_calls if c[1:3] == ["image", "upscale"]))
+
+    def test_anti_waf_env_vars_and_patchright_exit_24_auto_fallback(self):
+        seen_envs: list[dict[str, str]] = []
+        logs: list[str] = []
+        first_call = [True]
+
+        def fake_run(cmd, **kwargs):
+            env = dict(kwargs.get("env") or {})
+            seen_envs.append(env)
+            if cmd[1:3] == ["image", "t2i"] and first_call[0]:
+                first_call[0] = False
+                return subprocess.CompletedProcess(cmd, 24, "", "patchright is not installed")
+            if cmd[1:3] == ["image", "t2i"]:
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            profile_switch_min_minutes=0,
+            profile_switch_max_minutes=0,
+        )
+        with (
+            mock.patch.dict("os.environ", {"GFLOW_CLI_BROWSER_ENGINE": "patchright"}, clear=False),
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages(
+                "gemini-3-pro-image",
+                pacing=pacing,
+                profiles=("p1", "p2"),
+                browser_visibility="headed",
+                browser_engine="patchright",
+                transport="ui_automation",
+            )
+            img = client.generate(
+                asset_id="AST000001", prompt="p", aspect_ratio="1:1", thinking_level=None, progress=logs.append
+            )
+            self.assertIsNotNone(img)
+            self.assertEqual(client._effective_browser_engine, "playwright")
+            # Zero 403 hits — exit 24 cleanly downgraded and retried immediately
+            snaps = {s["name"]: s for s in client.profile_snapshots()}
+            self.assertEqual(snaps["p1"]["hits_403"], 0)
+            self.assertEqual(snaps["p1"]["succeeded"], 1)
+
+        # Call 1 tried patchright; Call 2 (retry) and Call 3 (upscale) forced playwright even with patchright in os.environ
+        self.assertEqual(len(seen_envs), 3)
+        self.assertEqual(seen_envs[0]["PYTHONUTF8"], "1")
+        self.assertEqual(seen_envs[0]["GFLOW_CLI_BROWSER_VISIBILITY"], "headed")
+        self.assertEqual(seen_envs[0]["GFLOW_CLI_BROWSER_ENGINE"], "patchright")
+        self.assertEqual(seen_envs[0]["GFLOW_CLI_TRANSPORT"], "ui_automation")
+        self.assertEqual(seen_envs[1]["GFLOW_CLI_BROWSER_ENGINE"], "playwright")
+        self.assertEqual(seen_envs[2]["GFLOW_CLI_BROWSER_ENGINE"], "playwright")
+        self.assertTrue(any("gflow-cli[patchright]" in line for line in logs))
+
+    def test_403_exponential_backoff_and_post_cooldown_probe_lifecycle(self):
+        mono_now = [1000.0]
+        wall_now = [1_765_000_000.0]
+        fail_p1 = [True]
+        logs: list[str] = []
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            prof = _arg_value(cmd, "--profile")
+            if subcmd == "t2i" and prof == "p1" and fail_p1[0]:
+                return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+            if subcmd == "t2i":
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            activity_min_minutes=30,
+            activity_max_minutes=30,
+            profile_switch_min_minutes=0,
+            profile_switch_max_minutes=0,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            cd_path = Path(tmp) / "gflow_profile_cooldown.json"
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "monotonic", side_effect=lambda: mono_now[0]),
+                mock.patch.object(gflow_image, "wall_time", side_effect=lambda: wall_now[0]),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                client = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    profiles=("p1", "p2"),
+                    cooldown_path=cd_path,
+                )
+                # 1st 403 on p1 -> 1x (30 min) cooldown; p2 finishes image 1
+                self.assertIsNotNone(
+                    client.generate(asset_id="AST000001", prompt="a", aspect_ratio="1:1", thinking_level=None, progress=logs.append)
+                )
+                s1 = {s["name"]: s for s in client.profile_snapshots()}["p1"]
+                self.assertEqual(s1["status"], "cooldown_403")
+                self.assertEqual(s1["consecutive_403"], 1)
+                self.assertEqual(s1["backoff_multiplier"], 1)
+                self.assertEqual(s1["cooldown_duration_seconds"], 1800)
+
+                # Advance past 30 min -> p1 becomes ready with needs_probe=True
+                mono_now[0] += 1805.0
+                wall_now[0] += 1805.0
+                s_probe = {s["name"]: s for s in client.profile_snapshots()}["p1"]
+                self.assertEqual(s_probe["status"], "ready")
+                self.assertTrue(s_probe["needs_probe"])
+                self.assertEqual(s_probe["last_stage"], "待探针")
+
+                # Probe on p1 hits 403 again -> escalates to 2x (60 min) cooldown and persists backoff
+                self.assertIsNotNone(
+                    client.generate(asset_id="AST000002", prompt="b", aspect_ratio="1:1", thinking_level=None, progress=logs.append)
+                )
+                s2 = {s["name"]: s for s in client.profile_snapshots()}["p1"]
+                self.assertEqual(s2["status"], "cooldown_403")
+                self.assertEqual(s2["consecutive_403"], 2)
+                self.assertEqual(s2["backoff_multiplier"], 2)
+                self.assertEqual(s2["cooldown_duration_seconds"], 3600)
+                self.assertFalse(s2["needs_probe"])
+                persisted = gflow_image.read_gflow_profile_cooldowns(cd_path, now_epoch=wall_now[0])
+                self.assertEqual(persisted["p1"]["consecutive_403"], 2)
+                self.assertEqual(persisted["p1"]["backoff_multiplier"], 2)
+
+                # Advance past 60 min -> p1 enters probe again -> probe SUCCEEDS -> resets backoff to 1x
+                mono_now[0] += 3605.0
+                wall_now[0] += 3605.0
+                fail_p1[0] = False
+                self.assertIsNotNone(
+                    client.generate(asset_id="AST000003", prompt="c", aspect_ratio="1:1", thinking_level=None, progress=logs.append)
+                )
+                s3 = {s["name"]: s for s in client.profile_snapshots()}["p1"]
+                self.assertEqual(s3["status"], "ready")
+                self.assertEqual(s3["consecutive_403"], 0)
+                self.assertEqual(s3["backoff_multiplier"], 1)
+                self.assertFalse(s3["needs_probe"])
+                self.assertTrue(any("post-403 probe succeeded" in line for line in logs))
+
+    def test_cli_recovery_and_gui_anti_waf_controls_and_probe_backoff_pills(self):
+        import time as _time
+        import tkinter as tk
+
+        # CLI defaults & overrides
+        cli_default = run_stock_pipeline.parse_args(["--queue", "q.json"])
+        self.assertEqual(cli_default.gflow_browser_visibility, "auto")
+        self.assertEqual(cli_default.gflow_browser_engine, "playwright")
+        self.assertEqual(cli_default.gflow_transport, "auto")
+        self.assertFalse(cli_default.gflow_no_reuse_project)
+
+        cli_custom = run_stock_pipeline.parse_args([
+            "--queue", "q.json",
+            "--gflow-browser-visibility", "headed",
+            "--gflow-browser-engine", "patchright",
+            "--gflow-transport", "ui_automation",
+            "--gflow-no-reuse-project",
+        ])
+        self.assertEqual(cli_custom.gflow_browser_visibility, "headed")
+        self.assertEqual(cli_custom.gflow_browser_engine, "patchright")
+        self.assertEqual(cli_custom.gflow_transport, "ui_automation")
+        self.assertTrue(cli_custom.gflow_no_reuse_project)
+
+        # run_recovery forwards all 4 anti-WAF options to GFlowImages
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(SOURCE_ROOT / "config", root / "config")
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            (root / "output").mkdir(parents=True, exist_ok=True)
+            with Registry(root / "data/stock_pipeline.sqlite") as reg:
+                reg.register_queue(sample_queue(sample_asset("AST000001")))
+                reg.set_status_for_test("AST000001", "IMAGE_QC_FAILED")
+            run_dir = root / "output" / "stock_manager" / "runs" / "rec_waf"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            created: list[GFlowImages] = []
+            real_cls = GFlowImages
+
+            def capture(*a, **kw):
+                inst = real_cls(*a, **kw)
+                created.append(inst)
+                return inst
+
+            def fake_pipeline(**kw):
+                return StockPipeline(
+                    **kw,
+                    image_generate_bytes=lambda **_k: _make_2k_png_bytes(4096, 4096),
+                    metadata_generate_text=lambda **_k: json.dumps(sample_model_metadata()),
+                    max_attempts=1,
+                )
+
+            with (
+                mock.patch.object(manager_stats, "GFlowImages", side_effect=capture),
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value=None),
+            ):
+                manager_stats.run_recovery(
+                    root, run_dir, mode="images", pipeline_factory=fake_pipeline,
+                    image_model="gemini-3-pro-image", metadata_model="gemini-2.5-flash",
+                    metadata_provider="vertex", prefer_gflow=True,
+                    gflow_fallback=GFLOW_FALLBACK_LOCAL, gflow_profiles=("p1", "p2"),
+                    gflow_browser_visibility="headed", gflow_browser_engine="patchright",
+                    gflow_transport="ui_automation", gflow_reuse_project=True,
+                )
+            self.assertEqual(len(created), 1)
+            self.assertEqual(created[0].browser_visibility, "headed")
+            self.assertEqual(created[0].browser_engine, "patchright")
+            self.assertEqual(created[0].transport, "ui_automation")
+            self.assertEqual(created[0].project_store_path, root / gflow_image.GFLOW_PROFILE_PROJECTS_FILE)
+
+        # Safety pref persistence + cross-preservation with profiles & switch cooldown + Desktop GUI
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            default_safety = stock_batch_manager.load_gflow_safety_pref(tmp_root)
+            self.assertEqual(
+                default_safety,
+                {"browser_visibility": "headed", "browser_engine": "patchright", "transport": "auto", "reuse_project": True},
+            )
+            stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
+            stock_batch_manager.save_gflow_profile_switch_pref(tmp_root, 3, 6)
+            stock_batch_manager.save_gflow_safety_pref(
+                tmp_root, browser_visibility="auto", browser_engine="playwright", transport="ui_automation", reuse_project=False
+            )
+            # Saving profiles again preserves safety prefs & switch prefs!
+            stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 6))
+            self.assertEqual(
+                stock_batch_manager.load_gflow_safety_pref(tmp_root),
+                {"browser_visibility": "auto", "browser_engine": "playwright", "transport": "ui_automation", "reuse_project": False},
+            )
+
+            try:
+                root_tk = tk.Tk()
+            except tk.TclError as exc:
+                self.skipTest(f"Tk display unavailable: {exc}")
+            try:
+                root_tk.withdraw()
+                with (
+                    mock.patch.object(stock_batch_manager, "ROOT", tmp_root),
+                    mock.patch.object(stock_batch_manager, "detect_gflow_patchright", return_value=False),
+                    mock.patch.object(stock_batch_manager.Desktop, "poll", lambda self: None),
+                ):
+                    app = stock_batch_manager.Desktop(root_tk)
+                    # Loaded saved safety prefs into UI vars
+                    self.assertEqual(app.gflow_browser_visibility.get(), "Auto (默认)")
+                    self.assertEqual(app.gflow_browser_engine.get(), "Playwright (默认)")
+                    self.assertEqual(app.gflow_transport.get(), "UI Automation")
+                    self.assertFalse(app.gflow_reuse_project.get())
+                    args = app.gflow_worker_args()
+                    self.assertEqual(args[args.index("--gflow-browser-visibility") + 1], "auto")
+                    self.assertEqual(args[args.index("--gflow-browser-engine") + 1], "playwright")
+                    self.assertEqual(args[args.index("--gflow-transport") + 1], "ui_automation")
+                    self.assertIn("--gflow-no-reuse-project", args)
+
+                    # Switch to Headed + Patchright + reuse project and verify badge + args
+                    app.gflow_browser_visibility.set("Headed (推荐)")
+                    app.gflow_browser_engine.set("Patchright (推荐)")
+                    app.gflow_transport.set("Auto (默认)")
+                    app.gflow_reuse_project.set(True)
+                    app.save_gflow_safety_input()
+                    self.assertIn("未装 patchright", app.gflow_patchright_badge.cget("text"))
+                    args2 = app.gflow_worker_args()
+                    self.assertEqual(args2[args2.index("--gflow-browser-visibility") + 1], "headed")
+                    self.assertEqual(args2[args2.index("--gflow-browser-engine") + 1], "patchright")
+                    self.assertEqual(args2[args2.index("--gflow-transport") + 1], "auto")
+                    self.assertNotIn("--gflow-no-reuse-project", args2)
+
+                    # Probe pill (both explicit needs_probe and expired cooldown_403) + 2x backoff pill
+                    now_ep = _time.time()
+                    app.update_gflow_profile_status([
+                        {"name": "p1", "status": "ready", "succeeded": 4, "hits_403": 0},
+                        {"name": "p2", "status": "ready", "needs_probe": True, "hits_403": 1},
+                        {
+                            "name": "p3",
+                            "status": "cooldown_403",
+                            "cooldown_until_epoch": now_ep - 5.0,
+                            "hits_403": 1,
+                        },
+                        {
+                            "name": "p4",
+                            "status": "cooldown_403",
+                            "cooldown_until_epoch": now_ep + 3000.0,
+                            "hits_403": 2,
+                            "backoff_multiplier": 2,
+                        },
+                    ])
+                    self.assertIn("待探针", app.gflow_profile_pills["p2"]["label"].cget("text"))
+                    self.assertIn("待探针", app.gflow_profile_pills["p3"]["label"].cget("text"))
+                    self.assertIn("2×退避", app.gflow_profile_pills["p4"]["label"].cget("text"))
+                    summary = app.gflow_pool_summary.cget("text")
+                    self.assertIn("可用 3/4", summary)
+                    self.assertIn("2 个待探针", summary)
+                    self.assertIn("1 个 Hit 403", summary)
+            finally:
+                root_tk.destroy()
+
+
 if __name__ == "__main__":
     unittest.main()

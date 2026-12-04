@@ -1,6 +1,7 @@
 """Generate and download one Flow image using the installed gflow CLI."""
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 import os
@@ -33,8 +34,23 @@ GFLOW_LOCAL_FALLBACK_QUANT = "Q8"
 GFLOW_LOCAL_FALLBACK_ENCODER = "Q4"
 GFLOW_LOCAL_FALLBACK_RESOLUTION = "4K"
 GFLOW_PROFILE_COOLDOWN_FILE = Path("output/stock_manager/gflow_profile_cooldown.json")
+GFLOW_PROFILE_PROJECTS_FILE = Path("output/stock_manager/gflow_profile_projects.json")
+
+GFLOW_VISIBILITY_AUTO = "auto"
+GFLOW_VISIBILITY_HEADED = "headed"
+GFLOW_VISIBILITY_HEADLESS = "headless"
+GFLOW_BROWSER_VISIBILITIES = (GFLOW_VISIBILITY_AUTO, GFLOW_VISIBILITY_HEADED, GFLOW_VISIBILITY_HEADLESS)
+
+GFLOW_ENGINE_PLAYWRIGHT = "playwright"
+GFLOW_ENGINE_PATCHRIGHT = "patchright"
+GFLOW_BROWSER_ENGINES = (GFLOW_ENGINE_PLAYWRIGHT, GFLOW_ENGINE_PATCHRIGHT)
+
+GFLOW_TRANSPORT_AUTO = "auto"
+GFLOW_TRANSPORT_UI = "ui_automation"
+GFLOW_TRANSPORTS = (GFLOW_TRANSPORT_AUTO, GFLOW_TRANSPORT_UI)
 
 GFLOW_PROFILE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._@+-]{0,63}$")
+GFLOW_PROJECT_ID_RE = re.compile(r"^[A-Za-z0-9-]{1,128}$")
 _HTTP_403_RE = re.compile(
     r"(?:\bhttp\s+403\b|\bstatus(?:_code)?\s*[:=]\s*403\b|\b403\s+forbidden\b|"
     r"\berror\s+403\b|\"code\"\s*:\s*403\b|\btier-?403\b)",
@@ -55,6 +71,30 @@ def discover_gflow_executable() -> str | None:
     if windows_uv_executable.is_file():
         return str(windows_uv_executable)
     return None
+
+
+def detect_gflow_patchright(executable: str | None = None) -> bool:
+    """Return True if patchright appears installed in current Python or gflow's sibling venv."""
+    try:
+        if importlib.util.find_spec("patchright") is not None:
+            return True
+    except (ImportError, ValueError):
+        pass
+    exe = executable or discover_gflow_executable()
+    if not exe:
+        return False
+    try:
+        venv_root = Path(exe).resolve().parent.parent
+    except OSError:
+        return False
+    if (venv_root / "Lib" / "site-packages" / "patchright").is_dir():
+        return True
+    lib_dir = venv_root / "lib"
+    if lib_dir.is_dir():
+        for site in lib_dir.glob("python*/site-packages/patchright"):
+            if site.is_dir():
+                return True
+    return False
 
 
 def parse_gflow_profiles(raw: str | Sequence[str] | None) -> tuple[str, ...]:
@@ -120,10 +160,23 @@ def read_gflow_profile_cooldowns(
                 hits_403 = max(0, int(entry.get("hits_403") or (1 if status == "cooldown_403" else 0)))
             except (TypeError, ValueError):
                 hits_403 = 1 if status == "cooldown_403" else 0
+            try:
+                consecutive_403 = max(
+                    0,
+                    int(entry.get("consecutive_403") or (max(1, hits_403) if status == "cooldown_403" else 0)),
+                )
+            except (TypeError, ValueError):
+                consecutive_403 = max(1, hits_403) if status == "cooldown_403" else 0
+            try:
+                backoff_multiplier = max(1, int(entry.get("backoff_multiplier") or max(1, min(consecutive_403, 4))))
+            except (TypeError, ValueError):
+                backoff_multiplier = max(1, min(consecutive_403, 4))
             result[name] = {
                 "status": status,
                 "until": until,
                 "hits_403": hits_403,
+                "consecutive_403": consecutive_403,
+                "backoff_multiplier": backoff_multiplier,
                 "last_stage": str(entry.get("last_stage") or ("Hit 403" if status == "cooldown_403" else "异常冷却")),
                 "last_error": str(entry.get("last_error") or ""),
             }
@@ -140,6 +193,8 @@ def read_gflow_profile_cooldowns(
             "status": "cooldown_403",
             "until": legacy_until,
             "hits_403": 1,
+            "consecutive_403": 1,
+            "backoff_multiplier": 1,
             "last_stage": "Hit 403",
             "last_error": "",
         }
@@ -164,6 +219,8 @@ def write_gflow_profile_cooldowns(
                 "status": state.status,
                 "until": float(state.cooldown_until_epoch),
                 "hits_403": int(state.hits_403),
+                "consecutive_403": int(state.consecutive_403),
+                "backoff_multiplier": int(state.backoff_multiplier),
                 "last_stage": state.last_stage,
                 "last_error": state.last_error,
             }
@@ -173,6 +230,102 @@ def write_gflow_profile_cooldowns(
     temporary = path.with_suffix(f".{uuid4().hex}.tmp")
     temporary.write_text(json.dumps({"profiles": persisted}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     temporary.replace(path)
+
+
+def read_gflow_profile_projects(path: Path | None) -> dict[str, str]:
+    """Read standing Flow project IDs mapped per gflow profile from disk."""
+    if path is None:
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, TypeError, ValueError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    raw_map = payload.get("profiles") if isinstance(payload.get("profiles"), dict) else payload
+    result: dict[str, str] = {}
+    for name, value in raw_map.items():
+        if not isinstance(name, str) or not name.strip():
+            continue
+        project_id = value.get("project_id") if isinstance(value, dict) else value
+        if isinstance(project_id, str) and GFLOW_PROJECT_ID_RE.fullmatch(project_id.strip()):
+            result[name.strip()] = project_id.strip()
+    return result
+
+
+def write_gflow_profile_projects(path: Path | None, mapping: dict[str, str]) -> None:
+    """Atomically persist per-profile standing Flow project IDs."""
+    if path is None:
+        return
+    clean = {
+        name: pid.strip()
+        for name, pid in mapping.items()
+        if isinstance(name, str) and name.strip() and isinstance(pid, str) and GFLOW_PROJECT_ID_RE.fullmatch(pid.strip())
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(f".{uuid4().hex}.tmp")
+    temporary.write_text(json.dumps({"profiles": clean}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def _extract_project_id_from_json(stdout: str, *, preferred_title_prefix: str = "stock-batch-") -> str | None:
+    text = (stdout or "").strip()
+    if not text:
+        return None
+    candidates_raw: list = []
+    for candidate_text in (text, *[ln.strip() for ln in reversed(text.splitlines()) if ln.strip().startswith("{")]):
+        try:
+            payload = json.loads(candidate_text)
+        except ValueError:
+            continue
+        if isinstance(payload, dict):
+            if isinstance(payload.get("projects"), list):
+                candidates_raw = payload["projects"]
+                break
+            pid = payload.get("project_id") or payload.get("flow_project_id")
+            if isinstance(pid, str) and GFLOW_PROJECT_ID_RE.fullmatch(pid.strip()):
+                return pid.strip()
+    if not candidates_raw:
+        return None
+    fallback_id: str | None = None
+    for entry in candidates_raw:
+        if not isinstance(entry, dict):
+            continue
+        pid = entry.get("project_id") or entry.get("flow_project_id") or entry.get("id")
+        if not isinstance(pid, str) or not GFLOW_PROJECT_ID_RE.fullmatch(pid.strip()):
+            continue
+        clean_pid = pid.strip()
+        title = str(entry.get("title") or "")
+        if preferred_title_prefix and title.startswith(preferred_title_prefix):
+            return clean_pid
+        if fallback_id is None:
+            fallback_id = clean_pid
+    return fallback_id
+
+
+def discover_gflow_profile_project(
+    executable: str, profile: str, *, timeout_seconds: int = 15
+) -> str | None:
+    """Query `gflow project list --profile <p> --json` (local catalog only, zero browser) for a reusable project ID."""
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    env["GFLOW_CLI_PROFILE"] = profile
+    try:
+        proc = subprocess.run(
+            [executable, "project", "list", "--profile", profile, "--limit", "5", "--json"],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_seconds,
+            env=env,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except Exception:
+        return None
+    if proc.returncode != 0:
+        return None
+    return _extract_project_id_from_json(proc.stdout)
 
 
 def _extract_profile_names_from_json(payload) -> list[str]:
@@ -263,6 +416,8 @@ def discover_gflow_profiles(
     if not exe:
         return (), "未找到 gflow 可执行文件（请确认已安装 gflow-cli）"
     last_detail = ""
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
     for args, is_json in ((("auth", "list", "--json"), True), (("auth", "list"), False)):
         try:
             proc = subprocess.run(
@@ -272,6 +427,7 @@ def discover_gflow_profiles(
                 encoding="utf-8",
                 errors="replace",
                 timeout=timeout_seconds,
+                env=env,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
         except Exception as exc:
@@ -348,6 +504,10 @@ class GFlowProfileState:
     cooldown_until_epoch: float | None = None
     cooldown_duration_seconds: int = 0
     hits_403: int = 0
+    consecutive_403: int = 0
+    backoff_multiplier: int = 1
+    needs_probe: bool = False
+    project_id: str = ""
     succeeded: int = 0
     failed: int = 0
     finished_since_pause: int = 0
@@ -357,11 +517,16 @@ class GFlowProfileState:
 
     def refresh_if_expired(self, now: float) -> bool:
         if self.cooldown_until is not None and now >= self.cooldown_until:
+            was_403 = self.status == "cooldown_403"
             self.status = "ready"
             self.cooldown_until = None
             self.cooldown_until_epoch = None
             self.cooldown_duration_seconds = 0
-            self.last_stage = "正常"
+            if was_403:
+                self.needs_probe = True
+                self.last_stage = "待探针"
+            else:
+                self.last_stage = "正常"
             return True
         return False
 
@@ -401,6 +566,10 @@ class GFlowProfileState:
             "cooldown_until_epoch": self.cooldown_until_epoch if remaining > 0 else None,
             "cooldown_duration_seconds": self.cooldown_duration_seconds if remaining > 0 else 0,
             "hits_403": self.hits_403,
+            "consecutive_403": self.consecutive_403,
+            "backoff_multiplier": self.backoff_multiplier,
+            "needs_probe": self.needs_probe,
+            "project_id": self.project_id,
             "succeeded": self.succeeded,
             "failed": self.failed,
             "last_asset_id": self.last_asset_id,
@@ -421,15 +590,29 @@ class FlowThinkingControlUnavailable(RuntimeError):
     """Flow could not apply the requested thinking level before submission."""
 
 
+class FlowPatchrightUnavailable(RuntimeError):
+    """Requested patchright browser engine is not installed in the gflow environment (exit 24)."""
+
+
 class GFlowImages:
     def __init__(self, model: str, *, redact=str, pacing=GFlowPacing(), should_stop=lambda: False,
                  on_defer=lambda: None, allow_fallback: bool = True,
                  fallback_mode: str = GFLOW_FALLBACK_VERTEX,
                  profiles: Sequence[str] | str | None = None,
                  cooldown_path: Path | None = None,
+                 project_store_path: Path | None = None,
+                 browser_visibility: str = GFLOW_VISIBILITY_AUTO,
+                 browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
+                 transport: str = GFLOW_TRANSPORT_AUTO,
                  on_profile_status: Callable[[list[dict]], None] | None = None):
         if fallback_mode not in GFLOW_FALLBACK_MODES:
             raise ValueError(f"Unsupported gflow fallback mode: {fallback_mode!r}")
+        if browser_visibility not in GFLOW_BROWSER_VISIBILITIES:
+            raise ValueError(f"Unsupported gflow browser visibility: {browser_visibility!r}")
+        if browser_engine not in GFLOW_BROWSER_ENGINES:
+            raise ValueError(f"Unsupported gflow browser engine: {browser_engine!r}")
+        if transport not in GFLOW_TRANSPORTS:
+            raise ValueError(f"Unsupported gflow transport: {transport!r}")
         self.model = GFLOW_MODELS[model]
         self.redact = redact
         self.pacing = pacing
@@ -439,6 +622,11 @@ class GFlowImages:
         self.fallback_mode = fallback_mode
         self.profiles: tuple[str, ...] = parse_gflow_profiles(profiles)
         self.cooldown_path = cooldown_path
+        self.project_store_path = project_store_path
+        self.browser_visibility = browser_visibility
+        self.browser_engine = browser_engine
+        self._effective_browser_engine = browser_engine
+        self.transport = transport
         self.on_profile_status = on_profile_status
         self.last_used_profile: str | None = None
         self._executable = discover_gflow_executable()
@@ -449,8 +637,15 @@ class GFlowImages:
         self._next_profile_switch_at = 0.0
         self._thinking_control_unavailable: set[str | None] = set()
         self._upscale_profile_flag_unsupported = False
+        self._project_flag_unsupported = False
+        self._project_name_flag_unsupported = False
+        self._profile_projects: dict[str, str] = (
+            read_gflow_profile_projects(project_store_path) if project_store_path is not None else {}
+        )
+        self._profile_project_probed: set[str] = set()
         self._profile_states: dict[str, GFlowProfileState] = {
-            name: GFlowProfileState(name=name) for name in self.profiles
+            name: GFlowProfileState(name=name, project_id=self._profile_projects.get(name, ""))
+            for name in self.profiles
         }
         if self._profile_states and self.cooldown_path is not None:
             now_mono = monotonic()
@@ -468,6 +663,8 @@ class GFlowImages:
                 state.cooldown_until_epoch = float(entry["until"])
                 state.cooldown_duration_seconds = max(1, int(round(remaining)))
                 state.hits_403 = int(entry.get("hits_403") or 0)
+                state.consecutive_403 = int(entry.get("consecutive_403") or (max(1, state.hits_403) if state.status == "cooldown_403" else 0))
+                state.backoff_multiplier = int(entry.get("backoff_multiplier") or max(1, min(state.consecutive_403, 4)))
                 state.last_stage = str(entry.get("last_stage") or "Hit 403")
                 state.last_error = str(entry.get("last_error") or "")
 
@@ -566,6 +763,22 @@ class GFlowImages:
                 blocks.append(f"\ngflow {label}:\n{self.redact(output.rstrip())}")
         return "".join(blocks)
 
+    def _build_env(self, profile: str | None = None) -> dict[str, str]:
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        if profile:
+            env["GFLOW_CLI_PROFILE"] = profile
+        if self.browser_visibility != GFLOW_VISIBILITY_AUTO:
+            env["GFLOW_CLI_BROWSER_VISIBILITY"] = self.browser_visibility
+        if self._effective_browser_engine != GFLOW_ENGINE_PLAYWRIGHT:
+            env["GFLOW_CLI_BROWSER_ENGINE"] = self._effective_browser_engine
+        elif self.browser_engine == GFLOW_ENGINE_PATCHRIGHT:
+            # Explicit downgrade after exit 24 must override any shell-level patchright env var.
+            env["GFLOW_CLI_BROWSER_ENGINE"] = GFLOW_ENGINE_PLAYWRIGHT
+        if self.transport != GFLOW_TRANSPORT_AUTO:
+            env["GFLOW_CLI_TRANSPORT"] = self.transport
+        return env
+
     def _run(self, stage: str, *args: str, profile: str | None = None) -> str:
         if self._executable is None:
             raise RuntimeError("gflow executable was not found")
@@ -575,12 +788,9 @@ class GFlowImages:
             encoding="utf-8",
             errors="replace",
             timeout=180,
+            env=self._build_env(profile),
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
-        if profile:
-            env = dict(os.environ)
-            env["GFLOW_CLI_PROFILE"] = profile
-            run_kwargs["env"] = env
         try:
             result = subprocess.run([self._executable, "image", *args], **run_kwargs)
         except subprocess.TimeoutExpired as exc:
@@ -589,12 +799,116 @@ class GFlowImages:
         if result.returncode:
             output = " ".join(f"{result.stderr} {result.stdout}".split())
             message = f"{stage} failed (exit {result.returncode}){self._error_output(result.stderr, result.stdout)}"
+            if result.returncode == 24 and (
+                self._effective_browser_engine == GFLOW_ENGINE_PATCHRIGHT
+                or "patchright" in output.lower()
+            ):
+                raise FlowPatchrightUnavailable(message)
             if is_flow_403_or_activity_rejection(result.returncode, result.stderr, result.stdout):
                 raise FlowActivityRejected(message)
             if result.returncode == 11 and "renders no thinking-level control for image model" in output:
                 raise FlowThinkingControlUnavailable(message)
             raise RuntimeError(message)
         return result.stdout
+
+    def _run_with_engine_fallback(self, stage: str, *args: str, profile: str | None = None, progress=None) -> str:
+        def _invoke() -> str:
+            if profile is None:
+                return self._run(stage, *args)
+            return self._run(stage, *args, profile=profile)
+
+        try:
+            return _invoke()
+        except FlowPatchrightUnavailable as exc:
+            if self._effective_browser_engine != GFLOW_ENGINE_PATCHRIGHT:
+                raise
+            self._effective_browser_engine = GFLOW_ENGINE_PLAYWRIGHT
+            if progress is not None:
+                progress(
+                    'gflow patchright engine is not installed in gflow\'s environment (exit 24); '
+                    'install with `pip install "gflow-cli[patchright]"` (patchright==1.64.4). '
+                    f"Falling back to playwright for this run.\n{self.redact(exc)}"
+                )
+            return _invoke()
+
+    def _resolve_profile_project(self, state: GFlowProfileState, *, progress=None) -> str | None:
+        if self.project_store_path is None or self._project_flag_unsupported:
+            return None
+        profile = state.name
+        cached = self._profile_projects.get(profile)
+        if cached:
+            state.project_id = cached
+            return cached
+        if profile not in self._profile_project_probed and self._executable is not None:
+            self._profile_project_probed.add(profile)
+            found = discover_gflow_profile_project(self._executable, profile)
+            if found:
+                self._profile_projects[profile] = found
+                state.project_id = found
+                try:
+                    write_gflow_profile_projects(self.project_store_path, self._profile_projects)
+                except OSError:
+                    pass
+                if progress is not None:
+                    progress(f"gflow profile [{profile}]: reusing standing project {found}")
+                return found
+        return None
+
+    def _capture_profile_project(self, state: GFlowProfileState, *, progress=None) -> str | None:
+        if self.project_store_path is None or self._executable is None:
+            return None
+        profile = state.name
+        found = discover_gflow_profile_project(self._executable, profile)
+        if found:
+            self._profile_projects[profile] = found
+            state.project_id = found
+            try:
+                write_gflow_profile_projects(self.project_store_path, self._profile_projects)
+            except OSError:
+                pass
+            if progress is not None:
+                progress(f"gflow profile [{profile}]: pinned standing project {found} for future generations")
+            return found
+        return None
+
+    def _invalidate_profile_project(self, state: GFlowProfileState, *, progress=None) -> None:
+        profile = state.name
+        old = self._profile_projects.pop(profile, None)
+        state.project_id = ""
+        if old and self.project_store_path is not None:
+            try:
+                write_gflow_profile_projects(self.project_store_path, self._profile_projects)
+            except OSError:
+                pass
+            if progress is not None:
+                progress(f"gflow profile [{profile}]: cleared stale standing project {old}; will create/refresh on retry")
+
+    @staticmethod
+    def _is_unknown_option(exc: Exception, flag: str) -> bool:
+        lowered = str(exc).lower()
+        return any(
+            marker in lowered
+            for marker in (
+                f"no such option: {flag}",
+                f"unrecognized arguments: {flag}",
+                f"unknown option: {flag}",
+            )
+        )
+
+    @staticmethod
+    def _is_invalid_project_error(exc: Exception) -> bool:
+        lowered = str(exc).lower()
+        return any(
+            marker in lowered
+            for marker in (
+                "project not found",
+                "cannot open that project",
+                "belongs to another profile",
+                "recorded only under another",
+                "reason=project",
+                "invalid project",
+            )
+        )
 
     def _wait_until(self, deadline: float) -> None:
         while not self.should_stop():
@@ -607,7 +921,7 @@ class GFlowImages:
 
     def _run_with_activity_retry(self, operation, stage, *args, progress, on_result, on_wait) -> str:
         try:
-            return self._run(stage, *args)
+            return self._run_with_engine_fallback(stage, *args, progress=progress)
         except FlowActivityRejected as exc:
             if self.allow_fallback and self.fallback_mode == GFLOW_FALLBACK_LOCAL:
                 raise
@@ -622,26 +936,30 @@ class GFlowImages:
             finally:
                 on_wait("activity", "", None)
             progress(f"gflow unusual activity pause ended; retrying {stage}")
-            return self._run(stage, *args)
+            return self._run_with_engine_fallback(stage, *args, progress=progress)
 
-    def _run_profile_upscale(self, media_id: str, scale: str, folder: str, profile: str) -> str:
-        base_args = ("upscale", media_id, "--scale", scale, "--out", folder)
-        if self._upscale_profile_flag_unsupported:
-            return self._run("gflow 2K upscale", *base_args, profile=profile)
+    def _run_profile_upscale(
+        self, media_id: str, scale: str, folder: str, profile: str, *, project_id: str | None = None, progress=None
+    ) -> str:
+        base_args: list[str] = ["upscale", media_id, "--scale", scale, "--out", folder]
+        extra_args: list[str] = []
+        if not self._upscale_profile_flag_unsupported:
+            extra_args.extend(("--profile", profile))
+        if project_id and not self._project_flag_unsupported:
+            extra_args.extend(("--project", project_id))
         try:
-            return self._run("gflow 2K upscale", *base_args, "--profile", profile, profile=profile)
+            return self._run_with_engine_fallback(
+                "gflow 2K upscale", *base_args, *extra_args, profile=profile, progress=progress
+            )
         except RuntimeError as exc:
-            lowered = str(exc).lower()
-            if any(
-                marker in lowered
-                for marker in (
-                    "no such option: --profile",
-                    "unrecognized arguments: --profile",
-                    "unknown option: --profile",
-                )
-            ):
+            if not self._upscale_profile_flag_unsupported and self._is_unknown_option(exc, "--profile"):
                 self._upscale_profile_flag_unsupported = True
-                return self._run("gflow 2K upscale", *base_args, profile=profile)
+                retry_args = [*base_args, *(("--project", project_id) if project_id and not self._project_flag_unsupported else ())]
+                return self._run_with_engine_fallback("gflow 2K upscale", *retry_args, profile=profile, progress=progress)
+            if project_id and not self._project_flag_unsupported and self._is_unknown_option(exc, "--project"):
+                self._project_flag_unsupported = True
+                retry_args = [*base_args, *(("--profile", profile) if not self._upscale_profile_flag_unsupported else ())]
+                return self._run_with_engine_fallback("gflow 2K upscale", *retry_args, profile=profile, progress=progress)
             raise
 
     def _generate_with_profile(
@@ -662,22 +980,77 @@ class GFlowImages:
             with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
                 state.status = "active"
                 state.last_asset_id = asset_id
-                state.last_stage = "生图中"
+                state.last_stage = "探针生图中" if state.needs_probe else "生图中"
                 state.last_error = ""
                 self._emit_profile_status()
-                progress(f"image source=gflow [profile={profile}]: generating with {self.model}")
+                project_id = self._resolve_profile_project(state, progress=progress)
+                probe_tag = " [probe]" if state.needs_probe else ""
+                proj_tag = f" project={project_id}" if project_id else ""
+                progress(f"image source=gflow [profile={profile}{probe_tag}{proj_tag}]: generating with {self.model}")
                 thinking: list[str] = []
                 if thinking_level and profile not in self._thinking_control_unavailable:
                     level = thinking_level.lower()
                     thinking = ["--thinking-level", "low" if level == "minimal" else level]
                 operation = "image_generation"
-                t2i_base = (
-                    "t2i", "--model", self.model, "--aspect", aspect_ratio,
-                    "--count", "1", "--output", "id", "--out", folder,
-                    "--profile", profile,
-                )
+
+                def _build_t2i_args(use_project: str | None, use_thinking: list[str], use_project_name: bool) -> list[str]:
+                    cmd = [
+                        "t2i", "--model", self.model, "--aspect", aspect_ratio,
+                        "--count", "1", "--output", "id", "--out", folder,
+                        "--profile", profile,
+                    ]
+                    if use_project and not self._project_flag_unsupported:
+                        cmd.extend(("--project", use_project))
+                    elif (
+                        use_project_name
+                        and self.project_store_path is not None
+                        and not self._project_name_flag_unsupported
+                    ):
+                        cmd.extend(("--project-name", f"stock-batch-{profile}"))
+                    cmd.extend(use_thinking)
+                    cmd.extend(("--", prompt))
+                    return cmd
+
+                def _exec_t2i(use_thinking: list[str]) -> str:
+                    nonlocal project_id
+                    try:
+                        return self._run_with_engine_fallback(
+                            "gflow generation",
+                            *_build_t2i_args(project_id, use_thinking, use_project_name=project_id is None),
+                            profile=profile,
+                            progress=progress,
+                        )
+                    except RuntimeError as exc:
+                        if project_id and self._is_unknown_option(exc, "--project"):
+                            self._project_flag_unsupported = True
+                            project_id = None
+                            return self._run_with_engine_fallback(
+                                "gflow generation",
+                                *_build_t2i_args(None, use_thinking, use_project_name=False),
+                                profile=profile,
+                                progress=progress,
+                            )
+                        if project_id is None and self._is_unknown_option(exc, "--project-name"):
+                            self._project_name_flag_unsupported = True
+                            return self._run_with_engine_fallback(
+                                "gflow generation",
+                                *_build_t2i_args(None, use_thinking, use_project_name=False),
+                                profile=profile,
+                                progress=progress,
+                            )
+                        if project_id and not isinstance(exc, (FlowActivityRejected, FlowThinkingControlUnavailable)) and self._is_invalid_project_error(exc):
+                            self._invalidate_profile_project(state, progress=progress)
+                            project_id = None
+                            return self._run_with_engine_fallback(
+                                "gflow generation",
+                                *_build_t2i_args(None, use_thinking, use_project_name=True),
+                                profile=profile,
+                                progress=progress,
+                            )
+                        raise
+
                 try:
-                    result = self._run("gflow generation", *t2i_base, *thinking, "--", prompt, profile=profile)
+                    result = _exec_t2i(thinking)
                 except FlowThinkingControlUnavailable as exc:
                     if not thinking:
                         raise
@@ -686,7 +1059,7 @@ class GFlowImages:
                     self._thinking_control_unavailable.add(profile)
                     progress(f"{exc}\nretrying gflow [profile={profile}] without --thinking-level")
                     self._wait_until(0)
-                    result = self._run("gflow generation", *t2i_base, "--", prompt, profile=profile)
+                    result = _exec_t2i([])
                 try:
                     media_id = str(UUID(result.strip()))
                 except ValueError as exc:
@@ -694,6 +1067,8 @@ class GFlowImages:
                 if on_result is not None:
                     on_result(operation, "succeeded")
                 operation = None
+                if self.project_store_path is not None and not project_id:
+                    project_id = self._capture_profile_project(state, progress=progress)
 
                 delay = randint(self.pacing.upscale_min_seconds, self.pacing.upscale_max_seconds)
                 progress(f"image source=gflow [profile={profile}]: waiting {delay} seconds before 2K upscale")
@@ -710,7 +1085,9 @@ class GFlowImages:
                 progress(f"image source=gflow [profile={profile}]: downloading the 2K upscale")
                 scale = GFLOW_RESOLUTION.lower()
                 operation = "image_upscale"
-                self._run_profile_upscale(media_id, scale, folder, profile)
+                self._run_profile_upscale(
+                    media_id, scale, folder, profile, project_id=project_id, progress=progress
+                )
                 files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
                 if len(files) != 1:
                     raise RuntimeError("gflow 2K upscale did not save one image")
@@ -855,14 +1232,23 @@ class GFlowImages:
             except FlowActivityRejected as exc:
                 last_exc = exc
                 now = monotonic()
-                minutes = randint(self.pacing.activity_min_minutes, self.pacing.activity_max_minutes)
+                was_probe = chosen.needs_probe
                 chosen.hits_403 += 1
+                chosen.consecutive_403 += 1
                 chosen.failed += 1
+                chosen.needs_probe = False
+                multiplier = min(chosen.consecutive_403, 4)
+                chosen.backoff_multiplier = multiplier
+                minutes = randint(
+                    self.pacing.activity_min_minutes * multiplier,
+                    self.pacing.activity_max_minutes * multiplier,
+                )
+                stage_tag = f"Hit 403 ({multiplier}×退避)" if multiplier > 1 else "Hit 403"
                 chosen.set_cooldown(
                     "cooldown_403",
                     minutes * 60,
                     now=now,
-                    stage="Hit 403",
+                    stage=stage_tag,
                     error=_compact_error(self.redact(exc)),
                 )
                 self._save_profile_cooldowns(now, progress=progress)
@@ -871,10 +1257,15 @@ class GFlowImages:
                     if s.name not in tried and s.is_ready(now)
                 )
                 self._emit_profile_status()
+                backoff_note = (
+                    f" ({multiplier}× backoff after failed probe)" if was_probe
+                    else (f" ({multiplier}× backoff)" if multiplier > 1 else "")
+                )
                 if remaining_ready > 0:
                     switch_delay = self._schedule_profile_switch_cooldown(now)
                     progress(
-                        f"gflow profile [{chosen.name}] hit 403 / unusual activity; cooling down {minutes} min. "
+                        f"gflow profile [{chosen.name}] hit 403 / unusual activity{backoff_note}; "
+                        f"cooling down {minutes} min. "
                         f"Switching to remaining {remaining_ready} healthy profile(s) for {asset_id}.\n"
                         f"{self.redact(exc)}"
                     )
@@ -888,7 +1279,8 @@ class GFlowImages:
                 else:
                     self._next_profile_switch_at = 0.0
                     progress(
-                        f"gflow profile [{chosen.name}] hit 403 / unusual activity; cooling down {minutes} min. "
+                        f"gflow profile [{chosen.name}] hit 403 / unusual activity{backoff_note}; "
+                        f"cooling down {minutes} min. "
                         f"No healthy gflow profiles left for {asset_id}.\n"
                         f"{self.redact(exc)}"
                     )
@@ -935,9 +1327,15 @@ class GFlowImages:
 
             # Success!
             now = monotonic()
+            was_probe = chosen.needs_probe
             self.last_used_profile = chosen.name
             chosen.succeeded += 1
+            chosen.consecutive_403 = 0
+            chosen.backoff_multiplier = 1
+            chosen.needs_probe = False
             chosen.last_error = ""
+            if was_probe:
+                progress(f"gflow profile [{chosen.name}] post-403 probe succeeded on {asset_id}; back to healthy")
             if self.pacing.pause_after_images:
                 chosen.finished_since_pause += 1
                 if chosen.finished_since_pause >= self.pacing.pause_after_images:
