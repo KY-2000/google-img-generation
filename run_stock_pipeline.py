@@ -29,6 +29,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_MODELS,
     GFlowImages,
     GFlowPacing,
+    parse_gflow_profiles,
 )
 from stock_pipeline.local_image_test import LOCAL_IMAGE_MODELS, generate_local_image_bytes
 from stock_pipeline.metadata_generator import NIM_METADATA_PRESET
@@ -99,14 +100,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--gflow-pause-every", type=int, default=10,
         help="Pause 15-30 min after every N gflow images (default: 10; 0 disables batch pauses).",
     )
+    parser.add_argument(
+        "--gflow-profiles", default=None,
+        help="Comma-separated gflow profile names for random rotation & per-profile 403 cooldown (e.g. p1,p2,p3,p4).",
+    )
     args = parser.parse_args(argv)
+    if args.gflow_profiles is not None:
+        try:
+            args.gflow_profiles = parse_gflow_profiles(args.gflow_profiles)
+        except ValueError as exc:
+            parser.error(str(exc))
+    else:
+        args.gflow_profiles = ()
     if args.max_workers < 1:
         parser.error("--max-workers must be at least 1")
     if args.max_images is not None and args.max_images < 1:
         parser.error("--max-images must be at least 1")
     if args.gflow_only and args.gflow_fallback != GFLOW_FALLBACK_VERTEX:
         parser.error("--gflow-only cannot be combined with --gflow-fallback local")
-    if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
+    if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_LOCAL or args.gflow_profiles:
         args.prefer_gflow = True
     if args.gflow_only and args.image_model.rsplit("/", 1)[-1] not in GFLOW_MODELS:
         parser.error(
@@ -183,7 +195,14 @@ def main(argv: list[str] | None = None) -> int:
                 pacing=pacing,
                 allow_fallback=not args.gflow_only,
                 fallback_mode=args.gflow_fallback,
+                profiles=args.gflow_profiles,
             )
+            if args.gflow_profiles:
+                print(
+                    f"[pipeline] gflow_profiles={','.join(args.gflow_profiles)} "
+                    f"({len(args.gflow_profiles)} configured, random rotation)",
+                    flush=True,
+                )
             if args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
                 local_fallback_model = LOCAL_IMAGE_MODELS[GFLOW_LOCAL_FALLBACK_QUANT]
 

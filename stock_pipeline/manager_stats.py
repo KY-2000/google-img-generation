@@ -42,6 +42,7 @@ from .gflow_image import (
     GFLOW_MODELS,
     GFlowImages,
     GFlowPacing,
+    parse_gflow_profiles,
 )
 from .local_image_test import LOCAL_GPU_LOCK, LOCAL_IMAGE_MODELS, generate_local_image_bytes
 from .managed_adobe import build_combined_batch, reconcile_receipts
@@ -675,6 +676,7 @@ def run_recovery(
     prefer_gflow: bool = False,
     gflow_pacing: GFlowPacing | None = None,
     gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+    gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
     local_gpu_lock=None,
     metadata_fallback: Event | None = None,
     nim_unavailable: dict[str, Event] | None = None,
@@ -987,16 +989,31 @@ def run_recovery(
             gpu_lock = local_gpu_lock if local_gpu_lock is not None else LOCAL_GPU_LOCK
             cloud_image_options = dict(pipeline_options)
             gflow_model = selected_model.rsplit("/", 1)[-1]
+            resolved_gflow_profiles = parse_gflow_profiles(gflow_profiles)
             if prefer_gflow and gflow_model in GFLOW_MODELS and image_ids:
                 pacing = gflow_pacing or GFlowPacing()
-                cloud_image_options["gflow"] = GFlowImages(
+                gflow_client = GFlowImages(
                     gflow_model,
                     redact=redact,
                     pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
                     fallback_mode=gflow_fallback,
+                    profiles=resolved_gflow_profiles,
+                    on_profile_status=(
+                        (lambda snapshots: emit({"gflow_profiles": snapshots}))
+                        if resolved_gflow_profiles else None
+                    ),
                 )
+                cloud_image_options["gflow"] = gflow_client
+                if resolved_gflow_profiles:
+                    report["gflow_profiles"] = list(resolved_gflow_profiles)
+                    emit({"gflow_profiles": gflow_client.profile_snapshots()})
+                    log(
+                        f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
+                        f"({len(resolved_gflow_profiles)} configured)",
+                        "Generation",
+                    )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER

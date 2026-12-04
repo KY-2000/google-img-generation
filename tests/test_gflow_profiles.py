@@ -1,0 +1,618 @@
+"""Tests for multi-profile gflow random rotation, 403 cooldown, MiniMax fallback, and GUI status."""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from uuid import uuid4
+
+from PIL import Image
+
+import run_stock_pipeline
+import stock_batch_manager
+from stock_pipeline import gflow_image, manager_lanes, manager_stats
+from stock_pipeline.gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFlowImages,
+    GFlowPacing,
+    discover_gflow_profiles,
+    is_flow_403_or_activity_rejection,
+    parse_gflow_profiles,
+)
+from stock_pipeline.orchestrator import StockPipeline
+from stock_pipeline.registry import Registry
+from tests.test_stock_pipeline import sample_asset, sample_model_metadata, sample_queue
+
+SOURCE_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _make_2k_png_bytes(width: int = 2048, height: int = 2048) -> bytes:
+    import io
+
+    buf = io.BytesIO()
+    Image.new("RGB", (width, height), color=(42, 128, 196)).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _write_upscaled_file(out_dir: str, media_id: str, scale: str = "2k") -> None:
+    target = Path(out_dir) / "images" / "2026-12-04" / f"{media_id}_{scale}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(_make_2k_png_bytes(2048, 2048))
+
+
+def _arg_value(cmd: list[str], flag: str) -> str | None:
+    try:
+        idx = cmd.index(flag)
+    except ValueError:
+        return None
+    return cmd[idx + 1] if idx + 1 < len(cmd) else None
+
+
+class GFlowProfileParsingAndDetectionTests(unittest.TestCase):
+    def test_parse_gflow_profiles_dedupes_and_supports_4_plus_profiles(self):
+        parsed = parse_gflow_profiles("acc1, acc2; acc3\nacc4 acc5, acc2")
+        self.assertEqual(parsed, ("acc1", "acc2", "acc3", "acc4", "acc5"))
+        self.assertEqual(parse_gflow_profiles(["p1", "p2,p3", "p4", "p1"]), ("p1", "p2", "p3", "p4"))
+        self.assertEqual(parse_gflow_profiles(""), ())
+        self.assertEqual(parse_gflow_profiles(None), ())
+        with self.assertRaises(ValueError):
+            parse_gflow_profiles("acc1, bad profile/name")
+
+    def test_is_flow_403_or_activity_rejection_detects_all_403_signals(self):
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "PUBLIC_ERROR_UNUSUAL_ACTIVITY", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "WafRejectionError: blocked", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(10, "waf rejected", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(22, "tier refusal", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "HTTP 403 Forbidden", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "", '{"code": 403, "message": "denied"}'))
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "status_code=403 on submit", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(1, "tier-403 refused", ""))
+        self.assertFalse(is_flow_403_or_activity_rejection(1, "selector drifted at line 1403", ""))
+        self.assertFalse(is_flow_403_or_activity_rejection(0, "", "ok"))
+
+    def test_discover_gflow_profiles_parses_mixed_structlog_json_and_text_fallback(self):
+        mixed_stdout = (
+            '2026-12-04T07:00:00Z [info] auth.list starting\n'
+            '[{"name": "acc1", "active": true}, {"name": "acc2"}, {"name": "acc3"}, {"name": "acc4"}]\n'
+        )
+        with mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, mixed_stdout, "")):
+            profiles, msg = discover_gflow_profiles("/fake/gflow")
+        self.assertEqual(profiles, ("acc1", "acc2", "acc3", "acc4"))
+        self.assertIn("4", msg)
+
+        dict_stdout = json.dumps({"profiles": [{"profile": "p1"}, {"profile": "p2"}, {"profile": "p3"}, {"profile": "p4"}]})
+        with mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, dict_stdout, "")):
+            profiles, _ = discover_gflow_profiles("/fake/gflow")
+        self.assertEqual(profiles, ("p1", "p2", "p3", "p4"))
+
+        # JSON command fails -> falls back to plain `gflow auth list` table output
+        text_stdout = (
+            "Profile   Status\n"
+            "--------  --------\n"
+            "* acc1    verified\n"
+            "  acc2    verified\n"
+            "  acc3    verified\n"
+            "  acc4    verified\n"
+        )
+        side_effects = [
+            subprocess.CompletedProcess([], 2, "", "No such option: --json"),
+            subprocess.CompletedProcess([], 0, text_stdout, ""),
+        ]
+        with mock.patch("subprocess.run", side_effect=side_effects):
+            profiles, _ = discover_gflow_profiles("/fake/gflow")
+        self.assertEqual(profiles, ("acc1", "acc2", "acc3", "acc4"))
+
+        with mock.patch.object(gflow_image, "discover_gflow_executable", return_value=None):
+            profiles, msg = discover_gflow_profiles()
+        self.assertEqual(profiles, ())
+        self.assertIn("未找到 gflow", msg)
+
+
+class GFlowMultiProfileRotationTests(unittest.TestCase):
+    def test_each_image_uses_same_randomly_picked_profile_for_t2i_and_2k_upscale(self):
+        calls: list[tuple[str, str | None, str | None]] = []
+        picked_order = iter(["acc3", "acc1", "acc4", "acc2"])
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]  # "t2i" or "upscale"
+            cli_profile = _arg_value(cmd, "--profile")
+            env_profile = (kwargs.get("env") or {}).get("GFLOW_CLI_PROFILE")
+            calls.append((subcmd, cli_profile, env_profile))
+            if subcmd == "t2i":
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            media_id = cmd[3]
+            out_dir = _arg_value(cmd, "--out")
+            _write_upscaled_file(out_dir, media_id, "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        snapshots_seen: list[list[dict]] = []
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+        def fake_pick(cands):
+            target = next(picked_order)
+            return next(s for s in cands if s.name == target)
+
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "choice", side_effect=fake_pick),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages(
+                "gemini-3-pro-image",
+                pacing=pacing,
+                fallback_mode=GFLOW_FALLBACK_LOCAL,
+                profiles=["acc1", "acc2", "acc3", "acc4"],
+                on_profile_status=snapshots_seen.append,
+            )
+            for idx, expected_profile in enumerate(("acc3", "acc1", "acc4", "acc2"), start=1):
+                data = client.generate(
+                    asset_id=f"AST{idx:06d}",
+                    prompt=f"prompt {idx}",
+                    aspect_ratio="1:1",
+                    thinking_level=None,
+                    progress=lambda *_: None,
+                )
+                self.assertIsNotNone(data)
+                self.assertEqual(client.last_used_profile, expected_profile)
+
+        # Every image ran t2i followed immediately by upscale with the exact same profile flag & env var
+        self.assertEqual(len(calls), 8)
+        for i, expected_profile in enumerate(("acc3", "acc1", "acc4", "acc2")):
+            self.assertEqual(calls[2 * i], ("t2i", expected_profile, expected_profile))
+            self.assertEqual(calls[2 * i + 1], ("upscale", expected_profile, expected_profile))
+        self.assertTrue(snapshots_seen)
+        final_map = {item["name"]: item for item in client.profile_snapshots()}
+        for name in ("acc1", "acc2", "acc3", "acc4"):
+            self.assertEqual(final_map[name]["status"], "ready")
+            self.assertEqual(final_map[name]["succeeded"], 1)
+            self.assertEqual(final_map[name]["hits_403"], 0)
+
+    def test_upscale_falls_back_to_env_profile_when_cli_rejects_upscale_profile_flag(self):
+        calls: list[tuple[list[str], str | None]] = []
+
+        def fake_run(cmd, **kwargs):
+            env_profile = (kwargs.get("env") or {}).get("GFLOW_CLI_PROFILE")
+            calls.append((list(cmd), env_profile))
+            subcmd = cmd[2]
+            if subcmd == "t2i":
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            if "--profile" in cmd:
+                return subprocess.CompletedProcess(cmd, 2, "", "Error: No such option: --profile")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages(
+                "gemini-3-pro-image",
+                pacing=pacing,
+                profiles=["acc1", "acc2", "acc3", "acc4"],
+            )
+            data = client.generate(
+                asset_id="AST000001",
+                prompt="studio shot",
+                aspect_ratio="1:1",
+                thinking_level=None,
+                progress=lambda *_: None,
+            )
+        self.assertIsNotNone(data)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[0][1], "acc1")
+        self.assertEqual(calls[2][1], "acc1")
+        self.assertNotIn("--profile", calls[2][0])
+
+    def test_403_degrades_4_to_3_to_2_to_1_then_minimax_fallback_and_recovers_after_cooldown(self):
+        now = [1000.0]
+        candidate_pool_sizes: list[int] = []
+        sleep_calls: list[float] = []
+        progress_logs: list[str] = []
+
+        # Track when each profile is injected with a 403 failure:
+        # - acc1 fails t2i with exit 10 / PUBLIC_ERROR_UNUSUAL_ACTIVITY on image 1
+        # - acc2 fails upscale with HTTP 403 Forbidden on image 2
+        # - acc3 fails t2i with WafRejectionError on image 3
+        # - acc4 fails t2i with exit 22 (tier-403) on image 4
+        # - once cooldown expires, acc1 recovers and succeeds on image 6!
+        fail_stage_by_profile = {
+            "acc1": "t2i",
+            "acc2": "upscale",
+            "acc3": "t2i",
+            "acc4": "t2i",
+        }
+        subprocess_calls: list[tuple[str, str]] = []
+
+        def fake_choice(cands):
+            candidate_pool_sizes.append(len(cands))
+            # Deterministically pick first available candidate so we observe 4 -> 3 -> 2 -> 1 cleanly
+            return cands[0]
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            profile = _arg_value(cmd, "--profile")
+            subprocess_calls.append((subcmd, profile))
+            fail_stage = fail_stage_by_profile.get(profile)
+            if subcmd == "t2i":
+                if fail_stage == "t2i":
+                    if profile == "acc1":
+                        return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+                    if profile == "acc3":
+                        return subprocess.CompletedProcess(cmd, 1, "", "WafRejectionError: 403")
+                    if profile == "acc4":
+                        return subprocess.CompletedProcess(cmd, 22, "", "tier-403 refusal")
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            # upscale
+            if fail_stage == "upscale":
+                return subprocess.CompletedProcess(cmd, 1, "", "HTTP 403 Forbidden during upscale")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            activity_min_minutes=30,
+            activity_max_minutes=30,
+        )
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "monotonic", side_effect=lambda: now[0]),
+            mock.patch.object(gflow_image, "sleep", side_effect=sleep_calls.append),
+            mock.patch.object(gflow_image, "choice", side_effect=fake_choice),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages(
+                "gemini-3-pro-image",
+                pacing=pacing,
+                fallback_mode=GFLOW_FALLBACK_LOCAL,
+                profiles=["acc1", "acc2", "acc3", "acc4"],
+            )
+
+            # Image 1: 4 candidates -> acc1 hits 403 -> switches to 3 candidates -> acc2 hits 403 on upscale ->
+            # wait: let's fail only acc1 first so we test 4->3 on img1, 3->2 on img2, 2->1 on img3, 1->0 on img4!
+            fail_stage_by_profile["acc2"] = None
+            fail_stage_by_profile["acc3"] = None
+            fail_stage_by_profile["acc4"] = None
+
+            # Image 1: 4 -> acc1 403 -> 3 remaining -> acc2 succeeds
+            img1 = client.generate(
+                asset_id="AST000001", prompt="p1", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNotNone(img1)
+            self.assertEqual(client.last_used_profile, "acc2")
+            self.assertFalse(client.switched_to_local)
+
+            # Image 2: 3 healthy (acc2, acc3, acc4) -> acc2 hits 403 on upscale -> 2 remaining -> acc3 succeeds
+            now[0] += 10.0
+            fail_stage_by_profile["acc2"] = "upscale"
+            img2 = client.generate(
+                asset_id="AST000002", prompt="p2", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNotNone(img2)
+            self.assertEqual(client.last_used_profile, "acc3")
+            self.assertFalse(client.switched_to_local)
+
+            # Image 3: 2 healthy (acc3, acc4) -> acc3 hits 403 -> 1 remaining -> acc4 succeeds
+            now[0] += 10.0
+            fail_stage_by_profile["acc3"] = "t2i"
+            img3 = client.generate(
+                asset_id="AST000003", prompt="p3", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNotNone(img3)
+            self.assertEqual(client.last_used_profile, "acc4")
+            self.assertFalse(client.switched_to_local)
+
+            # Image 4: 1 healthy (acc4) -> acc4 hits 403 -> 0 remaining -> MiniMax fallback (returns None)!
+            now[0] += 10.0
+            fail_stage_by_profile["acc4"] = "t2i"
+            img4 = client.generate(
+                asset_id="AST000004", prompt="p4", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNone(img4)
+            self.assertTrue(client.switched_to_local)
+            self.assertEqual(sleep_calls, [])  # Never blocked waiting during 403 rotation
+
+            # Verify pool degraded cleanly: 4 -> 3 (img1), 3 -> 2 (img2), 2 -> 1 (img3), 1 (img4)
+            self.assertEqual(candidate_pool_sizes, [4, 3, 3, 2, 2, 1, 1])
+
+            # Image 5: while all 4 still cooling down, falls back directly without calling gflow CLI
+            calls_before_img5 = len(subprocess_calls)
+            now[0] += 60.0
+            img5 = client.generate(
+                asset_id="AST000005", prompt="p5", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNone(img5)
+            self.assertEqual(len(subprocess_calls), calls_before_img5)
+
+            # Check snapshots show all 4 profiles in cooldown_403 with hits_403 == 1
+            snap_all_403 = {s["name"]: s for s in client.profile_snapshots()}
+            for name in ("acc1", "acc2", "acc3", "acc4"):
+                self.assertEqual(snap_all_403[name]["status"], "cooldown_403")
+                self.assertEqual(snap_all_403[name]["hits_403"], 1)
+                self.assertGreater(snap_all_403[name]["cooldown_remaining_seconds"], 0)
+
+            # Advance clock past acc1's 30-min cooldown (acc1 cooled down at t=1000, so t=2805 unlocks acc1!)
+            now[0] = 2805.0
+            fail_stage_by_profile["acc1"] = None
+            self.assertFalse(client.switched_to_local)
+            img6 = client.generate(
+                asset_id="AST000006", prompt="p6", aspect_ratio="1:1",
+                thinking_level=None, progress=progress_logs.append,
+            )
+            self.assertIsNotNone(img6)
+            self.assertEqual(client.last_used_profile, "acc1")
+            snap_after_recover = {s["name"]: s for s in client.profile_snapshots()}
+            self.assertEqual(snap_after_recover["acc1"]["status"], "ready")
+            self.assertEqual(snap_after_recover["acc1"]["succeeded"], 1)
+            self.assertEqual(snap_after_recover["acc2"]["status"], "cooldown_403")
+
+
+class OrchestratorMultiProfileFallbackTests(unittest.TestCase):
+    def test_orchestrator_only_runs_minimax_when_all_4_profiles_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(SOURCE_ROOT / "config", root / "config")
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            asset1_in = sample_asset("AST000001")
+            asset2_in = sample_asset("AST000002")
+            asset2_in["theme"] = "Minimal Ceramic Vase"
+            asset2_in["icon_1"] = "Ceramic vase"
+            queue = sample_queue(asset1_in, asset2_in)
+
+            local_calls: list[str] = []
+
+            def fake_local_generate(*, prompt, aspect_ratio="1:1", on_line=None, **_kw):
+                local_calls.append(prompt)
+                return _make_2k_png_bytes(4096, 4096)
+
+            # For AST000001: acc1, acc2, acc3 hit 403, acc4 succeeds -> NO local MiniMax call!
+            # For AST000002: acc4 also hits 403 -> ALL 4 cooling down -> MiniMax fallback runs!
+            acc4_calls = [0]
+
+            def fake_run(cmd, **kwargs):
+                subcmd = cmd[2]
+                profile = _arg_value(cmd, "--profile")
+                if subcmd == "t2i":
+                    if profile in {"acc1", "acc2", "acc3"}:
+                        return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+                    acc4_calls[0] += 1
+                    if acc4_calls[0] == 1:
+                        return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+                    return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+                _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+                return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+            pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                gflow = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    fallback_mode=GFLOW_FALLBACK_LOCAL,
+                    profiles=["acc1", "acc2", "acc3", "acc4"],
+                )
+                with Registry(root / "data" / "stock_pipeline.sqlite") as registry:
+                    pipeline = StockPipeline(
+                        project_root=root,
+                        registry=registry,
+                        image_model="gemini-3-pro-image",
+                        metadata_model="gemini-2.5-flash",
+                        gflow=gflow,
+                        local_fallback_generate=fake_local_generate,
+                        local_fallback_model="MiniMax H3 Q8 (4K)",
+                        local_fallback_encoder="Q4",
+                        local_fallback_resolution="4K",
+                        metadata_generate_text=lambda **_kw: json.dumps(sample_model_metadata()),
+                        max_attempts=1,
+                    )
+                    pipeline.run_queue(queue, skip_staging=True)
+                    asset1 = registry.get_asset("AST000001")
+                    asset2 = registry.get_asset("AST000002")
+
+            self.assertEqual(asset1["image_provider"], "gflow")
+            self.assertEqual(asset2["image_provider"], "local")
+            self.assertEqual(len(local_calls), 1)
+            self.assertIn("Minimal Ceramic Vase", local_calls[0])
+
+
+class CliLanesAndRecoveryWiringTests(unittest.TestCase):
+    def test_run_stock_pipeline_parses_gflow_profiles_flag(self):
+        args = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-profiles", "acc1, acc2, acc3, acc4"])
+        self.assertTrue(args.prefer_gflow)
+        self.assertEqual(args.gflow_profiles, ("acc1", "acc2", "acc3", "acc4"))
+
+    def test_run_lanes_forwards_gflow_profiles_to_cloud_lane(self):
+        captured: list[dict] = []
+
+        def fake_run_manager(*args, **kwargs):
+            captured.append(kwargs)
+            return {"status": "COMPLETE", "counts": {}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(SOURCE_ROOT / "config", root / "config")
+            shutil.copytree(SOURCE_ROOT / "schemas", root / "schemas")
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            incoming = root / "queues" / "incoming"
+            incoming.mkdir(parents=True, exist_ok=True)
+            (incoming / "adobe_stock_queue_20261204.json").write_text(
+                json.dumps(sample_queue(sample_asset("AST000001"))),
+                encoding="utf-8",
+            )
+            _, sources = manager_lanes.preview_queues(root, "2026-12-04T08:00:00+08:00", {})
+            run_dir = root / "run"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            manager_lanes.run_lanes(
+                root,
+                "a" * 40,
+                "2026-12-04T08:00:00+08:00",
+                run_dir,
+                sources,
+                route="cloud",
+                emit=lambda *_: None,
+                should_stop=lambda: False,
+                stop_file=root / "stop",
+                cdp=None,
+                profile=None,
+                image_model="gemini-3-pro-image",
+                metadata_model="gemini-2.5-flash",
+                metadata_provider="vertex",
+                temperature=1.0,
+                top_p=0.95,
+                max_images=None,
+                max_workers=1,
+                manager=fake_run_manager,
+                gflow_profiles=("acc1", "acc2", "acc3", "acc4"),
+            )
+        self.assertEqual(len(captured), 1)
+        self.assertEqual(captured[0]["gflow_profiles"], ("acc1", "acc2", "acc3", "acc4"))
+
+    def test_run_recovery_wires_gflow_profiles_into_gflow_client(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(SOURCE_ROOT / "config", root / "config")
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            run_dir = root / "run"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            with Registry(root / "data" / "stock_pipeline.sqlite") as reg:
+                reg.register_queue(sample_queue(sample_asset("AST000001")))
+                reg.set_status_for_test("AST000001", "IMAGE_QC_FAILED")
+
+            events: list[dict] = []
+            created_gflow: list[GFlowImages] = []
+            real_cls = manager_stats.GFlowImages
+
+            def capture_gflow(*args, **kwargs):
+                inst = real_cls(*args, **kwargs)
+                created_gflow.append(inst)
+                return inst
+
+            def fake_pipeline(**kw):
+                return StockPipeline(
+                    **kw,
+                    image_generate_bytes=lambda **_k: _make_2k_png_bytes(4096, 4096),
+                    metadata_generate_text=lambda **_k: json.dumps(sample_model_metadata()),
+                    max_attempts=1,
+                )
+
+            with (
+                mock.patch.object(manager_stats, "GFlowImages", side_effect=capture_gflow),
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value=None),
+            ):
+                manager_stats.run_recovery(
+                    root,
+                    run_dir,
+                    mode="images",
+                    pipeline_factory=fake_pipeline,
+                    image_model="gemini-3-pro-image",
+                    metadata_model="gemini-2.5-flash",
+                    metadata_provider="vertex",
+                    prefer_gflow=True,
+                    gflow_fallback=GFLOW_FALLBACK_LOCAL,
+                    gflow_profiles=("acc1", "acc2", "acc3", "acc4"),
+                    emit=events.append,
+                )
+
+            self.assertEqual(len(created_gflow), 1)
+            self.assertEqual(created_gflow[0].profiles, ("acc1", "acc2", "acc3", "acc4"))
+            self.assertTrue(any("gflow_profiles" in ev for ev in events))
+
+
+class DesktopGuiMultiProfileTests(unittest.TestCase):
+    def test_pref_persistence_and_gui_pills_and_worker_args(self):
+        import tkinter as tk
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            saved = stock_batch_manager.save_gflow_profiles_pref(tmp_root, "acc1, acc2, acc3, acc4, acc5")
+            self.assertEqual(saved, ("acc1", "acc2", "acc3", "acc4", "acc5"))
+            loaded = stock_batch_manager.load_gflow_profiles_pref(tmp_root)
+            self.assertEqual(loaded, ("acc1", "acc2", "acc3", "acc4", "acc5"))
+
+            try:
+                root_tk = tk.Tk()
+            except tk.TclError as exc:
+                self.skipTest(f"Tk display unavailable: {exc}")
+            try:
+                root_tk.withdraw()
+                with (
+                    mock.patch.object(stock_batch_manager, "ROOT", tmp_root),
+                    mock.patch.object(stock_batch_manager.Desktop, "poll", lambda self: None),
+                ):
+                    app = stock_batch_manager.Desktop(root_tk)
+                    # Initial load from persisted prefs shows all 5 pills
+                    self.assertEqual(app.gflow_profiles_var.get(), "acc1, acc2, acc3, acc4, acc5")
+                    self.assertEqual(len(app.gflow_profile_pills), 5)
+
+                    # Simulate live multi-profile status event: 2 healthy, 1 active, 2 hit 403
+                    app.update_gflow_profile_status([
+                        {"name": "acc1", "status": "ready", "succeeded": 3, "hits_403": 0},
+                        {"name": "acc2", "status": "active", "last_stage": "2K 放大中", "last_asset_id": "AST000008"},
+                        {"name": "acc3", "status": "cooldown_403", "cooldown_remaining_seconds": 1800, "hits_403": 1},
+                        {"name": "acc4", "status": "cooldown_403", "cooldown_remaining_seconds": 900, "hits_403": 2},
+                    ])
+                    self.assertIn("可用 2/4", app.gflow_pool_summary.cget("text"))
+                    self.assertIn("2 个 Hit 403", app.gflow_pool_summary.cget("text"))
+                    self.assertIn("Hit 403", app.gflow_profile_pills["acc3"]["label"].cget("text"))
+                    self.assertIn("Hit 403×2", app.gflow_profile_pills["acc4"]["label"].cget("text"))
+                    self.assertIn("2K 放大中", app.gflow_profile_pills["acc2"]["label"].cget("text"))
+
+                    # Simulate all 4 profiles hitting 403 with local MiniMax fallback selected
+                    app.gflow_fallback.set(stock_batch_manager.GFLOW_FALLBACK_LABELS[GFLOW_FALLBACK_LOCAL])
+                    app.update_gflow_profile_status([
+                        {"name": f"acc{i}", "status": "cooldown_403", "cooldown_remaining_seconds": 1500, "hits_403": 1}
+                        for i in range(1, 5)
+                    ])
+                    summary_all_down = app.gflow_pool_summary.cget("text")
+                    self.assertIn("可用 0/4", summary_all_down)
+                    self.assertIn("MiniMax 回退", summary_all_down)
+
+                    # Verify start() emits --gflow-profiles for live runs
+                    app.offline_test.set(False)
+                    app.local_test.set(False)
+                    app.gflow_profiles_var.set("acc1, acc2, acc3, acc4")
+                    live_launched: list[list[str]] = []
+                    with mock.patch.object(app, "read_worker", side_effect=lambda cmd: live_launched.append(cmd)):
+                        with mock.patch("threading.Thread") as thread_cls:
+                            thread_cls.side_effect = lambda target, args, daemon=True: mock.Mock(
+                                start=lambda: target(*args)
+                            )
+                            app.start()
+                    self.assertEqual(len(live_launched), 1)
+                    self.assertIn("--gflow-profiles", live_launched[0])
+                    idx = live_launched[0].index("--gflow-profiles")
+                    self.assertEqual(live_launched[0][idx + 1], "acc1,acc2,acc3,acc4")
+
+                    # Reset active flag and verify start_recovery("images") also forwards --gflow-profiles
+                    app.active = False
+                    launched_args: list[list[str]] = []
+                    with mock.patch.object(app, "read_worker", side_effect=lambda cmd: launched_args.append(cmd)):
+                        with mock.patch("threading.Thread") as thread_cls:
+                            thread_cls.side_effect = lambda target, args, daemon=True: mock.Mock(
+                                start=lambda: target(*args)
+                            )
+                            app.start_recovery("images")
+                    self.assertEqual(len(launched_args), 1)
+                    self.assertIn("--gflow-profiles", launched_args[0])
+                    ridx = launched_args[0].index("--gflow-profiles")
+                    self.assertEqual(launched_args[0][ridx + 1], "acc1,acc2,acc3,acc4")
+            finally:
+                root_tk.destroy()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -40,6 +40,7 @@ from .gflow_image import (
     GFLOW_MODELS,
     GFlowImages,
     GFlowPacing,
+    parse_gflow_profiles,
 )
 from . import local_image_test
 from .local_image_test import (
@@ -310,6 +311,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
                 gflow_pacing: GFlowPacing | None = None,
                 gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+                gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
                 local_gpu_lock: Lock | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
@@ -408,6 +410,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             record["completed_at"] = record["completed_at"] or now_iso()
         return rows
 
+    gflow_client = None
     try:
         if upload_platform == "dreamstime":
             from .managed_dreamstime import assets_with_sent_csv, upload_dreamstime, uploaded_assets
@@ -423,6 +426,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             raise ValueError("Parallel assets must be 1, 2, or 3.")
         if gflow_fallback not in GFLOW_FALLBACK_MODES:
             raise ValueError(f"Unsupported gflow fallback mode: {gflow_fallback!r}")
+        resolved_gflow_profiles = parse_gflow_profiles(gflow_profiles)
         log(f"Scanning queues at {commit}", "Discovery")
         if sources is None:
             sources = discover(root, commit_time, read_baseline=upload_platform == "dreamstime")
@@ -623,12 +627,26 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
-                pipeline_options["gflow"] = GFlowImages(
+                gflow_client = GFlowImages(
                     gflow_model, redact=redact, pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
                     fallback_mode=gflow_fallback,
+                    profiles=resolved_gflow_profiles,
+                    on_profile_status=(
+                        (lambda snapshots: emit({"gflow_profiles": snapshots}))
+                        if resolved_gflow_profiles else None
+                    ),
                 )
+                pipeline_options["gflow"] = gflow_client
+                if resolved_gflow_profiles:
+                    report["gflow_profiles"] = list(resolved_gflow_profiles)
+                    emit({"gflow_profiles": gflow_client.profile_snapshots()})
+                    log(
+                        f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
+                        f"({len(resolved_gflow_profiles)} configured)",
+                        "Generation",
+                    )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
@@ -677,7 +695,14 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
-                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                if resolved_gflow_profiles:
+                    log(
+                        f"gflow 403 handling: cool down rejected profile for {pacing.activity_min_minutes}–"
+                        f"{pacing.activity_max_minutes} min and switch to other healthy profiles; "
+                        f"fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable",
+                        "Generation",
+                    )
+                elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
                 else:
                     log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
@@ -959,6 +984,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
         log(report["last_error"], "Error")
         return report
     finally:
+        if gflow_client is not None and gflow_client.profiles:
+            report["gflow_profile_status"] = gflow_client.profile_snapshots()
         report["model_calls"] = model_call_rows(model_calls)
         report["model_calls_persisted"] = True
         report["elapsed_seconds"] = round(time.monotonic() - start, 2)

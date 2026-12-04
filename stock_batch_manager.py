@@ -32,6 +32,8 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
     GFlowPacing,
+    discover_gflow_profiles,
+    parse_gflow_profiles,
 )
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
@@ -56,6 +58,14 @@ GFLOW_FALLBACK_OPTIONS = {
 }
 GFLOW_FALLBACK_LABELS = {value: label for label, value in GFLOW_FALLBACK_OPTIONS.items()}
 GFLOW_FALLBACK_PREF_FILE = Path("output/stock_manager/gflow_fallback.json")
+GFLOW_PROFILES_PREF_FILE = Path("output/stock_manager/gflow_profiles.json")
+GFLOW_PROFILE_STATUS_THEME = {
+    "ready": {"bg": "#dcfce7", "border": "#86efac", "fg": "#15803d", "bold": False},
+    "active": {"bg": "#e0f2fe", "border": "#38bdf8", "fg": "#0369a1", "bold": True},
+    "cooldown_403": {"bg": "#fee2e2", "border": "#fca5a5", "fg": "#b91c1c", "bold": True},
+    "cooldown_error": {"bg": "#fef3c7", "border": "#fcd34d", "fg": "#92400e", "bold": True},
+    "batch_pause": {"bg": "#e0e7ff", "border": "#a5b4fc", "fg": "#3730a3", "bold": False},
+}
 METADATA_MODELS = (DEFAULT_METADATA_MODEL, "Codex CLI", "AGY CLI", "gemini-3.8-flash", "gemini-4-hydrogen")
 SUPPORT_CHAT_FILE = Path("output/stock_manager/support_chat.txt")
 LAST_FAILED_SELECTION_FILE = Path("output/stock_manager/last_failed_selection.json")
@@ -379,6 +389,40 @@ def save_gflow_fallback_pref(root: Path, mode: str) -> str:
     return normalized
 
 
+def load_gflow_profiles_pref(root: Path) -> tuple[str, ...]:
+    path = root / GFLOW_PROFILES_PREF_FILE
+    if not path.is_file():
+        return ()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, ValueError):
+        return ()
+    if not isinstance(data, dict):
+        return ()
+    raw = data.get("gflow_profiles")
+    try:
+        return parse_gflow_profiles(raw)
+    except ValueError:
+        return ()
+
+
+def save_gflow_profiles_pref(root: Path, profiles) -> tuple[str, ...]:
+    normalized = parse_gflow_profiles(profiles)
+    target = root / GFLOW_PROFILES_PREF_FILE
+    payload = {
+        "gflow_profiles": list(normalized),
+        "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(target.suffix + f".{uuid4().hex}.tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(target)
+    except OSError:
+        pass
+    return normalized
+
+
 def resolve_preview_preselection(lanes, eligible, upload_platform="adobe", *,
                                  explicit_queue=None, failed_selection=None) -> tuple[dict[str, set[str]], str]:
     preselected = {lane: set() for lane in lanes}
@@ -409,7 +453,9 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
            upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None,
-           gflow_fallback: str = GFLOW_FALLBACK_VERTEX, recovery_mode: str | None = None) -> int:
+           gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+           gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
+           recovery_mode: str | None = None) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -474,6 +520,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                     image_quant=image_quant, image_thinking_level=image_thinking_level,
                     upload_platform=upload_platform, prefer_gflow=bool(image_model),
                     gflow_pacing=gflow_pacing, gflow_fallback=gflow_fallback,
+                    gflow_profiles=gflow_profiles,
                 )
             return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"} else 1
         if offline_test:
@@ -567,7 +614,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                                    sources=sources, route=generation_route, selected_by_lane=selected,
                                    text_encoder=text_encoder, image_quant=image_quant,
                                    image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing,
-                                   gflow_fallback=gflow_fallback, **platform_options)
+                                   gflow_fallback=gflow_fallback, gflow_profiles=gflow_profiles,
+                                   **platform_options)
             else:
                 report = {"status": "NO_WORK", "git_commit": sha, "upload_platform": upload_platform,
                           "last_error": "All selected queues are already uploaded."}
@@ -649,6 +697,11 @@ class Desktop:
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
         self.gflow_fallback = tk.StringVar(value=GFLOW_FALLBACK_LABELS[load_gflow_fallback_pref(ROOT)])
+        self.gflow_profiles_var = tk.StringVar(value=", ".join(load_gflow_profiles_pref(ROOT)))
+        self.gflow_profile_states: list[dict] = []
+        self.gflow_profile_pills: dict[str, dict] = {}
+        self.detecting_gflow_profiles = False
+        self._last_profile_tick = 0.0
         self.gflow_values = tuple(tk.StringVar(value=str(value)) for value in astuple(GFlowPacing()))
         self.metadata_chain_cfg = load_metadata_chain_config(ROOT)
         self.metadata_auto_label = format_auto_chain_dropdown_label(active_metadata_chain_ids(self.metadata_chain_cfg))
@@ -727,9 +780,21 @@ class Desktop:
             on_metadata_chain_changed=self.refresh_metadata_chain_ui,
             on_models_scanned=self.on_cli_models_scanned,
         )
-        container = self.batch_frame
+        self.batch_canvas = tk.Canvas(self.batch_frame, bg="#edf0f3", highlightthickness=0, borderwidth=0)
+        self.batch_vscroll = ttk.Scrollbar(self.batch_frame, orient="vertical", command=self.batch_canvas.yview)
+        self.batch_canvas.configure(yscrollcommand=self.batch_vscroll.set)
+        self.batch_vscroll.pack(side="right", fill="y")
+        self.batch_canvas.pack(side="left", fill="both", expand=True)
+        container = ttk.Frame(self.batch_canvas, padding=(2, 0, 4, 2))
+        self._batch_canvas_window = self.batch_canvas.create_window((0, 0), window=container, anchor="nw")
+        container.bind("<Configure>", self._sync_batch_scrollregion)
+        self.batch_canvas.bind("<Configure>", self._sync_batch_canvas_width)
+        window.bind("<MouseWheel>", self._on_batch_mousewheel, add="+")
+        window.bind("<Button-4>", self._on_batch_mousewheel, add="+")
+        window.bind("<Button-5>", self._on_batch_mousewheel, add="+")
+
         links = ttk.Frame(container)
-        links.pack(fill="x", pady=(0, 8))
+        links.pack(fill="x", pady=(0, 5))
         for label, var in (("GitHub", self.git_status), ("Adobe Browser", self.browser_status)):
             ttk.Label(links, text=label + ":").pack(side="left", padx=(0, 4))
             ttk.Label(links, textvariable=var).pack(side="left", padx=(0, 18))
@@ -743,26 +808,26 @@ class Desktop:
         self.scan_cli_models_button = ttk.Button(links, text="扫描 CLI 模型", command=self.scan_cli_models)
         self.scan_cli_models_button.pack(side="right", padx=(0, 8))
         stats = ttk.Frame(container)
-        stats.pack(fill="x", pady=(0, 8))
+        stats.pack(fill="x", pady=(0, 5))
         for index, key in enumerate(self.metrics):
             stats.columnconfigure(index, weight=1, uniform="stats")
-            tile = ttk.Frame(stats, style="Card.TFrame", padding=(12, 5))
+            tile = ttk.Frame(stats, style="Card.TFrame", padding=(12, 3))
             tile.grid(row=0, column=index, sticky="nsew", padx=(0, 8 if index < 4 else 0))
             ttk.Label(tile, text=key.title(), style="Card.TLabel").pack(anchor="w")
             ttk.Label(tile, textvariable=self.metrics[key], style="Metric.TLabel").pack(anchor="w")
 
-        progress = ttk.Frame(container, style="Card.TFrame", padding=(16, 8))
-        progress.pack(fill="x", pady=(0, 8))
+        progress = ttk.Frame(container, style="Card.TFrame", padding=(14, 5))
+        progress.pack(fill="x", pady=(0, 5))
         progress_header = ttk.Frame(progress, style="Card.TFrame")
         progress_header.pack(fill="x")
         ttk.Label(progress_header, textvariable=self.stage, style="Stage.TLabel").pack(side="left")
         ttk.Label(progress_header, textvariable=self.count, style="Card.TLabel").pack(side="right")
-        ttk.Label(progress, textvariable=self.current, style="Card.TLabel", wraplength=650).pack(anchor="w", pady=(1, 4))
+        ttk.Label(progress, textvariable=self.current, style="Card.TLabel", wraplength=650).pack(anchor="w", pady=(1, 3))
         self.bar = ttk.Progressbar(progress, maximum=1, value=0)
         self.bar.pack(fill="x")
 
         controls = ttk.Frame(container)
-        controls.pack(fill="x", pady=(0, 8))
+        controls.pack(fill="x", pady=(0, 5))
         self.start_button = ttk.Button(controls, text="Run Offline Test", command=self.start, style="Start.TButton")
         self.start_button.pack(side="left", padx=(0, 8))
         self.stop_button = ttk.Button(controls, text="Stop After Active Assets", command=self.stop, state="disabled")
@@ -774,7 +839,7 @@ class Desktop:
         ttk.Button(controls, text="Open Output Folder", command=self.open_output_folder).pack(
             side="right", padx=(0, 8))
         settings = ttk.Frame(container)
-        settings.pack(fill="x", pady=(0, 8))
+        settings.pack(fill="x", pady=(0, 5))
         ttk.Label(settings, text="Browser CDP").pack(side="left", padx=(0, 8))
         self.endpoint_entry = ttk.Entry(settings, textvariable=self.endpoint, width=28)
         self.endpoint_entry.pack(side="left")
@@ -786,7 +851,7 @@ class Desktop:
         self.task_queue_button = ttk.Button(settings, text="任务队列 (0)", command=self.show_task_queue)
         self.task_queue_button.pack(side="right")
         options = ttk.Frame(container)
-        options.pack(fill="x", pady=(0, 8))
+        options.pack(fill="x", pady=(0, 5))
         self.image_model_label = ttk.Label(options, text="Image model")
         self.image_model_label.pack(side="left", padx=(0, 8))
         self.model_picker = ttk.Combobox(options, values=tuple(IMAGE_MODELS),
@@ -805,7 +870,7 @@ class Desktop:
                                           width=3, state="readonly")
         self.worker_picker.pack(side="left")
         sampling = ttk.Frame(container)
-        sampling.pack(fill="x", pady=(0, 8))
+        sampling.pack(fill="x", pady=(0, 5))
         self.generation_entries = []
         for label, value in (("Temperature", self.temperature), ("Top-p", self.top_p),
                              ("Max new images", self.max_images)):
@@ -816,7 +881,7 @@ class Desktop:
         self.image_limit_hint = ttk.Label(sampling, text="Blank = unlimited")
         self.image_limit_hint.pack(side="left")
         model_settings = ttk.Frame(container)
-        model_settings.pack(fill="x", pady=(0, 8))
+        model_settings.pack(fill="x", pady=(0, 5))
         ttk.Label(model_settings, text="Thinking level").pack(side="left", padx=(0, 6))
         self.thinking_picker = ttk.Combobox(model_settings, textvariable=self.image_thinking_level,
                                             width=10, state="readonly")
@@ -844,20 +909,55 @@ class Desktop:
         for labels, values, hint in (
             (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
              self.gflow_values[:5], "0 images disables batch pause"),
-            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], ""),
+            (("gflow unusual activity pause (min)", "to"), self.gflow_values[5:], "单 profile 触发 403 时的冷却时长"),
         ):
             pacing_row = ttk.Frame(container)
-            pacing_row.pack(fill="x", pady=(0, 8))
+            pacing_row.pack(fill="x", pady=(0, 4))
             for label, value in zip(labels, values):
                 ttk.Label(pacing_row, text=label).pack(side="left", padx=(0, 6))
                 entry = ttk.Entry(pacing_row, textvariable=value, width=5)
                 entry.pack(side="left", padx=(0, 8))
                 self.gflow_entries.append(entry)
             if hint:
-                ttk.Label(pacing_row, text=hint).pack(side="left")
+                ttk.Label(pacing_row, text=hint, foreground="#536879").pack(side="left")
+
+        # Multi-profile gflow configuration & live health/403 status card
+        self.gflow_profiles_card = tk.Frame(
+            container, bg="#ffffff", highlightbackground="#dde5ec", highlightthickness=1
+        )
+        self.gflow_profiles_card.pack(fill="x", pady=(0, 5))
+        tk.Frame(self.gflow_profiles_card, bg="#0284c7", height=2).pack(fill="x")
+        gflow_card_body = ttk.Frame(self.gflow_profiles_card, style="Card.TFrame", padding=(10, 4))
+        gflow_card_body.pack(fill="x")
+        gflow_top = ttk.Frame(gflow_card_body, style="Card.TFrame")
+        gflow_top.pack(fill="x")
+        ttk.Label(
+            gflow_top, text="gflow Profiles", style="Card.TLabel", font=("Segoe UI Semibold", 9)
+        ).pack(side="left", padx=(0, 8))
+        self.gflow_profiles_entry = ttk.Entry(gflow_top, textvariable=self.gflow_profiles_var, width=38)
+        self.gflow_profiles_entry.pack(side="left", padx=(0, 6))
+        self.gflow_profiles_entry.bind("<FocusOut>", self.save_gflow_profiles_input)
+        self.gflow_profiles_entry.bind("<Return>", self.save_gflow_profiles_input)
+        self.gflow_detect_button = ttk.Button(
+            gflow_top, text="读取本机", padding=(8, 2), command=self.detect_gflow_profiles
+        )
+        self.gflow_detect_button.pack(side="left", padx=(0, 10))
+        self.gflow_pool_summary = tk.Label(
+            gflow_top,
+            text="",
+            bg="#ffffff",
+            fg="#536879",
+            font=("Segoe UI", 9),
+            anchor="e",
+        )
+        self.gflow_pool_summary.pack(side="right")
+        self.gflow_profile_pills_frame = tk.Frame(gflow_card_body, bg="#ffffff")
+        self.gflow_profile_pills_frame.pack(fill="x", pady=(4, 0))
+        self._reset_gflow_profile_status()
+
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
         modes = ttk.Frame(container)
-        modes.pack(fill="x", pady=(0, 8))
+        modes.pack(fill="x", pady=(0, 5))
         self.test_check = ttk.Checkbutton(modes, text="Offline test (simulation)", variable=self.offline_test,
                                          command=lambda: self.select_test_mode(self.offline_test, self.local_test))
         self.test_check.pack(side="left", padx=(0, 16))
@@ -876,7 +976,7 @@ class Desktop:
         self.local_model_picker.pack(side="left")
         self.local_model_picker.bind("<<ComboboxSelected>>", lambda _event: self.reset_asset_cards())
         self.progress_tabs = ttk.Notebook(container)
-        self.progress_tabs.pack(fill="x", pady=(0, 8))
+        self.progress_tabs.pack(fill="x", pady=(0, 5))
         self.reset_asset_cards()
         self.max_workers.trace_add("write", lambda *_args: self.reset_asset_cards())
         log_controls = ttk.Frame(container)
@@ -903,6 +1003,35 @@ class Desktop:
 
         self.refresh_generation_entries()
         window.after(75, self.poll)
+
+    def _sync_batch_scrollregion(self, _event=None):
+        if getattr(self, "batch_canvas", None) is not None and self.batch_canvas.winfo_exists():
+            self.batch_canvas.configure(scrollregion=self.batch_canvas.bbox("all"))
+
+    def _sync_batch_canvas_width(self, event):
+        if getattr(self, "batch_canvas", None) is not None and self.batch_canvas.winfo_exists():
+            self.batch_canvas.itemconfigure(self._batch_canvas_window, width=event.width)
+
+    def _on_batch_mousewheel(self, event):
+        canvas = getattr(self, "batch_canvas", None)
+        if canvas is None or not canvas.winfo_exists() or not canvas.winfo_ismapped():
+            return
+        widget_path = str(event.widget)
+        canvas_path = str(canvas)
+        if widget_path != canvas_path and not widget_path.startswith(canvas_path + "."):
+            return
+        bbox = canvas.bbox("all")
+        if not bbox or bbox[3] <= canvas.winfo_height():
+            return
+        if getattr(event, "num", None) == 4:
+            delta = -1
+        elif getattr(event, "num", None) == 5:
+            delta = 1
+        elif abs(getattr(event, "delta", 0)) >= 120:
+            delta = -int(event.delta / 120)
+        else:
+            delta = -1 if getattr(event, "delta", 0) > 0 else 1
+        canvas.yview_scroll(delta, "units")
 
     def _on_main_tab_changed(self, _event=None):
         if self.stats_tab is not None and self.main_tabs.select() == str(self.stats_frame):
@@ -1180,6 +1309,222 @@ class Desktop:
         mode = GFLOW_FALLBACK_OPTIONS.get(label, GFLOW_FALLBACK_VERTEX)
         save_gflow_fallback_pref(ROOT, mode)
         self.append(f"gflow fallback set to: {label}")
+        self._update_gflow_pool_summary(time.time())
+
+    def save_gflow_profiles_input(self, _event=None):
+        raw = self.gflow_profiles_var.get()
+        try:
+            profiles = save_gflow_profiles_pref(ROOT, raw)
+        except ValueError as exc:
+            self.append(str(exc))
+            self.gflow_pool_summary.configure(text=str(exc), fg="#b91c1c")
+            return ()
+        formatted = ", ".join(profiles)
+        if self.gflow_profiles_var.get() != formatted:
+            self.gflow_profiles_var.set(formatted)
+        if not self.active:
+            self._reset_gflow_profile_status(profiles)
+        return profiles
+
+    def detect_gflow_profiles(self):
+        if self.detecting_gflow_profiles or self.active:
+            return
+        self.detecting_gflow_profiles = True
+        self.gflow_detect_button.configure(text="读取中…", state="disabled")
+        self.append("Checking local gflow profiles via gflow auth list…")
+
+        def _worker():
+            try:
+                profiles, message = discover_gflow_profiles()
+                self.events.put({"gflow_profiles_detected": list(profiles), "gflow_profiles_message": message})
+            except Exception as exc:
+                self.events.put({"gflow_profiles_detected": [], "gflow_profiles_error": str(exc)})
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _reset_gflow_profile_status(self, profiles=None):
+        if profiles is None:
+            try:
+                profiles = parse_gflow_profiles(self.gflow_profiles_var.get())
+            except ValueError:
+                profiles = ()
+        self.gflow_profile_states = [
+            {
+                "name": name,
+                "status": "ready",
+                "cooldown_remaining_seconds": 0,
+                "cooldown_until_epoch": None,
+                "cooldown_duration_seconds": 0,
+                "hits_403": 0,
+                "succeeded": 0,
+                "failed": 0,
+                "last_asset_id": "",
+                "last_stage": "正常",
+                "last_error": "",
+            }
+            for name in profiles
+        ]
+        self._render_gflow_profile_pills()
+
+    def update_gflow_profile_status(self, snapshots: list[dict]):
+        if not isinstance(snapshots, list):
+            return
+        self.gflow_profile_states = [dict(item) for item in snapshots if isinstance(item, dict) and item.get("name")]
+        self._render_gflow_profile_pills()
+
+    @staticmethod
+    def _format_profile_countdown(seconds: int) -> str:
+        secs = max(0, int(seconds))
+        hours, rest = divmod(secs, 3600)
+        minutes, rem = divmod(rest, 60)
+        return f"{hours}:{minutes:02d}:{rem:02d}" if hours else f"{minutes:02d}:{rem:02d}"
+
+    def _effective_profile_view(self, state: dict, now_epoch: float) -> tuple[str, str]:
+        status = str(state.get("status") or "ready")
+        until_epoch = state.get("cooldown_until_epoch")
+        remaining = 0
+        if until_epoch is not None:
+            remaining = max(0, int(round(float(until_epoch) - now_epoch)))
+        elif state.get("cooldown_remaining_seconds"):
+            remaining = max(0, int(state["cooldown_remaining_seconds"]))
+        if status in {"cooldown_403", "cooldown_error", "batch_pause"} and until_epoch is not None and remaining <= 0:
+            status = "ready"
+
+        name = state.get("name", "?")
+        succeeded = int(state.get("succeeded") or 0)
+        hits_403 = int(state.get("hits_403") or 0)
+        stage = str(state.get("last_stage") or "").strip()
+
+        if status == "active":
+            detail = stage or "运行中"
+            if state.get("last_asset_id"):
+                detail = f"{detail} · {state['last_asset_id']}"
+            text = f"● {name}  {detail}"
+        elif status == "cooldown_403":
+            tag = f"Hit 403×{hits_403}" if hits_403 > 1 else "Hit 403"
+            cd = f" · 冷却 {self._format_profile_countdown(remaining)}" if remaining > 0 else " · 冷却中"
+            text = f"● {name}  {tag}{cd}"
+        elif status == "cooldown_error":
+            cd = f" · {self._format_profile_countdown(remaining)}" if remaining > 0 else ""
+            text = f"● {name}  异常冷却{cd}"
+        elif status == "batch_pause":
+            cd = f" · {self._format_profile_countdown(remaining)}" if remaining > 0 else ""
+            text = f"● {name}  批次休息{cd}"
+        else:
+            suffix = f" · ✓{succeeded}" if succeeded > 0 else ""
+            if hits_403 > 0:
+                suffix += f" · 曾403×{hits_403}"
+            text = f"● {name}  正常{suffix}"
+        return status, text
+
+    def _render_gflow_profile_pills(self):
+        frame = getattr(self, "gflow_profile_pills_frame", None)
+        if frame is None or not frame.winfo_exists():
+            return
+        for child in frame.winfo_children():
+            child.destroy()
+        self.gflow_profile_pills.clear()
+        states = self.gflow_profile_states
+        if not states:
+            self.gflow_pool_summary.configure(
+                text="留空 = 默认单 Profile（填 4+ 个用逗号分隔，如 p1, p2, p3, p4）",
+                fg="#536879",
+            )
+            if frame.winfo_manager():
+                frame.pack_forget()
+            return
+        if not frame.winfo_manager():
+            frame.pack(fill="x", pady=(4, 0))
+        cols = min(len(states), 4)
+        for col in range(4):
+            frame.columnconfigure(col, weight=1 if col < cols else 0, uniform="gflow_prof" if col < cols else "")
+        now_epoch = time.time()
+        for idx, state in enumerate(states):
+            row_idx, col_idx = divmod(idx, 4)
+            eff_status, text = self._effective_profile_view(state, now_epoch)
+            theme = GFLOW_PROFILE_STATUS_THEME.get(eff_status, GFLOW_PROFILE_STATUS_THEME["ready"])
+            pill = self.tk.Frame(
+                frame,
+                bg=theme["bg"],
+                highlightbackground=theme["border"],
+                highlightthickness=1,
+                padx=8,
+                pady=2,
+            )
+            pill.grid(
+                row=row_idx,
+                column=col_idx,
+                sticky="ew",
+                padx=(0, 6 if col_idx < cols - 1 else 0),
+                pady=(0, 4 if (row_idx + 1) * 4 < len(states) else 0),
+            )
+            lbl = self.tk.Label(
+                pill,
+                text=text,
+                bg=theme["bg"],
+                fg=theme["fg"],
+                font=("Segoe UI Semibold" if theme["bold"] else "Segoe UI", 9),
+                anchor="w",
+            )
+            lbl.pack(fill="x")
+            self.gflow_profile_pills[state["name"]] = {"frame": pill, "label": lbl}
+        self._update_gflow_pool_summary(now_epoch)
+
+    def _update_gflow_pool_summary(self, now_epoch: float):
+        states = self.gflow_profile_states
+        if not states:
+            return
+        total = len(states)
+        healthy = 0
+        hit_403 = 0
+        err_cd = 0
+        for state in states:
+            eff_status, _ = self._effective_profile_view(state, now_epoch)
+            if eff_status in {"ready", "active"}:
+                healthy += 1
+            elif eff_status == "cooldown_403":
+                hit_403 += 1
+            elif eff_status == "cooldown_error":
+                err_cd += 1
+        if healthy == total:
+            self.gflow_pool_summary.configure(text=f"● 可用 {healthy}/{total} · 随机轮转", fg="#15803d")
+        elif healthy > 0:
+            parts = [f"可用 {healthy}/{total}"]
+            if hit_403:
+                parts.append(f"{hit_403} 个 Hit 403")
+            if err_cd:
+                parts.append(f"{err_cd} 个异常冷却")
+            self.gflow_pool_summary.configure(text="● " + " · ".join(parts), fg="#b45309")
+        else:
+            fallback_label = "MiniMax 回退" if GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get()) == GFLOW_FALLBACK_LOCAL else "Vertex 回退"
+            reason = f"全部 Hit 403（{fallback_label}）" if hit_403 == total else f"全部冷却中（{fallback_label}）"
+            self.gflow_pool_summary.configure(text=f"● 可用 0/{total} · {reason}", fg="#b91c1c")
+
+    def _tick_gflow_profile_pills(self):
+        if not self.gflow_profile_states or not self.gflow_profile_pills:
+            return
+        now_mono = time.monotonic()
+        if now_mono - self._last_profile_tick < 0.5:
+            return
+        self._last_profile_tick = now_mono
+        now_epoch = time.time()
+        for state in self.gflow_profile_states:
+            widget = self.gflow_profile_pills.get(state["name"])
+            if not widget:
+                continue
+            eff_status, text = self._effective_profile_view(state, now_epoch)
+            theme = GFLOW_PROFILE_STATUS_THEME.get(eff_status, GFLOW_PROFILE_STATUS_THEME["ready"])
+            lbl = widget["label"]
+            pill = widget["frame"]
+            if lbl.cget("text") != text or pill.cget("bg") != theme["bg"]:
+                pill.configure(bg=theme["bg"], highlightbackground=theme["border"])
+                lbl.configure(
+                    text=text,
+                    bg=theme["bg"],
+                    fg=theme["fg"],
+                    font=("Segoe UI Semibold" if theme["bold"] else "Segoe UI", 9),
+                )
+        self._update_gflow_pool_summary(now_epoch)
 
     def choose_image_model(self, _event=None):
         label = self.image_model.get()
@@ -1232,6 +1577,12 @@ class Desktop:
             entry.state(["disabled" if locked or (index < 2 and (local or not pro)) else "!disabled"])
         for entry in self.gflow_entries:
             entry.state(["disabled" if locked or local else "!disabled"])
+        if getattr(self, "gflow_profiles_entry", None) is not None:
+            self.gflow_profiles_entry.state(["disabled" if locked or local else "!disabled"])
+        if getattr(self, "gflow_detect_button", None) is not None:
+            self.gflow_detect_button.state(
+                ["disabled" if locked or local or self.detecting_gflow_profiles else "!disabled"]
+            )
 
     def append(self, message, stamp=None):
         if stamp:
@@ -1283,8 +1634,14 @@ class Desktop:
                 pacing = GFlowPacing(*pacing_values)
                 values = tuple(map(str, astuple(pacing)))
                 fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
+                gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
+                formatted_profiles = ", ".join(gflow_profiles)
+                if self.gflow_profiles_var.get() != formatted_profiles:
+                    self.gflow_profiles_var.set(formatted_profiles)
                 generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:],
                                         "--gflow-fallback", fallback_mode))
+                if gflow_profiles:
+                    generation_args.extend(("--gflow-profiles", ",".join(gflow_profiles)))
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1375,6 +1732,7 @@ class Desktop:
         self.active_run_selection = None
         self.active_run_status = None
         self.reset_asset_cards(settings)
+        self._reset_gflow_profile_status()
         self.lane_overviews.clear()
         self.lane_totals.clear()
         self.model_calls = []
@@ -1453,11 +1811,17 @@ class Desktop:
                 pacing = GFlowPacing(*pacing_values)
                 values = tuple(map(str, astuple(pacing)))
                 fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
+                gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
+                formatted_profiles = ", ".join(gflow_profiles)
+                if self.gflow_profiles_var.get() != formatted_profiles:
+                    self.gflow_profiles_var.set(formatted_profiles)
                 generation_args.extend((
                     "--gflow-pacing", *values[:5],
                     "--gflow-activity-pause", *values[5:],
                     "--gflow-fallback", fallback_mode,
                 ))
+                if gflow_profiles:
+                    generation_args.extend(("--gflow-profiles", ",".join(gflow_profiles)))
                 limit = self.max_images.get().strip()
                 if limit:
                     try:
@@ -1526,6 +1890,7 @@ class Desktop:
         self.active_run_selection = None
         self.active_run_status = None
         self.reset_asset_cards(settings)
+        self._reset_gflow_profile_status()
         self.lane_overviews.clear()
         self.lane_totals.clear()
         self.model_calls = []
@@ -2073,6 +2438,27 @@ class Desktop:
                 panel.update_asset_card(event["asset_progress"])
             if event.get("countdown") and panel:
                 panel.update_countdown(event["countdown"])
+            if "gflow_profiles" in event:
+                self.update_gflow_profile_status(event["gflow_profiles"])
+            if "gflow_profiles_detected" in event:
+                self.detecting_gflow_profiles = False
+                self.gflow_detect_button.configure(text="读取本机")
+                self.refresh_generation_entries()
+                if event.get("gflow_profiles_error"):
+                    err = event["gflow_profiles_error"]
+                    self.append(f"gflow profile detection failed: {err}")
+                    self.gflow_pool_summary.configure(text=f"读取失败：{err}", fg="#b91c1c")
+                else:
+                    detected = parse_gflow_profiles(event.get("gflow_profiles_detected") or ())
+                    msg = event.get("gflow_profiles_message") or ""
+                    if detected:
+                        saved = save_gflow_profiles_pref(ROOT, detected)
+                        self.gflow_profiles_var.set(", ".join(saved))
+                        self._reset_gflow_profile_status(saved)
+                        self.append(f"{msg}: {', '.join(saved)}")
+                    else:
+                        self.append(msg or "No gflow profiles detected.")
+                        self.gflow_pool_summary.configure(text=msg or "未检测到 gflow profile", fg="#b45309")
             if upload_progress := event.get("upload_progress"):
                 if panel:
                     panel.update_upload_panel(upload_progress)
@@ -2204,6 +2590,7 @@ class Desktop:
                 return
         for panel in self.progress_panels.values():
             panel.tick()
+        self._tick_gflow_profile_pills()
         self.window.after(75, self.poll)
 
     def stop(self):
@@ -2330,6 +2717,7 @@ def main():
     parser.add_argument("--gflow-activity-pause", nargs=2, type=int, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
                         help=argparse.SUPPRESS)
+    parser.add_argument("--gflow-profiles", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--recovery-mode", choices=("images", "metadata", "uploads", "all"), help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
@@ -2343,6 +2731,7 @@ def main():
             if args.gflow_activity_pause is not None:
                 minimum, maximum = args.gflow_activity_pause
                 pacing = replace(pacing or GFlowPacing(), activity_min_minutes=minimum, activity_max_minutes=maximum)
+            parsed_profiles = parse_gflow_profiles(args.gflow_profiles) if args.gflow_profiles else ()
         except ValueError as exc:
             parser.error(str(exc))
         return worker(args.worker, args.cdp, args.profile, args.offline_test, args.image_model, args.metadata_model,
@@ -2352,7 +2741,8 @@ def main():
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,
                       image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform,
-                      gflow_pacing=pacing, gflow_fallback=args.gflow_fallback, recovery_mode=args.recovery_mode)
+                      gflow_pacing=pacing, gflow_fallback=args.gflow_fallback, gflow_profiles=parsed_profiles,
+                      recovery_mode=args.recovery_mode)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"
