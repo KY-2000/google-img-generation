@@ -12,7 +12,7 @@ import threading
 import time
 from collections import deque
 from contextlib import ExitStack
-from dataclasses import astuple, replace
+from dataclasses import astuple, dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -48,6 +48,8 @@ IMAGE_MODELS = {
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
+UPLOAD_PLATFORM_LABELS = {platform: label for label, platform in UPLOAD_PLATFORMS.items()}
+FINISHED_TASK_STATUSES = {"COMPLETE", "NO_WORK", "LIMIT_REACHED"}
 GFLOW_FALLBACK_OPTIONS = {
     "Vertex AI API": GFLOW_FALLBACK_VERTEX,
     "本地生图 4K (Q8 · Encoder Q4)": GFLOW_FALLBACK_LOCAL,
@@ -182,8 +184,37 @@ def simulate_upload_progress(total, stop, log, upload_platform="adobe"):
     return True
 
 
+@dataclass(frozen=True)
+class RunSettings:
+    args: tuple[str, ...]
+    route: str
+    image_quant: str
+    max_workers: int
+    upload_platform: str
+    local_test: bool
+    offline_test: bool
+    image_limit: str
+
+
+@dataclass(frozen=True)
+class QueuedTask:
+    settings: RunSettings
+    selected: dict[str, list[str]]
+    source_hashes: dict[str, str]
+
+
+@dataclass
+class TaskDraft:
+    settings: RunSettings
+    auto_start: bool = True
+
+
 def reviewed_selection(selection, rows, lanes):
     requested = json.loads(selection)
+    queued = isinstance(requested, dict) and "source_hashes" in requested
+    if queued:
+        source_hashes = requested["source_hashes"]
+        requested = requested.get("selected")
     if type(requested) is int:
         # Older desktop windows send the number of rows from the same preview.
         pending = [row for row in rows if row["selectable"]]
@@ -193,14 +224,23 @@ def reviewed_selection(selection, rows, lanes):
                             if row["lanes"][lane]["selectable"]] for lane in lanes}
     if not isinstance(requested, dict) or set(requested) != set(lanes):
         raise ValueError("Choose JSON queues for the displayed production routes.")
+    if not any(requested.values()):
+        raise ValueError("Choose at least one runnable JSON queue.")
+    by_path = {row["source_file"]: row for row in rows}
     selected = {}
     for lane, paths in requested.items():
-        allowed = {row["source_file"] for row in rows if row["lanes"][lane]["selectable"]}
-        if not isinstance(paths, list) or any(not isinstance(path, str) or path not in allowed for path in paths):
+        if not isinstance(paths, list) or any(not isinstance(path, str) for path in paths):
             raise ValueError(f"Choose runnable JSON queues for {lane.title()} and check the preview again.")
-        selected[lane] = set(paths)
-    if not any(selected.values()):
-        raise ValueError("Choose at least one runnable JSON queue.")
+        selected[lane] = set()
+        for path in paths:
+            row = by_path.get(path)
+            if queued and (row is None or not isinstance(source_hashes, dict) or not row.get("sha256")
+                           or row["sha256"] != source_hashes.get(path)):
+                raise ValueError(f"{path} changed since it was added to the run queue. Review and add it again.")
+            if row and row["lanes"][lane]["selectable"]:
+                selected[lane].add(path)
+            elif not (queued and row and row["lanes"][lane]["status"] in {"Uploaded draft", "Metadata imported"}):
+                raise ValueError(f"{path} is no longer runnable for {lane.title()}. Check the queue preview again.")
     return selected
 
 
@@ -464,7 +504,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             lanes = ("cloud", "local") if generation_route == "both" else (generation_route,)
             pending = [row["source_file"] for row in rows if row["selectable"]]
             log(f"{len(pending)} runnable queue(s) awaiting review", phase="Queue preview",
-                preview={"queues": rows, "max_images": max_images, "lanes": lanes, "upload_platform": upload_platform})
+                preview={"queues": rows, "max_images": max_images, "lanes": lanes,
+                         "upload_platform": upload_platform, "commit_time": commit_time})
             selection = "" if stop.exists() else sys.stdin.readline().strip()
             if stop.exists() or not selection:
                 log("Queue preview closed.", phase="Preview closed")
@@ -477,23 +518,27 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             current_rows, sources = preview_for_platforms(ROOT, commit_time, changes, generation_route, **platform_options)
             if current_rows != rows:
                 raise RuntimeError("Queues or local progress changed since preview. Check queues again.")
-            if not cdp and (selected.get("local") or upload_platform == "dreamstime"):
-                cdp = "http://127.0.0.1:9222"
-            if cdp:
-                connected = cdp_connected(cdp)
-                log("Edge CDP is reachable" if connected else "Edge is closed or unreachable; will try to start it for upload",
-                    browser="Connected" if connected else "Disconnected")
-            elif selected.get("cloud"):
-                log("Adobe will use the persistent browser profile at the upload stage", browser="Profile mode")
-            report = run_lanes(ROOT, sha, commit_time, run_dir, should_stop=stop.exists, emit=emit,
-                                 cdp=cdp, profile=profile, stop_file=stop, image_model=image_model,
-                                 metadata_model=metadata_model, metadata_provider=metadata_provider,
-                                 metadata_chain=metadata_chain, temperature=temperature,
-                                 top_p=top_p, max_images=max_images, max_workers=max_workers,
-                                 sources=sources, route=generation_route, selected_by_lane=selected,
-                                 text_encoder=text_encoder, image_quant=image_quant,
-                                 image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing,
-                                 gflow_fallback=gflow_fallback, **platform_options)
+            if any(selected.values()):
+                if not cdp and (selected.get("local") or upload_platform == "dreamstime"):
+                    cdp = "http://127.0.0.1:9222"
+                if cdp:
+                    connected = cdp_connected(cdp)
+                    log("Edge CDP is reachable" if connected else "Edge is closed or unreachable; will try to start it for upload",
+                        browser="Connected" if connected else "Disconnected")
+                elif selected.get("cloud"):
+                    log("Adobe will use the persistent browser profile at the upload stage", browser="Profile mode")
+                report = run_lanes(ROOT, sha, commit_time, run_dir, should_stop=stop.exists, emit=emit,
+                                   cdp=cdp, profile=profile, stop_file=stop, image_model=image_model,
+                                   metadata_model=metadata_model, metadata_provider=metadata_provider,
+                                   metadata_chain=metadata_chain, temperature=temperature,
+                                   top_p=top_p, max_images=max_images, max_workers=max_workers,
+                                   sources=sources, route=generation_route, selected_by_lane=selected,
+                                   text_encoder=text_encoder, image_quant=image_quant,
+                                   image_thinking_level=image_thinking_level, gflow_pacing=gflow_pacing,
+                                   gflow_fallback=gflow_fallback, **platform_options)
+            else:
+                report = {"status": "NO_WORK", "git_commit": sha, "upload_platform": upload_platform,
+                          "last_error": "All selected queues are already uploaded."}
             from stock_pipeline.batch_manager import write_report
             write_report({**report, "log_path": str(run_dir / "activity.log")}, run_dir)
             if confirmed_selection:
@@ -547,6 +592,15 @@ class Desktop:
         self.pending_preselect_queue = None
         self.active_run_selection = None
         self.active_run_status = None
+        self.run_settings = None
+        self.run_commit_time = None
+        self.tasks = deque()
+        self.running_task = None
+        self.follow_manual_run = False
+        self.task_draft = None
+        self.task_preview_window = None
+        self.task_queue_window = None
+        self.task_queue_status = ""
         self.last_failed_selection = load_failed_selection(ROOT)
         self.planner_tab = None
         self.video_tab = None
@@ -687,10 +741,13 @@ class Desktop:
         ttk.Label(settings, text="Browser CDP").pack(side="left", padx=(0, 8))
         self.endpoint_entry = ttk.Entry(settings, textvariable=self.endpoint, width=28)
         self.endpoint_entry.pack(side="left")
-        ttk.Label(settings, text="Upload to").pack(side="left", padx=(16, 6))
+        self.upload_label = ttk.Label(settings, text="Upload to")
+        self.upload_label.pack(side="left", padx=(16, 6))
         self.upload_picker = ttk.Combobox(settings, textvariable=self.upload_platform, values=tuple(UPLOAD_PLATFORMS),
                                           width=15, state="readonly")
         self.upload_picker.pack(side="left")
+        self.task_queue_button = ttk.Button(settings, text="任务队列 (0)", command=self.show_task_queue)
+        self.task_queue_button.pack(side="right")
         options = ttk.Frame(container)
         options.pack(fill="x", pady=(0, 8))
         self.image_model_label = ttk.Label(options, text="Image model")
@@ -797,24 +854,27 @@ class Desktop:
         self.refresh_generation_entries()
         window.after(75, self.poll)
 
-    def reset_asset_cards(self):
+    def reset_asset_cards(self, settings=None):
         from stock_pipeline.manager_progress import ProgressPanel
 
+        if self.active and settings is None:
+            return
         for tab in self.progress_tabs.tabs():
             self.progress_tabs.forget(tab)
         for child in self.progress_tabs.winfo_children():
             child.destroy()
         self.progress_panels = {}
-        route = self.generation_route.get()
-        lanes = ("cloud", "local") if route == "Both" else ("local",) if route == "Local" else ("cloud",)
-        if self.local_test.get():
-            lanes = ("local",)
+        route = settings.route if settings else self.generation_route.get().lower()
+        quant = settings.image_quant if settings else self.local_image_quant.get()
+        workers = settings.max_workers if settings else int(self.max_workers.get())
+        local_test = settings.local_test if settings else self.local_test.get()
+        lanes = ("cloud", "local") if route == "both" and not local_test else ("local" if local_test else route,)
         from tkinter import ttk
         for lane in lanes:
             frame = ttk.Frame(self.progress_tabs)
-            title = f"Local · MiniMax H3 Image {self.local_image_quant.get()}" if lane == "local" else lane.title()
+            title = f"Local · MiniMax H3 Image {quant}" if lane == "local" else lane.title()
             self.progress_tabs.add(frame, text=title)
-            count = 1 if lane == "local" else int(self.max_workers.get())
+            count = 1 if lane == "local" else workers
             self.progress_panels[lane] = ProgressPanel(frame, count, ASSET_STAGES, UPLOAD_STAGES, FINISHED_ASSET_STAGES)
 
     def show_generated_images(self):
@@ -896,13 +956,27 @@ class Desktop:
         self.log_window.destroy()
         self.log_window = self.log_text = None
 
+    def can_append_task(self):
+        return (self.active and not self.closing and self.active_run_selection is not None
+                and self.run_commit_time is not None and not (self.run_dir / "stop.request").exists())
+
     def refresh_start_button(self):
         test_label = "Run Offline Test" if self.offline_test.get() else "Check Queues"
         text = "Run Local Image Test" if self.local_test.get() else test_label
-        self.start_button.configure(text=text)
+        appending = self.can_append_task()
+        if appending:
+            text = "追加任务"
+        enabled = (not (self.pushing or self.closing or self.task_draft) and (appending or not self.active))
+        self.start_button.configure(text=text, state="normal" if enabled else "disabled")
         self.image_limit_hint.configure(text="Blank = 1 in local test" if self.local_test.get() else "Blank = unlimited")
-        stop_text = "Stop Production" if self.generation_route.get() != "Cloud" else "Stop After Active Assets"
-        self.stop_button.configure(text="Stop Local Test" if self.local_test.get() else stop_text)
+        if self.running_task or self.follow_manual_run:
+            stop_text = "Pause Run Queue"
+        elif self.local_test.get():
+            stop_text = "Stop Local Test"
+        else:
+            route = self.run_settings.route if self.active else self.generation_route.get().lower()
+            stop_text = "Stop Production" if route != "cloud" else "Stop After Active Assets"
+        self.stop_button.configure(text=stop_text)
 
     def refresh_route(self):
         self.refresh_start_button()
@@ -963,9 +1037,10 @@ class Desktop:
         diff.configure(state="disabled")
 
     def push_code(self):
-        if self.active or self.pushing or self.closing:
+        if self.active or self.pushing or self.closing or self.task_draft:
             return
         self.pushing = True
+        self.refresh_task_queue()
         retry_enabled = self.retry_button.instate(["!disabled"])
         self.start_button.state(["disabled"])
         self.retry_button.state(["disabled"])
@@ -1054,7 +1129,11 @@ class Desktop:
         from stock_pipeline.local_image_test import configured_local_image_models
 
         local = self.local_test.get() or self.generation_route.get() == "Local"
-        encoder_enabled = not self.active and (local or self.generation_route.get() == "Both")
+        appending = self.can_append_task()
+        locked = self.active and not appending
+        self.upload_label.configure(text="Next task · Upload to" if appending else "Upload to")
+        encoder_enabled = not locked and (local or self.generation_route.get() == "Both")
+        self.route_picker.state(["disabled" if locked else "!disabled"])
         self.text_encoder_picker.state(["!disabled" if encoder_enabled else "disabled"])
         if self.image_model.get() in IMAGE_MODELS:
             self.cloud_image_model = self.image_model.get()
@@ -1062,7 +1141,7 @@ class Desktop:
         if self.local_image_quant.get() not in quantizations:
             self.local_image_quant.set("Q4")
         self.local_model_picker.configure(values=quantizations)
-        self.local_model_picker.state(["disabled" if self.active else "!disabled"])
+        self.local_model_picker.state(["disabled" if locked else "!disabled"])
         if not local and self.generation_route.get() == "Both":
             self.both_local_model.pack(side="left", padx=(6, 0))
         else:
@@ -1071,24 +1150,24 @@ class Desktop:
         self.model_picker.configure(values=models)
         self.image_model.set(f"MiniMax H3 Image {self.local_image_quant.get()}" if local else self.cloud_image_model)
         self.image_model_label.configure(text="Cloud image model" if not local and self.generation_route.get() == "Both" else "Image model")
-        self.model_picker.state(["disabled" if self.active else "!disabled"])
+        self.model_picker.state(["disabled" if locked else "!disabled"])
         levels = IMAGE_THINKING_LEVELS[IMAGE_MODELS[self.cloud_image_model]]
         choices = ("Default", *(level.title() for level in levels))
         self.thinking_picker.configure(values=choices)
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
-        self.thinking_picker.state(["disabled" if self.active or local else "!disabled"])
-        self.gflow_fallback_picker.state(["disabled" if self.active or local else "!disabled"])
+        self.thinking_picker.state(["disabled" if locked or local else "!disabled"])
+        self.gflow_fallback_picker.state(["disabled" if locked or local else "!disabled"])
         pro = self.image_model.get() == "Nano Banana Pro"
-        self.endpoint_entry.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
-        self.upload_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
-        self.metadata_picker.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
+        self.endpoint_entry.state(["disabled" if locked or self.local_test.get() else "!disabled"])
+        self.upload_picker.state(["disabled" if locked or self.local_test.get() else "!disabled"])
+        self.metadata_picker.state(["disabled" if locked or self.local_test.get() else "!disabled"])
         self.metadata_order_button.state(["disabled" if self.active or self.local_test.get() else "!disabled"])
-        self.worker_picker.state(["disabled" if self.active or local else "!disabled"])
+        self.worker_picker.state(["disabled" if locked or local else "!disabled"])
         for index, entry in enumerate(self.generation_entries):
-            entry.state(["disabled" if self.active or (index < 2 and (local or not pro)) else "!disabled"])
+            entry.state(["disabled" if locked or (index < 2 and (local or not pro)) else "!disabled"])
         for entry in self.gflow_entries:
-            entry.state(["disabled" if self.active or local else "!disabled"])
+            entry.state(["disabled" if locked or local else "!disabled"])
 
     def append(self, message, stamp=None):
         if stamp:
@@ -1108,7 +1187,7 @@ class Desktop:
             self.log_text.configure(state="disabled")
 
     def start(self):
-        if self.active or self.pushing:
+        if self.pushing or self.closing or self.task_draft or (self.active and not self.can_append_task()):
             return
         try:
             local = self.local_test.get()
@@ -1175,47 +1254,13 @@ class Desktop:
                     return
             cdp = (validate_cdp(self.endpoint.get().strip())
                    if live and self.endpoint.get().strip() else None)
-            self.run_dir = ROOT / "output" / "stock_manager" / "runs" / uuid4().hex
-            self.run_dir.mkdir(parents=True)
         except (ValueError, OSError) as exc:
             self.append(str(exc))
             self.current.set(str(exc))
             return
-        self.active = True
-        self.local_run = local
-        self.active_run_selection = None
-        self.active_run_status = None
-        self.reset_asset_cards()
-        self.lane_overviews.clear()
-        self.lane_totals.clear()
-        self.model_calls = []
-        self.model_calls_button.configure(text="Model Calls", state="disabled")
-        if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
-            self.model_calls_window.destroy()
-        self.push_button.state(["disabled"])
-        self.refresh_generation_entries()
-        self.start_button.state(["disabled"])
-        self.retry_button.state(["disabled"])
-        self.stop_button.state(["!disabled"])
-        self.test_check.state(["disabled"])
-        self.local_check.state(["disabled"])
-        self.route_picker.state(["disabled"])
-        for metric in self.metrics.values():
-            metric.set("—")
-        self.stage.set("Starting")
-        self.current.set(Path(local_queue).name if local else
-                         "Preparing offline queue check" if testing else "Waiting for Git sync")
-        self.count.set("0 / 0 assets prepared")
-        self.bar.configure(value=0)
-        self.git_status.set("Checking")
-        self.browser_status.set("Not checked")
-        self.set_commit()
-        python = Path(sys.executable)
-        if os.name == "nt" and python.name.casefold() == "pythonw.exe":
-            python = python.with_name("python.exe")
-        args = [str(python), str(Path(__file__).resolve()), "--worker", str(self.run_dir),
-                "--max-workers", self.max_workers.get(), "--generation-route", self.generation_route.get().lower(),
-                "--upload-platform", UPLOAD_PLATFORMS[self.upload_platform.get()]]
+        route = self.generation_route.get().lower()
+        platform = UPLOAD_PLATFORMS[self.upload_platform.get()]
+        args = ["--max-workers", self.max_workers.get(), "--generation-route", route, "--upload-platform", platform]
         if local or self.generation_route.get() in {"Local", "Both"}:
             args.extend(("--local-text-encoder", self.text_encoder.get(), "--local-image-model", self.local_image_quant.get()))
         if local:
@@ -1237,7 +1282,66 @@ class Desktop:
             profile = os.environ.get("ADOBE_USER_DATA_DIR")
             if profile:
                 args.extend(("--profile", profile))
+        settings = RunSettings(tuple(args), route, self.local_image_quant.get(), int(self.max_workers.get()), platform,
+                               local, testing, self.max_images.get().strip())
+        if self.active:
+            self.task_draft = TaskDraft(settings)
+            self.refresh_start_button()
+            self.append(f"Checking JSONs for {UPLOAD_PLATFORM_LABELS[platform]}…")
+            threading.Thread(target=self.read_appended_task_preview, args=(self.task_draft, self.run_commit_time),
+                             daemon=True).start()
+        else:
+            self.launch_worker(settings, local_queue=local_queue)
+
+    def launch_worker(self, settings, *, local_queue=""):
+        run_dir = ROOT / "output" / "stock_manager" / "runs" / uuid4().hex
+        try:
+            run_dir.mkdir(parents=True)
+        except OSError as exc:
+            self.append(str(exc))
+            self.current.set(str(exc))
+            return False
+        self.run_dir = run_dir
+        self.run_settings = settings
+        self.run_commit_time = None
+        self.active = True
+        self.local_run = settings.local_test
+        self.active_run_selection = None
+        self.active_run_status = None
+        self.reset_asset_cards(settings)
+        self.lane_overviews.clear()
+        self.lane_totals.clear()
+        self.model_calls = []
+        self.model_calls_button.configure(text="Model Calls", state="disabled")
+        if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
+            self.model_calls_window.destroy()
+        self.push_button.state(["disabled"])
+        self.refresh_generation_entries()
+        self.refresh_start_button()
+        self.refresh_task_queue()
+        self.retry_button.state(["disabled"])
+        self.stop_button.state(["!disabled"])
+        self.test_check.state(["disabled"])
+        self.local_check.state(["disabled"])
+        for metric in self.metrics.values():
+            metric.set("—")
+        self.stage.set("Starting")
+        if self.running_task:
+            self.current.set(f"任务队列 · {UPLOAD_PLATFORM_LABELS[settings.upload_platform]}")
+        else:
+            self.current.set(Path(local_queue).name if local_queue else
+                             "Preparing offline queue check" if settings.offline_test else "Waiting for Git sync")
+        self.count.set("0 / 0 assets prepared")
+        self.bar.configure(value=0)
+        self.git_status.set("Checking")
+        self.browser_status.set("Not checked")
+        self.set_commit()
+        python = Path(sys.executable)
+        if os.name == "nt" and python.name.casefold() == "pythonw.exe":
+            python = python.with_name("python.exe")
+        args = [str(python), str(Path(__file__).resolve()), "--worker", str(run_dir), *settings.args]
         threading.Thread(target=self.read_worker, args=(args,), daemon=True).start()
+        return True
 
     def read_worker(self, args):
         redact = redactor(ROOT)
@@ -1256,13 +1360,181 @@ class Desktop:
                         # material. Keep only redacted application events.
                         continue
                     self.events.put(event)
-                self.events.put({"exit": child.wait()})
+                exit_code = child.wait()
         except Exception as exc:
-            self.events.put({"message": redact(exc), "exit": 1})
+            self.events.put({"message": redact(exc)})
+            exit_code = 1
         finally:
             self.worker_input = None
+        self.events.put({"exit": exit_code})
 
-    def show_preview(self, preview):
+    def read_appended_task_preview(self, draft, commit_time):
+        settings = draft.settings
+        try:
+            from stock_pipeline.manager_lanes import preview_for_platforms
+
+            # This preview only reads the current checkout and progress. The next worker
+            # acquires the production lock and rechecks the reviewed JSONs before starting.
+            rows, _ = preview_for_platforms(ROOT, commit_time, {}, settings.route,
+                                            upload_platform=settings.upload_platform)
+            lanes = ("cloud", "local") if settings.route == "both" else (settings.route,)
+            self.events.put({"task_draft": draft, "task_preview": {
+                "queues": rows, "lanes": lanes, "upload_platform": settings.upload_platform,
+                "max_images": int(settings.image_limit) if settings.image_limit else None,
+            }})
+        except Exception as exc:
+            self.events.put({"task_draft": draft, "task_preview_error": redactor(ROOT)(exc)})
+
+    def show_task_queue(self):
+        from tkinter import ttk
+
+        if self.task_queue_window is not None and self.task_queue_window.winfo_exists():
+            self.task_queue_window.lift()
+            return
+        dialog = self.task_queue_window = self.tk.Toplevel(self.window)
+        dialog.title("任务队列")
+        dialog.geometry("790x330")
+        dialog.minsize(610, 230)
+        dialog.transient(self.window)
+        frame = ttk.Frame(dialog, padding=14)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text="在 Queue Preview 勾选 JSON 后，点击 Add to Run Queue。任务按列表顺序执行。").pack(anchor="w")
+        listing = ttk.Frame(frame)
+        listing.pack(fill="both", expand=True, pady=8)
+        columns = ("position", "platform", "route", "limit", "files")
+        table = self.task_table = ttk.Treeview(listing, columns=columns, show="headings", selectmode="browse")
+        for column, title, width in zip(columns, ("顺序", "上传平台", "生图模式", "新图上限", "JSON 文件"),
+                                        (80, 125, 100, 80, 365)):
+            table.heading(column, text=title)
+            table.column(column, width=width, minwidth=width if column != "files" else 150, stretch=column == "files")
+        scroll = ttk.Scrollbar(listing, orient="vertical", command=table.yview)
+        table.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        table.pack(side="left", fill="both", expand=True)
+        controls = ttk.Frame(frame)
+        controls.pack(fill="x")
+        self.task_status_label = ttk.Label(controls)
+        self.task_status_label.pack(side="left")
+        self.task_start_button = ttk.Button(controls, text="启动队列", command=self.start_task_queue, style="Start.TButton")
+        self.task_start_button.pack(side="right")
+        self.task_remove_button = ttk.Button(controls, text="移除选中任务", command=self.remove_queued_task)
+        self.task_remove_button.pack(side="right", padx=8)
+        table.bind("<<TreeviewSelect>>", lambda _event: self.refresh_task_queue_controls())
+        self.refresh_task_queue()
+
+    def refresh_task_queue_controls(self):
+        idle = not (self.active or self.pushing or self.closing)
+        self.task_start_button.state(["!disabled" if idle and not self.task_draft and self.tasks else "disabled"])
+        self.task_remove_button.state(["!disabled" if idle and self.task_table.selection() else "disabled"])
+
+    def refresh_task_queue(self):
+        label = f"任务队列 ({len(self.tasks)})"
+        if self.running_task:
+            label += f" · {UPLOAD_PLATFORM_LABELS[self.running_task.settings.upload_platform]}"
+        self.task_queue_button.configure(text=label)
+        if self.task_queue_window is None or not self.task_queue_window.winfo_exists():
+            return
+        table = self.task_table
+        selected = table.selection()
+        table.delete(*table.get_children())
+        for index, task in enumerate(self.tasks, start=1):
+            paths = sorted({path for selected_paths in task.selected.values() for path in selected_paths})
+            files = [Path(path).name for path in paths[:2]]
+            file_summary = ", ".join(files) if len(paths) <= 2 else f"{files[0]} 等 {len(paths)} 个文件"
+            settings = task.settings
+            table.insert("", "end", iid=str(id(task)), values=(
+                "执行中" if task is self.running_task else index, UPLOAD_PLATFORM_LABELS[settings.upload_platform],
+                settings.route.title(), settings.image_limit or "不限", file_summary,
+            ))
+        if selected and table.exists(selected[0]):
+            table.selection_set(selected[0])
+        self.task_status_label.configure(text=self.task_queue_status)
+        self.refresh_task_queue_controls()
+
+    def remove_queued_task(self):
+        if self.active or self.pushing or self.closing or not self.task_table.selection():
+            return
+        selected_id = self.task_table.selection()[0]
+        self.tasks = deque(task for task in self.tasks if str(id(task)) != selected_id)
+        self.task_queue_status = ""
+        self.refresh_task_queue()
+
+    def start_task_queue(self):
+        if self.active or self.pushing or self.closing or not self.tasks:
+            return
+        self.running_task = self.tasks[0]
+        settings = self.running_task.settings
+        platform = UPLOAD_PLATFORM_LABELS[settings.upload_platform]
+        self.task_queue_status = f"正在执行 {platform}"
+        self.append(f"Run queue: starting {platform} ({len(self.tasks)} task(s) left including this one).")
+        if not self.launch_worker(settings):
+            self.running_task = None
+            self.task_queue_status = "已暂停 · 无法启动任务"
+            self.refresh_task_queue()
+
+    def finish_queued_task(self, status, exit_code):
+        completed = exit_code == 0 and status in FINISHED_TASK_STATUSES
+        stopping = self.closing or (self.run_dir / "stop.request").exists()
+        if self.task_draft and (stopping or not completed):
+            self.task_draft.auto_start = False
+        follow = self.running_task is not None or self.follow_manual_run
+        self.follow_manual_run = False
+        if not follow:
+            self.refresh_task_queue()
+            return
+        if self.running_task and completed:
+            self.tasks.popleft()
+        self.running_task = None
+        if completed and not self.tasks:
+            self.task_queue_status = "全部任务已完成"
+        elif completed and not stopping:
+            self.start_task_queue()
+            return
+        else:
+            reason = "已停止" if stopping else (status or f"Exit {exit_code}")
+            self.task_queue_status = f"已暂停 · {reason}"
+        self.append(self.task_queue_status)
+        self.refresh_task_queue()
+
+    def enqueue_task(self, task, *, follow_active=False):
+        self.tasks.append(task)
+        platform = UPLOAD_PLATFORM_LABELS[task.settings.upload_platform]
+        self.task_queue_status = f"已加入 {platform}"
+        self.append(f"Added {platform} to the run queue ({len(task.source_hashes)} JSON).")
+        if follow_active:
+            if not self.active:
+                self.start_task_queue()
+                return
+            if self.running_task is None:
+                self.follow_manual_run = True
+                self.refresh_start_button()
+        self.refresh_task_queue()
+
+    def send_worker_selection(self, payload):
+        stream = self.worker_input
+        if stream is None or stream.closed:
+            raise OSError("The worker is no longer waiting for confirmation.")
+        stream.write(json.dumps(payload) + "\n" if payload is not None else "\n")
+        stream.flush()
+
+    def record_active_selection(self, platform, selected):
+        self.active_run_selection = {"upload_platform": platform, "selected": selected}
+        self.active_run_status = None
+        self.refresh_generation_entries()
+        self.refresh_start_button()
+
+    def confirm_queued_task(self):
+        task = self.running_task
+        try:
+            self.send_worker_selection({"selected": task.selected, "source_hashes": task.source_hashes})
+        except (OSError, ValueError) as exc:
+            self.append(f"Could not start queued task: {exc}")
+            self.stop()
+            return
+        self.record_active_selection(task.settings.upload_platform, task.selected)
+        self.stage.set("Starting queued task")
+
+    def show_preview(self, preview, *, task_draft=None):
         from tkinter import ttk
 
         rows = preview["queues"]
@@ -1284,25 +1556,33 @@ class Desktop:
         updated = sum(row["git_change"] == "Updated" for row in rows)
         invalid = sum(any(data["status"] == "Invalid" for data in row["lanes"].values()) for row in rows)
         runnable_images = sum(data["total"] for row in pending for data in row["lanes"].values() if data["selectable"])
-        dialog = self.preview_window = self.tk.Toplevel(self.window)
-        dialog.title("Queue Preview")
+        dialog = self.tk.Toplevel(self.window)
+        if task_draft:
+            self.task_preview_window = dialog
+            dialog.title("追加任务 · Queue Preview")
+        else:
+            self.preview_window = dialog
+            dialog.title("Queue Preview")
         dialog.geometry("1260x690")
         dialog.minsize(820, 537)
         dialog.transient(self.window)
-        dialog.grab_set()
+        if not task_draft:
+            dialog.grab_set()
         panel = ttk.Frame(dialog, padding=16)
         panel.pack(fill="both", expand=True)
-        ttk.Label(panel, text=f"Pulled {new} new and {updated} updated JSON files  •  "
+        git_summary = "" if task_draft else f"Pulled {new} new and {updated} updated JSON files  •  "
+        ttk.Label(panel, text=f"{git_summary}"
                              f"{len(pending)} runnable queues / {runnable_images} images"
                              f"  •  {invalid} invalid").pack(anchor="w")
         platform = "Dreamstime" if upload_platform == "dreamstime" else "Adobe Stock"
         backfill = any(row["lanes"][lane].get("backfill") for row in pending for lane in lanes)
         hint = "  •  Select older queues to generate new Dreamstime images" if backfill else ""
-        ttk.Label(panel, text=f"Start Selected uploads to {platform}{hint}").pack(anchor="w")
+        action = "Add to Run Queue adds a task for" if task_draft else "Start Selected uploads to"
+        ttk.Label(panel, text=f"{action} {platform}{hint}").pack(anchor="w")
         if preselect_reason == "retry_failed" and restored_files:
             ttk.Label(
                 panel,
-                text=f"已自动勾选上次上传失败的 {len(restored_files)} 个队列 JSON（可直接点 Start Selected 重试，也可手动增减）",
+                text=f"已自动勾选上次上传失败的 {len(restored_files)} 个队列 JSON，可手动增减。",
                 foreground="#194f70",
             ).pack(anchor="w")
             self.append(f"Auto-selected {len(restored_files)} queue(s) from the previous failed run.")
@@ -1391,32 +1671,48 @@ class Desktop:
         summary.pack(anchor="w", pady=(6, 0))
 
         def close_preview():
-            self.stop()
+            if task_draft:
+                self.dismiss_task_preview()
+            else:
+                self.stop()
 
-        def confirm():
+        def confirm(*, enqueue=False):
             if not any(selected.values()):
                 return
             confirmed_payload = {lane: sorted(paths) for lane, paths in selected.items()}
-            try:
-                stream = self.worker_input
-                if stream is None or stream.closed:
-                    raise OSError("The worker is no longer waiting for confirmation.")
-                stream.write(json.dumps(confirmed_payload) + "\n")
-                stream.flush()
-            except (OSError, ValueError) as exc:
-                self.append(f"Could not start: {exc}")
-                return
-            self.active_run_selection = {"upload_platform": upload_platform, "selected": confirmed_payload}
-            self.active_run_status = None
-            self.dismiss_preview()
-            self.stage.set("Starting selected queues")
+            if not task_draft:
+                try:
+                    self.send_worker_selection(None if enqueue else confirmed_payload)
+                except (OSError, ValueError) as exc:
+                    self.append(f"Could not confirm selection: {exc}")
+                    return
+            if enqueue:
+                paths = {path for chosen in confirmed_payload.values() for path in chosen}
+                hashes = {row["source_file"]: row["sha256"] for row in rows if row["source_file"] in paths}
+                settings = task_draft.settings if task_draft else self.run_settings
+                if task_draft:
+                    self.dismiss_task_preview()
+                self.enqueue_task(QueuedTask(settings, confirmed_payload, hashes),
+                                  follow_active=bool(task_draft and task_draft.auto_start))
+            else:
+                self.record_active_selection(upload_platform, confirmed_payload)
+                self.stage.set("Starting selected queues")
+            if not task_draft:
+                self.dismiss_preview()
 
         ttk.Button(controls, text="Cancel" if pending else "Close", command=close_preview).pack(side="right")
-        start = ttk.Button(controls, text="Start Selected", command=confirm, style="Start.TButton")
-        start.pack(side="right", padx=8)
+        buttons = []
+        if not task_draft:
+            start = ttk.Button(controls, text="Start Selected", command=confirm, style="Start.TButton")
+            start.pack(side="right", padx=8)
+            buttons.append(start)
+        add_task = ttk.Button(controls, text="Add to Run Queue", command=lambda: confirm(enqueue=True))
+        add_task.pack(side="right", padx=(0, 8) if task_draft else 0)
+        buttons.append(add_task)
 
         def update_selection():
-            start.state(["!disabled" if any(selected.values()) else "disabled"])
+            for button in buttons:
+                button.state(["!disabled" if any(selected.values()) else "disabled"])
             for index, row in enumerate(visible):
                 path = row["source_file"]
                 for lane in lanes:
@@ -1477,6 +1773,16 @@ class Desktop:
         if self.preview_window:
             self.preview_window.destroy()
             self.preview_window = None
+
+    def dismiss_task_preview(self):
+        if self.task_preview_window is not None:
+            self.task_preview_window.destroy()
+            self.task_preview_window = None
+        self.task_draft = None
+        if not (self.active or self.pushing or self.closing):
+            self.push_button.state(["!disabled"])
+        self.refresh_start_button()
+        self.refresh_task_queue()
 
     def dismiss_verification_alert(self):
         if self.verification_window is not None:
@@ -1540,7 +1846,8 @@ class Desktop:
                     self.stop_button.configure(text="Cancel Queue Check")
                 else:
                     self.refresh_start_button()
-            lane = event.get("lane", "local" if self.local_run or self.generation_route.get() == "Local" else "cloud")
+            settings = getattr(self, "run_settings", None)
+            lane = event.get("lane", "local" if self.local_run or (settings and settings.route == "local") else "cloud")
             panel = self.progress_panels.get(lane)
             if event.get("asset_progress") and panel:
                 panel.update_asset_card(event["asset_progress"])
@@ -1559,14 +1866,15 @@ class Desktop:
 
             for field, var in (("github", self.git_status), ("browser", self.browser_status), ("phase", self.stage)):
                 if event.get(field) and (field != "phase" or not event.get("asset")):
-                    var.set("Production running" if field == "phase" and event.get("lane") and not self.offline_test.get()
+                    var.set("Production running" if field == "phase" and event.get("lane") and settings and not settings.offline_test
                             else event[field])
             if event.get("commit"):
                 self.set_commit(event["commit"], event.get("on_github", False))
             if event.get("push_done"):
                 self.pushing = False
+                self.refresh_task_queue()
                 self.push_button.configure(text="Push to main", state="normal")
-                self.start_button.state(["!disabled"])
+                self.refresh_start_button()
                 if event.get("retry_enabled"):
                     self.retry_button.state(["!disabled"])
                 pushed_commit = event.get("pushed_commit")
@@ -1609,7 +1917,7 @@ class Desktop:
                     self.model_calls = report["model_calls"]
                     total_calls = sum(row["calls"] for row in self.model_calls)
                     self.model_calls_button.configure(text=f"Model Calls ({total_calls})", state="normal")
-                    if self.model_calls and not self.closing:
+                    if self.model_calls and not (self.closing or self.running_task):
                         self.show_model_calls()
                 self.stage.set(report["status"].replace("_", " ").title())
                 if "lanes" not in report and panel:
@@ -1628,10 +1936,23 @@ class Desktop:
                     self.current.set(f"Generated {report.get('generated', 0)}  •  Failed {report.get('failed_assets', 0)}"
                                  f"  •  {imported} {report.get('uploaded', 0)}"
                                  f"  •  Already uploaded {report.get('already_uploaded', 0)}")
+            if (draft := event.get("task_draft")) and draft is self.task_draft and not self.closing:
+                if error := event.get("task_preview_error"):
+                    self.append(f"Could not check queues for the next task: {error}")
+                    self.current.set(error)
+                    self.dismiss_task_preview()
+                else:
+                    self.show_preview(event["task_preview"], task_draft=draft)
             if event.get("preview") and not (self.closing or (self.run_dir / "stop.request").exists()):
-                self.show_preview(event["preview"])
+                self.run_commit_time = event["preview"].get("commit_time")
+                if self.running_task:
+                    self.confirm_queued_task()
+                else:
+                    self.show_preview(event["preview"])
             if "exit" in event:
-                self._record_run_outcome(exit_code=event["exit"])
+                exit_code = event["exit"]
+                status = self.active_run_status
+                self._record_run_outcome(exit_code=exit_code)
                 for panel in self.progress_panels.values():
                     panel.clear_countdowns()
                     for asset_id in list(panel.asset_slots):
@@ -1639,17 +1960,16 @@ class Desktop:
                 self.dismiss_preview()
                 self.dismiss_verification_alert()
                 self.active = False
-                self.refresh_start_button()
                 self.refresh_generation_entries()
-                self.push_button.state(["!disabled"])
-                self.start_button.state(["!disabled"])
-                self.retry_button.state(["!disabled"] if event["exit"] else ["disabled"])
+                self.push_button.state(["disabled" if self.task_draft else "!disabled"])
+                self.retry_button.state(["!disabled"] if exit_code and not self.running_task else ["disabled"])
                 self.stop_button.state(["disabled"])
                 self.test_check.state(["!disabled"])
                 self.local_check.state(["!disabled"])
-                self.route_picker.state(["!disabled"])
-                if event["exit"]:
-                    self.append(f"Worker stopped (exit {event['exit']}). See Open Logs.")
+                if exit_code:
+                    self.append(f"Worker stopped (exit {exit_code}). See Open Logs.")
+                self.finish_queued_task(status, exit_code)
+                self.refresh_start_button()
             if self.closing and not (self.active or self.pushing):
                 self.window.destroy()
                 return
@@ -1668,7 +1988,11 @@ class Desktop:
                 self.append(f"Could not request stop: {exc}")
                 return
             self.dismiss_preview()
+            if self.task_draft:
+                self.task_draft.auto_start = False
             self.stop_button.state(["disabled"])
+            self.refresh_start_button()
+            self.refresh_generation_entries()
             self.append("Stopping the local image test." if self.local_run else
                         "Stop requested. Waiting for the current operation to reach a safe boundary.")
 
@@ -1709,6 +2033,8 @@ class Desktop:
             self.video_tab.stop()
         if self.active or self.pushing:
             self.closing = True
+            if self.task_draft:
+                self.dismiss_task_preview()
             if self.active:
                 self.stop()
         else:

@@ -7,7 +7,9 @@ import shutil
 import sys
 import tempfile
 import unittest
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from pathlib import Path
 from threading import Barrier, Event
 from types import SimpleNamespace
@@ -1235,6 +1237,158 @@ class ManagerTests(unittest.TestCase):
                     self.assertIn("changed since preview", (run_dir / "report.json").read_text(encoding="utf-8"))
                 finally:
                     write_pipe.close()
+
+    def test_queued_worker_runs_reviewed_selection_for_its_platform(self):
+        path = self.write("a.json", self.production("Coffee"))
+        self.write("b.json", self.production("Tea"))
+        selected = {"cloud": ["queues/incoming/a.json"]}
+        payload = {"selected": selected, "source_hashes": {"queues/incoming/a.json": sha256(path.read_bytes()).hexdigest()}}
+        for platform in ("adobe", "dreamstime"):
+            with self.subTest(platform=platform):
+                run_dir = new_run_dir(self.root)
+                with (patch.object(stock_batch_manager, "ROOT", self.root),
+                      patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+                      patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+                      patch.object(stock_batch_manager, "cdp_connected", return_value=False),
+                      patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+                      patch.object(stock_batch_manager, "print", create=True),
+                      patch("stock_pipeline.manager_lanes.run_lanes", return_value={"status": "COMPLETE"}) as run):
+                    self.assertEqual(stock_batch_manager.worker(run_dir, None, None, upload_platform=platform), 0)
+                self.assertEqual(run.call_args.kwargs["selected_by_lane"], {"cloud": set(selected["cloud"])})
+                self.assertEqual(run.call_args.kwargs.get("upload_platform", "adobe"), platform)
+
+    def test_queued_worker_refuses_a_json_changed_since_it_was_added(self):
+        relative = "queues/incoming/a.json"
+        path = self.write("a.json", self.production("Coffee"))
+        payload = {"selected": {"cloud": [relative]}, "source_hashes": {relative: sha256(path.read_bytes()).hexdigest()}}
+        self.write("a.json", self.production("Tea"))
+        run_dir = new_run_dir(self.root)
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+              patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+              patch.object(stock_batch_manager, "print", create=True),
+              patch("stock_pipeline.manager_lanes.run_lanes") as run):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 1)
+        run.assert_not_called()
+        self.assertIn("changed since it was added", (run_dir / "report.json").read_text(encoding="utf-8"))
+
+    def test_task_queue_advances_only_after_a_completed_worker(self):
+        for status, code, stop, advance in (("COMPLETE", 0, False, True), ("LIMIT_REACHED", 0, False, True),
+                                             ("FAILED", 1, False, False), ("STOPPED", 0, True, False),
+                                             (None, 0, False, False), ("COMPLETE", 0, True, False)):
+            with self.subTest(status=status, code=code, stop=stop):
+                desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+                adobe, dreamstime = object(), object()
+                desktop.tasks = deque((adobe, dreamstime))
+                desktop.running_task = adobe
+                desktop.follow_manual_run = False
+                desktop.task_draft = None
+                desktop.closing = False
+                desktop.run_dir = new_run_dir(self.root)
+                if stop:
+                    (desktop.run_dir / "stop.request").touch()
+                desktop.start_task_queue = Mock()
+                desktop.refresh_task_queue = Mock()
+                desktop.append = Mock()
+                desktop.finish_queued_task(status, code)
+                self.assertIsNone(desktop.running_task)
+                self.assertEqual(list(desktop.tasks), [dreamstime] if status in {"COMPLETE", "LIMIT_REACHED"}
+                                 else [adobe, dreamstime])
+                self.assertEqual(desktop.start_task_queue.call_count, int(advance))
+
+    def test_appending_during_a_manual_run_keeps_worker_and_starts_next_after_success(self):
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.tasks = deque()
+        desktop.running_task = None
+        desktop.follow_manual_run = False
+        desktop.task_draft = None
+        desktop.active = True
+        desktop.closing = False
+        desktop.run_dir = new_run_dir(self.root)
+        desktop.start_task_queue = Mock()
+        desktop.refresh_start_button = Mock()
+        desktop.refresh_task_queue = Mock()
+        desktop.append = Mock()
+        settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "3")
+        selected = {"cloud": ["queues/incoming/a.json"]}
+        hashes = {"queues/incoming/a.json": "reviewed hash"}
+
+        desktop.enqueue_task(stock_batch_manager.QueuedTask(settings, selected, hashes), follow_active=True)
+
+        self.assertEqual(desktop.tasks[0].settings.upload_platform, "dreamstime")
+        desktop.start_task_queue.assert_not_called()
+        desktop.active = False
+        desktop.finish_queued_task("COMPLETE", 0)
+        desktop.start_task_queue.assert_called_once_with()
+
+    def test_adding_after_worker_exits_with_preview_open_respects_its_outcome(self):
+        for status, exit_code, stopping, should_start in (
+            ("COMPLETE", 0, False, True), ("FAILED", 1, False, False), ("COMPLETE", 0, True, False),
+        ):
+            with self.subTest(status=status, stopping=stopping):
+                desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+                settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "")
+                desktop.tasks = deque()
+                desktop.running_task = None
+                desktop.follow_manual_run = False
+                desktop.task_draft = stock_batch_manager.TaskDraft(settings)
+                desktop.active = desktop.closing = False
+                desktop.run_dir = new_run_dir(self.root)
+                if stopping:
+                    (desktop.run_dir / "stop.request").touch()
+                desktop.start_task_queue = Mock()
+                desktop.refresh_task_queue = Mock()
+                desktop.append = Mock()
+
+                desktop.finish_queued_task(status, exit_code)
+                desktop.start_task_queue.assert_not_called()
+                desktop.enqueue_task(stock_batch_manager.QueuedTask(settings, {"cloud": ["a.json"]}, {"a.json": "hash"}),
+                                     follow_active=desktop.task_draft.auto_start)
+
+                self.assertEqual(len(desktop.tasks), 1)
+                self.assertEqual(desktop.start_task_queue.call_count, int(should_start))
+
+    def test_append_preview_reads_while_production_holds_the_manager_lock(self):
+        from stock_pipeline.manager_runtime import manager_lock
+
+        self.write("a.json", self.production("Coffee"))
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.events = stock_batch_manager.queue.Queue()
+        settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "3")
+        draft = stock_batch_manager.TaskDraft(settings)
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync") as sync,
+              manager_lock(self.root / "output/stock_manager/manager.lock")):
+            desktop.read_appended_task_preview(draft, TIME)
+        sync.assert_not_called()
+        event = desktop.events.get_nowait()
+        self.assertIs(event["task_draft"], draft)
+        preview = event["task_preview"]
+        self.assertEqual(preview["upload_platform"], "dreamstime")
+        self.assertEqual(preview["max_images"], 3)
+        self.assertEqual(preview["queues"][0]["source_file"], "queues/incoming/a.json")
+        self.assertFalse((self.root / "data").exists())
+
+    def test_queued_worker_reports_when_a_task_reaches_its_image_limit(self):
+        from stock_pipeline.manager_lanes import run_lanes
+
+        relative = "queues/incoming/a.json"
+        path = self.write("a.json", self.production("Coffee", two=True))
+        payload = {"selected": {"cloud": [relative]}, "source_hashes": {relative: sha256(path.read_bytes()).hexdigest()}}
+        run_dir = new_run_dir(self.root)
+
+        def run(*args, **kwargs):
+            return run_lanes(*args, **kwargs, manager=lambda *_args, **_kwargs: {"status": "LIMIT_REACHED"})
+
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+              patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+              patch.object(stock_batch_manager, "print", create=True),
+              patch("stock_pipeline.manager_lanes.run_lanes", side_effect=run)):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None, max_images=1), 0)
+        self.assertEqual(json.loads((run_dir / "report.json").read_text(encoding="utf-8"))["status"], "LIMIT_REACHED")
 
     def test_queue_check_waits_for_clean_worktree_then_opens_a_fresh_preview(self):
         self.write("a.json", self.production("Coffee"))

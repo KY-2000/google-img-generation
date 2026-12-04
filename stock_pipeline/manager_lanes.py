@@ -239,12 +239,16 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
         for future in as_completed(pending):
             reports[pending[future]] = future.result()
     success = {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"}
-    status = "COMPLETE" if all(r["status"] in {"COMPLETE", "NO_WORK"} for r in reports.values()) else "STOPPED"
-    if any(r["status"] not in success for r in reports.values()):
+    lane_statuses = {report["status"] for report in reports.values()}
+    status = "COMPLETE"
+    if lane_statuses - success:
         status = "FAILED"
-        if upload_platform == "dreamstime" and all(r["status"] in success | {"UPLOAD_INCOMPLETE"}
-                                                  for r in reports.values()):
+        if upload_platform == "dreamstime" and lane_statuses <= success | {"UPLOAD_INCOMPLETE"}:
             status = "UPLOAD_INCOMPLETE"
+    elif "STOPPED" in lane_statuses:
+        status = "STOPPED"
+    elif "LIMIT_REACHED" in lane_statuses:
+        status = "LIMIT_REACHED"
     from .batch_manager import COUNTERS
     calls = Counter()
     for report in reports.values():
