@@ -752,7 +752,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                          "upload_platform": upload_platform, "commit_time": commit_time})
             selection = "" if stop.exists() else sys.stdin.readline().strip()
             if stop.exists() or not selection:
-                log("Queue preview closed.", phase="Preview closed")
+                log("Queue preview closed.", phase="Preview closed", preview_closed=not stop.exists())
                 return 0
             selected = reviewed_selection(selection, rows, lanes)
             confirmed_selection = {lane: sorted(paths) for lane, paths in selected.items()}
@@ -2665,7 +2665,7 @@ class Desktop:
                 if task_draft:
                     self.dismiss_task_preview()
                 self.enqueue_task(QueuedTask(settings, confirmed_payload, hashes),
-                                  follow_active=bool(task_draft and task_draft.auto_start))
+                                  follow_active=task_draft.auto_start if task_draft else not self.tasks)
             else:
                 self.record_active_selection(upload_platform, confirmed_payload)
                 self.stage.set("Starting selected queues")
@@ -2955,6 +2955,8 @@ class Desktop:
                     self.confirm_queued_task()
                 else:
                     self.show_preview(event["preview"])
+            if event.get("preview_closed") and self.follow_manual_run:
+                self.active_run_status = "NO_WORK"
             if "exit" in event:
                 exit_code = event["exit"]
                 status = self.active_run_status

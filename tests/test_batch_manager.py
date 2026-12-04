@@ -1298,6 +1298,68 @@ class ManagerTests(unittest.TestCase):
         run.assert_not_called()
         self.assertIn("changed since it was added", (run_dir / "report.json").read_text(encoding="utf-8"))
 
+    def test_preview_worker_reports_idle_queue_handoff_without_starting_production(self):
+        self.write("a.json", self.production("Coffee"))
+        run_dir = new_run_dir(self.root)
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO("\n")),
+              patch.object(stock_batch_manager, "print", create=True) as output,
+              patch("stock_pipeline.manager_lanes.run_lanes") as run):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 0)
+        run.assert_not_called()
+        self.assertTrue(json.loads(output.call_args.args[0]).get("preview_closed"))
+
+    def test_add_from_idle_preview_starts_first_task_after_worker_exits(self):
+        import tkinter as tk
+        from stock_pipeline.manager_lanes import preview_for_platforms
+
+        path = self.write("a.json", self.production("Coffee"))
+        relative = "queues/incoming/a.json"
+        rows, _ = preview_for_platforms(self.root, TIME, {}, "cloud")
+        try:
+            window = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(f"No Tk display available: {exc}")
+        window.withdraw()
+
+        def close_window():
+            for job in window.tk.call("after", "info"):
+                window.tk.call("after", "cancel", job)
+            window.destroy()
+
+        self.addCleanup(close_window)
+
+        def descendants(widget):
+            for child in widget.winfo_children():
+                yield child
+                yield from descendants(child)
+
+        with patch.object(stock_batch_manager, "ROOT", self.root):
+            desktop = stock_batch_manager.Desktop(window)
+            desktop.active = True
+            desktop.run_dir = new_run_dir(self.root)
+            desktop.run_settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "adobe", False, False, "")
+            desktop.pending_preselect_queue = relative
+            desktop.worker_input = io.StringIO()
+            desktop.launch_worker = Mock(return_value=True)
+            desktop.show_preview({"queues": rows, "lanes": ("cloud",), "max_images": None})
+            add = next(widget for widget in descendants(desktop.preview_window)
+                       if widget.winfo_class() == "TButton" and widget.cget("text") == "Add to Run Queue")
+
+            add.invoke()
+            self.assertEqual(desktop.worker_input.getvalue(), "\n")
+            self.assertEqual(len(desktop.tasks), 1)
+            desktop.launch_worker.assert_not_called()
+            desktop.events.put({"preview_closed": True})
+            desktop.events.put({"exit": 0})
+            desktop.poll()
+
+            desktop.launch_worker.assert_called_once_with(desktop.run_settings)
+            self.assertIs(desktop.running_task, desktop.tasks[0])
+            self.assertEqual(desktop.running_task.selected, {"cloud": [relative]})
+            self.assertEqual(desktop.running_task.source_hashes, {relative: sha256(path.read_bytes()).hexdigest()})
+
     def test_task_queue_advances_only_after_a_completed_worker(self):
         for status, code, stop, advance in (("COMPLETE", 0, False, True), ("LIMIT_REACHED", 0, False, True),
                                              ("FAILED", 1, False, False), ("STOPPED", 0, True, False),

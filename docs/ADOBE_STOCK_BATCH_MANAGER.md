@@ -172,9 +172,8 @@ Uncheck **Offline test** to run live with the Git safety checks.
 
 ### Run Adobe Stock and Dreamstime in sequence
 
-1. With **Offline test** off, select **Adobe Stock** under **Upload to** and set the generation options for that task. Click **Check Queues**, select the JSON files in **Queue Preview**, then click **Add to Run Queue**.
-2. Switch **Upload to** to **Dreamstime**, set its generation options, and add its selection the same way.
-3. Open **任务队列** and click **启动队列**. The manager uses each task's saved settings and starts the next task after the previous worker exits successfully. A task that reaches its configured new-image limit also advances the queue.
+1. With **Offline test** off, select **Adobe Stock** under **Upload to** and set the generation options for that task. Click **Check Queues**, select the JSON files in **Queue Preview**, then click **Add to Run Queue**. The first task starts automatically after the preview worker exits.
+2. When **追加任务** is available, switch **Upload to** to **Dreamstime**, set its generation options, and add its JSON selection. The manager uses each task's saved settings and starts it after the previous worker exits successfully or reaches its configured new-image limit.
 
 You can also append tasks while a live run is generating images or uploading. Set the next task's platform and generation options, click **追加任务**, then select the JSON files and click **Add to Run Queue**. The preview reads the local checkout and the new task goes to the end of the queue. This works for a run started with **Start Selected** as well as a queued run. If the current task finishes successfully while the preview is open and the queue is empty, adding the task starts it immediately.
 
