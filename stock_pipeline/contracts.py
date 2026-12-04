@@ -29,6 +29,17 @@ REQUIRED_ASSET_FIELDS = (
 QUEUE_FIELDS = set(REQUIRED_QUEUE_FIELDS) | {"research"}
 BACKGROUND_FIELDS = {"asset_type", "prompt", "negative_prompt", "aspect_ratio", "resolution", "remove_background", "research"}
 ASSET_FIELDS = set(REQUIRED_ASSET_FIELDS) | BACKGROUND_FIELDS
+VALID_STOCK_ASPECT_RATIOS: tuple[str, ...] = (
+    "16:9",
+    "9:16",
+    "1:1",
+    "4:3",
+    "3:4",
+    "3:2",
+    "2:3",
+    "4:5",
+    "5:4",
+)
 
 
 class ContractError(ValueError):
@@ -83,12 +94,19 @@ def validate_topic_queue(queue: dict[str, Any]) -> dict[str, Any]:
                 raise ContractError("commercial_background requires a non-empty prompt")
             if not isinstance(asset.get("negative_prompt"), str):
                 raise ContractError("commercial_background requires a negative_prompt string")
-            if asset.get("aspect_ratio") not in ("16:9", "9:16"):
-                raise ContractError("commercial_background aspect_ratio must be 16:9 or 9:16")
+            if asset.get("aspect_ratio") not in VALID_STOCK_ASPECT_RATIOS:
+                raise ContractError(
+                    f"commercial_background aspect_ratio must be one of {', '.join(VALID_STOCK_ASPECT_RATIOS)}"
+                )
             if asset.get("resolution") != "4K" or asset.get("remove_background") is not False:
                 raise ContractError("commercial_background requires resolution=4K and remove_background=false")
-        elif set(asset) & (BACKGROUND_FIELDS - {"asset_type", "research"}):
-            raise ContractError("direct prompt settings require commercial_background")
+        else:
+            if "aspect_ratio" in asset and asset["aspect_ratio"] not in VALID_STOCK_ASPECT_RATIOS:
+                raise ContractError(
+                    f"icon_set aspect_ratio must be one of {', '.join(VALID_STOCK_ASPECT_RATIOS)}"
+                )
+            if set(asset) & (BACKGROUND_FIELDS - {"asset_type", "aspect_ratio", "research"}):
+                raise ContractError("direct prompt settings require commercial_background")
         for field in required:
             if field == "topic_score":
                 continue

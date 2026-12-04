@@ -96,6 +96,20 @@ function loadResumeImagePaths() {
 }
 
 
+function loadEnsureCheckbox() {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const source = fs.readFileSync(
+    path.resolve(testDir, "../tools/adobe_upload_playwright.mjs"),
+    "utf8",
+  );
+  const start = source.indexOf("async function ensureCheckbox");
+  const end = source.indexOf("async function setAdobeFileType", start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  return new Function(`${source.slice(start, end)}; return ensureCheckbox;`)();
+}
+
+
 test("waits for plural upload queue text and confirmed file-count increase", async () => {
   const waitForNoUploadRemaining = loadWaitForNoUploadRemaining();
   const pageTexts = [
@@ -287,4 +301,62 @@ test("resumes image upload after an explicitly verified prefix", () => {
 
   assert.deepEqual(resumeImagePaths(images, 3), ["AST000037.png"]);
   assert.throws(() => resumeImagePaths(images, 5), /cannot exceed/i);
+});
+
+
+test("ensureCheckbox avoids forced click and falls back cleanly to label click", async () => {
+  const ensureCheckbox = loadEnsureCheckbox();
+  let checked = false;
+  let checkOptions = null;
+  let labelClicked = false;
+  const logs = [];
+
+  const target = {
+    async count() { return 1; },
+    first() { return this; },
+    async isVisible() { return true; },
+    async isChecked() { return checked; },
+    async evaluate() {},
+    async check(opts) {
+      checkOptions = opts;
+      throw new Error("intercepted by overlay");
+    },
+    async getAttribute(name) {
+      return name === "id" ? "content-tagger-generative-ai-checkbox" : null;
+    },
+    async focus() {},
+  };
+
+  const label = {
+    async count() { return 1; },
+    first() { return this; },
+    async evaluate() {},
+    async click() {
+      labelClicked = true;
+      checked = true;
+    },
+  };
+
+  const page = {
+    getByRole(role) {
+      if (role === "checkbox") return target;
+      throw new Error(`Unexpected role: ${role}`);
+    },
+    locator(selector) {
+      if (selector === 'label[for="content-tagger-generative-ai-checkbox"]') return label;
+      throw new Error(`Unexpected selector: ${selector}`);
+    },
+    keyboard: { async press() {} },
+    async waitForTimeout() {},
+  };
+
+  const ok = await ensureCheckbox(page, /Created using generative AI tools/i, {
+    write(msg) { logs.push(msg); },
+    note(msg) { logs.push(msg); },
+  });
+
+  assert.equal(ok, true);
+  assert.equal(checkOptions?.force, undefined);
+  assert.equal(labelClicked, true);
+  assert.match(logs[0], /label click/);
 });

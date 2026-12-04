@@ -23,17 +23,51 @@ def redactor(root: Path):
             if sep and re.search(r"KEY|TOKEN|SECRET|PASS|COOKIE|AUTHORIZATION", key, re.I):
                 secrets.add(value.strip().strip("\"'"))
 
+    sensitive_field = re.compile(
+        r"""(?i)\b(?:[a-z0-9_-]*(?:api[_-]?key|token|password|secret|cookies?)|authorization)['"]?\s*[:=][^\S\r\n]*"""
+    )
+    quoted = re.compile(r""" "(?:\\[^\r\n]|[^"\\\r\n])*" | '(?:\\[^\r\n]|[^'\\\r\n])*' """, re.VERBOSE)
+    scalar = re.compile(r"[^\s,;}&]+")
+    decoder = json.JSONDecoder()
+
     def redact(message):
         value = str(message)
         for secret in sorted(secrets, key=len, reverse=True):
             if len(secret) >= 4:
                 value = value.replace(secret, "[REDACTED]")
         value = re.sub(r"(?i)(https?://)[^\s/@]+@", r"\1[REDACTED]@", value)
+        value = re.sub(
+            r"(?i)(\bauthorization[ \t]*:[ \t]*)(?:bearer|basic)[ \t]+[^\s,;\"']+", r"\1[REDACTED]", value,
+        )
         value = re.sub(r"(?i)(bearer\s+)[^\s,;\"']+", r"\1[REDACTED]", value)
-        return re.sub(
-            r"""(?i)(['"]?(?:[a-z0-9_-]*(?:api[_-]?key|token|password|secret|cookie)|authorization)['"]?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;}]+)""",
+        value = re.sub(
+            r"""(?i)(\b(?:set-cookie|cookie)[ \t]*[:=][ \t]*)(?=[^\s=;,{}\[\]"']+[ \t]*=)[^\r\n]*"""
+            r"""(?:\r?\n[ \t]+(?=[^\s=;,{}\[\]"']+[ \t]*=)[^\r\n]*)*""",
             r"\1[REDACTED]", value,
         )
+        parts, cursor = [], 0
+        for field in sensitive_field.finditer(value):
+            start = field.end()
+            if start < cursor or start == len(value) or value.startswith("[REDACTED]", start):
+                continue
+            if value[start] in "[{":
+                try:
+                    _, end = decoder.raw_decode(value, start)
+                except ValueError:
+                    # A subprocess can time out mid-write. Its unfinished object may still contain cookies.
+                    end = len(value)
+            elif value[start] in "\"'":
+                match = quoted.match(value, start)
+                end = match.end() if match else start + len(value[start:].splitlines()[0])
+            else:
+                match = scalar.match(value, start)
+                if match is None:
+                    continue
+                end = match.end()
+            quoted_key = field.start() > 0 and value[field.start() - 1] == '"'
+            parts.extend((value[cursor:start], '"[REDACTED]"' if quoted_key else "[REDACTED]"))
+            cursor = end
+        return "".join((*parts, value[cursor:]))
     return redact
 
 
@@ -99,6 +133,14 @@ def _name_status(output: str) -> list[tuple[str, str]]:
     return list(zip(fields[::2], fields[1::2], strict=True))
 
 
+class GitWorktreeDirty(RuntimeError):
+    """Local edits prevent queue synchronization."""
+
+
+class ManagerBusyError(RuntimeError):
+    """Another process holds the Batch Manager lock."""
+
+
 def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = None,
              commit_state: dict | None = None) -> tuple[str, str]:
     def git(*args):
@@ -111,7 +153,7 @@ def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = 
     if Path(git("rev-parse", "--show-toplevel")).resolve() != root.resolve():
         raise RuntimeError("Open the google-img-generation repository root")
     if git("status", "--porcelain", "--untracked-files=normal"):
-        raise RuntimeError("Git worktree is dirty. Commit or move local changes/untracked files before Start; nothing was reset")
+        raise GitWorktreeDirty("Git worktree is dirty. Commit or move local changes/untracked files before Start; nothing was reset")
     if git("branch", "--show-current") != "main":
         raise RuntimeError("Switch to the local main branch before Start")
     remote = git("remote", "get-url", "origin")
@@ -120,8 +162,10 @@ def git_sync(root: Path, run=subprocess.run, *, incoming_changes: dict | None = 
     previous = git("rev-parse", "HEAD") if incoming_changes is not None else None
     git("fetch", "--no-tags", "origin", "refs/heads/main:refs/remotes/origin/main")
     upstream = git("rev-parse", "origin/main")
-    if git("status", "--porcelain", "--untracked-files=normal") or git("branch", "--show-current") != "main":
-        raise RuntimeError("Git worktree or branch changed during fetch; start again")
+    if git("status", "--porcelain", "--untracked-files=normal"):
+        raise GitWorktreeDirty("Git worktree is dirty. Local changes appeared during fetch.")
+    if git("branch", "--show-current") != "main":
+        raise RuntimeError("Git branch changed during fetch; start again")
     fast_forward = _manager_git(root, run, "merge", "--ff-only", "--no-overwrite-ignore", upstream)
     if fast_forward.returncode:
         local = git("rev-parse", "HEAD")
@@ -274,5 +318,5 @@ def manager_lock(path: Path):
                 import fcntl
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
-            raise RuntimeError("Another Batch Manager is running") from exc
+            raise ManagerBusyError("Another Batch Manager is running") from exc
         yield

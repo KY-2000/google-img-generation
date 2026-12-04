@@ -1,0 +1,39 @@
+{
+  "run_id": "VID_PILOT_20261202_r01",
+  "notes": "Starter 3-clip pilot queue for Adobe Stock AI video via gflow omni-1.2-flash (0-credit 1080p export). Keep queues under queues/video/ so they stay isolated from the image Batch Manager's queues/incoming/ scanner.",
+  "videos": [
+    {
+      "asset_id": "VID000001",
+      "theme": "Minimalist Frosted Glass Soft Pastel Abstract Motion Background",
+      "mode": "t2v",
+      "model": "omni-1.2-flash",
+      "aspect_ratio": "16:9",
+      "duration": 8,
+      "scale": "1080p",
+      "loop": false,
+      "prompt": "Locked static tripod shot of a minimalist translucent frosted fluted glass surface with soft warm champagne, pale sage, and ivory light ribbons gliding slowly and evenly behind the glass. Clean uncluttered central copy space suitable for corporate presentation titles and website hero backdrops. Ultra-smooth gentle continuous fluid motion, soft diffused studio lighting, realistic optical refraction and subtle matte glass texture. No text, no logos, no watermarks, no people, no camera shake, no sudden cuts."
+    },
+    {
+      "asset_id": "VID000002",
+      "theme": "Vertical Sunlit Olive Leaf Shadow Swaying on Warm Limewash Plaster Wall",
+      "mode": "t2v",
+      "model": "omni-1.2-flash",
+      "aspect_ratio": "9:16",
+      "duration": 8,
+      "scale": "1080p",
+      "loop": false,
+      "prompt": "Locked static vertical 9:16 shot of a warm off-white textured limewash plaster wall bathed in soft golden morning window sunlight. Delicate dappled shadows of olive leaves sway gently across the upper-right edge in a calm breeze while the lower and center wall remain clean uncluttered copy space for social media typography. Natural organic shadow softness, authentic fine plaster grain, serene Mediterranean wellness mood, steady exposure with zero flicker. No text, no logos, no watermarks, no hands, no furniture clutter."
+    },
+    {
+      "asset_id": "VID000003",
+      "theme": "Slow Motion Espresso Pour into Clear Glass over Ice Cubes B-Roll",
+      "mode": "t2v",
+      "model": "omni-1.2-flash",
+      "aspect_ratio": "16:9",
+      "duration": 8,
+      "scale": "1080p",
+      "loop": false,
+      "prompt": "Close-up locked studio macro shot in smooth slow motion of rich dark golden-crema espresso pouring steadily into a clean unbranded clear glass filled with crystal-clear ice cubes and swirling cold milk on a warm oak cafe counter. Soft natural directional window sidelight highlights cascading amber liquid ribbons and fine condensation droplets against a softly blurred warm beige background with quiet left-side copy space. Authentic physical liquid behavior, crisp focus, editorial culinary color grading. No logos, no brand marks, no hands, no faces, no text, no watermarks."
+    }
+  ]
+}

@@ -10,7 +10,14 @@ from unittest.mock import patch
 
 import stock_batch_manager
 from stock_pipeline.batch_manager import new_run_dir
-from stock_pipeline.local_image_test import preview_size, run_sd_cli
+from stock_pipeline.local_image_test import (
+    apply_local_memory_budgets,
+    generate_local_image_bytes,
+    is_local_oom_line,
+    local_memory_budgets,
+    preview_size,
+    run_sd_cli,
+)
 from stock_pipeline.manager_baseline import TEST_QUEUE
 
 
@@ -94,3 +101,146 @@ class LocalImageTestTests(unittest.TestCase):
             progress = [event["asset_progress"] for event in events if "asset_progress" in event]
             self.assertEqual([event["step"] for event in progress if event["stage"] == "local_sampling"], [2, 2])
             self.assertEqual([event["step"] for event in progress if event["stage"] == "local_complete"], [6, 6])
+
+    def test_memory_budgets_auto_adjust_for_1_to_1_4k_and_honor_env_overrides(self):
+        # 4K 16:9 / 9:16 and 2K previews keep the validated 5 GiB / default chunk budget.
+        self.assertEqual(local_memory_budgets(4096, 2304), ("5", None))
+        self.assertEqual(local_memory_budgets(2304, 4096), ("5", None))
+        self.assertEqual(local_memory_budgets(2048, 2048), ("5", None))
+        # 1:1 4K (4096x4096) and other >9.44 MP 4K ratios auto-adjust both budgets.
+        self.assertEqual(local_memory_budgets(4096, 4096), ("6", "1"))
+        self.assertEqual(local_memory_budgets(4096, 3072), ("6", "1"))
+        # Optional .env overrides take precedence cleanly.
+        self.assertEqual(
+            local_memory_budgets(
+                4096, 4096,
+                settings={"LOCAL_HIGH_RES_MAX_VRAM": "6.5", "LOCAL_H3_HIGH_RES_ATTN_CHUNK_BUDGET": "0.5"},
+            ),
+            ("6.5", "0.5"),
+        )
+        self.assertEqual(
+            local_memory_budgets(
+                4096, 2304,
+                settings={"LOCAL_MAX_VRAM": "5.5", "LOCAL_H3_ATTN_CHUNK_BUDGET": "1.0"},
+            ),
+            ("5.5", "1.0"),
+        )
+
+        base = ["sd-cli", "--max-vram", "5", "--model-args", "foo=1,minimax_h3_attn_chunk_budget=2"]
+        updated = apply_local_memory_budgets(base, max_vram="6", attn_chunk_budget="1")
+        self.assertEqual(base[base.index("--max-vram") + 1], "5")  # does not mutate input
+        self.assertEqual(updated[updated.index("--max-vram") + 1], "6")
+        self.assertEqual(updated[updated.index("--model-args") + 1], "foo=1,minimax_h3_attn_chunk_budget=1")
+
+        self.assertTrue(is_local_oom_line("execution engine cannot make enough memory available on CUDA0"))
+        self.assertTrue(is_local_oom_line("minimax_h3 segment 5/54 failed during weight preparation"))
+        self.assertFalse(is_local_oom_line("generate_image 4096x4096"))
+
+    def test_generate_local_image_bytes_adjusts_1_to_1_budgets_and_retries_once_on_cuda_memory(self):
+        clean_env = {
+            "LOCAL_MAX_VRAM": "",
+            "LOCAL_HIGH_RES_MAX_VRAM": "",
+            "LOCAL_H3_ATTN_CHUNK_BUDGET": "",
+            "LOCAL_H3_HIGH_RES_ATTN_CHUNK_BUDGET": "",
+        }
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", clean_env):
+            root = Path(folder)
+            sd_cli = root / "sd-cli.exe"
+            sd_cli.touch()
+            base_cmd = [str(sd_cli), "--max-vram", "5", "--mmap"]
+            calls = []
+            logs = []
+
+            def runner(args, _cwd, _should_stop, on_line):
+                calls.append(list(args))
+                if len(calls) == 1:
+                    on_line("[W] execution engine cannot make enough memory available on CUDA0: need 5809 MB")
+                    on_line("[E] minimax_h3 segment 5/54 (minimax_h3.blocks.1) failed during weight preparation")
+                    return 1
+                on_line(" |====>| 6/6 - 1.00s/it")
+                Path(args[args.index("-o") + 1]).write_bytes(b"PNGDATA")
+                return 0
+
+            data = generate_local_image_bytes(
+                project_root=root,
+                work_dir=root / "work",
+                prompt="Seamless floral pattern",
+                aspect_ratio="1:1",
+                resolution="4K",
+                command_builder=lambda *_args: (sd_cli, list(base_cmd)),
+                runner=runner,
+                on_line=logs.append,
+            )
+            self.assertEqual(data, b"PNGDATA")
+            self.assertEqual(len(calls), 2)
+            # First attempt auto-adjusts both budgets for 4096x4096.
+            self.assertEqual(calls[0][calls[0].index("--max-vram") + 1], "6")
+            self.assertEqual(calls[0][calls[0].index("--model-args") + 1], "minimax_h3_attn_chunk_budget=1")
+            # Second attempt tightens attention chunk budget on CUDA memory failure.
+            self.assertEqual(calls[1][calls[1].index("--max-vram") + 1], "6")
+            self.assertEqual(calls[1][calls[1].index("--model-args") + 1], "minimax_h3_attn_chunk_budget=0.5")
+            self.assertTrue(any("Auto-adjusted local memory budgets" in line for line in logs))
+            self.assertTrue(any("retrying once with minimax_h3_attn_chunk_budget=0.5 GiB" in line for line in logs))
+
+            # 16:9 4K keeps --max-vram 5 and omits --model-args.
+            wide_calls = []
+
+            def wide_runner(args, _cwd, _should_stop, on_line):
+                wide_calls.append(list(args))
+                Path(args[args.index("-o") + 1]).write_bytes(b"WIDE")
+                return 0
+
+            self.assertEqual(
+                generate_local_image_bytes(
+                    project_root=root,
+                    work_dir=root / "work",
+                    prompt="Wide banner",
+                    aspect_ratio="16:9",
+                    resolution="4K",
+                    command_builder=lambda *_args: (sd_cli, list(base_cmd)),
+                    runner=wide_runner,
+                ),
+                b"WIDE",
+            )
+            self.assertEqual(wide_calls[0][wide_calls[0].index("--max-vram") + 1], "5")
+            self.assertNotIn("--model-args", wide_calls[0])
+
+            # Persistent CUDA memory failure reports CUDA memory exhausted after one retry.
+            oom_calls = []
+
+            def always_oom(args, _cwd, _should_stop, on_line):
+                oom_calls.append(list(args))
+                on_line("[W] execution engine cannot make enough memory available on CUDA0")
+                return 1
+
+            with self.assertRaisesRegex(RuntimeError, "CUDA memory exhausted"):
+                generate_local_image_bytes(
+                    project_root=root,
+                    work_dir=root / "work",
+                    prompt="Still too tight",
+                    aspect_ratio="1:1",
+                    resolution="4K",
+                    command_builder=lambda *_args: (sd_cli, list(base_cmd)),
+                    runner=always_oom,
+                )
+            self.assertEqual(len(oom_calls), 2)
+
+            # Non-OOM exit does not retry.
+            non_oom_calls = []
+
+            def generic_fail(args, _cwd, _should_stop, on_line):
+                non_oom_calls.append(list(args))
+                on_line("invalid prompt file")
+                return 2
+
+            with self.assertRaisesRegex(RuntimeError, "sd-cli exited with code 2"):
+                generate_local_image_bytes(
+                    project_root=root,
+                    work_dir=root / "work",
+                    prompt="Fail fast",
+                    aspect_ratio="1:1",
+                    resolution="4K",
+                    command_builder=lambda *_args: (sd_cli, list(base_cmd)),
+                    runner=generic_fail,
+                )
+            self.assertEqual(len(non_oom_calls), 1)

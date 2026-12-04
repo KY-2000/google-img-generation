@@ -57,8 +57,17 @@ DEFAULT_DISCOVERY_CATEGORIES: dict[int, str] = {
     293: "Weddings",
 }
 
+VIDEO_DISCOVERY_CATEGORIES: dict[int, str] = {
+    1117: "Film & TV Production",
+    211: "Online Video",
+    497: "Multimedia Software",
+    24: "Visual Art & Design",
+    678: "Holidays & Seasonal Events",
+}
+
 KNOWN_CATEGORY_NAMES: dict[int, str] = {
     **DEFAULT_DISCOVERY_CATEGORIES,
+    **VIDEO_DISCOVERY_CATEGORIES,
     25: "Advertising & Marketing",
     66: "Pets & Animals",
     70: "Gifts & Special Event Items",
@@ -70,6 +79,7 @@ KNOWN_CATEGORY_NAMES: dict[int, str] = {
     269: "Gardening & Landscaping",
     284: "Crafts",
     290: "Packaging",
+    316: "Comics & Animation",
     323: "Flowers",
     336: "Business Plans & Presentations",
     439: "Photographic & Digital Arts",
@@ -80,6 +90,7 @@ KNOWN_CATEGORY_NAMES: dict[int, str] = {
     907: "Baked Goods",
     916: "Coffee & Tea",
     956: "Event Planning",
+    1116: "Film & TV Industry",
     1223: "Clip Art & Animated GIFs",
     1230: "Fiber & Textile Arts",
     1274: "Christian Holidays",
@@ -235,6 +246,79 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
         "ramadan",
         "valentine card",
     ),
+    "video_radar": (
+        # Batch 1: Motion Backgrounds & Loops (zero-face, high commercial reuse, ideal for seamless loops)
+        "motion background",
+        "loop background",
+        "abstract video background",
+        "gradient background video",
+        "particle background",
+        # Batch 2: Stock Footage & Ambient B-Roll
+        "stock footage",
+        "b roll footage",
+        "aesthetic background video",
+        "nature video background",
+        "time lapse video",
+        # Batch 3: Optical Overlays, Vertical 9:16 & Seasonal Video
+        "light leak overlay",
+        "bokeh background video",
+        "vertical video background",
+        "christmas video background",
+        "new year video background",
+    ),
+    "video_motion_backgrounds": (
+        # Batch 1: Fluid, Glass & Tactile 3D Loops
+        "liquid background video",
+        "fluid motion background",
+        "glassmorphism background",
+        "wavy background video",
+        "minimalist video background",
+        # Batch 2: Light Leaks, Film Grain & Optical Overlays
+        "film grain overlay",
+        "light leak overlay",
+        "dust particles overlay",
+        "sunlight shadow overlay",
+        "bokeh light background",
+        # Batch 3: Tech, Corporate & Stage LED Backdrops
+        "tech background video",
+        "corporate video background",
+        "futuristic background video",
+        "stage background video",
+        "neon loop background",
+    ),
+    "video_broll_lifestyle": (
+        # Batch 1: Food, Coffee & Culinary Slow-Motion
+        "coffee pour slow motion",
+        "matcha video",
+        "cooking b roll",
+        "bakery aesthetic video",
+        "tea ceremony video",
+        # Batch 2: Wellness, Cozy Ambience & Interiors
+        "rain on window video",
+        "candle flame video",
+        "spa background video",
+        "cozy fireplace video",
+        "luxury interior video",
+        # Batch 3: Nature, Weather & Aerial Scenery
+        "ocean waves video",
+        "forest aerial video",
+        "sunset timelapse",
+        "cherry blossom video",
+        "snow falling background",
+    ),
+    "video_discover_seeds": (
+        # 10 broad stock-video seeds (2 batches of 5) for fast rising-query discovery on Web or YouTube
+        "stock video",
+        "stock footage",
+        "motion background",
+        "video background",
+        "b roll",
+        "video overlay",
+        "animated background",
+        "seamless loop",
+        "aesthetic background video",
+        "reels background",
+    ),
 }
 
 _DATE_RANGE_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(\d{4}-\d{2}-\d{2})$")
@@ -262,7 +346,8 @@ _RSS_COMMERCIAL_CUE_RE = re.compile(
     r"coffee|matcha|tea|bakery|pastry|cake|dessert|recipe|cooking|food|drink|cafe|"
     r"wedding|invitation|greeting|card|gift|packaging|wrapping|party|decor|interior|"
     r"wallpaper|background|pattern|texture|illustration|watercolor|aesthetic|design|craft|art|"
-    r"minimalist|vintage|retro|pastel|wellness|yoga|spa|travel"
+    r"minimalist|vintage|retro|pastel|wellness|yoga|spa|travel|"
+    r"footage|motion|timelapse|bokeh|cinematic|ambient|aurora|sunset|ocean|rain|snow|fireplace"
     r")\b",
     re.IGNORECASE,
 )

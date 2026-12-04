@@ -424,17 +424,104 @@ async function waitForCsvApplication(page, rows, timeout, logger) {
 }
 
 async function ensureCheckbox(page, labelPattern, logger) {
-  const checkbox = page.getByLabel(labelPattern);
-  if (await checkbox.count()) {
-    const first = checkbox.first();
-    if (await first.isVisible().catch(() => false)) {
-      const checked = await first.isChecked().catch(() => false);
-      if (!checked) {
-        await first.check({ force: true });
-        logger.write(`checked ${labelPattern}`);
+  const candidates = [];
+  if (typeof page.getByRole === "function") {
+    candidates.push(page.getByRole("checkbox", { name: labelPattern }));
+  }
+  if (typeof page.getByLabel === "function") {
+    candidates.push(page.getByLabel(labelPattern));
+  }
+
+  let target = null;
+  for (const candidate of candidates) {
+    if (await candidate.count()) {
+      const first = candidate.first();
+      if (await first.isVisible().catch(() => false)) {
+        target = first;
+        break;
       }
+    }
+  }
+
+  if (target) {
+    if (await target.isChecked().catch(() => false)) {
       return true;
     }
+
+    // Center the checkbox inside Adobe's scrollable side panel so sticky headers/footers do not occlude it.
+    await target.evaluate((el) => {
+      el.scrollIntoView({ block: "center", inline: "nearest" });
+    }).catch(() => {});
+    await page.waitForTimeout(250);
+
+    const strategies = [
+      {
+        name: "standard check",
+        run: async () => {
+          await target.check({ timeout: 10000 });
+        },
+      },
+      {
+        name: "label click",
+        run: async () => {
+          const inputId = await target.getAttribute("id").catch(() => null);
+          let label = null;
+          if (inputId && typeof page.locator === "function") {
+            const forLabel = page.locator(`label[for="${inputId.replace(/"/g, '\\"')}"]`).first();
+            if (await forLabel.count().catch(() => 0)) label = forLabel;
+          }
+          if (!label && typeof target.locator === "function") {
+            const ancestor = target.locator("xpath=ancestor::label[1]");
+            if (await ancestor.count().catch(() => 0)) label = ancestor;
+          }
+          if (!label) throw new Error("no enclosing or linked label found");
+          await label.evaluate((el) => {
+            el.scrollIntoView({ block: "center", inline: "nearest" });
+          }).catch(() => {});
+          await label.click({ timeout: 10000 });
+        },
+      },
+      {
+        name: "keyboard Space",
+        run: async () => {
+          await target.focus({ timeout: 5000 });
+          await page.keyboard.press("Space");
+        },
+      },
+    ];
+
+    const failures = [];
+    for (const strategy of strategies) {
+      try {
+        await strategy.run();
+        await page.waitForTimeout(350);
+        if (await target.isChecked().catch(() => false)) {
+          logger.write(`checked ${labelPattern} (${strategy.name})`);
+          return true;
+        }
+        failures.push(`${strategy.name}: state remained unchecked`);
+      } catch (error) {
+        failures.push(`${strategy.name}: ${error.message || String(error)}`);
+      }
+    }
+
+    const diag = await target.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const hit = document.elementFromPoint(cx, cy);
+      return {
+        id: el.id || "",
+        disabled: Boolean(el.disabled),
+        ariaDisabled: el.getAttribute("aria-disabled"),
+        checked: Boolean(el.checked),
+        rect: { x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.width), h: Math.round(rect.height) },
+        hitTag: hit ? `${hit.tagName.toLowerCase()}${hit.id ? "#" + hit.id : ""}${hit.className ? "." + String(hit.className).trim().split(/\s+/).slice(0, 2).join(".") : ""}` : null,
+      };
+    }).catch(() => null);
+    throw new Error(
+      `Could not check ${labelPattern} (${failures.join(" | ")})${diag ? ` diag=${JSON.stringify(diag)}` : ""}`,
+    );
   }
 
   const textLocator = page.locator("label, span, div").filter({ hasText: labelPattern }).first();
@@ -490,9 +577,13 @@ async function processUploadedRows(page, rows, configureRow) {
   const verified = [];
   for (let index = 0; index < rows.length; index += 1) {
     await tiles.nth(index).click();
-    await page.waitForTimeout(500);
-    const bodyText = await page.locator("body").innerText({ timeout: 15000 });
-    const originalName = /Original name\(s\):\s*([^\r\n]+)/i.exec(bodyText)?.[1]?.trim();
+    let originalName = "";
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await page.waitForTimeout(500);
+      const bodyText = await page.locator("body").innerText({ timeout: 15000 });
+      originalName = /Original name\(s\):\s*([^\r\n]+)/i.exec(bodyText)?.[1]?.trim() || "";
+      if (originalName && !verified.includes(originalName)) break;
+    }
     const row = rows.find((candidate) => candidate.filename === originalName);
     if (!row) {
       throw new Error(`Newest Adobe tile does not match this batch: ${originalName || "unknown filename"}`);
@@ -714,7 +805,12 @@ async function main() {
         const save = page.getByRole("button", { name: /^Save work$/ });
         if (await save.count()) {
           const first = save.first();
-          if (await first.isEnabled().catch(() => false)) {
+          let enabled = await first.isEnabled().catch(() => false);
+          for (let waitStep = 0; !enabled && waitStep < 6; waitStep += 1) {
+            await page.waitForTimeout(500);
+            enabled = await first.isEnabled().catch(() => false);
+          }
+          if (enabled) {
             logger.write(`save Adobe draft work for ${row.filename}`);
             await first.click();
             await page.waitForTimeout(3000);

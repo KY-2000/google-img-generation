@@ -61,59 +61,74 @@ test("Dreamstime does not navigate again while the destination rows are still re
   assert.deepEqual(actions, ["next"]);
 });
 
-test("Dreamstime retry preserves the in-progress verification tab", async () => {
+const uploadsUrl = "https://www.dreamstime.com/upload";
+const historyUrl = `${uploadsUrl}/uploads-history`;
+
+function historyTab({ url = historyUrl, tableVisible = true, challengeVisible = false, embedded = false } = {}) {
   const actions = [];
+  const table = {
+    filter: () => table,
+    isVisible: async () => tableVisible,
+  };
+  const frame = visible => ({ getByText: () => ({ first: () => ({ isVisible: async () => visible }) }) });
+  const main = frame(challengeVisible && !embedded);
+  const embeddedFrame = { ...frame(challengeVisible), frameElement: async () => ({
+    isVisible: async () => true, dispose: async () => {},
+  }) };
   const page = {
-    getByRole: () => ({ filter: () => ({
-      isVisible: async () => false,
-      waitFor: async () => { throw new Error("timeout"); },
-    }) }),
-    goto: async () => actions.push("navigate"),
+    url: () => url,
+    frames: () => embedded ? [main, embeddedFrame] : [main],
+    mainFrame: () => main,
+    getByRole: (role, options) => {
+      if (role === "table") return table;
+      if (role === "columnheader") return options.name;
+      assert.equal(role, "link");
+      assert.deepEqual(options, { name: "Uploads history", exact: true });
+      return { click: async () => { actions.push("click history"); url = historyUrl; } };
+    },
+    goto: async target => { actions.push("navigate"); url = target; },
     reload: async () => actions.push("reload"),
     bringToFront: async () => actions.push("show"),
-    locator: () => ({ innerText: async () => "Press & Hold to confirm you are a human" }),
   };
-  await assert.rejects(openHistory(page, { existing: true }), /human verification/);
-  assert.deepEqual(actions, ["show"]);
+  return { page, table, actions };
+}
+
+test("Dreamstime leaves a visible verification overlay in place even over a ready table", async () => {
+  const { page, actions } = historyTab({ challengeVisible: true, embedded: true });
+  await assert.rejects(openHistory(page, { existing: true, refresh: true }), /human verification/);
+  await assert.rejects(openHistory(page, { existing: true, verifyOnly: true }), /human verification/);
+  assert.deepEqual(actions, []);
+});
+
+test("Dreamstime keeps waiting if the URL is right but the table has not rendered", async () => {
+  const { page, actions } = historyTab({ tableVisible: false });
+  await assert.rejects(openHistory(page, { existing: true, verifyOnly: true }), /Waiting for.*table/);
+  assert.deepEqual(actions, []);
+});
+
+test("Dreamstime does not accept a lookalike table on a different route", async () => {
+  const { page } = historyTab({ url: "https://www.dreamstime.com/account/online-files" });
+  await assert.rejects(openHistory(page, { existing: true, verifyOnly: true }), /Waiting for.*table/);
+});
+
+test("Dreamstime requests help when the table is missing even without a challenge", async () => {
+  const { page } = historyTab({ tableVisible: false });
+  await assert.rejects(openHistory(page, { existing: true, timeout: 0 }), /table is missing/);
 });
 
 test("Dreamstime retries read a ready tab before requesting a refresh", async () => {
-  const actions = [];
-  const page = {
-    getByRole: (role) => {
-      assert.equal(role, "table");
-      return { filter: ({ hasText }) => {
-        assert.equal(hasText, "ORIGINAL FILENAME");
-        return {
-          isVisible: async () => true,
-          waitFor: async () => actions.push("ready"),
-        };
-      } };
-    },
-    goto: async () => actions.push("navigate"),
-    reload: async () => actions.push("reload"),
-  };
-  await openHistory(page, { existing: true });
-  await openHistory(page, { existing: true, refresh: true });
-  await openHistory(page);
-  assert.deepEqual(actions, ["ready", "reload", "ready", "navigate", "ready"]);
+  const { page, table, actions } = historyTab();
+  assert.equal(await openHistory(page, { existing: true }), table);
+  assert.equal(await openHistory(page, { existing: true, refresh: true }), table);
+  assert.equal(await openHistory(page, { existing: true, refresh: true, verifyOnly: true }), table);
+  assert.equal(await openHistory(page), table);
+  assert.deepEqual(actions, ["reload", "navigate"]);
 });
 
 test("Dreamstime opens history from the signed-in Uploads tab", async () => {
-  const actions = [];
-  const page = {
-    getByRole: (role, options) => {
-      if (role === "link") {
-        assert.deepEqual(options, { name: "Uploads history", exact: true });
-        return { click: async () => actions.push("click history") };
-      }
-      return { filter: () => ({ waitFor: async () => actions.push("table ready") }) };
-    },
-    goto: async () => actions.push("direct navigation"),
-    bringToFront: async () => {},
-  };
-  await openHistory(page, { fromUploads: true });
-  assert.deepEqual(actions, ["click history", "table ready"]);
+  const { page, table, actions } = historyTab({ url: uploadsUrl });
+  assert.equal(await openHistory(page, { fromUploads: true }), table);
+  assert.deepEqual(actions, ["click history"]);
 });
 
 test("parses recent Adobe relative submission dates", () => {

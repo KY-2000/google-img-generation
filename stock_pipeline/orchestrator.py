@@ -5,13 +5,28 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Event
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
+from .cli_metadata import (
+    AGY_CLI_PROVIDER,
+    CLI_METADATA_PROVIDERS,
+    CODEX_CLI_PROVIDER,
+    expand_metadata_chain_routes,
+)
 from .contracts import validate_topic_queue
 from .filenames import map_upload_filename
-from .gflow_image import GFLOW_MINIMUM_PIXELS, GFLOW_RESOLUTION, GFlowDeferred, GFlowImages
+from .gflow_image import (
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MINIMUM_PIXELS,
+    GFLOW_RESOLUTION,
+    GFlowDeferred,
+    GFlowImages,
+)
 from .image_generator import generate_original_image, save_original_image
 from .image_qc import inspect_image
+from .local_image_test import LOCAL_IMAGE_MODELS, LocalGenerationStopped
 from .logging import AssetLogger
 from .metadata_generator import (
     MISTRAL_LARGE_4_MODEL, NEMOTRON_VL_MODEL, NIM_METADATA_MODELS, NIM_METADATA_PRESET,
@@ -50,23 +65,37 @@ class StockPipeline:
         redact_error: Callable[[str], str] = str,
         metadata_fallback: Event | None = None,
         nim_unavailable: dict[str, Event] | None = None,
+        metadata_chain: Sequence[str] | None = None,
+        metadata_unavailable: dict[str, Event] | None = None,
+        cli_metadata_options: dict[str, str] | None = None,
         on_image_rate_limit: Callable[[str], bool] | None = None,
-        asset_stage: Callable[[str, str], None] | None = None,
+        asset_stage: Callable[..., None] | None = None,
         metadata_platform: str = "adobe",
+        local_fallback_generate: Callable[..., bytes] | None = None,
+        local_fallback_model: str | None = None,
+        local_fallback_encoder: str = GFLOW_LOCAL_FALLBACK_ENCODER,
+        local_fallback_resolution: str = GFLOW_LOCAL_FALLBACK_RESOLUTION,
     ):
         self.project_root = project_root
         self.registry = registry
         self.image_generate_bytes = image_generate_bytes
         self.gflow = gflow
+        self.local_fallback_generate = local_fallback_generate
+        self.local_fallback_model = local_fallback_model or LOCAL_IMAGE_MODELS[GFLOW_LOCAL_FALLBACK_QUANT]
+        self.local_fallback_encoder = local_fallback_encoder
+        self.local_fallback_resolution = local_fallback_resolution
         self.metadata_generate_text = metadata_generate_text
         self.image_model = image_model
         self.metadata_provider = metadata_provider
         self.metadata_model = metadata_model
         self.metadata_platform = metadata_platform
+        self.metadata_chain = list(metadata_chain) if metadata_chain else None
+        self.cli_metadata_options = dict(cli_metadata_options or {})
         self._metadata_fallback = metadata_fallback if metadata_fallback is not None else Event()
         self._nim_unavailable = nim_unavailable if nim_unavailable is not None else {
             model: Event() for model in NIM_METADATA_MODELS
         }
+        self._metadata_unavailable = metadata_unavailable if metadata_unavailable is not None else {}
         self.on_image_rate_limit = on_image_rate_limit
         self.asset_stage = asset_stage
         config = config or {}
@@ -91,6 +120,7 @@ class StockPipeline:
         self.model_call_recorder = model_call_recorder
         self._image_client: Any = None
         self._metadata_client: Any = None
+        self._metadata_clients: dict[str, Any] = {}
         self.source_root = Path(__file__).resolve().parents[1]
 
     def _emit_progress(self, asset_id: str, message: str, *, stage: str | None = None) -> None:
@@ -160,6 +190,10 @@ class StockPipeline:
                 detail=detail,
             )
 
+    def _show_countdown(self, asset_id: str, key: str, label: str, deadline: float | None) -> None:
+        if self.asset_stage is not None:
+            self.asset_stage(asset_id, "countdown", key=key, label=label, deadline=deadline)
+
     def _with_retries(self, operation: Callable[[], Any], logger: AssetLogger, step: str, *,
                       on_failure: Callable[[], None],
                       fallback_on_429: bool = False) -> Any:
@@ -193,7 +227,13 @@ class StockPipeline:
                 if not retry:
                     raise
                 if wait_seconds:
-                    time.sleep(wait_seconds)
+                    key = f"{asset_id}:{step}"
+                    label = f"{asset_id} · {step.replace('_', ' ').capitalize()} retry"
+                    self._show_countdown(asset_id, key, label, time.monotonic() + wait_seconds)
+                    try:
+                        time.sleep(wait_seconds)
+                    finally:
+                        self._show_countdown(asset_id, key, "", None)
                 wait_seconds *= 2
         raise RuntimeError(f"{step} failed after {self.max_attempts} attempts")
 
@@ -225,19 +265,26 @@ class StockPipeline:
     def _get_metadata_client(self, provider: str) -> Any:
         if self.metadata_generate_text is not None:
             return object()
+        if provider in CLI_METADATA_PROVIDERS:
+            return None
         if provider in {"google", "vertex"}:
             return self._get_google_client()
         import main as legacy
-        if self._metadata_client is None:
+        if provider not in self._metadata_clients:
             if provider == "gemini-developer":
-                self._metadata_client = legacy.build_gemini_developer_client(self.project_root)
+                self._metadata_clients[provider] = legacy.build_gemini_developer_client(self.project_root)
             elif provider == "openrouter":
-                self._metadata_client = legacy.build_openrouter_metadata_client(legacy.get_openrouter_api_key(self.project_root))
+                self._metadata_clients[provider] = legacy.build_openrouter_metadata_client(
+                    legacy.get_openrouter_api_key(self.project_root)
+                )
             elif provider == "nim":
-                self._metadata_client = legacy.build_nim_metadata_client(legacy.get_nim_api_key(self.project_root))
+                self._metadata_clients[provider] = legacy.build_nim_metadata_client(
+                    legacy.get_nim_api_key(self.project_root)
+                )
             else:
                 raise ValueError(f"unsupported metadata provider: {provider}")
-        return self._metadata_client
+            self._metadata_client = self._metadata_clients[provider]
+        return self._metadata_clients[provider]
 
     def _manifest(self, asset_id: str) -> None:
         asset = self.registry.get_asset(asset_id)
@@ -249,12 +296,16 @@ class StockPipeline:
         manifest = {field: asset[field] for field in fields}
         if asset.get("image_provider"):
             manifest["image_provider"] = asset["image_provider"]
-        if asset.get("asset_type") == "commercial_background":
+        if asset.get("asset_type") == "commercial_background" or asset.get("aspect_ratio"):
             manifest.update(json.loads(asset["asset_config_json"]))
         if asset.get("image_provider") == "gflow":
             if "resolution" in manifest:
                 manifest["queue_resolution"] = manifest["resolution"]
             manifest["resolution"] = GFLOW_RESOLUTION
+        elif asset.get("image_provider") == "local":
+            if "resolution" in manifest and manifest["resolution"] != self.local_fallback_resolution:
+                manifest["queue_resolution"] = manifest["resolution"]
+            manifest["resolution"] = self.local_fallback_resolution
         (self._asset_dir(asset_id) / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -288,7 +339,9 @@ class StockPipeline:
         image_generated_this_call = False
         repair_reason = None
         background = current.get("asset_type") == "commercial_background"
-        aspect_ratio = current["aspect_ratio"] if background else self.aspect_ratio
+        explicit_aspect = str(current.get("aspect_ratio") or "").strip() or None
+        aspect_ratio = explicit_aspect if explicit_aspect else self.aspect_ratio
+        check_explicit_aspect = background or bool(explicit_aspect and explicit_aspect != "1:1")
         self._emit_progress(asset_id, f"processing status={current['status']}", stage="preparing")
         if force_image and current["generation_prompt"]:
             self.registry.reset_for_image(asset_id)
@@ -354,21 +407,28 @@ class StockPipeline:
                 self._manifest(asset_id)
                 return
             original_path = asset_dir / "original.png"
-            image_attempt_started = False
+            image_begun = False
 
             def begin_image():
-                nonlocal image_attempt_started
-                image_attempt_started = True
-                self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
+                nonlocal image_begun
+                switched_local = (
+                    self.gflow is not None
+                    and self.local_fallback_generate is not None
+                    and getattr(self.gflow, "switched_to_local", False)
+                )
+                active_model = self.local_fallback_model if switched_local else self.image_model
+                self._emit_progress(asset_id, f"image 1/1 started model={active_model}", stage="image")
                 # Record a new target before the request so resume can reuse an atomic write.
                 # An older image left by an explicit force run is not that target.
-                self.registry.update_asset(asset_id, image_model=self.image_model,
+                self.registry.update_asset(asset_id, image_model=active_model,
                                            image_path=str(original_path) if not original_path.exists() else None)
                 self.registry.transition(asset_id, "IMAGE_GENERATING")
-                self._record_asset_event(asset_id, "image_attempt", run_id=run_id, detail=self.image_model)
+                image_begun = True
+                self._record_asset_event(asset_id, "image_attempt", run_id=run_id, detail=active_model)
 
             started = time.perf_counter()
             flow_bytes = None
+            used_local_fallback = False
             try:
                 if self.gflow is None:
                     begin_image()
@@ -378,16 +438,66 @@ class StockPipeline:
                             asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
                             thinking_level=self.image_thinking_level, begin=begin_image,
                             progress=lambda message: self._emit_progress(asset_id, message),
+                            on_wait=lambda kind, label, deadline: self._show_countdown(
+                                asset_id, f"gflow:{kind}",
+                                f"{asset_id} · {label}" if label and kind in {"activity", "upscale"} else label,
+                                deadline,
+                            ),
                             on_result=lambda operation, outcome: self._record_model_call(
                                 operation, "gflow", self.image_model, outcome,
                                 asset_id=asset_id, run_id=run_id),
                         )
                     except GFlowDeferred:
+                        if image_begun:
+                            self.registry.reset_for_image(asset_id)
                         self._manifest(asset_id)
                         return
                 if flow_bytes is not None:
                     self.registry.update_asset(asset_id, image_provider="gflow")
                     save_original_image(flow_bytes, original_path)
+                elif self.gflow is not None and self.local_fallback_generate is not None:
+                    used_local_fallback = True
+                    fallback_model = self.local_fallback_model
+                    fallback_resolution = self.local_fallback_resolution
+                    self.registry.update_asset(asset_id, image_provider="local", image_model=fallback_model)
+                    self._emit_progress(
+                        asset_id,
+                        f"image source=Local ({fallback_model}, encoder {self.local_fallback_encoder}): "
+                        f"generating directly at {fallback_resolution}",
+                    )
+                    try:
+                        local_bytes = self.local_fallback_generate(
+                            asset_id=asset_id,
+                            asset_dir=asset_dir,
+                            prompt=current["generation_prompt"],
+                            aspect_ratio=aspect_ratio,
+                            resolution=fallback_resolution,
+                            on_stage=lambda stage, **fields: (
+                                self.asset_stage(asset_id, stage, local=True, **fields)
+                                if self.asset_stage is not None else None
+                            ),
+                            on_line=lambda message: self._emit_progress(asset_id, message),
+                        )
+                        save_original_image(local_bytes, original_path)
+                    except LocalGenerationStopped as exc:
+                        if exc.started:
+                            self._record_model_call(
+                                "image_generation", "local", fallback_model, "cancelled",
+                                asset_id=asset_id, run_id=run_id)
+                        elif self.gflow.on_defer is not None:
+                            self.gflow.on_defer()
+                        if image_begun:
+                            self.registry.reset_for_image(asset_id)
+                        self._manifest(asset_id)
+                        return
+                    except Exception:
+                        self._record_model_call(
+                            "image_generation", "local", fallback_model, "failed",
+                            asset_id=asset_id, run_id=run_id)
+                        raise
+                    self._record_model_call(
+                        "image_generation", "local", fallback_model, "succeeded",
+                        asset_id=asset_id, run_id=run_id)
                 else:
                     api_resolution = current["resolution"] if background else self.resolution
                     if self.gflow is not None:
@@ -425,33 +535,38 @@ class StockPipeline:
                 self.registry.transition(asset_id, "IMAGE_READY")
                 image_generated_this_call = True
             except Exception as exc:
-                if image_attempt_started:
+                if image_begun:
                     self._record_asset_event(
                         asset_id, "image_failed", run_id=run_id, detail=self.redact_error(str(exc)),
                     )
                 raise
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
-            source = f" source=gflow resolution={GFLOW_RESOLUTION}" if flow_bytes is not None else ""
+            if flow_bytes is not None:
+                source = f" source=gflow resolution={GFLOW_RESOLUTION}"
+            elif used_local_fallback:
+                source = f" source=local model={self.local_fallback_model} resolution={self.local_fallback_resolution}"
+            else:
+                source = ""
             self._emit_progress(asset_id, f"image 1/1 completed{source} path={original_path}")
             current = self.registry.get_asset(asset_id)
 
         if current["status"] == "IMAGE_READY":
             provider = current.get("image_provider")
-            source = {"gflow": "gflow", "vertex": "Vertex AI API"}.get(provider)
+            source = {"gflow": "gflow", "vertex": "Vertex AI API", "local": "Local MiniMax H3"}.get(provider)
             self._emit_progress(asset_id, f"image QC started source={source}" if source else "image QC started",
                                 stage="qc")
             started = time.perf_counter()
             from_gflow = provider == "gflow"
             qc = inspect_image(asset_id, Path(current["image_path"]), self.minimum_resolution,
-                               aspect_ratio=aspect_ratio if background else None,
+                               aspect_ratio=aspect_ratio if check_explicit_aspect else None,
                                minimum_pixels=GFLOW_MINIMUM_PIXELS if from_gflow else None)
             (asset_dir / "qc.json").write_text(json.dumps(qc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             logger.event("image_qc", duration_seconds=round(time.perf_counter() - started, 3))
-            if not all((qc["image_valid"], qc["aspect_ratio_valid"] if background else qc["square"], qc["resolution_valid"], qc["format_valid"])):
-                edge = "long edge" if background else "each edge"
+            if not all((qc["image_valid"], qc["aspect_ratio_valid"] if check_explicit_aspect else qc["square"], qc["resolution_valid"], qc["format_valid"])):
+                edge = "long edge" if check_explicit_aspect else "each edge"
                 minimum = "4,000,000 pixels" if from_gflow else f"{edge}={self.minimum_resolution}px"
                 error = (f"image QC failed: actual={qc.get('width', '?')}x{qc.get('height', '?')}; "
-                         f"expected={'aspect ratio ' + aspect_ratio if background else 'square'}, "
+                         f"expected={'aspect ratio ' + aspect_ratio if check_explicit_aspect else 'square'}, "
                          f"minimum {minimum}; "
                          "original preserved; resume will recheck without regenerating")
                 self.registry.transition(asset_id, "IMAGE_QC_FAILED", error=error)
@@ -483,16 +598,15 @@ class StockPipeline:
                 category_text = self._resource("category-code.txt").read_text(encoding="utf-8").strip()
                 system_prompt = self._resource("config/prompts/metadata_v2.txt").read_text(encoding="utf-8").strip()
             generator = self.metadata_generate_text or generate_metadata_for_asset
-            nim_chain = self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
+            metadata_phase = "Dreamstime metadata prompt 1/1" if dreamstime else "metadata prompt 1/1"
+            custom_chain = bool(self.metadata_chain)
+            nim_chain = (not custom_chain) and self.metadata_provider == "nim" and self.metadata_model == NIM_METADATA_PRESET
             adobe_nim_chain = nim_chain and not dreamstime
 
             def request_metadata(provider: str, model: str, prompt: str) -> str:
                 self.registry.update_asset(asset_id, metadata_model=model)
-                if dreamstime:
-                    message = f"Dreamstime metadata prompt 1/1 · {model} started provider={provider}"
-                else:
-                    message = f"metadata prompt 1/1 started model={model} provider={provider}"
-                self._emit_progress(asset_id, message, stage="metadata")
+                self._emit_progress(asset_id, f"{metadata_phase} · {model} started provider={provider}",
+                                    stage="metadata")
                 metadata_kwargs = dict(
                     client=self._get_metadata_client(provider), provider=provider,
                     image_path=Path(current["image_path"]), theme=current["theme"],
@@ -505,6 +619,10 @@ class StockPipeline:
                     metadata_kwargs["platform"] = "Dreamstime"
                 if provider == "nim" and self.metadata_generate_text is None:
                     metadata_kwargs["response_progress"] = lambda message: self._emit_progress(asset_id, message)
+                if provider in CLI_METADATA_PROVIDERS and self.metadata_generate_text is None:
+                    effort_key = "codex_effort" if provider == CODEX_CLI_PROVIDER else "agy_effort"
+                    if self.cli_metadata_options.get(effort_key):
+                        metadata_kwargs["effort"] = self.cli_metadata_options[effort_key]
                 if self.usage_recorder is not None:
                     metadata_kwargs["usage_callback"] = lambda usage: self._record_usage(
                         asset_id=asset_id, operation="metadata_generation", provider=provider, model=model,
@@ -516,27 +634,49 @@ class StockPipeline:
                         "metadata_generation", provider, model, "failed",
                         asset_id=asset_id, run_id=run_id),
                     fallback_on_429=(
-                        (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
+                        custom_chain
+                        or (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
                         or (adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK)
                     ),
                 )
 
             validation_error = None
+            last_provider_error = None
             metadata_used_cache = False
             metadata_succeeded_model = self.metadata_model
             attempts = 1 if repair_reason else 2
             routes = [(self.metadata_provider, self.metadata_model)] * attempts
-            if nim_chain:
+            if custom_chain:
+                routes = expand_metadata_chain_routes(
+                    self.metadata_chain or (),
+                    platform=self.metadata_platform,
+                    codex_model=self.cli_metadata_options.get("codex_model", ""),
+                    agy_model=self.cli_metadata_options.get("agy_model", ""),
+                )
+                if len(routes) == 1:
+                    routes = routes * attempts
+            elif nim_chain:
                 routes = [("nim", model) for model in NIM_METADATA_MODELS
                           if not adobe_nim_chain or model != MISTRAL_LARGE_4_MODEL]
                 if adobe_nim_chain:
                     routes.append(HYDROGEN_METADATA_FALLBACK)
                 routes.extend([FLASH_METADATA_FALLBACK] * attempts)
+
+            def _is_route_unavailable(provider: str, model: str) -> bool:
+                if provider == "nim" and model in self._nim_unavailable and self._nim_unavailable[model].is_set():
+                    return True
+                if provider in self._metadata_unavailable and self._metadata_unavailable[provider].is_set():
+                    return True
+                route_key = f"{provider}:{model}"
+                if route_key in self._metadata_unavailable and self._metadata_unavailable[route_key].is_set():
+                    return True
+                return False
+
             try:
-                for provider, model in routes:
-                    if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
+                for route_idx, (provider, model) in enumerate(routes):
+                    if (nim_chain or custom_chain) and _is_route_unavailable(provider, model):
                         continue
-                    if self._metadata_fallback.is_set():
+                    if not custom_chain and self._metadata_fallback.is_set():
                         provider, model = FLASH_METADATA_FALLBACK
                     prompt = system_prompt
                     if repair_reason:
@@ -558,6 +698,24 @@ class StockPipeline:
                             raw = request_metadata(provider, model, prompt)
                         except Exception as exc:
                             code = getattr(exc, "code", None)
+                            if custom_chain:
+                                last_provider_error = exc
+                                if provider == "nim" and code in {403, 404, 410, 429} and model in self._nim_unavailable:
+                                    self._nim_unavailable[model].set()
+                                elif provider in CLI_METADATA_PROVIDERS and getattr(exc, "cli_unavailable", False):
+                                    self._metadata_unavailable.setdefault(provider, Event()).set()
+                                elif provider == "vertex" and code in {429, 503}:
+                                    self._metadata_unavailable.setdefault(f"{provider}:{model}", Event()).set()
+                                has_remaining = any(
+                                    not _is_route_unavailable(np, nm) for np, nm in routes[route_idx + 1:]
+                                )
+                                if has_remaining:
+                                    self._emit_progress(
+                                        asset_id,
+                                        f"Metadata route {provider} ({model}) failed; trying next configured provider",
+                                    )
+                                    continue
+                                raise
                             if nim_chain and provider == "nim":
                                 if code in {403, 404, 410, 429}:
                                     self._nim_unavailable[model].set()
@@ -583,9 +741,7 @@ class StockPipeline:
                         filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
                         (asset_dir / filename).write_bytes(raw.encode("utf-8"))
                         logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
-                        completed = (f"Dreamstime metadata prompt 1/1 · {model} completed" if dreamstime
-                                     else "metadata prompt 1/1 completed")
-                        self._emit_progress(asset_id, completed)
+                        self._emit_progress(asset_id, f"{metadata_phase} · {model} completed")
                     started = time.perf_counter()
                     self._emit_progress(asset_id, "metadata validation started", stage="metadata_check")
                     try:
@@ -622,8 +778,10 @@ class StockPipeline:
                                 asset_id=asset_id, run_id=run_id)
                         break
                 else:
-                    self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
-                    raise validation_error
+                    if validation_error is not None:
+                        self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
+                        raise validation_error
+                    raise last_provider_error or RuntimeError("All configured metadata providers failed or were unavailable")
             except Exception as exc:
                 self._record_asset_event(
                     asset_id, "metadata_failed", run_id=run_id, platform=metadata_platform,

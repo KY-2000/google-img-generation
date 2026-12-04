@@ -27,18 +27,19 @@ For each run, the script does this:
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+
 - `ffmpeg`
-- `google-genai`
-- `numpy`
-- `Pillow`
 - Google Cloud CLI (`gcloud`)
 
 Install Python dependencies:
 
 ```bash
-pip install google-genai numpy pillow
+python -m pip install -r requirements.txt
 ```
+
+The requirements include `gflow-cli` and both Trends backends (`trendspy` and
+`trendspyg`). For Git, Node.js, browser setup, and local image generation, see
+the [Batch Manager installation checklist](docs/ADOBE_STOCK_BATCH_MANAGER.md#first-run).
 
 Install `ffmpeg` on macOS with Homebrew:
 

@@ -17,6 +17,9 @@ PROVIDER_LABELS = {
     "gflow": "gflow",
     "nim": "NIM",
     "local": "Local",
+    "codex_cli": "Codex CLI",
+    "agy_cli": "AGY CLI",
+    "auto_chain": "Auto Chain",
     "gemini-developer": "Gemini API",
     "openrouter": "OpenRouter",
 }

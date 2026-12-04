@@ -1,0 +1,402 @@
+{
+  "version": "1.0",
+  "description": "Curated Google Flow / Veo-optimized camera movements and subject/entity motion presets for Adobe Stock commercial video planning. Edit or extend entries directly to customize Tab 1 dropdowns and CLI choices.",
+  "special_modes": [
+    {
+      "id": "auto",
+      "label_zh": "自动匹配（按主题与类型选最佳运镜）",
+      "label_en": "Auto-match camera motion"
+    },
+    {
+      "id": "mix_variety",
+      "label_zh": "批量自动混搭不同运镜（每条不同）",
+      "label_en": "Varied camera motions across batch"
+    }
+  ],
+  "camera_motions": [
+    {
+      "id": "static_tripod",
+      "category": "static",
+      "category_zh": "稳定/微动",
+      "label_zh": "固定机位锁屏（Static Tripod）",
+      "label_en": "Locked Static Tripod",
+      "prompt_directive": "Locked-off static tripod shot with zero camera shake or drift, letting subtle natural motion within the frame carry the clip.",
+      "flow_stability": "high",
+      "loop_safe": true,
+      "best_for": ["motion_background", "reels_backdrop", "broll_lifestyle", "product_stage_motion", "nature_ambient"],
+      "avoid_note": "Avoid handheld sway or sudden focus jumps."
+    },
+    {
+      "id": "static_subtle_breath",
+      "category": "static",
+      "category_zh": "稳定/微动",
+      "label_zh": "极微呼吸感锁机（Subtle Breathing Hold）",
+      "label_en": "Subtle Floating Camera Hold",
+      "prompt_directive": "Almost stationary stabilized cinema camera with an ultra-subtle, buttery-smooth floating breath that feels tactile and alive without jitter.",
+      "flow_stability": "high",
+      "loop_safe": true,
+      "best_for": ["broll_lifestyle", "character_mascot", "nature_ambient", "seasonal_motion"],
+      "avoid_note": "Keep drift barely perceptible so it never reads as handheld shake."
+    },
+    {
+      "id": "rack_focus",
+      "category": "static",
+      "category_zh": "稳定/微动",
+      "label_zh": "电影焦点切换/拉焦（Rack Focus Pull）",
+      "label_en": "Smooth Rack Focus Pull",
+      "prompt_directive": "Locked tripod shot executing one slow, silky cinematic rack focus pull transitioning cleanly from soft foreground bokeh to crisp hero subject clarity.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["broll_lifestyle", "hero_object_showcase", "nature_ambient", "seasonal_motion"],
+      "avoid_note": "Execute only one clean focus transition per shot; no focus hunting."
+    },
+    {
+      "id": "slow_dolly_in",
+      "category": "dolly",
+      "category_zh": "推拉纵深",
+      "label_zh": "缓慢平稳推进（Slow Dolly In）",
+      "label_en": "Slow Steady Dolly In",
+      "prompt_directive": "Smooth motorized slow dolly push-in along a straight track toward the focal subject, gradually increasing intimacy and parallax depth with rock-solid stabilization.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "character_mascot", "diorama_architecture", "broll_lifestyle", "product_stage_motion"],
+      "avoid_note": "Keep speed slow and constant; never crash into the subject."
+    },
+    {
+      "id": "slow_dolly_out",
+      "category": "dolly",
+      "category_zh": "推拉纵深",
+      "label_zh": "缓慢拉远揭示全景（Slow Dolly Out Reveal）",
+      "label_en": "Slow Steady Dolly Out Reveal",
+      "prompt_directive": "Smooth motorized slow dolly pull-back smoothly revealing the surrounding environment, copy space, and wider scene context in one continuous shot.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["diorama_architecture", "character_mascot", "seasonal_motion", "product_stage_motion"],
+      "avoid_note": "Ensure newly revealed background stays coherent with zero hallucinated props."
+    },
+    {
+      "id": "macro_push_in",
+      "category": "dolly",
+      "category_zh": "推拉纵深",
+      "label_zh": "微距缓慢推进（Macro Push-In）",
+      "label_en": "Ultra-Slow Macro Dolly Push-In",
+      "prompt_directive": "Ultra-slow stabilized macro slider push-in skimming inches above fine tactile textures with creamy shallow depth of field and crisp detail.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "broll_lifestyle", "abstract_3d_loop", "nature_ambient"],
+      "avoid_note": "Avoid extreme rapid depth changes that blur the focal plane."
+    },
+    {
+      "id": "dolly_zoom_subtle",
+      "category": "dolly",
+      "category_zh": "推拉纵深",
+      "label_zh": "轻度希区柯克变焦（Subtle Dolly Zoom）",
+      "label_en": "Subtle Controlled Dolly Zoom",
+      "prompt_directive": "Subtle, controlled cinematic vertigo dolly-zoom effect keeping the central hero subject fixed in frame scale while the background softly stretches in perspective.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "character_mascot", "abstract_3d_loop"],
+      "avoid_note": "Keep perspective shift gentle and smooth; avoid disorienting distortion."
+    },
+    {
+      "id": "orbit_360",
+      "category": "orbit",
+      "category_zh": "环绕/弧线",
+      "label_zh": "360° 全景平滑环绕（360° Smooth Orbit）",
+      "label_en": "360-Degree Smooth Orbit",
+      "prompt_directive": "Smooth, constant-speed 360-degree circular orbital camera movement gliding around the centered hero subject on a stabilized gimbal, maintaining consistent distance, scale, and geometry from every angle.",
+      "flow_stability": "medium",
+      "loop_safe": true,
+      "best_for": ["character_mascot", "hero_object_showcase", "diorama_architecture", "abstract_3d_loop"],
+      "avoid_note": "Keep subject simple and solid so back/side anatomy and silhouette remain coherent during full orbit."
+    },
+    {
+      "id": "orbit_180_arc",
+      "category": "orbit",
+      "category_zh": "环绕/弧线",
+      "label_zh": "180° 半弧英雄环绕（180° Hero Arc）",
+      "label_en": "180-Degree Hero Arc Orbit",
+      "prompt_directive": "Graceful 180-degree sweeping curved arc camera move gliding halfway around the hero subject from side profile to front three-quarter view with rich background parallax.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["character_mascot", "hero_object_showcase", "diorama_architecture", "broll_lifestyle"],
+      "avoid_note": "Keep rotation steady and unhurried so subject proportions stay locked."
+    },
+    {
+      "id": "orbit_45_showcase",
+      "category": "orbit",
+      "category_zh": "环绕/弧线",
+      "label_zh": "45° 轻弧质感展示（45° Gentle Showcase Arc）",
+      "label_en": "45-Degree Gentle Showcase Arc",
+      "prompt_directive": "Gentle 45-degree curved showcase slider arc slowly sweeping across the front three-quarter angle of the subject, letting light and specular highlights glide across tactile surfaces.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "character_mascot", "product_stage_motion", "broll_lifestyle", "abstract_3d_loop"],
+      "avoid_note": "One of the most stable dynamic camera moves on Google Flow."
+    },
+    {
+      "id": "low_angle_orbit",
+      "category": "orbit",
+      "category_zh": "环绕/弧线",
+      "label_zh": "低机位仰角英雄环绕（Low-Angle Hero Orbit）",
+      "label_en": "Low-Angle Heroic Orbit",
+      "prompt_directive": "Low-angle upward-tilted cinema camera orbiting smoothly around the hero subject, giving the character or object charming monumental presence against clean sky or studio backdrop.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["character_mascot", "hero_object_showcase", "diorama_architecture"],
+      "avoid_note": "Avoid excessive upward lens distortion."
+    },
+    {
+      "id": "truck_left_to_right",
+      "category": "pan_truck",
+      "category_zh": "平移/摇镜",
+      "label_zh": "水平滑轨横移（Smooth Lateral Truck）",
+      "label_en": "Smooth Lateral Slider Truck",
+      "prompt_directive": "Ultra-smooth lateral horizontal slider truck gliding steadily from left to right parallel to the scene, creating clean layered parallax between foreground elements and backdrop.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["diorama_architecture", "broll_lifestyle", "product_stage_motion", "motion_background", "seasonal_motion"],
+      "avoid_note": "Maintain strictly level horizon with zero vertical bobbing."
+    },
+    {
+      "id": "slow_pan",
+      "category": "pan_truck",
+      "category_zh": "平移/摇镜",
+      "label_zh": "缓慢水平摇镜（Slow Horizontal Pan）",
+      "label_en": "Slow Cinematic Horizontal Pan",
+      "prompt_directive": "Fluid-head tripod executing a slow, steady horizontal pan sweeping gently across the composition from one side to the other with balanced pacing.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["nature_ambient", "diorama_architecture", "motion_background", "tech_data_visual"],
+      "avoid_note": "Never use fast whip-pans that introduce motion blur artifacts."
+    },
+    {
+      "id": "tilt_up_reveal",
+      "category": "pan_truck",
+      "category_zh": "平移/摇镜",
+      "label_zh": "自下而上仰摇揭示（Slow Tilt-Up Reveal）",
+      "label_en": "Slow Vertical Tilt-Up Reveal",
+      "prompt_directive": "Smooth vertical fluid-head tilt-up starting from tactile foreground detail and slowly ascending to reveal the full hero subject and generous clean upper copy space.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["reels_backdrop", "character_mascot", "hero_object_showcase", "diorama_architecture"],
+      "avoid_note": "Especially strong for vertical 9:16 Reels framing."
+    },
+    {
+      "id": "tilt_down_reveal",
+      "category": "pan_truck",
+      "category_zh": "平移/摇镜",
+      "label_zh": "自上而下俯摇揭示（Slow Tilt-Down Reveal）",
+      "label_en": "Slow Vertical Tilt-Down Reveal",
+      "prompt_directive": "Smooth vertical tilt-down beginning on quiet illuminated atmosphere and descending gently onto the hero tabletop scene or cozy miniature world below.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["reels_backdrop", "broll_lifestyle", "diorama_architecture", "seasonal_motion"],
+      "avoid_note": "Keep vertical speed slow and linear."
+    },
+    {
+      "id": "tracking_side_follow",
+      "category": "tracking",
+      "category_zh": "跟拍/穿梭",
+      "label_zh": "侧面平行跟拍（Side Tracking Follow）",
+      "label_en": "Smooth Side Tracking Shot",
+      "prompt_directive": "Stabilized parallel side-tracking camera gliding at matching speed alongside the moving character or entity, keeping the subject centered with pleasing foreground and background parallax.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["character_mascot", "nature_ambient", "custom_freeform"],
+      "avoid_note": "Keep gait simple and steady; avoid erratic running or limb intersections."
+    },
+    {
+      "id": "tracking_behind_follow",
+      "category": "tracking",
+      "category_zh": "跟拍/穿梭",
+      "label_zh": "背后推进跟拍（Rear Follow Tracking）",
+      "label_en": "Gentle Rear Follow Shot",
+      "prompt_directive": "Smooth stabilized rear-follow gimbal shot gliding gently behind the stylized character or moving subject as it explores a bright, welcoming pathway.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["character_mascot", "diorama_architecture", "custom_freeform"],
+      "avoid_note": "Maintain constant follow distance without sudden turns."
+    },
+    {
+      "id": "fpv_gentle_glide",
+      "category": "tracking",
+      "category_zh": "跟拍/穿梭",
+      "label_zh": "柔和低空穿梭（Gentle FPV Glide）",
+      "label_en": "Gentle Stabilized Micro-FPV Glide",
+      "prompt_directive": "Dreamy, ultra-smooth slow micro-drone glide weaving gently forward through an open architectural corridor, botanical garden, or abstract translucent sculpture with zero abrupt rolls.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["diorama_architecture", "abstract_3d_loop", "tech_data_visual", "nature_ambient"],
+      "avoid_note": "Keep flight path gentle and forward-facing; avoid fast acrobatic flips."
+    },
+    {
+      "id": "pedestal_rise",
+      "category": "crane_aerial",
+      "category_zh": "升降/俯拍/航拍",
+      "label_zh": "垂直平稳升起（Vertical Pedestal Rise）",
+      "label_en": "Smooth Vertical Pedestal Rise",
+      "prompt_directive": "Smooth motorized vertical pedestal lift rising straight upward while keeping the lens level, revealing layers of depth and clean composition.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "product_stage_motion", "diorama_architecture", "reels_backdrop"],
+      "avoid_note": "Keep vertical ascent strictly straight without yaw drift."
+    },
+    {
+      "id": "crane_up_and_back",
+      "category": "crane_aerial",
+      "category_zh": "升降/俯拍/航拍",
+      "label_zh": "摇臂升起拉远（Crane Up & Pull Back）",
+      "label_en": "Sweeping Crane Up & Pull Back",
+      "prompt_directive": "Graceful cinematic jib crane shot rising upward and pulling back simultaneously to transition from an intimate hero view into an expansive overview of the entire scene.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["diorama_architecture", "character_mascot", "seasonal_motion", "nature_ambient"],
+      "avoid_note": "Keep ascent smooth and unhurried so background geometry stays consistent."
+    },
+    {
+      "id": "top_down_overhead",
+      "category": "crane_aerial",
+      "category_zh": "升降/俯拍/航拍",
+      "label_zh": "垂直俯拍/上帝视角（Top-Down Flat-Lay）",
+      "label_en": "Locked Top-Down Overhead Flat-Lay",
+      "prompt_directive": "Crisp 90-degree vertical top-down overhead flat-lay camera locked directly above the surface, capturing balanced editorial styling, soft shadows, and gentle motion.",
+      "flow_stability": "high",
+      "loop_safe": true,
+      "best_for": ["broll_lifestyle", "seasonal_motion", "diorama_architecture", "product_stage_motion", "motion_background"],
+      "avoid_note": "Maintain exact 90-degree perpendicular framing."
+    },
+    {
+      "id": "top_down_slow_rotate",
+      "category": "crane_aerial",
+      "category_zh": "升降/俯拍/航拍",
+      "label_zh": "垂直俯拍缓慢旋转（Top-Down Slow Rotate）",
+      "label_en": "Overhead Top-Down Slow Rotation",
+      "prompt_directive": "90-degree top-down overhead camera rotating smoothly and slowly around its center axis over a geometric, botanical, or miniature arrangement.",
+      "flow_stability": "high",
+      "loop_safe": true,
+      "best_for": ["abstract_3d_loop", "motion_background", "diorama_architecture", "seasonal_motion", "hero_object_showcase"],
+      "avoid_note": "Keep rotation speed slow and perfectly centered."
+    },
+    {
+      "id": "aerial_drone_drift",
+      "category": "crane_aerial",
+      "category_zh": "升降/俯拍/航拍",
+      "label_zh": "高空航拍缓慢漂移（Aerial Drone Drift）",
+      "label_en": "Slow High-Altitude Aerial Drift",
+      "prompt_directive": "Calm stabilized high-altitude aerial drone shot drifting smoothly forward at a gentle downward angle over natural landscapes, coastlines, or miniature architectural worlds.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["nature_ambient", "diorama_architecture", "motion_background"],
+      "avoid_note": "Avoid rapid altitude drops or jittery wind buffeting."
+    },
+    {
+      "id": "foreground_wipe_reveal",
+      "category": "parallax",
+      "category_zh": "遮挡揭示/视差",
+      "label_zh": "前景遮挡滑出揭示（Foreground Parallax Wipe）",
+      "label_en": "Foreground Parallax Wipe Reveal",
+      "prompt_directive": "Smooth lateral dolly glide sliding past a softly blurred foreground botanical branch, linen edge, or architectural column to cleanly reveal the crisp hero subject behind.",
+      "flow_stability": "high",
+      "loop_safe": false,
+      "best_for": ["hero_object_showcase", "character_mascot", "broll_lifestyle", "seasonal_motion"],
+      "avoid_note": "Keep foreground occlusion brief (first 1-2 seconds) so the hero stays clearly visible."
+    },
+    {
+      "id": "through_frame_push",
+      "category": "parallax",
+      "category_zh": "遮挡揭示/视差",
+      "label_zh": "穿框/穿窗纵深推进（Frame-Within-Frame Push）",
+      "label_en": "Frame-Within-Frame Slow Push",
+      "prompt_directive": "Smooth forward dolly push gliding gently through a minimalist arched doorway, paper-cut frame, or sunlit window opening into a calm interior or miniature diorama.",
+      "flow_stability": "medium",
+      "loop_safe": false,
+      "best_for": ["diorama_architecture", "product_stage_motion", "seasonal_motion", "reels_backdrop"],
+      "avoid_note": "Keep aperture wide and uncluttered to prevent edge warping."
+    },
+    {
+      "id": "turntable_spin_loop",
+      "category": "loop",
+      "category_zh": "循环/旋转台",
+      "label_zh": "展示台匀速自转循环（Seamless Turntable Spin）",
+      "label_en": "Seamless Studio Turntable Spin",
+      "prompt_directive": "Locked studio camera capturing the centered hero character or sculpted object rotating smoothly at a constant speed on a clean minimalist plinth for a seamless 360-degree showcase loop.",
+      "flow_stability": "high",
+      "loop_safe": true,
+      "best_for": ["character_mascot", "hero_object_showcase", "abstract_3d_loop", "diorama_architecture"],
+      "avoid_note": "Keep lighting fixed and rotation speed perfectly constant for loopability."
+    }
+  ],
+  "subject_motions": [
+    {
+      "id": "auto",
+      "label_zh": "自动匹配主体动作",
+      "label_en": "Auto-match subject motion",
+      "prompt_directive": "",
+      "loop_safe": true
+    },
+    {
+      "id": "ambient_still_breeze",
+      "label_zh": "环境微动（微风/光影/蒸汽/水波）",
+      "label_en": "Gentle Ambient Environment Motion",
+      "prompt_directive": "The primary structure stays peacefully anchored while natural ambient micro-motions (soft breeze in foliage, drifting dappled window shadows, wisps of warm steam, subtle light caustics) flow gently.",
+      "loop_safe": true
+    },
+    {
+      "id": "idle_cute_alive",
+      "label_zh": "角色灵动待机（眨眼/摆耳/摇尾/轻呼吸）",
+      "label_en": "Charming Character Idle Animation",
+      "prompt_directive": "The stylized original character or animal performs charming, gentle idle micro-movements — soft breathing, occasional blink, slight ear twitch, gentle tail sway, or cozy head tilt — staying naturally grounded with consistent anatomy.",
+      "loop_safe": true
+    },
+    {
+      "id": "walking_striding",
+      "label_zh": "实体行走/轻快迈步（Walking / Trotting）",
+      "label_en": "Steady Cheerful Walk / Trot",
+      "prompt_directive": "The stylized original character, animal, or miniature entity walks or trots forward along a clean path with a smooth, rhythmic, cheerful gait and coherent limb timing.",
+      "loop_safe": false
+    },
+    {
+      "id": "hero_showcase_turn",
+      "label_zh": "实体缓慢展示/微转（Gentle Hero Showcase）",
+      "label_en": "Slow Hero Turn / Showcase Pose",
+      "prompt_directive": "The centered hero object or stylized character gently shifts posture or rotates smoothly to display sculptural craftsmanship and material sheen from multiple angles.",
+      "loop_safe": true
+    },
+    {
+      "id": "floating_levitating",
+      "label_zh": "轻盈悬浮/慢漂浮（Soft Levitation）",
+      "label_en": "Weightless Soft Levitation",
+      "prompt_directive": "The hero object, translucent geometric forms, or whimsical stylized elements hover weightlessly in mid-air with a slow, hypnotic sinusoidal bob and gentle drift.",
+      "loop_safe": true
+    },
+    {
+      "id": "pouring_flowing",
+      "label_zh": "液体倾倒/丝绸流体（Slow Pour & Fluid Flow）",
+      "label_en": "Slow Liquid Pour / Silk Fluid Motion",
+      "prompt_directive": "Silky slow-motion fluid motion — glossy liquid pouring smoothly, swirling crema, undulating satin fabric ribbons, or refracting glass ripples with realistic continuous physics.",
+      "loop_safe": false
+    },
+    {
+      "id": "blooming_growing",
+      "label_zh": "植物绽放/缓缓展开（Slow Bloom & Unfurl）",
+      "label_en": "Graceful Botanical Unfurl / Bloom",
+      "prompt_directive": "Organic petals, botanical fronds, or layered paper-craft motifs slowly unfurl and open in graceful time-lapse motion under soft directional sunlight.",
+      "loop_safe": false
+    },
+    {
+      "id": "working_crafting",
+      "label_zh": "趣味互动/日常小动作（Playful Cozy Action）",
+      "label_en": "Cozy Playful Everyday Action",
+      "prompt_directive": "The original stylized animal or character engages in one simple, wholesome, easily readable activity (sipping from a tiny ceramic cup, watering a sprout, reading a blank miniature book, tending a lantern) with smooth, uncluttered motion.",
+      "loop_safe": false
+    },
+    {
+      "id": "seamless_cycle",
+      "label_zh": "严格闭环循环动作（Seamless Cyclical Loop）",
+      "label_en": "Strictly Cyclical Seamless Loop Motion",
+      "prompt_directive": "Every moving element follows a gentle, continuous, perfectly cyclical trajectory that returns cleanly to its exact opening state with zero visible seam, jump, or one-way drift.",
+      "loop_safe": true
+    }
+  ]
+}

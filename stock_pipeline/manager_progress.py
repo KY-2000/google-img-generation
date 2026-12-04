@@ -1,6 +1,7 @@
 """Independent progress cards and Adobe upload state for one generation lane."""
 import time
 import tkinter as tk
+from math import ceil
 from tkinter import ttk
 
 
@@ -16,6 +17,8 @@ class ProgressPanel:
         self.frame.pack(fill="x")
         self.summary = ttk.Label(self.frame, text="Waiting")
         self.summary.pack(anchor="w")
+        self.countdown_panel = ttk.Frame(self.frame)
+        self.countdowns = {}
         self.metrics = {}
         metrics = ttk.Frame(self.frame)
         metrics.pack(fill="x", pady=(2, 4))
@@ -41,17 +44,61 @@ class ProgressPanel:
         self.reset_asset_cards()
 
     def tick(self):
+        now = time.monotonic()
+        for key, (deadline, _, clock, bar) in list(self.countdowns.items()):
+            remaining = deadline - now
+            if remaining <= 0:
+                self.clear_countdown(key)
+                continue
+            hours, rest = divmod(ceil(remaining), 3600)
+            minutes, seconds = divmod(rest, 60)
+            text = f"{hours:02d}:{minutes:02d}:{seconds:02d} remaining"
+            if clock.cget("text") != text:
+                clock.configure(text=text)
+            bar.configure(value=remaining)
         for aid, (started, label) in self.asset_timers.items():
             status = self.asset_cards[self.asset_slots[aid]][3]
-            text = self.timed_label(label, time.monotonic() - started)
+            text = self.timed_label(label, now - started)
             if status.cget("text") != text:
                 status.configure(text=text)
+
+    def update_countdown(self, event):
+        key, deadline = event["key"], event["deadline"]
+        self.clear_countdown(key)
+        if deadline is None:
+            return
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return
+        if not self.countdowns:
+            self.countdown_panel.pack(fill="x", after=self.summary, pady=(4, 2))
+        row = ttk.Frame(self.countdown_panel)
+        row.pack(fill="x", pady=(0, 3))
+        ttk.Label(row, text=event["label"]).pack(side="left")
+        clock = ttk.Label(row, font=("Consolas", 11, "bold"))
+        clock.pack(side="right")
+        bar = ttk.Progressbar(row, maximum=remaining, value=remaining, length=120)
+        bar.pack(side="right", padx=(8, 12))
+        self.countdowns[key] = (deadline, row, clock, bar)
+        self.tick()
+
+    def clear_countdown(self, key):
+        countdown = self.countdowns.pop(key, None)
+        if countdown is not None:
+            countdown[1].destroy()
+        if not self.countdowns:
+            self.countdown_panel.pack_forget()
+
+    def clear_countdowns(self):
+        for key in list(self.countdowns):
+            self.clear_countdown(key)
 
     def update_overview(self, overview):
         for key, label in self.metrics.items():
             label.configure(text=f"{key.title()}  {overview[key]}")
 
     def finish(self, status, error=""):
+        self.clear_countdowns()
         for aid in list(self.asset_slots):
             self.update_asset_card({"asset_id": aid, "stage": "interrupted"})
         self.summary.configure(text=status.replace("_", " ").title())
@@ -62,6 +109,7 @@ class ProgressPanel:
     def reset_asset_cards(self):
         from tkinter import ttk
 
+        self.clear_countdowns()
         self.upload_panel.pack_forget()
         self.progress_heading.configure(text="Asset progress")
         self.asset_panel.pack(fill="x")

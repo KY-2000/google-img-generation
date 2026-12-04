@@ -56,6 +56,7 @@ class FakeTrendsBackend:
         self.iot_calls: list[list[str]] = []
         self.related_calls: list[str] = []
         self.category_calls: list[int] = []
+        self.gprops_seen: list[str] = []
         self._fail_remaining = dict(fail_times_by_batch or {})
         self._always_rate_limit = always_rate_limit
 
@@ -69,6 +70,7 @@ class FakeTrendsBackend:
         gprop: str,
     ) -> dict[str, list[dict]]:
         self.iot_calls.append(list(keywords))
+        self.gprops_seen.append(gprop)
         key = tuple(keywords)
         if self._always_rate_limit:
             raise FakeRateLimitError()
@@ -100,6 +102,7 @@ class FakeTrendsBackend:
             self.category_calls.append(cat)
         else:
             self.related_calls.append(keyword)
+        self.gprops_seen.append(gprop)
         if self._always_rate_limit:
             raise FakeRateLimitError()
         if keyword == "":
@@ -598,6 +601,10 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             "discover_seeds_deep",
             "evergreen",
             "seasonal",
+            "video_radar",
+            "video_motion_backgrounds",
+            "video_broll_lifestyle",
+            "video_discover_seeds",
         }
         self.assertTrue(expected.issubset(set(gt.KEYWORD_PRESETS.keys())))
         for name, terms in gt.KEYWORD_PRESETS.items():
@@ -667,6 +674,66 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             gt.classify_rss_item({"title": "sunday post thanksgiving flight status", "news_items": []})["commercial_fit"],
             "NOISE",
         )
+        self.assertEqual(
+            gt.classify_rss_item({"title": "northern lights aurora timelapse", "news_items": []})["commercial_fit"],
+            "CANDIDATE",
+        )
+
+    def test_video_mode_auto_discover_and_youtube_gprop(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            out_web = tmp / "video_web.json"
+            backend_web = FakeTrendsBackend()
+            collector_web = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache_web",
+                client=backend_web,
+                rss_fetcher=lambda _geo: SAMPLE_RSS_XML,
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            exit_web = cli.main(["--video", "--rss-geos", "US", "--output", str(out_web), "--quiet"], collector=collector_web)
+            self.assertEqual(exit_web, 0)
+            self.assertEqual(backend_web.category_calls, list(gt.VIDEO_DISCOVERY_CATEGORIES.keys()))
+            self.assertEqual([len(b) for b in backend_web.iot_calls], [5, 5, 5])
+            web_data = json.loads(out_web.read_text(encoding="utf-8"))
+            self.assertEqual(len(web_data["interest_over_time"]["keywords"]), 15)
+            self.assertIn("motion background", web_data["interest_over_time"]["keywords"])
+
+            out_yt = tmp / "video_yt.json"
+            backend_yt = FakeTrendsBackend()
+            collector_yt = gt.GoogleTrendsCollector(
+                cache_dir=tmp / "cache_yt",
+                client=backend_yt,
+                rss_fetcher=lambda _geo: SAMPLE_RSS_XML,
+                delay_min=0.0,
+                delay_max=0.0,
+                sleep_fn=lambda _: None,
+            )
+            exit_yt = cli.main(
+                [
+                    "--video",
+                    "--backend",
+                    "trendspyg",
+                    "--gprop",
+                    "youtube",
+                    "--rss-geos",
+                    "US",
+                    "--output",
+                    str(out_yt),
+                    "--quiet",
+                ],
+                collector=collector_yt,
+            )
+            self.assertEqual(exit_yt, 0)
+            self.assertEqual(backend_yt.category_calls, [])
+            self.assertEqual(backend_yt.related_calls, list(gt.KEYWORD_PRESETS["video_discover_seeds"]))
+            self.assertTrue(backend_yt.gprops_seen)
+            self.assertTrue(all(gp == "youtube" for gp in backend_yt.gprops_seen))
+            yt_data = json.loads(out_yt.read_text(encoding="utf-8"))
+            self.assertEqual(yt_data["settings"]["gprop"], "youtube")
+            self.assertEqual(gt.KNOWN_CATEGORY_NAMES[1117], "Film & TV Production")
+            self.assertEqual(gt.KNOWN_CATEGORY_NAMES[211], "Online Video")
 
 
 if __name__ == "__main__":

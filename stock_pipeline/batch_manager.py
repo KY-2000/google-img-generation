@@ -17,7 +17,36 @@ from uuid import uuid4
 import main as legacy
 
 from .ai_usage import UsageLedger
-from .gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
+from .cli_metadata import (
+    AGY_CLI_MODEL,
+    AGY_CLI_PROVIDER,
+    AUTO_METADATA_CHAIN_PRESET,
+    CODEX_CLI_MODEL,
+    CODEX_CLI_PROVIDER,
+    DEFAULT_AGY_EFFORT,
+    DEFAULT_AGY_MODEL,
+    active_metadata_chain_ids,
+    format_metadata_chain_short,
+    load_metadata_chain_config,
+    parse_metadata_chain_spec,
+)
+from .gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_VERTEX,
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MODELS,
+    GFlowImages,
+    GFlowPacing,
+)
+from . import local_image_test
+from .local_image_test import (
+    LOCAL_GPU_LOCK,
+    LOCAL_IMAGE_MODELS,
+    generate_local_image_bytes,
+)
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
@@ -165,7 +194,7 @@ def upload_process(root, batch, receipt_dir, *, cdp, profile, log, stop_file=Non
 
 def preview_queues(root: Path, commit_time: str, changes=None, *, source_transform=None,
                    upload_platform="adobe") -> tuple[list[dict], list[QueueSource]]:
-    incoming_sources = discover(root, commit_time, read_baseline=upload_platform == "dreamstime")
+    incoming_sources = discover(root, commit_time, read_baseline=True)
     sources = incoming_sources
     if source_transform is not None:
         sources = source_transform(sources)
@@ -199,9 +228,10 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
             status = "Not started"
             selectable = False
             remaining = 0
+            generated = uploaded = None
             if source.example:
                 status = "Example"
-            elif source.baseline:
+            elif source.baseline and (dreamstime_saved is not None or source.error or source.data is None):
                 status = "Previously handled"
             elif source.duplicate:
                 status = "Duplicate"
@@ -228,33 +258,40 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
                         expected = {item["asset_id"]: item for item in items} if numbered else {}
                         for row, item in zip(existing, items):
                             verify_asset_identity(row, expected.get(row["asset_id"], item), source.run_id)
-                    uploaded = sum(row["status"] == "UPLOADED_DRAFT" if dreamstime_saved is None
-                                   else row["asset_id"] in dreamstime_saved for row in existing)
-                    remaining = source.count - sum(has_generated_image(row) for row in existing)
-                    selectable = uploaded < source.count
-                    if not selectable:
-                        status = "Metadata imported" if upload_platform == "dreamstime" else "Uploaded draft"
-                    elif existing and all(row["status"] in DONE for row in existing):
-                        status = "Ready to upload"
-                        if source.dreamstime and any(
-                            row["asset_id"] not in sent_csv_assets and not (
-                                root / "output" / "assets" / row["asset_id"] / METADATA_FILENAME
-                            ).is_file() for row in existing
-                        ):
-                            status = "Metadata pending"
-                    elif any(row["status"] != "QUEUED" for row in existing):
-                        status = "In progress"
-                    elif source.dreamstime:
-                        status = "Generate new"
+                    if existing or not source.baseline:
+                        uploaded = sum(row["status"] == "UPLOADED_DRAFT" if dreamstime_saved is None
+                                       else row["asset_id"] in dreamstime_saved for row in existing)
+                        generated = sum(has_generated_image(row) for row in existing)
+                    if source.baseline:
+                        status = "Previously handled"
+                    else:
+                        remaining = source.count - generated
+                        selectable = uploaded < source.count
+                        if not selectable:
+                            status = "Metadata imported" if upload_platform == "dreamstime" else "Uploaded draft"
+                        elif existing and all(row["status"] in DONE for row in existing):
+                            status = "Ready to upload"
+                            if source.dreamstime and any(
+                                row["asset_id"] not in sent_csv_assets and not (
+                                    root / "output" / "assets" / row["asset_id"] / METADATA_FILENAME
+                                ).is_file() for row in existing
+                            ):
+                                status = "Metadata pending"
+                        elif any(row["status"] != "QUEUED" for row in existing):
+                            status = "In progress"
+                        elif source.dreamstime:
+                            status = "Generate new"
                 except ValueError as exc:
-                    status = "Invalid"
-                    source.error = str(exc)
+                    status = "Previously handled" if source.baseline else "Invalid"
+                    if not source.baseline:
+                        source.error = str(exc)
             rows.append({
                 "source_file": source.source_file, "sha256": source.source_content_sha256,
                 "queue_time": source.order,
                 "git_change": changes.get(source.source_file, ""), "status": status,
                 "themes": list(dict.fromkeys(redact(item["theme"]) for item in items)),
                 "total": source.count, "new_images": remaining, "selectable": selectable,
+                "generated": generated, "uploaded": uploaded,
                 "error": redact(source.error), "backfill": source.backfill,
             })
     return rows, incoming_sources if dreamstime_saved is not None else sources
@@ -268,8 +305,12 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 sources: list[QueueSource] | None = None, max_workers: int = 1,
                 receipt_subdir: str | None = None, upload_slot=None, image_thinking_level: str | None = None,
                 metadata_fallback: Event | None = None, nim_unavailable: dict[str, Event] | None = None,
+                metadata_chain: list[str] | tuple[str, ...] | str | None = None,
+                metadata_unavailable: dict[str, Event] | None = None,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
-                gflow_pacing: GFlowPacing | None = None) -> dict:
+                gflow_pacing: GFlowPacing | None = None,
+                gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+                local_gpu_lock: Lock | None = None) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -380,6 +421,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             raise ValueError("Max new images must be a positive whole number, or blank.")
         if type(max_workers) is not int or not 1 <= max_workers <= 3:
             raise ValueError("Parallel assets must be 1, 2, or 3.")
+        if gflow_fallback not in GFLOW_FALLBACK_MODES:
+            raise ValueError(f"Unsupported gflow fallback mode: {gflow_fallback!r}")
         log(f"Scanning queues at {commit}", "Discovery")
         if sources is None:
             sources = discover(root, commit_time, read_baseline=upload_platform == "dreamstime")
@@ -466,6 +509,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             }
 
             def show_asset_stage(aid, stage, **fields):
+                if stage == "countdown":
+                    emit({"countdown": fields})
+                    return
                 event = {"asset_id": aid, "stage": stage, **fields}
                 if stage == "preparing":
                     event.update(index=asset_positions[aid], total=report["total_assets"],
@@ -484,14 +530,49 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
-            if not metadata_provider:
+            resolved_chain: list[str] | None = None
+            cli_metadata_options: dict[str, str] = {}
+            chain_cfg = load_metadata_chain_config(root)
+            if metadata_chain is not None:
+                resolved_chain = parse_metadata_chain_spec(metadata_chain)
+                if not resolved_chain:
+                    resolved_chain = active_metadata_chain_ids(chain_cfg)
+            elif str(selected_metadata or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET or str(metadata_provider or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET:
+                resolved_chain = active_metadata_chain_ids(chain_cfg)
+
+            if resolved_chain:
+                metadata_provider = AUTO_METADATA_CHAIN_PRESET
+                selected_metadata = format_metadata_chain_short(resolved_chain)
+                cli_metadata_options = {
+                    "codex_model": chain_cfg.get("codex_model", ""),
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_model": chain_cfg.get("agy_model", DEFAULT_AGY_MODEL),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+            elif not metadata_provider:
                 if metadata_model:
-                    metadata_provider = {
-                        NIM_METADATA_PRESET: "nim",
-                        NEMOTRON_VL_MODEL: "nim",
-                    }.get(selected_metadata.removeprefix("models/"), "vertex")
+                    norm_meta = selected_metadata.removeprefix("models/").strip().lower()
+                    if norm_meta in {CODEX_CLI_MODEL, CODEX_CLI_PROVIDER}:
+                        metadata_provider = CODEX_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("codex_model") or CODEX_CLI_MODEL
+                        cli_metadata_options = {"codex_effort": chain_cfg.get("codex_effort", "low")}
+                    elif norm_meta in {AGY_CLI_MODEL, AGY_CLI_PROVIDER}:
+                        metadata_provider = AGY_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("agy_model") or AGY_CLI_MODEL
+                        cli_metadata_options = {"agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT)}
+                    else:
+                        metadata_provider = {
+                            NIM_METADATA_PRESET: "nim",
+                            NEMOTRON_VL_MODEL: "nim",
+                        }.get(selected_metadata.removeprefix("models/"), "vertex")
                 else:
                     metadata_provider = legacy.get_default_metadata_provider(root)
+            elif metadata_provider in {CODEX_CLI_PROVIDER, AGY_CLI_PROVIDER}:
+                cli_metadata_options = {
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+
             if not should_stop() and any(
                 record["completed_assets"] < len(ids) for _, _, ids, record in prepared
             ):
@@ -499,7 +580,11 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     legacy.get_gemini_developer_api_key(root)
                 elif metadata_provider == "nim" and selected_metadata in {NIM_METADATA_PRESET, NEMOTRON_VL_MODEL}:
                     legacy.get_nim_api_key(root)
+                elif resolved_chain == ["nim"]:
+                    legacy.get_nim_api_key(root)
             report.update(metadata_model=selected_metadata, metadata_provider=metadata_provider)
+            if resolved_chain:
+                report["metadata_chain"] = list(resolved_chain)
             log(f"Image model: {selected_model}", "Generation", overview=overview())
             gflow_model = selected_model.rsplit("/", 1)[-1]
             if image_thinking_level is not None:
@@ -509,7 +594,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             log(f"Max new images: {max_images if max_images is not None else 'unlimited'}; "
                 + (f"Temperature: {temperature:g}; Top-p: {top_p:g}" if sampling else "sampling controls not sent"),
                 "Generation")
-            log(f"Metadata model: {selected_metadata} ({metadata_provider})", "Metadata")
+            if resolved_chain:
+                log(f"Metadata chain: {selected_metadata}", "Metadata")
+            else:
+                log(f"Metadata model: {selected_metadata} ({metadata_provider})", "Metadata")
             pipeline_options = dict(
                 project_root=root, config=config,
                 image_model=selected_model,
@@ -521,16 +609,79 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             )
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
+            if resolved_chain:
+                pipeline_options["metadata_chain"] = resolved_chain
+                pipeline_options["metadata_unavailable"] = (
+                    metadata_unavailable
+                    if metadata_unavailable is not None
+                    else {
+                        key: Event()
+                        for key in ("codex_cli", "agy_cli", "vertex:gemini-4-hydrogen", "vertex:gemini-3.8-flash")
+                    }
+                )
+            if cli_metadata_options:
+                pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
-                pipeline_options["gflow"] = GFlowImages(gflow_model, redact=redact, pacing=pacing,
-                                                        should_stop=stop_generation,
-                                                        on_defer=release_image_reservation)
-                log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
+                pipeline_options["gflow"] = GFlowImages(
+                    gflow_model, redact=redact, pacing=pacing,
+                    should_stop=stop_generation,
+                    on_defer=release_image_reservation,
+                    fallback_mode=gflow_fallback,
+                )
+                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                    fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
+                    fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
+                    fallback_resolution = GFLOW_LOCAL_FALLBACK_RESOLUTION
+                    fallback_model_id = LOCAL_IMAGE_MODELS[fallback_quant]
+                    gpu_lock = local_gpu_lock if local_gpu_lock is not None else LOCAL_GPU_LOCK
+
+                    def _local_fallback_generate(
+                        *, asset_id, asset_dir, prompt, aspect_ratio, resolution, on_stage=None, on_line=None
+                    ):
+                        return generate_local_image_bytes(
+                            project_root=root,
+                            work_dir=asset_dir,
+                            prompt=prompt,
+                            aspect_ratio=aspect_ratio,
+                            resolution=resolution,
+                            text_encoder=fallback_encoder,
+                            image_quant=fallback_quant,
+                            should_stop=stop_generation,
+                            on_stage=on_stage,
+                            on_line=on_line,
+                            gpu_lock=gpu_lock,
+                        )
+
+                    pipeline_options["local_fallback_generate"] = _local_fallback_generate
+                    pipeline_options["local_fallback_model"] = fallback_model_id
+                    pipeline_options["local_fallback_encoder"] = fallback_encoder
+                    pipeline_options["local_fallback_resolution"] = fallback_resolution
+                    report["gflow_fallback"] = gflow_fallback
+                    log(
+                        f"Cloud image source: gflow with 2K upscale; fallback: Local MiniMax H3 "
+                        f"{fallback_quant} (Encoder {fallback_encoder}, {fallback_resolution})",
+                        "Generation",
+                    )
+                    try:
+                        local_image_test.local_command(root, fallback_encoder, fallback_quant)
+                    except ValueError as exc:
+                        log(
+                            f"Warning: local fallback ({fallback_quant} / Encoder {fallback_encoder}) "
+                            f"preflight note: {redact(exc)}",
+                            "Generation",
+                        )
+                else:
+                    log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
                 log(f"gflow pacing: {pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; "
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")
+                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                    log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
+                else:
+                    log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
+                        f"{pacing.activity_max_minutes} minutes before one retry", "Generation")
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":
@@ -554,7 +705,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                             **pipeline_options, registry=asset_registry,
                             progress=lambda message: events.put(("progress", message)),
                             usage_recorder=lambda **usage: events.put(("usage", usage)),
-                            asset_stage=lambda asset_id, stage: events.put(("stage", (asset_id, stage))),
+                            asset_stage=lambda asset_id, stage, **fields: events.put(("stage", (asset_id, stage, fields))),
                         )
                         succeeded = process_one_asset(asset_registry, asset, lambda row: worker.process_asset(
                             row, reserve_image=reserve_image,
@@ -573,7 +724,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         if kind == "usage":
                             ledger.record(**payload)
                         elif kind == "stage":
-                            show_asset_stage(*payload)
+                            aid, stage, fields = payload
+                            show_asset_stage(aid, stage, **fields)
                         elif kind == "finish":
                             finish_asset(*payload)
                         else:
@@ -682,10 +834,14 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 return report
             if upload_platform == "dreamstime" and ready:
                 def dreamstime_progress(stage, detail=""):
-                    emit({"overview": overview(), "upload_progress": {
+                    fields = {"overview": overview(), "upload_progress": {
                         "platform": "dreamstime", "stage": stage, "detail": redact(detail),
                         "done": len(ready.keys() & dreamstime_saved), "total": len(ready),
-                    }})
+                    }}
+                    if stage in {"dreamstime_verification", "dreamstime_verification_complete"}:
+                        log(detail, "Dreamstime", **fields)
+                    else:
+                        emit(fields)
 
                 def dreamstime_log(message, **fields):
                     log(message, "Dreamstime", **fields)

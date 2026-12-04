@@ -662,7 +662,7 @@ class DesktopStatsTabUITests(unittest.TestCase):
             window.update_idletasks()
 
             tab_titles = [app.main_tabs.tab(tab_id, "text") for tab_id in app.main_tabs.tabs()]
-            self.assertEqual(tab_titles, ["Batch Manager", "Stats & Recovery"])
+            self.assertEqual(tab_titles, ["主题调研与提示词", "批量生图与上传", "批量视频生成与上传 (gflow)", "统计与失败重跑"])
 
             # All Time metrics & recovery counts
             tab = app.stats_tab
@@ -709,9 +709,13 @@ class DesktopStatsTabUITests(unittest.TestCase):
 
             self.assertIn("--recovery-mode", launched_args)
             self.assertEqual(launched_args[launched_args.index("--recovery-mode") + 1], "images")
+            self.assertIn("--metadata-chain", launched_args)
+            self.assertIn("--gflow-activity-pause", launched_args)
+            self.assertIn("--gflow-fallback", launched_args)
             self.assertNotIn("--offline-test", launched_args)
             self.assertTrue(app.active)
             self.assertTrue(app.recovery_run)
+            self.assertFalse(app.can_append_task())
             for btn in tab.recovery_buttons.values():
                 self.assertTrue(btn.instate(["disabled"]))
 

@@ -151,12 +151,30 @@ class CommercialBackgroundTests(unittest.TestCase):
     def test_background_contract_and_invalid_settings(self):
         queue = self.background_queue()
         self.assertEqual(validate_topic_queue(queue), queue)
-        for field, value in (("asset_type", "unknown"), ("aspect_ratio", "1:1"),
+        for valid_ratio in ("16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "4:5", "5:4"):
+            q = self.background_queue(valid_ratio)
+            self.assertEqual(validate_topic_queue(q)["assets"][0]["aspect_ratio"], valid_ratio)
+        for field, value in (("asset_type", "unknown"), ("aspect_ratio", "7:3"),
                              ("resolution", "2K"), ("remove_background", True), ("prompt", " ")):
             invalid = self.background_queue()
             invalid["assets"][0][field] = value
             with self.subTest(field=field), self.assertRaises(ContractError):
                 validate_topic_queue(invalid)
+
+    def test_icon_set_supports_optional_non_square_aspect_ratio(self):
+        queue = sample_queue()
+        queue["assets"][0]["aspect_ratio"] = "16:9"
+        validated = validate_topic_queue(queue)
+        self.assertEqual(validated["assets"][0]["aspect_ratio"], "16:9")
+        root = Path(__file__).resolve().parents[1]
+        template = (root / "config/prompts/image_prompt_v1.txt").read_text(encoding="utf-8")
+        rendered = render_image_prompt(template, validated["assets"][0])
+        self.assertIn("16:9", rendered)
+        self.assertIn("1x4", rendered)
+        bad = sample_queue()
+        bad["assets"][0]["aspect_ratio"] = "7:3"
+        with self.assertRaises(ContractError):
+            validate_topic_queue(bad)
 
     def test_direct_prompt_does_not_use_icon_template(self):
         asset = self.background_queue()["assets"][0]
@@ -738,8 +756,9 @@ class PipelineIsolationTests(unittest.TestCase):
             self.assertTrue(any("prompt 1/1 completed" in message for message in progress_messages))
             self.assertTrue(any("image 1/1 started" in message for message in progress_messages))
             self.assertTrue(any("image 1/1 completed" in message for message in progress_messages))
-            self.assertTrue(any("metadata prompt 1/1 started" in message for message in progress_messages))
-            self.assertTrue(any("metadata prompt 1/1 completed" in message for message in progress_messages))
+            metadata_phase = f"metadata prompt 1/1 · {pipeline.metadata_model}"
+            self.assertTrue(any(f"{metadata_phase} started" in message for message in progress_messages))
+            self.assertTrue(any(f"{metadata_phase} completed" in message for message in progress_messages))
             self.assertTrue(any("ready to stage" in message for message in progress_messages))
             self.assertEqual(registry.get_asset("AST000001")["status"], "READY_TO_STAGE")
             expected_raw = " \n" + json.dumps(sample_model_metadata()) + "\n\n"

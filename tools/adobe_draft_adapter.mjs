@@ -186,7 +186,7 @@ export function createAdobeDraftAdapter({
         recordAttempts();
       }, files, options.timeout);
       await waitForNoUploadRemaining(page, imageUploadTimeout(files), before, files.length);
-      logger.write(`Adobe received image batch (${files.length} files): ${files.map(file => path.basename(file)).join(", ")}`);
+      logger.write(`Adobe upload queue settled after sending ${files.length} files: ${files.map(file => path.basename(file)).join(", ")}`);
     },
     async importCsv(rows) {
       const quote = cell => '"' + String(cell).replace(/"/g, '""') + '"';

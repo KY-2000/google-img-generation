@@ -27,18 +27,18 @@
 
 ## 环境要求
 
-- Python 3.10+
+- Python 3.11+
 - `ffmpeg`
-- `google-genai`
-- `numpy`
-- `Pillow`
 - Google Cloud CLI（`gcloud`）
 
 安装 Python 依赖：
 
 ```bash
-pip install google-genai numpy pillow
+python -m pip install -r requirements.txt
 ```
+
+依赖清单包含 `gflow-cli` 和两种 Trends 后端（`trendspy`、`trendspyg`）。
+Git、Node.js、浏览器和本地生图的配置见 [Batch Manager 安装清单](docs/ADOBE_STOCK_BATCH_MANAGER.md#first-run)。
 
 如果你在 macOS 上使用 Homebrew，可以安装 `ffmpeg`：
 

@@ -26,6 +26,7 @@ from stock_pipeline.google_trends import (
     MAX_BATCH_SIZE,
     VALID_BACKENDS,
     VALID_TRENDSPYG_ENGINES,
+    VIDEO_DISCOVERY_CATEGORIES,
     GoogleTrendsCollector,
     normalize_keywords,
     now_kl_stamp,
@@ -74,6 +75,7 @@ def resolve_keywords(
 def parse_args(argv=None):
     preset_choices = [*sorted(KEYWORD_PRESETS.keys()), "none"]
     default_cat_desc = ", ".join(f"{cid}={name}" for cid, name in DEFAULT_DISCOVERY_CATEGORIES.items())
+    video_cat_desc = ", ".join(f"{cid}={name}" for cid, name in VIDEO_DISCOVERY_CATEGORIES.items())
     parser = argparse.ArgumentParser(
         description=(
             "Fetch free local Google Trends signals via official RSS "
@@ -90,6 +92,15 @@ def parse_args(argv=None):
             "(with sports/news noise filtering), scans rising queries in stock-relevant "
             "Google Trends categories, and compares the built-in stock_radar preset. "
             "Automatically enabled when no --keywords/--keywords-file/--preset/--rss-only is given."
+        ),
+    )
+    parser.add_argument(
+        "--video",
+        action="store_true",
+        help=(
+            "Switch auto-discovery defaults to stock-video research: uses 'video_radar' "
+            "(or 'video_discover_seeds' with --backend trendspyg) and video categories "
+            f"({video_cat_desc}). Combine with --gprop youtube to scan YouTube search demand."
         ),
     )
     parser.add_argument(
@@ -382,10 +393,12 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
         return 0
     effective_backend = "rss_only" if args.rss_only else args.backend
     cache_dir = args.cache_dir if args.cache_dir.is_absolute() else PROJECT_ROOT / args.cache_dir
+    is_video_run = bool(args.video or (args.preset and args.preset.startswith("video_")))
+    file_prefix = "google_trends_video" if is_video_run else "google_trends"
     output_path = (
         (args.output if args.output.is_absolute() else PROJECT_ROOT / args.output)
         if args.output is not None
-        else PROJECT_ROOT / "work_io" / "topic_finder" / f"google_trends_{now_kl_stamp()}.json"
+        else PROJECT_ROOT / "work_io" / "topic_finder" / f"{file_prefix}_{now_kl_stamp()}.json"
     )
 
     preset_geos = list(GEO_PRESETS[args.geo_preset]) if args.geo_preset else list(DEFAULT_RSS_GEOS)
@@ -412,16 +425,20 @@ def main(argv=None, *, collector: GoogleTrendsCollector | None = None) -> int:
 
     effective_preset = args.preset
     if auto_discover and effective_preset is None and not args.keywords and not args.keywords_file:
-        effective_preset = "discover_seeds" if trendspyg_seed_discover else "stock_radar"
+        if args.video:
+            effective_preset = "video_discover_seeds" if trendspyg_seed_discover else "video_radar"
+        else:
+            effective_preset = "discover_seeds" if trendspyg_seed_discover else "stock_radar"
 
     effective_include_related = args.include_related or trendspyg_seed_discover
 
+    default_discovery_cats = VIDEO_DISCOVERY_CATEGORIES if args.video else DEFAULT_DISCOVERY_CATEGORIES
     if args.rss_only or args.skip_categories:
         discovery_categories: list[int] = []
     elif args.discover_cats is not None:
         discovery_categories = list(args.discover_cats)
     elif auto_discover and not trendspyg_seed_discover:
-        discovery_categories = list(DEFAULT_DISCOVERY_CATEGORIES.keys())
+        discovery_categories = list(default_discovery_cats.keys())
     else:
         discovery_categories = []
 

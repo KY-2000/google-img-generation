@@ -44,12 +44,15 @@ MIN_SR_PRICE_USD = 300
 MAX_SR_PRICE_USD = 25_000
 
 
-def export_jpeg(source: Path, jpeg: Path) -> None:
+def export_jpeg(source: Path, jpeg: Path, *, compatibility: bool = False) -> None:
     with Image.open(source) as image:
         if image.width * image.height < 3_000_000:
             raise ValueError(f"{jpeg.name} is below Dreamstime's 3 MP minimum")
         profile = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))
-        image.convert("RGB").save(jpeg, quality=97, subsampling=0, icc_profile=profile.tobytes())
+        image.convert("RGB").save(
+            jpeg, quality=95 if compatibility else 97, subsampling=2 if compatibility else 0,
+            icc_profile=profile.tobytes(),
+        )
 
 
 def store_metadata(path: Path, metadata: dict) -> None:

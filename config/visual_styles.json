@@ -1,0 +1,258 @@
+{
+  "version": "1.0",
+  "description": "Shared commercial visual style catalog usable across BOTH Adobe Stock image generation and Google Flow video planning. Edit or add entries directly to customize Tab 1 dropdowns and CLI choices.",
+  "special_modes": [
+    {
+      "id": "auto",
+      "label_zh": "自动匹配（按主题与类型自由发挥）",
+      "label_en": "Auto-match visual style"
+    },
+    {
+      "id": "mix_variety",
+      "label_zh": "批量自动混搭多种视觉风格（每条不同）",
+      "label_en": "Varied visual styles across batch"
+    }
+  ],
+  "visual_styles": [
+    {
+      "id": "claymation_3d",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "软陶定格黏土 3D（Claymation）",
+      "label_en": "Tactile Stop-Motion Claymation 3D",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Hand-sculpted matte polymer clay and stop-motion claymation 3D illustration with soft rounded forms, subtle authentic fingerprint and sculpting tool texture, miniature studio tabletop lighting, and creamy shallow depth of field.",
+      "video_prompt_directive": "Hand-sculpted matte claymation 3D aesthetic with soft tactile clay micro-texture, warm miniature studio key light, smooth fluid motion (avoiding choppy jitter unless subtle stop-motion charm), and crisp studio bokeh.",
+      "lighting_and_palette_hint": "Soft diffused miniature studio lighting with warm cream, terracotta, sage, butter yellow, and muted coral accents.",
+      "negative_hint": "glossy plastic CGI, uncanny valley, harsh metallic glare, copyrighted clay characters"
+    },
+    {
+      "id": "wool_felt_plush",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "羊毛毡/毛绒手作微距（Wool Felt）",
+      "label_en": "Needle-Felted Wool & Soft Plush Craft",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Artisanal needle-felted wool and soft handmade plush craft aesthetic with delicate fuzzy wool fibers catching warm rim sunlight, tactile stitched details, cozy macro photography depth of field, and gentle pastel warmth.",
+      "video_prompt_directive": "Cozy needle-felted wool and plush miniature craft world with soft backlit fuzzy wool fibers, steady warm studio daylight, smooth consistent fiber surface without shimmering noise, and charming handcrafted warmth.",
+      "lighting_and_palette_hint": "Warm backlit daylight highlighting soft fibers; oatmeal, blush rose, sage, honey ochre, and soft sky blue.",
+      "negative_hint": "wet fur, creepy dolls, harsh flash shadows, noisy shimmering artifacts"
+    },
+    {
+      "id": "vinyl_blindbox_3d",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "潮玩盲盒哑光 3D（Matte Vinyl Toy）",
+      "label_en": "Matte Vinyl Collectible Blind-Box 3D",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Modern designer matte-vinyl collectible figurine 3D render with ultra-clean simplified chibi silhouettes, soft satin-matte PVC shader, subtle subsurface scattering, studio cyclorama backdrop, and crisp three-point softbox lighting.",
+      "video_prompt_directive": "Designer matte-vinyl collectible 3D style with smooth satin surfaces, clean simplified geometric charm, crisp three-point studio softbox lighting, subtle pastel gradient cyclorama, and zero surface flicker.",
+      "lighting_and_palette_hint": "Clean softbox studio lighting; milky white, pastel mint, peach coral, lavender mist, and soft buttercream.",
+      "negative_hint": "copyrighted toy brands, logos, stamps, dirty smudges, cluttered messy background"
+    },
+    {
+      "id": "papercut_diorama",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "立体剪纸微缩盒景（Paper-Cut Diorama）",
+      "label_en": "Layered Paper-Cut Shadowbox Diorama",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Multi-layered artisanal cut-paper shadowbox diorama crafted from fibrous heavyweight handmade cotton cardstock, crisp beveled paper edges, soft architectural drop shadows between depth planes, and warm angled studio illumination.",
+      "video_prompt_directive": "Layered cut-paper diorama crafted from textured matte cotton cardstock with genuine depth planes, gentle warm side lighting casting soft layered paper shadows, and serene parallax movement.",
+      "lighting_and_palette_hint": "Warm angled side light revealing paper thickness; ivory, eucalyptus sage, terracotta, dusty blue, and warm kraft.",
+      "negative_hint": "flat clip-art look, harsh neon glow, glossy plastic, digital wireframe"
+    },
+    {
+      "id": "knitted_crochet_3d",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "针织毛线钩织微距（Knitted Crochet）",
+      "label_en": "Cozy Knitted Yarn & Amigurumi Crochet",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Tactile chunky knitted yarn and handcrafted amigurumi crochet 3D miniature style showing neat woven wool stitches, soft cozy micro-fuzz, warm diffused window light, and serene shallow depth of field.",
+      "video_prompt_directive": "Cozy handcrafted knitted yarn and crochet miniature style with consistent clean stitch geometry, warm soft daylight, calm gentle movement, and rich tactile warmth without high-frequency moire.",
+      "lighting_and_palette_hint": "Soft cozy window light; cream wool, dusty rose, warm cinnamon, sage green, and pale denim.",
+      "negative_hint": "moire shimmer, tangled messy threads, harsh flash lighting"
+    },
+    {
+      "id": "miniature_tiltshift_3d",
+      "category": "tactile_3d",
+      "category_zh": "3D手作/潮流",
+      "label_zh": "微缩移轴建筑/盒景（Tilt-Shift Diorama）",
+      "label_en": "Miniature Tilt-Shift Isometric Diorama",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Charming miniature architectural diorama photographed with a tilt-shift macro lens, crisp handcrafted wood, stone, and matte plaster tiny details, golden-hour miniature sunlight, and dreamy soft foreground/background blur.",
+      "video_prompt_directive": "Enchanting miniature tilt-shift world with detailed tiny matte architectural structures, warm golden-hour sunlight, tiny gentle environmental motion, and smooth shallow-focus macro lens optics.",
+      "lighting_and_palette_hint": "Golden-hour directional sunlight; warm limestone, muted terracotta roofs, soft sage foliage, and pale sky.",
+      "negative_hint": "recognizable trademarked buildings, readable street signs, distorted tiny human faces"
+    },
+    {
+      "id": "editorial_gouache",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "杂志哑光水粉插画（Editorial Gouache）",
+      "label_en": "Matte Editorial Gouache Illustration",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Refined matte editorial gouache illustration painted on cold-press cotton paper with visible creamy dry-brush strokes, understated flat-yet-layered shapes, warm hand-mixed pigments, and calm magazine-cover art direction.",
+      "video_prompt_directive": "Living matte editorial gouache painting on subtly textured cotton paper, preserving rich painterly brushwork and understated hand-mixed tones with gentle animated motion and zero frame-to-frame boiling flicker.",
+      "lighting_and_palette_hint": "Soft painterly studio warmth; warm ivory paper ground, muted ochre, slate blue, sage, and burnt sienna.",
+      "negative_hint": "3D render, glossy airbrush, harsh digital gradients, anime outlines"
+    },
+    {
+      "id": "botanical_watercolor",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "植物透明水彩手绘（Botanical Watercolor）",
+      "label_en": "Delicate Botanical Watercolor Wash",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Delicate translucent botanical watercolor illustration on natural grain hot-press watercolor paper, airy wet-on-wet pigment blooms, fine tapered brush veins, generous clean cream-white paper breathing space, and timeless elegance.",
+      "video_prompt_directive": "Graceful animated botanical watercolor illustration on warm textured watercolor paper with luminous translucent pigment washes gently swaying or blooming while the paper grain stays calm and stable.",
+      "lighting_and_palette_hint": "Airy luminous daylight; soft ivory paper, sage leaf, dusty blush, misty lavender, and pale gold.",
+      "negative_hint": "muddy dark tones, heavy black ink borders, plastic 3D shading"
+    },
+    {
+      "id": "risograph_print",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "孔版印刷/复古网点（Risograph Print）",
+      "label_en": "Tactile Risograph Two-Tone Print",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Authentic indie risograph print illustration on uncoated warm cream paper featuring subtle halftone soy-ink grain, charming slight overprint color registration, limited 3-4 spot ink palette, and bold modern graphic composition.",
+      "video_prompt_directive": "Stylized animated risograph print aesthetic on warm cream uncoated paper with tasteful matte grain, clean limited spot-ink palette, bold graphic silhouettes, and steady print texture without noisy static flicker.",
+      "lighting_and_palette_hint": "Flat print illumination; warm cream paper, riso teal, fluorescent coral-red, sunflower yellow, and deep navy.",
+      "negative_hint": "photorealism, glossy 3D, heavy digital lens flare, unreadable poster typography"
+    },
+    {
+      "id": "flat_vector_modern",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "现代极简扁平矢量（Modern Flat Vector）",
+      "label_en": "Clean Contemporary Flat Vector",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Crisp contemporary commercial flat vector illustration with balanced geometric proportions, harmonious mid-century modern shapes, ultra-clean edges, subtle matte grain overlay, and high commercial design usability.",
+      "video_prompt_directive": "Sleek contemporary 2D flat vector motion graphics aesthetic with clean geometric shapes, buttery-smooth motion easing, cohesive modern brand palette, and spotless uncluttered negative space.",
+      "lighting_and_palette_hint": "Clean flat graphic clarity; soft alabaster, cobalt blue, terracotta, muted mustard, and forest green.",
+      "negative_hint": "photorealism, messy sketch lines, chaotic gradients, fake UI text"
+    },
+    {
+      "id": "storybook_cel_2d",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "暖系绘本/治愈动画 2D（Storybook 2D）",
+      "label_en": "Warm Painterly Storybook 2D",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Heartwarming painterly storybook 2D illustration with soft colored-pencil linework, luminous sunlit pastoral clouds and foliage, expressive charming original silhouettes, and cozy atmospheric golden-hour glow.",
+      "video_prompt_directive": "Heartwarming hand-painted 2D animated film aesthetic with soft painterly backgrounds, clean fluid character/environment cel animation, sunlit pastoral atmosphere, and gentle breeze.",
+      "lighting_and_palette_hint": "Luminous afternoon sunbeams; sky cerulean, meadow sage, warm honey light, cream, and berry red accents.",
+      "negative_hint": "copyrighted anime characters, stiff flash animation, harsh neon cyberpunk"
+    },
+    {
+      "id": "linocut_woodblock",
+      "category": "illustration_2d",
+      "category_zh": "手绘插画/版画",
+      "label_zh": "亚麻油毡/木刻版画（Linocut Print）",
+      "label_en": "Artisanal Linocut & Woodblock Print",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Hand-carved artisanal linocut and woodblock print illustration on textured off-white deckle paper with crisp carved gouge marks, rich matte ink coverage, bold organic silhouettes, and timeless folk-craft elegance.",
+      "video_prompt_directive": "Stylized artisanal woodblock and linocut print animation with clean hand-carved graphic contrast, calm organic movement, and steady textured paper background.",
+      "lighting_and_palette_hint": "Even print-studio light; raw linen ivory, deep Prussian blue, warm ochre, forest pine, and rust.",
+      "negative_hint": "glossy 3D render, photorealistic skin, busy cluttered crosshatching"
+    },
+    {
+      "id": "frosted_glass_morphism",
+      "category": "luxury_abstract",
+      "category_zh": "奢华材质/抽象3D",
+      "label_zh": "磨砂长虹玻璃折射（Frosted Glass 3D）",
+      "label_en": "Frosted Fluted Glass & Soft Caustics",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Luxury minimalist architectural 3D render of translucent frosted and fluted glass ribbons refracting soft pastel daylight caustics, smooth optical dispersion, subtle matte frosting, and expansive serene copy space.",
+      "video_prompt_directive": "High-end minimalist 3D studio motion of translucent frosted fluted glass waves refracting luminous pastel caustics with ultra-smooth slow optical refraction and clean luxury brand serenity.",
+      "lighting_and_palette_hint": "Clean architectural studio daylight; opalescent white, glacier mist, champagne gold, and pale lilac.",
+      "negative_hint": "harsh rainbow glare, noisy firefly artifacts, dark muddy reflections"
+    },
+    {
+      "id": "ceramic_travertine_minimal",
+      "category": "luxury_abstract",
+      "category_zh": "奢华材质/抽象3D",
+      "label_zh": "哑光陶瓷/洞石极简（Ceramic & Travertine）",
+      "label_en": "Matte Ceramic & Travertine Architectural Minimal",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Quiet-luxury architectural still life crafted from honed porous travertine stone, unglazed matte stoneware ceramic, and raw beige linen, bathed in soft diagonal morning window light and clean architectural shadows.",
+      "video_prompt_directive": "Quiet-luxury architectural studio footage featuring honed travertine stone, matte stoneware forms, and soft drifting sunlight shadows across serene minimalist planes.",
+      "lighting_and_palette_hint": "Soft diagonal morning sunlight; warm limestone, sand beige, alabaster, soft taupe, and pale clay.",
+      "negative_hint": "brand labels, glossy plastic bottles, harsh fluorescent glare"
+    },
+    {
+      "id": "liquid_silk_iridescent",
+      "category": "luxury_abstract",
+      "category_zh": "奢华材质/抽象3D",
+      "label_zh": "珍珠丝绸/柔光流体（Iridescent Silk）",
+      "label_en": "Iridescent Pearl & Liquid Silk Flow",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Ethereal luxury abstract visual of flowing liquid satin and soft iridescent pearl silk folds, velvety micro-specular sheen, smooth tonal transitions, and ample calm low-detail area for upscale brand typography.",
+      "video_prompt_directive": "Hypnotic slow-motion flow of weightless translucent silk ribbons and soft pearlescent liquid folds undulating smoothly in luminous studio light with zero flickering.",
+      "lighting_and_palette_hint": "Soft wrap-around beauty lighting; pearl ivory, champagne blush, mist blue, and delicate silver.",
+      "negative_hint": "chaotic neon strobe, cheap metallic chrome, sharp jagged edges"
+    },
+    {
+      "id": "botanical_shadow_plaster",
+      "category": "luxury_abstract",
+      "category_zh": "奢华材质/抽象3D",
+      "label_zh": "奶油微水泥光影墙（Sunlit Plaster Shadows）",
+      "label_en": "Warm Limewash Plaster & Botanical Shadows",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Minimalist Mediterranean warm limewash plaster wall bathed in golden afternoon sun with crisp-yet-soft dappled olive or palm leaf shadows falling across one corner, preserving expansive clean textured plaster copy space.",
+      "video_prompt_directive": "Serene Mediterranean limewash plaster surface illuminated by warm golden sunlight while organic olive-branch shadows sway gently in a slow breeze, maintaining generous calm copy space.",
+      "lighting_and_palette_hint": "Warm late-afternoon sun; cream plaster, warm sand, soft charcoal-olive shadows, and muted linen.",
+      "negative_hint": "busy wallpaper patterns, wall frames with text, harsh overexposed hotspots"
+    },
+    {
+      "id": "cinematic_natural_film",
+      "category": "photo_cinema",
+      "category_zh": "商业摄影/电影实拍",
+      "label_zh": "自然光电影胶片实拍（35mm Natural Film）",
+      "label_en": "Cinematic Natural-Light 35mm Film",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Authentic editorial 35mm film photography with natural window light, rich organic highlight roll-off, refined fine film grain, shallow cinema prime lens bokeh, authentic physical surfaces, and understated commercial color grading.",
+      "video_prompt_directive": "Authentic cinema-grade natural-light footage shot on a 50mm prime lens with organic highlight roll-off, delicate filmic color grading, realistic physics, natural shallow depth of field, and zero artificial HDR look.",
+      "lighting_and_palette_hint": "Natural golden-hour or diffused window light; warm filmic neutrals, deep natural greens, amber, and soft shadow blues.",
+      "negative_hint": "oversaturated HDR, CGI plastic skin, recognizable real faces, brand packaging"
+    },
+    {
+      "id": "macro_tabletop_studio",
+      "category": "photo_cinema",
+      "category_zh": "商业摄影/电影实拍",
+      "label_zh": "商业棚拍微距静物（Studio Tabletop Macro）",
+      "label_en": "High-End Commercial Studio Tabletop Macro",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Ultra-crisp high-end commercial studio tabletop macro photography with precision sculpted rim lighting, authentic tactile surfaces (ceramic, glass, botanical, culinary), spotless styling, and buttery macro depth of field.",
+      "video_prompt_directive": "High-end commercial tabletop macro cinema footage with controlled studio key and rim lighting, razor-sharp focus on unbranded tactile textures, creamy bokeh, and ultra-smooth slow-motion physics.",
+      "lighting_and_palette_hint": "Precision studio key + soft rim light; clean commercial neutrals tailored to the hero object.",
+      "negative_hint": "brand logos, dust spots, cluttered messy props, human hands or fingers"
+    },
+    {
+      "id": "scandi_airy_lifestyle",
+      "category": "photo_cinema",
+      "category_zh": "商业摄影/电影实拍",
+      "label_zh": "北欧极简自然光生活（Airy Scandinavian）",
+      "label_en": "Airy Scandinavian Daylight Lifestyle",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Bright, airy Scandinavian daylight editorial aesthetic featuring pale oak wood, unbleached linen, handmade ceramics, soft morning shadows, clean architectural balance, and calm inviting negative space.",
+      "video_prompt_directive": "Bright, calm Scandinavian daylight lifestyle footage with soft morning light drifting across pale oak, raw linen, and unbranded ceramic objects in serene minimal harmony.",
+      "lighting_and_palette_hint": "Soft overcast Nordic morning daylight; crisp white, pale oak, oat linen, muted sage, and warm stone.",
+      "negative_hint": "dark moody clutter, harsh neon accents, recognizable people"
+    },
+    {
+      "id": "clean_enterprise_tech",
+      "category": "commercial_tech",
+      "category_zh": "高级商业科技",
+      "label_zh": "高级深蓝光学科技（Optical Enterprise Tech）",
+      "label_en": "Refined Optical Fiber Enterprise Tech",
+      "supports": ["image", "video"],
+      "image_prompt_directive": "Refined executive B2B technology visual featuring smooth luminous optical fiber light currents, frosted sapphire glass geometry, subtle depth bokeh, and generous clean deep-navy negative space for corporate hero headlines.",
+      "video_prompt_directive": "Sleek, calm enterprise technology motion graphic of luminous optical light streams gliding smoothly through deep-navy crystalline glass planes with zero strobing flicker and zero fake HUD text or numbers.",
+      "lighting_and_palette_hint": "Controlled luminous optical glow; deep midnight navy, electric cyan-teal, soft glacier white, and muted slate.",
+      "negative_hint": "gibberish HUD text, fake code numbers, sci-fi clichés, strobing neon flicker, cheesy glowing brains"
+    }
+  ]
+}

@@ -4,13 +4,16 @@ import io
 import json
 import os
 import shutil
+import sys
 import tempfile
 import unittest
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from pathlib import Path
 from threading import Barrier, Event
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from PIL import Image
 
@@ -255,6 +258,12 @@ class ManagerTests(unittest.TestCase):
             ("vertex", "gemini-4-hydrogen"),
             ("vertex", "gemini-3.8-flash"), ("vertex", "gemini-3.8-flash"),
         ])
+        self.assertEqual(
+            [event["phase"] for event in self.events if (event.get("phase") or "").startswith("metadata prompt 1/1")],
+            ["metadata prompt 1/1 · gemini-4-hydrogen",
+             "metadata prompt 1/1 · gemini-3.8-flash", "metadata prompt 1/1 · gemini-3.8-flash completed",
+             "metadata prompt 1/1 · gemini-3.8-flash", "metadata prompt 1/1 · gemini-3.8-flash completed"],
+        )
         self.assertEqual(len(self.calls), 2)
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual({row["metadata_model"] for row in registry.list_assets()}, {"gemini-3.8-flash"})
@@ -352,6 +361,18 @@ class ManagerTests(unittest.TestCase):
             ("vertex", "gemini-3.8-flash"),
         ])
 
+    def test_gflow_finds_the_venv_install_without_an_activated_shell(self):
+        import os
+        from stock_pipeline.gflow_image import GFlowImages
+
+        executable = self.root / ("gflow.exe" if os.name == "nt" else "gflow")
+        executable.touch()
+        with (
+            patch("stock_pipeline.gflow_image.shutil.which", return_value=None),
+            patch("stock_pipeline.gflow_image.sysconfig.get_path", return_value=str(self.root)),
+        ):
+            self.assertEqual(GFlowImages("gemini-3-pro-image")._executable, str(executable))
+
     def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)
         background = queue["assets"][0]
@@ -425,6 +446,8 @@ class ManagerTests(unittest.TestCase):
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
         self.assertIn("gflow recovered", activity)
+        timers = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertIn({"key": "gflow:cooldown", "label": "gflow cooldown · Vertex AI in use", "deadline": 300}, timers)
 
     def test_gflow_pacing_counts_only_finished_upscales_and_can_stop_during_pause(self):
         from stock_pipeline.gflow_image import GFlowDeferred, GFlowImages, GFlowPacing
@@ -433,6 +456,7 @@ class ManagerTests(unittest.TestCase):
         now = 0
         stop = False
         events = []
+        timers = []
         sizes = iter(((2048, 2048), (1024, 1024), (2048, 2048), (2048, 2048)))
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
         flow = GFlowImages("gemini-3-pro-image", pacing=pacing, should_stop=lambda: stop)
@@ -453,7 +477,8 @@ class ManagerTests(unittest.TestCase):
 
         def generate():
             return flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
-                                 thinking_level=None, progress=events.append)
+                                 thinking_level=None, progress=events.append,
+                                 on_wait=lambda *timer: timers.append(timer))
 
         with (patch.object(flow, "_run", side_effect=command),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
@@ -466,6 +491,7 @@ class ManagerTests(unittest.TestCase):
             self.assertIsNotNone(generate())
             self.assertEqual(choose_delay.call_args.args, (1, 3))
             self.assertIn("gflow completed 2 images with 2K upscale; pausing new gflow images for 2 minutes", events)
+            self.assertIn(("batch", "gflow batch pause · before the next image", now + 120), timers)
             now += 10
             before = now
             self.assertIsNotNone(generate())
@@ -480,21 +506,353 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(events.count("t2i"), 4)
             self.assertEqual(now - before, 118)
 
-    def test_gflow_stops_probing_after_repeated_unusual_activity(self):
-        from stock_pipeline.gflow_image import GFlowImages
+    def test_gflow_waits_then_stops_for_the_run_after_repeated_unusual_activity(self):
+        from stock_pipeline.gflow_image import GFlowImages, GFlowPacing
 
         messages = []
+        now = 0
+        request_times = []
+
+        def reject(*args, **kwargs):
+            request_times.append(now)
+            return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+
+        def wait(seconds):
+            nonlocal now
+            now += seconds
+
         with (patch("shutil.which", return_value="gflow-test.exe"),
-              patch("subprocess.run", return_value=SimpleNamespace(
-                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
-              )) as command,
-              patch("stock_pipeline.gflow_image.monotonic", side_effect=[0, 299, 300, 300, 900], create=True)):
-            flow = GFlowImages("gemini-3-pro-image")
+              patch("subprocess.run", side_effect=reject),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=wait),
+              patch("stock_pipeline.gflow_image.randint", return_value=45) as choose_delay):
+            flow = GFlowImages("gemini-3-pro-image", pacing=GFlowPacing())
             for _ in range(4):
                 self.assertIsNone(flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
                                                 thinking_level=None, progress=messages.append))
-        self.assertEqual(command.call_count, 2)
+        self.assertEqual(request_times, [0, 45 * 60])
+        choose_delay.assert_called_once_with(30, 60)
+        self.assertIn("waiting 45 minutes", "\n".join(messages))
         self.assertIn("gflow paused for the rest of this run", messages[-1])
+
+    def test_gflow_retries_a_rejected_upscale_with_the_same_media_id(self):
+        from stock_pipeline.gflow_image import GFlowPacing
+
+        self.write("flow.json", self.production("Flow"))
+        self.generate = Mock(side_effect=self.generate)
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        now = 0
+        requests = []
+
+        def wait(seconds):
+            nonlocal now
+            now += seconds
+
+        def gflow(command, **kwargs):
+            action = command[2]
+            requests.append((action, command[3], now))
+            if action == "t2i":
+                return SimpleNamespace(returncode=0, stdout=media, stderr="")
+            if len(requests) == 2:
+                return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+            images = Path(command[command.index("--out") + 1]) / "images" / "test"
+            images.mkdir(parents=True)
+            Image.new("RGB", (2048, 2048)).save(images / f"{media}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=wait)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image", prefer_gflow=True,
+                gflow_pacing=GFlowPacing(upscale_min_seconds=4, upscale_max_seconds=4,
+                                        activity_min_minutes=2, activity_max_minutes=2),
+            )
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(requests, [("t2i", "--model", 0), ("upscale", media, 4), ("upscale", media, 124)])
+        self.assertEqual([(timer["key"], timer["deadline"]) for event in self.events
+                          if (timer := event.get("countdown"))], [
+            ("gflow:upscale", 4), ("gflow:upscale", None), ("gflow:activity", 124), ("gflow:activity", None),
+        ])
+        self.generate.assert_not_called()
+        upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
+        self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
+
+    def test_gflow_logs_full_redacted_error_output(self):
+        self.write("flow.json", self.production("Flow"))
+        (self.root / ".env").write_text("GFLOW_API_TOKEN=env-secret-sensitive\n", encoding="utf-8")
+        stderr = (
+            "gflow warning\n" + "x" * 900 + "\n"
+            + 'Authorization: Bearer bearer-secret-sensitive\n'
+            + 'Cookie: SID=session-one-sensitive; HSID=session-two-sensitive\n'
+            + '    SSID=folded-cookie-sensitive\n'
+            + '{"cookies":[{"name":"SID","value":"nested-cookie-sensitive"}],'
+              '"access_token":"json-token-sensitive","detail":"last structured diagnostic"}\n'
+            + "source credential env-secret-sensitive\n"
+            + "final stderr diagnostic\n"
+        )
+        stdout = "final stdout diagnostic\n"
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(returncode=11, stderr=stderr, stdout=stdout))):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
+        self.assertEqual(report["status"], "COMPLETE", report)
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        for line in ("gflow warning\n", "x" * 900, "last structured diagnostic",
+                     "final stderr diagnostic", "final stdout diagnostic", "[REDACTED]"):
+            self.assertIn(line, activity)
+        self.assertNotIn("-sensitive", activity)
+
+    def test_gflow_retries_without_thinking_level_only_when_flow_has_no_control(self):
+        self.write("flow.json", self.production("Flow", two=True))
+        self.generate = Mock(side_effect=self.generate)
+        media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        thinking_flags = []
+
+        def gflow(command, **kwargs):
+            if command[2] == "t2i":
+                has_flag = "--thinking-level" in command
+                thinking_flags.append(has_flag)
+                if has_flag:
+                    return SimpleNamespace(returncode=11, stdout="", stderr=(
+                        "ConfigurationError: the migrated Flow host renders no\n"
+                        "thinking-level control for image model (5 option groups shown)\n"
+                        "Omit --thinking-level or select a model that exposes thinking-level\n"
+                        "controls.\n"
+                    ))
+                return SimpleNamespace(returncode=0, stdout=media, stderr="")
+            output = Path(command[command.index("--out") + 1]) / "images" / "test"
+            output.mkdir(parents=True)
+            Image.new("RGB", (2048, 2048)).save(output / f"{media}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.gflow_image.sleep")):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True, image_thinking_level="HIGH")
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(thinking_flags, [True, False, False])
+        self.generate.assert_not_called()
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        self.assertIn("renders no\nthinking-level control", activity)
+        self.assertIn("retrying gflow without --thinking-level", activity)
+        row = next(row for row in report["model_calls"] if row["operation"] == "image_generation")
+        self.assertEqual((row["provider"], row["succeeded"], row["failed"]), ("gflow", 2, 1))
+
+    def test_gflow_stop_during_activity_pause_defers_the_asset_without_vertex(self):
+        self.write("flow.json", self.production("Flow"))
+        self.generate = Mock(side_effect=self.generate)
+
+        def stop_during_wait(_seconds):
+            self.stop_requested = True
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(
+                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
+              )) as gflow,
+              patch("stock_pipeline.gflow_image.sleep", side_effect=stop_during_wait)):
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
+        self.assertEqual(report["status"], "STOPPED", report)
+        self.assertEqual(report["generation_started"], 0)
+        gflow.assert_called_once()
+        self.generate.assert_not_called()
+        self.assertIn({"countdown": {"key": "gflow:activity", "label": "", "deadline": None}}, self.events)
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            asset = registry.list_assets()[0]
+            self.assertEqual(asset["status"], "PROMPT_READY")
+            self.assertIsNone(asset["image_path"])
+
+    def test_gflow_fallback_local_switches_directly_to_q8_encoder_q4_4k_without_vertex(self):
+        queue = self.production("FlowToLocal", two=True)
+        background = queue["assets"][0]
+        for key in ("icon_1", "icon_2", "icon_3", "icon_4"):
+            del background[key]
+        background.update(asset_type="commercial_background", aspect_ratio="16:9", resolution="4K",
+                          remove_background=False, prompt="Minimalist sunlit plaster wall", negative_prompt="text")
+        self.write("flow_local.json", queue)
+        # Deliberately set config resolution=2K to verify local fallback still forces 4K directly.
+        (self.root / "config/stock_icon_pipeline.json").write_text(
+            '{"image":{"minimum_resolution":4096,"resolution":"2K"}}', encoding="utf-8",
+        )
+        sd_cli = self.root / "sd-cli.exe"
+        dit_q4 = self.root / "minimax-h3-q4.gguf"
+        dit_q8 = self.root / "minimax-h3-q8.gguf"
+        enc_q2 = self.root / "encoder-q2.gguf"
+        enc_q4 = self.root / "encoder-q4.gguf"
+        vae = self.root / "vae.safetensors"
+        for file_path in (sd_cli, dit_q4, dit_q8, enc_q2, enc_q4, vae):
+            file_path.touch()
+        (self.root / ".env").write_text(
+            f"LOCAL_SD_CLI={sd_cli}\n"
+            f"LOCAL_H3_DIT_Q4={dit_q4}\n"
+            f"LOCAL_H3_DIT_Q8={dit_q8}\n"
+            f"LOCAL_H3_TEXT_ENCODER_Q2={enc_q2}\n"
+            f"LOCAL_H3_TEXT_ENCODER_Q4={enc_q4}\n"
+            f"LOCAL_H3_VAE={vae}\n",
+            encoding="utf-8",
+        )
+        self.generate = Mock(side_effect=self.generate)
+        sd_calls = []
+
+        def fake_sd_cli(command, _cwd, _should_stop, on_line):
+            width = int(command[command.index("-W") + 1])
+            height = int(command[command.index("-H") + 1])
+            sd_calls.append({
+                "diffusion_model": Path(command[command.index("--diffusion-model") + 1]).name,
+                "llm": Path(command[command.index("--llm") + 1]).name,
+                "size": (width, height),
+            })
+            on_line(" |===>| 3/6 - 1.20s/it")
+            on_line(" |====>| 6/6 - 1.20s/it")
+            Image.new("RGB", (width, height)).save(command[command.index("-o") + 1], format="PNG")
+            return 0
+
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(
+                  returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
+              )) as gflow_proc,
+              patch("stock_pipeline.gflow_image.sleep") as gflow_sleep,
+              patch("stock_pipeline.local_image_test.run_sd_cli", side_effect=fake_sd_cli)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image",
+                prefer_gflow=True,
+                gflow_fallback="local",
+            )
+
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(report["gflow_fallback"], "local")
+        # gflow fails once on asset 1 and switches directly to local for the rest of the run (no 30-60 min sleep).
+        gflow_proc.assert_called_once()
+        gflow_sleep.assert_not_called()
+        self.generate.assert_not_called()
+        self.assertEqual(sd_calls, [
+            {"diffusion_model": "minimax-h3-q8.gguf", "llm": "encoder-q4.gguf", "size": (4096, 2304)},
+            {"diffusion_model": "minimax-h3-q8.gguf", "llm": "encoder-q4.gguf", "size": (4096, 4096)},
+        ])
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            rows = registry.list_assets()
+            self.assertEqual([row["image_provider"] for row in rows], ["local", "local"])
+            self.assertEqual([row["image_model"] for row in rows], ["minimax-h3-image-Q8", "minimax-h3-image-Q8"])
+            for row, expected_size in zip(rows, ((4096, 2304), (4096, 4096))):
+                with Image.open(row["image_path"]) as img:
+                    self.assertEqual(img.size, expected_size)
+                manifest = json.loads(Path(row["image_path"]).with_name("manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["image_provider"], "local")
+                self.assertEqual(manifest["image_model"], "minimax-h3-image-Q8")
+                self.assertEqual(manifest["resolution"], "4K")
+        image_calls = {
+            (row["provider"], row["model"]): (row["calls"], row["succeeded"], row["failed"])
+            for row in report["model_calls"] if row["operation"] == "image_generation"
+        }
+        self.assertEqual(image_calls, {
+            ("gflow", "gemini-3-pro-image"): (1, 0, 1),
+            ("local", "minimax-h3-image-Q8"): (2, 2, 0),
+        })
+        timers = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertFalse(any(t["key"] == "gflow:cooldown" for t in timers))
+        local_stages = [e["asset_progress"]["stage"] for e in self.events
+                        if e.get("asset_progress", {}).get("local")]
+        self.assertIn("local_loading", local_stages)
+        self.assertIn("local_sampling", local_stages)
+        self.assertIn("local_decoding", local_stages)
+        activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
+        self.assertIn("switching directly to local image generation", activity)
+        self.assertNotIn("source=Vertex AI API", activity)
+
+    def test_gflow_fallback_local_serializes_gpu_and_persists_gui_and_cli_options(self):
+        import time as _time
+        import run_stock_pipeline
+        from threading import Lock
+        from stock_pipeline.manager_lanes import run_lanes
+        from stock_pipeline.manager_queues import discover
+
+        # 1) GUI preference persistence
+        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "vertex")
+        self.assertEqual(stock_batch_manager.save_gflow_fallback_pref(self.root, "local"), "local")
+        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "local")
+        with self.assertRaises(ValueError):
+            stock_batch_manager.save_gflow_fallback_pref(self.root, "invalid")
+
+        # 2) CLI flag parsing & validation
+        cli_args = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-fallback", "local"])
+        self.assertTrue(cli_args.prefer_gflow)
+        self.assertEqual(cli_args.gflow_fallback, "local")
+        with self.assertRaises(SystemExit):
+            run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-only", "--gflow-fallback", "local"])
+
+        # 3) Parallel workers (max_workers=2) serialize sd-cli via GPU lock
+        self.write("parallel_local.json", self.production("ParallelLocal", two=True))
+        state_lock = Lock()
+        active_sd = 0
+        peak_sd = 0
+
+        def serialized_sd_cli(command, _cwd, _should_stop, on_line):
+            nonlocal active_sd, peak_sd
+            with state_lock:
+                active_sd += 1
+                peak_sd = max(peak_sd, active_sd)
+            try:
+                _time.sleep(0.05)
+                width = int(command[command.index("-W") + 1])
+                height = int(command[command.index("-H") + 1])
+                on_line(" |====>| 6/6 - 1.00s/it")
+                Image.new("RGB", (width, height)).save(command[command.index("-o") + 1], format="PNG")
+                return 0
+            finally:
+                with state_lock:
+                    active_sd -= 1
+
+        self.generate = Mock(side_effect=self.generate)
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="gflow crash")),
+              patch("stock_pipeline.local_image_test.local_command",
+                    return_value=(self.root / "sd-cli.exe", ["sd-cli"])),
+              patch("stock_pipeline.local_image_test.run_sd_cli", side_effect=serialized_sd_cli)):
+            report = self.run_batch(
+                image_model="gemini-3-pro-image",
+                prefer_gflow=True,
+                gflow_fallback="local",
+                max_workers=2,
+            )
+        self.assertEqual(report["status"], "COMPLETE", report)
+        self.assertEqual(peak_sd, 1)
+        self.generate.assert_not_called()
+
+        # 4) run_lanes forwards gflow_fallback="local" and shared local_gpu_lock to cloud lane
+        captured = {}
+
+        def fake_manager(_root, _commit, _time, lane_dir, **options):
+            captured[lane_dir.name] = options
+            return {"status": "COMPLETE"}
+
+        self.write("lane_check.json", self.production("LaneCheck"))
+        lane_result = run_lanes(
+            self.root, COMMIT, TIME, new_run_dir(self.root), discover(self.root, TIME),
+            route="cloud", emit=lambda _: None, should_stop=lambda: False, stop_file=None,
+            cdp=None, profile=None, image_model="gemini-3-pro-image", metadata_model=None,
+            metadata_provider=None, temperature=1.0, top_p=0.95, max_images=None, max_workers=1,
+            gflow_fallback="local", manager=fake_manager,
+        )
+        self.assertEqual(lane_result["status"], "COMPLETE")
+        self.assertEqual(captured["cloud"]["gflow_fallback"], "local")
+        self.assertIsNotNone(captured["cloud"]["local_gpu_lock"])
+
+    def test_parallel_metadata_retry_sends_and_clears_countdown(self):
+        self.write("retry.json", self.production("Metadata", two=True))
+        response = json.dumps(sample_model_metadata())
+        self.metadata = Mock(side_effect=[RuntimeError("429"), response, response])
+        self.pipeline = lambda **options: StockPipeline(
+            **options, image_generate_bytes=self.generate, metadata_generate_text=self.metadata,
+            max_attempts=2, retry_initial_wait=4,
+        )
+        with patch("stock_pipeline.orchestrator.time.sleep") as wait:
+            report = self.run_batch(max_workers=2, metadata_model="gemini-3.8-flash")
+        self.assertEqual(report["status"], "COMPLETE", report)
+        wait.assert_called_once_with(4)
+        started, cleared = [event["countdown"] for event in self.events if "countdown" in event]
+        self.assertTrue(started["label"].endswith("Metadata generation retry"))
+        self.assertIsInstance(started["deadline"], float)
+        self.assertEqual(cleared, {"key": started["key"], "label": "", "deadline": None})
 
     def test_hydrogen_without_developer_key_can_run(self):
         self.write("metadata.json", self.production("Metadata"))
@@ -799,6 +1157,26 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(preview[0]["status"], "In progress")
         self.assertEqual(preview[0]["new_images"], 1)
 
+    def test_preview_compares_adobe_and_dreamstime_for_the_same_json(self):
+        from stock_pipeline.manager_lanes import preview_for_platforms
+
+        self.write("a.json", self.production("Coffee", two=True))
+        self.assertEqual(self.run_batch()["status"], "COMPLETE")
+        with patch("stock_pipeline.managed_dreamstime.upload_dreamstime", side_effect=TimeoutError("wait")):
+            self.run_batch(upload_platform="dreamstime", max_images=1)
+
+        for platform, selectable in (("adobe", False), ("dreamstime", True)):
+            with self.subTest(platform=platform):
+                rows, _ = preview_for_platforms(self.root, TIME, {}, "cloud", upload_platform=platform)
+                row = rows[0]
+                self.assertEqual(row["selectable"], selectable)
+                counts = row["platform_progress"]
+                self.assertEqual(
+                    {key: tuple(data["cloud"][field] for field in ("generated", "new_images", "uploaded"))
+                     for key, data in counts.items()},
+                    {"adobe": (2, 0, 2), "dreamstime": (1, 1, 0)},
+                )
+
     def test_preview_keeps_queue_times_for_each_route(self):
         from stock_pipeline.manager_lanes import preview_for_route
 
@@ -859,6 +1237,202 @@ class ManagerTests(unittest.TestCase):
                     self.assertIn("changed since preview", (run_dir / "report.json").read_text(encoding="utf-8"))
                 finally:
                     write_pipe.close()
+
+    def test_queued_worker_runs_reviewed_selection_for_its_platform(self):
+        path = self.write("a.json", self.production("Coffee"))
+        self.write("b.json", self.production("Tea"))
+        selected = {"cloud": ["queues/incoming/a.json"]}
+        payload = {"selected": selected, "source_hashes": {"queues/incoming/a.json": sha256(path.read_bytes()).hexdigest()}}
+        for platform in ("adobe", "dreamstime"):
+            with self.subTest(platform=platform):
+                run_dir = new_run_dir(self.root)
+                with (patch.object(stock_batch_manager, "ROOT", self.root),
+                      patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+                      patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+                      patch.object(stock_batch_manager, "cdp_connected", return_value=False),
+                      patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+                      patch.object(stock_batch_manager, "print", create=True),
+                      patch("stock_pipeline.manager_lanes.run_lanes", return_value={"status": "COMPLETE"}) as run):
+                    self.assertEqual(stock_batch_manager.worker(run_dir, None, None, upload_platform=platform), 0)
+                self.assertEqual(run.call_args.kwargs["selected_by_lane"], {"cloud": set(selected["cloud"])})
+                self.assertEqual(run.call_args.kwargs.get("upload_platform", "adobe"), platform)
+
+    def test_queued_worker_refuses_a_json_changed_since_it_was_added(self):
+        relative = "queues/incoming/a.json"
+        path = self.write("a.json", self.production("Coffee"))
+        payload = {"selected": {"cloud": [relative]}, "source_hashes": {relative: sha256(path.read_bytes()).hexdigest()}}
+        self.write("a.json", self.production("Tea"))
+        run_dir = new_run_dir(self.root)
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+              patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+              patch.object(stock_batch_manager, "print", create=True),
+              patch("stock_pipeline.manager_lanes.run_lanes") as run):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 1)
+        run.assert_not_called()
+        self.assertIn("changed since it was added", (run_dir / "report.json").read_text(encoding="utf-8"))
+
+    def test_task_queue_advances_only_after_a_completed_worker(self):
+        for status, code, stop, advance in (("COMPLETE", 0, False, True), ("LIMIT_REACHED", 0, False, True),
+                                             ("FAILED", 1, False, False), ("STOPPED", 0, True, False),
+                                             (None, 0, False, False), ("COMPLETE", 0, True, False)):
+            with self.subTest(status=status, code=code, stop=stop):
+                desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+                adobe, dreamstime = object(), object()
+                desktop.tasks = deque((adobe, dreamstime))
+                desktop.running_task = adobe
+                desktop.follow_manual_run = False
+                desktop.task_draft = None
+                desktop.closing = False
+                desktop.run_dir = new_run_dir(self.root)
+                if stop:
+                    (desktop.run_dir / "stop.request").touch()
+                desktop.start_task_queue = Mock()
+                desktop.refresh_task_queue = Mock()
+                desktop.append = Mock()
+                desktop.finish_queued_task(status, code)
+                self.assertIsNone(desktop.running_task)
+                self.assertEqual(list(desktop.tasks), [dreamstime] if status in {"COMPLETE", "LIMIT_REACHED"}
+                                 else [adobe, dreamstime])
+                self.assertEqual(desktop.start_task_queue.call_count, int(advance))
+
+    def test_appending_during_a_manual_run_keeps_worker_and_starts_next_after_success(self):
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.tasks = deque()
+        desktop.running_task = None
+        desktop.follow_manual_run = False
+        desktop.task_draft = None
+        desktop.active = True
+        desktop.closing = False
+        desktop.run_dir = new_run_dir(self.root)
+        desktop.start_task_queue = Mock()
+        desktop.refresh_start_button = Mock()
+        desktop.refresh_task_queue = Mock()
+        desktop.append = Mock()
+        settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "3")
+        selected = {"cloud": ["queues/incoming/a.json"]}
+        hashes = {"queues/incoming/a.json": "reviewed hash"}
+
+        desktop.enqueue_task(stock_batch_manager.QueuedTask(settings, selected, hashes), follow_active=True)
+
+        self.assertEqual(desktop.tasks[0].settings.upload_platform, "dreamstime")
+        desktop.start_task_queue.assert_not_called()
+        desktop.active = False
+        desktop.finish_queued_task("COMPLETE", 0)
+        desktop.start_task_queue.assert_called_once_with()
+
+    def test_adding_after_worker_exits_with_preview_open_respects_its_outcome(self):
+        for status, exit_code, stopping, should_start in (
+            ("COMPLETE", 0, False, True), ("FAILED", 1, False, False), ("COMPLETE", 0, True, False),
+        ):
+            with self.subTest(status=status, stopping=stopping):
+                desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+                settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "")
+                desktop.tasks = deque()
+                desktop.running_task = None
+                desktop.follow_manual_run = False
+                desktop.task_draft = stock_batch_manager.TaskDraft(settings)
+                desktop.active = desktop.closing = False
+                desktop.run_dir = new_run_dir(self.root)
+                if stopping:
+                    (desktop.run_dir / "stop.request").touch()
+                desktop.start_task_queue = Mock()
+                desktop.refresh_task_queue = Mock()
+                desktop.append = Mock()
+
+                desktop.finish_queued_task(status, exit_code)
+                desktop.start_task_queue.assert_not_called()
+                desktop.enqueue_task(stock_batch_manager.QueuedTask(settings, {"cloud": ["a.json"]}, {"a.json": "hash"}),
+                                     follow_active=desktop.task_draft.auto_start)
+
+                self.assertEqual(len(desktop.tasks), 1)
+                self.assertEqual(desktop.start_task_queue.call_count, int(should_start))
+
+    def test_append_preview_reads_while_production_holds_the_manager_lock(self):
+        from stock_pipeline.manager_runtime import manager_lock
+
+        self.write("a.json", self.production("Coffee"))
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.events = stock_batch_manager.queue.Queue()
+        settings = stock_batch_manager.RunSettings((), "cloud", "Q4", 1, "dreamstime", False, False, "3")
+        draft = stock_batch_manager.TaskDraft(settings)
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync") as sync,
+              manager_lock(self.root / "output/stock_manager/manager.lock")):
+            desktop.read_appended_task_preview(draft, TIME)
+        sync.assert_not_called()
+        event = desktop.events.get_nowait()
+        self.assertIs(event["task_draft"], draft)
+        preview = event["task_preview"]
+        self.assertEqual(preview["upload_platform"], "dreamstime")
+        self.assertEqual(preview["max_images"], 3)
+        self.assertEqual(preview["queues"][0]["source_file"], "queues/incoming/a.json")
+        self.assertFalse((self.root / "data").exists())
+
+    def test_queued_worker_reports_when_a_task_reaches_its_image_limit(self):
+        from stock_pipeline.manager_lanes import run_lanes
+
+        relative = "queues/incoming/a.json"
+        path = self.write("a.json", self.production("Coffee", two=True))
+        payload = {"selected": {"cloud": [relative]}, "source_hashes": {relative: sha256(path.read_bytes()).hexdigest()}}
+        run_dir = new_run_dir(self.root)
+
+        def run(*args, **kwargs):
+            return run_lanes(*args, **kwargs, manager=lambda *_args, **_kwargs: {"status": "LIMIT_REACHED"})
+
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "git_sync", return_value=(COMMIT, TIME)),
+              patch.object(stock_batch_manager, "verify_reviewed_checkout"),
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(payload) + "\n")),
+              patch.object(stock_batch_manager, "print", create=True),
+              patch("stock_pipeline.manager_lanes.run_lanes", side_effect=run)):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None, max_images=1), 0)
+        self.assertEqual(json.loads((run_dir / "report.json").read_text(encoding="utf-8"))["status"], "LIMIT_REACHED")
+
+    def test_queue_check_waits_for_clean_worktree_then_opens_a_fresh_preview(self):
+        self.write("a.json", self.production("Coffee"))
+        run_dir = new_run_dir(self.root)
+        output = io.StringIO()
+        locked = stock_batch_manager.manager_lock
+
+        def wait(_seconds):
+            with locked(self.root / "output/stock_manager/manager.lock"):
+                pass
+
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager, "git_sync", side_effect=[
+                stock_batch_manager.GitWorktreeDirty("dirty"), (COMMIT, TIME),
+            ]) as sync,
+            patch.object(stock_batch_manager.time, "sleep", side_effect=wait) as sleep,
+            patch.object(stock_batch_manager.sys, "stdin", io.StringIO()),
+            patch("sys.stdout", output),
+            patch("stock_pipeline.manager_lanes.run_lanes") as production,
+        ):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 0)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual([event["waiting_for_git"] for event in events if "waiting_for_git" in event], [True, False])
+        previews = [event["preview"] for event in events if "preview" in event]
+        self.assertEqual(len(previews), 1)
+        self.assertEqual(previews[0]["queues"][0]["source_file"], "queues/incoming/a.json")
+        self.assertEqual((sync.call_count, sleep.call_count), (2, 5))
+        production.assert_not_called()
+
+    def test_queue_check_can_be_canceled_while_worktree_is_dirty(self):
+        run_dir = new_run_dir(self.root)
+        output = io.StringIO()
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager, "git_sync", side_effect=stock_batch_manager.GitWorktreeDirty("dirty")) as sync,
+            patch.object(stock_batch_manager.time, "sleep", side_effect=lambda _: (run_dir / "stop.request").touch()),
+            patch("sys.stdout", output),
+        ):
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None), 0)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertFalse(any("preview" in event for event in events))
+        self.assertEqual(events[-1]["phase"], "Queue check canceled")
+        sync.assert_called_once()
 
     def test_both_preview_confirms_exact_queues_per_lane(self):
         from stock_pipeline.manager_lanes import run_lanes
@@ -936,8 +1510,11 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(saved["lanes"]["cloud"]["total"], 1)
         self.assertFalse(saved["lanes"]["local"]["selectable"])
         self.assertFalse(by_name["old-unstarted.json"]["selectable"])
-        self.assertFalse(next(row["selectable"] for row in preview_queues(self.root, TIME)[0]
-                              if Path(row["source_file"]).name == uploaded.name))
+        adobe_history = next(row for row in preview_queues(self.root, TIME)[0]
+                             if Path(row["source_file"]).name == uploaded.name)
+        self.assertFalse(adobe_history["selectable"])
+        self.assertEqual((adobe_history["status"], adobe_history["generated"], adobe_history["uploaded"]),
+                         ("Previously handled", 2, 1))
 
         source = next(source for source in sources if source.path == uploaded)
         confirmed = set()
@@ -1043,6 +1620,60 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse((self.root / "data").exists())
         self.assertFalse((self.root / "output/assets").exists())
 
+    def test_offline_dreamstime_pauses_with_a_sound_and_resumes_when_history_returns(self):
+        from stock_pipeline import managed_dreamstime
+
+        self.write(Path(TEST_QUEUE).name, self.production("Test"))
+        output = io.StringIO()
+        run_dir = new_run_dir(self.root)
+        with (
+            patch.object(stock_batch_manager, "ROOT", self.root),
+            patch.object(stock_batch_manager.time, "sleep") as sleep,
+            patch.object(managed_dreamstime, "read_history") as real_history,
+            patch.object(managed_dreamstime, "dreamstime_ftp") as ftp,
+            patch.object(stock_batch_manager, "git_sync") as sync,
+            patch("sys.stdout", output),
+        ):
+            status = stock_batch_manager.worker(run_dir, None, None, offline_test=True, upload_platform="dreamstime")
+        self.assertEqual(status, 0)
+        real_history.assert_not_called()
+        ftp.assert_not_called()
+        sync.assert_not_called()
+        self.assertEqual(sleep.call_args_list.count(call(1)), 6)
+        events = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(events[-1]["report"]["status"], "TEST_PASSED")
+        self.assertEqual(events[-1]["report"]["uploaded"], 0)
+        upload = [event["upload_progress"] for event in events if "upload_progress" in event]
+        stages = [entry["stage"] for entry in upload]
+        self.assertEqual(stages, ["dreamstime_history", "dreamstime_jpeg", "dreamstime_verification",
+                                  "dreamstime_verification_complete", "dreamstime_metadata", "dreamstime_csv",
+                                  "dreamstime_complete"])
+        self.assertTrue(all(entry["simulated"] for entry in upload))
+        self.assertFalse((self.root / "data").exists())
+
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.events = stock_batch_manager.queue.Queue()
+        desktop.window, desktop.tk = Mock(), Mock()
+        desktop.progress_panels = {}
+        desktop.generation_route = Mock()
+        desktop.git_status, desktop.browser_status, desktop.stage = Mock(), Mock(), Mock()
+        desktop.local_run = desktop.closing = False
+        desktop.verification_window = None
+        winsound = Mock(MB_ICONEXCLAMATION=48)
+        with (
+            patch.dict(sys.modules, {"winsound": winsound}),
+            patch("tkinter.ttk.Frame"), patch("tkinter.ttk.Label"), patch("tkinter.ttk.Button"),
+        ):
+            desktop.events.put({"upload_progress": upload[2]})
+            desktop.poll()
+            alert = desktop.verification_window
+            self.assertIsNotNone(alert)
+            winsound.MessageBeep.assert_called_once_with(48)
+            desktop.events.put({"upload_progress": upload[3]})
+            desktop.poll()
+            alert.destroy.assert_called_once()
+            self.assertIsNone(desktop.verification_window)
+
     def test_production_finder_order_combined_batch_and_idempotency(self):
         production = self.write("b.json", self.production("Production", "2026-11-11T09:00:00+08:00"))
         duplicate = self.write("c.json", json.loads(production.read_text()))
@@ -1118,6 +1749,33 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(result["uploaded"], 0)
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             self.assertEqual(registry.list_assets()[0]["status"], "READY_TO_UPLOAD")
+
+    def test_adobe_batch_retries_a_windows_access_denied_during_staging(self):
+        self.write("one.json", self.production("One"))
+        rename = Path.rename
+        attempts = []
+
+        def rename_with_file_lock(source, target):
+            if source.name.startswith(".BATCH_COMBINED_"):
+                attempts.append(source)
+                if len(attempts) == 1:
+                    self.assertTrue((source / "batch_manifest.json").is_file())
+                    self.assertFalse(target.exists())
+                    self.assertFalse(self.uploads)
+                    error = PermissionError("Access is denied")
+                    error.winerror = 5
+                    raise error
+            return rename(source, target)
+
+        with (patch.object(Path, "rename", rename_with_file_lock),
+              patch("stock_pipeline.managed_adobe.sleep") as wait):
+            result = self.run_batch()
+
+        self.assertEqual(result["status"], "COMPLETE", result)
+        self.assertEqual(len(attempts), 2)
+        wait.assert_called_once()
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(result["uploaded"], 1)
 
     def test_database_failure_after_browser_receipt_is_recovered_without_reupload(self):
         from unittest.mock import patch
@@ -1200,7 +1858,7 @@ class ManagerTests(unittest.TestCase):
         module = "stock_pipeline.managed_dreamstime"
         with (
             patch(f"{module}.ensure_edge_cdp", return_value=True),
-            patch(f"{module}.read_history", side_effect=lambda *_: dict(history)),
+            patch(f"{module}.read_history", side_effect=lambda *_, **_options: dict(history)),
             patch(f"{module}.dreamstime_ftp", side_effect=lambda *_: nullcontext(ftp)),
             patch(f"{module}.export_jpeg", side_effect=lambda _source, target: target.write_bytes(b"jpeg")),
             patch(f"{module}._check_history", side_effect=check_history),
@@ -1238,6 +1896,175 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(len(self.uploads), 1)
         self.assertNotEqual(self.uploads[0]["items"][0]["asset_id"], Path(jpeg).stem)
         self.assertEqual(len(self.calls), 2)
+
+    def test_dreamstime_retries_history_read_if_the_tab_was_navigating(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        interrupted = SimpleNamespace(returncode=1, stderr="locator.evaluateAll: Execution context was destroyed")
+        result = SimpleNamespace(returncode=0, stdout='{"AST000001.jpg":"Processed with image ID 1"}')
+        with patch.object(dreamstime.subprocess, "run", side_effect=[interrupted, result]) as read:
+            self.assertEqual(dreamstime.read_history(self.root, "cdp"),
+                             {"AST000001.jpg": "Processed with image ID 1"})
+        self.assertEqual(read.call_count, 2)
+
+    def test_dreamstime_waits_without_reloading_for_manual_verification(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        pending = dreamstime.DreamstimeVerificationRequired("Complete Press & Hold")
+        records = {"AST000001.jpg": "Processed with image ID 1"}
+        progress = Mock()
+        with (
+            patch.object(dreamstime, "read_history", side_effect=[pending, pending, records]) as read,
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            history, _ = dreamstime._read_history_with_verification(self.root, "cdp", True, lambda: False, progress)
+        self.assertEqual(history, records)
+        self.assertEqual(read.call_args_list, [
+            call(self.root, "cdp", True),
+            call(self.root, "cdp", verification_wait=True),
+            call(self.root, "cdp", verification_wait=True),
+        ])
+        self.assertEqual([event.args[0] for event in progress.call_args_list], [
+            "dreamstime_verification", "dreamstime_verification_complete",
+        ])
+
+    def test_dreamstime_manual_verification_times_out_without_a_history_table(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        pending = dreamstime.DreamstimeVerificationRequired("Complete Press & Hold")
+        with (
+            patch.object(dreamstime, "read_history", side_effect=pending) as read,
+            patch.object(dreamstime.time, "monotonic", side_effect=[0, dreamstime.VERIFICATION_TIMEOUT_SECONDS]),
+            self.assertRaisesRegex(TimeoutError, "15 minutes"),
+        ):
+            dreamstime._read_history_with_verification(self.root, "cdp", False, lambda: False, Mock())
+        read.assert_called_once()
+
+    def test_dreamstime_waits_when_history_says_file_not_processed_yet(self):
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        filename = "AST990531_retry.jpg"
+        with (
+            patch.object(dreamstime, "read_history", side_effect=[
+                {filename: "File not processed yet."},
+                {filename: "Processed with image ID 123"},
+            ]) as history,
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            dreamstime._check_history(self.root, "cdp", {filename}, "processed with image id",
+                                      lambda: False, Mock(), "dreamstime_history")
+        self.assertEqual([call.args[2] for call in history.call_args_list], [False, True])
+
+    def test_dreamstime_retries_only_rejected_jpeg_and_uses_its_new_name_in_csv(self):
+        from contextlib import nullcontext
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        assets = {aid: {"image_path": self.root / f"{aid}.png"} for aid in ("AST000001", "AST000002")}
+        history = {
+            "AST000001.jpg": "Processed with image ID 1",
+            "AST000002.jpg": "Image format is invalid.",
+        }
+        repaired_name = "AST000002_retry.jpg"
+        transfers = {}
+        ftp = Mock()
+        ftp.nlst.return_value = []
+
+        def send(command, data, **_kwargs):
+            filename = command.removeprefix("STOR ")
+            self.assertNotIn(filename, transfers)
+            transfers[filename] = data.read()
+            if filename.endswith(".csv"):
+                history[filename] = "Processed as csv"
+
+        def check_history(_root, _cdp, names, expected, *_args):
+            if any(expected not in history.get(name, "").casefold() for name in names):
+                raise TimeoutError("Dreamstime is still processing")
+
+        ftp.storbinary.side_effect = send
+        dreamstime._save_state(self.root, {"images": dict.fromkeys(assets, True), "batches": {}})
+        with (
+            patch.object(dreamstime, "ensure_edge_cdp", return_value=True),
+            patch.object(dreamstime, "read_history", side_effect=lambda *_, **_options: dict(history)),
+            patch.object(dreamstime, "dreamstime_ftp", return_value=nullcontext(ftp)),
+            patch.object(dreamstime, "export_jpeg", side_effect=lambda _source, target, **_:
+                         target.write_bytes(b"jpeg")) as export,
+            patch.object(dreamstime, "_check_history", side_effect=check_history),
+            patch.object(dreamstime, "read_saved_rows", return_value=[{"Filename": f"{aid}.jpg"} for aid in assets]),
+        ):
+            def upload():
+                dreamstime.upload_dreamstime(self.root, self.root / "staged", assets, cdp=None, profile=None,
+                                             should_stop=lambda: False, progress=Mock(), log=Mock())
+
+            for _ in range(2):
+                with self.assertRaises(TimeoutError):
+                    upload()
+            self.assertEqual(list(transfers), [repaired_name])
+            export.assert_called_once_with(assets["AST000002"]["image_path"], self.root / "staged" / repaired_name,
+                                           compatibility=True)
+            history[repaired_name] = "Processed with image ID 2"
+            upload()
+
+        csv_files = [data.decode().splitlines() for name, data in transfers.items() if name.endswith(".csv")]
+        self.assertEqual(csv_files, [["Filename", "AST000001.jpg", repaired_name]])
+        self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
+
+    def test_dreamstime_recovers_a_new_jpeg_rejection_and_verifies_csv_in_the_same_run(self):
+        from contextlib import nullcontext
+        from stock_pipeline import managed_dreamstime as dreamstime
+
+        accepted, rejected, repaired = "AST000001.jpg", "AST000002.jpg", "AST000002_retry.jpg"
+        assets = {Path(name).stem: {"image_path": self.root / name} for name in (accepted, rejected)}
+        remote = {accepted: "Processed with image ID 1"}
+        transfers = []
+        refreshes = []
+        table_checks = []
+        progress = Mock()
+        ftp = Mock()
+        ftp.nlst.return_value = []
+
+        def send(command, data, **_kwargs):
+            name = command.removeprefix("STOR ")
+            transfers.append((name, data.read()))
+            remote[name] = ("Image format is invalid." if name == rejected else "File not processed yet.")
+
+        def history(_root, _cdp, refresh=False, *, table_only=False, verification_wait=False):
+            if table_only:
+                sent = [name for name, _ in transfers]
+                table_checks.append((sent, verification_wait))
+                if sent == [rejected, repaired] and not verification_wait:
+                    raise dreamstime.DreamstimeVerificationRequired("The history table is missing")
+                return {}
+            if refresh:
+                for name, status in remote.items():
+                    if status == "File not processed yet.":
+                        refreshes.append(name)
+                        remote[name] = "Processed as CSV" if name.endswith(".csv") else "Processed with image ID 2"
+            return dict(remote)
+
+        ftp.storbinary.side_effect = send
+        with (
+            patch.object(dreamstime, "ensure_edge_cdp", return_value=True),
+            patch.object(dreamstime, "read_history", side_effect=history),
+            patch.object(dreamstime, "dreamstime_ftp", return_value=nullcontext(ftp)),
+            patch.object(dreamstime, "export_jpeg", side_effect=lambda _source, target, **_:
+                         target.write_bytes(b"jpeg")),
+            patch.object(dreamstime, "read_saved_rows", return_value=[{"Filename": name} for name in (accepted, rejected)]),
+            patch.object(dreamstime.time, "sleep"),
+        ):
+            dreamstime.upload_dreamstime(self.root, self.root / "staged", assets, cdp=None, profile=None,
+                                         should_stop=lambda: False, progress=progress, log=Mock())
+
+        self.assertEqual(len(transfers), 3)
+        self.assertEqual([name for name, _ in transfers[:2]], [rejected, repaired])
+        csv_name, csv_data = transfers[2]
+        self.assertTrue(csv_name.endswith(".csv"))
+        self.assertEqual(csv_data.decode().splitlines(), ["Filename", accepted, repaired])
+        self.assertEqual(refreshes, [repaired, csv_name])
+        self.assertEqual(table_checks, [([], False), ([rejected], False),
+                                        ([rejected, repaired], False), ([rejected, repaired], True)])
+        stages = [event.args[0] for event in progress.call_args_list]
+        self.assertIn("dreamstime_verification_complete", stages)
+        self.assertEqual(dreamstime.uploaded_assets(self.root), set(assets))
 
     def test_dreamstime_resume_replaces_legacy_adobe_metadata_without_regenerating_image(self):
         self.write("one.json", self.production("One"))
@@ -1500,3 +2327,105 @@ class GitAndPrivacyTests(unittest.TestCase):
             cleaned = redactor(root)("provider unique-test-key; authorization: Bearer other-key; token=last-secret")
             for secret in ("unique-test-key", "other-key", "last-secret"):
                 self.assertNotIn(secret, cleaned)
+
+    def test_failed_run_selection_persists_and_auto_preselects_remaining_eligible_queues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saved = stock_batch_manager.save_failed_selection(
+                root,
+                "adobe",
+                {"cloud": ["queues/incoming/q_done.json", "queues/incoming/q_failed.json"], "local": ["queues/incoming/q_local.json"]},
+                status="UPLOAD_INCOMPLETE",
+            )
+            self.assertIsNotNone(saved)
+            loaded = stock_batch_manager.load_failed_selection(root)
+            self.assertEqual(loaded["upload_platform"], "adobe")
+            self.assertEqual(loaded["selected"]["cloud"], ["queues/incoming/q_done.json", "queues/incoming/q_failed.json"])
+
+            # q_done.json already finished uploading so it is no longer eligible; only q_failed.json & q_local.json are auto-selected.
+            eligible = {
+                "cloud": {"queues/incoming/q_failed.json", "queues/incoming/q_other.json"},
+                "local": {"queues/incoming/q_local.json"},
+            }
+            preselected, reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud", "local"), eligible, "adobe", failed_selection=loaded,
+            )
+            self.assertEqual(reason, "retry_failed")
+            self.assertEqual(preselected["cloud"], {"queues/incoming/q_failed.json"})
+            self.assertEqual(preselected["local"], {"queues/incoming/q_local.json"})
+
+            # Explicit Tab 1 handoff takes priority over previous failed selection.
+            handoff_sel, handoff_reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud",), eligible, "adobe",
+                explicit_queue="queues/incoming/q_other.json", failed_selection=loaded,
+            )
+            self.assertEqual(handoff_reason, "handoff")
+            self.assertEqual(handoff_sel["cloud"], {"queues/incoming/q_other.json"})
+
+            # Switching to a different upload platform does not leak Adobe's failed selection.
+            other_sel, other_reason = stock_batch_manager.resolve_preview_preselection(
+                ("cloud",), eligible, "dreamstime", failed_selection=loaded,
+            )
+            self.assertEqual(other_reason, "")
+            self.assertEqual(other_sel["cloud"], set())
+
+            # Desktop._record_run_outcome persists on failure/crash, preserves on canceled preview, and clears on COMPLETE.
+            desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+            desktop.active_run_selection = {"upload_platform": "adobe", "selected": {"cloud": ["queues/incoming/q_failed.json"]}}
+            desktop.active_run_status = None
+            desktop.last_failed_selection = None
+            with patch.object(stock_batch_manager, "ROOT", root):
+                stock_batch_manager.Desktop._record_run_outcome(desktop, status="UPLOAD_INCOMPLETE")
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=1)
+                self.assertEqual(desktop.last_failed_selection["selected"]["cloud"], ["queues/incoming/q_failed.json"])
+                self.assertIsNotNone(stock_batch_manager.load_failed_selection(root))
+
+                # Canceling the next preview (no active_run_selection, exit 0) preserves the failed selection.
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=0)
+                self.assertIsNotNone(desktop.last_failed_selection)
+                self.assertIsNotNone(stock_batch_manager.load_failed_selection(root))
+
+                # Completing the retry clears the saved failed selection.
+                desktop.active_run_selection = {"upload_platform": "adobe", "selected": {"cloud": ["queues/incoming/q_failed.json"]}}
+                stock_batch_manager.Desktop._record_run_outcome(desktop, status="COMPLETE")
+                stock_batch_manager.Desktop._record_run_outcome(desktop, exit_code=0)
+                self.assertIsNone(desktop.last_failed_selection)
+                self.assertIsNone(stock_batch_manager.load_failed_selection(root))
+
+    def test_preview_platform_progress_formatting_is_human_readable(self):
+        fmt = stock_batch_manager.format_platform_progress
+        detail = stock_batch_manager.format_platform_detail
+        self.assertEqual(fmt([{"status": "Example", "generated": None, "new_images": 0, "uploaded": None}]), "—")
+        self.assertEqual(
+            fmt([{"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 5}]),
+            "✓ 历史 5/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 0}]),
+            "生5 · 传0 (历史)",
+        )
+        self.assertEqual(
+            fmt([{"status": "Not started", "total": 5, "generated": 0, "new_images": 5, "uploaded": 0}]),
+            "生0/5 · 传0/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "In progress", "total": 5, "generated": 3, "new_images": 2, "uploaded": 1}]),
+            "生3/5 · 传1/5",
+        )
+        self.assertEqual(
+            fmt([{"status": "Uploaded draft", "total": 6, "generated": 6, "new_images": 0, "uploaded": 6}]),
+            "✓ 已传 6/6",
+        )
+        self.assertEqual(
+            detail({"status": "Not started", "total": 5, "generated": 0, "new_images": 5, "uploaded": 0}),
+            "已生图 0/5（还待生 5） · 已上传 0/5",
+        )
+        self.assertEqual(
+            detail({"status": "Uploaded draft", "total": 2, "generated": 2, "new_images": 0, "uploaded": 2}),
+            "已全部完成（已生图 2/2 · 已上传 2/2）",
+        )
+        self.assertEqual(
+            detail({"status": "Previously handled", "total": 5, "generated": 5, "new_images": 0, "uploaded": 5}),
+            "已生图 5 · 已上传 5（历史基线）",
+        )
+        self.assertEqual(detail({"status": "Example", "generated": None}), "—")

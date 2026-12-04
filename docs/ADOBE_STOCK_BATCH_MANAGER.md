@@ -7,7 +7,14 @@ process. The single-queue CLI and manual Adobe uploader remain available.
 
 ## First run
 
-From the repository directory, install the Python and Node dependencies:
+Install Python 3.11+ with Tkinter, Git and Node.js with npm. Install Microsoft
+Edge for Adobe and Dreamstime upload automation and Google Chrome for Flow
+sign-in. Keep `ffmpeg` on `PATH` for the legacy background-removal command.
+Google Cloud CLI provides `gcloud` for application default credentials and
+`bq` for reconciliations against a BigQuery billing export.
+
+From the repository directory, install the Python packages (including
+`gflow-cli`, `trendspy`, and `trendspyg`) and Node Playwright:
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -15,6 +22,20 @@ npm ci
 ~~~
 
 If the virtual environment is missing, first run `python -m venv .venv`.
+Install the browser runtime for `gflow-cli` and sign in with an account that has
+Google Flow access:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\gflow.exe --version
+.\.venv\Scripts\gflow.exe auth login --browser chrome
+~~~
+
+These commands use the CLI installed in `.venv`. The manager also recognizes
+an existing installation on `PATH` or in the Windows `uv` tool directory.
+Local image generation additionally requires the `sd-cli` executable and model
+files listed under [Production generation routes](#production-generation-routes).
+
 Configure `.env` and Google credentials as for the single-queue pipeline.
 Choose **Upload to** before checking queues. **Adobe Stock** saves Adobe drafts
 as usual. **Dreamstime** sends JPEGs over FTP, checks the signed-in Dreamstime
@@ -25,7 +46,13 @@ description, keywords, and subject categories in `dreamstime_metadata.json`.
 CSV export and retries reuse the saved result. Set `DREAMSTIME_FTP_USER_ID` and
 `DREAMSTIME_FTP_PASSWORD` in `.env`, and sign in to Dreamstime in the automation
 Edge profile. If Dreamstime is still processing the files, **Retry Failed**
-checks the existing upload history. Dreamstime generates its own images with
+checks the existing upload history. Each JPEG transfer batch, including a
+compatibility retry, and each CSV transfer requires the **Original Filename**
+and **Status** columns to be visible in **Uploads history**. The same check
+applies when confirming server processing. If the table is unavailable, the
+app plays a Windows alert and waits up to 15 minutes. Open **Uploads history**
+in the automation Edge window and complete **Press & Hold** if prompted.
+The app resumes when the table is ready. Dreamstime generates its own images with
 separate asset IDs and resumes from those assets. Review the destination drafts
 before submitting. In the Dreamstime preview, select an older queue with
 confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
@@ -41,14 +68,19 @@ Enter 0 images to disable batch pauses. A batch pause delays the next gflow
 image while metadata and other allowed work can continue.
 Flow ignores the queue's `resolution` setting and checks for at least 4,000,000 pixels
 and the requested aspect ratio. Flow manifests report `resolution: 2K` and keep
-the original queue value under `queue_resolution` when available. After a Flow
+the original queue value under `queue_resolution` when available. After an ordinary Flow
 generation or upscale failure, the Vertex AI API uses the queue's original
 resolution and API sampling settings for a five-minute cooldown. The next new
-image after cooldown tries gflow again. If Flow reports unusual activity twice
-in one run, further images use Vertex AI for that run. The Activity Log records
+image after cooldown tries gflow again. If Flow reports unusual activity, the
+worker pauses for a random time in the **gflow unusual activity pause (min)**
+range (30–60 minutes by default), then retries the same generation or upscale
+once. If the retry reports unusual activity again, Vertex AI handles the rest
+of the run. The Activity Log records
 the source, fallback, and recovery. Completed images are reused. **Model Calls**
 shows total, succeeded, and failed attempts for each step, provider, and model.
 Retries count separately, and metadata rejected by validation counts as failed.
+The lane panel shows live countdowns for gflow waits, the Vertex AI fallback
+cooldown, and timed retries for model requests.
 
 For new metadata, **NIM** is the default. It sends a JPEG preview of the saved image.
 
@@ -130,15 +162,28 @@ uses this checkout's existing Python virtual environment.
 
 The window opens with **Offline test** selected. **Run Offline Test** validates
 `commercial_background_queue_2026W44_r02.json`, then simulates asset progress
-with the selected number of **Parallel assets** cards and the switch to Adobe
-draft upload. It writes a local report
-and runs without Git sync, API requests, Adobe, or SQLite updates.
+with the selected number of **Parallel assets** cards and the switch to the
+selected upload destination. Choose **Dreamstime** under **Upload to** to test a
+missing Uploads history table during JPEG upload. The real desktop alert and
+Windows sound run, then the simulated table returns after about six seconds.
+The test continues through CSV confirmation. It writes a local report and runs
+without Git sync, API requests, browser access, FTP, or SQLite updates.
 Uncheck **Offline test** to run live with the Git safety checks.
+
+### Run Adobe Stock and Dreamstime in sequence
+
+1. With **Offline test** off, select **Adobe Stock** under **Upload to** and set the generation options for that task. Click **Check Queues**, select the JSON files in **Queue Preview**, then click **Add to Run Queue**.
+2. Switch **Upload to** to **Dreamstime**, set its generation options, and add its selection the same way.
+3. Open **任务队列** and click **启动队列**. The manager uses each task's saved settings and starts the next task after the previous worker exits successfully. A task that reaches its configured new-image limit also advances the queue.
+
+You can also append tasks while a live run is generating images or uploading. Set the next task's platform and generation options, click **追加任务**, then select the JSON files and click **Add to Run Queue**. The preview reads the local checkout and the new task goes to the end of the queue. This works for a run started with **Start Selected** as well as a queued run. If the current task finishes successfully while the preview is open and the queue is empty, adding the task starts it immediately.
+
+Use **Pause Run Queue** to request a stop at a safe boundary. A stopped or failed queued task stays at the head of the queue. Click **启动队列** to retry it with saved progress, or select it and click **移除选中任务** to remove it. If a directly started run fails or is stopped, any tasks you appended wait for you to start the queue. If a selected JSON changes after you add it, review and add the updated selection again. Keep the manager open while the queue runs. Pending tasks are held for the current app session.
 
 ### Production generation routes
 
 Choose **Cloud**, **Local**, or **Both** under **Production images model**. Both routes
-use the same reviewed JSON selection and the existing QC, metadata, staging,
+let you select their JSON queues independently and share the existing QC, metadata, staging,
 and draft upload pipeline. Cloud uses the selected Google image model and
 metadata model. Local generates with MiniMax H3 Image at the queue's resolution
 and aspect ratio, then uses the same selected metadata model and fallback as Cloud.
@@ -148,6 +193,9 @@ each selected route. Cloud retains the **Parallel assets** setting.
 **Both** generates images concurrently. The first batch to finish preparation
 starts uploading. The other batch waits for that upload to finish. Cloud and
 Local tabs show their own totals, generation, metadata, and upload progress.
+Select **Both** before confirming queues to run the two routes together. The
+manager holds a shared production lock, so a second window cannot add a separate
+Cloud run to an active Local-only run.
 The top counters combine both routes. A failure in one route leaves the other route running. Resume
 reuses each route's saved images and uploaded-draft receipts independently.
 Local variants receive distinct AST IDs in the existing registry, so both
@@ -212,6 +260,8 @@ snapshot on another installation, use `stock_batch_manager.py --snapshot-baselin
 with the project's Python. The command refuses to overwrite an existing snapshot.
 
 In live mode, **Check Queues** syncs Git and opens a read-only preview.
+If the worktree is dirty, the worker checks again every five seconds and opens
+a fresh preview when Git is clean. Use **Cancel Queue Check** to stop waiting.
 It reports new and updated JSONs pulled in that sync, pending queues, themes,
 the total images in each queue, and how many are estimated to need generation.
 All queues start unchecked. Click the Cloud or Local status checkbox to choose

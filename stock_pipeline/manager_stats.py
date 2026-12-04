@@ -15,12 +15,35 @@ from threading import Event, Lock
 
 import main as legacy
 
+from . import local_image_test
 from .ai_usage import UsageLedger
 from .batch_manager import (
     COUNTERS, DONE, FAILED, QueueState, has_generated_image, model_call_rows, upload_process, write_report,
 )
-from .gflow_image import GFLOW_MODELS, GFlowImages, GFlowPacing
-from .local_image_test import LOCAL_IMAGE_MODELS
+from .cli_metadata import (
+    AGY_CLI_MODEL,
+    AGY_CLI_PROVIDER,
+    AUTO_METADATA_CHAIN_PRESET,
+    CODEX_CLI_MODEL,
+    CODEX_CLI_PROVIDER,
+    DEFAULT_AGY_EFFORT,
+    DEFAULT_AGY_MODEL,
+    active_metadata_chain_ids,
+    format_metadata_chain_short,
+    load_metadata_chain_config,
+    parse_metadata_chain_spec,
+)
+from .gflow_image import (
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_VERTEX,
+    GFLOW_LOCAL_FALLBACK_ENCODER,
+    GFLOW_LOCAL_FALLBACK_QUANT,
+    GFLOW_LOCAL_FALLBACK_RESOLUTION,
+    GFLOW_MODELS,
+    GFlowImages,
+    GFlowPacing,
+)
+from .local_image_test import LOCAL_GPU_LOCK, LOCAL_IMAGE_MODELS, generate_local_image_bytes
 from .managed_adobe import build_combined_batch, reconcile_receipts
 from .managed_dreamstime import assets_with_sent_csv, upload_dreamstime, uploaded_assets, uploaded_assets_with_timestamps
 from .manager_lanes import LocalStockPipeline
@@ -582,6 +605,7 @@ def run_recovery(
     image_model: str | None = None,
     metadata_model: str | None = None,
     metadata_provider: str | None = None,
+    metadata_chain: str | list[str] | None = None,
     temperature: float = 1.0,
     top_p: float = 0.95,
     max_images: int | None = None,
@@ -592,8 +616,11 @@ def run_recovery(
     upload_platform: str = "adobe",
     prefer_gflow: bool = False,
     gflow_pacing: GFlowPacing | None = None,
+    gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+    local_gpu_lock=None,
     metadata_fallback: Event | None = None,
     nim_unavailable: dict[str, Event] | None = None,
+    metadata_unavailable: dict[str, Event] | None = None,
 ) -> dict:
     """Run targeted recovery for failed images, failed metadata, pending uploads, or all."""
     if mode not in RECOVERY_MODES:
@@ -760,6 +787,9 @@ def run_recovery(
                 return done
 
             def show_asset_stage(aid: str, stage: str, **fields) -> None:
+                if stage == "countdown":
+                    emit({"countdown": fields})
+                    return
                 event = {"asset_id": aid, "stage": stage, **fields}
                 if stage == "preparing":
                     row = registry.get_asset(aid)
@@ -802,15 +832,55 @@ def run_recovery(
             sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
-            if not metadata_provider:
+            resolved_chain: list[str] | None = None
+            cli_metadata_options: dict[str, str] = {}
+            chain_cfg = load_metadata_chain_config(root)
+            if metadata_chain is not None:
+                resolved_chain = parse_metadata_chain_spec(metadata_chain)
+                if not resolved_chain:
+                    resolved_chain = active_metadata_chain_ids(chain_cfg)
+            elif (
+                str(selected_metadata or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET
+                or str(metadata_provider or "").strip().lower() == AUTO_METADATA_CHAIN_PRESET
+            ):
+                resolved_chain = active_metadata_chain_ids(chain_cfg)
+
+            if resolved_chain:
+                metadata_provider = AUTO_METADATA_CHAIN_PRESET
+                selected_metadata = format_metadata_chain_short(resolved_chain)
+                cli_metadata_options = {
+                    "codex_model": chain_cfg.get("codex_model", ""),
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_model": chain_cfg.get("agy_model", DEFAULT_AGY_MODEL),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+            elif not metadata_provider:
                 if metadata_model:
-                    metadata_provider = {
-                        NIM_METADATA_PRESET: "nim",
-                        NEMOTRON_VL_MODEL: "nim",
-                    }.get(selected_metadata.removeprefix("models/"), "vertex")
+                    norm_meta = selected_metadata.removeprefix("models/").strip().lower()
+                    if norm_meta in {CODEX_CLI_MODEL, CODEX_CLI_PROVIDER}:
+                        metadata_provider = CODEX_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("codex_model") or CODEX_CLI_MODEL
+                        cli_metadata_options = {"codex_effort": chain_cfg.get("codex_effort", "low")}
+                    elif norm_meta in {AGY_CLI_MODEL, AGY_CLI_PROVIDER}:
+                        metadata_provider = AGY_CLI_PROVIDER
+                        selected_metadata = chain_cfg.get("agy_model") or AGY_CLI_MODEL
+                        cli_metadata_options = {"agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT)}
+                    else:
+                        metadata_provider = {
+                            NIM_METADATA_PRESET: "nim",
+                            NEMOTRON_VL_MODEL: "nim",
+                        }.get(selected_metadata.removeprefix("models/"), "vertex")
                 else:
                     metadata_provider = legacy.get_default_metadata_provider(root)
+            elif metadata_provider in {CODEX_CLI_PROVIDER, AGY_CLI_PROVIDER}:
+                cli_metadata_options = {
+                    "codex_effort": chain_cfg.get("codex_effort", "low"),
+                    "agy_effort": chain_cfg.get("agy_effort", DEFAULT_AGY_EFFORT),
+                }
+
             report.update(metadata_model=selected_metadata, metadata_provider=metadata_provider)
+            if resolved_chain:
+                report["metadata_chain"] = list(resolved_chain)
 
             will_run_metadata = (mode == "metadata" and bool(metadata_ids)) or (
                 mode == "all" and bool(image_ids or metadata_ids)
@@ -819,6 +889,8 @@ def run_recovery(
                 if metadata_provider == "gemini-developer":
                     legacy.get_gemini_developer_api_key(root)
                 elif metadata_provider == "nim" and selected_metadata in {NIM_METADATA_PRESET, NEMOTRON_VL_MODEL}:
+                    legacy.get_nim_api_key(root)
+                elif resolved_chain == ["nim"]:
                     legacy.get_nim_api_key(root)
 
             pipeline_options = dict(
@@ -836,12 +908,25 @@ def run_recovery(
             )
             if nim_unavailable is not None:
                 pipeline_options["nim_unavailable"] = nim_unavailable
+            if resolved_chain:
+                pipeline_options["metadata_chain"] = resolved_chain
+                pipeline_options["metadata_unavailable"] = (
+                    metadata_unavailable
+                    if metadata_unavailable is not None
+                    else {
+                        key: Event()
+                        for key in ("codex_cli", "agy_cli", "vertex:gemini-4-hydrogen", "vertex:gemini-3.8-flash")
+                    }
+                )
+            if cli_metadata_options:
+                pipeline_options["cli_metadata_options"] = cli_metadata_options
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
                 report["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":
                 pipeline_options["metadata_platform"] = "dreamstime"
 
+            gpu_lock = local_gpu_lock if local_gpu_lock is not None else LOCAL_GPU_LOCK
             cloud_image_options = dict(pipeline_options)
             gflow_model = selected_model.rsplit("/", 1)[-1]
             if prefer_gflow and gflow_model in GFLOW_MODELS and image_ids:
@@ -852,7 +937,44 @@ def run_recovery(
                     pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
+                    fallback_mode=gflow_fallback,
                 )
+                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                    fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
+                    fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
+                    fallback_resolution = GFLOW_LOCAL_FALLBACK_RESOLUTION
+                    fallback_model_id = LOCAL_IMAGE_MODELS[fallback_quant]
+
+                    def _local_fallback_generate(
+                        *, asset_id, asset_dir, prompt, aspect_ratio, resolution, on_stage=None, on_line=None
+                    ):
+                        return generate_local_image_bytes(
+                            project_root=root,
+                            work_dir=asset_dir,
+                            prompt=prompt,
+                            aspect_ratio=aspect_ratio,
+                            resolution=resolution,
+                            text_encoder=fallback_encoder,
+                            image_quant=fallback_quant,
+                            should_stop=stop_generation,
+                            on_stage=on_stage,
+                            on_line=on_line,
+                            gpu_lock=gpu_lock,
+                        )
+
+                    cloud_image_options["local_fallback_generate"] = _local_fallback_generate
+                    cloud_image_options["local_fallback_model"] = fallback_model_id
+                    cloud_image_options["local_fallback_encoder"] = fallback_encoder
+                    cloud_image_options["local_fallback_resolution"] = fallback_resolution
+                    report["gflow_fallback"] = gflow_fallback
+                    try:
+                        local_image_test.local_command(root, fallback_encoder, fallback_quant)
+                    except ValueError as exc:
+                        log(
+                            f"Warning: local fallback ({fallback_quant} / Encoder {fallback_encoder}) "
+                            f"preflight note: {redact(exc)}",
+                            "Generation",
+                        )
 
             def make_local_pipeline(**kwargs):
                 if local_pipeline_factory is not None:
@@ -861,6 +983,7 @@ def run_recovery(
                     should_stop=should_stop,
                     text_encoder=text_encoder,
                     image_quant=image_quant,
+                    local_gpu_lock=gpu_lock,
                     **kwargs,
                 )
 
@@ -1146,7 +1269,7 @@ def run_recovery(
             upload_error = ""
             if upload_platform == "dreamstime":
                 def dreamstime_progress(stage: str, detail: str = "") -> None:
-                    emit({
+                    fields = {
                         "overview": overview(),
                         "upload_progress": {
                             "platform": "dreamstime",
@@ -1155,7 +1278,11 @@ def run_recovery(
                             "done": len(set(ready_ids) & (dreamstime_saved or set())),
                             "total": len(ready_ids),
                         },
-                    })
+                    }
+                    if stage in {"dreamstime_verification", "dreamstime_verification_complete"}:
+                        log(detail, "Dreamstime", **fields)
+                    else:
+                        emit(fields)
 
                 def dreamstime_log(message: str, **fields) -> None:
                     log(message, "Dreamstime", **fields)
