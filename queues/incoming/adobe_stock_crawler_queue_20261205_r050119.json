@@ -1,0 +1,4024 @@
+{
+  "run_id": "TF_category_crawler_20261205_r050119",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-05T05:01:19+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.adobe.com/express/templates/menu/cafe",
+      "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+      "https://www.adobe.com/express/templates/poster/sale",
+      "https://www.faire.com/blog/for-retailers/shelf-talker",
+      "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+      "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+      "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+      "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen",
+      "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+      "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+      "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+      "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Food illustrations",
+        "cn": "食物",
+        "base": "熟食三明治、经典餐牌与外带午餐",
+        "rotation": "重访。前次自取交接侧重订单，本轮验证常见午餐主图及菜名价目区，不重复咖啡和糕点。",
+        "demand": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+        "sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "supply": "宽词显示 303，用途词显示 83 并混排相关结果。实看包括单件水彩、黑白合集及满版餐食图纹，菜单列加纸托细分供给未知。"
+      },
+      {
+        "category": "Backgrounds",
+        "cn": "背景",
+        "base": "零售促销海报、货架价签与报价说明",
+        "rotation": "重访。前次是方格版式，这次验证零售促销版式及实物价签搭配。",
+        "demand": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+        "sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "supply": "宽词显示 8,555，用途词 379，样本包括色场、灯箱边框、促销胶带、门店窗面。货架检索显示 16，实看含空货架与独立白卡。实际轨道与优惠面细分供给未知。"
+      },
+      {
+        "category": "Humor",
+        "cn": "幽默",
+        "base": "日常洗衣与找回消失的袜子",
+        "rotation": "重访。前次研究会议误静音，本轮换为可用于消费品牌和家庭内容的视觉笑点。",
+        "demand": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+        "sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "supply": "宽词显示 32，样本有脏衣堆、洗衣机拟人和家务合集；缺袜漫画词未提取卡。补查显示 9，可辨子集为晾婴儿衣服和等距洗衣房。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "公共场馆亲子护理与婴儿换护设施",
+        "rotation": "重访。上次饮水补给以喷嘴和瓶口示意动作，本轮强调亲子设施识别和多语言文案。",
+        "demand": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+        "sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "supply": "宽词显示 47，样本混有厕所门、男女图形与通用卫生间。婴儿换护设施标识词无卡；换护台补查显示 35，两项误匹配，相关题名 Wickelraum 预览超时。导视细分供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Food illustrations",
+        "query": "sandwich illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=sandwich+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:01:55+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 303,
+        "cards": [
+          {
+            "asset_id": "275215240",
+            "position": 1,
+            "title": "set of hand drawn doodles sandwich",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-hand-drawn-doodles-sandwich/275215240",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/75/21/52/360_F_275215240_NimdeeCoXuQrDtVpPgsikG69Jlc0QgBe.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "直接相关",
+            "visual_observation": "白底三行共多款黑白轮廓三明治及双半组合，馅料分层清楚；整张更像组件合集。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "198608618",
+            "position": 2,
+            "title": "Ham, cheese and vegetable sandwich illustration. Watercolor. Isolate.",
+            "detail_url": "https://stock.adobe.com/my/images/ham-cheese-and-vegetable-sandwich-illustration-watercolor-isolate/198608618",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/98/60/86/360_F_198608618_ccgPVwUdrFh3C9JnS4D4FQDOX2NO7xna.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "直接相关",
+            "visual_observation": "一件正侧水彩三明治居中，火腿与番茄层易辨，下方无包装托层。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "783542262",
+            "position": 3,
+            "title": "sandwich cheese, ham, fast food vector style graphic clipart isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/sandwich-cheese-ham-fast-food-vector-style-graphic-clipart-isolated-on-white-background/783542262",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/83/54/22/360_F_783542262_SsKuc6rknWKt0JUhePtZ7GV5t92sDKcM.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "直接相关",
+            "visual_observation": "粗黑边勾勒全幅单件，叶绿与红番茄层很清晰；可做主体图，缺可排菜单的专用空间。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "200730717",
+            "position": 4,
+            "title": "Hand-drawn club sandwich with fries",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-club-sandwich-with-fries/200730717",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/00/73/07/360_F_200730717_8jNQwHOyllOjHHN5DIMqzB88VYOS6OY4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "直接相关",
+            "visual_observation": "俱乐部三明治带串签，薯条并排置于深色板。可识别套餐，和改盘子版本高度相近。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "123612842",
+            "position": 5,
+            "title": "Isolated watercolor sandwich on white background. Tasty and nutricious snack with vegetables and ham. Lunch time.",
+            "detail_url": "https://stock.adobe.com/my/images/isolated-watercolor-sandwich-on-white-background-tasty-and-nutricious-snack-with-vegetables-and-ham-lunch-time/123612842",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/23/61/28/360_F_123612842_arWgwTWzpTyJmWqfyepjbQi1t6FW0qoQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "572585187",
+            "position": 6,
+            "title": "3d fast food sandwiches",
+            "detail_url": "https://stock.adobe.com/my/images/3d-fast-food-sandwiches/572585187",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/72/58/51/360_F_572585187_pTMWKQH0AHTa0qBU8fjA51rrqVqEkjNx.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "619438121",
+            "position": 7,
+            "title": "Greek wrapped sandwich gyros with tzatziki sauce",
+            "detail_url": "https://stock.adobe.com/my/images/greek-wrapped-sandwich-gyros-with-tzatziki-sauce/619438121",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/19/43/81/360_F_619438121_Ti7vJwfetYQesfpJK7uwSfbe6oO7XhkZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "345043137",
+            "position": 8,
+            "title": "Illustration of submarine sandwich in engraving style. Design element for poster, card, banner, flyer.",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-submarine-sandwich-in-engraving-style-design-element-for-poster-card-banner-flyer/345043137",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/45/04/31/360_F_345043137_irWx0aNtuSGBjZeUyCDJqTiLye8c8aGh.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "597547134",
+            "position": 9,
+            "title": "Picnic day. Hand drawn picnic  basket, drinks, Fruits, cups, plates, food, Element",
+            "detail_url": "https://stock.adobe.com/my/images/picnic-day-hand-drawn-picnic-basket-drinks-fruits-cups-plates-food-element/597547134",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/97/54/71/360_F_597547134_yHIiUPnIQvo6xnrLEoaA2C9Y1wfV15H6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "259766646",
+            "position": 10,
+            "title": "Cartoon Sandwich Icon Isolated On White Background",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-sandwich-icon-isolated-on-white-background/259766646",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/59/76/66/360_F_259766646_ArnksRCHet304jahHFXqlERHkhqMjF6k.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:01:55+08:00",
+            "displayed_results": 303,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "303 results for sandwich illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "sandwich menu background",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=sandwich+menu+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 83,
+        "cards": [
+          {
+            "asset_id": "283939401",
+            "position": 1,
+            "title": "seamless background pattern of breakfast set in dark brown color on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/seamless-background-pattern-of-breakfast-set-in-dark-brown-color-on-white-background/283939401",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/83/93/94/360_F_283939401_cFmDfbH2vfO6FUSjy8R1aCmeeQmu823b.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "部分相关",
+            "visual_observation": "小食及饮品线稿密布，背景节奏统一，未确认无缝边缘；完整文案区缺失。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "648008417",
+            "position": 2,
+            "title": "background with food icons, cooking, food icon background",
+            "detail_url": "https://stock.adobe.com/my/images/background-with-food-icons-cooking-food-icon-background/648008417",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/48/00/84/360_F_648008417_1yYKLeHCBngPbm09kZoWdxqF6tfcwNKQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "部分相关",
+            "visual_observation": "灰色迷你餐饮图标占据整幅，空白分散，适合通用餐饮纹样。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "586162326",
+            "position": 3,
+            "title": "Fast food, street food transparent png icon set",
+            "detail_url": "https://stock.adobe.com/my/images/fast-food-street-food-transparent-png-icon-set/586162326",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/86/16/23/360_F_586162326_QeHmltYS8jFqIBICllMUFHLcGgeQEawI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "372668976",
+            "position": 4,
+            "title": "Raster fast food illustrations in the style of the sketch. Burgers, pizza, sandwiches, fries, burgers. High-quality detailed drawing of elements.",
+            "detail_url": "https://stock.adobe.com/my/images/raster-fast-food-illustrations-in-the-style-of-the-sketch-burgers-pizza-sandwiches-fries-burgers-high-quality-detailed-drawing-of-elements/372668976",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/72/66/89/360_F_372668976_ltqOM0psrbnUEE28Y9ry2XSNt4Z1KA9v.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "部分相关",
+            "visual_observation": "多行黑线汉堡和混杂快餐题材，适合快速识别品类，缺单独标题栏。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "639226827",
+            "position": 5,
+            "title": "Hot dog watercolor illustration isolated on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/hot-dog-watercolor-illustration-isolated-on-transparent-background/639226827",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/39/22/68/360_F_639226827_UnIuJZ3kpKdNZbpVmVU2LH5eDSpG8yuI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "123612842",
+            "position": 6,
+            "title": "Isolated watercolor sandwich on white background. Tasty and nutricious snack with vegetables and ham. Lunch time.",
+            "detail_url": "https://stock.adobe.com/my/images/isolated-watercolor-sandwich-on-white-background-tasty-and-nutricious-snack-with-vegetables-and-ham-lunch-time/123612842",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/23/61/28/360_F_123612842_arWgwTWzpTyJmWqfyepjbQi1t6FW0qoQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "直接相关",
+            "visual_observation": "白底斜置一片烙烤三明治，绿叶和切面易读，无外带纸托。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "101495646",
+            "position": 7,
+            "title": "vector breakfast and morning icon set",
+            "detail_url": "https://stock.adobe.com/my/images/vector-breakfast-and-morning-icon-set/101495646",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/01/49/56/360_F_101495646_YBZLOwR82YxYWpaNxfu4zUxeOSJCU6Ut.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "345043137",
+            "position": 8,
+            "title": "Illustration of submarine sandwich in engraving style. Design element for poster, card, banner, flyer.",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-submarine-sandwich-in-engraving-style-design-element-for-poster-card-banner-flyer/345043137",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/45/04/31/360_F_345043137_irWx0aNtuSGBjZeUyCDJqTiLye8c8aGh.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "62661820",
+            "position": 9,
+            "title": "Fast food chalkboard design set",
+            "detail_url": "https://stock.adobe.com/my/images/fast-food-chalkboard-design-set/62661820",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/62/66/18/360_F_62661820_cFoYYMuXMNNaoGM3mRM2WZrrnYUbWfmy.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "313477791",
+            "position": 10,
+            "title": "Watercolor hand painted breakfast food toasts, avocado, eggs, tomatoes ingredients illustration isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-hand-painted-breakfast-food-toasts-avocado-eggs-tomatoes-ingredients-illustration-isolated-on-white-background/313477791",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/13/47/77/360_F_313477791_RjIeMPf7BqM500Uwqqm1TQ5gvs8Dkmw2.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sandwich menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:01+08:00",
+            "displayed_results": 83,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "83 results for sandwich menu background in images",
+          "We found few exact matches for sandwich menu background. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Backgrounds",
+        "query": "sale background",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=sale+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:10+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 8555,
+        "cards": [
+          {
+            "asset_id": "635239442",
+            "position": 1,
+            "title": "Red background. Empty widescreen backdrop with copy space, usable for social media promotions, events, banners, posters, sale, party, and online web Ads",
+            "detail_url": "https://stock.adobe.com/my/images/red-background-empty-widescreen-backdrop-with-copy-space-usable-for-social-media-promotions-events-banners-posters-sale-party-and-online-web-ads/635239442",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/35/23/94/360_F_635239442_YWv9Ab1LeqzEycT0tj2pkgCYhA0FR0se.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "直接相关",
+            "visual_observation": "红橙横版渐变与细网点纹理，能压白色标题，无价签或陈列物。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1013765237",
+            "position": 2,
+            "title": "red christmas background with snowflakes and golden shiny stars, christmas and new year holiday wallpaper",
+            "detail_url": "https://stock.adobe.com/my/images/red-christmas-background-with-snowflakes-and-golden-shiny-stars-christmas-and-new-year-holiday-wallpaper/1013765237",
+            "preview_url": "https://t3.ftcdn.net/jpg/10/13/76/52/360_F_1013765237_DT2vsztHg2vYYF5z8wjTTllTzXXd4RCf.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "部分相关",
+            "visual_observation": "红色满版光点和雪花强调圣诞档期，页面可排文字但全年用途受限。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "227215665",
+            "position": 3,
+            "title": "Black luxury fabric background with copy space",
+            "detail_url": "https://stock.adobe.com/my/images/black-luxury-fabric-background-with-copy-space/227215665",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/27/21/56/360_F_227215665_8HbqJ2T9djgJU4mkLJJEmesp5XYhlUTk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "630316805",
+            "position": 4,
+            "title": "Blank white gift box open or top view of white present box tied with red ribbon bow isolated on dark red background with shadow minimal conceptual 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-white-gift-box-open-or-top-view-of-white-present-box-tied-with-red-ribbon-bow-isolated-on-dark-red-background-with-shadow-minimal-conceptual-3d-rendering/630316805",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/30/31/68/360_F_630316805_OOydurLnymibZvtQXaT2fkzQExXdRUXe.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "878355426",
+            "position": 5,
+            "title": "Growth chart business strategy up arrow graph finance stock market or increase money profit diagram on financial concept success economy investment background with digital progress trade bar target.",
+            "detail_url": "https://stock.adobe.com/my/images/growth-chart-business-strategy-up-arrow-graph-finance-stock-market-or-increase-money-profit-diagram-on-financial-concept-success-economy-investment-background-with-digital-progress-trade-bar-target/878355426",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/78/35/54/360_F_878355426_Fe7Qb2Mj46sJNCNZW5OOyRxAnODSQAoY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "871016175",
+            "position": 6,
+            "title": "Sale and sold out tags sign. web banner Marketing. Black Friday flash sale. Shopping stickers and badges for merchandise and promotion, special offer, new collection",
+            "detail_url": "https://stock.adobe.com/my/images/sale-and-sold-out-tags-sign-web-banner-marketing-black-friday-flash-sale-shopping-stickers-and-badges-for-merchandise-and-promotion-special-offer-new-collection/871016175",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/71/01/61/360_F_871016175_IfgTS2PrwsI2GsVg3pquajKI5YLXVCFf.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "直接相关",
+            "visual_observation": "带英文 SALE 的红色封条斜跨双角，中央留白较大；角带构图重复风险高。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "949619955",
+            "position": 7,
+            "title": "Abstract digital motion glitch art distorted background with pink, blue, purple pixelated texture. Psychedelic 8bit retro futurism, cyberpunk, webpunk, rave 80s 90s aesthetic techno neon colors design",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-digital-motion-glitch-art-distorted-background-with-pink-blue-purple-pixelated-texture-psychedelic-8bit-retro-futurism-cyberpunk-webpunk-rave-80s-90s-aesthetic-techno-neon-colors-design/949619955",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/49/61/99/360_F_949619955_eLMfeWogYBSnKjO1ctKPlepWQdsCKzQi.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "560893746",
+            "position": 8,
+            "title": "Gold ribbon for Black Friday sale on transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/gold-ribbon-for-black-friday-sale-on-transparent-background/560893746",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/60/89/37/360_F_560893746_UZMfBZWN2p7g8LbI5t7tRyN39Q92jQO8.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "直接相关",
+            "visual_observation": "上、下边沿黑底金字的活动胶带，中间白区宽，具体购物节字样限制复用。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "765853866",
+            "position": 9,
+            "title": "Seasonal sales background with percent discount symbol. Percentage sign on blue background.",
+            "detail_url": "https://stock.adobe.com/my/images/seasonal-sales-background-with-percent-discount-symbol-percentage-sign-on-blue-background/765853866",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/65/85/38/360_F_765853866_TYx5h6IDMly7zTcGe94CSGrCIa12HLS6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "885617033",
+            "position": 10,
+            "title": "Beautiful Indian Vector orange garland of marigold flower & mango leaves for dussehra, diwali, wedding and indian festivals vector background",
+            "detail_url": "https://stock.adobe.com/my/images/beautiful-indian-vector-orange-garland-of-marigold-flower-mango-leaves-for-dussehra-diwali-wedding-and-indian-festivals-vector-background/885617033",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/85/61/70/360_F_885617033_VUEwTP1RPYrNFkQYuVO1yW43MxwBSzC7.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sale background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:10+08:00",
+            "displayed_results": 8555,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "8,555 results for sale background in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Backgrounds",
+        "query": "retail promotion poster background",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=retail+promotion+poster+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 379,
+        "cards": [
+          {
+            "asset_id": "654658563",
+            "position": 1,
+            "title": "Yellow abstract background, creative illustration, background, graphic design, graphic element, advertisement background, poster back ground, banner background",
+            "detail_url": "https://stock.adobe.com/my/images/yellow-abstract-background-creative-illustration-background-graphic-design-graphic-element-advertisement-background-poster-back-ground-banner-background/654658563",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/54/65/85/360_F_654658563_a8A7yM8RSCyFSDgomSUtwib7MKTIGaUC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "部分相关",
+            "visual_observation": "明黄亮线从左下扩散的无字底图，有大面积空白，未表示零售设施或信息层级。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "819530253",
+            "position": 2,
+            "title": "Retro light box frame border with 16:9 aspect ratio,  for web, presentation, thumbnail, cut out,png isolated on transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/retro-light-box-frame-border-with-16-9-aspect-ratio-for-web-presentation-thumbnail-cut-out-png-isolated-on-transparent-background/819530253",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/19/53/02/360_F_819530253_W2yoyzXQHtRTLp8VSKpRIT1Cxr9DLE38.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "直接相关",
+            "visual_observation": "整圈红色复古灯箱边框围住矩形白场，适合标题，但 4 边占用较多安全边距。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "118892025",
+            "position": 3,
+            "title": "Shop in the old house. 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/shop-in-the-old-house-3d-rendering/118892025",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/18/89/20/360_F_118892025_zg0vXpChzjj3bELG1tFr8Jt0jI1UQwLG.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "直接相关",
+            "visual_observation": "灰色店外立面嵌木色展示窗，大白牌居中悬挂，场景信息多于可辅助说明的价格层级。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "127823253",
+            "position": 4,
+            "title": "Black Friday Background Concept create on Old Black Vintage Leather Texture",
+            "detail_url": "https://stock.adobe.com/my/images/black-friday-background-concept-create-on-old-black-vintage-leather-texture/127823253",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/27/82/32/360_F_127823253_szXUNeBh2ErKLMHr5FqHqm4g4RqPBZzt.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "141296516",
+            "position": 5,
+            "title": "Store interior with empty supermarket shelves",
+            "detail_url": "https://stock.adobe.com/my/images/store-interior-with-empty-supermarket-shelves/141296516",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/41/29/65/360_F_141296516_yEL6jNFM3dnDK6bnwmNfajGmTo1grfpg.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "237172809",
+            "position": 6,
+            "title": "Interior Of Supermarket With Shelves And Products",
+            "detail_url": "https://stock.adobe.com/my/images/interior-of-supermarket-with-shelves-and-products/237172809",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/37/17/28/360_F_237172809_GBqMMGNpqhJtlKTnJ2WFLgeE2X4PWZcd.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "393183473",
+            "position": 7,
+            "title": "3d rendering of Black Week Super Sale. Realistic black gifts boxes. Pattern with black gift box. Dark background golden text lettering. Horizontal banner, poster, header website.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-black-week-super-sale-realistic-black-gifts-boxes-pattern-with-black-gift-box-dark-background-golden-text-lettering-horizontal-banner-poster-header-website/393183473",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/93/18/34/360_F_393183473_W9V85eLpuPyhx8K6TAHrbinvr8stPDBm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "部分相关",
+            "visual_observation": "黑底金色礼物围绕巨大促销文字，重心鲜明，字与节日活动专用。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "180733201",
+            "position": 8,
+            "title": "Blank banner X-Stands tree displays isolated over white background . 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-banner-x-stands-tree-displays-isolated-over-white-background-3d-rendering/180733201",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/80/73/32/360_F_180733201_qk2Zzrj7VIlJezNAGJqZqzf2jzTzifeP.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268518139",
+            "position": 9,
+            "title": "Gray building exterior with mock up posters",
+            "detail_url": "https://stock.adobe.com/my/images/gray-building-exterior-with-mock-up-posters/268518139",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/68/51/81/360_F_268518139_kOj566cuF5O7hILJA2vTJnidtDFxMhcw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "100300247",
+            "position": 10,
+            "title": "Large blank banner in a shop window at night, mock up",
+            "detail_url": "https://stock.adobe.com/my/images/large-blank-banner-in-a-shop-window-at-night-mock-up/100300247",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/00/30/02/360_F_100300247_d3YOhBL220PS87CMsgNN6GAOS7YkwNaP.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail promotion poster background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:21+08:00",
+            "displayed_results": 379,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "379 results for retail promotion poster background in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Humor",
+        "query": "laundry cartoon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=laundry+cartoon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:31+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 32,
+        "cards": [
+          {
+            "asset_id": "25104288",
+            "position": 1,
+            "title": "Dirty Laundry",
+            "detail_url": "https://stock.adobe.com/my/images/dirty-laundry/25104288",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/25/10/42/360_F_25104288_LNAOdbcSVI2hUKSlH3DELs7T4gZd6I6H.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "直接相关",
+            "visual_observation": "狭长竖画里人物端着手提篮，彩衣堆高远超篮沿，夸张负担读感清楚。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "100648339",
+            "position": 2,
+            "title": "Yellow Sponge",
+            "detail_url": "https://stock.adobe.com/my/images/yellow-sponge/100648339",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/00/64/83/360_F_100648339_Axu02Fkh2yOqLi8oaf2nG4ACpK0q7cn7.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "误匹配",
+            "visual_observation": "海绵以笑脸和双手拟人，周围水花和泡沫，多用于清洁，缺洗衣物件。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "175912800",
+            "position": 3,
+            "title": "Washer character behind white board",
+            "detail_url": "https://stock.adobe.com/my/images/washer-character-behind-white-board/175912800",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/75/91/28/360_F_175912800_LBpOHtraul15kbRvY044UFSTqSgyCzDN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "直接相关",
+            "visual_observation": "灰色滚筒机装一对拟人白手套并指向白牌，现成文字区大，物件拟人表达常见。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "81992969",
+            "position": 4,
+            "title": "house",
+            "detail_url": "https://stock.adobe.com/my/images/house/81992969",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/81/99/29/360_F_81992969_6K5wDNA0ToDyWcKvFj5eZosDYUPVhtQd.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "595359234",
+            "position": 5,
+            "title": "Soap foam bubbles. Cartoon bath suds of shampoo.",
+            "detail_url": "https://stock.adobe.com/my/images/soap-foam-bubbles-cartoon-bath-suds-of-shampoo/595359234",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/95/35/92/360_F_595359234_uw33DqteToQXcCLJeKpEGrzQtXoc2siz.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "332741362",
+            "position": 6,
+            "title": "House husband set. Man doing laundry, ironing, feeding baby. Flat illustrations. Parental leave, father at home concept for banner, website design or landing web page",
+            "detail_url": "https://stock.adobe.com/my/images/house-husband-set-man-doing-laundry-ironing-feeding-baby-flat-illustrations-parental-leave-father-at-home-concept-for-banner-website-design-or-landing-web-page/332741362",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/32/74/13/360_F_332741362_Pyp08bfBiqV5OnrB4zzaRQw8PAUR4GNJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "部分相关",
+            "visual_observation": "多个家务小场景分行排布，洗衣、熨烫与育儿都出现，难表达一次丢袜笑点。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "114407695",
+            "position": 7,
+            "title": "watercolor sketch of iron on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-sketch-of-iron-on-a-white-background/114407695",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/14/40/76/360_F_114407695_911RSduwYdzoTZAxXSQikrvJYQahBBmA.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "809924263",
+            "position": 8,
+            "title": "Doodle line art inspired by tangled thread illustration ribbon drawing that can be used for sticker, book, scrapbook, icon, decorative, e.t.c cute with black color",
+            "detail_url": "https://stock.adobe.com/my/images/doodle-line-art-inspired-by-tangled-thread-illustration-ribbon-drawing-that-can-be-used-for-sticker-book-scrapbook-icon-decorative-e-t-c-cute-with-black-color/809924263",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/09/92/42/360_F_809924263_S48SzwX3i9OuayvGKOCRKNQijN5EwPhm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "81022456",
+            "position": 9,
+            "title": "iron for ironing",
+            "detail_url": "https://stock.adobe.com/my/images/iron-for-ironing/81022456",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/02/24/360_F_81022456_T42Mlq5kiuU7AvqVoQicusVz3ZINLzxf.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "318940690",
+            "position": 10,
+            "title": "Hand washing laundry flat icon set",
+            "detail_url": "https://stock.adobe.com/my/images/hand-washing-laundry-flat-icon-set/318940690",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/18/94/06/360_F_318940690_Hp2tgHpqSohSqpxVsNSKXeyXRkjp3iMB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry cartoon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:31+08:00",
+            "displayed_results": 32,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "32 results for laundry cartoon in images",
+          "We found few exact matches for laundry cartoon. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Humor",
+        "query": "missing sock cartoon",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=missing+sock+cartoon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:42+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Icons",
+        "query": "restroom sign",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=restroom+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:02:51+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 47,
+        "cards": [
+          {
+            "asset_id": "613302687",
+            "position": 1,
+            "title": "Man and woman figure black icon. Restroom symbol",
+            "detail_url": "https://stock.adobe.com/my/images/man-and-woman-figure-black-icon-restroom-symbol/613302687",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/13/30/26/360_F_613302687_TZQgiasEStVPMYemDEkzI9olIGdMXG9k.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "白底黑色标准男女形象并排，视觉语言清楚，但两人所示为常规厕所。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "304745547",
+            "position": 2,
+            "title": "Toilet  Sign Icon Neon Light Glowing Woman and Man",
+            "detail_url": "https://stock.adobe.com/my/images/toilet-sign-icon-neon-light-glowing-woman-and-man/304745547",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/04/74/55/360_F_304745547_bC7eslF8sm0N4ezWPSicepSqwztrooxF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "夜间砖墙上的蓝色与粉色人物轮廓，左右箭头各对一人，不能识别亲子功能。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "260119552",
+            "position": 3,
+            "title": "Shower sign pictogram",
+            "detail_url": "https://stock.adobe.com/my/images/shower-sign-pictogram/260119552",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/60/11/95/360_F_260119552_sKNbnMw6vpXQmHbA6ya6343FbyZGWa3E.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "250259489",
+            "position": 4,
+            "title": "WC, toilets. Two closed doors on gray wall and tiled floor background, banner. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/wc-toilets-two-closed-doors-on-gray-wall-and-tiled-floor-background-banner-3d-illustration/250259489",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/50/25/94/360_F_250259489_7pDfMriJfnqtlBrVVdaOBGXXeWvWm1xk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "两扇白门和灰墙构图宽阔，小型男女图形标在门扇，适合室内导视语境。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "609715736",
+            "position": 5,
+            "title": "Kawaii pink toilet bowl drawing with funny smiling face. Simple and cute cartoon illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/kawaii-pink-toilet-bowl-drawing-with-funny-smiling-face-simple-and-cute-cartoon-illustration/609715736",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/09/71/57/360_F_609715736_f469wFfAjlEeXjZIVGfnUXpFR30lCdNj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "误匹配",
+            "visual_observation": "拟人粉色马桶配笑脸和爱心，夸张卫生器具，并非设施标志。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "542502386",
+            "position": 6,
+            "title": "Man and woman, male and female sign. WC symbol",
+            "detail_url": "https://stock.adobe.com/my/images/man-and-woman-male-and-female-sign-wc-symbol/542502386",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/42/50/23/360_F_542502386_aLQuciJ6lmt6sByA4FEPkV7eyOXswn2X.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "55421361",
+            "position": 7,
+            "title": "Ladies neon sign.",
+            "detail_url": "https://stock.adobe.com/my/images/ladies-neon-sign/55421361",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/55/42/13/360_F_55421361_w4mwsDL5KGh8EbibJPjRW6t4xFDhA7ix.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "577083807",
+            "position": 8,
+            "title": "A sign indicating the toilet for men and women",
+            "detail_url": "https://stock.adobe.com/my/images/a-sign-indicating-the-toilet-for-men-and-women/577083807",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/77/08/38/360_F_577083807_U7nNcraAPxAxNJplolNeMUCkPWtey07W.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "12943329",
+            "position": 9,
+            "title": "WC Toilette Mann & Frau",
+            "detail_url": "https://stock.adobe.com/my/images/wc-toilette-mann-frau/12943329",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/12/94/33/360_F_12943329_4MGzXHLJZZZpjimvyoLISCQpZqRSguYa.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "221817193",
+            "position": 10,
+            "title": "Container toilet exterior #2, 3D render",
+            "detail_url": "https://stock.adobe.com/my/images/container-toilet-exterior-2-3d-render/221817193",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/21/81/71/360_F_221817193_AOjsBf3qaPARCEm5THsbB1TNJAhqHEwI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "restroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:02:51+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "47 results for restroom sign in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "baby changing station sign",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=baby+changing+station+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:03:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Backgrounds",
+        "query": "retail shelf sign",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=retail+shelf+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:03:17+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 16,
+        "cards": [
+          {
+            "asset_id": "726029919",
+            "position": 1,
+            "title": "Store Shelves, Empty Shelf Display, Marketing Mockup",
+            "detail_url": "https://stock.adobe.com/my/images/store-shelves-empty-shelf-display-marketing-mockup/726029919",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/26/02/99/360_F_726029919_md141hj9pBf8FvRl5PLtWWFwm3cr1Jjy.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "部分相关",
+            "visual_observation": "正面整组灰色穿孔货架，层板薄边出色，无价签或前伸优惠牌。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "392866866",
+            "position": 2,
+            "title": "Blank White Advertising PVC shelf wobbler plastic shelf dangler for shopping centers. 3d render illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/blank-white-advertising-pvc-shelf-wobbler-plastic-shelf-dangler-for-shopping-centers-3d-render-illustration/392866866",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/92/86/68/360_F_392866866_KkUBpqSFATw1GQIQbHc8HzGYv0h6BU4L.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "108723248",
+            "position": 3,
+            "title": "Blank trade show booth mock up",
+            "detail_url": "https://stock.adobe.com/my/images/blank-trade-show-booth-mock-up/108723248",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/08/72/32/360_F_108723248_qYqYZSyJikbXBKcgqdXXwfNTfrk7SAd9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "450646537",
+            "position": 4,
+            "title": "Blank white rectangular advertising PVC shelf Wobbler, mockup of plastic shelf dangler for shopping centres, 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/blank-white-rectangular-advertising-pvc-shelf-wobbler-mockup-of-plastic-shelf-dangler-for-shopping-centres-3d-illustration/450646537",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/50/64/65/360_F_450646537_PBS4rrdAR5zFVcDPK5Hc4d51APMWuYHx.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "直接相关",
+            "visual_observation": "白色矩形促销牌单独置于浅灰背景，顶部短夹与轻阴影说明实体深度；未显示价签轨道或上方标题区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "343771288",
+            "position": 5,
+            "title": "Text sign showing Pharmacy. Business photo text shop or hospital dispensary where medicinal drugs are sold Board color background plank attached string panel rectangle empty surface",
+            "detail_url": "https://stock.adobe.com/my/images/text-sign-showing-pharmacy-business-photo-text-shop-or-hospital-dispensary-where-medicinal-drugs-are-sold-board-color-background-plank-attached-string-panel-rectangle-empty-surface/343771288",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/43/77/12/360_F_343771288_jWeiB4V8K6n9bnUOIYOH8r8sImqOM1Bw.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268229665",
+            "position": 6,
+            "title": "Empty new shop interior with shelving and clean signboard copy space, mock up design store interior, 3d render illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/empty-new-shop-interior-with-shelving-and-clean-signboard-copy-space-mock-up-design-store-interior-3d-render-illustration/268229665",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/22/96/360_F_268229665_rZRu0gfrrTsYuSD2YCWKO98uyFJbWQND.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "671245845",
+            "position": 7,
+            "title": "Pharmacy building isolated on transparent  background. 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/pharmacy-building-isolated-on-transparent-background-3d-illustration/671245845",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/71/24/58/360_F_671245845_OVjb62kj9AmiKjVa1aES7jftPFRxzbfC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "235077380",
+            "position": 8,
+            "title": "Blank Advertising Banner Stand near Market Shelving Rack with Blank Products or Goods in Clay Style as Supermarket Interior. 3d Rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-advertising-banner-stand-near-market-shelving-rack-with-blank-products-or-goods-in-clay-style-as-supermarket-interior-3d-rendering/235077380",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/35/07/73/360_F_235077380_I38O1AjCHb1omurK9KDYKt48tf36Ykzg.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "567341304",
+            "position": 9,
+            "title": "3D illustration Rendering. Supermarket aisle with empty green shopping cart",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-rendering-supermarket-aisle-with-empty-green-shopping-cart/567341304",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/67/34/13/360_F_567341304_wLluACu6uVCEAGS9jRTcEZv9bvNYeBID.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "290259582",
+            "position": 10,
+            "title": "Metal prefabricated shelf display case for a supermarket. 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/metal-prefabricated-shelf-display-case-for-a-supermarket-3d-illustration/290259582",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/90/25/95/360_F_290259582_hfvwNFlRYOUotIk90auSrVTaPRyA9kch.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "retail shelf sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:17+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "16 results for retail shelf sign in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Humor",
+        "query": "laundry socks",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=laundry+socks&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:03:27+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 9,
+        "cards": [
+          {
+            "asset_id": "704320300",
+            "position": 1,
+            "title": "Baby clothes hanging on a rope isolated on white background. Watercolor hand drawn illustration. Kids clothing, socks, eucalyptus branch.  Perfect for cards, invitations and packaging.",
+            "detail_url": "https://stock.adobe.com/my/images/baby-clothes-hanging-on-a-rope-isolated-on-white-background-watercolor-hand-drawn-illustration-kids-clothing-socks-eucalyptus-branch-perfect-for-cards-invitations-and-packaging/704320300",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/04/32/03/360_F_704320300_pUlsMYTJs7llIBKmhGqdoNCwXoNEozW7.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "一根棉绳挂婴儿服和一对小袜，浅背景与同色小件容易识别；无配对丢失笑点。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "204990936",
+            "position": 2,
+            "title": "Collection of colorful knitted socks, watercolour illustration. Warm, soft, contrast, joyful and cozy. Hand painted water colour drawing on white, isolated clip art for design and decoration.",
+            "detail_url": "https://stock.adobe.com/my/images/collection-of-colorful-knitted-socks-watercolour-illustration-warm-soft-contrast-joyful-and-cozy-hand-painted-water-colour-drawing-on-white-isolated-clip-art-for-design-and-decoration/204990936",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/04/99/09/360_F_204990936_GptQ4wsicZVlCIbnvG9VU5lwDzk5hnun.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "25104288",
+            "position": 3,
+            "title": "Dirty Laundry",
+            "detail_url": "https://stock.adobe.com/my/images/dirty-laundry/25104288",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/25/10/42/360_F_25104288_LNAOdbcSVI2hUKSlH3DELs7T4gZd6I6H.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "321250087",
+            "position": 4,
+            "title": "set of childish clothes watercolor isolated",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-childish-clothes-watercolor-isolated/321250087",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/21/25/00/360_F_321250087_aK31ZqMMvMlMdIj0CJNpHdI55DY2utkL.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "126737079",
+            "position": 5,
+            "title": "Clothesline",
+            "detail_url": "https://stock.adobe.com/my/images/clothesline/126737079",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/26/73/70/360_F_126737079_IxPafQXIxr4qsUFChYiWxvy1NkT4auei.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "651608685",
+            "position": 6,
+            "title": "3D Isometric Flat  Conceptual Illustration of Laundry Room Interior, Household scene with Washing Machine and other Laundry Stuff",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-laundry-room-interior-household-scene-with-washing-machine-and-other-laundry-stuff/651608685",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/51/60/86/360_F_651608685_lkiTcra46XzXr3YddBl29bwpTXY1l5vX.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "部分相关",
+            "visual_observation": "等距蓝色洗衣房内均置机器、空晾架和瓶罐，空间清楚，没出现单只袜或床笠。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "215528909",
+            "position": 7,
+            "title": "洗濯物",
+            "detail_url": "https://stock.adobe.com/my/images/%E6%B4%97%E6%BF%AF%E7%89%A9/215528909",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/15/52/89/360_F_215528909_3nq8jJpanoYTRQQNzWRku64TGRDGR4OL.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "361411856",
+            "position": 8,
+            "title": "boy with a turban on his head plays the flute and a snake-shaped sock comes out of a dirty laundry basket. isolated",
+            "detail_url": "https://stock.adobe.com/my/images/boy-with-a-turban-on-his-head-plays-the-flute-and-a-snake-shaped-sock-comes-out-of-a-dirty-laundry-basket-isolated/361411856",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/61/41/18/360_F_361411856_F5NN6mac2JrSJVifsvXdrGKvAaEPf80k.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1077041018",
+            "position": 9,
+            "title": "3D Isometric Flat  Illustration of Laundry Day, Household Routines",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-illustration-of-laundry-day-household-routines/1077041018",
+            "preview_url": "https://t3.ftcdn.net/jpg/10/77/04/10/360_F_1077041018_wMQdCYk8DecneCSRaRoY6hwU8txXPp6s.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "laundry socks",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:27+08:00",
+            "displayed_results": 9,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "9 results for laundry socks in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "changing table illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=changing+table+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-05T05:03:36+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 35,
+        "cards": [
+          {
+            "asset_id": "174328390",
+            "position": 1,
+            "title": "Silhouettes of successful business people working on meeting. Sketch with colourful water colour effects",
+            "detail_url": "https://stock.adobe.com/my/images/silhouettes-of-successful-business-people-working-on-meeting-sketch-with-colourful-water-colour-effects/174328390",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/74/32/83/360_F_174328390_zMNZ0I5jGuzvYCWQ6w47HbSQk1ZtJ1l8.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "误匹配",
+            "visual_observation": "多人围会议桌，横版留白充足，但属于商务会议场景。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "78857126",
+            "position": 2,
+            "title": "Wickelraum",
+            "detail_url": "https://stock.adobe.com/my/images/wickelraum/78857126",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/78/85/71/360_F_78857126_pST5Jqx8ULZqcNN9grOej3cD0C7D18Dh.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "126427751",
+            "position": 3,
+            "title": "Table with numerical data",
+            "detail_url": "https://stock.adobe.com/my/images/table-with-numerical-data/126427751",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/26/42/77/360_F_126427751_2jYPs0E6pkf6n8XhGMCy4aJWyLtEfxLY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "342305026",
+            "position": 4,
+            "title": "3d rendering interior of cozy living room. Remote working and work from home is a new business trend.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-interior-of-cozy-living-room-remote-working-and-work-from-home-is-a-new-business-trend/342305026",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/42/30/50/360_F_342305026_K8gzsQdXQTnuqXU4xOykCqV8abg9TUqd.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "124663993",
+            "position": 5,
+            "title": "Solo chair and blank picture frame background",
+            "detail_url": "https://stock.adobe.com/my/images/solo-chair-and-blank-picture-frame-background/124663993",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/24/66/39/360_F_124663993_QR2Cg1koUebgwYU23sEH8tVGI2Sz7QPO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "57126390",
+            "position": 6,
+            "title": "The chalkboard on which is written in chalk \" Meeting cancelled\"",
+            "detail_url": "https://stock.adobe.com/my/images/the-chalkboard-on-which-is-written-in-chalk-meeting-cancelled/57126390",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/57/12/63/360_F_57126390_nZn5SFu0yN3eaAAGnlaWt2drYOdmB5fp.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "711962948",
+            "position": 7,
+            "title": "3D Isometric Flat  Conceptual Illustration of PDF To Word Converter , Converting or Exchanging Different File Formats",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-pdf-to-word-converter-converting-or-exchanging-different-file-formats/711962948",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/11/96/29/360_F_711962948_tH7k8ovzATAA3swGk9lyVqNlTXJso0Pd.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "误匹配",
+            "visual_observation": "文件转换流程以电脑屏幕和红箭头居中，不是婴儿设施。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "176604941",
+            "position": 8,
+            "title": "Black and wooden bedroom interior",
+            "detail_url": "https://stock.adobe.com/my/images/black-and-wooden-bedroom-interior/176604941",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/76/60/49/360_F_176604941_oUjPSWC8pbZbBkOUWLRE8PrzkXH2JBly.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "373709593",
+            "position": 9,
+            "title": "Messy room with scattered stuff",
+            "detail_url": "https://stock.adobe.com/my/images/messy-room-with-scattered-stuff/373709593",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/73/70/95/360_F_373709593_Gt4JrjVFwz3fEhgw4OBKXysAkc8UPOyW.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "286716204",
+            "position": 10,
+            "title": "Computer Technology Concept. The System Unit, Monitor, Keyboard and Mouse in front of Modern Laptop Computer. 3d Rendering",
+            "detail_url": "https://stock.adobe.com/my/images/computer-technology-concept-the-system-unit-monitor-keyboard-and-mouse-in-front-of-modern-laptop-computer-3d-rendering/286716204",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/86/71/62/360_F_286716204_Lg5d8nrROtm0mQzmKdGVDeO2oM14GwKR.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "changing table illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-05T05:03:36+08:00",
+            "displayed_results": 35,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "35 results for changing table illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "sandwich illustration",
+          "asset_ids": [
+            "275215240",
+            "198608618",
+            "783542262",
+            "200730717"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "sandwich menu background",
+          "asset_ids": [
+            "283939401",
+            "648008417",
+            "372668976",
+            "123612842"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "query": "sale background",
+          "asset_ids": [
+            "635239442",
+            "1013765237",
+            "871016175",
+            "560893746"
+          ],
+          "positions": [
+            1,
+            2,
+            6,
+            8
+          ]
+        },
+        {
+          "query": "retail promotion poster background",
+          "asset_ids": [
+            "654658563",
+            "819530253",
+            "118892025",
+            "393183473"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "query": "laundry cartoon",
+          "asset_ids": [
+            "25104288",
+            "100648339",
+            "175912800",
+            "332741362"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "query": "missing sock cartoon",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "restroom sign",
+          "asset_ids": [
+            "613302687",
+            "304745547",
+            "250259489",
+            "609715736"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "baby changing station sign",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "retail shelf sign",
+          "asset_ids": [
+            "726029919",
+            "392866866",
+            "450646537",
+            "343771288"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "laundry socks",
+          "asset_ids": [
+            "704320300",
+            "204990936",
+            "651608685",
+            "361411856"
+          ],
+          "positions": [
+            1,
+            2,
+            6,
+            8
+          ]
+        },
+        {
+          "query": "changing table illustration",
+          "asset_ids": [
+            "174328390",
+            "78857126",
+            "711962948"
+          ],
+          "positions": [
+            1,
+            2,
+            7
+          ]
+        }
+      ],
+      "additional_sampling": [],
+      "preview_retry_rule": "预览无 HTTP 响应允许一次低频重试。验证、限流或封锁立即停止访问受阻来源。",
+      "external_scope": "外部实例按类别核对一项，优先实际餐牌、零售目录、视觉广告及换护台说明；与 Adobe 样本独立。"
+    },
+    "statistics": {
+      "raw_cards": 89,
+      "unique_assets": 86,
+      "preview_attempted": 35,
+      "preview_completed": 30,
+      "preview_failed_or_unclear": 5,
+      "preview_not_attempted": 51,
+      "visual_coverage_percent": 34.9,
+      "per_category": {
+        "Food illustrations": {
+          "raw_cards": 20,
+          "unique_assets": 18,
+          "preview_attempted": 8,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 10,
+          "coverage_percent": 44.4
+        },
+        "Backgrounds": {
+          "raw_cards": 30,
+          "unique_assets": 30,
+          "preview_attempted": 12,
+          "preview_completed": 10,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 18,
+          "coverage_percent": 33.3
+        },
+        "Humor": {
+          "raw_cards": 19,
+          "unique_assets": 18,
+          "preview_attempted": 8,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 10,
+          "coverage_percent": 33.3
+        },
+        "Icons": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 7,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 1,
+          "not_attempted": 13,
+          "coverage_percent": 30.0
+        }
+      },
+      "repeated_ids": {
+        "123612842": 2,
+        "345043137": 2,
+        "25104288": 2
+      }
+    },
+    "history": {
+      "verified_main": "776515b01de584679c1bf3415e0b8447e986b428",
+      "incoming_files": 43,
+      "incoming_assets": 390,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 92,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录顺序采集。缺袜漫画与换护设施标识两条用途词未提取到卡，供给未知。部分有数字的查询混排相近结果。计划预览中无 HTTP 响应者依预案继续一次低频复查，记录最终状态。未入抽样的素材仅见标题与元数据。JPG 预览只能判断已实看的主体与布局，无法证实透明通道、四边拼接和原图品质。外部 4 项视觉另行统计。Massport PDF 公网下载未取得有效 PDF，未计实看，换护设施改用机场公开说明与实际核对过的公开规格图。模板、案例、结果数与位置不代表销量、下载量。Known Similar Content 登记及研究页已核对，未同步稿件及后台反馈不可访问。",
+    "external_visual_evidence": [
+      {
+        "reference_id": "F-EXT-01",
+        "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+        "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+      },
+      {
+        "reference_id": "B-EXT-01",
+        "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+        "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+      },
+      {
+        "reference_id": "H-EXT-01",
+        "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+        "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+      },
+      {
+        "reference_id": "I-EXT-01",
+        "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+        "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Two Sandwich Halves in an Open Deli Paper Cradle",
+        "target_buyer": "熟食店和餐厅菜单设计师",
+        "design_reuse_cases": [
+          "三明治菜单主图",
+          "外带午餐推广卡"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "用同一个展开纸托托住两半食物，一半端面朝前说明馅料，另一半显示完整面包轮廓，留一块独立菜单列",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 275215240 有两半组合但为九款黑白合集，Adobe 123612842 为一片切面；旧 Open Bread Crumb Bakery Banner with a Quiet Header 仅表现面包组织，本案利用端面与低纸托同时交代品类和外带方式",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "熟食店和餐厅菜单设计师可在三明治菜单主图、外带午餐推广卡使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "用同一个展开纸托托住两半食物，一半端面朝前说明馅料，另一半显示完整面包轮廓，留一块独立菜单列",
+          "decision": "Adobe 275215240 有两半组合但为九款黑白合集，Adobe 123612842 为一片切面；旧 Open Bread Crumb Bakery Banner with a Quiet Header 仅表现面包组织，本案利用端面与低纸托同时交代品类和外带方式"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/set-of-hand-drawn-doodles-sandwich/275215240",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r111035.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Long Baguette Sandwich with Three Lunch Portion Marks",
+        "target_buyer": "烘焙店与企业订餐编辑",
+        "design_reuse_cases": [
+          "拼单指南",
+          "分享份量菜单"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "用一个较长面包卷内的三段摆放关系表现可分餐",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要真实菜单的份量版式例证，避免与 C01 重叠",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "烘焙店与企业订餐编辑可在拼单指南、分享份量菜单使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "用一个较长面包卷内的三段摆放关系表现可分餐",
+          "decision": "需要真实菜单的份量版式例证，避免与 C01 重叠"
+        }
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Wrapped Sandwich with One Open Tasting End",
+        "target_buyer": "餐食配送商和便利店内容商",
+        "design_reuse_cases": [
+          "货架说明卡",
+          "午餐活动横幅"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "修整纸包开口使食材在一端露脸并与纸带区分",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "还需确认纸包和可见食材的具体任务，仍与 C01 的纸托相近",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "餐食配送商和便利店内容商可在货架说明卡、午餐活动横幅使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "修整纸包开口使食材在一端露脸并与纸带区分",
+          "decision": "还需确认纸包和可见食材的具体任务，仍与 C01 的纸托相近"
+        }
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Sandwich Ingredient Stripes Visible Under a Lifted Top Slice",
+        "target_buyer": "菜单编辑和熟食供应商",
+        "design_reuse_cases": [
+          "定制馅料提示",
+          "套餐推广页"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "轻微抬起顶片观察三层馅料，短说明区共享阴影",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需证实需要一次看三层的实例，样本已多见单件层叠，错位可能变成食物悬浮",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "菜单编辑和熟食供应商可在定制馅料提示、套餐推广页使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "轻微抬起顶片观察三层馅料，短说明区共享阴影",
+          "decision": "需证实需要一次看三层的实例，样本已多见单件层叠，错位可能变成食物悬浮"
+        }
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Paper Divider Separating a Sandwich and a Side",
+        "target_buyer": "学校餐饮设计和办公餐配商",
+        "design_reuse_cases": [
+          "便当说明",
+          "双品菜单插图"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "把纸隔条与餐食的相对位置用于读清一主一配",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查分餐盒和菜单是否使用这种版式，菜品配对太模糊",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "学校餐饮设计和办公餐配商可在便当说明、双品菜单插图使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "把纸隔条与餐食的相对位置用于读清一主一配",
+          "decision": "需查分餐盒和菜单是否使用这种版式，菜品配对太模糊"
+        }
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Club Sandwich and Fries on a White Plate",
+        "target_buyer": "餐厅外卖和菜单编辑",
+        "design_reuse_cases": [
+          "菜单封面",
+          "外卖宣传"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "仅换盘形并移动薯条",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 200730717 实看为俱乐部三明治配薯条，改盘子仍是同一组合",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "餐厅外卖和菜单编辑可在菜单封面、外卖宣传使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "仅换盘形并移动薯条",
+          "decision": "Adobe 200730717 实看为俱乐部三明治配薯条，改盘子仍是同一组合"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/hand-drawn-club-sandwich-with-fries/200730717"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Vintage Sub Sandwich with Crosshatched Shadows",
+        "target_buyer": "熟食营销与食谱设计",
+        "design_reuse_cases": [
+          "餐牌页脚",
+          "食谱图"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "缩短版画三明治并改阴影方向",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 345043137 已有同类雕刻风长三明治，原题用途没有新增",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "熟食营销与食谱设计可在餐牌页脚、食谱图使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "缩短版画三明治并改阴影方向",
+          "decision": "Adobe 345043137 已有同类雕刻风长三明治，原题用途没有新增"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/illustration-of-submarine-sandwich-in-engraving-style-design-element-for-poster-card-banner-flyer/345043137"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "theme": "Independent Sandwich Components on Transparent Canvas",
+        "target_buyer": "外卖平台模板与剪辑师",
+        "design_reuse_cases": [
+          "菜单模块覆层",
+          "视频餐食标签"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "把面包和馅料拆成可叠图层",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "可拆分组件用途要求真透明与独立图层",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "外卖平台模板与剪辑师可在菜单模块覆层、视频餐食标签使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "把面包和馅料拆成可叠图层",
+          "decision": "可拆分组件用途要求真透明与独立图层"
+        }
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Blank Shelf Offer Tab with a Separate Price Rail",
+        "target_buyer": "独立零售店和陈列供应商",
+        "design_reuse_cases": [
+          "店内促销海报",
+          "货架价格与优惠说明页"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "短色块作为前伸货架促销插片，直的价签轨仍可见，上方另外留标题区",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 450646537 为单独白卡、726029919 为整组空货架，B-EXT-01 为已有文字的夹牌目录，旧 Blank Holiday Gift Tag and Label Object Sheet 是礼品吊牌陈列，旧 Ticket Stub Perforation on Blank Warm Card 是平面打孔；本案把独立的促销插片与价签轨分层放到同一实物位置",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "独立零售店和陈列供应商可在店内促销海报、货架价格与优惠说明页使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "短色块作为前伸货架促销插片，直的价签轨仍可见，上方另外留标题区",
+          "decision": "Adobe 450646537 为单独白卡、726029919 为整组空货架，B-EXT-01 为已有文字的夹牌目录，旧 Blank Holiday Gift Tag and Label Object Sheet 是礼品吊牌陈列，旧 Ticket Stub Perforation on Blank Warm Card 是平面打孔；本案把独立的促销插片与价签轨分层放到同一实物位置"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/blank-white-rectangular-advertising-pvc-shelf-wobbler-mockup-of-plastic-shelf-dangler-for-shopping-centres-3d-illustration/450646537",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_christmas_traditional_queue_2026W48_r01.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Front Window Lower Trim with Product and Offer Zones",
+        "target_buyer": "活动零售商与小店设计师",
+        "design_reuse_cases": [
+          "快闪店故事页",
+          "街窗售卖通知"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "在窗下方组织短饰边、陈列区和右上优惠区",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查反光处理和实际街窗标贴可读性；历史有多种留白展台",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "活动零售商与小店设计师可在快闪店故事页、街窗售卖通知使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "在窗下方组织短饰边、陈列区和右上优惠区",
+          "decision": "需查反光处理和实际街窗标贴可读性；历史有多种留白展台"
+        }
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Aisle Header Above an Open Merchandise Field",
+        "target_buyer": "超市活动设计与供应商",
+        "design_reuse_cases": [
+          "专题品类横幅",
+          "活动章节页"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "用悬挂牌尾部指向开放的货品区域",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "货架空空可能像闭店；补实际补货与促销版式例证",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "超市活动设计与供应商可在专题品类横幅、活动章节页使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "用悬挂牌尾部指向开放的货品区域",
+          "decision": "货架空空可能像闭店；补实际补货与促销版式例证"
+        }
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Folded Counter Card with One Broad Offer Face",
+        "target_buyer": "柜台零售美术和小店运营",
+        "design_reuse_cases": [
+          "限时特价台卡",
+          "店内菜单卡"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "将支撑折脚与要排文字的前面明确拆开",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需证明买家要的是原稿底图或台卡示例，与 C09 价签提示场景接近",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "柜台零售美术和小店运营可在限时特价台卡、店内菜单卡使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "将支撑折脚与要排文字的前面明确拆开",
+          "decision": "需证明买家要的是原稿底图或台卡示例，与 C09 价签提示场景接近"
+        }
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Offer Strip Along a Basket Rim",
+        "target_buyer": "食品零售与电商美术",
+        "design_reuse_cases": [
+          "季节选品卡",
+          "篮装活动版式"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "促销区固定到篮口外轮廓，下部留商品图区域",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核对实际零售任务，容易退化为泛购物篮",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "食品零售与电商美术可在季节选品卡、篮装活动版式使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "促销区固定到篮口外轮廓，下部留商品图区域",
+          "decision": "需核对实际零售任务，容易退化为泛购物篮"
+        }
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Red Discount Burst on an Empty Stage",
+        "target_buyer": "零售模板与节庆运营",
+        "design_reuse_cases": [
+          "秒杀主图",
+          "开场页"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "改艳红程度并将中心光晕扩大",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 635239442 是红色留白舞台近邻，轻调光晕没有改变用途",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "零售模板与节庆运营可在秒杀主图、开场页使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "改艳红程度并将中心光晕扩大",
+          "decision": "Adobe 635239442 是红色留白舞台近邻，轻调光晕没有改变用途"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/red-background-empty-widescreen-backdrop-with-copy-space-usable-for-social-media-promotions-events-banners-posters-sale-party-and-online-web-ads/635239442"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "White Bow Gift Box Promotion Backdrop",
+        "target_buyer": "零售商和季节广告编辑",
+        "design_reuse_cases": [
+          "优惠公告",
+          "礼品活动页"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "换蝴蝶结及背景颜色",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 630316805 已用单一浅色礼品箱，历史的礼盒与包装构图重叠",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "零售商和季节广告编辑可在优惠公告、礼品活动页使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "换蝴蝶结及背景颜色",
+          "decision": "Adobe 630316805 已用单一浅色礼品箱，历史的礼盒与包装构图重叠"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/blank-white-gift-box-open-or-top-view-of-white-present-box-tied-with-red-ribbon-bow-isolated-on-dark-red-background-with-shadow-minimal-conceptual-3d-rendering/630316805"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "theme": "Torn Paper Edge with Broad Sale Copy Space",
+        "target_buyer": "小店排版与编辑",
+        "design_reuse_cases": [
+          "促销告示",
+          "店铺故事封面"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "移动粗纸撕边大小",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "历史 Hand-Torn Fiber Paper Collage Edge Kit 已是同类撕边组件，另一尺寸和书写区不足以独立",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "小店排版与编辑可在促销告示、店铺故事封面使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "移动粗纸撕边大小",
+          "decision": "历史 Hand-Torn Fiber Paper Collage Edge Kit 已是同类撕边组件，另一尺寸和书写区不足以独立"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_0839.json"
+        ]
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "One Lost Sock Hiding in a Fitted Sheet Corner",
+        "target_buyer": "家务专栏和洗护品牌编辑",
+        "design_reuse_cases": [
+          "洗护邮件封面",
+          "家庭整理文章横幅"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "把收拢弹力床单的袋状角当藏身处，一只露出相同条纹的袜子与桌上孤袜遥相呼应",
+        "topic_score": 88,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 17,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 175912800 为拟人机器，H-EXT-01 为探险袜；旧家庭洗护图 Reshaping a Wool Sweater Flat on a Towel 是教学平整动作，本案采用抖开床单后发现配对的单幅视觉笑点",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务专栏和洗护品牌编辑可在洗护邮件封面、家庭整理文章横幅使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "把收拢弹力床单的袋状角当藏身处，一只露出相同条纹的袜子与桌上孤袜遥相呼应",
+          "decision": "Adobe 175912800 为拟人机器，H-EXT-01 为探险袜；旧家庭洗护图 Reshaping a Wool Sweater Flat on a Towel 是教学平整动作，本案采用抖开床单后发现配对的单幅视觉笑点"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/washer-character-behind-white-board/175912800",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Two Socks Trying to Rejoin Across a Drying Rack",
+        "target_buyer": "家务内容编辑与服饰品牌",
+        "design_reuse_cases": [
+          "家务小贴士",
+          "袜品邮件"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "让衣架的两根横杆造成配对阻隔",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字时很像普通晾衣；与 C17 共用配对叙事",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务内容编辑与服饰品牌可在家务小贴士、袜品邮件使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "让衣架的两根横杆造成配对阻隔",
+          "decision": "无字时很像普通晾衣；与 C17 共用配对叙事"
+        }
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Single Sock with Its Mate on the Wrong Shelf",
+        "target_buyer": "整理专栏和社区简报编辑",
+        "design_reuse_cases": [
+          "折衣周报",
+          "壁橱整理指南"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "同样条纹袜分别出现在两层抽屉",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "要验证场景是否读得出错放笑点，在版式上与 C17 共享两点对照",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "整理专栏和社区简报编辑可在折衣周报、壁橱整理指南使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "同样条纹袜分别出现在两层抽屉",
+          "decision": "要验证场景是否读得出错放笑点，在版式上与 C17 共享两点对照"
+        }
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Laundry Basket Overflowing in a Timer Silhouette",
+        "target_buyer": "家务笑话专栏和流程培训设计师",
+        "design_reuse_cases": [
+          "洗衣安排插图",
+          "周末家务页"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "用衣物边缘把篮子顶塑造成沙漏形",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字识别可能需额外工具符号，缺真实买家案例",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务笑话专栏和流程培训设计师可在洗衣安排插图、周末家务页使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "用衣物边缘把篮子顶塑造成沙漏形",
+          "decision": "无字识别可能需额外工具符号，缺真实买家案例"
+        }
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Sock Looking Out From an Open Laundry Bag",
+        "target_buyer": "家务教育设计和消费品内容",
+        "design_reuse_cases": [
+          "网袋说明",
+          "生活漫画卡"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "利用网格边界和布袜的位置表达躲藏",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "和 C17 的藏袜线索近似，公开场景证据待补",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务教育设计和消费品内容可在网袋说明、生活漫画卡使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "利用网格边界和布袜的位置表达躲藏",
+          "decision": "和 C17 的藏袜线索近似，公开场景证据待补"
+        }
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Washing Machine Character Holds a Blank Board",
+        "target_buyer": "洗衣店营销及家务培训者",
+        "design_reuse_cases": [
+          "洗护公告",
+          "促销帖"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "更换机器眉眼和白板外形",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 175912800 已用举牌机器拟人套路",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "洗衣店营销及家务培训者可在洗护公告、促销帖使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "更换机器眉眼和白板外形",
+          "decision": "Adobe 175912800 已用举牌机器拟人套路"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/washer-character-behind-white-board/175912800"
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Overflowing Dirty Laundry Pile on a White Floor",
+        "target_buyer": "家务专栏和广告排版",
+        "design_reuse_cases": [
+          "活动预告",
+          "题头图"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "改衣服配色与堆高",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 13,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 25104288 已有端着高堆脏衣的主题；单纯堆布无法传达笑点",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务专栏和广告排版可在活动预告、题头图使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "改衣服配色与堆高",
+          "decision": "Adobe 25104288 已有端着高堆脏衣的主题；单纯堆布无法传达笑点"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/dirty-laundry/25104288"
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "theme": "Floating Socks as Separate Transparent Stickers",
+        "target_buyer": "社交编辑与短片包装",
+        "design_reuse_cases": [
+          "动态插片",
+          "家务表情包"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "剪出各袜轮廓以便叠放",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "该任务依赖真透明及独立贴图",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "社交编辑与短片包装可在动态插片、家务表情包使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "剪出各袜轮廓以便叠放",
+          "decision": "该任务依赖真透明及独立贴图"
+        }
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Caregiver Beside an Open Baby Changing Table",
+        "target_buyer": "公共场馆导视和访客指南设计师",
+        "design_reuse_cases": [
+          "亲子设施指南页",
+          "场馆网页区块标题"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "护理人怀抱裹好的婴儿，右前方展开壁挂台，利用开合角度和负空间说明设施功能，顶部留译文",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "Adobe 613302687 为男女厕所符号，I-EXT-01 为单机规格图；旧 Bottle Mouth Aligned Below a Water Refill Nozzle 是饮水动作，旧 Daypack Crossing an Open Locker Door 是寄存；本案采用照护者、怀中婴儿和展开平台的三件关系。最接近的题名 Wickelraum（Adobe 78857126）两次预览超时，暂缺市场直接近邻的布局复核。",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "公共场馆导视和访客指南设计师可在亲子设施指南页、场馆网页区块标题使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "护理人怀抱裹好的婴儿，右前方展开壁挂台，利用开合角度和负空间说明设施功能，顶部留译文",
+          "decision": "Adobe 613302687 为男女厕所符号，I-EXT-01 为单机规格图；旧 Bottle Mouth Aligned Below a Water Refill Nozzle 是饮水动作，旧 Daypack Crossing an Open Locker Door 是寄存；本案采用照护者、怀中婴儿和展开平台的三件关系。最接近的题名 Wickelraum（Adobe 78857126）两次预览超时，暂缺市场直接近邻的布局复核。"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/man-and-woman-figure-black-icon-restroom-symbol/613302687",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261203_r045905.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Closed Foldout Changing Table with a Place to Pause",
+        "target_buyer": "设施说明与采购培训设计师",
+        "design_reuse_cases": [
+          "墙面标注",
+          "维护说明图"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "用铰链及边缝说明设备闭合，旁边留指引空白",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "关闭设备常被读为电箱，需直接构图证明可辨性，与 C25 设施近邻",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "设施说明与采购培训设计师可在墙面标注、维护说明图使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "用铰链及边缝说明设备闭合，旁边留指引空白",
+          "decision": "关闭设备常被读为电箱，需直接构图证明可辨性，与 C25 设施近邻"
+        }
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Baby Care Room Approach with Two Landmarks",
+        "target_buyer": "机场访客体验及商场传播",
+        "design_reuse_cases": [
+          "设施地图辅助图",
+          "抵达页"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "把更衣室入口与周围两个匿名地标作空间对照",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "场地识别依据需要地址和准确地图，和旧无障碍路径功能接近",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "机场访客体验及商场传播可在设施地图辅助图、抵达页使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "把更衣室入口与周围两个匿名地标作空间对照",
+          "decision": "场地识别依据需要地址和准确地图，和旧无障碍路径功能接近"
+        }
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Folded Baby Blanket on a Changing Platform",
+        "target_buyer": "亲子场馆和育儿出版编辑",
+        "design_reuse_cases": [
+          "亲子服务目录",
+          "访客温馨提醒"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "用折叠毯角与展开平台确认用途",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可能读成家用抽屉摆件，和 C25 处置同一用途",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "亲子场馆和育儿出版编辑可在亲子服务目录、访客温馨提醒使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "用折叠毯角与展开平台确认用途",
+          "decision": "可能读成家用抽屉摆件，和 C25 处置同一用途"
+        }
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Diaper Bag With a Visible Folded Mat",
+        "target_buyer": "旅行育儿品牌和游园指南设计师",
+        "design_reuse_cases": [
+          "行前清单插画",
+          "家长指南封面"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "手提包与可携折垫以可看清的拉出关系连接",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "要进一步确认买家任务和无标识时的轮廓识别性",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "旅行育儿品牌和游园指南设计师可在行前清单插画、家长指南封面使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "手提包与可携折垫以可看清的拉出关系连接",
+          "decision": "要进一步确认买家任务和无标识时的轮廓识别性"
+        }
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Neon Restroom Couple on Dark Blue",
+        "target_buyer": "场馆营销与活动排版",
+        "design_reuse_cases": [
+          "现场指示",
+          "活动资讯卡"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "将两个人物霓虹改色并换背景",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 304745547 已有双人和霓虹灯，未表现具体功能",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "场馆营销与活动排版可在现场指示、活动资讯卡使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "将两个人物霓虹改色并换背景",
+          "decision": "Adobe 304745547 已有双人和霓虹灯，未表现具体功能"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/toilet-sign-icon-neon-light-glowing-woman-and-man/304745547"
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Restroom Doors with Conventional Figure Icons",
+        "target_buyer": "室内装修和访客体验编辑",
+        "design_reuse_cases": [
+          "门饰样板",
+          "区域说明"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "仅换门板和地砖",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 250259489 是两扇有标识的门，改色不会提高导视价值",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "室内装修和访客体验编辑可在门饰样板、区域说明使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "仅换门板和地砖",
+          "decision": "Adobe 250259489 是两扇有标识的门，改色不会提高导视价值"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/wc-toilets-two-closed-doors-on-gray-wall-and-tiled-floor-background-banner-3d-illustration/250259489"
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Icons",
+        "base_topic": "公共场馆亲子护理与婴儿换护设施",
+        "theme": "Official Pictogram on a Transparent Sign Layer",
+        "target_buyer": "导视承包商和地图设计师",
+        "design_reuse_cases": [
+          "叠加地图符号",
+          "可更换标牌"
+        ],
+        "reference_asset_ids": [
+          "613302687",
+          "304745547",
+          "250259489",
+          "174328390",
+          "711962948"
+        ],
+        "observed_useful_features": "简化轮廓读感强，分明的负空间允许并列标文或多语言。",
+        "observed_similarity_risk": "传统男女符号、霓虹和门体合照不能识别换护设施；仿制图标或具体产品轮廓会与原参照重叠。",
+        "distinctiveness": "拆出一枚制式图形",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 5,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "买家请求的是可叠透明符号及制式图，原创不透明队列不能兑现",
+        "demand_context_sources": [
+          "https://www.aia.gr/en/traveller/services-facilities-airport/family-kids-facilities",
+          "https://www.heathrow.com/at-the-airport/terminal-facilities/toilets-and-showers",
+          "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://www.berls.com/content/site/PDFs/gamco-bcs-3-4-spec-sheet.pdf#page=1",
+            "visual": "产品规格页的开启图用直立后板与水平平台清楚表达铰接关系。原创画面使用极简匿名轮廓，不借用具体商品外观或标志。"
+          }
+        ],
+        "same_round_similarity_check": "C25 用怀抱婴儿的照护人加已有打开的台面，区别于 C26 设备闭合和 C27 房门导引。",
+        "score_reasoning": {
+          "task": "导视承包商和地图设计师可在叠加地图符号、可更换标牌使用。",
+          "evidence": "雅典机场描述公共区域婴儿护理房和用符号标出厕内换护设施，希思罗有旅客设施的专门介绍，可供营运团队制作到访指南及场馆内容。此作品定位为配合场馆既有导视的说明图。",
+          "difference": "拆出一枚制式图形",
+          "decision": "买家请求的是可叠透明符号及制式图，原创不透明队列不能兑现"
+        }
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 3,
+      "WATCHLIST": 17,
+      "EXCLUDED": 12
+    },
+    "next_round": "拟轮换教育、可持续与环境、植物与花卉、时尚。优先查课堂用品使用、可维修日常物件、春季花卉留白与服饰护理；避开本轮已覆盖的厨房简餐和设施导引。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Two Sandwich Halves in an Open Deli Paper Cradle",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "golden bread, leaf green, tomato coral, ivory, muted kraft",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a sandwich menu and a takeaway lunch promotion. Show two halves of one freshly cut roasted vegetable and cheese sandwich nestled in a shallow opened deli paper cradle. Set the cradle in the left half at a gentle angle. Bring one cut face forward so the bread crumb, thin cheese, roasted red pepper and lettuce can be read as distinct layers. Let the second half rest behind it with its outer crust and lightly compressed corners visible. Make the plain paper support follow the weight of the bread with soft folds. Use crisp gouache contours, toasted grain, softly matte surfaces and broad diffuse midday light. Leave the right two fifths evenly ivory and fully clear for menu items and prices. Deliver a single 16:9 composition with generous margins, no readable type, no identifiable packaging, and no additional side dishes.",
+      "negative_prompt": "burger bun, fries, coffee cup, croissant, food floating above paper, duplicate sandwich halves, collapsed bread, cartoon eyes, excessive crumbs, print on wrapper, menu words, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Food illustrations",
+        "base_topic": "熟食三明治、经典餐牌与外带午餐",
+        "target_buyer": "熟食店和餐厅菜单设计师",
+        "design_reuse_cases": [
+          "三明治菜单主图",
+          "外带午餐推广卡"
+        ],
+        "reference_asset_ids": [
+          "275215240",
+          "198608618",
+          "200730717",
+          "123612842"
+        ],
+        "observed_useful_features": "面包与分层馅料配合能在小图辨识，图文分区有利于排餐名。",
+        "observed_similarity_risk": "居中单件、叠放套餐和餐食满铺已出现，单纯改变配色或盘子容易同质化。",
+        "distinctiveness": "用同一个展开纸托托住两半食物，一半端面朝前说明馅料，另一半显示完整面包轮廓，留一块独立菜单列",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 275215240 有两半组合但为九款黑白合集，Adobe 123612842 为一片切面；旧 Open Bread Crumb Bakery Banner with a Quiet Header 仅表现面包组织，本案利用端面与低纸托同时交代品类和外带方式",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/menu/cafe",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3",
+            "visual": "公开菜单第三页左列上方用叠放热三明治作为组图区，正文向下接分组标题，另有包装卷。参考用于确认餐图与品名需分区，避免沿用三栏、底纹和品牌照。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用同一纸托展示同一三明治两半和明确菜单列，与 C02 份量说明、C03 包卷及 C04 展示铺料不同。",
+        "score_reasoning": {
+          "task": "熟食店和餐厅菜单设计师可在三明治菜单主图、外带午餐推广卡使用。",
+          "evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+          "difference": "用同一个展开纸托托住两半食物，一半端面朝前说明馅料，另一半显示完整面包轮廓，留一块独立菜单列",
+          "decision": "Adobe 275215240 有两半组合但为九款黑白合集，Adobe 123612842 为一片切面；旧 Open Bread Crumb Bakery Banner with a Quiet Header 仅表现面包组织，本案利用端面与低纸托同时交代品类和外带方式"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/set-of-hand-drawn-doodles-sandwich/275215240",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r111035.json"
+        ],
+        "demand_evidence": "Adobe Express 有专门的咖啡馆菜单模板。Pret 新加坡公开菜单实际将可识别热三明治图与分组品名搭配，支持咖啡馆餐牌和外带宣传的排版任务。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/set-of-hand-drawn-doodles-sandwich/275215240",
+          "https://stock.adobe.com/my/images/ham-cheese-and-vegetable-sandwich-illustration-watercolor-isolate/198608618",
+          "https://stock.adobe.com/my/images/hand-drawn-club-sandwich-with-fries/200730717",
+          "https://stock.adobe.com/my/images/isolated-watercolor-sandwich-on-white-background-tasty-and-nutricious-snack-with-vegetables-and-ham-lunch-time/123612842",
+          "https://assets.ctfassets.net/4zu8gvmtwqss/7C4Rx5DJDpPt8IPXvig1pG/98037becc41993682b2931c54148ed1a/Singapore_Website_Menu_20250306.pdf#page=3"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r111035.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r154816.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 145,
+        "production_visual_checks_and_scoring": "一眼能读到正面切口和同一只三明治的两半。检查填料、面包及低纸托的重心，右侧留足菜名价目与品牌后期排版宽度。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-008 为咖啡和牛角包的咖啡馆静物；本案画两片相连的熟食午餐及外带纸托，不出现饮品或摆桌场景。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Shelf Offer Tab with a Separate Price Rail",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep teal, muted tangerine, limestone white, warm grey",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create an opaque vertical 4K illustration for a shop promotion poster and a shelf communication guide. In the lower half, show a short section of plain shelf edge from a slightly high frontal viewpoint. A slim matte grey price rail holds a long, unprinted cream strip. Near the lower right, mount one compact blank tangerine offer tab on a discreet folded paper arm that projects toward the viewer. Shape the tab as a mildly rounded rectangle with its large face close to front facing. Use a narrow gap and a believable soft shadow to distinguish the raised offer from the price strip behind it. Keep both faces smooth enough for later typesetting. Leave the top half and upper left limestone white for the headline and conditions. Use restrained block gouache shapes, softly diffuse store lighting and subtle coated paper texture. Deliver one 9:16 design with no typography, products, price digits, or brand elements.",
+      "negative_prompt": "percent sign, barcode, numbers, lettering, company logo, gift tag hole, torn edge, floating sign, gift box, supermarket aisle panorama, fake lens glare, exaggerated spotlight, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Backgrounds",
+        "base_topic": "零售促销海报、货架价签与报价说明",
+        "target_buyer": "独立零售店和陈列供应商",
+        "design_reuse_cases": [
+          "店内促销海报",
+          "货架价格与优惠说明页"
+        ],
+        "reference_asset_ids": [
+          "635239442",
+          "871016175",
+          "819530253",
+          "118892025",
+          "726029919"
+        ],
+        "observed_useful_features": "留白为后期标题提供底部，货架边缘可建立价格组的阅读位置。",
+        "observed_similarity_risk": "节庆胶带、四边灯框和单色背景可见，优先避免通用中心框。",
+        "distinctiveness": "短色块作为前伸货架促销插片，直的价签轨仍可见，上方另外留标题区",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 450646537 为单独白卡、726029919 为整组空货架，B-EXT-01 为已有文字的夹牌目录，旧 Blank Holiday Gift Tag and Label Object Sheet 是礼品吊牌陈列，旧 Ticket Stub Perforation on Blank Warm Card 是平面打孔；本案把独立的促销插片与价签轨分层放到同一实物位置",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/poster/sale",
+          "https://www.faire.com/blog/for-retailers/shelf-talker",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "B-EXT-01",
+            "url": "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75",
+            "visual": "目录 PDF 第75页展示普通货架插卡与用弧臂从货架边向外伸出的促销牌。在图中保留轨与突出牌的功能差异，采用自设无字外形。"
+          }
+        ],
+        "same_round_similarity_check": "C09 通过价签轨加单个前伸插片，区别于 C10 窗贴、C11 吊牌和 C12 桌面价卡。",
+        "score_reasoning": {
+          "task": "独立零售店和陈列供应商可在店内促销海报、货架价格与优惠说明页使用。",
+          "evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+          "difference": "短色块作为前伸货架促销插片，直的价签轨仍可见，上方另外留标题区",
+          "decision": "Adobe 450646537 为单独白卡、726029919 为整组空货架，B-EXT-01 为已有文字的夹牌目录，旧 Blank Holiday Gift Tag and Label Object Sheet 是礼品吊牌陈列，旧 Ticket Stub Perforation on Blank Warm Card 是平面打孔；本案把独立的促销插片与价签轨分层放到同一实物位置"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/blank-white-rectangular-advertising-pvc-shelf-wobbler-mockup-of-plastic-shelf-dangler-for-shopping-centres-3d-illustration/450646537",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_christmas_traditional_queue_2026W48_r01.json"
+        ],
+        "demand_evidence": "Adobe Express 有促销海报模板分类，Faire 用提前突出的货架小牌说明限时优惠及信息展示，印刷商目录展示了货架件和夹位实例。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/red-background-empty-widescreen-backdrop-with-copy-space-usable-for-social-media-promotions-events-banners-posters-sale-party-and-online-web-ads/635239442",
+          "https://stock.adobe.com/my/images/sale-and-sold-out-tags-sign-web-banner-marketing-black-friday-flash-sale-shopping-stickers-and-badges-for-merchandise-and-promotion-special-offer-new-collection/871016175",
+          "https://stock.adobe.com/my/images/retro-light-box-frame-border-with-16-9-aspect-ratio-for-web-presentation-thumbnail-cut-out-png-isolated-on-transparent-background/819530253",
+          "https://stock.adobe.com/my/images/shop-in-the-old-house-3d-rendering/118892025",
+          "https://stock.adobe.com/my/images/store-shelves-empty-shelf-display-marketing-mockup/726029919",
+          "https://hunterbevan.co.uk/wp-content/uploads/2023/07/Hunter-Bevan-Print-Catalogue-PDF-Final-compressed.pdf#page=75"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_0839.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_christmas_traditional_queue_2026W48_r01.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 151,
+        "production_visual_checks_and_scoring": "上半版可排主标题和条件，底部价签轨与促销牌各有可填区域。检查斜视边缘实际连接到轨，避免读成浮标签或包装贴纸。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-009 为瓶、罐与散装商品补给架；本案没有商品或补给装置，重点是报价位置关系。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "One Lost Sock Hiding in a Fitted Sheet Corner",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "oatmeal linen, soft lilac, teal, warm white, charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial cartoon for a home care newsletter and a feature about missing laundry socks. Set the scene on a plain waist high folding table. On the left foreground, place one small teal ankle sock with two lavender stripes facing the viewer. Behind it, show a single adult hand lifting a corner of an oatmeal fitted sheet. Make the curved elastic seam open like a shallow fabric pocket, where the matching sock is caught with just its striped cuff and toe showing. Stage the two stripes and sock shapes so they are immediately recognized as a pair. Let the humor come from this small discovery in an otherwise ordinary folding scene. Use simple gouache shapes, fine cloth grain and gentle bright indoor light. Leave the right two fifths pale and empty for a headline. Deliver one 16:9 image with no dialogue, facial features on objects, branding, or lettering.",
+      "negative_prompt": "sock mascot, outer space, appliance control panel, additional socks, patterned sheet, speech balloon, cartoon eye, washing machine portal, broken fingers, impossible fabric fold, watermark, letters",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Humor",
+        "base_topic": "日常洗衣与找回消失的袜子",
+        "target_buyer": "家务专栏和洗护品牌编辑",
+        "design_reuse_cases": [
+          "洗护邮件封面",
+          "家庭整理文章横幅"
+        ],
+        "reference_asset_ids": [
+          "25104288",
+          "175912800",
+          "332741362",
+          "704320300"
+        ],
+        "observed_useful_features": "彩色衣物和一件重点道具能快速提示洗衣环境，动作读感比大堆道具更清楚。",
+        "observed_similarity_risk": "拟人洗衣机、夸张脏衣、袜子图集和无限循环冒险式广告视觉存在近邻。",
+        "distinctiveness": "把收拢弹力床单的袋状角当藏身处，一只露出相同条纹的袜子与桌上孤袜遥相呼应",
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 17,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 175912800 为拟人机器，H-EXT-01 为探险袜；旧家庭洗护图 Reshaping a Wool Sweater Flat on a Towel 是教学平整动作，本案采用抖开床单后发现配对的单幅视觉笑点",
+        "demand_context_sources": [
+          "https://www.marthastewart.com/where-do-lost-socks-go-11863830",
+          "https://www.adsoftheworld.com/campaigns/the-socks-always-find-their-way-back",
+          "https://news.samsung.com/global/sock-horror-mystery-of-missing-socks-is-solved-scientists-reveal-why-socks-go-missing-in-the-wash-and-how-likely-it-is-to-happen"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "H-EXT-01",
+            "url": "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw",
+            "visual": "学生广告画面用多个有腿的袜子奔向发光的滚筒口，深背景上有广告文案。新方案利用床笠角和真实配对袜揭晓笑点。"
+          }
+        ],
+        "same_round_similarity_check": "C17 采用实际床笠角藏袜的双位置笑点，区别于 C18 晾衣、C19 错放和 C21 收纳袋。",
+        "score_reasoning": {
+          "task": "家务专栏和洗护品牌编辑可在洗护邮件封面、家庭整理文章横幅使用。",
+          "evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+          "difference": "把收拢弹力床单的袋状角当藏身处，一只露出相同条纹的袜子与桌上孤袜遥相呼应",
+          "decision": "Adobe 175912800 为拟人机器，H-EXT-01 为探险袜；旧家庭洗护图 Reshaping a Wool Sweater Flat on a Towel 是教学平整动作，本案采用抖开床单后发现配对的单幅视觉笑点"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/washer-character-behind-white-board/175912800",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "demand_evidence": "Martha Stewart 的家务专题明确举出袜子藏在床笠中的场景，Ads of the World 收录以家电为题的丢袜学生广告作品。实际用途是家庭整理专栏与洗护活动内容。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/dirty-laundry/25104288",
+          "https://stock.adobe.com/my/images/washer-character-behind-white-board/175912800",
+          "https://stock.adobe.com/my/images/house-husband-set-man-doing-laundry-ironing-feeding-baby-flat-illustrations-parental-leave-father-at-home-concept-for-banner-website-design-or-landing-web-page/332741362",
+          "https://stock.adobe.com/my/images/baby-clothes-hanging-on-a-rope-isolated-on-white-background-watercolor-hand-drawn-illustration-kids-clothing-socks-eucalyptus-branch-perfect-for-cards-invitations-and-packaging/704320300",
+          "https://image.adsoftheworld.com/tym4ww2w785we6f74gq1tcd5mdcw"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 150,
+        "production_visual_checks_and_scoring": "对照相同双条纹让无字笑点成立；床笠具缝角和拉紧的弹力口，消失的袜只是被兜住。右侧留专栏标题空间。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-011 是窗框和打胶场景；本案为床笠与成对的袜，没有旧维修工具或相同动作。"
+      }
+    }
+  ]
+}
