@@ -57,10 +57,10 @@ class Registry:
     def __init__(self, path: Path, *, read_only: bool = False, initialize: bool = True):
         self.path = path
         if read_only:
-            self.connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+            self.connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=30.0)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self.connection = sqlite3.connect(path)
+            self.connection = sqlite3.connect(path, timeout=30.0)
         self.connection.row_factory = sqlite3.Row
         if initialize and not read_only:
             self._create_schema()
@@ -97,6 +97,31 @@ class Registry:
                 production_asset_id TEXT UNIQUE, production_status TEXT NOT NULL DEFAULT 'IMPORTED',
                 PRIMARY KEY (strategy, candidate_id)
             );
+            CREATE TABLE IF NOT EXISTS model_call_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                recorded_at TEXT NOT NULL,
+                run_id TEXT,
+                asset_id TEXT,
+                operation TEXT NOT NULL,
+                provider TEXT NOT NULL,
+                model TEXT NOT NULL,
+                outcome TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_model_call_events_recorded_at
+                ON model_call_events(recorded_at);
+            CREATE TABLE IF NOT EXISTS asset_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                recorded_at TEXT NOT NULL,
+                asset_id TEXT NOT NULL,
+                run_id TEXT,
+                event_type TEXT NOT NULL,
+                platform TEXT,
+                detail TEXT
+            );
+            CREATE INDEX IF NOT EXISTS idx_asset_events_recorded_at
+                ON asset_events(recorded_at);
+            CREATE INDEX IF NOT EXISTS idx_asset_events_type_time
+                ON asset_events(event_type, recorded_at);
             """
         )
         self.connection.commit()
@@ -291,3 +316,41 @@ class Registry:
             (asset_id,),
         )
         self.connection.commit()
+
+    def record_model_call(
+        self,
+        *,
+        operation: str,
+        provider: str,
+        model: str,
+        outcome: str,
+        asset_id: str | None = None,
+        run_id: str | None = None,
+        recorded_at: str | None = None,
+    ) -> None:
+        with self.connection:
+            self.connection.execute(
+                """INSERT INTO model_call_events (
+                    recorded_at, run_id, asset_id, operation, provider, model, outcome
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (recorded_at or now_iso(), run_id, asset_id, operation, provider, model, outcome),
+            )
+
+    def record_asset_event(
+        self,
+        asset_id: str,
+        event_type: str,
+        *,
+        run_id: str | None = None,
+        platform: str | None = None,
+        detail: str | None = None,
+        recorded_at: str | None = None,
+    ) -> None:
+        with self.connection:
+            self.connection.execute(
+                """INSERT INTO asset_events (
+                    recorded_at, asset_id, run_id, event_type, platform, detail
+                ) VALUES (?, ?, ?, ?, ?, ?)""",
+                (recorded_at or now_iso(), asset_id, run_id, event_type, platform, detail),
+            )
+

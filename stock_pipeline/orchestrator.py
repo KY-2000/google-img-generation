@@ -119,9 +119,46 @@ class StockPipeline:
                 resolution=resolution,
             )
 
-    def _record_model_call(self, operation: str, provider: str, model: str, outcome: str) -> None:
+    def _record_model_call(
+        self,
+        operation: str,
+        provider: str,
+        model: str,
+        outcome: str,
+        *,
+        asset_id: str | None = None,
+        run_id: str | None = None,
+    ) -> None:
+        normalized_provider = "vertex" if provider == "google" else provider
+        if hasattr(self.registry, "record_model_call"):
+            self.registry.record_model_call(
+                operation=operation,
+                provider=normalized_provider,
+                model=model,
+                outcome=outcome,
+                asset_id=asset_id,
+                run_id=run_id,
+            )
         if self.model_call_recorder is not None:
-            self.model_call_recorder(operation, "vertex" if provider == "google" else provider, model, outcome)
+            self.model_call_recorder(operation, normalized_provider, model, outcome)
+
+    def _record_asset_event(
+        self,
+        asset_id: str,
+        event_type: str,
+        *,
+        run_id: str | None = None,
+        platform: str | None = None,
+        detail: str | None = None,
+    ) -> None:
+        if hasattr(self.registry, "record_asset_event"):
+            self.registry.record_asset_event(
+                asset_id,
+                event_type,
+                run_id=run_id,
+                platform=platform,
+                detail=detail,
+            )
 
     def _with_retries(self, operation: Callable[[], Any], logger: AssetLogger, step: str, *,
                       on_failure: Callable[[], None],
@@ -246,6 +283,9 @@ class StockPipeline:
                 dreamstime_path.unlink(missing_ok=True)
         logger = AssetLogger(asset_dir)
         current = self.registry.get_asset(asset_id)
+        run_id = current.get("run_id")
+        was_image_qc_failed = current["status"] == "IMAGE_QC_FAILED"
+        image_generated_this_call = False
         repair_reason = None
         background = current.get("asset_type") == "commercial_background"
         aspect_ratio = current["aspect_ratio"] if background else self.aspect_ratio
@@ -314,65 +354,82 @@ class StockPipeline:
                 self._manifest(asset_id)
                 return
             original_path = asset_dir / "original.png"
+            image_attempt_started = False
 
             def begin_image():
+                nonlocal image_attempt_started
+                image_attempt_started = True
                 self._emit_progress(asset_id, f"image 1/1 started model={self.image_model}", stage="image")
                 # Record a new target before the request so resume can reuse an atomic write.
                 # An older image left by an explicit force run is not that target.
                 self.registry.update_asset(asset_id, image_model=self.image_model,
                                            image_path=str(original_path) if not original_path.exists() else None)
                 self.registry.transition(asset_id, "IMAGE_GENERATING")
+                self._record_asset_event(asset_id, "image_attempt", run_id=run_id, detail=self.image_model)
 
             started = time.perf_counter()
             flow_bytes = None
-            if self.gflow is None:
-                begin_image()
-            else:
-                try:
-                    flow_bytes = self.gflow.generate(
-                        asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
-                        thinking_level=self.image_thinking_level, begin=begin_image,
-                        progress=lambda message: self._emit_progress(asset_id, message),
-                        on_result=lambda operation, outcome: self._record_model_call(
-                            operation, "gflow", self.image_model, outcome),
+            try:
+                if self.gflow is None:
+                    begin_image()
+                else:
+                    try:
+                        flow_bytes = self.gflow.generate(
+                            asset_id=asset_id, prompt=current["generation_prompt"], aspect_ratio=aspect_ratio,
+                            thinking_level=self.image_thinking_level, begin=begin_image,
+                            progress=lambda message: self._emit_progress(asset_id, message),
+                            on_result=lambda operation, outcome: self._record_model_call(
+                                operation, "gflow", self.image_model, outcome,
+                                asset_id=asset_id, run_id=run_id),
+                        )
+                    except GFlowDeferred:
+                        self._manifest(asset_id)
+                        return
+                if flow_bytes is not None:
+                    self.registry.update_asset(asset_id, image_provider="gflow")
+                    save_original_image(flow_bytes, original_path)
+                else:
+                    api_resolution = current["resolution"] if background else self.resolution
+                    if self.gflow is not None:
+                        self.registry.update_asset(asset_id, image_provider="vertex")
+                        self._emit_progress(asset_id, f"image source=Vertex AI API: generating at {api_resolution}")
+                    image_client = self._get_image_client()
+                    generator = self.image_generate_bytes
+                    if generator is None:
+                        import main as legacy
+                        generator = legacy.generate_image_bytes
+                    self._with_retries(
+                        lambda: generate_original_image(
+                            generate_bytes=generator, client=image_client,
+                            prompt=current["generation_prompt"], model=self.image_model,
+                            output_path=original_path, temperature=self.temperature, top_p=self.top_p,
+                            aspect_ratio=aspect_ratio, resolution=api_resolution,
+                            thinking_level=self.image_thinking_level,
+                            usage_callback=(
+                                lambda usage: self._record_usage(
+                                    asset_id=asset_id, operation="image_generation", provider="vertex",
+                                    model=self.image_model, usage=usage, resolution=api_resolution,
+                                )
+                            ) if self.usage_recorder is not None else None,
+                        ),
+                        logger, "image_generation",
+                        on_failure=lambda: self._record_model_call(
+                            "image_generation", self.image_generation_provider, self.image_model, "failed",
+                            asset_id=asset_id, run_id=run_id),
                     )
-                except GFlowDeferred:
-                    self._manifest(asset_id)
-                    return
-            if flow_bytes is not None:
-                self.registry.update_asset(asset_id, image_provider="gflow")
-                save_original_image(flow_bytes, original_path)
-            else:
-                api_resolution = current["resolution"] if background else self.resolution
-                if self.gflow is not None:
-                    self.registry.update_asset(asset_id, image_provider="vertex")
-                    self._emit_progress(asset_id, f"image source=Vertex AI API: generating at {api_resolution}")
-                image_client = self._get_image_client()
-                generator = self.image_generate_bytes
-                if generator is None:
-                    import main as legacy
-                    generator = legacy.generate_image_bytes
-                self._with_retries(
-                    lambda: generate_original_image(
-                        generate_bytes=generator, client=image_client,
-                        prompt=current["generation_prompt"], model=self.image_model,
-                        output_path=original_path, temperature=self.temperature, top_p=self.top_p,
-                        aspect_ratio=aspect_ratio, resolution=api_resolution,
-                        thinking_level=self.image_thinking_level,
-                        usage_callback=(
-                            lambda usage: self._record_usage(
-                                asset_id=asset_id, operation="image_generation", provider="vertex",
-                                model=self.image_model, usage=usage, resolution=api_resolution,
-                            )
-                        ) if self.usage_recorder is not None else None,
-                    ),
-                    logger, "image_generation",
-                    on_failure=lambda: self._record_model_call(
-                        "image_generation", self.image_generation_provider, self.image_model, "failed"),
-                )
-                self._record_model_call("image_generation", self.image_generation_provider, self.image_model, "succeeded")
-            self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
-            self.registry.transition(asset_id, "IMAGE_READY")
+                    self._record_model_call(
+                        "image_generation", self.image_generation_provider, self.image_model, "succeeded",
+                        asset_id=asset_id, run_id=run_id,
+                    )
+                self.registry.update_asset(asset_id, image_path=str(original_path), generated_at=now_iso())
+                self.registry.transition(asset_id, "IMAGE_READY")
+                image_generated_this_call = True
+            except Exception as exc:
+                if image_attempt_started:
+                    self._record_asset_event(
+                        asset_id, "image_failed", run_id=run_id, detail=self.redact_error(str(exc)),
+                    )
+                raise
             logger.event("image_generation", duration_seconds=round(time.perf_counter() - started, 3))
             source = f" source=gflow resolution={GFLOW_RESOLUTION}" if flow_bytes is not None else ""
             self._emit_progress(asset_id, f"image 1/1 completed{source} path={original_path}")
@@ -398,9 +455,14 @@ class StockPipeline:
                          f"minimum {minimum}; "
                          "original preserved; resume will recheck without regenerating")
                 self.registry.transition(asset_id, "IMAGE_QC_FAILED", error=error)
+                self._record_asset_event(asset_id, "image_failed", run_id=run_id, detail=error)
                 self._emit_progress(asset_id, error)
                 raise ValueError(f"{asset_id}: {error}")
             self.registry.transition(asset_id, "METADATA_PENDING")
+            if image_generated_this_call or was_image_qc_failed:
+                self._record_asset_event(
+                    asset_id, "image_succeeded", run_id=run_id, detail=current.get("image_model") or self.image_model,
+                )
             self._emit_progress(asset_id, "image QC completed")
             current = self.registry.get_asset(asset_id)
 
@@ -410,6 +472,7 @@ class StockPipeline:
 
         if current["status"] == "METADATA_PENDING":
             cached_raw = None
+            metadata_platform = "dreamstime" if dreamstime else "adobe"
             if dreamstime:
                 categories = load_categories(self.project_root)
                 category_text = "\n".join(f"{code} {name}" for code, name in categories.items())
@@ -449,7 +512,9 @@ class StockPipeline:
                     )
                 return self._with_retries(
                     lambda: generator(**metadata_kwargs), logger, "metadata_generation",
-                    on_failure=lambda: self._record_model_call("metadata_generation", provider, model, "failed"),
+                    on_failure=lambda: self._record_model_call(
+                        "metadata_generation", provider, model, "failed",
+                        asset_id=asset_id, run_id=run_id),
                     fallback_on_429=(
                         (provider == "nim" and (nim_chain or model == NEMOTRON_VL_MODEL))
                         or (adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK)
@@ -457,6 +522,8 @@ class StockPipeline:
                 )
 
             validation_error = None
+            metadata_used_cache = False
+            metadata_succeeded_model = self.metadata_model
             attempts = 1 if repair_reason else 2
             routes = [(self.metadata_provider, self.metadata_model)] * attempts
             if nim_chain:
@@ -465,91 +532,104 @@ class StockPipeline:
                 if adobe_nim_chain:
                     routes.append(HYDROGEN_METADATA_FALLBACK)
                 routes.extend([FLASH_METADATA_FALLBACK] * attempts)
-            for provider, model in routes:
-                if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
-                    continue
-                if self._metadata_fallback.is_set():
-                    provider, model = FLASH_METADATA_FALLBACK
-                prompt = system_prompt
-                if repair_reason:
-                    self._emit_progress(asset_id, f"Repairing metadata on the saved image: {repair_reason}")
-                    prompt += (
-                        f"\n\nA previous attempt failed validation: {repair_reason}\n"
-                        "Re-assess the actual image and write a fresh title and keyword list. "
-                        "Use visually supported details and remove overlapping terms and inferred context."
-                    )
-                    if not dreamstime:
-                        prompt += " Reassess all QC flags honestly after revising the metadata."
-                started = time.perf_counter()
-                used_cache = cached_raw is not None
-                if used_cache:
-                    raw, cached_raw = cached_raw, None
-                    self._emit_progress(asset_id, "Using saved Dreamstime metadata")
-                else:
-                    try:
-                        raw = request_metadata(provider, model, prompt)
-                    except Exception as exc:
-                        code = getattr(exc, "code", None)
-                        if nim_chain and provider == "nim":
-                            if code in {403, 404, 410, 429}:
-                                self._nim_unavailable[model].set()
-                            self._emit_progress(asset_id, f"NIM model {model} failed; trying the next metadata model")
-                            continue
-                        if adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK:
-                            self._emit_progress(asset_id, f"{model} failed; trying gemini-3.8-flash (Vertex AI)")
-                            continue
-                        if provider == "nim" and model == NEMOTRON_VL_MODEL and code == 429:
-                            reason = "NVIDIA NIM returned HTTP 429"
-                        elif (provider in {"google", "vertex", "gemini-developer"}
-                              and model.removeprefix("models/") == "gemini-4-hydrogen"
-                              and code == 503):
-                            reason = "Hydrogen returned HTTP 503"
-                        else:
-                            raise
-                        self._metadata_fallback.set()
-                        self._emit_progress(
-                            asset_id, f"{reason}; switching remaining metadata to gemini-3.8-flash (Vertex AI)",
-                        )
+            try:
+                for provider, model in routes:
+                    if nim_chain and provider == "nim" and self._nim_unavailable[model].is_set():
+                        continue
+                    if self._metadata_fallback.is_set():
                         provider, model = FLASH_METADATA_FALLBACK
-                        raw = request_metadata(provider, model, prompt)
-                    filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
-                    (asset_dir / filename).write_bytes(raw.encode("utf-8"))
-                    logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
-                    completed = (f"Dreamstime metadata prompt 1/1 · {model} completed" if dreamstime
-                                 else "metadata prompt 1/1 completed")
-                    self._emit_progress(asset_id, completed)
-                started = time.perf_counter()
-                self._emit_progress(asset_id, "metadata validation started", stage="metadata_check")
-                try:
-                    model_output = parse_metadata_json(raw)
-                    if dreamstime:
-                        row = make_row(f"{asset_id}.jpg", model_output, categories, MIN_SR_PRICE_USD)
-                        metadata = {
-                            "title": row["Image Name"], "keywords": row["keywords"].split(","),
-                            "category_code": row["Category 1"], "category_name": "AI generated",
-                        }
-                    else:
-                        metadata = validate_metadata(
-                            enrich_metadata(model_output, asset_id),
-                            asset_id, parse_categories(category_text),
-                            max_title_chars=self.max_title_chars,
-                            min_expected_keywords=self.min_expected_keywords,
-                            hard_max_keywords=self.hard_max_keywords,
+                    prompt = system_prompt
+                    if repair_reason:
+                        self._emit_progress(asset_id, f"Repairing metadata on the saved image: {repair_reason}")
+                        prompt += (
+                            f"\n\nA previous attempt failed validation: {repair_reason}\n"
+                            "Re-assess the actual image and write a fresh title and keyword list. "
+                            "Use visually supported details and remove overlapping terms and inferred context."
                         )
-                except (TypeError, ValueError) as exc:
-                    if not used_cache:
-                        self._record_model_call("metadata_generation", provider, model, "failed")
-                    validation_error = exc
-                    repair_reason = str(exc)
-                    logger.event("metadata_validation_failed", error=repair_reason)
-                    self._emit_progress(asset_id, f"metadata validation failed: {repair_reason}")
+                        if not dreamstime:
+                            prompt += " Reassess all QC flags honestly after revising the metadata."
+                    started = time.perf_counter()
+                    used_cache = cached_raw is not None
+                    if used_cache:
+                        raw, cached_raw = cached_raw, None
+                        self._emit_progress(asset_id, "Using saved Dreamstime metadata")
+                    else:
+                        try:
+                            raw = request_metadata(provider, model, prompt)
+                        except Exception as exc:
+                            code = getattr(exc, "code", None)
+                            if nim_chain and provider == "nim":
+                                if code in {403, 404, 410, 429}:
+                                    self._nim_unavailable[model].set()
+                                self._emit_progress(asset_id, f"NIM model {model} failed; trying the next metadata model")
+                                continue
+                            if adobe_nim_chain and (provider, model) == HYDROGEN_METADATA_FALLBACK:
+                                self._emit_progress(asset_id, f"{model} failed; trying gemini-3.8-flash (Vertex AI)")
+                                continue
+                            if provider == "nim" and model == NEMOTRON_VL_MODEL and code == 429:
+                                reason = "NVIDIA NIM returned HTTP 429"
+                            elif (provider in {"google", "vertex", "gemini-developer"}
+                                  and model.removeprefix("models/") == "gemini-4-hydrogen"
+                                  and code == 503):
+                                reason = "Hydrogen returned HTTP 503"
+                            else:
+                                raise
+                            self._metadata_fallback.set()
+                            self._emit_progress(
+                                asset_id, f"{reason}; switching remaining metadata to gemini-3.8-flash (Vertex AI)",
+                            )
+                            provider, model = FLASH_METADATA_FALLBACK
+                            raw = request_metadata(provider, model, prompt)
+                        filename = "dreamstime_metadata_raw.txt" if dreamstime else "metadata_raw.txt"
+                        (asset_dir / filename).write_bytes(raw.encode("utf-8"))
+                        logger.event("metadata_generation", duration_seconds=round(time.perf_counter() - started, 3))
+                        completed = (f"Dreamstime metadata prompt 1/1 · {model} completed" if dreamstime
+                                     else "metadata prompt 1/1 completed")
+                        self._emit_progress(asset_id, completed)
+                    started = time.perf_counter()
+                    self._emit_progress(asset_id, "metadata validation started", stage="metadata_check")
+                    try:
+                        model_output = parse_metadata_json(raw)
+                        if dreamstime:
+                            row = make_row(f"{asset_id}.jpg", model_output, categories, MIN_SR_PRICE_USD)
+                            metadata = {
+                                "title": row["Image Name"], "keywords": row["keywords"].split(","),
+                                "category_code": row["Category 1"], "category_name": "AI generated",
+                            }
+                        else:
+                            metadata = validate_metadata(
+                                enrich_metadata(model_output, asset_id),
+                                asset_id, parse_categories(category_text),
+                                max_title_chars=self.max_title_chars,
+                                min_expected_keywords=self.min_expected_keywords,
+                                hard_max_keywords=self.hard_max_keywords,
+                            )
+                    except (TypeError, ValueError) as exc:
+                        if not used_cache:
+                            self._record_model_call(
+                                "metadata_generation", provider, model, "failed",
+                                asset_id=asset_id, run_id=run_id)
+                        validation_error = exc
+                        repair_reason = str(exc)
+                        logger.event("metadata_validation_failed", error=repair_reason)
+                        self._emit_progress(asset_id, f"metadata validation failed: {repair_reason}")
+                    else:
+                        metadata_used_cache = used_cache
+                        metadata_succeeded_model = model
+                        if not used_cache:
+                            self._record_model_call(
+                                "metadata_generation", provider, model, "succeeded",
+                                asset_id=asset_id, run_id=run_id)
+                        break
                 else:
-                    if not used_cache:
-                        self._record_model_call("metadata_generation", provider, model, "succeeded")
-                    break
-            else:
-                self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
-                raise validation_error
+                    self.registry.transition(asset_id, "METADATA_QC_FAILED", error=repair_reason)
+                    raise validation_error
+            except Exception as exc:
+                self._record_asset_event(
+                    asset_id, "metadata_failed", run_id=run_id, platform=metadata_platform,
+                    detail=self.redact_error(str(exc)),
+                )
+                raise
             if dreamstime:
                 store_metadata(dreamstime_path, model_output)
                 self.registry.update_asset(asset_id, metadata_prompt_version=METADATA_VERSION)
@@ -562,6 +642,11 @@ class StockPipeline:
             )
             self.registry.transition(asset_id, "METADATA_READY")
             self.registry.transition(asset_id, "READY_TO_STAGE")
+            if not metadata_used_cache:
+                self._record_asset_event(
+                    asset_id, "metadata_succeeded", run_id=run_id, platform=metadata_platform,
+                    detail=metadata_succeeded_model,
+                )
             logger.event("metadata_validation", duration_seconds=round(time.perf_counter() - started, 3))
             self._emit_progress(asset_id, "ready to stage")
         self._manifest(asset_id)

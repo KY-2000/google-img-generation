@@ -219,5 +219,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
     return {**{key: sum(report.get(key, 0) for report in reports.values()) for key in COUNTERS},
             "status": status, "git_commit": commit, "lanes": reports, "upload_platform": upload_platform,
             "model_calls": model_call_rows(calls),
+            "model_calls_persisted": True,
+            "completed_at": now_iso(),
             "last_error": " | ".join(
                 f"{lane}: {report['last_error']}" for lane, report in reports.items() if report.get("last_error"))}

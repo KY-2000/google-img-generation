@@ -85,6 +85,11 @@ def reconcile_receipts(registry: Registry, batch: Path, receipt_dir: Path) -> se
     manifest = json.loads((batch / "batch_manifest.json").read_text(encoding="utf-8"))
     confirmed = set()
     fields = ("filename", "image_sha256", "title", "keywords", "category")
+    has_asset_events = bool(
+        registry.connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='asset_events'"
+        ).fetchone()
+    )
     with registry.connection:
         for item in manifest["items"]:
             receipt_path = receipt_dir / (item["filename"] + ".saved.json")
@@ -97,10 +102,18 @@ def reconcile_receipts(registry: Registry, batch: Path, receipt_dir: Path) -> se
             if not row or row["status"] not in {"READY_TO_UPLOAD", "UPLOADED_DRAFT"}:
                 raise ValueError(f"Unexpected registry state for receipt: {item['asset_id']}")
             if row["status"] == "READY_TO_UPLOAD":
+                saved_at = receipt.get("saved_at") or now_iso()
                 registry.connection.execute(
                     "UPDATE assets SET status='UPLOADED_DRAFT', uploaded_at=?, error=NULL WHERE asset_id=?",
-                    (receipt.get("saved_at") or now_iso(), item["asset_id"]),
+                    (saved_at, item["asset_id"]),
                 )
+                if has_asset_events:
+                    registry.connection.execute(
+                        """INSERT INTO asset_events (
+                            recorded_at, asset_id, run_id, event_type, platform, detail
+                        ) VALUES (?, ?, ?, 'upload_succeeded', 'adobe', ?)""",
+                        (saved_at, item["asset_id"], row.get("run_id"), item["filename"]),
+                    )
                 confirmed.add(item["asset_id"])
     return confirmed
 

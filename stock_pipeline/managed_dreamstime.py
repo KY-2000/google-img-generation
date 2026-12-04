@@ -13,6 +13,7 @@ from uuid import uuid4
 from tools.prepare_dreamstime_csv import MIN_SR_PRICE_USD, dreamstime_ftp, export_jpeg, read_saved_rows
 
 from .manager_runtime import ensure_edge_cdp
+from .registry import now_iso
 
 
 class DreamstimeTitleRejected(RuntimeError):
@@ -30,6 +31,18 @@ def _read_state(root: Path) -> dict:
 
 def uploaded_assets(root: Path) -> set[str]:
     return {asset for batch in _read_state(root)["batches"].values() if batch["verified"] for asset in batch["assets"]}
+
+
+def uploaded_assets_with_timestamps(root: Path) -> dict[str, str | None]:
+    result: dict[str, str | None] = {}
+    for batch in _read_state(root)["batches"].values():
+        if not batch.get("verified"):
+            continue
+        verified_at = batch.get("verified_at")
+        for asset in batch.get("assets", []):
+            if asset not in result or (verified_at and not result[asset]):
+                result[asset] = verified_at
+    return result
 
 
 def assets_with_sent_csv(root: Path) -> set[str]:
@@ -111,6 +124,7 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
             log(f"{exc} Rebuilding the CSV from saved metadata.")
         else:
             batch["verified"] = True
+            batch["verified_at"] = now_iso()
         _save_state(root, state)
 
     pending = sorted(assets.keys() - uploaded_assets(root))
@@ -159,4 +173,5 @@ def upload_dreamstime(root, run_dir, assets, *, cdp, profile, should_stop, progr
         ftp.storbinary(f"STOR {file.name}", data)
     _check_history(root, cdp, {file.name}, "processed as csv", should_stop, progress, "dreamstime_csv")
     state["batches"][file.name]["verified"] = True
+    state["batches"][file.name]["verified_at"] = now_iso()
     _save_state(root, state)

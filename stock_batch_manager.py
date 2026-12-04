@@ -158,7 +158,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            top_p: float = 0.95, max_images: int | None = None, max_workers: int = 1,
            local_queue: Path | None = None, generation_route: str = "cloud", text_encoder: str | None = None,
            image_quant: str = "Q4", image_thinking_level: str | None = None,
-           upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None) -> int:
+           upload_platform: str = "adobe", gflow_pacing: GFlowPacing | None = None,
+           recovery_mode: str | None = None) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -192,6 +193,37 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             write_report(report, run_dir)
             log(report.get("last_error") or report["status"].replace("_", " ").title(), report=report)
             return int(report["status"] == "LOCAL_TEST_FAILED")
+        if recovery_mode is not None:
+            if cdp:
+                cdp = validate_cdp(cdp)
+            with manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"):
+                from stock_pipeline.manager_stats import RECOVERY_LABELS, run_recovery
+
+                label = RECOVERY_LABELS.get(recovery_mode, recovery_mode)
+                log(f"Starting {label}…", phase=label, github="Not used")
+                if not cdp and upload_platform == "dreamstime" and recovery_mode in {"uploads", "all"}:
+                    cdp = "http://127.0.0.1:9222"
+                if recovery_mode in {"uploads", "all"}:
+                    if cdp:
+                        connected = cdp_connected(cdp)
+                        log(
+                            "Edge CDP is reachable" if connected else "Edge is closed or unreachable; will try to start it for upload",
+                            browser="Connected" if connected else "Disconnected",
+                        )
+                    else:
+                        log("Adobe will use the persistent browser profile at the upload stage", browser="Profile mode")
+                else:
+                    log("Upload step skipped for this recovery mode", browser="Not used")
+                report = run_recovery(
+                    ROOT, run_dir, mode=recovery_mode, should_stop=stop.exists, emit=emit,
+                    cdp=cdp, profile=profile, stop_file=stop, image_model=image_model,
+                    metadata_model=metadata_model, metadata_provider=metadata_provider,
+                    temperature=temperature, top_p=top_p, max_images=max_images,
+                    max_workers=max_workers, text_encoder=text_encoder, image_quant=image_quant,
+                    image_thinking_level=image_thinking_level, upload_platform=upload_platform,
+                    prefer_gflow=bool(image_model), gflow_pacing=gflow_pacing,
+                )
+            return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"} else 1
         if offline_test:
             from stock_pipeline.batch_manager import validate_test_queue, write_report
             log("Validating the r02 queue. No generation or upload.", phase="Offline test",
@@ -268,7 +300,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                   "log_path": str(run_dir / "activity.log")}
         (run_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         (run_dir / "report.md").write_text(f"# Batch Manager\n\nStatus: FAILED\n\n{error}\n", encoding="utf-8")
-        github = "Not used" if local_queue is not None else "Connected" if sha else "Disconnected"
+        github = "Not used" if local_queue is not None or recovery_mode is not None else "Connected" if sha else "Disconnected"
         log(error, phase="Error", github=github, report=report)
         return 1
 
@@ -295,6 +327,8 @@ class Desktop:
         self.lane_overviews = {}
         self.lane_totals = {}
         self.local_run = False
+        self.recovery_run = False
+        self.recovery_title = ""
         self.worker_input = None
         self.offline_test = tk.BooleanVar(value=True)
         self.local_test = tk.BooleanVar(value=False)
@@ -322,8 +356,8 @@ class Desktop:
         self.count = tk.StringVar(value="0 / 0 assets prepared")
         self.metrics = {key: tk.StringVar(value="—") for key in ("total", "pending", "generated", "uploaded", "failed")}
         window.title(TITLE)
-        window.minsize(780, 785)
-        window.geometry("1000x845")
+        window.minsize(820, 820)
+        window.geometry("1040x890")
         window.configure(bg="#edf0f3")
         window.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -344,6 +378,8 @@ class Desktop:
         style.map("Start.TButton", background=[("disabled", "#a4b3bd"), ("active", "#246489")],
                   foreground=[("disabled", "#ffffff")])
         style.configure("Horizontal.TProgressbar", troughcolor="#e3ebef", background="#217b7d")
+        style.configure("TNotebook", background="#edf0f3", borderwidth=0)
+        style.configure("TNotebook.Tab", padding=(14, 6), font=("Segoe UI Semibold", 10))
 
         container = ttk.Frame(window, padding=(24, 14))
         container.pack(fill="both", expand=True)
@@ -360,7 +396,15 @@ class Desktop:
         self.commit_link.bind("<Return>", lambda _event: self.open_commit())
         self.push_button = ttk.Button(links, text="Push to main", command=self.push_code)
         self.push_button.pack(side="right")
-        stats = ttk.Frame(container)
+
+        self.main_tabs = ttk.Notebook(container)
+        self.main_tabs.pack(fill="both", expand=True)
+        self.manager_tab = ttk.Frame(self.main_tabs, padding=(8, 8))
+        self.stats_tab_frame = ttk.Frame(self.main_tabs)
+        self.main_tabs.add(self.manager_tab, text="Batch Manager")
+        self.main_tabs.add(self.stats_tab_frame, text="Stats & Recovery")
+
+        stats = ttk.Frame(self.manager_tab)
         stats.pack(fill="x", pady=(0, 8))
         for index, key in enumerate(self.metrics):
             stats.columnconfigure(index, weight=1, uniform="stats")
@@ -369,7 +413,7 @@ class Desktop:
             ttk.Label(tile, text=key.title(), style="Card.TLabel").pack(anchor="w")
             ttk.Label(tile, textvariable=self.metrics[key], style="Metric.TLabel").pack(anchor="w")
 
-        progress = ttk.Frame(container, style="Card.TFrame", padding=(16, 8))
+        progress = ttk.Frame(self.manager_tab, style="Card.TFrame", padding=(16, 8))
         progress.pack(fill="x", pady=(0, 8))
         progress_header = ttk.Frame(progress, style="Card.TFrame")
         progress_header.pack(fill="x")
@@ -379,7 +423,7 @@ class Desktop:
         self.bar = ttk.Progressbar(progress, maximum=1, value=0)
         self.bar.pack(fill="x")
 
-        controls = ttk.Frame(container)
+        controls = ttk.Frame(self.manager_tab)
         controls.pack(fill="x", pady=(0, 8))
         self.start_button = ttk.Button(controls, text="Run Offline Test", command=self.start, style="Start.TButton")
         self.start_button.pack(side="left", padx=(0, 8))
@@ -391,7 +435,7 @@ class Desktop:
             self.run_dir or ROOT / "output" / "stock_manager")).pack(side="right")
         ttk.Button(controls, text="Open Output Folder", command=self.open_output_folder).pack(
             side="right", padx=(0, 8))
-        settings = ttk.Frame(container)
+        settings = ttk.Frame(self.manager_tab)
         settings.pack(fill="x", pady=(0, 8))
         ttk.Label(settings, text="Browser CDP").pack(side="left", padx=(0, 8))
         self.endpoint_entry = ttk.Entry(settings, textvariable=self.endpoint, width=28)
@@ -400,7 +444,7 @@ class Desktop:
         self.upload_picker = ttk.Combobox(settings, textvariable=self.upload_platform, values=tuple(UPLOAD_PLATFORMS),
                                           width=15, state="readonly")
         self.upload_picker.pack(side="left")
-        options = ttk.Frame(container)
+        options = ttk.Frame(self.manager_tab)
         options.pack(fill="x", pady=(0, 8))
         self.image_model_label = ttk.Label(options, text="Image model")
         self.image_model_label.pack(side="left", padx=(0, 8))
@@ -415,7 +459,7 @@ class Desktop:
         self.worker_picker = ttk.Combobox(options, values=("1", "2", "3"), textvariable=self.max_workers,
                                           width=3, state="readonly")
         self.worker_picker.pack(side="left")
-        sampling = ttk.Frame(container)
+        sampling = ttk.Frame(self.manager_tab)
         sampling.pack(fill="x", pady=(0, 8))
         self.generation_entries = []
         for label, value in (("Temperature", self.temperature), ("Top-p", self.top_p),
@@ -426,7 +470,7 @@ class Desktop:
             self.generation_entries.append(entry)
         self.image_limit_hint = ttk.Label(sampling, text="Blank = unlimited")
         self.image_limit_hint.pack(side="left")
-        model_settings = ttk.Frame(container)
+        model_settings = ttk.Frame(self.manager_tab)
         model_settings.pack(fill="x", pady=(0, 8))
         ttk.Label(model_settings, text="Thinking level").pack(side="left", padx=(0, 6))
         self.thinking_picker = ttk.Combobox(model_settings, textvariable=self.image_thinking_level,
@@ -440,7 +484,7 @@ class Desktop:
                                                 values=("Q2", "Q4"), width=4, state="readonly")
         self.text_encoder_picker.pack(side="left")
         self.text_encoder_picker.state(["disabled"])
-        pacing_row = ttk.Frame(container)
+        pacing_row = ttk.Frame(self.manager_tab)
         pacing_row.pack(fill="x", pady=(0, 8))
         self.gflow_entries = []
         for label, value in zip(
@@ -452,7 +496,7 @@ class Desktop:
             self.gflow_entries.append(entry)
         ttk.Label(pacing_row, text="0 images disables batch pause").pack(side="left")
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
-        modes = ttk.Frame(container)
+        modes = ttk.Frame(self.manager_tab)
         modes.pack(fill="x", pady=(0, 8))
         self.test_check = ttk.Checkbutton(modes, text="Offline test (simulation)", variable=self.offline_test,
                                          command=lambda: self.select_test_mode(self.offline_test, self.local_test))
@@ -471,11 +515,11 @@ class Desktop:
                                                state="readonly", width=5)
         self.local_model_picker.pack(side="left")
         self.local_model_picker.bind("<<ComboboxSelected>>", lambda _event: self.reset_asset_cards())
-        self.progress_tabs = ttk.Notebook(container)
+        self.progress_tabs = ttk.Notebook(self.manager_tab)
         self.progress_tabs.pack(fill="x", pady=(0, 8))
         self.reset_asset_cards()
         self.max_workers.trace_add("write", lambda *_args: self.reset_asset_cards())
-        log_controls = ttk.Frame(container)
+        log_controls = ttk.Frame(self.manager_tab)
         log_controls.pack(fill="x")
         ttk.Button(log_controls, text="Show Activity Log", command=self.show_activity_log).pack(side="left")
         ttk.Button(log_controls, text="Generated Images", command=self.show_generated_images).pack(side="left", padx=8)
@@ -484,8 +528,25 @@ class Desktop:
         self.model_calls_button.pack(side="left")
         ttk.Button(log_controls, text="Open ChatGPT + Copy Error Log",
                    command=self.open_error_in_chatgpt).pack(side="right")
+
+        from stock_pipeline.manager_stats_tab import StatsRecoveryTab
+
+        self.stats_tab = StatsRecoveryTab(
+            self.stats_tab_frame,
+            ROOT,
+            on_recover=self.start_recovery,
+            get_upload_platform=lambda: UPLOAD_PLATFORMS[self.upload_platform.get()],
+            is_busy=lambda: self.active or self.pushing,
+        )
+        self.main_tabs.bind("<<NotebookTabChanged>>", self._on_main_tab_changed)
+        self.upload_picker.bind("<<ComboboxSelected>>", lambda _event: self.stats_tab.refresh())
+
         self.refresh_generation_entries()
         window.after(75, self.poll)
+
+    def _on_main_tab_changed(self, _event=None):
+        if self.main_tabs.select() == str(self.stats_tab_frame):
+            self.stats_tab.refresh()
 
     def reset_asset_cards(self):
         from stock_pipeline.manager_progress import ProgressPanel
@@ -495,11 +556,18 @@ class Desktop:
         for child in self.progress_tabs.winfo_children():
             child.destroy()
         self.progress_panels = {}
+        from tkinter import ttk
+        if self.recovery_run:
+            frame = ttk.Frame(self.progress_tabs)
+            self.progress_tabs.add(frame, text=self.recovery_title or "Recovery")
+            self.progress_panels["cloud"] = ProgressPanel(
+                frame, int(self.max_workers.get()), ASSET_STAGES, UPLOAD_STAGES, FINISHED_ASSET_STAGES
+            )
+            return
         route = self.generation_route.get()
         lanes = ("cloud", "local") if route == "Both" else ("local",) if route == "Local" else ("cloud",)
         if self.local_test.get():
             lanes = ("local",)
-        from tkinter import ttk
         for lane in lanes:
             frame = ttk.Frame(self.progress_tabs)
             title = f"Local · MiniMax H3 Image {self.local_image_quant.get()}" if lane == "local" else lane.title()
@@ -658,6 +726,7 @@ class Desktop:
         retry_enabled = self.retry_button.instate(["!disabled"])
         self.start_button.state(["disabled"])
         self.retry_button.state(["disabled"])
+        self.stats_tab.set_busy(True)
         self.push_button.configure(text="Pushing to main…", state="disabled")
         self.append("Syncing origin/main before pushing committed local changes…")
 
@@ -803,6 +872,8 @@ class Desktop:
             return
         self.active = True
         self.local_run = local
+        self.recovery_run = False
+        self.recovery_title = ""
         self.reset_asset_cards()
         self.lane_overviews.clear()
         self.lane_totals.clear()
@@ -811,6 +882,7 @@ class Desktop:
         if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
             self.model_calls_window.destroy()
         self.push_button.state(["disabled"])
+        self.stats_tab.set_busy(True)
         self.refresh_generation_entries()
         self.start_button.state(["disabled"])
         self.retry_button.state(["disabled"])
@@ -850,6 +922,120 @@ class Desktop:
         if cdp:
             args.extend(("--cdp", cdp))
         if live:
+            profile = os.environ.get("ADOBE_USER_DATA_DIR")
+            if profile:
+                args.extend(("--profile", profile))
+        threading.Thread(target=self.read_worker, args=(args,), daemon=True).start()
+
+    def start_recovery(self, mode: str):
+        if self.active or self.pushing:
+            return
+        from stock_pipeline.manager_stats import RECOVERY_LABELS, RECOVERY_MODES
+
+        if mode not in RECOVERY_MODES:
+            return
+        try:
+            platform = UPLOAD_PLATFORMS[self.upload_platform.get()]
+            needs_images = mode in {"images", "all"}
+            needs_metadata = mode in {"metadata", "all"}
+            needs_uploads = mode in {"uploads", "all"}
+            metadata_model = self.metadata_model.get().strip()
+            if metadata_model.casefold() == NIM_METADATA_PRESET:
+                metadata_model = NIM_METADATA_PRESET
+            if needs_metadata and not metadata_model:
+                raise ValueError("Enter a metadata model ID.")
+            generation_args = []
+            if needs_images:
+                try:
+                    pacing_values = [int(value.get()) for value in self.gflow_values]
+                except ValueError as exc:
+                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
+                pacing = GFlowPacing(*pacing_values)
+                generation_args.extend(("--gflow-pacing", *(str(value) for value in astuple(pacing))))
+                limit = self.max_images.get().strip()
+                if limit:
+                    try:
+                        count = int(limit)
+                    except ValueError:
+                        count = 0
+                    if count < 1:
+                        raise ValueError("Max new images must be a positive whole number, or blank.")
+                    generation_args.extend(("--max-images", str(count)))
+                if self.cloud_image_model == "Nano Banana Pro":
+                    for option, raw, maximum, label in (
+                        ("--temperature", self.temperature.get(), 2, "Temperature"),
+                        ("--top-p", self.top_p.get(), 1, "Top-p"),
+                    ):
+                        try:
+                            value = float(raw)
+                        except ValueError:
+                            value = -1
+                        if not 0 <= value <= maximum:
+                            raise ValueError(f"{label} must be between 0 and {maximum}.")
+                        generation_args.extend((option, str(value)))
+            cdp = validate_cdp(self.endpoint.get().strip()) if needs_uploads and self.endpoint.get().strip() else None
+            self.run_dir = ROOT / "output" / "stock_manager" / "runs" / uuid4().hex
+            self.run_dir.mkdir(parents=True)
+        except (ValueError, OSError) as exc:
+            self.append(str(exc))
+            self.current.set(str(exc))
+            self.main_tabs.select(self.manager_tab)
+            return
+
+        label = RECOVERY_LABELS[mode]
+        self.active = True
+        self.local_run = False
+        self.recovery_run = True
+        self.recovery_title = label
+        self.reset_asset_cards()
+        self.lane_overviews.clear()
+        self.lane_totals.clear()
+        self.model_calls = []
+        self.model_calls_button.configure(text="Model Calls", state="disabled")
+        if self.model_calls_window is not None and self.model_calls_window.winfo_exists():
+            self.model_calls_window.destroy()
+        self.push_button.state(["disabled"])
+        self.stats_tab.set_busy(True)
+        self.refresh_generation_entries()
+        self.start_button.state(["disabled"])
+        self.retry_button.state(["disabled"])
+        self.stop_button.state(["!disabled"])
+        self.test_check.state(["disabled"])
+        self.local_check.state(["disabled"])
+        self.route_picker.state(["disabled"])
+        for metric in self.metrics.values():
+            metric.set("—")
+        self.stage.set(label)
+        self.current.set(f"{label} ({self.upload_platform.get()})")
+        self.count.set("0 / 0 assets prepared")
+        self.bar.configure(value=0)
+        self.git_status.set("Not used")
+        self.browser_status.set("Not checked" if needs_uploads else "Not used")
+        self.set_commit()
+        self.main_tabs.select(self.manager_tab)
+
+        python = Path(sys.executable)
+        if os.name == "nt" and python.name.casefold() == "pythonw.exe":
+            python = python.with_name("python.exe")
+        args = [
+            str(python), str(Path(__file__).resolve()),
+            "--worker", str(self.run_dir),
+            "--recovery-mode", mode,
+            "--max-workers", self.max_workers.get(),
+            "--upload-platform", platform,
+            "--local-text-encoder", self.text_encoder.get(),
+            "--local-image-model", self.local_image_quant.get(),
+        ]
+        if metadata_model:
+            args.extend(("--metadata-model", metadata_model))
+        if needs_images:
+            args.extend(("--image-model", IMAGE_MODELS[self.cloud_image_model]))
+            if self.image_thinking_level.get() != "Default":
+                args.extend(("--image-thinking-level", self.image_thinking_level.get().upper()))
+            args.extend(generation_args)
+        if cdp:
+            args.extend(("--cdp", cdp))
+        if needs_uploads:
             profile = os.environ.get("ADOBE_USER_DATA_DIR")
             if profile:
                 args.extend(("--profile", profile))
@@ -1055,7 +1241,11 @@ class Desktop:
                 break
             if event.get("message"):
                 self.append(event["message"], event.get("time"))
-            lane = event.get("lane", "local" if self.local_run or self.generation_route.get() == "Local" else "cloud")
+            default_lane = (
+                "cloud" if self.recovery_run
+                else ("local" if self.local_run or self.generation_route.get() == "Local" else "cloud")
+            )
+            lane = event.get("lane", default_lane)
             panel = self.progress_panels.get(lane)
             if event.get("asset_progress") and panel:
                 panel.update_asset_card(event["asset_progress"])
@@ -1076,6 +1266,7 @@ class Desktop:
                 self.start_button.state(["!disabled"])
                 if event.get("retry_enabled"):
                     self.retry_button.state(["!disabled"])
+                self.stats_tab.set_busy(False)
                 pushed_commit = event.get("pushed_commit")
                 if pushed_commit and (not self.active or self.commit_sha == pushed_commit):
                     self.set_commit(pushed_commit, True)
@@ -1133,6 +1324,8 @@ class Desktop:
                         panel.update_asset_card({"asset_id": asset_id, "stage": "interrupted"})
                 self.dismiss_preview()
                 self.active = False
+                self.recovery_run = False
+                self.recovery_title = ""
                 self.refresh_generation_entries()
                 self.push_button.state(["!disabled"])
                 self.start_button.state(["!disabled"])
@@ -1141,6 +1334,8 @@ class Desktop:
                 self.test_check.state(["!disabled"])
                 self.local_check.state(["!disabled"])
                 self.route_picker.state(["!disabled"])
+                self.stats_tab.set_busy(False)
+                self.stats_tab.refresh()
                 if event["exit"]:
                     self.append(f"Worker stopped (exit {event['exit']}). See Open Logs.")
             if self.closing and not (self.active or self.pushing):
@@ -1230,6 +1425,7 @@ def main():
     parser.add_argument("--max-images", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--max-workers", type=int, choices=(1, 2, 3), default=1, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-pacing", nargs=5, type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--recovery-mode", choices=("images", "metadata", "uploads", "all"), help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
     args = parser.parse_args()
@@ -1247,7 +1443,7 @@ def main():
                       local_queue=args.local_queue, generation_route=args.generation_route,
                       text_encoder=args.local_text_encoder, image_quant=args.local_image_model,
                       image_thinking_level=args.image_thinking_level, upload_platform=args.upload_platform,
-                      gflow_pacing=pacing)
+                      gflow_pacing=pacing, recovery_mode=args.recovery_mode)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"

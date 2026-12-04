@@ -690,6 +690,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 def dreamstime_log(message, **fields):
                     log(message, "Dreamstime", **fields)
 
+                prior_dreamstime = set(dreamstime_saved)
                 try:
                     with upload_slot(lambda: dreamstime_progress("waiting", "The other lane is uploading.")) \
                             if upload_slot else nullcontext(True) as acquired:
@@ -703,6 +704,14 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 except Exception as exc:
                     report["last_error"] = redact(exc)
                 dreamstime_saved = uploaded_assets(root)
+                newly_verified = sorted((ready.keys() & dreamstime_saved) - prior_dreamstime)
+                for aid in newly_verified:
+                    row = registry.get_asset(aid)
+                    registry.record_asset_event(
+                        aid, "upload_succeeded",
+                        run_id=row["run_id"] if row else None,
+                        platform="dreamstime",
+                    )
                 report["uploaded"] = len(ready.keys() & dreamstime_saved)
                 for source, _, ids, record in prepared:
                     refresh(record, registry, ids)
@@ -795,6 +804,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
         return report
     finally:
         report["model_calls"] = model_call_rows(model_calls)
+        report["model_calls_persisted"] = True
         report["elapsed_seconds"] = round(time.monotonic() - start, 2)
         report["completed_at"] = now_iso()
         write_report(report, run_dir)
