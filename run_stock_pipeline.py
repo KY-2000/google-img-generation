@@ -27,6 +27,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowImages,
     GFlowPacing,
     parse_gflow_profiles,
@@ -196,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
                 allow_fallback=not args.gflow_only,
                 fallback_mode=args.gflow_fallback,
                 profiles=args.gflow_profiles,
+                cooldown_path=(project_root / GFLOW_PROFILE_COOLDOWN_FILE) if args.gflow_profiles else None,
             )
             if args.gflow_profiles:
                 print(

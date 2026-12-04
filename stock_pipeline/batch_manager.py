@@ -38,6 +38,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowImages,
     GFlowPacing,
     parse_gflow_profiles,
@@ -48,7 +49,7 @@ from .local_image_test import (
     LOCAL_IMAGE_MODELS,
     generate_local_image_bytes,
 )
-from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts
+from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts, short_keyword_message
 from .manager_baseline import TEST_QUEUE
 from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
 from .manager_runtime import ensure_edge_cdp, redactor
@@ -482,6 +483,12 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                             metadata_path = root / "output" / "assets" / aid / METADATA_FILENAME
                             if row["status"] in DONE and not metadata_path.is_file():
                                 registry.reset_for_metadata(aid)
+                    if upload_platform == "adobe":
+                        for aid in ids:
+                            repair = short_keyword_message(registry.get_asset(aid), config)
+                            if repair:
+                                registry.reset_for_metadata(aid)
+                                log(repair, "Metadata", asset=aid, source=source.source_file)
                     rows = refresh(record, registry, ids)
                     original_states.update({row["asset_id"]: row for row in rows})
                     report["already_uploaded"] += sum(uploaded(row) for row in rows)
@@ -633,6 +640,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     on_defer=release_image_reservation,
                     fallback_mode=gflow_fallback,
                     profiles=resolved_gflow_profiles,
+                    cooldown_path=(root / GFLOW_PROFILE_COOLDOWN_FILE) if resolved_gflow_profiles else None,
                     on_profile_status=(
                         (lambda snapshots: emit({"gflow_profiles": snapshots}))
                         if resolved_gflow_profiles else None
@@ -698,8 +706,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 if resolved_gflow_profiles:
                     log(
                         f"gflow 403 handling: cool down rejected profile for {pacing.activity_min_minutes}–"
-                        f"{pacing.activity_max_minutes} min and switch to other healthy profiles; "
-                        f"fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable",
+                        f"{pacing.activity_max_minutes} min (persisted across restarts) and switch to other healthy "
+                        f"profiles; fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable",
                         "Generation",
                     )
                 elif gflow_fallback == GFLOW_FALLBACK_LOCAL:

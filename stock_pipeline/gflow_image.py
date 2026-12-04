@@ -15,7 +15,7 @@ from random import choice, randint
 from threading import Lock
 from time import monotonic, sleep, time as wall_time
 from typing import Callable, Sequence
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from PIL import Image
 
@@ -32,6 +32,7 @@ GFLOW_FALLBACK_MODES = (GFLOW_FALLBACK_VERTEX, GFLOW_FALLBACK_LOCAL)
 GFLOW_LOCAL_FALLBACK_QUANT = "Q8"
 GFLOW_LOCAL_FALLBACK_ENCODER = "Q4"
 GFLOW_LOCAL_FALLBACK_RESOLUTION = "4K"
+GFLOW_PROFILE_COOLDOWN_FILE = Path("output/stock_manager/gflow_profile_cooldown.json")
 
 GFLOW_PROFILE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._@+-]{0,63}$")
 _HTTP_403_RE = re.compile(
@@ -62,12 +63,12 @@ def parse_gflow_profiles(raw: str | Sequence[str] | None) -> tuple[str, ...]:
         return ()
     tokens: list[str] = []
     if isinstance(raw, str):
-        tokens.extend(re.split(r"[,;\n\r\t ]+", raw.strip()))
+        tokens.extend(re.split(r"[,，;；\n\r\t ]+", raw.strip()))
     else:
         for item in raw:
             if item is None:
                 continue
-            tokens.extend(re.split(r"[,;\n\r\t ]+", str(item).strip()))
+            tokens.extend(re.split(r"[,，;；\n\r\t ]+", str(item).strip()))
     seen: set[str] = set()
     profiles: list[str] = []
     for token in tokens:
@@ -79,10 +80,99 @@ def parse_gflow_profiles(raw: str | Sequence[str] | None) -> tuple[str, ...]:
                 f"Invalid gflow profile name: {name!r}. "
                 "Use plain profile names (letters, digits, '.', '_', '-', '@', '+')."
             )
-        if name not in seen:
-            seen.add(name)
+        folded = name.casefold()
+        if folded not in seen:
+            seen.add(folded)
             profiles.append(name)
     return tuple(profiles)
+
+
+def read_gflow_profile_cooldowns(
+    path: Path | None, *, now_epoch: float | None = None
+) -> dict[str, dict]:
+    """Read unexpired per-profile cooldown entries from disk (also reads legacy single-profile format)."""
+    if path is None:
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, TypeError, ValueError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    current = wall_time() if now_epoch is None else float(now_epoch)
+    result: dict[str, dict] = {}
+
+    raw_profiles = payload.get("profiles")
+    if isinstance(raw_profiles, dict):
+        for name, entry in raw_profiles.items():
+            if not isinstance(name, str) or not isinstance(entry, dict):
+                continue
+            try:
+                until = float(entry.get("until") or 0.0)
+            except (TypeError, ValueError):
+                continue
+            if until <= current:
+                continue
+            status = str(entry.get("status") or "cooldown_403")
+            if status not in {"cooldown_403", "cooldown_error"}:
+                status = "cooldown_403"
+            try:
+                hits_403 = max(0, int(entry.get("hits_403") or (1 if status == "cooldown_403" else 0)))
+            except (TypeError, ValueError):
+                hits_403 = 1 if status == "cooldown_403" else 0
+            result[name] = {
+                "status": status,
+                "until": until,
+                "hits_403": hits_403,
+                "last_stage": str(entry.get("last_stage") or ("Hit 403" if status == "cooldown_403" else "异常冷却")),
+                "last_error": str(entry.get("last_error") or ""),
+            }
+        return result
+
+    # Legacy single-profile cooldown file format: {"profile": "...", "until": 123456.0}
+    legacy_name = payload.get("profile")
+    try:
+        legacy_until = float(payload.get("until") or 0.0)
+    except (TypeError, ValueError):
+        legacy_until = 0.0
+    if isinstance(legacy_name, str) and legacy_name.strip() and legacy_until > current:
+        result[legacy_name.strip()] = {
+            "status": "cooldown_403",
+            "until": legacy_until,
+            "hits_403": 1,
+            "last_stage": "Hit 403",
+            "last_error": "",
+        }
+    return result
+
+
+def write_gflow_profile_cooldowns(
+    path: Path | None,
+    states: dict[str, "GFlowProfileState"],
+    *,
+    now_mono: float,
+    now_epoch: float | None = None,
+) -> None:
+    """Atomically persist active per-profile error/403 cooldowns so they survive worker restarts."""
+    if path is None:
+        return
+    current_epoch = wall_time() if now_epoch is None else float(now_epoch)
+    persisted = read_gflow_profile_cooldowns(path, now_epoch=current_epoch)
+    for name, state in states.items():
+        if state.in_error_cooldown(now_mono) and state.cooldown_until_epoch and state.cooldown_until_epoch > current_epoch:
+            persisted[name] = {
+                "status": state.status,
+                "until": float(state.cooldown_until_epoch),
+                "hits_403": int(state.hits_403),
+                "last_stage": state.last_stage,
+                "last_error": state.last_error,
+            }
+        else:
+            persisted.pop(name, None)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(f".{uuid4().hex}.tmp")
+    temporary.write_text(json.dumps({"profiles": persisted}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def _extract_profile_names_from_json(payload) -> list[str]:
@@ -332,6 +422,7 @@ class GFlowImages:
                  on_defer=lambda: None, allow_fallback: bool = True,
                  fallback_mode: str = GFLOW_FALLBACK_VERTEX,
                  profiles: Sequence[str] | str | None = None,
+                 cooldown_path: Path | None = None,
                  on_profile_status: Callable[[list[dict]], None] | None = None):
         if fallback_mode not in GFLOW_FALLBACK_MODES:
             raise ValueError(f"Unsupported gflow fallback mode: {fallback_mode!r}")
@@ -343,6 +434,7 @@ class GFlowImages:
         self.allow_fallback = allow_fallback
         self.fallback_mode = fallback_mode
         self.profiles: tuple[str, ...] = parse_gflow_profiles(profiles)
+        self.cooldown_path = cooldown_path
         self.on_profile_status = on_profile_status
         self.last_used_profile: str | None = None
         self._executable = discover_gflow_executable()
@@ -350,11 +442,38 @@ class GFlowImages:
         self._retry_at: float | None = None
         self._finished_since_pause = 0
         self._pause_until = 0.0
-        self._thinking_control_unavailable = False
+        self._thinking_control_unavailable: set[str | None] = set()
         self._upscale_profile_flag_unsupported = False
         self._profile_states: dict[str, GFlowProfileState] = {
             name: GFlowProfileState(name=name) for name in self.profiles
         }
+        if self._profile_states and self.cooldown_path is not None:
+            now_mono = monotonic()
+            now_epoch = wall_time()
+            persisted = read_gflow_profile_cooldowns(self.cooldown_path, now_epoch=now_epoch)
+            for name, entry in persisted.items():
+                state = self._profile_states.get(name)
+                if state is None:
+                    continue
+                remaining = float(entry["until"]) - now_epoch
+                if remaining <= 0:
+                    continue
+                state.status = entry["status"]
+                state.cooldown_until = now_mono + remaining
+                state.cooldown_until_epoch = float(entry["until"])
+                state.cooldown_duration_seconds = max(1, int(round(remaining)))
+                state.hits_403 = int(entry.get("hits_403") or 0)
+                state.last_stage = str(entry.get("last_stage") or "Hit 403")
+                state.last_error = str(entry.get("last_error") or "")
+
+    def _save_profile_cooldowns(self, now_mono: float, progress=None) -> None:
+        if self.cooldown_path is None or not self._profile_states:
+            return
+        try:
+            write_gflow_profile_cooldowns(self.cooldown_path, self._profile_states, now_mono=now_mono)
+        except OSError as exc:
+            if progress is not None:
+                progress(f"gflow could not save profile cooldowns for the next run: {self.redact(exc)}")
 
     def profile_snapshots(self) -> list[dict]:
         now = monotonic()
@@ -369,15 +488,20 @@ class GFlowImages:
 
     def _refresh_profiles(self, now: float, progress=None) -> bool:
         recovered = False
+        recovered_from_error = False
         for state in self._profile_states.values():
             prev_status = state.status
             if state.refresh_if_expired(now):
                 recovered = True
+                if prev_status in {"cooldown_403", "cooldown_error"}:
+                    recovered_from_error = True
                 if progress is not None:
                     reason = "403 cooldown" if prev_status == "cooldown_403" else (
                         "batch pause" if prev_status == "batch_pause" else "cooldown"
                     )
                     progress(f"gflow profile [{state.name}] {reason} ended; available again")
+        if recovered_from_error:
+            self._save_profile_cooldowns(now, progress=progress)
         if recovered:
             self._emit_profile_status()
         return recovered
@@ -505,7 +629,7 @@ class GFlowImages:
                 self._emit_profile_status()
                 progress(f"image source=gflow [profile={profile}]: generating with {self.model}")
                 thinking: list[str] = []
-                if thinking_level and not self._thinking_control_unavailable:
+                if thinking_level and profile not in self._thinking_control_unavailable:
                     level = thinking_level.lower()
                     thinking = ["--thinking-level", "low" if level == "minimal" else level]
                 operation = "image_generation"
@@ -521,7 +645,7 @@ class GFlowImages:
                         raise
                     if on_result is not None:
                         on_result(operation, "failed")
-                    self._thinking_control_unavailable = True
+                    self._thinking_control_unavailable.add(profile)
                     progress(f"{exc}\nretrying gflow [profile={profile}] without --thinking-level")
                     self._wait_until(0)
                     result = self._run("gflow generation", *t2i_base, "--", prompt, profile=profile)
@@ -687,6 +811,7 @@ class GFlowImages:
                     stage="Hit 403",
                     error=_compact_error(self.redact(exc)),
                 )
+                self._save_profile_cooldowns(now, progress=progress)
                 remaining_ready = sum(
                     1 for s in self._profile_states.values()
                     if s.name not in tried and s.is_ready(now)
@@ -716,6 +841,7 @@ class GFlowImages:
                     stage="异常冷却",
                     error=_compact_error(self.redact(exc)),
                 )
+                self._save_profile_cooldowns(now, progress=progress)
                 remaining_ready = sum(
                     1 for s in self._profile_states.values()
                     if s.name not in tried and s.is_ready(now)
@@ -802,7 +928,7 @@ class GFlowImages:
                 with tempfile.TemporaryDirectory(prefix="stock-gflow-") as folder:
                     progress(f"image source=gflow: generating with {self.model}")
                     thinking = []
-                    if thinking_level and not self._thinking_control_unavailable:
+                    if thinking_level and None not in self._thinking_control_unavailable:
                         level = thinking_level.lower()
                         thinking = ["--thinking-level", "low" if level == "minimal" else level]
                     operation = "image_generation"
@@ -820,7 +946,7 @@ class GFlowImages:
                             raise
                         if on_result is not None:
                             on_result(operation, "failed")
-                        self._thinking_control_unavailable = True
+                        self._thinking_control_unavailable.add(None)
                         progress(f"{exc}\nretrying gflow without --thinking-level")
                         self._wait_until(0)
                         result = self._run_with_activity_retry(

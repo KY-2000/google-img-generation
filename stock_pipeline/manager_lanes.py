@@ -217,11 +217,11 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             options.update(image_model=image_model, prefer_gflow=bool(image_model))
             if gflow_pacing is not None:
                 options["gflow_pacing"] = gflow_pacing
-            if gflow_fallback != GFLOW_FALLBACK_VERTEX:
-                options["gflow_fallback"] = gflow_fallback
-                options["local_gpu_lock"] = local_gpu_lock
             if gflow_profiles:
                 options["gflow_profiles"] = gflow_profiles
+            if gflow_fallback != GFLOW_FALLBACK_VERTEX or gflow_profiles:
+                options["gflow_fallback"] = gflow_fallback
+                options["local_gpu_lock"] = local_gpu_lock
             if image_thinking_level is not None:
                 options["image_thinking_level"] = image_thinking_level
         try:

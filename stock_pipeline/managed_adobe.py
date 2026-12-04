@@ -10,8 +10,29 @@ from uuid import uuid4
 
 from .adobe_csv import build_adobe_csv, validate_csv_images
 from .adobe_uploader import build_upload_command
-from .metadata_validator import parse_categories, validate_metadata
+from .metadata_validator import DEFAULT_MIN_KEYWORDS, parse_categories, validate_metadata
 from .registry import Registry, now_iso
+
+
+ADOBE_PREPARED_STATUSES = {"READY_TO_UPLOAD", "READY_TO_STAGE", "STAGED", "METADATA_READY"}
+
+
+def short_keyword_message(row: dict, config: dict) -> str | None:
+    """Find an undersized keyword list in the metadata file used for staging."""
+    if row["status"] not in ADOBE_PREPARED_STATUSES or not row["image_path"]:
+        return None
+    image = Path(row["image_path"])
+    if not image.is_file():
+        return None
+    try:
+        metadata = json.loads(image.with_name("metadata.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    keywords = metadata.get("keywords") if isinstance(metadata, dict) else None
+    minimum = int(config.get("metadata", {}).get("min_expected_keywords", DEFAULT_MIN_KEYWORDS))
+    if isinstance(keywords, list) and len(keywords) < minimum:
+        return f"{row['asset_id']}: {len(keywords)}/{minimum} Adobe keywords. Regenerating metadata from the existing image."
+    return None
 
 
 def file_hash(path: Path) -> str:
@@ -31,7 +52,7 @@ def build_combined_batch(root: Path, registry: Registry, sources: dict[str, dict
         records, items, filenames = [], [], set()
         for aid, source in sorted(sources.items()):
             row = registry.get_asset(aid)
-            if not row or row["status"] not in {"READY_TO_UPLOAD", "READY_TO_STAGE", "STAGED", "METADATA_READY"}:
+            if not row or row["status"] not in ADOBE_PREPARED_STATUSES:
                 raise ValueError(f"{aid} is not prepared for upload")
             image = Path(row["image_path"])
             if not image.is_file() or image.stat().st_size == 0:

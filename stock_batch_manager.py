@@ -31,9 +31,11 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
+    GFLOW_PROFILE_COOLDOWN_FILE,
     GFlowPacing,
     discover_gflow_profiles,
     parse_gflow_profiles,
+    read_gflow_profile_cooldowns,
 )
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
@@ -59,6 +61,7 @@ GFLOW_FALLBACK_OPTIONS = {
 GFLOW_FALLBACK_LABELS = {value: label for label, value in GFLOW_FALLBACK_OPTIONS.items()}
 GFLOW_FALLBACK_PREF_FILE = Path("output/stock_manager/gflow_fallback.json")
 GFLOW_PROFILES_PREF_FILE = Path("output/stock_manager/gflow_profiles.json")
+GFLOW_PROFILES_LEGACY_TXT_FILE = Path("output/stock_manager/gflow_profiles.txt")
 GFLOW_PROFILE_STATUS_THEME = {
     "ready": {"bg": "#dcfce7", "border": "#86efac", "fg": "#15803d", "bold": False},
     "active": {"bg": "#e0f2fe", "border": "#38bdf8", "fg": "#0369a1", "bold": True},
@@ -391,19 +394,23 @@ def save_gflow_fallback_pref(root: Path, mode: str) -> str:
 
 def load_gflow_profiles_pref(root: Path) -> tuple[str, ...]:
     path = root / GFLOW_PROFILES_PREF_FILE
-    if not path.is_file():
-        return ()
-    try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, UnicodeError, ValueError):
-        return ()
-    if not isinstance(data, dict):
-        return ()
-    raw = data.get("gflow_profiles")
-    try:
-        return parse_gflow_profiles(raw)
-    except ValueError:
-        return ()
+    if path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeError, ValueError):
+            data = None
+        if isinstance(data, dict):
+            try:
+                return parse_gflow_profiles(data.get("gflow_profiles"))
+            except ValueError:
+                return ()
+    legacy_path = root / GFLOW_PROFILES_LEGACY_TXT_FILE
+    if legacy_path.is_file():
+        try:
+            return parse_gflow_profiles(legacy_path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeError, ValueError):
+            return ()
+    return ()
 
 
 def save_gflow_profiles_pref(root: Path, profiles) -> tuple[str, ...]:
@@ -696,8 +703,12 @@ class Desktop:
         self.image_model = tk.StringVar(value="Nano Banana Pro")
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
-        self.gflow_fallback = tk.StringVar(value=GFLOW_FALLBACK_LABELS[load_gflow_fallback_pref(ROOT)])
-        self.gflow_profiles_var = tk.StringVar(value=", ".join(load_gflow_profiles_pref(ROOT)))
+        initial_profiles = load_gflow_profiles_pref(ROOT)
+        initial_fallback = load_gflow_fallback_pref(ROOT)
+        if initial_profiles and not (ROOT / GFLOW_FALLBACK_PREF_FILE).is_file():
+            initial_fallback = GFLOW_FALLBACK_LOCAL
+        self.gflow_fallback = tk.StringVar(value=GFLOW_FALLBACK_LABELS[initial_fallback])
+        self.gflow_profiles_var = tk.StringVar(value=", ".join(initial_profiles))
         self.gflow_profile_states: list[dict] = []
         self.gflow_profile_pills: dict[str, dict] = {}
         self.detecting_gflow_profiles = False
@@ -953,6 +964,7 @@ class Desktop:
         self.gflow_pool_summary.pack(side="right")
         self.gflow_profile_pills_frame = tk.Frame(gflow_card_body, bg="#ffffff")
         self.gflow_profile_pills_frame.pack(fill="x", pady=(4, 0))
+        self.gflow_profiles_var.trace_add("write", self._on_gflow_profiles_edited)
         self._reset_gflow_profile_status()
 
         self.model_picker.bind("<<ComboboxSelected>>", self.choose_image_model)
@@ -1311,6 +1323,21 @@ class Desktop:
         self.append(f"gflow fallback set to: {label}")
         self._update_gflow_pool_summary(time.time())
 
+    def _maybe_default_fallback_for_profiles(self, profiles: tuple[str, ...]) -> None:
+        if profiles and not (ROOT / GFLOW_FALLBACK_PREF_FILE).is_file():
+            self.gflow_fallback.set(GFLOW_FALLBACK_LABELS[GFLOW_FALLBACK_LOCAL])
+
+    def _on_gflow_profiles_edited(self, *_args):
+        if self.active:
+            return
+        raw = self.gflow_profiles_var.get()
+        try:
+            profiles = parse_gflow_profiles(raw)
+        except ValueError as exc:
+            self.gflow_pool_summary.configure(text=str(exc), fg="#b91c1c")
+            return
+        self._reset_gflow_profile_status(profiles)
+
     def save_gflow_profiles_input(self, _event=None):
         raw = self.gflow_profiles_var.get()
         try:
@@ -1319,12 +1346,35 @@ class Desktop:
             self.append(str(exc))
             self.gflow_pool_summary.configure(text=str(exc), fg="#b91c1c")
             return ()
+        self._maybe_default_fallback_for_profiles(profiles)
         formatted = ", ".join(profiles)
         if self.gflow_profiles_var.get() != formatted:
             self.gflow_profiles_var.set(formatted)
         if not self.active:
             self._reset_gflow_profile_status(profiles)
         return profiles
+
+    def gflow_worker_args(self) -> list[str]:
+        try:
+            pacing_values = [int(value.get()) for value in self.gflow_values]
+        except ValueError as exc:
+            raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
+        pacing = GFlowPacing(*pacing_values)
+        values = tuple(map(str, astuple(pacing)))
+        gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
+        self._maybe_default_fallback_for_profiles(gflow_profiles)
+        fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
+        formatted_profiles = ", ".join(gflow_profiles)
+        if self.gflow_profiles_var.get() != formatted_profiles:
+            self.gflow_profiles_var.set(formatted_profiles)
+        args = [
+            "--gflow-pacing", *values[:5],
+            "--gflow-activity-pause", *values[5:],
+            "--gflow-fallback", fallback_mode,
+        ]
+        if gflow_profiles:
+            args.extend(("--gflow-profiles", ",".join(gflow_profiles)))
+        return args
 
     def detect_gflow_profiles(self):
         if self.detecting_gflow_profiles or self.active:
@@ -1348,22 +1398,41 @@ class Desktop:
                 profiles = parse_gflow_profiles(self.gflow_profiles_var.get())
             except ValueError:
                 profiles = ()
-        self.gflow_profile_states = [
-            {
-                "name": name,
-                "status": "ready",
-                "cooldown_remaining_seconds": 0,
-                "cooldown_until_epoch": None,
-                "cooldown_duration_seconds": 0,
-                "hits_403": 0,
-                "succeeded": 0,
-                "failed": 0,
-                "last_asset_id": "",
-                "last_stage": "正常",
-                "last_error": "",
-            }
-            for name in profiles
-        ]
+        now_epoch = time.time()
+        persisted = read_gflow_profile_cooldowns(ROOT / GFLOW_PROFILE_COOLDOWN_FILE, now_epoch=now_epoch)
+        states: list[dict] = []
+        for name in profiles:
+            cd = persisted.get(name)
+            if cd is not None and cd.get("until", 0.0) > now_epoch:
+                remaining = max(0, int(round(float(cd["until"]) - now_epoch)))
+                states.append({
+                    "name": name,
+                    "status": cd.get("status", "cooldown_403"),
+                    "cooldown_remaining_seconds": remaining,
+                    "cooldown_until_epoch": float(cd["until"]),
+                    "cooldown_duration_seconds": remaining,
+                    "hits_403": int(cd.get("hits_403") or 0),
+                    "succeeded": 0,
+                    "failed": 0,
+                    "last_asset_id": "",
+                    "last_stage": str(cd.get("last_stage") or "Hit 403"),
+                    "last_error": str(cd.get("last_error") or ""),
+                })
+            else:
+                states.append({
+                    "name": name,
+                    "status": "ready",
+                    "cooldown_remaining_seconds": 0,
+                    "cooldown_until_epoch": None,
+                    "cooldown_duration_seconds": 0,
+                    "hits_403": 0,
+                    "succeeded": 0,
+                    "failed": 0,
+                    "last_asset_id": "",
+                    "last_stage": "正常",
+                    "last_error": "",
+                })
+        self.gflow_profile_states = states
         self._render_gflow_profile_pills()
 
     def update_gflow_profile_status(self, snapshots: list[dict]):
@@ -1627,21 +1696,7 @@ class Desktop:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
             if live and self.generation_route.get() != "Local":
-                try:
-                    pacing_values = [int(value.get()) for value in self.gflow_values]
-                except ValueError as exc:
-                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
-                pacing = GFlowPacing(*pacing_values)
-                values = tuple(map(str, astuple(pacing)))
-                fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
-                gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
-                formatted_profiles = ", ".join(gflow_profiles)
-                if self.gflow_profiles_var.get() != formatted_profiles:
-                    self.gflow_profiles_var.set(formatted_profiles)
-                generation_args.extend(("--gflow-pacing", *values[:5], "--gflow-activity-pause", *values[5:],
-                                        "--gflow-fallback", fallback_mode))
-                if gflow_profiles:
-                    generation_args.extend(("--gflow-profiles", ",".join(gflow_profiles)))
+                generation_args.extend(self.gflow_worker_args())
             if not testing:
                 limit = self.max_images.get().strip()
                 if limit:
@@ -1804,24 +1859,7 @@ class Desktop:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
             if needs_images:
-                try:
-                    pacing_values = [int(value.get()) for value in self.gflow_values]
-                except ValueError as exc:
-                    raise ValueError("Enter whole numbers for the gflow waits and image count.") from exc
-                pacing = GFlowPacing(*pacing_values)
-                values = tuple(map(str, astuple(pacing)))
-                fallback_mode = GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get(), GFLOW_FALLBACK_VERTEX)
-                gflow_profiles = save_gflow_profiles_pref(ROOT, self.gflow_profiles_var.get())
-                formatted_profiles = ", ".join(gflow_profiles)
-                if self.gflow_profiles_var.get() != formatted_profiles:
-                    self.gflow_profiles_var.set(formatted_profiles)
-                generation_args.extend((
-                    "--gflow-pacing", *values[:5],
-                    "--gflow-activity-pause", *values[5:],
-                    "--gflow-fallback", fallback_mode,
-                ))
-                if gflow_profiles:
-                    generation_args.extend(("--gflow-profiles", ",".join(gflow_profiles)))
+                generation_args.extend(self.gflow_worker_args())
                 limit = self.max_images.get().strip()
                 if limit:
                     try:
@@ -2453,6 +2491,7 @@ class Desktop:
                     msg = event.get("gflow_profiles_message") or ""
                     if detected:
                         saved = save_gflow_profiles_pref(ROOT, detected)
+                        self._maybe_default_fallback_for_profiles(saved)
                         self.gflow_profiles_var.set(", ".join(saved))
                         self._reset_gflow_profile_status(saved)
                         self.append(f"{msg}: {', '.join(saved)}")

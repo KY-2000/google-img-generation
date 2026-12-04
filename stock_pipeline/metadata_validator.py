@@ -8,6 +8,9 @@ class MetadataValidationError(ValueError):
     pass
 
 
+DEFAULT_MIN_KEYWORDS = 35
+
+
 MODEL_OUTPUT_FIELDS = {
     "title", "keywords", "category_code", "category_name", "qc",
 }
@@ -37,7 +40,7 @@ def normalize_keyword(value: str) -> str:
 
 def validate_metadata(
     metadata: dict[str, Any], asset_id: str, categories: dict[int, str],
-    *, max_title_chars: int = 70, min_expected_keywords: int = 35,
+    *, max_title_chars: int = 70, min_expected_keywords: int = DEFAULT_MIN_KEYWORDS,
     hard_max_keywords: int = 49,
 ) -> dict[str, Any]:
     required = ("asset_id", "title", "keywords", "category_code", "category_name", "keyword_count", "metadata_prompt_version", "qc")

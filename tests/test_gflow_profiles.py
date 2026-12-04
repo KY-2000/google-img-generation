@@ -54,7 +54,7 @@ def _arg_value(cmd: list[str], flag: str) -> str | None:
 
 class GFlowProfileParsingAndDetectionTests(unittest.TestCase):
     def test_parse_gflow_profiles_dedupes_and_supports_4_plus_profiles(self):
-        parsed = parse_gflow_profiles("acc1, acc2; acc3\nacc4 acc5, acc2")
+        parsed = parse_gflow_profiles("acc1， acc2； acc3\nacc4 acc5, ACC2")
         self.assertEqual(parsed, ("acc1", "acc2", "acc3", "acc4", "acc5"))
         self.assertEqual(parse_gflow_profiles(["p1", "p2,p3", "p4", "p1"]), ("p1", "p2", "p3", "p4"))
         self.assertEqual(parse_gflow_profiles(""), ())
@@ -610,6 +610,188 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
                     self.assertIn("--gflow-profiles", launched_args[0])
                     ridx = launched_args[0].index("--gflow-profiles")
                     self.assertEqual(launched_args[0][ridx + 1], "acc1,acc2,acc3,acc4")
+            finally:
+                root_tk.destroy()
+
+    def test_per_profile_cooldown_persists_across_worker_restarts_and_migrates_legacy_format(self):
+        wall_now = [1_765_000_000.0]
+        mono_now = [500.0]
+        called_profiles: list[str] = []
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            profile = _arg_value(cmd, "--profile")
+            called_profiles.append(f"{subcmd}:{profile}")
+            if subcmd == "t2i" and profile == "acc1":
+                return subprocess.CompletedProcess(cmd, 10, "", "PUBLIC_ERROR_UNUSUAL_ACTIVITY")
+            if subcmd == "t2i":
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(
+            upscale_min_seconds=0,
+            upscale_max_seconds=0,
+            pause_after_images=0,
+            activity_min_minutes=30,
+            activity_max_minutes=30,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            cd_path = Path(tmp) / "gflow_profile_cooldown.json"
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "wall_time", side_effect=lambda: wall_now[0]),
+                mock.patch.object(gflow_image, "monotonic", side_effect=lambda: mono_now[0]),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                worker1 = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    fallback_mode=GFLOW_FALLBACK_LOCAL,
+                    profiles=("acc1", "acc2", "acc3", "acc4"),
+                    cooldown_path=cd_path,
+                )
+                # acc1 hits 403 -> saved to disk -> acc2 succeeds
+                img1 = worker1.generate(
+                    asset_id="AST000001", prompt="p1", aspect_ratio="1:1",
+                    thinking_level=None, progress=lambda *_: None,
+                )
+                self.assertIsNotNone(img1)
+                self.assertEqual(worker1.last_used_profile, "acc2")
+                self.assertTrue(cd_path.is_file())
+
+                # Simulate worker restart 2 minutes later: acc1 MUST still be skipped in cooldown!
+                wall_now[0] += 120.0
+                mono_now[0] = 10.0
+                called_profiles.clear()
+                worker2 = GFlowImages(
+                    "gemini-3-pro-image",
+                    pacing=pacing,
+                    fallback_mode=GFLOW_FALLBACK_LOCAL,
+                    profiles=("acc1", "acc2", "acc3", "acc4"),
+                    cooldown_path=cd_path,
+                )
+                snap2 = {s["name"]: s for s in worker2.profile_snapshots()}
+                self.assertEqual(snap2["acc1"]["status"], "cooldown_403")
+                self.assertEqual(snap2["acc1"]["hits_403"], 1)
+                img2 = worker2.generate(
+                    asset_id="AST000002", prompt="p2", aspect_ratio="1:1",
+                    thinking_level=None, progress=lambda *_: None,
+                )
+                self.assertIsNotNone(img2)
+                self.assertEqual(worker2.last_used_profile, "acc2")
+                self.assertFalse(any(c.endswith(":acc1") for c in called_profiles))
+
+                # Legacy single-profile cooldown file format is also parsed cleanly
+                cd_path.write_text(json.dumps({"profile": "acc3", "until": wall_now[0] + 600.0}), encoding="utf-8")
+                legacy_map = gflow_image.read_gflow_profile_cooldowns(cd_path, now_epoch=wall_now[0])
+                self.assertIn("acc3", legacy_map)
+                self.assertEqual(legacy_map["acc3"]["status"], "cooldown_403")
+
+                # After cooldown expires, restarted worker treats acc3 as ready again
+                wall_now[0] += 605.0
+                expired_map = gflow_image.read_gflow_profile_cooldowns(cd_path, now_epoch=wall_now[0])
+                self.assertEqual(expired_map, {})
+
+    def test_thinking_control_unavailable_is_tracked_per_profile(self):
+        t2i_cmds: list[tuple[str, bool]] = []
+        picked = iter(["acc1", "acc2"])
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            profile = _arg_value(cmd, "--profile")
+            if subcmd == "t2i":
+                has_thinking = "--thinking-level" in cmd
+                t2i_cmds.append((profile, has_thinking))
+                if profile == "acc1" and has_thinking:
+                    return subprocess.CompletedProcess(
+                        cmd, 11, "", "renders no thinking-level control for image model"
+                    )
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0)
+
+        def pick_next(cands):
+            target = next(picked)
+            return next(s for s in cands if s.name == target)
+
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch.object(gflow_image, "choice", side_effect=pick_next),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages("gemini-3-pro-image", pacing=pacing, profiles=("acc1", "acc2", "acc3", "acc4"))
+            self.assertIsNotNone(client.generate(
+                asset_id="AST000001", prompt="p1", aspect_ratio="1:1",
+                thinking_level="LOW", progress=lambda *_: None,
+            ))
+            self.assertIsNotNone(client.generate(
+                asset_id="AST000002", prompt="p2", aspect_ratio="1:1",
+                thinking_level="LOW", progress=lambda *_: None,
+            ))
+
+        # acc1 retried without --thinking-level, while acc2 still tried with --thinking-level!
+        self.assertEqual(t2i_cmds, [("acc1", True), ("acc1", False), ("acc2", True)])
+
+    def test_gui_loads_legacy_txt_pref_and_persisted_cooldown_on_startup(self):
+        import time as _time
+        import tkinter as tk
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            legacy_txt = tmp_root / stock_batch_manager.GFLOW_PROFILES_LEGACY_TXT_FILE
+            legacy_txt.parent.mkdir(parents=True, exist_ok=True)
+            legacy_txt.write_text("flow-1， flow-2, flow-3, flow-4\n", encoding="utf-8")
+
+            cd_file = tmp_root / gflow_image.GFLOW_PROFILE_COOLDOWN_FILE
+            cd_file.write_text(json.dumps({
+                "profiles": {
+                    "flow-3": {
+                        "status": "cooldown_403",
+                        "until": _time.time() + 1200.0,
+                        "hits_403": 2,
+                        "last_stage": "Hit 403",
+                        "last_error": "HTTP 403",
+                    }
+                }
+            }), encoding="utf-8")
+
+            try:
+                root_tk = tk.Tk()
+            except tk.TclError as exc:
+                self.skipTest(f"Tk display unavailable: {exc}")
+            try:
+                root_tk.withdraw()
+                with (
+                    mock.patch.object(stock_batch_manager, "ROOT", tmp_root),
+                    mock.patch.object(stock_batch_manager.Desktop, "poll", lambda self: None),
+                ):
+                    app = stock_batch_manager.Desktop(root_tk)
+                    # Migrated from gflow_profiles.txt and auto-defaulted fallback to MiniMax!
+                    self.assertEqual(app.gflow_profiles_var.get(), "flow-1, flow-2, flow-3, flow-4")
+                    self.assertEqual(
+                        app.gflow_fallback.get(),
+                        stock_batch_manager.GFLOW_FALLBACK_LABELS[GFLOW_FALLBACK_LOCAL],
+                    )
+                    # Persisted 403 cooldown on flow-3 is visible right on startup!
+                    self.assertIn("Hit 403×2", app.gflow_profile_pills["flow-3"]["label"].cget("text"))
+                    self.assertIn("可用 3/4", app.gflow_pool_summary.cget("text"))
+
+                    # Live edit trace updates pills immediately without FocusOut
+                    app.gflow_profiles_var.set("flow-1, flow-2, flow-3, flow-4, flow-5")
+                    self.assertEqual(len(app.gflow_profile_pills), 5)
+                    self.assertIn("Hit 403×2", app.gflow_profile_pills["flow-3"]["label"].cget("text"))
+
+                    # Shared gflow_worker_args emits --gflow-fallback local and --gflow-profiles
+                    worker_args = app.gflow_worker_args()
+                    self.assertEqual(worker_args[worker_args.index("--gflow-fallback") + 1], GFLOW_FALLBACK_LOCAL)
+                    self.assertEqual(
+                        worker_args[worker_args.index("--gflow-profiles") + 1],
+                        "flow-1,flow-2,flow-3,flow-4,flow-5",
+                    )
             finally:
                 root_tk.destroy()
 
