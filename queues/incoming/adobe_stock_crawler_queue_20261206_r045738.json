@@ -1,0 +1,3865 @@
+{
+  "run_id": "TF_category_crawler_20261206_r045738",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-06T04:57:38+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+      "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+      "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en",
+      "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+      "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+      "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+      "https://www.adobe.com/express/templates/invitation/floral",
+      "https://www.canva.com/invitations/templates/picnic/",
+      "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+      "https://www.nike.com/a/how-to-clean-shoes",
+      "https://www.vans.com/en-us/news/how-to-clean-vans-shoes",
+      "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "小学生使用直尺与对齐起点",
+        "rotation": "重访。上次针对磁场实验，本轮找课堂及家庭都能复用的直尺长度课。",
+        "demand": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+        "sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "supply": "宽词显示 275，样本可见横刻度、三维单件和文具收纳。练习单用途词无卡；补查显示 24，样本见交叉图标、分离摆放或工具合成。"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "cn": "可持续与环境",
+        "base": "常见家具养护与替换磨损的贴式地板保护垫",
+        "rotation": "重访。最近主要是家庭堆肥，早期家具题材是夹紧椅档，本轮看日常耗材式养护。",
+        "demand": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+        "sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "supply": "宽词显示 40，样本以室内图、户型和家具刷漆为主。维修用途词和脚垫补查无卡，贴式垫更换细分供给未知。"
+      },
+      {
+        "category": "Plants and Flowers",
+        "cn": "植物与花卉",
+        "base": "春季户外聚会和花卉邀请底图",
+        "rotation": "重访。前一轮为盆土湿度，本轮验证较适合北半球春季提前制作的零售与活动版式。",
+        "demand": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+        "sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "supply": "宽词显示 6,634，样本有密集花框与对角或四边装饰。春季野餐词显示 6，补查显示 24，出现春花组件、带地点日期的野餐版式和烧烤宣传，布折加郁金香的细分供给未知。"
+      },
+      {
+        "category": "Fashion illustrations",
+        "cn": "时尚",
+        "base": "日常帆布鞋维护与去除鞋底干砂",
+        "rotation": "重访。前一轮为门襟扣位，本轮转到零售与生活内容常用的鞋款护理图。",
+        "demand": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+        "sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "supply": "宽词显示 29，样本以袜子静物和其他物品表达为主。护理指南用途词无卡；补查显示 6，样本的低帮造型可辨，实看未见刷毛接触动作。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Education",
+        "query": "ruler illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=ruler+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:14+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 275,
+        "cards": [
+          {
+            "asset_id": "603123292",
+            "position": 1,
+            "title": "Horizontal measuring ruler with a mark of 10 centimeters. Vector illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/horizontal-measuring-ruler-with-a-mark-of-10-centimeters-vector-illustration/603123292",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/03/12/32/360_F_603123292_mfMW4nHAxGuXFnfp8rlCq8cvs1h4OEEn.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "直接相关",
+            "visual_observation": "黑色横向 0 至 10 刻度，零线可辨，画面缺尺身实体边缘，未讲明边距。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "592504475",
+            "position": 2,
+            "title": "Ruler 3D",
+            "detail_url": "https://stock.adobe.com/my/images/ruler-3d/592504475",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/92/50/44/360_F_592504475_tDVe85TTIh2sSqNshBjaMzY9ckyeyAqi.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "直接相关",
+            "visual_observation": "黄色三角尺和蓝直尺作 3D 图标，白色粗刻线清楚可读，组合未对齐被测物。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "616370985",
+            "position": 3,
+            "title": "Cartoon ruler, retro mascot design, flat illustration",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-ruler-retro-mascot-design-flat-illustration/616370985",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/16/37/09/360_F_616370985_K6OYIgMGq7hl70ccKDJCqWBXrvjvmnfw.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "762003774",
+            "position": 4,
+            "title": "pencil holder 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/pencil-holder-3d-illustration/762003774",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/62/00/37/360_F_762003774_cCmg6HuMVCmrhiVrxMJSg82OKUEGx5Gk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "部分相关",
+            "visual_observation": "黄笔筒里同时露出铅笔与直尺，两件可以辨认，关系为收纳。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "557870925",
+            "position": 5,
+            "title": "Realistic Tape measure isolated. Side view roulette construction tool. Length measuring. Design case in yellow-black version. png",
+            "detail_url": "https://stock.adobe.com/my/images/realistic-tape-measure-isolated-side-view-roulette-construction-tool-length-measuring-design-case-in-yellow-black-version-png/557870925",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/57/87/09/360_F_557870925_Gqum3OJ7Mk6lEHhoOBGZvNuToVmaWMjg.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "330869454",
+            "position": 6,
+            "title": "Pencil with ruler icon",
+            "detail_url": "https://stock.adobe.com/my/images/pencil-with-ruler-icon/330869454",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/30/86/94/360_F_330869454_tXlqcl8YeGTW0XwafRG46l39pQUpDsxw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "1334063620",
+            "position": 7,
+            "title": "Golden ruler with inches and centimeters scale isolated on white background. 3d render",
+            "detail_url": "https://stock.adobe.com/my/images/golden-ruler-with-inches-and-centimeters-scale-isolated-on-white-background-3d-render/1334063620",
+            "preview_url": "https://t3.ftcdn.net/jpg/13/34/06/36/360_F_1334063620_Ozejs6qM0ZdPPyR7pBaOQtajcUiFegoL.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "648008374",
+            "position": 8,
+            "title": "background with education icons. education icon background",
+            "detail_url": "https://stock.adobe.com/my/images/background-with-education-icons-education-icon-background/648008374",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/48/00/83/360_F_648008374_rRN2dJRmnY881fEFf2czUvIkTxZdnChv.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "222337435",
+            "position": 9,
+            "title": "Measuring rulers of different scale, length and shape. elements",
+            "detail_url": "https://stock.adobe.com/my/images/measuring-rulers-of-different-scale-length-and-shape-elements/222337435",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/22/33/74/360_F_222337435_FXIivA1JQGGQU37Skbt0eDxjLWwwyPV3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "787112814",
+            "position": 10,
+            "title": "Yellow plastic ruler mockup. Realistic geometry tool",
+            "detail_url": "https://stock.adobe.com/my/images/yellow-plastic-ruler-mockup-realistic-geometry-tool/787112814",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/87/11/28/360_F_787112814_hdKIj70wcQUQjL7oyUmzfGVkFW5TZ2qc.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:14+08:00",
+            "displayed_results": 275,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "275 results for ruler illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "ruler measurement worksheet",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=ruler+measurement+worksheet&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:20+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "furniture repair illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=furniture+repair+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:28+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 40,
+        "cards": [
+          {
+            "asset_id": "299609253",
+            "position": 1,
+            "title": "Sofa in front of the empty wall. Interior or renovation concept. Watercolor hand drawn illustration with copy space",
+            "detail_url": "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/99/60/92/360_F_299609253_XtsNvFKeEegGHxrZGbWBvcTJuT00nRAA.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "部分相关",
+            "visual_observation": "右侧沙发配盆栽、左方空墙大留白，适合家装广告，但没有维修动作与清楚接地细节。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "575498447",
+            "position": 2,
+            "title": "Architecture plan with furniture. home floor plan, isolated on white background, stock illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/architecture-plan-with-furniture-home-floor-plan-isolated-on-white-background-stock-illustration/575498447",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/75/49/84/360_F_575498447_rrB62bVop9PGJT47qqsfjN3ZM1wnLZoO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "误匹配",
+            "visual_observation": "黑白房型平面图包含家具并附尺寸，属于房屋 CAD 版式，未表现修护。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "610328330",
+            "position": 3,
+            "title": "3D Isometric Flat  Conceptual Illustration of Carpenter Workshop",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-carpenter-workshop/610328330",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/10/32/83/360_F_610328330_QkY0WpAPmnRI0QhvGHbBQycr8mmDcst1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "237267931",
+            "position": 4,
+            "title": "The interior of the garage. Workplace of the master on car repair with working tools.  cartoon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/the-interior-of-the-garage-workplace-of-the-master-on-car-repair-with-working-tools-cartoon-illustration/237267931",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/37/26/79/360_F_237267931_CL3oTxvoGXELcxYQRMSulAwd2bdHPE7S.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "590601945",
+            "position": 5,
+            "title": "Married couple painting closet, man and woman are renovating and repairing furniture. Moving to a new apartment. Happy family home cozy scene. Cartoon flat illustration. png concept",
+            "detail_url": "https://stock.adobe.com/my/images/married-couple-painting-closet-man-and-woman-are-renovating-and-repairing-furniture-moving-to-a-new-apartment-happy-family-home-cozy-scene-cartoon-flat-illustration-png-concept/590601945",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/90/60/19/360_F_590601945_PnUFexv1NepeMu7SO1vblT41RSkmWJtR.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "部分相关",
+            "visual_observation": "二人在客厅两侧给矮柜刷漆，物件与手的关系可见，脚底很小。适合家装主题。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "109739662",
+            "position": 6,
+            "title": "Man reading instruction how to construct the chest",
+            "detail_url": "https://stock.adobe.com/my/images/man-reading-instruction-how-to-construct-the-chest/109739662",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/09/73/96/360_F_109739662_R3fPrZ5MJJxxLIuCv1vyQMeKPNNdnHU4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "79804280",
+            "position": 7,
+            "title": "tools on a white background. sketch. joinery",
+            "detail_url": "https://stock.adobe.com/my/images/tools-on-a-white-background-sketch-joinery/79804280",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/79/80/42/360_F_79804280_d951pQ6ZDiRVCnPq0sOBFWzDnd0y86ic.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "606887142",
+            "position": 8,
+            "title": "Man reads instructions for assembling furniture sitting on floor among spare parts from wardrobe",
+            "detail_url": "https://stock.adobe.com/my/images/man-reads-instructions-for-assembling-furniture-sitting-on-floor-among-spare-parts-from-wardrobe/606887142",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/06/88/71/360_F_606887142_IQFvpYXbQwjeCoNnaUSE0Z065maBLZa2.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "619060141",
+            "position": 9,
+            "title": "Embarrassed woman tries to assemble furniture by herself and gets frustrated after read instructions",
+            "detail_url": "https://stock.adobe.com/my/images/embarrassed-woman-tries-to-assemble-furniture-by-herself-and-gets-frustrated-after-read-instructions/619060141",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/19/06/01/360_F_619060141_YO6DAVWZbdLOWYSsmdZgSCcos3nbsuTO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "430548613",
+            "position": 10,
+            "title": "full 360 panorama of empty white hall room without furniture seamless spherical hdri hdr panorama 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/full-360-panorama-of-empty-white-hall-room-without-furniture-seamless-spherical-hdri-hdr-panorama-3d-render-illustration/430548613",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/30/54/86/360_F_430548613_pGG5XXB2w4Qrx8y2sjHzRbTot0b3AwXq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "furniture repair illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:28+08:00",
+            "displayed_results": 40,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "40 results for furniture repair illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "chair repair guide",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=chair+repair+guide&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:37+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "floral invitation background",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=floral+invitation+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:45+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 6634,
+        "cards": [
+          {
+            "asset_id": "499720953",
+            "position": 1,
+            "title": "Delicate watercolor botanical digital paper floral background in soft basic nude beige tones",
+            "detail_url": "https://stock.adobe.com/my/images/delicate-watercolor-botanical-digital-paper-floral-background-in-soft-basic-nude-beige-tones/499720953",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/99/72/09/360_F_499720953_6mVFisNfDrvdl1B4qANgBeFh5OMp0CYe.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "直接相关",
+            "visual_observation": "浅灰纤细草叶从下侧长入毛纸，印象轻薄、纹理安静，整体仍是传统植物纸面背景。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "628657114",
+            "position": 2,
+            "title": "Autumn floral corner border with dahlia, rose and eucalyptus leaves. Fall frame, banner, background. Burnt orange flowers, yellow, terracotta  foliage. Watercolor illustration. Rustic wedding",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-floral-corner-border-with-dahlia-rose-and-eucalyptus-leaves-fall-frame-banner-background-burnt-orange-flowers-yellow-terracotta-foliage-watercolor-illustration-rustic-wedding/628657114",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/28/65/71/360_F_628657114_5NW1WFireJkQTIzOZ7x4PBiuServsImM.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "直接相关",
+            "visual_observation": "棕橙花朵密集沿对角占两边，中央白场易排字。该布局以花框为主，秋季花材而非春游。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "605334383",
+            "position": 3,
+            "title": "Vertical top view blank card with flowers Abstract organic flowers Blooming floral on white background for invitation card",
+            "detail_url": "https://stock.adobe.com/my/images/vertical-top-view-blank-card-with-flowers-abstract-organic-flowers-blooming-floral-on-white-background-for-invitation-card/605334383",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/05/33/43/360_F_605334383_6TgfrQTwNl5UA8fK92H2wAtWbVhgxQKW.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "309928222",
+            "position": 4,
+            "title": "Pre made templates collection, frame - cards with pink flower bouquets, leaf branches. Wedding ornament concept. Floral poster, invite. Greeting card, invitation design background, birthday party.",
+            "detail_url": "https://stock.adobe.com/my/images/pre-made-templates-collection-frame-cards-with-pink-flower-bouquets-leaf-branches-wedding-ornament-concept-floral-poster-invite-greeting-card-invitation-design-background-birthday-party/309928222",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/09/92/82/360_F_309928222_QaJoog7CgShXxihlP8ZWLAUgGamLYENp.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "直接相关",
+            "visual_observation": "多版水彩竖花框和小花丛并列，中心文字区明显，花篮式角落组团容易同质化。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "411843063",
+            "position": 5,
+            "title": "Watercolor floral illustration set - green leaf Frame collection, for wedding stationary, greetings, wallpapers, fashion, background. Eucalyptus, olive, green leaves, etc. High quality illustration",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-floral-illustration-set-green-leaf-frame-collection-for-wedding-stationary-greetings-wallpapers-fashion-background-eucalyptus-olive-green-leaves-etc-high-quality-illustration/411843063",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/11/84/30/360_F_411843063_4RYQ7ttxcSRnWtK14cSJxdjp3CNCoOVi.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "750827175",
+            "position": 6,
+            "title": "Traditional floral indian garland marigold toran vector wedding and festival decoration, Diwali decoration Toran border on transparent background PNG image",
+            "detail_url": "https://stock.adobe.com/my/images/traditional-floral-indian-garland-marigold-toran-vector-wedding-and-festival-decoration-diwali-decoration-toran-border-on-transparent-background-png-image/750827175",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/50/82/71/360_F_750827175_uyjF8ogL60U5lCdDsLFWrhLD1YbcyBlN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "737507451",
+            "position": 7,
+            "title": "Seamless watercolor floral pattern. Green leaves and branches composition on white background for wallpapers, postcards, greeting cards, wedding invitations, romantic events",
+            "detail_url": "https://stock.adobe.com/my/images/seamless-watercolor-floral-pattern-green-leaves-and-branches-composition-on-white-background-for-wallpapers-postcards-greeting-cards-wedding-invitations-romantic-events/737507451",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/37/50/74/360_F_737507451_VwJIXIgaWKOnJhTsF61Vst9AupVojDZr.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "574695884",
+            "position": 8,
+            "title": "Oval-shaped floral frame. Watercolor wreath made of summer colorful wildflowers, grass, and foliage. Botanical invitation template with space for text.",
+            "detail_url": "https://stock.adobe.com/my/images/oval-shaped-floral-frame-watercolor-wreath-made-of-summer-colorful-wildflowers-grass-and-foliage-botanical-invitation-template-with-space-for-text/574695884",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/74/69/58/360_F_574695884_uIqUx8ZNtqV7vrZzF2zYeOReIoyQ6bXb.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "678432371",
+            "position": 9,
+            "title": "Elements of ornate vintage frames. Gold on white classic calligraphy swirls, floral motifs. Design print for greeting cards, wedding invitations, restaurant menu, royal certificates. Set 72",
+            "detail_url": "https://stock.adobe.com/my/images/elements-of-ornate-vintage-frames-gold-on-white-classic-calligraphy-swirls-floral-motifs-design-print-for-greeting-cards-wedding-invitations-restaurant-menu-royal-certificates-set-72/678432371",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/78/43/23/360_F_678432371_u9iLaCBXjLrqu93Ez54dS0kkNckmnHbs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "443001133",
+            "position": 10,
+            "title": "Pale leaves - botanical design banner. Floral pastel watercolor border frame.",
+            "detail_url": "https://stock.adobe.com/my/images/pale-leaves-botanical-design-banner-floral-pastel-watercolor-border-frame/443001133",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/43/00/11/360_F_443001133_dwsKZ7BUPRSlfMmtekr1AGMAWNCZWXR5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "floral invitation background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:45+08:00",
+            "displayed_results": 6634,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "6,634 results for floral invitation background in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "spring picnic invitation",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=spring+picnic+invitation&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:58:54+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 6,
+        "cards": [
+          {
+            "asset_id": "221998756",
+            "position": 1,
+            "title": "Hand drawn watercolor illustration - Romantic bike with flower basket in pastel colours. City bicycle. Amsterdam. Perfect for invitations, greeting cards, posters, prints",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-romantic-bike-with-flower-basket-in-pastel-colours-city-bicycle-amsterdam-perfect-for-invitations-greeting-cards-posters-prints/221998756",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/21/99/87/360_F_221998756_99wVheB3yi73uA5xjgzq4eyLFQWcLgvL.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "部分相关",
+            "visual_observation": "浅蓝单车、蓝气球和篮中的花形成生活道具关系，焦点在单车整身，未表现邀请文字版式。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "230960065",
+            "position": 2,
+            "title": "Hand painted floral pastel colorful sweet element set",
+            "detail_url": "https://stock.adobe.com/my/images/hand-painted-floral-pastel-colorful-sweet-element-set/230960065",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/30/96/00/360_F_230960065_dInaE3nKbqdLi0DKnt2ph7eOcm0tLrep.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "部分相关",
+            "visual_observation": "粉红花束、彩叶与独立花头拼在白底图集，各花可独立识别，无单张活动信息区域。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "48500131",
+            "position": 3,
+            "title": "Rot & Weiß karierte Tischdecke mit diagonalen Streifen",
+            "detail_url": "https://stock.adobe.com/my/images/rot-weiss-karierte-tischdecke-mit-diagonalen-streifen/48500131",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/48/50/01/360_F_48500131_GQCQCUlQ4qA9XJwUNw1t03KodyeoqeNw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "221998736",
+            "position": 4,
+            "title": "Hand drawn watercolor illustration - Romantic bike with flower basket in pastel colours. City bicycle. Amsterdam. Perfect for invitations, greeting cards, posters, prints",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-romantic-bike-with-flower-basket-in-pastel-colours-city-bicycle-amsterdam-perfect-for-invitations-greeting-cards-posters-prints/221998736",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/21/99/87/360_F_221998736_NdCx661I4X47ZUWdqB2wCLqnYaFYQrle.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "72375857",
+            "position": 5,
+            "title": "Tischdeckenmuster hellgrau",
+            "detail_url": "https://stock.adobe.com/my/images/tischdeckenmuster-hellgrau/72375857",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/72/37/58/360_F_72375857_c0QSASuHwQ1QaoXxZ5P1OkD2FXjowmLP.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "215193107",
+            "position": 6,
+            "title": "Tischdeckenbanner grün und weiß",
+            "detail_url": "https://stock.adobe.com/my/images/tischdeckenbanner-grun-und-weiss/215193107",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/15/19/31/360_F_215193107_2s2WQtJ2RTUStvZV77rxCvD2NxNs8VE1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "spring picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:58:54+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "6 results for spring picnic invitation in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "shoe care illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=shoe+care+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:03+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 29,
+        "cards": [
+          {
+            "asset_id": "350211369",
+            "position": 1,
+            "title": "Set of three pairs of female legs in colored socks on a white background. High socks. Hand drawn vector colored trendy illustration. Flat design",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-three-pairs-of-female-legs-in-colored-socks-on-a-white-background-high-socks-hand-drawn-vector-colored-trendy-illustration-flat-design/350211369",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/50/21/13/360_F_350211369_sGTdcojHVEdT0wuEaLNHmoqLZuNEUXZD.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "部分相关",
+            "visual_observation": "三对亮色袜脚从下缘伸入，上方空白宽阔；没有鞋体、刷子或养护步骤。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "314857801",
+            "position": 2,
+            "title": "Use shoe covers sign",
+            "detail_url": "https://stock.adobe.com/my/images/use-shoe-covers-sign/314857801",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/14/85/78/360_F_314857801_LIBgIFUnFc0K3KcMVWK5A9zbBHrtSC9e.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "误匹配",
+            "visual_observation": "蓝圆内白色鞋套轮廓，是鞋套提示图，功能区别明显。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "195580518",
+            "position": 3,
+            "title": "3d illustration of a vector of human feet walking along",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-a-vector-of-human-feet-walking-along/195580518",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/95/58/05/360_F_195580518_EHmvppBRxMuccAdB793tzcUquTNkzJk3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "579744979",
+            "position": 4,
+            "title": "Continuous one line drawing cute pregnant woman and her husband holding baby shoes and hugging tummy. Pregnant woman holding baby shoes while husband touching her belly. Single line draw design vector",
+            "detail_url": "https://stock.adobe.com/my/images/continuous-one-line-drawing-cute-pregnant-woman-and-her-husband-holding-baby-shoes-and-hugging-tummy-pregnant-woman-holding-baby-shoes-while-husband-touching-her-belly-single-line-draw-design-vector/579744979",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/79/74/49/360_F_579744979_3hCcMOGnCCS77vEq91CV9dO9Aeozoycz.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "误匹配",
+            "visual_observation": "右侧两位成人持小件，左面长留白，聚焦孕育情境，无鞋品清洁。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "674575955",
+            "position": 5,
+            "title": "Clothes for newborn girl. Bodysuit, pink booties and Baby's dummy or soother . Watercolor illustration. Isolated. Clipart for kids goods, kid's shop, cards, baby shower, children's room and toy",
+            "detail_url": "https://stock.adobe.com/my/images/clothes-for-newborn-girl-bodysuit-pink-booties-and-baby-s-dummy-or-soother-watercolor-illustration-isolated-clipart-for-kids-goods-kid-s-shop-cards-baby-shower-children-s-room-and-toy/674575955",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/74/57/59/360_F_674575955_TfQgueTbP2a3wVkcBgnVz4PKWJFJHkTC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "574126542",
+            "position": 6,
+            "title": "3d Render Illustration Icon Modern Baby Bottle Baby Stuff",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-illustration-icon-modern-baby-bottle-baby-stuff/574126542",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/74/12/65/360_F_574126542_pwmMOsnPYITd7EP7j1lmxDxIDPRlpKam.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "820834066",
+            "position": 7,
+            "title": "Baby clothes isolated on white background. Hand drawn watercolor illustration. Newborn baby things on a white background. Suitable for cards, invitations and announcements.",
+            "detail_url": "https://stock.adobe.com/my/images/baby-clothes-isolated-on-white-background-hand-drawn-watercolor-illustration-newborn-baby-things-on-a-white-background-suitable-for-cards-invitations-and-announcements/820834066",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/20/83/40/360_F_820834066_PRagYYFTFS21bP6HCgGR51kc1lA6uJWg.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "218734810",
+            "position": 8,
+            "title": "Watercolor fashion illustrations",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-fashion-illustrations/218734810",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/18/73/48/360_F_218734810_Okcmm0iXWyRVhHWI6GWUpipB2vQZXVmm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "259976926",
+            "position": 9,
+            "title": "maxillary central incisor tooth in the buccal, palatal and lateral views. Realistic 3d illustration of maxillary central incisor tooth.",
+            "detail_url": "https://stock.adobe.com/my/images/maxillary-central-incisor-tooth-in-the-buccal-palatal-and-lateral-views-realistic-3d-illustration-of-maxillary-central-incisor-tooth/259976926",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/59/97/69/360_F_259976926_rW6WcOQBKYobgYw23QROIOGKQxn8afKI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "291769841",
+            "position": 10,
+            "title": "Podium, stand on pastel light, beige background with flying golden balls, spheres. Premium background for advertising goods, items, bags, shoes. Stylish trendy illustration,graphic design -3D, render.",
+            "detail_url": "https://stock.adobe.com/my/images/podium-stand-on-pastel-light-beige-background-with-flying-golden-balls-spheres-premium-background-for-advertising-goods-items-bags-shoes-stylish-trendy-illustration-graphic-design-3d-render/291769841",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/91/76/98/360_F_291769841_3LxezRyn6JRKULFPRhsykssdU69DHMkB.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "shoe care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:03+08:00",
+            "displayed_results": 29,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "29 results for shoe care illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "shoe cleaning guide",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=shoe+cleaning+guide&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:12+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Education",
+        "query": "ruler measuring pencil",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=ruler+measuring+pencil&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 24,
+        "cards": [
+          {
+            "asset_id": "603123292",
+            "position": 1,
+            "title": "Horizontal measuring ruler with a mark of 10 centimeters. Vector illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/horizontal-measuring-ruler-with-a-mark-of-10-centimeters-vector-illustration/603123292",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/03/12/32/360_F_603123292_mfMW4nHAxGuXFnfp8rlCq8cvs1h4OEEn.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "245101093",
+            "position": 2,
+            "title": "ruler  measure  geometry",
+            "detail_url": "https://stock.adobe.com/my/images/ruler-measure-geometry/245101093",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/45/10/10/360_F_245101093_lITWtCZuOQEU5twe9mXGQPTIv7cc7g7j.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": "扁平铅笔和黄色尺交叉成符号，识别文具快，无法看出起点对齐。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "330869454",
+            "position": 3,
+            "title": "Pencil with ruler icon",
+            "detail_url": "https://stock.adobe.com/my/images/pencil-with-ruler-icon/330869454",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/30/86/94/360_F_330869454_tXlqcl8YeGTW0XwafRG46l39pQUpDsxw.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": "黑粗线铅笔斜压短尺，视觉是交叉文具组件，不能将笔端与第一长刻线配对。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "32018441",
+            "position": 4,
+            "title": "3d small people - ruler and pencil",
+            "detail_url": "https://stock.adobe.com/my/images/3d-small-people-ruler-and-pencil/32018441",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/32/01/84/360_F_32018441_0RyFitw23tRBYEaMa2hL7pqQVsh0BEy2.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": " 3D 人物侧持木尺与绿铅笔，实体尺度可辨，两个工具没有测量关系。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "180733083",
+            "position": 5,
+            "title": "Ruler icon",
+            "detail_url": "https://stock.adobe.com/my/images/ruler-icon/180733083",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/80/73/30/360_F_180733083_8IOa5RmEg9ZQsP9JaQMqU9Usz3ScXrWW.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "586544251",
+            "position": 6,
+            "title": "graphic designer pencil and ruler illustration 3d",
+            "detail_url": "https://stock.adobe.com/my/images/graphic-designer-pencil-and-ruler-illustration-3d/586544251",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/86/54/42/360_F_586544251_5B9Jgd3HyvG1O4u9c1BLj66S6l0QPEeS.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "366560736",
+            "position": 7,
+            "title": "Hand drawn watercolor illustration of pencils, pens and paintbrushes in a holder. Metal stand with stationery. Education Back to School concept. Isolated objects on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-of-pencils-pens-and-paintbrushes-in-a-holder-metal-stand-with-stationery-education-back-to-school-concept-isolated-objects-on-white-background/366560736",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/66/56/07/360_F_366560736_63DYP5nODj14fsnbKpH8sjkpE6u72mmy.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "47818667",
+            "position": 8,
+            "title": "Builder",
+            "detail_url": "https://stock.adobe.com/my/images/builder/47818667",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/47/81/86/360_F_47818667_5dNU43t9ItvFaWG2nUZc7uEQsPuCpNHk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "59516911",
+            "position": 9,
+            "title": "Männchen mit Lineal und Bleistift",
+            "detail_url": "https://stock.adobe.com/my/images/mannchen-mit-lineal-und-bleistift/59516911",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/59/51/69/360_F_59516911_urFopvtjSEsf0ZWkWwYkILQsgrWmdAiN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "359234069",
+            "position": 10,
+            "title": "Hand with pencil. Drawing, web and graphic design. 3d render",
+            "detail_url": "https://stock.adobe.com/my/images/hand-with-pencil-drawing-web-and-graphic-design-3d-render/359234069",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/59/23/40/360_F_359234069_vQb8B0IbWErXKsMbLGWIZntsLPvyNxa9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ruler measuring pencil",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:21+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "24 results for ruler measuring pencil in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "chair leg floor protector",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=chair+leg+floor+protector&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:30+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "picnic invitation",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=picnic+invitation&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:36+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 24,
+        "cards": [
+          {
+            "asset_id": "478298749",
+            "position": 1,
+            "title": "Independence day Barbecue party flyer. 4th of July BBQ poster template design. Summer barbeque editable card. Stock illustration",
+            "detail_url": "https://stock.adobe.com/my/images/independence-day-barbecue-party-flyer-4th-of-july-bbq-poster-template-design-summer-barbeque-editable-card-stock-illustration/478298749",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/78/29/87/360_F_478298749_DsN0ZsaLupjXdG6oecslbEu4nmHNxrDU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": "深蓝烧烤炉和大号活动字处在中间，日期、时间分在两旁，节日绑定较强。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "221998756",
+            "position": 2,
+            "title": "Hand drawn watercolor illustration - Romantic bike with flower basket in pastel colours. City bicycle. Amsterdam. Perfect for invitations, greeting cards, posters, prints",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-romantic-bike-with-flower-basket-in-pastel-colours-city-bicycle-amsterdam-perfect-for-invitations-greeting-cards-posters-prints/221998756",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/21/99/87/360_F_221998756_99wVheB3yi73uA5xjgzq4eyLFQWcLgvL.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "327159567",
+            "position": 3,
+            "title": "Summer picnic watercolor illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/summer-picnic-watercolor-illustration/327159567",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/27/15/95/360_F_327159567_mF1YmEEXJHk2En81nAXFc6zkUkMtJiTw.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": "多件静物平铺包括篮、草帽与布垫，适合野餐贴图或装饰合集，无整体标题分区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "91057071",
+            "position": 4,
+            "title": "Invitation card on the barbecue design template Cookout poster",
+            "detail_url": "https://stock.adobe.com/my/images/invitation-card-on-the-barbecue-design-template-cookout-poster/91057071",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/91/05/70/360_F_91057071_Fy1T832HtJLrG9pnHMGqzvLBitdplYCr.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "部分相关",
+            "visual_observation": "橙色放射底配烧烤炉，中上大标题和下方横带，属于户外聚会印刷宣传，但无花和桌布。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "140999023",
+            "position": 5,
+            "title": "Forest landscape watercolor. bridge across the river. Walk  nature. illustration for background, wallpaper, paper or cover. Travel, travel, rest, picnic in the forest.",
+            "detail_url": "https://stock.adobe.com/my/images/forest-landscape-watercolor-bridge-across-the-river-walk-nature-illustration-for-background-wallpaper-paper-or-cover-travel-travel-rest-picnic-in-the-forest/140999023",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/40/99/90/360_F_140999023_lgGsT5I047WjY1ORbIZCKBmxjdF3X1Z8.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "203224218",
+            "position": 6,
+            "title": "barbecue poster with colourful bunting",
+            "detail_url": "https://stock.adobe.com/my/images/barbecue-poster-with-colourful-bunting/203224218",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/03/22/42/360_F_203224218_2Kl9B1Ryg7tyOt11pTuZv9O0mNn9Fms8.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "264616502",
+            "position": 7,
+            "title": "watercolor illustration of picnic table placesetting with copy space flat lay",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-illustration-of-picnic-table-placesetting-with-copy-space-flat-lay/264616502",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/64/61/65/360_F_264616502_gka7w2TBpSKwkAbdDCJdMaRpPJxBx71U.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "306656521",
+            "position": 8,
+            "title": "Watercolor wooden round table isolated on white background. Childish illustration, hand drawn clipart for greeting card, invitations.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-wooden-round-table-isolated-on-white-background-childish-illustration-hand-drawn-clipart-for-greeting-card-invitations/306656521",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/06/65/65/360_F_306656521_3W2skMfJwzafCSLMnB5yf2PtkioQAau3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "48500131",
+            "position": 9,
+            "title": "Rot & Weiß karierte Tischdecke mit diagonalen Streifen",
+            "detail_url": "https://stock.adobe.com/my/images/rot-weiss-karierte-tischdecke-mit-diagonalen-streifen/48500131",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/48/50/01/360_F_48500131_GQCQCUlQ4qA9XJwUNw1t03KodyeoqeNw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "349636468",
+            "position": 10,
+            "title": "Handwriting text You Re Invited. Conceptual photo make a polite friendly request to someone go somewhere",
+            "detail_url": "https://stock.adobe.com/my/images/handwriting-text-you-re-invited-conceptual-photo-make-a-polite-friendly-request-to-someone-go-somewhere/349636468",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/49/63/64/360_F_349636468_FtIYkLNj7EbfgADNOn2HwPsDaWsoV8sa.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "picnic invitation",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:36+08:00",
+            "displayed_results": 24,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "24 results for picnic invitation in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "sneaker cleaning",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=sneaker+cleaning&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-06T04:59:45+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 6,
+        "cards": [
+          {
+            "asset_id": "386993152",
+            "position": 1,
+            "title": "Creative minimal paper idea. Concept white shoe with white background. 3d render, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386993152",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/86/99/31/360_F_386993152_YV47AI9lQKOrhmTEw8kCYylH0LJPATHZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "部分相关",
+            "visual_observation": "浅灰背景单只简洁白低帮鞋悬空，鞋帮和鞋底分界清楚；为静态展示图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "116596814",
+            "position": 2,
+            "title": "Pair of blank white beach slippers, design mockup, clipping path, 3d illustration. Home plain flops mock up template top view. Clear bath sandal display. Bed shoes accessory footwear. Rubber flipflops",
+            "detail_url": "https://stock.adobe.com/my/images/pair-of-blank-white-beach-slippers-design-mockup-clipping-path-3d-illustration-home-plain-flops-mock-up-template-top-view-clear-bath-sandal-display-bed-shoes-accessory-footwear-rubber-flipflops/116596814",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/16/59/68/360_F_116596814_NguZCqtVAfgr9s9cYCcfQM7P0hsJ9kRN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "误匹配",
+            "visual_observation": "一双白拖鞋正俯视并排，适合商品版式；没有帆布鞋、刷洗或鞋底。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "429389772",
+            "position": 3,
+            "title": "A set of watercolor illustrations with various things and accessories for men's wardrobe",
+            "detail_url": "https://stock.adobe.com/my/images/a-set-of-watercolor-illustrations-with-various-things-and-accessories-for-men-s-wardrobe/429389772",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/29/38/97/360_F_429389772_UcwIFzlflex5avAcsbIgVzYN4YR6Hpzc.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "261079201",
+            "position": 4,
+            "title": "Creative minimal paper idea. Concept white shoe with white background. 3d render, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/261079201",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/61/07/92/360_F_261079201_po1xrZcMJ9KMnuCxgqUhTLIiC4um9UYo.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "386992656",
+            "position": 5,
+            "title": "Creative minimal paper idea. Concept white shoe with white background. 3d render, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386992656",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/86/99/26/360_F_386992656_eZR7BKTinyduSqBiZbdDcWfOy4T04GSZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "部分相关",
+            "visual_observation": "灰调空间内单只白低帮鞋仿纸折悬浮，简洁外形可辨，但重点是静态商品展示。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "312909278",
+            "position": 6,
+            "title": "Creative minimal paper idea. Concept white shoe with white background. 3d render, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/312909278",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/12/90/92/360_F_312909278_quwvfcYTK1LS0WTThrHW8DVRnd0z8KHo.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "sneaker cleaning",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-06T04:59:45+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "6 results for sneaker cleaning in images"
+        ],
+        "visible_supply_status": "可见样本"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "ruler illustration",
+          "asset_ids": [
+            "603123292",
+            "592504475",
+            "616370985",
+            "762003774"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "ruler measurement worksheet",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "furniture repair illustration",
+          "asset_ids": [
+            "299609253",
+            "575498447",
+            "237267931",
+            "590601945"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "chair repair guide",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "floral invitation background",
+          "asset_ids": [
+            "499720953",
+            "628657114",
+            "605334383",
+            "309928222"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "spring picnic invitation",
+          "asset_ids": [
+            "221998756",
+            "230960065",
+            "221998736"
+          ],
+          "positions": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "query": "shoe care illustration",
+          "asset_ids": [
+            "350211369",
+            "314857801",
+            "579744979",
+            "291769841"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            10
+          ]
+        },
+        {
+          "query": "shoe cleaning guide",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "ruler measuring pencil",
+          "asset_ids": [
+            "245101093",
+            "330869454",
+            "32018441",
+            "180733083"
+          ],
+          "positions": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "chair leg floor protector",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "picnic invitation",
+          "asset_ids": [
+            "478298749",
+            "327159567",
+            "91057071",
+            "140999023"
+          ],
+          "positions": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "sneaker cleaning",
+          "asset_ids": [
+            "386993152",
+            "116596814",
+            "261079201",
+            "386992656"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "additional_sampling": [],
+      "preview_retry_rule": "预览无 HTTP 响应允许一次低频重试。验证、限流或封锁立即停止访问受阻来源。",
+      "external_scope": "外部实例每类核对一项，优先公开教师材料、地板维护目录、实际户外活动海报和鞋护理指南；与 Adobe 样本独立。"
+    },
+    "statistics": {
+      "raw_cards": 72,
+      "unique_assets": 68,
+      "preview_attempted": 31,
+      "preview_completed": 23,
+      "preview_failed_or_unclear": 8,
+      "preview_not_attempted": 37,
+      "visual_coverage_percent": 33.8,
+      "per_category": {
+        "Education": {
+          "raw_cards": 20,
+          "unique_assets": 18,
+          "preview_attempted": 8,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 10,
+          "coverage_percent": 33.3
+        },
+        "Sustainability and Environment": {
+          "raw_cards": 10,
+          "unique_assets": 10,
+          "preview_attempted": 4,
+          "preview_completed": 3,
+          "preview_failed_or_unclear": 1,
+          "not_attempted": 6,
+          "coverage_percent": 30.0
+        },
+        "Plants and Flowers": {
+          "raw_cards": 26,
+          "unique_assets": 24,
+          "preview_attempted": 11,
+          "preview_completed": 8,
+          "preview_failed_or_unclear": 3,
+          "not_attempted": 13,
+          "coverage_percent": 33.3
+        },
+        "Fashion illustrations": {
+          "raw_cards": 16,
+          "unique_assets": 16,
+          "preview_attempted": 8,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 8,
+          "coverage_percent": 37.5
+        }
+      },
+      "repeated_ids": {
+        "603123292": 2,
+        "330869454": 2,
+        "221998756": 2,
+        "48500131": 2
+      }
+    },
+    "history": {
+      "verified_main": "87ef455438f63a5907432c6f6e521f8395e84042",
+      "incoming_files": 44,
+      "incoming_assets": 393,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 104,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录，顺序低频访问。直尺练习单、椅子维修指南、椅脚保护垫、鞋护理指南四条查询无可提取的 Adobe 卡片。部分预览连接超时，按规则一次重试，具体失败保留在卡片上。四项外部视觉另计。参考样本只能描述所见构图；未知透明通道、无缝接缝及原始画质。Adobe 征集、机构实例及商品说明证实任务，页面卡位与结果数字只描述可见供给，无法据此估算下载、销量或需求大小。未同步稿件和后台投稿未纳入查重。",
+    "external_visual_evidence": [
+      {
+        "reference_id": "E-EXT-01",
+        "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+        "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+      },
+      {
+        "reference_id": "S-EXT-01",
+        "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+        "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+      },
+      {
+        "reference_id": "P-EXT-01",
+        "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+        "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+      },
+      {
+        "reference_id": "F-EXT-01",
+        "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+        "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Pencil End Aligned to the First Tick Beyond a Ruler Margin",
+        "target_buyer": "小学课件与练习册设计师",
+        "design_reuse_cases": [
+          "长度测量步骤卡",
+          "家庭练习讲义"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "让铅笔平端与第一长刻度对齐，尺本体留一截无刻度边；一根细对齐线帮助教师区分实体边缘与测量起点",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 245101093 和 330869454 的两件工具斜交，Wicomico 教材用断尺或回形针，旧 Flat Lay T Shirt Chest Measurement Guide with Copy Space 量成衣横围，本案专讲直尺起点和实体边缘之间的差别",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "小学课件与练习册设计师可在长度测量步骤卡、家庭练习讲义使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "让铅笔平端与第一长刻度对齐，尺本体留一截无刻度边；一根细对齐线帮助教师区分实体边缘与测量起点",
+          "decision": "Adobe 245101093 和 330869454 的两件工具斜交，Wicomico 教材用断尺或回形针，旧 Flat Lay T Shirt Chest Measurement Guide with Copy Space 量成衣横围，本案专讲直尺起点和实体边缘之间的差别"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/ruler-measure-geometry/245101093",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Ruler Start Covered by a Blank Index Card",
+        "target_buyer": "数学老师与活动页编辑",
+        "design_reuse_cases": [
+          "遮挡尺练习",
+          "家庭数学游戏"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "用一张边角矩形遮住原有起点，暴露有效后半刻度",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补非零起点的操作说明和足够可读的刻度，和 C01 的起点教学用途接近",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "数学老师与活动页编辑可在遮挡尺练习、家庭数学游戏使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "用一张边角矩形遮住原有起点，暴露有效后半刻度",
+          "decision": "需补非零起点的操作说明和足够可读的刻度，和 C01 的起点教学用途接近"
+        }
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Two Paper Strips Sharing a Common Starting Edge",
+        "target_buyer": "小学教师和课堂游戏生产者",
+        "design_reuse_cases": [
+          "长短比较页",
+          "基础测量展板"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "用一小块挡板把两种长度的一端共线，让相对长度直接可见",
+        "topic_score": 84,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需找到同类教学实例并确认是长度课而非色卡排列",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "小学教师和课堂游戏生产者可在长短比较页、基础测量展板使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "用一小块挡板把两种长度的一端共线，让相对长度直接可见",
+          "decision": "需找到同类教学实例并确认是长度课而非色卡排列"
+        }
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "One Book Measured with Adjacent Unit Tiles",
+        "target_buyer": "课程用品供应商和初级老师",
+        "design_reuse_cases": [
+          "非标准测量任务单",
+          "数学游戏说明"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "统一拼片连续铺放至书本边缘，突出无缝接触的数数顺序",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可查证课堂操作仍需补直接视觉示例，与尺刻度不同，保留观察",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "课程用品供应商和初级老师可在非标准测量任务单、数学游戏说明使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "统一拼片连续铺放至书本边缘，突出无缝接触的数数顺序",
+          "decision": "可查证课堂操作仍需补直接视觉示例，与尺刻度不同，保留观察"
+        }
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Bent Ribbon Straightened Beside a Ruler",
+        "target_buyer": "手工课堂编辑与初等数学出版社",
+        "design_reuse_cases": [
+          "生活测量课件",
+          "手工步骤卡"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "对比台面上的松弧和被拉直的一端，明确测量前状态",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "同一条带的两状态容易读成两根，需证实真实任务及对照版式需要",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "手工课堂编辑与初等数学出版社可在生活测量课件、手工步骤卡使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "对比台面上的松弧和被拉直的一端，明确测量前状态",
+          "decision": "同一条带的两状态容易读成两根，需证实真实任务及对照版式需要"
+        }
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Plain Horizontal Numbered Ruler",
+        "target_buyer": "课件编辑和文具设计",
+        "design_reuse_cases": [
+          "常用工具页",
+          "教室海报"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "更换黑色刻度粗细和尺体颜色",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 603123292 已有标准横尺与数字，更轻颜色不增加用途",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "课件编辑和文具设计可在常用工具页、教室海报使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "更换黑色刻度粗细和尺体颜色",
+          "decision": "Adobe 603123292 已有标准横尺与数字，更轻颜色不增加用途"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/horizontal-measuring-ruler-with-a-mark-of-10-centimeters-vector-illustration/603123292"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Cartoon Ruler Mascot Holding a Blank Sign",
+        "target_buyer": "课堂营销与文具包装设计",
+        "design_reuse_cases": [
+          "开学封面",
+          "工具课堂提示"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "更换卡通尺的衣服和笑脸",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 616370985 已是拟人尺主体，改表情不足且引入近似角色",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "课堂营销与文具包装设计可在开学封面、工具课堂提示使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "更换卡通尺的衣服和笑脸",
+          "decision": "Adobe 616370985 已是拟人尺主体，改表情不足且引入近似角色"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/cartoon-ruler-retro-mascot-design-flat-illustration/616370985"
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "theme": "Transparent Ruler Overlay for Worksheet Authors",
+        "target_buyer": "练习平台和互动编辑设计师",
+        "design_reuse_cases": [
+          "覆盖试卷图层",
+          "交互读长组件"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "把尺和刻度设计成可叠加的半透明覆层",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "功能依赖真实透明或比例一致的可编辑图形，本轮不透明栅格无法承接",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "练习平台和互动编辑设计师可在覆盖试卷图层、交互读长组件使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "把尺和刻度设计成可叠加的半透明覆层",
+          "decision": "功能依赖真实透明或比例一致的可编辑图形，本轮不透明栅格无法承接"
+        }
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Worn Felt Pad Peeling Away from a Wooden Chair Foot",
+        "target_buyer": "家具售后和地板养护内容编辑",
+        "design_reuse_cases": [
+          "换垫步骤插页",
+          "家居保养讲义"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "用已翻稳的木椅脚底作中心，一只手揭起磨薄的自粘毛毡，露出接触面和剩余旧胶边，顶部留说明",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 299609253 为家装场景，S-EXT-01 是清洁木脚，旧 Padded Clamp Seating a Loose Chair Stretcher 针对夹具与横档，本案只更换接地的消耗性保护垫",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "家具售后和地板养护内容编辑可在换垫步骤插页、家居保养讲义使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "用已翻稳的木椅脚底作中心，一只手揭起磨薄的自粘毛毡，露出接触面和剩余旧胶边，顶部留说明",
+          "decision": "Adobe 299609253 为家装场景，S-EXT-01 是清洁木脚，旧 Padded Clamp Seating a Loose Chair Stretcher 针对夹具与横档，本案只更换接地的消耗性保护垫"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Clean Cloth Wiping the Flat Bottom of a Chair Foot",
+        "target_buyer": "地板售后与家具护理编辑",
+        "design_reuse_cases": [
+          "换垫准备步骤",
+          "维修活动页"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "让薄干布跨过裸露的脚底边缘，显示清理面与刷纹",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "同一换垫序列中与 C09 场景近似，需验证可独立作为清洁提醒",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "地板售后与家具护理编辑可在换垫准备步骤、维修活动页使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "让薄干布跨过裸露的脚底边缘，显示清理面与刷纹",
+          "decision": "同一换垫序列中与 C09 场景近似，需验证可独立作为清洁提醒"
+        }
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Fresh Felt Pad Centered Under One Furniture Foot",
+        "target_buyer": "地板零售商和搬家服务编辑",
+        "design_reuse_cases": [
+          "安装提示",
+          "租房家具保养卡"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "用悬近木脚的圆垫和可见边缘突出完全覆盖",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C09 使用同一家具轮廓和图文版式，需要证明有独立安装任务",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "地板零售商和搬家服务编辑可在安装提示、租房家具保养卡使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "用悬近木脚的圆垫和可见边缘突出完全覆盖",
+          "decision": "与 C09 使用同一家具轮廓和图文版式，需要证明有独立安装任务"
+        }
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Peeling Back a Sheet of Spare Furniture Pads",
+        "target_buyer": "维修班讲师与辅材编辑",
+        "design_reuse_cases": [
+          "耗材识别卡",
+          "更换前备品清单"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "在一角抬起圆形垫，强调同一底纸上的排列",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补通用贴纸包装结构和真实买家例，避免像普通贴纸用品",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "维修班讲师与辅材编辑可在耗材识别卡、更换前备品清单使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "在一角抬起圆形垫，强调同一底纸上的排列",
+          "decision": "需补通用贴纸包装结构和真实买家例，避免像普通贴纸用品"
+        }
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Chair Foot Centered Over a Scratch Shield",
+        "target_buyer": "维护服务与木地板品牌编辑",
+        "design_reuse_cases": [
+          "移动家具卡",
+          "养护文章题图"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "以一只稳固摆正的椅脚和接触阴影呈现保护点",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需确认何种防护材料和运输场景，不能从图推导普遍防护性能",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "维护服务与木地板品牌编辑可在移动家具卡、养护文章题图使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "以一只稳固摆正的椅脚和接触阴影呈现保护点",
+          "decision": "需确认何种防护材料和运输场景，不能从图推导普遍防护性能"
+        }
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Chair Stretcher Under a Padded Clamp",
+        "target_buyer": "家具维修商和环保工坊编辑",
+        "design_reuse_cases": [
+          "维修工坊广告",
+          "椅子加固讲义"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "换夹具把手配色或移动夹口",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Padded Clamp Seating a Loose Chair Stretcher 已覆盖关节、夹具和实际任务",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "家具维修商和环保工坊编辑可在维修工坊广告、椅子加固讲义使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "换夹具把手配色或移动夹口",
+          "decision": "旧 Padded Clamp Seating a Loose Chair Stretcher 已覆盖关节、夹具和实际任务"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Empty Room with a Sofa for Renovation Copy",
+        "target_buyer": "家装推介与维修服务设计",
+        "design_reuse_cases": [
+          "服务说明背景",
+          "整修页眉"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "换空墙颜色和沙发位置",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 299609253 是空墙沙发底图，同母题无法说明维修",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "家装推介与维修服务设计可在服务说明背景、整修页眉使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "换空墙颜色和沙发位置",
+          "decision": "Adobe 299609253 是空墙沙发底图，同母题无法说明维修"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253"
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "theme": "Transparent Chair Parts Layer Set",
+        "target_buyer": "家具维护图解和目录设计师",
+        "design_reuse_cases": [
+          "维修叠图",
+          "换件指位"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "拆分椅脚、脚垫和铰件作覆层",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "实际交付依赖真透明与图层控制，当前队列不适用",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "家具维护图解和目录设计师可在维修叠图、换件指位使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "拆分椅脚、脚垫和铰件作覆层",
+          "decision": "实际交付依赖真透明与图层控制，当前队列不适用"
+        }
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Spring Tulips Tucked into a Folded Picnic Napkin",
+        "target_buyer": "公园活动编辑与邀请函设计师",
+        "design_reuse_cases": [
+          "社区春季野餐邀请函",
+          "庭院活动手机海报"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "让三朵郁金香从一个织物折角露出，低处停住并沿折面导向中央活动字段，以物件关系表达露天聚会",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 327159567 为野餐道具集合，221998756 是单车配花篮，旧 Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 以压花上沿装饰，本案集中真实布折、花枝和便于排活动信息的竖构图",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "公园活动编辑与邀请函设计师可在社区春季野餐邀请函、庭院活动手机海报使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "让三朵郁金香从一个织物折角露出，低处停住并沿折面导向中央活动字段，以物件关系表达露天聚会",
+          "decision": "Adobe 327159567 为野餐道具集合，221998756 是单车配花篮，旧 Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 以压花上沿装饰，本案集中真实布折、花枝和便于排活动信息的竖构图"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/summer-picnic-watercolor-illustration/327159567"
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Picnic Basket Rim Carrying a Tulip Stem",
+        "target_buyer": "社区招募与家庭庆祝编辑",
+        "design_reuse_cases": [
+          "聚会邀请函",
+          "公园资讯页"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "把花枝与编织篮的边缘建立遮挡，留适合写集合地点的上方空白",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "公开野餐邀请有篮加花且用途相似，需检查差异是否足以独立",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "社区招募与家庭庆祝编辑可在聚会邀请函、公园资讯页使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "把花枝与编织篮的边缘建立遮挡，留适合写集合地点的上方空白",
+          "decision": "公开野餐邀请有篮加花且用途相似，需检查差异是否足以独立"
+        }
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Pressed Leaves Marking a Picnic Place Card",
+        "target_buyer": "活动平面设计师和市集摊主",
+        "design_reuse_cases": [
+          "席位短笺",
+          "花园展示价签"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "将两枝叶片置于折卡上下沿的小型独立版式",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要席位识别场景证据，折卡可能读成普通礼品贴签",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "活动平面设计师和市集摊主可在席位短笺、花园展示价签使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "将两枝叶片置于折卡上下沿的小型独立版式",
+          "decision": "需要席位识别场景证据，折卡可能读成普通礼品贴签"
+        }
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Spring Branch and an Open Park Route Margin",
+        "target_buyer": "公共活动传播与花园志愿者",
+        "design_reuse_cases": [
+          "园内路线页",
+          "赏花活动手册"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "花枝放在底侧，以空白列同时承载地图和说明",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "地图和花枝职责未验证，头图仍可能类似普通花卉请柬",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "公共活动传播与花园志愿者可在园内路线页、赏花活动手册使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "花枝放在底侧，以空白列同时承载地图和说明",
+          "decision": "地图和花枝职责未验证，头图仍可能类似普通花卉请柬"
+        }
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Garden Table Runner Framed by One Bud Cluster",
+        "target_buyer": "节庆宴会编辑和城市活动运营",
+        "design_reuse_cases": [
+          "桌席提示",
+          "聚会宣传卡"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "用斜桌边和一束花苞建立小窗口",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "容易和 C17 的布面及簇花版式重叠，需核实其他买家任务",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "节庆宴会编辑和城市活动运营可在桌席提示、聚会宣传卡使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "用斜桌边和一束花苞建立小窗口",
+          "decision": "容易和 C17 的布面及簇花版式重叠，需核实其他买家任务"
+        }
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Fine Spring Violets Along the Upper Edge",
+        "target_buyer": "花店和活动请柬设计",
+        "design_reuse_cases": [
+          "迎宾卡",
+          "聚会海报"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "重新上色旧花枝并保持上沿装饰",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Hand-Painted Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 已覆盖同一布局与用途",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "花店和活动请柬设计可在迎宾卡、聚会海报使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "重新上色旧花枝并保持上沿装饰",
+          "decision": "旧 Hand-Painted Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 已覆盖同一布局与用途"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r160951.json"
+        ]
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Repeating Terracotta Picnic Gingham Swatch",
+        "target_buyer": "织物工作室及活动排版",
+        "design_reuse_cases": [
+          "活动主题底纹",
+          "织物印花"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "将格子缩小并加暖暖奶油色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Seamless Hand-Brushed Warm Terracotta and Cream Gingham Picnic Textile Pattern 同题，格距与色感轻调不足",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "织物工作室及活动排版可在活动主题底纹、织物印花使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "将格子缩小并加暖暖奶油色",
+          "decision": "旧 Seamless Hand-Brushed Warm Terracotta and Cream Gingham Picnic Textile Pattern 同题，格距与色感轻调不足"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r104252.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "theme": "Separate Tulip Clipart with True Transparency",
+        "target_buyer": "邀请函模板与小店设计师",
+        "design_reuse_cases": [
+          "分层中文邀请",
+          "短视频贴图"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "拆出叶与花供多色底重组",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "功能依赖真透明通道和拆分组件",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "邀请函模板与小店设计师可在分层中文邀请、短视频贴图使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "拆出叶与花供多色底重组",
+          "decision": "功能依赖真透明通道和拆分组件"
+        }
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Soft Dry Brush Lifting Grit from a Canvas Sneaker Sole",
+        "target_buyer": "鞋店售后和服饰护理编辑",
+        "design_reuse_cases": [
+          "鞋款养护插页",
+          "生活窍门图文页"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "一只无标帆布鞋侧躺并露出浅底纹，刷毛刚接触鞋底边缘，少量松散砂砾落到纸上，右方留说明",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 386993152 为悬浮新品，F-EXT-01 是手持标志高帮刷法，旧 Reshaping a Wool Sweater Flat on a Towel 是服装整理，旧 Backing Patch Under a Torn Denim Knee 是纺织修补，本案突出帆布鞋的干刷先行护理",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "鞋店售后和服饰护理编辑可在鞋款养护插页、生活窍门图文页使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "一只无标帆布鞋侧躺并露出浅底纹，刷毛刚接触鞋底边缘，少量松散砂砾落到纸上，右方留说明",
+          "decision": "Adobe 386993152 为悬浮新品，F-EXT-01 是手持标志高帮刷法，旧 Reshaping a Wool Sweater Flat on a Towel 是服装整理，旧 Backing Patch Under a Torn Denim Knee 是纺织修补，本案突出帆布鞋的干刷先行护理"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386993152",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Removed Laces Coiled Beside an Empty Eyelet Row",
+        "target_buyer": "鞋店内容团队与个人造型编辑",
+        "design_reuse_cases": [
+          "取下鞋带提示",
+          "鞋洗前清单"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "整齐鞋孔与盘好的双鞋带分到同一侧，确保容易分辨已经拆解",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "仍需判断无字是否能指导动作，同轮 C25 接近但属于准备阶段",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "鞋店内容团队与个人造型编辑可在取下鞋带提示、鞋洗前清单使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "整齐鞋孔与盘好的双鞋带分到同一侧，确保容易分辨已经拆解",
+          "decision": "仍需判断无字是否能指导动作，同轮 C25 接近但属于准备阶段"
+        }
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Blotting the Canvas Upper with One Folded Cloth",
+        "target_buyer": "鞋品护理品牌与生活编辑",
+        "design_reuse_cases": [
+          "清洁后处理卡",
+          "鞋面材质说明"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "用局部布边褶皱与按压轻触区说明吸水",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需补不同布面适用范围，画面易被理解成反复擦拭",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "鞋品护理品牌与生活编辑可在清洁后处理卡、鞋面材质说明使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "用局部布边褶皱与按压轻触区说明吸水",
+          "decision": "需补不同布面适用范围，画面易被理解成反复擦拭"
+        }
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Two Insoles Resting Beside Ventilated Sneakers",
+        "target_buyer": "家庭洗护内容和服饰租赁商",
+        "design_reuse_cases": [
+          "晾干检查表",
+          "收纳说明页"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "把一双拆取的鞋垫靠鞋口摆放并留水分场景的文案区",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "部分鞋款不可拆，需要适用范围与直接视觉对照",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "家庭洗护内容和服饰租赁商可在晾干检查表、收纳说明页使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "把一双拆取的鞋垫靠鞋口摆放并留水分场景的文案区",
+          "decision": "部分鞋款不可拆，需要适用范围与直接视觉对照"
+        }
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Lint Lifted From a Plain Canvas Lace",
+        "target_buyer": "鞋配件商和维修工作坊",
+        "design_reuse_cases": [
+          "清洁边缘细节",
+          "售后答疑模块"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "用少许线头与浅桌面并置来提示清理位置",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "单一线头缺足够用途依据，且缩略图难读",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "鞋配件商和维修工作坊可在清洁边缘细节、售后答疑模块使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "用少许线头与浅桌面并置来提示清理位置",
+          "decision": "单一线头缺足够用途依据，且缩略图难读"
+        }
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "White Sneaker on a Retail Pedestal",
+        "target_buyer": "运动鞋营销与店铺运营",
+        "design_reuse_cases": [
+          "电商橱窗",
+          "产品页横幅"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "仅换台座颜色与鞋带色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 386993152 静态悬空白鞋未表现护理任务，单改台座不构成实质原创改动",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "运动鞋营销与店铺运营可在电商橱窗、产品页横幅使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "仅换台座颜色与鞋带色",
+          "decision": "Adobe 386993152 静态悬空白鞋未表现护理任务，单改台座不构成实质原创改动"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386993152"
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Pair of Boots Along a Rainy Puddle Border",
+        "target_buyer": "服饰指南与活动主办方",
+        "design_reuse_cases": [
+          "雨季宣传",
+          "鞋柜整理文章"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "改水洼颜色并移动边角雨靴",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Spring Rain Umbrellas and Boots Along a Puddle Border 同样用雨靴和水洼构成边框",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "服饰指南与活动主办方可在雨季宣传、鞋柜整理文章使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "改水洼颜色并移动边角雨靴",
+          "decision": "旧 Spring Rain Umbrellas and Boots Along a Puddle Border 同样用雨靴和水洼构成边框"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_decorative_queue_2026W48_r02.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "theme": "Independent Brush and Sneaker Transparent Icons",
+        "target_buyer": "洗护视频编辑与移动应用设计",
+        "design_reuse_cases": [
+          "步骤图覆层",
+          "动态贴图"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "将工具与鞋轮廓独立排版并透明化",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "使用前提为真透明独立图层，当前流程仅支持不透明成图",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "洗护视频编辑与移动应用设计可在步骤图覆层、动态贴图使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "将工具与鞋轮廓独立排版并透明化",
+          "decision": "使用前提为真透明独立图层，当前流程仅支持不透明成图"
+        }
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 4,
+      "WATCHLIST": 16,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换技术、自然、人工智能和图标。优先检验家常设备说明、公园活动信息、人工智能使用流程的出版配图与设施导航；继续补查换护设施 Adobe 78857126 和本轮椅脚垫直接近邻。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Pencil End Aligned to the First Tick Beyond a Ruler Margin",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "honey wood, muted navy, pale ivory, soft orange, warm gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K classroom illustration for an elementary measurement card and a family practice worksheet. From directly overhead, place one short navy wooden pencil above and parallel to a plain light wood ruler. Position the square eraser end directly above the first long graduation on the ruler. Show a small but obvious unmarked margin between that graduation and the physical left end. A single thin pale orange alignment line runs only through the gap between the pencil and ruler, connecting the eraser edge to that first mark. Add a small series of consistent graduation marks across the visible ruler face, with no numbers, so a teacher can add labels. Use gentle flat gouache shapes, crisp edges, soft wood texture and diffuse neutral classroom light. Keep all objects within the left three fifths. Leave the right two fifths plain ivory for instructions. Deliver one 16:9 raster image with no lettering, logos, or watermarks.",
+      "negative_prompt": "pencil aligned to ruler edge, extra pencil, inaccurate first mark, repeated alignment lines, warped ruler, tilted ruler, false printed numbers, alphabet, wavy marks, protractor, fingers, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Education",
+        "base_topic": "小学生使用直尺与对齐起点",
+        "target_buyer": "小学课件与练习册设计师",
+        "design_reuse_cases": [
+          "长度测量步骤卡",
+          "家庭练习讲义"
+        ],
+        "reference_asset_ids": [
+          "603123292",
+          "592504475",
+          "245101093",
+          "32018441",
+          "330869454"
+        ],
+        "observed_useful_features": "刻度明确，几何工具形状能在缩图辨识。Wicomico 教师材料把物体端位移作为题目。",
+        "observed_similarity_risk": "横尺独立图、文具交叉和组合笔筒都容易重复，摆在一起并不产生读数逻辑。",
+        "distinctiveness": "让铅笔平端与第一长刻度对齐，尺本体留一截无刻度边；一根细对齐线帮助教师区分实体边缘与测量起点",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 5
+        },
+        "decision_reason": "Adobe 245101093 和 330869454 的两件工具斜交，Wicomico 教材用断尺或回形针，旧 Flat Lay T Shirt Chest Measurement Guide with Copy Space 量成衣横围，本案专讲直尺起点和实体边缘之间的差别",
+        "demand_context_sources": [
+          "https://schools.utah.gov/curr/mathematics/_mathematics_/_core/_math_core_guides_tab_/CoreGuidesGrade2MeasurementData.pdf#page=1",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+          "https://ca.accessim.org/k-5/grade-2/unit-3?a=family&lang=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54",
+            "visual": "教师材料第54页画出热狗置于非零刻度的断尺上，并在下方用回形针量铅笔。明确对齐和找起点的用途，本方案用完整尺的无刻度起始边和一根细辅助线。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用一根细线对齐真实尺边后的首道刻度。C02 遮住起点，C03、C04 用色条或拼片比较，无同一教具动作。",
+        "score_reasoning": {
+          "task": "小学课件与练习册设计师可在长度测量步骤卡、家庭练习讲义使用。",
+          "evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+          "difference": "让铅笔平端与第一长刻度对齐，尺本体留一截无刻度边；一根细对齐线帮助教师区分实体边缘与测量起点",
+          "decision": "Adobe 245101093 和 330869454 的两件工具斜交，Wicomico 教材用断尺或回形针，旧 Flat Lay T Shirt Chest Measurement Guide with Copy Space 量成衣横围，本案专讲直尺起点和实体边缘之间的差别"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/ruler-measure-geometry/245101093",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ],
+        "demand_evidence": "犹他州二年级数学核心指南列出从零刻度开始量物体的课堂任务。Wicomico 教师材料将从实体边缘还是零开始列为教学问题，Illustrative Mathematics 同样解释了标尺零点的含义。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/horizontal-measuring-ruler-with-a-mark-of-10-centimeters-vector-illustration/603123292",
+          "https://stock.adobe.com/my/images/ruler-3d/592504475",
+          "https://stock.adobe.com/my/images/ruler-measure-geometry/245101093",
+          "https://stock.adobe.com/my/images/3d-small-people-ruler-and-pencil/32018441",
+          "https://stock.adobe.com/my/images/pencil-with-ruler-icon/330869454",
+          "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3724/WCPS/3157619/Grade_2.pdf#page=54"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 152,
+        "production_visual_checks_and_scoring": "一条实物尺边和第一长刻线要有肉眼可辨的间隔。视线沿单条辅助线把铅笔平端与第一刻线连接。后端不要求精确长度，后期可填教学标签。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "11 条登记未见尺零点题，本案也不沿用历史 T 恤尺码或隔水折射笔造型。与 Adobe 603123292 的纯刻度尺区分。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Worn Felt Pad Peeling Away from a Wooden Chair Foot",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm maple, felt gray, muted clay, ivory, light slate",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one vertical opaque 4K illustration for a furniture care insert and a household floor protection leaflet. Show a simple maple chair laid securely on its side on a folded protective blanket. Crop to one foot and enough of the adjoining leg to make its position clear. In the lower half, bring the flat underside of the wooden foot into view. One hand gently peels away the corner of a thin worn gray adhesive felt pad. Keep half the pad attached and curve only the lifted edge, revealing a cleanly recognizable patch of wood and a faint old adhesive outline. Contrast short compressed felt fibers with softly grained wood. Use restrained gouache shading, a believable contact shadow and diffuse indoor light. Leave the top two fifths uncluttered cream with generous margins for instructions. Deliver a single 9:16 image without tools, branding, furniture fasteners, or readable type.",
+      "negative_prompt": "upright unstable chair, chair breaking, screw in glide, metal nail, floor gouge, cork coaster, new pad already installed, extra fingers, impossible felt folds, logo, print, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Sustainability and Environment",
+        "base_topic": "常见家具养护与替换磨损的贴式地板保护垫",
+        "target_buyer": "家具售后和地板养护内容编辑",
+        "design_reuse_cases": [
+          "换垫步骤插页",
+          "家居保养讲义"
+        ],
+        "reference_asset_ids": [
+          "299609253",
+          "575498447",
+          "590601945"
+        ],
+        "observed_useful_features": "人物的手靠近家具能标明保养对象，Onward 图解的木脚底平坦表面可辅助理解接触点。",
+        "observed_similarity_risk": "沙发加空墙、俯视户型和整屋维修都多见，画面尺度难读出单一贴垫接触面。",
+        "distinctiveness": "用已翻稳的木椅脚底作中心，一只手揭起磨薄的自粘毛毡，露出接触面和剩余旧胶边，顶部留说明",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 299609253 为家装场景，S-EXT-01 是清洁木脚，旧 Padded Clamp Seating a Loose Chair Stretcher 针对夹具与横档，本案只更换接地的消耗性保护垫",
+        "demand_context_sources": [
+          "https://www.ikea.com.cy/en/products/fixa-stick-on-floor-protectors-set-of-20/00431151/",
+          "https://www.scotchbrand.com/3M/en_US/scotch-brand/products/surface-protection/customfitfeltpads/",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6",
+            "visual": "目录第6页上半用平硬地板样品图提示用途，底部图解用布擦木脚。可辨手与脚底关系，新稿换为揭出已磨薄贴垫的单独步骤，不画目录里的清洁动作。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画仍半贴合的旧垫正在揭开；C10 擦拭、C11 装新、C12 准备均先补独立用途。",
+        "score_reasoning": {
+          "task": "家具售后和地板养护内容编辑可在换垫步骤插页、家居保养讲义使用。",
+          "evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+          "difference": "用已翻稳的木椅脚底作中心，一只手揭起磨薄的自粘毛毡，露出接触面和剩余旧胶边，顶部留说明",
+          "decision": "Adobe 299609253 为家装场景，S-EXT-01 是清洁木脚，旧 Padded Clamp Seating a Loose Chair Stretcher 针对夹具与横档，本案只更换接地的消耗性保护垫"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "demand_evidence": "家居用品和地板配件资料给出自粘毛毡保护垫用途，Onward 目录另有更换脚垫时清洁接触面的提示。买家任务可用于带贴式毛毡的椅脚保养与地板养护插页。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/sofa-in-front-of-the-empty-wall-interior-or-renovation-concept-watercolor-hand-drawn-illustration-with-copy-space/299609253",
+          "https://stock.adobe.com/my/images/architecture-plan-with-furniture-home-floor-plan-isolated-on-white-background-stock-illustration/575498447",
+          "https://stock.adobe.com/my/images/married-couple-painting-closet-man-and-woman-are-renovating-and-repairing-furniture-moving-to-a-new-apartment-happy-family-home-cozy-scene-cartoon-flat-illustration-png-concept/590601945",
+          "https://assets.unilogcorp.com/187/ITEM/DOC/Onward_103130493_Catalog.pdf#page=6"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "从一眼可辨的翻置椅脚底揭旧垫，不暗示垫片更改椅子承重。检查贴合端有胶边、下揭端纤维磨短、鞋状假形体无，留版面位于上部。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-010 是自行车维修台和轮/泵；本案只出现木脚、磨损的毛毡与揭开的动作，和旧夹具椅档工作也区分。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Spring Tulips Tucked into a Folded Picnic Napkin",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream, dusty pink, marigold yellow, soft sage, muted blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a vertical opaque 4K spring picnic invitation background for a community gathering card and a garden event poster. Build a low arrangement in the bottom left quarter, with three fresh garden tulips resting inside the loose corner fold of one plain woven picnic napkin. One half open flower, a smaller cup and a closed bud should make a gentle rising sequence that stops well below the center. Let the napkin corner turn out toward the lower left edge, with a clear stitched hem and a small overlap hiding part of the stems. Keep the flowers soft pink and pale yellow against muted blue linen, warm cream and quiet sage leaves. Use airy hand painted gouache, subtle fiber grain and soft outdoor light. Leave the upper three fifths and the right edge smooth and open for a title, meeting time and location. Deliver one 9:16 image without lettering, picnic logos or watermarks.",
+      "negative_prompt": "press dried flowers, upper border bouquet, full floral frame, repeating flowers, gingham, scattered tableware, basket, wedding typography, letters, QR code, clutter, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Plants and Flowers",
+        "base_topic": "春季户外聚会和花卉邀请底图",
+        "target_buyer": "公园活动编辑与邀请函设计师",
+        "design_reuse_cases": [
+          "社区春季野餐邀请函",
+          "庭院活动手机海报"
+        ],
+        "reference_asset_ids": [
+          "628657114",
+          "309928222",
+          "230960065",
+          "327159567",
+          "478298749",
+          "221998756"
+        ],
+        "observed_useful_features": "实看花瓣和叶形易于识别，花框中间宽时可排文字，活动模板展示时间和地点的实际摆位。",
+        "observed_similarity_risk": "顶边或双角花框、对称大标题和中置篮子是容易重复的布局。布和花的遮挡需真正服务露天聚会情境。",
+        "distinctiveness": "让三朵郁金香从一个织物折角露出，低处停住并沿折面导向中央活动字段，以物件关系表达露天聚会",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 327159567 为野餐道具集合，221998756 是单车配花篮，旧 Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 以压花上沿装饰，本案集中真实布折、花枝和便于排活动信息的竖构图",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/invitation/floral",
+          "https://www.canva.com/invitations/templates/picnic/",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1",
+            "visual": "真实春季活动海报有居中野餐人物、四周粉彩花卉和底部时地字段；原创方案将所有实物集在左下的小装饰区，把上部完整让给活动信息。"
+          }
+        ],
+        "same_round_similarity_check": "C17 使用布折藏茎，C18 篮边体块、C19 席位卡、C20 地图和 C21 桌旗暂观察，避免同一装饰包堆叠。",
+        "score_reasoning": {
+          "task": "公园活动编辑与邀请函设计师可在社区春季野餐邀请函、庭院活动手机海报使用。",
+          "evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+          "difference": "让三朵郁金香从一个织物折角露出，低处停住并沿折面导向中央活动字段，以物件关系表达露天聚会",
+          "decision": "Adobe 327159567 为野餐道具集合，221998756 是单车配花篮，旧 Pressed Sweet Violet and Ivory Freesia Upper-Border Spring Invitation Background 以压花上沿装饰，本案集中真实布折、花枝和便于排活动信息的竖构图"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/summer-picnic-watercolor-illustration/327159567",
+        "demand_evidence": "Adobe Express 的花卉邀请库与 Canva 的野餐邀请类别说明了两种版式。SUNY Korea 的实际四月活动海报将户外野餐、日期、地点和花卉装饰组合，支持带活动字段的春季设计。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/autumn-floral-corner-border-with-dahlia-rose-and-eucalyptus-leaves-fall-frame-banner-background-burnt-orange-flowers-yellow-terracotta-foliage-watercolor-illustration-rustic-wedding/628657114",
+          "https://stock.adobe.com/my/images/pre-made-templates-collection-frame-cards-with-pink-flower-bouquets-leaf-branches-wedding-ornament-concept-floral-poster-invite-greeting-card-invitation-design-background-birthday-party/309928222",
+          "https://stock.adobe.com/my/images/hand-painted-floral-pastel-colorful-sweet-element-set/230960065",
+          "https://stock.adobe.com/my/images/summer-picnic-watercolor-illustration/327159567",
+          "https://stock.adobe.com/my/images/independence-day-barbecue-party-flyer-4th-of-july-bbq-poster-template-design-summer-barbeque-editable-card-stock-illustration/478298749",
+          "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-romantic-bike-with-flower-basket-in-pastel-colours-city-bicycle-amsterdam-perfect-for-invitations-greeting-cards-posters-prints/221998756",
+          "https://www.sunykorea.ac.kr/_prog/bbs/?code=en_040203&file_id=4806&menu_dvs_cd=040203&mode=D&site_dvs_cd=en#page=1"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035256.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r104252.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r160951.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 150,
+        "production_visual_checks_and_scoring": "低位布料与花茎有明确遮挡。上部连续低纹区域保留活动名、日期、地址三层排字。北半球春季方向，按实际活动日期适用。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-001 是孤立粉木兰与纸面；本案是折布角包住三枝郁金香的共同体，花位与北半球户外聚会不同。",
+        "seasonal_timing": "北半球春季方向。本轮离 2027 年 3 月 1 日约 85 天，可提前准备；以各地真实活动日期调整。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soft Dry Brush Lifting Grit from a Canvas Sneaker Sole",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "oat canvas, muted denim blue, warm rubber, soft gray, honey wood",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a canvas shoe care insert and a home maintenance feature. Lay one original low cut canvas sneaker on its side on a pale work surface, with just enough shallow rubber tread facing up to identify the sole. Keep the shoe, a small piece of plain paper and the cleaning action in the left three fifths. Show a relaxed adult hand guiding a small soft dry brush across the edge of the tread. Several separated grains of loose dry grit have just fallen onto the paper below the contact point. Use a plain toe, simple eyelets, an uninterrupted canvas side and an anonymous tread pattern. Render believable lint free canvas, fine bristles, matte rubber and soft window light with restrained gouache shading. Leave the right two fifths pale and quiet for short care instructions. Deliver one 16:9 picture with no liquid, logos, markings or text.",
+      "negative_prompt": "brand panels, signature stripes, recognizable sneaker model, separate second shoe, chemical cleaner, water drops, bubbles, metallic brush, polishing cloth instead of brush, floating grit storm, extra fingers, typography, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "日常帆布鞋维护与去除鞋底干砂",
+        "target_buyer": "鞋店售后和服饰护理编辑",
+        "design_reuse_cases": [
+          "鞋款养护插页",
+          "生活窍门图文页"
+        ],
+        "reference_asset_ids": [
+          "350211369",
+          "579744979",
+          "386992656",
+          "386993152"
+        ],
+        "observed_useful_features": "简化低帮鞋轮廓配低对比背景可做文字底图；护理实拍显示刷子尺寸与鞋面可以同幅读出。",
+        "observed_similarity_risk": "悬浮新品、脚或鞋静物和展示台较常见，无法说明刷子刚接触鞋底。可识别运动鞋面板也不能重画入稿。",
+        "distinctiveness": "一只无标帆布鞋侧躺并露出浅底纹，刷毛刚接触鞋底边缘，少量松散砂砾落到纸上，右方留说明",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 386993152 为悬浮新品，F-EXT-01 是手持标志高帮刷法，旧 Reshaping a Wool Sweater Flat on a Towel 是服装整理，旧 Backing Patch Under a Torn Denim Knee 是纺织修补，本案突出帆布鞋的干刷先行护理",
+        "demand_context_sources": [
+          "https://www.nike.com/a/how-to-clean-shoes",
+          "https://www.vans.com/en-us/news/how-to-clean-vans-shoes"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg",
+            "visual": "保养指南的干刷图以双手、带标识高帮运动鞋、大木刷及竹背景满幅。实际可借鉴刷子与鞋子靠近的关系。新方案换为侧卧无标低帮、局部鞋底接触、干砂和右留白。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画干刷鞋底，C26 鞋带拆除、C27 吸水和 C28 晾干与此步骤不同。",
+        "score_reasoning": {
+          "task": "鞋店售后和服饰护理编辑可在鞋款养护插页、生活窍门图文页使用。",
+          "evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+          "difference": "一只无标帆布鞋侧躺并露出浅底纹，刷毛刚接触鞋底边缘，少量松散砂砾落到纸上，右方留说明",
+          "decision": "Adobe 386993152 为悬浮新品，F-EXT-01 是手持标志高帮刷法，旧 Reshaping a Wool Sweater Flat on a Towel 是服装整理，旧 Backing Patch Under a Torn Denim Knee 是纺织修补，本案突出帆布鞋的干刷先行护理"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386993152",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "demand_evidence": "Nike 清洁指引先用干燥软刷去除松动的脏物，Vans 将扫除鞋面干尘与后续整理分开说明。可用于服饰机构及家居内容的低复杂度单步插画。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/set-of-three-pairs-of-female-legs-in-colored-socks-on-a-white-background-high-socks-hand-drawn-vector-colored-trendy-illustration-flat-design/350211369",
+          "https://stock.adobe.com/my/images/continuous-one-line-drawing-cute-pregnant-woman-and-her-husband-holding-baby-shoes-and-hugging-tummy-pregnant-woman-holding-baby-shoes-while-husband-touching-her-belly-single-line-draw-design-vector/579744979",
+          "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386992656",
+          "https://stock.adobe.com/my/images/creative-minimal-paper-idea-concept-white-shoe-with-white-background-3d-render-3d-illustration/386993152",
+          "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1212,c_limit/89872148-309c-41bb-ab5d-ce084cc171af/how-to-clean-your-shoes-in-6-easy-steps.jpg"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 150,
+        "production_visual_checks_and_scoring": "护理步骤要从鞋底轮廓和干刷接触点读出，刷毛压弯轻而近地面。用少量真实颗粒区别清洁状态，排除标志性球鞋片缝、鞋纹或色带。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-004 是相机镜头与清洁工具台；本案以无标低帮鞋、软干刷与鞋底砂砾为内容，用品和动作关系独立。"
+      }
+    }
+  ]
+}
