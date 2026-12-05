@@ -1379,6 +1379,58 @@ class GFlowAntiWafTests(unittest.TestCase):
             finally:
                 root_tk.destroy()
 
+    def test_discover_gflow_prefers_active_venv_over_global_shim_and_aligns_patchright_detection(self):
+        import os
+
+        script_name = "gflow.exe" if os.name == "nt" else "gflow"
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            venv_scripts = base / ".venv" / "Scripts"
+            venv_scripts.mkdir(parents=True)
+            venv_gflow = venv_scripts / script_name
+            venv_gflow.write_text("", encoding="utf-8")
+
+            global_bin = base / ".local" / "bin"
+            global_bin.mkdir(parents=True)
+            global_gflow = global_bin / script_name
+            global_gflow.write_text("", encoding="utf-8")
+
+            # Active venv gflow wins over another real global/uv shim on PATH
+            with (
+                mock.patch.object(gflow_image.sysconfig, "get_path", return_value=str(venv_scripts)),
+                mock.patch.object(gflow_image.shutil, "which", return_value=str(global_gflow)),
+            ):
+                self.assertEqual(gflow_image.discover_gflow_executable(), str(venv_gflow))
+
+            # Non-file test mocks returned by shutil.which remain untouched
+            with (
+                mock.patch.object(gflow_image.sysconfig, "get_path", return_value=str(venv_scripts)),
+                mock.patch.object(gflow_image.shutil, "which", return_value="gflow-test.exe"),
+            ):
+                self.assertEqual(gflow_image.discover_gflow_executable(), "gflow-test.exe")
+
+            # detect_gflow_patchright must NOT falsely report True for a global shim without patchright
+            # even when the current Python environment has patchright installed
+            with (
+                mock.patch.object(gflow_image.sysconfig, "get_path", return_value=str(venv_scripts)),
+                mock.patch.object(gflow_image.importlib.util, "find_spec", return_value=object()),
+                mock.patch.dict("os.environ", {"UV_TOOL_DIR": str(base / "uv_tools"), "APPDATA": str(base / "appdata")}, clear=False),
+            ):
+                self.assertFalse(gflow_image.detect_gflow_patchright(str(global_gflow)))
+                self.assertTrue(gflow_image.detect_gflow_patchright(str(venv_gflow)))
+
+            # Sibling site-packages inside a separate venv is detected accurately
+            other_venv = base / "other_venv"
+            (other_venv / "Scripts").mkdir(parents=True)
+            other_gflow = other_venv / "Scripts" / script_name
+            other_gflow.write_text("", encoding="utf-8")
+            (other_venv / "Lib" / "site-packages" / "patchright").mkdir(parents=True)
+            with (
+                mock.patch.object(gflow_image.sysconfig, "get_path", return_value=str(venv_scripts)),
+                mock.patch.object(gflow_image.importlib.util, "find_spec", return_value=None),
+            ):
+                self.assertTrue(gflow_image.detect_gflow_patchright(str(other_gflow)))
+
 
 if __name__ == "__main__":
     unittest.main()

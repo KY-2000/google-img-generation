@@ -59,40 +59,73 @@ _HTTP_403_RE = re.compile(
 
 
 def discover_gflow_executable() -> str | None:
-    """Locate the installed gflow CLI executable across PATH, venv scripts, and uv bin."""
-    executable = shutil.which("gflow")
-    if executable is not None:
-        return executable
+    """Locate gflow, preferring the active Python environment's Scripts install over stale global shims."""
     script_name = "gflow.exe" if os.name == "nt" else "gflow"
-    installed_executable = Path(sysconfig.get_path("scripts")) / script_name
-    if installed_executable.is_file():
-        return str(installed_executable)
+    scripts_dir = sysconfig.get_path("scripts")
+    installed_executable = (Path(scripts_dir) / script_name) if scripts_dir else None
+    path_executable = shutil.which("gflow")
+
+    # Prefer a real executable installed in the active Python environment (e.g. .venv/Scripts/gflow.exe)
+    # over another real global/uv shim earlier on PATH, while preserving mocked non-file paths in tests.
+    if installed_executable is not None and installed_executable.is_file():
+        if path_executable is None or Path(path_executable).is_file():
+            return str(installed_executable)
+
+    if path_executable is not None:
+        return path_executable
+
     windows_uv_executable = Path.home() / ".local/bin/gflow.exe"
     if windows_uv_executable.is_file():
         return str(windows_uv_executable)
     return None
 
 
-def detect_gflow_patchright(executable: str | None = None) -> bool:
-    """Return True if patchright appears installed in current Python or gflow's sibling venv."""
-    try:
-        if importlib.util.find_spec("patchright") is not None:
-            return True
-    except (ImportError, ValueError):
-        pass
-    exe = executable or discover_gflow_executable()
-    if not exe:
-        return False
-    try:
-        venv_root = Path(exe).resolve().parent.parent
-    except OSError:
-        return False
+def _venv_has_patchright(venv_root: Path) -> bool:
     if (venv_root / "Lib" / "site-packages" / "patchright").is_dir():
         return True
     lib_dir = venv_root / "lib"
     if lib_dir.is_dir():
         for site in lib_dir.glob("python*/site-packages/patchright"):
             if site.is_dir():
+                return True
+    return False
+
+
+def detect_gflow_patchright(executable: str | None = None) -> bool:
+    """Return True if patchright is installed in the resolved gflow executable's own Python environment."""
+    exe = executable or discover_gflow_executable()
+    if not exe:
+        return False
+    try:
+        exe_path = Path(exe).resolve()
+    except OSError:
+        return False
+
+    scripts_dir = sysconfig.get_path("scripts")
+    if scripts_dir:
+        try:
+            if exe_path.parent == Path(scripts_dir).resolve():
+                if importlib.util.find_spec("patchright") is not None:
+                    return True
+        except (ImportError, OSError, ValueError):
+            pass
+
+    if _venv_has_patchright(exe_path.parent.parent):
+        return True
+
+    # If gflow is a uv tool shim (e.g. ~/.local/bin/gflow.exe), inspect uv's gflow-cli tool venv.
+    uv_tool_roots: list[Path] = []
+    if os.environ.get("UV_TOOL_DIR"):
+        uv_tool_roots.append(Path(os.environ["UV_TOOL_DIR"]) / "gflow-cli")
+    if os.environ.get("APPDATA"):
+        uv_tool_roots.append(Path(os.environ["APPDATA"]) / "uv" / "tools" / "gflow-cli")
+    uv_tool_roots.extend((
+        Path.home() / "AppData" / "Roaming" / "uv" / "tools" / "gflow-cli",
+        Path.home() / ".local" / "share" / "uv" / "tools" / "gflow-cli",
+    ))
+    if exe_path.parent.name.lower() == "bin" and exe_path.parent.parent.name == ".local":
+        for tool_venv in uv_tool_roots:
+            if _venv_has_patchright(tool_venv):
                 return True
     return False
 

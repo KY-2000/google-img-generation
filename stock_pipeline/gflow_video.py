@@ -229,17 +229,9 @@ def check_gflow_auth(executable: str | None = None, *, timeout_seconds: int = 20
 
 
 def _discover_gflow_executable() -> str | None:
-    executable = shutil.which("gflow")
-    if executable is not None:
-        return executable
-    script_name = "gflow.exe" if os.name == "nt" else "gflow"
-    installed_executable = Path(sysconfig.get_path("scripts")) / script_name
-    if installed_executable.is_file():
-        return str(installed_executable)
-    windows_uv_executable = Path.home() / ".local/bin/gflow.exe"
-    if windows_uv_executable.is_file():
-        return str(windows_uv_executable)
-    return None
+    from .gflow_image import discover_gflow_executable
+
+    return discover_gflow_executable()
 
 
 def _extract_media_id(stdout: str) -> str:

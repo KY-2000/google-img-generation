@@ -665,11 +665,13 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 if resolved_gflow_profiles:
                     report["gflow_profiles"] = list(resolved_gflow_profiles)
                     emit({"gflow_profiles": gflow_client.profile_snapshots()})
+                    cli_note = f", cli={gflow_client._executable}" if gflow_client._executable else ""
                     log(
                         f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
                         f"({len(resolved_gflow_profiles)} configured; "
                         f"visibility={gflow_browser_visibility}, engine={gflow_browser_engine}, "
-                        f"transport={gflow_transport}, standing_project={'on' if gflow_reuse_project else 'off'})",
+                        f"transport={gflow_transport}, standing_project={'on' if gflow_reuse_project else 'off'}"
+                        f"{cli_note})",
                         "Generation",
                     )
                 elif (
@@ -677,9 +679,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     or gflow_browser_engine != GFLOW_ENGINE_PLAYWRIGHT
                     or gflow_transport != GFLOW_TRANSPORT_AUTO
                 ):
+                    cli_note = f", cli={gflow_client._executable}" if gflow_client._executable else ""
                     log(
                         f"gflow browser policy: visibility={gflow_browser_visibility}, "
-                        f"engine={gflow_browser_engine}, transport={gflow_transport}",
+                        f"engine={gflow_browser_engine}, transport={gflow_transport}{cli_note}",
                         "Generation",
                     )
                 if gflow_fallback == GFLOW_FALLBACK_LOCAL:
