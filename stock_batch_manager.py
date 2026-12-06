@@ -2517,6 +2517,11 @@ class Desktop:
         lanes = preview["lanes"]
         pending = [row for row in rows if row["selectable"]]
         eligible = {lane: {row["source_file"] for row in pending if row["lanes"][lane]["selectable"]} for lane in lanes}
+        ready = {
+            lane: {row["source_file"] for row in pending
+                   if row["source_file"] in eligible[lane] and row["lanes"][lane]["status"] == "Ready to upload"}
+            for lane in lanes
+        }
         selected = {lane: set() for lane in lanes}
         upload_platform = preview.get("upload_platform", "adobe")
         preselect = getattr(self, "pending_preselect_queue", None)
@@ -2643,8 +2648,9 @@ class Desktop:
         table.bind("<<TreeviewSelect>>", show_details)
         controls = ttk.Frame(panel)
         controls.pack(fill="x")
-        summary = ttk.Label(panel)
-        summary.pack(anchor="w", pady=(6, 0))
+        selection_summary = ttk.Frame(panel)
+        selection_summary.pack(fill="x", pady=(6, 0))
+        summary = ttk.Label(selection_summary)
 
         def close_preview():
             if task_draft:
@@ -2707,6 +2713,15 @@ class Desktop:
                     new_images = min(new_images, limit)
                 totals.append(f"{lane.title()}  {len(chosen)} JSON / {sum(data['total'] for data in chosen)} images ({new_images} new)")
             summary.configure(text="  •  ".join(totals))
+
+        def select_ready():
+            for lane in lanes:
+                selected[lane] = ready[lane].copy()
+            update_selection()
+
+        ttk.Button(selection_summary, text="Select All Ready to Upload", command=select_ready,
+                   state="normal" if any(ready.values()) else "disabled").pack(side="right")
+        summary.pack(side="left")
 
         def select_lane(lane, all_files):
             selected[lane] = eligible[lane].copy() if all_files else set()

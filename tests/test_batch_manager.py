@@ -1356,6 +1356,59 @@ class ManagerTests(unittest.TestCase):
         run.assert_not_called()
         self.assertTrue(json.loads(output.call_args.args[0]).get("preview_closed"))
 
+    def test_queue_preview_selects_only_ready_jsons_for_each_route(self):
+        import tkinter as tk
+
+        from stock_pipeline.manager_lanes import local_sources, preview_for_platforms
+        from stock_pipeline.manager_queues import discover, runtime_queue
+
+        try:
+            window = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(f"No Tk display available: {exc}")
+        window.withdraw()
+        self.addCleanup(window.destroy)
+
+        self.write("cloud-ready.json", self.production("CloudReady"))
+        self.write("local-ready.json", self.production("LocalReady"))
+        self.write("not-started.json", self.production("NotStarted"))
+        self.write("uploaded.json", self.production("Uploaded"))
+        sources = {source.path.name: source for source in discover(self.root, TIME)}
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            for source, status in (
+                (sources["cloud-ready.json"], "READY_TO_UPLOAD"),
+                (local_sources([sources["local-ready.json"]])[0], "READY_TO_UPLOAD"),
+                (sources["uploaded.json"], "UPLOADED_DRAFT"),
+            ):
+                queue = runtime_queue(self.root, registry, source)
+                registry.set_status_for_test(queue["assets"][0]["asset_id"], status)
+        rows, _ = preview_for_platforms(self.root, TIME, {}, "both")
+
+        def buttons(widget):
+            for child in widget.winfo_children():
+                if child.winfo_class() == "TButton":
+                    yield child.cget("text"), child
+                yield from buttons(child)
+
+        desktop = stock_batch_manager.Desktop.__new__(stock_batch_manager.Desktop)
+        desktop.tk, desktop.window = tk, window
+        desktop.pending_preselect_queue = "queues/incoming/not-started.json"
+        desktop.send_worker_selection = Mock()
+        desktop.record_active_selection = Mock()
+        desktop.stage = tk.StringVar(master=window)
+        with patch.object(stock_batch_manager, "ROOT", self.root):
+            desktop.show_preview({"queues": rows, "lanes": ("cloud", "local"), "max_images": None})
+
+        controls = dict(buttons(desktop.preview_window))
+        self.assertIn("Select All Ready to Upload", controls)
+        controls["Select All Ready to Upload"].invoke()
+        desktop.send_worker_selection.assert_not_called()
+        controls["Start Selected"].invoke()
+        desktop.send_worker_selection.assert_called_once_with({
+            "cloud": ["queues/incoming/cloud-ready.json"],
+            "local": ["queues/incoming/local-ready.json"],
+        })
+
     def test_add_from_idle_preview_starts_first_task_after_worker_exits(self):
         import tkinter as tk
         from stock_pipeline.manager_lanes import preview_for_platforms
