@@ -1,0 +1,3590 @@
+{
+  "run_id": "TF_category_crawler_20261207_r045814",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-07T04:58:14+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+      "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+      "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+      "https://www.audubon.org/debs-park/explore",
+      "https://dem.ri.gov/events/come-birding-me-0",
+      "https://support.google.com/meet/answer/14754931?hl=en",
+      "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+      "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+      "https://www.npg.org.uk/visit/cloakroom.php",
+      "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+      "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": true,
+        "research_date": "2026-12-03"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-03"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Technology",
+        "cn": "技术",
+        "base": "家用电视遥控器与更换电池前开盖",
+        "rotation": "重访。上次研究线材收纳，本轮验证常见遥控器的打开步骤。",
+        "demand": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+        "sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "supply": "宽词显示 614，样本以正面遥控器及手控动作为主。换电池用途词无卡；更宽的电池补查显示 18，实看多为无人机、手机或汽车，背盖局部供给未知。"
+      },
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "公园观鸟活动、水边鸟类观察与报名版式",
+        "rotation": "重访。前次研究干草地路线分叉，这次研究公园活动报名与设置观察情境。",
+        "demand": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+        "sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "supply": "宽词显示 57，目标鸟类与场地插画并存。活动海报词显示 2，补查显示 8，偏向单鸟肖像；导览构图的细分供给未知。"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "cn": "人工智能",
+        "base": "AI 会后纪要与任务提取",
+        "rotation": "重访。上次研究 AI 改写结果与来源核验，本轮看不同工作的会后纪要向行动项转换。",
+        "demand": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+        "sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "supply": "宽词显示 16 并混排相关结果，样本见软件循环、工业流程。会后纪要用途词显示 1，标题为冷藏箱，摘要补查无卡；会后任务抽取的供给未知。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "博物馆衣帽寄存和接待柜台说明",
+        "rotation": "重访。上次是亲子设施口径及预览缺口，本轮比较存衣而非存包，适用于多语言信息。",
+        "demand": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+        "sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "supply": "宽词显示 6，实见衣架方框及误匹配格纹。用途词显示 1，同一个衣架方框重复出现。衣帽间补查显示 1，条目为衣架本体，带柜台的说明版式供给未知。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Technology",
+        "query": "remote control illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=remote+control+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:58:55+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 614,
+        "cards": [
+          {
+            "asset_id": "82943177",
+            "position": 1,
+            "title": "black TV remote control",
+            "detail_url": "https://stock.adobe.com/my/images/black-tv-remote-control/82943177",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/82/94/31/360_F_82943177_fVducacap8MV98Co3sCaPeRSVD6hhcHD.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "538782599",
+            "position": 2,
+            "title": "Flat Hand Isolated icons Flat Color illustration Png #68",
+            "detail_url": "https://stock.adobe.com/my/images/flat-hand-isolated-icons-flat-color-illustration-png-68/538782599",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/38/78/25/360_F_538782599_FuftVjL8qOueWH6WwwpZbmFo4wnDd5yU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "直接相关",
+            "visual_observation": "手拿黑色正面遥控器，按钮彩色层次和无线符号清楚；说明使用状态，未见背部。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "269131132",
+            "position": 3,
+            "title": "3d render of car key over white",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-of-car-key-over-white/269131132",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/69/13/11/360_F_269131132_WL8CtayIEBAJV8WHFHP4xLpIGrPRkiq6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "336026440",
+            "position": 4,
+            "title": "Home office. Workplace. Conceptual illustration shows a house room ready for telecommuting. Working from home concept. Colorful.",
+            "detail_url": "https://stock.adobe.com/my/images/home-office-workplace-conceptual-illustration-shows-a-house-room-ready-for-telecommuting-working-from-home-concept-colorful/336026440",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/36/02/64/360_F_336026440_Tozpy6oyWVxzl9aJnXF75VoZBQqSO86i.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "266912488",
+            "position": 5,
+            "title": "TV Remote control isolated on white background 3d render",
+            "detail_url": "https://stock.adobe.com/my/images/tv-remote-control-isolated-on-white-background-3d-render/266912488",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/66/91/24/360_F_266912488_7bVVjxSpliifHZDEZmwSSpTP4uJZgYue.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "直接相关",
+            "visual_observation": "一只黑遥控器斜向白底，按钮、顶边与薄设备身可辨；视角仍只显示正面商品。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "289191607",
+            "position": 6,
+            "title": "テレビのリモコンを操作する女性",
+            "detail_url": "https://stock.adobe.com/my/images/%E3%83%86%E3%83%AC%E3%83%93%E3%81%AE%E3%83%AA%E3%83%A2%E3%82%B3%E3%83%B3%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%99%E3%82%8B%E5%A5%B3%E6%80%A7/289191607",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/89/19/16/360_F_289191607_2LrHUnEaQJTf1dr07boE8I9ZZ77FC9T5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "127366779",
+            "position": 7,
+            "title": "Multimedia and TV box receiver and player with remote controller",
+            "detail_url": "https://stock.adobe.com/my/images/multimedia-and-tv-box-receiver-and-player-with-remote-controller/127366779",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/27/36/67/360_F_127366779_Th71miAbQr6A7S9BavC4S8CqC0znX7Mr.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "直接相关",
+            "visual_observation": "黑遥控器立在播放设备旁，前面按钮与产品倒影突出，缺滑盖和维护动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "563749119",
+            "position": 8,
+            "title": "Young man working from home office with laptop computer and pet cat at desk. Modern freelance worker or remote online business concept in trendy flat gradient cartoon style.",
+            "detail_url": "https://stock.adobe.com/my/images/young-man-working-from-home-office-with-laptop-computer-and-pet-cat-at-desk-modern-freelance-worker-or-remote-online-business-concept-in-trendy-flat-gradient-cartoon-style/563749119",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/63/74/91/360_F_563749119_Od3RNHntlQtUEGi73rgRyIEkGy664dZw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "565463306",
+            "position": 9,
+            "title": "Woman teacher on laptop lead online lesson",
+            "detail_url": "https://stock.adobe.com/my/images/woman-teacher-on-laptop-lead-online-lesson/565463306",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/65/46/33/360_F_565463306_FuZrgdPdqrdZ1l1kcx7WtFiwjcwJp7xE.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "590711725",
+            "position": 10,
+            "title": "flat vector People meeting working online with video conference connect concept and technology remote working from anywhere concept",
+            "detail_url": "https://stock.adobe.com/my/images/flat-vector-people-meeting-working-online-with-video-conference-connect-concept-and-technology-remote-working-from-anywhere-concept/590711725",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/90/71/17/360_F_590711725_ddlP8smIjsAQ1pln40fcqqvLBgoDFDcs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:58:55+08:00",
+            "displayed_results": 614,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "614 results for remote control illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Technology",
+        "query": "remote control battery replacement",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=remote+control+battery+replacement&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:00+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Nature",
+        "query": "birdwatching illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=birdwatching+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:10+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 57,
+        "cards": [
+          {
+            "asset_id": "90106284",
+            "position": 1,
+            "title": "naturalistic observatory",
+            "detail_url": "https://stock.adobe.com/my/images/naturalistic-observatory/90106284",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/90/10/62/360_F_90106284_2iMIQz4TYe1zVCCXxWub2U3zOVCeU1sN.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "581816056",
+            "position": 2,
+            "title": "Duck bird standing on the ground. Watercolor illustration. Hand drawn realistic waterfowl. Mallard duck wildlife avian on the pebble ground. Beautiful wild river, lake, pond animal.",
+            "detail_url": "https://stock.adobe.com/my/images/duck-bird-standing-on-the-ground-watercolor-illustration-hand-drawn-realistic-waterfowl-mallard-duck-wildlife-avian-on-the-pebble-ground-beautiful-wild-river-lake-pond-animal/581816056",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/81/81/60/360_F_581816056_8WRTEB1uVPDE6DJq5wLtaF8aLi4LZCMs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "部分相关",
+            "visual_observation": "白底单只站立的绿头鸭，侧身和羽色清楚，适合物种识别，无访客观察环境。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "141764880",
+            "position": 3,
+            "title": "Bird collection - Goldfinch (Carduelis elegans), European Robin (Erithacus rubecula), Red backed Shrike (Lanius collurio) / vintage illustration",
+            "detail_url": "https://stock.adobe.com/my/images/bird-collection-goldfinch-carduelis-elegans-european-robin-erithacus-rubecula-red-backed-shrike-lanius-collurio-vintage-illustration/141764880",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/41/76/48/360_F_141764880_gauV4gmcOyyKz5WCCRXLGnDWKqVhlRsH.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "部分相关",
+            "visual_observation": "三只枝上雀鸟分占画幅，各有完整姿态与羽色，像图鉴合集，缺景深、游客视线和活动字段。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "287245314",
+            "position": 4,
+            "title": "Two colored birds watching over their eggs in the nest, posing on a bended thin branch. Vintage illustration of Eurasian Bullfinch (Pyrrhula pyrrhula). By John Gould publ. In London 1862 - 1873",
+            "detail_url": "https://stock.adobe.com/my/images/two-colored-birds-watching-over-their-eggs-in-the-nest-posing-on-a-bended-thin-branch-vintage-illustration-of-eurasian-bullfinch-pyrrhula-pyrrhula-by-john-gould-publ-in-london-1862-1873/287245314",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/87/24/53/360_F_287245314_aCIe9tWm5JpwVknci9bdKUFH2nVWxTcN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "部分相关",
+            "visual_observation": "两只鸟围绕枝上鸟巢，中央细枝与巢细节丰富；重点为繁殖场景，缺活动文案区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "193559358",
+            "position": 5,
+            "title": "Male pheasant, digital watercolor.",
+            "detail_url": "https://stock.adobe.com/my/images/male-pheasant-digital-watercolor/193559358",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/93/55/93/360_F_193559358_Vj3m3Vv6hx9DIRxVhMgF7uSpNpoSYmEt.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "93423305",
+            "position": 6,
+            "title": "chicken",
+            "detail_url": "https://stock.adobe.com/my/images/chicken/93423305",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/93/42/33/360_F_93423305_LQWzWu3fTJm11T7jZhevbImB5xx1par1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "306923218",
+            "position": 7,
+            "title": "watercolor drawing of a bird - cuckoo on a branch",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-drawing-of-a-bird-cuckoo-on-a-branch/306923218",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/06/92/32/360_F_306923218_IU2pQxlx2MsR6sOO4FDGj5HWSUrOlNWt.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "368628309",
+            "position": 8,
+            "title": "Common crane (Grus grus) bird waterpaint",
+            "detail_url": "https://stock.adobe.com/my/images/common-crane-grus-grus-bird-waterpaint/368628309",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/68/62/83/360_F_368628309_RsH8mvJYtmzL7drwfScz5NKwO8WhIq3Z.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "477910971",
+            "position": 9,
+            "title": "Old library energy preload, complete scene for background. 3D rendering illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/old-library-energy-preload-complete-scene-for-background-3d-rendering-illustration/477910971",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/77/91/09/360_F_477910971_veP5rjDwQAE7UGuXlesvguPC8sl6flnm.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "418512838",
+            "position": 10,
+            "title": "Hand drawn watercolor illustration bird Goldcrest",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-bird-goldcrest/418512838",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/18/51/28/360_F_418512838_8ND3Jb96UGgsYhB7iJAZvB3UeWOJKcCI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:10+08:00",
+            "displayed_results": 57,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "57 results for birdwatching illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "birdwatching event poster",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=birdwatching+event+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:20+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2,
+        "cards": [
+          {
+            "asset_id": "190183883",
+            "position": 1,
+            "title": "painted flying bird of a raven on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/painted-flying-bird-of-a-raven-on-a-white-background/190183883",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/90/18/38/360_F_190183883_KNNgWkNjKQyE6uNEFmp2YduRPdgDMroX.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "birdwatching event poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:20+08:00",
+            "displayed_results": 2,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "418512838",
+            "position": 2,
+            "title": "Hand drawn watercolor illustration bird Goldcrest",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-bird-goldcrest/418512838",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/18/51/28/360_F_418512838_8ND3Jb96UGgsYhB7iJAZvB3UeWOJKcCI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "birdwatching event poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:20+08:00",
+            "displayed_results": 2,
+            "match_status": "部分相关",
+            "visual_observation": "绿黄色小鸟站在细枝，背景整洁并留很小余量；没有地点、活动版式或观察动作。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2 results for birdwatching event poster in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "ai workflow illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=ai+workflow+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:30+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 16,
+        "cards": [
+          {
+            "asset_id": "637718947",
+            "position": 1,
+            "title": "3D isometric Industry 4.0 concept with Internet of Things (IoT), Cloud computing, AI and machine learning, Edge computing, Cybersecurity and Digital twin.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-industry-4-0-concept-with-internet-of-things-iot-cloud-computing-ai-and-machine-learning-edge-computing-cybersecurity-and-digital-twin/637718947",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/37/71/89/360_F_637718947_xfjmh7bQabXdxrdI0bDagKmnFujgAycm.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "部分相关",
+            "visual_observation": "等距物流工厂将传送带、机械臂和车辆排成生产链，可读工作流；题材是仓配自动化，缺会议关系。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "633592903",
+            "position": 2,
+            "title": "DevSecOps software code development cycle, 3D illustration concept.",
+            "detail_url": "https://stock.adobe.com/my/images/devsecops-software-code-development-cycle-3d-illustration-concept/633592903",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/33/59/29/360_F_633592903_BkT6F8zBPcweWEHPodbSMTDu8RhkcDVK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "部分相关",
+            "visual_observation": "蓝色闭环和左右流程卡象征软件开发循环，图形层级清楚，无会后摘要或单项待办。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "592195582",
+            "position": 3,
+            "title": "RPA Robotic process automation innovation technology concept Artificial intelligence web layout Business industry, bot, algorithm, coding, analyze, automate, check Minimal 3D rendering illustration",
+            "detail_url": "https://stock.adobe.com/my/images/rpa-robotic-process-automation-innovation-technology-concept-artificial-intelligence-web-layout-business-industry-bot-algorithm-coding-analyze-automate-check-minimal-3d-rendering-illustration/592195582",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/92/19/55/360_F_592195582_qXVuOSaVpEXOXj1ANIysjarEvZGYFg7G.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "265089696",
+            "position": 4,
+            "title": "Businessman Robot Hands Gear Circuit Diagram",
+            "detail_url": "https://stock.adobe.com/my/images/businessman-robot-hands-gear-circuit-diagram/265089696",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/65/08/96/360_F_265089696_pMQufL3fkhP6UEyEahpUpQu3Tktv45uj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "363817593",
+            "position": 5,
+            "title": "CI/CD and Software development concept. Set of  icons and illustrations representing development process. Laptop and diagram.",
+            "detail_url": "https://stock.adobe.com/my/images/ci-cd-and-software-development-concept-set-of-icons-and-illustrations-representing-development-process-laptop-and-diagram/363817593",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/63/81/75/360_F_363817593_LTdXiExbxhSaZSikH0LwevTn0XTtGJAS.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "638674543",
+            "position": 6,
+            "title": "3D isometric Industry 4.0 concept with Internet of Things (IoT), Cloud computing, AI and machine learning, Edge computing, Cybersecurity and Digital twin.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-industry-4-0-concept-with-internet-of-things-iot-cloud-computing-ai-and-machine-learning-edge-computing-cybersecurity-and-digital-twin/638674543",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/38/67/45/360_F_638674543_wtbpPcYrg4xg5XPw9C8yaIqGyPDxAPgC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "658460342",
+            "position": 7,
+            "title": "Industry 4.0 concept with Internet of Things (IoT), Cloud computing, AI and machine learning, Edge computing, Cybersecurity and Digital twin.",
+            "detail_url": "https://stock.adobe.com/my/images/industry-4-0-concept-with-internet-of-things-iot-cloud-computing-ai-and-machine-learning-edge-computing-cybersecurity-and-digital-twin/658460342",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/58/46/03/360_F_658460342_n1ooCO7mxfzjFb3pMnROF9cwDZbCUK4M.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "638741533",
+            "position": 8,
+            "title": "Industry 4.0 concept with Automation, Connection, Cloud computing, Iot, Big Data, and System Integration.",
+            "detail_url": "https://stock.adobe.com/my/images/industry-4-0-concept-with-automation-connection-cloud-computing-iot-big-data-and-system-integration/638741533",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/38/74/15/360_F_638741533_opL67CkhubBNKaLmNzIxXqdEN2PwUSZF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "258299920",
+            "position": 9,
+            "title": "Humanoid Robot Gear Wheel Puzzle",
+            "detail_url": "https://stock.adobe.com/my/images/humanoid-robot-gear-wheel-puzzle/258299920",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/58/29/99/360_F_258299920_n7NhfKK9XZUABj54Ce0B6ArDKoLG50Ii.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "207377576",
+            "position": 10,
+            "title": "Weiße Roboterhand mit rotem Puzzlestück",
+            "detail_url": "https://stock.adobe.com/my/images/weisse-roboterhand-mit-rotem-puzzlestuck/207377576",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/07/37/75/360_F_207377576_HCIqonNV4mkepbG0ogc0Lz890siTMuIU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "ai workflow illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:30+08:00",
+            "displayed_results": 16,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "16 results for ai workflow illustration in images",
+          "We found few exact matches for ai workflow illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "ai meeting notes illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=ai+meeting+notes+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:40+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "601336064",
+            "position": 1,
+            "title": "cooler box or blue box gray lock and shoulder strap  or blue plastic box on tranparent background - 3d rendering 3d illustration and element  NO AI",
+            "detail_url": "https://stock.adobe.com/my/images/cooler-box-or-blue-box-gray-lock-and-shoulder-strap-or-blue-plastic-box-on-tranparent-background-3d-rendering-3d-illustration-and-element-no-ai/601336064",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/01/33/60/360_F_601336064_Ar6BwvJ22sybDwcr0Vk2U8jGYxnXQkIW.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "ai meeting notes illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:40+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for ai meeting notes illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "coat check icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=coat+check+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T04:59:50+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 6,
+        "cards": [
+          {
+            "asset_id": "46498335",
+            "position": 1,
+            "title": "Schild weiß - Garderobe",
+            "detail_url": "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/46/49/83/360_F_46498335_HJtIPwTZBU0rz82wZ9aNSYWQuAnyeMel.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "直接相关",
+            "visual_observation": "横肩黑衣架图形居于双线方框，轮廓在小尺寸可辨；没有长外套、服务台和上下文。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "233430495",
+            "position": 2,
+            "title": "Red checked watercolor pattern. Fabric background.",
+            "detail_url": "https://stock.adobe.com/my/images/red-checked-watercolor-pattern-fabric-background/233430495",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/33/43/04/360_F_233430495_aLzpQrJPEIYOG6FHFMAPwlJ9Pfl5c4G3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "误匹配",
+            "visual_observation": "红白方格水彩铺满，不是寄存导视。未验证无缝拼接。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "582516728",
+            "position": 3,
+            "title": "Concepto tienda de ropa. Silueta aislada de colgador con perchas de madera",
+            "detail_url": "https://stock.adobe.com/my/images/concepto-tienda-de-ropa-silueta-aislada-de-colgador-con-perchas-de-madera/582516728",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/82/51/67/360_F_582516728_zGZgAUiah3eSmdQJZ0Lfwqf3zaAEPxoX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "236614022",
+            "position": 4,
+            "title": "colored metal checkered plate, computer generated images",
+            "detail_url": "https://stock.adobe.com/my/images/colored-metal-checkered-plate-computer-generated-images/236614022",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/36/61/40/360_F_236614022_0fIjM4F29lBOzA9tE9LJ0CR32qn4shYj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "误匹配",
+            "visual_observation": "灰色防滑金属纹以斜凸点组成，材质填满画幅，缺任何设施线索。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "208633138",
+            "position": 5,
+            "title": "Tartan seamless pattern. Red and purple plaid. Tartan flannel background. Trendy tiles Illustration for wallpapers",
+            "detail_url": "https://stock.adobe.com/my/images/tartan-seamless-pattern-red-and-purple-plaid-tartan-flannel-background-trendy-tiles-illustration-for-wallpapers/208633138",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/08/63/31/360_F_208633138_DJPdkidwslysQVJwh3Y5yIda8WB0rXqu.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "233430539",
+            "position": 6,
+            "title": "Blue checked watercolor pattern. Fabric background.",
+            "detail_url": "https://stock.adobe.com/my/images/blue-checked-watercolor-pattern-fabric-background/233430539",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/33/43/05/360_F_233430539_NojiCHUjtLfNGymplExXGYkaOQMITJCg.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T04:59:50+08:00",
+            "displayed_results": 6,
+            "match_status": "误匹配",
+            "visual_observation": "蓝白方格水彩满幅，缺衣架或柜台。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "6 results for coat check icon in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "coat check signage",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=coat+check+signage&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T05:00:00+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "46498335",
+            "position": 1,
+            "title": "Schild weiß - Garderobe",
+            "detail_url": "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/46/49/83/360_F_46498335_HJtIPwTZBU0rz82wZ9aNSYWQuAnyeMel.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "coat check signage",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:00+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for coat check signage in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Technology",
+        "query": "remote control battery",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=remote+control+battery&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T05:00:11+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 18,
+        "cards": [
+          {
+            "asset_id": "259467731",
+            "position": 1,
+            "title": "Simple set drone with action camera for aerial photo and video illustration line icons. Contains such icons drone, flight, remote control, mobile app, takeoff, landing, propeller blades.",
+            "detail_url": "https://stock.adobe.com/my/images/simple-set-drone-with-action-camera-for-aerial-photo-and-video-illustration-line-icons-contains-such-icons-drone-flight-remote-control-mobile-app-takeoff-landing-propeller-blades/259467731",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/59/46/77/360_F_259467731_LDCX96thiajZG3YkUHlNZhRPEoScFtFR.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "误匹配",
+            "visual_observation": "三行黑线无人机附件图标，含遥控轮廓，但用途为航拍，不含换盖。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "378885958",
+            "position": 2,
+            "title": "Driverless, Self Driving, Autonomous, Vehicle, Artificial Intelligence with lidar technology",
+            "detail_url": "https://stock.adobe.com/my/images/driverless-self-driving-autonomous-vehicle-artificial-intelligence-with-lidar-technology/378885958",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/78/88/59/360_F_378885958_kq5o6t5pJyFKycKtBg9ldeorEBVYWD77.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "误匹配",
+            "visual_observation": "蓝色汽车放在深色电路面，表现自动驾驶，无手持遥控器。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "256308350",
+            "position": 3,
+            "title": "IOT Internet of things concept with devices symbols",
+            "detail_url": "https://stock.adobe.com/my/images/iot-internet-of-things-concept-with-devices-symbols/256308350",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/56/30/83/360_F_256308350_81mstZ3HfWh6vs1pgXS6bTo48CKvMCaK.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "366009967",
+            "position": 4,
+            "title": "Hands holding mobile cell phone with electricity energy usage smartphone monitoring app. Sustainable renewable power plant battery storage with solar panels, wind. Grain style vector illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/hands-holding-mobile-cell-phone-with-electricity-energy-usage-smartphone-monitoring-app-sustainable-renewable-power-plant-battery-storage-with-solar-panels-wind-grain-style-vector-illustration/366009967",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/66/00/99/360_F_366009967_SohWX2SL8YjWJ4PvEBH5b1Sw8VHAb1au.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "误匹配",
+            "visual_observation": "两只手操作手机，周边风机和太阳板，用于能源管理，没显示遥控器电池槽。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "293268136",
+            "position": 5,
+            "title": "Bluetooth anti-lost key finder device 3d illustrator for branding.",
+            "detail_url": "https://stock.adobe.com/my/images/bluetooth-anti-lost-key-finder-device-3d-illustrator-for-branding/293268136",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/93/26/81/360_F_293268136_TlzhEQApxRadlC3jlvGNA9F0pdbydEhx.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "206794539",
+            "position": 6,
+            "title": "Smart appliances on white background. Internet of Things and home automation concept. Consumer products. 3D rendering image.",
+            "detail_url": "https://stock.adobe.com/my/images/smart-appliances-on-white-background-internet-of-things-and-home-automation-concept-consumer-products-3d-rendering-image/206794539",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/06/79/45/360_F_206794539_9TAItvX9fDWm47F7Ko1M1K1GpOUgxElx.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "338349384",
+            "position": 7,
+            "title": "Tired Busy Exhausted Woman with Laptop.Overwhelmed Weary Workaholic Freelancer.No energy.Frustrated,Terrible Fatigue,Weakness.Working Online.Student,Telework.Internet,Computer.Flat Vector Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/tired-busy-exhausted-woman-with-laptop-overwhelmed-weary-workaholic-freelancer-no-energy-frustrated-terrible-fatigue-weakness-working-online-student-telework-internet-computer-flat-vector-illustration/338349384",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/38/34/93/360_F_338349384_6SrZLgvN8IEscm99VS3El3zMnNDz4Hp0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "379764806",
+            "position": 8,
+            "title": "Driverless, Self Driving, Autonomous, Vehicle, Artificial Intelligence with lidar technology",
+            "detail_url": "https://stock.adobe.com/my/images/driverless-self-driving-autonomous-vehicle-artificial-intelligence-with-lidar-technology/379764806",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/79/76/48/360_F_379764806_ciYCCzRYyMk6tzntqVJ3yGWjTC1jgJ89.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "379764796",
+            "position": 9,
+            "title": "Driverless, Self Driving, Autonomous, Vehicle, Artificial Intelligence with lidar technology",
+            "detail_url": "https://stock.adobe.com/my/images/driverless-self-driving-autonomous-vehicle-artificial-intelligence-with-lidar-technology/379764796",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/79/76/47/360_F_379764796_5dYkvCv8gy04pJ2ScxX3nppGSNc8SxiO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "271938795",
+            "position": 10,
+            "title": "CPU on board with iot symbols hologram",
+            "detail_url": "https://stock.adobe.com/my/images/cpu-on-board-with-iot-symbols-hologram/271938795",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/71/93/87/360_F_271938795_H1QqCJHkDiMhIsRNR2cFOlKjI7VlhTXp.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "remote control battery",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:11+08:00",
+            "displayed_results": 18,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "18 results for remote control battery in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "bird watching poster",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=bird+watching+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T05:00:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 8,
+        "cards": [
+          {
+            "asset_id": "157854266",
+            "position": 1,
+            "title": "isolated painted sitting bird raven",
+            "detail_url": "https://stock.adobe.com/my/images/isolated-painted-sitting-bird-raven/157854266",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/57/85/42/360_F_157854266_Epb1XS7qeC79wq9RL0b8gqrVwRhGIQJN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "部分相关",
+            "visual_observation": "单鸟乌鸦侧身居中略偏左，白底墨色层次明显，可认轮廓，未用于活动文案版式。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "418512838",
+            "position": 2,
+            "title": "Hand drawn watercolor illustration bird Goldcrest",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-bird-goldcrest/418512838",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/18/51/28/360_F_418512838_8ND3Jb96UGgsYhB7iJAZvB3UeWOJKcCI.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "265204335",
+            "position": 3,
+            "title": "Eagle flying over misty forest. Handdrawn watercolour graphic drawing on white, inspirational monochrome element for design, t-shirt print, label, badge, postcard, banner, home decor, wallpaper.",
+            "detail_url": "https://stock.adobe.com/my/images/eagle-flying-over-misty-forest-handdrawn-watercolour-graphic-drawing-on-white-inspirational-monochrome-element-for-design-t-shirt-print-label-badge-postcard-banner-home-decor-wallpaper/265204335",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/65/20/43/360_F_265204335_cRxtfeDVfSY5cFxjZw05xuJuVqWYlcAD.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "60261103",
+            "position": 4,
+            "title": "Bright green background with Arch, roses and flamingos",
+            "detail_url": "https://stock.adobe.com/my/images/bright-green-background-with-arch-roses-and-flamingos/60261103",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/60/26/11/360_F_60261103_ds5oX3GoUcclnMdFmxSyH6MPrJfy2b7W.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "337622464",
+            "position": 5,
+            "title": "spring from the window lookdown concept",
+            "detail_url": "https://stock.adobe.com/my/images/spring-from-the-window-lookdown-concept/337622464",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/37/62/24/360_F_337622464_mHmh9EUUWTfd3nGlgBEGccDLW9vx7Qhj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "206486214",
+            "position": 6,
+            "title": "painted color portrait of bird crow on white background on side",
+            "detail_url": "https://stock.adobe.com/my/images/painted-color-portrait-of-bird-crow-on-white-background-on-side/206486214",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/06/48/62/360_F_206486214_foepOPicpIhP7tD0PqiOxWlX8gciCYti.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "部分相关",
+            "visual_observation": "夸张乌鸦头部水彩羽纹占主体，近景报头可能可用，但无望远镜和活动层次。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "190183883",
+            "position": 7,
+            "title": "painted flying bird of a raven on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/painted-flying-bird-of-a-raven-on-a-white-background/190183883",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/90/18/38/360_F_190183883_KNNgWkNjKQyE6uNEFmp2YduRPdgDMroX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "128826168",
+            "position": 8,
+            "title": "isolated painted crows behind",
+            "detail_url": "https://stock.adobe.com/my/images/isolated-painted-crows-behind/128826168",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/28/82/61/360_F_128826168_UFYLxhkKqxgJA1FXSCE7RKzgWoN1WB1q.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "bird watching poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:21+08:00",
+            "displayed_results": 8,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "8 results for bird watching poster in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "ai meeting summary",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=ai+meeting+summary&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T05:00:27+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Icons",
+        "query": "cloakroom sign",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=cloakroom+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-07T05:00:32+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "650133414",
+            "position": 1,
+            "title": "Wooden coat hanger clothes hanger .Realistic clothes coat wooden hanger close isolated.",
+            "detail_url": "https://stock.adobe.com/my/images/wooden-coat-hanger-clothes-hanger-realistic-clothes-coat-wooden-hanger-close-isolated/650133414",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/50/13/34/360_F_650133414_8avlcIkXjDascBg3FG0nrGsItxC2dXER.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "cloakroom sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-07T05:00:32+08:00",
+            "displayed_results": 1,
+            "match_status": "部分相关",
+            "visual_observation": "一只浅木衣架在亮白底呈水平伸开，钩和双侧斜肩可辨；没有衣物、服务台或方向信息。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for cloakroom sign in images"
+        ],
+        "visible_supply_status": "可见样本"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "remote control illustration",
+          "asset_ids": [
+            "82943177",
+            "538782599",
+            "266912488",
+            "127366779"
+          ],
+          "positions": [
+            1,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "query": "remote control battery replacement",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "birdwatching illustration",
+          "asset_ids": [
+            "90106284",
+            "581816056",
+            "141764880",
+            "287245314"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "birdwatching event poster",
+          "asset_ids": [
+            "190183883",
+            "418512838"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "ai workflow illustration",
+          "asset_ids": [
+            "637718947",
+            "633592903",
+            "592195582"
+          ],
+          "positions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "query": "ai meeting notes illustration",
+          "asset_ids": [
+            "601336064"
+          ],
+          "positions": [
+            1
+          ]
+        },
+        {
+          "query": "coat check icon",
+          "asset_ids": [
+            "46498335",
+            "233430495",
+            "236614022",
+            "233430539",
+            "582516728"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            6,
+            3
+          ]
+        },
+        {
+          "query": "coat check signage",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "remote control battery",
+          "asset_ids": [
+            "259467731",
+            "378885958",
+            "366009967"
+          ],
+          "positions": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "query": "bird watching poster",
+          "asset_ids": [
+            "157854266",
+            "265204335",
+            "206486214"
+          ],
+          "positions": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "query": "ai meeting summary",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "cloakroom sign",
+          "asset_ids": [
+            "650133414"
+          ],
+          "positions": [
+            1
+          ]
+        }
+      ],
+      "specific_followup_rule": "宽词首轮后，为判断 AI 流程与衣帽寄存补看标为 RPA 以及带木衣架的两个近邻，每词最多加一项。",
+      "additional_sampling": [],
+      "previous_run_followup": {
+        "asset_id": "78857126",
+        "detail_url": "https://stock.adobe.com/my/images/wickelraum/78857126",
+        "result": "单独复查仍未取得预览",
+        "included_in_round_statistics": false
+      },
+      "preview_retry_rule": "预览无 HTTP 响应允许一次低频重试。验证、限流或封锁立即停止访问受阻来源。",
+      "external_scope": "外部实例每类核对一项，优先家电手册、活动册、会后培训页和衣帽寄存指南；与 Adobe 样本独立。"
+    },
+    "statistics": {
+      "raw_cards": 59,
+      "unique_assets": 55,
+      "preview_attempted": 26,
+      "preview_completed": 19,
+      "preview_failed_or_unclear": 7,
+      "preview_not_attempted": 29,
+      "visual_coverage_percent": 34.5,
+      "per_category": {
+        "Technology": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 7,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 1,
+          "not_attempted": 13,
+          "coverage_percent": 30.0
+        },
+        "Nature": {
+          "raw_cards": 20,
+          "unique_assets": 17,
+          "preview_attempted": 9,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 3,
+          "not_attempted": 8,
+          "coverage_percent": 35.3
+        },
+        "Artificial Intelligence": {
+          "raw_cards": 11,
+          "unique_assets": 11,
+          "preview_attempted": 4,
+          "preview_completed": 2,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 7,
+          "coverage_percent": 18.2
+        },
+        "Icons": {
+          "raw_cards": 8,
+          "unique_assets": 7,
+          "preview_attempted": 6,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 1,
+          "not_attempted": 1,
+          "coverage_percent": 71.4
+        }
+      },
+      "repeated_ids": {
+        "418512838": 3,
+        "190183883": 2,
+        "46498335": 2
+      }
+    },
+    "history": {
+      "verified_main": "144f28f86502e84e16760f0f7309c9514dfa7063",
+      "incoming_files": 45,
+      "incoming_assets": 397,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 116,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录，顺序采集。遥控器换电池、AI 会议摘要两条查询无可提取 Adobe 卡。精确数字和混排结果均保留，无法推断销量或下载。JPG 和已见样本只能评构图，未知透明、无缝接缝及原图品质。个别预览连接超时并进行一次低频复查。外部四项视觉另计，原 Sony 参考图未能直取，采用实际打开的 Philips 手册。上一轮婴儿换护 Adobe 78857126 单独复查仍未取得 JPG；保留该项观察，不计入本轮四类卡片。历史研究页、已知登记和可见队列已查，待同步稿及后台反馈无法核对。",
+    "external_visual_evidence": [
+      {
+        "reference_id": "T-EXT-01",
+        "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+        "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+      },
+      {
+        "reference_id": "N-EXT-01",
+        "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+        "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+      },
+      {
+        "reference_id": "A-EXT-01",
+        "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+        "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+      },
+      {
+        "reference_id": "I-EXT-01",
+        "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+        "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Thumb Sliding Open a Remote Control Battery Cover",
+        "target_buyer": "家电售后和消费电子内容团队",
+        "design_reuse_cases": [
+          "遥控器快速使用卡",
+          "电池换装 FAQ 横幅"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "从背面斜俯视，将未完全分离的滑盖和刚露出的电池槽沿长轴排列，手指作用点与剩余导轨同框",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 266912488 显示正面商品、T-EXT-01 为带步骤箭头的说明图，旧 Earbud Settling onto Two Charging Contacts 表现入盒充电，本案露出日用遥控器背部与滑盖行程",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "家电售后和消费电子内容团队可在遥控器快速使用卡、电池换装 FAQ 横幅使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "从背面斜俯视，将未完全分离的滑盖和刚露出的电池槽沿长轴排列，手指作用点与剩余导轨同框",
+          "decision": "Adobe 266912488 显示正面商品、T-EXT-01 为带步骤箭头的说明图，旧 Earbud Settling onto Two Charging Contacts 表现入盒充电，本案露出日用遥控器背部与滑盖行程"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/tv-remote-control-isolated-on-white-background-3d-render/266912488",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Battery End Held Beside a Remote Spring",
+        "target_buyer": "家电说明与客服媒介编辑",
+        "design_reuse_cases": [
+          "电池接触点讲解",
+          "遥控器维护更新"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "用单电池、触簧和手部让三者端点同轴",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "不同电池仓定向因机型而异，需先验证通用性的摆法，与 C01 同设备",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "家电说明与客服媒介编辑可在电池接触点讲解、遥控器维护更新使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "用单电池、触簧和手部让三者端点同轴",
+          "decision": "不同电池仓定向因机型而异，需先验证通用性的摆法，与 C01 同设备"
+        }
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Remote Battery Cover Returned Along Two Rails",
+        "target_buyer": "客服编辑和维修教程作家",
+        "design_reuse_cases": [
+          "换好电池后的快速说明",
+          "数字帮助中心引图"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "以薄盖即将卡回轨道的双侧间隙建立单步画面",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "和 C01 使用相同轮廓、开盖场景接近，尚无独立使用价值证据",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "客服编辑和维修教程作家可在换好电池后的快速说明、数字帮助中心引图使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "以薄盖即将卡回轨道的双侧间隙建立单步画面",
+          "decision": "和 C01 使用相同轮廓、开盖场景接近，尚无独立使用价值证据"
+        }
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Two Generic Remotes Placed in One Storage Caddy",
+        "target_buyer": "家居整理与家庭影院内容团队",
+        "design_reuse_cases": [
+          "客厅收纳推文",
+          "使用说明补充"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "上方整宽收纳口与两只不同设备保持相互独立",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "尚需真实买家版式，单纯收纳情境可能靠近充电盒",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "家居整理与家庭影院内容团队可在客厅收纳推文、使用说明补充使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "上方整宽收纳口与两只不同设备保持相互独立",
+          "decision": "尚需真实买家版式，单纯收纳情境可能靠近充电盒"
+        }
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Blank Remote Face with One Oversized Everyday Control",
+        "target_buyer": "家电培训和适老化编辑",
+        "design_reuse_cases": [
+          "按键辨识入口",
+          "新用户指南"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "把一枚按钮和一段留白靠同一视觉轴组织",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "有需要的按键布局因机型而异，须证明通用用途及原创边界",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "家电培训和适老化编辑可在按键辨识入口、新用户指南使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "把一枚按钮和一段留白靠同一视觉轴组织",
+          "decision": "有需要的按键布局因机型而异，须证明通用用途及原创边界"
+        }
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Black Remote with Centrally Arranged Buttons",
+        "target_buyer": "消费电子广告编辑与电商卖家",
+        "design_reuse_cases": [
+          "产品文案页",
+          "品类推广"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "改变现有设备深色和顶端圆角",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 266912488 实看为斜放的正面黑遥控器，Adobe 82943177 是仅标题同类近邻，微调轮廓和配色不足",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "消费电子广告编辑与电商卖家可在产品文案页、品类推广使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "改变现有设备深色和顶端圆角",
+          "decision": "Adobe 266912488 实看为斜放的正面黑遥控器，Adobe 82943177 是仅标题同类近邻，微调轮廓和配色不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/tv-remote-control-isolated-on-white-background-3d-render/266912488"
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Assorted Batteries on a Plain Repair Desktop",
+        "target_buyer": "售后与电商资料编辑",
+        "design_reuse_cases": [
+          "配件页",
+          "通用损耗件海报"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "替换器材数量和电池摆向",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "通用零件陈列与 SC-003 的器材台面布局相近，且没有独立换装任务",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "售后与电商资料编辑可在配件页、通用损耗件海报使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "替换器材数量和电池摆向",
+          "decision": "通用零件陈列与 SC-003 的器材台面布局相近，且没有独立换装任务"
+        }
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "theme": "Transparent Remote and Slide Cover Layer Pair",
+        "target_buyer": "说明书排版和产品培训人员",
+        "design_reuse_cases": [
+          "维修流程叠图",
+          "分层步骤说明"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "将盖体和遥控器分作可叠层形状",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖真透明与分层前提，当前队列交付不适配",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "说明书排版和产品培训人员可在维修流程叠图、分层步骤说明使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "将盖体和遥控器分作可叠层形状",
+          "decision": "依赖真透明与分层前提，当前队列交付不适配"
+        }
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Binoculars on a Rail Above a Quiet Birding Pond",
+        "target_buyer": "公园活动编辑和自然社团设计师",
+        "design_reuse_cases": [
+          "导览活动横幅",
+          "观鸟报名海报底图"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "用近处扶栏承托一副双筒望远镜，远处浅岸两只水鸟建立观测距离，上侧留活动字段",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 581816056 是白底单立鸭，Kirkland 是下右连续剪影，旧 Trail Marker Aligned With One Branch of a Meadow Fork 表达路线，SC-002 是海岸潮池；本案为浅水岸与观测工具的分层视线",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "公园活动编辑和自然社团设计师可在导览活动横幅、观鸟报名海报底图使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "用近处扶栏承托一副双筒望远镜，远处浅岸两只水鸟建立观测距离，上侧留活动字段",
+          "decision": "Adobe 581816056 是白底单立鸭，Kirkland 是下右连续剪影，旧 Trail Marker Aligned With One Branch of a Meadow Fork 表达路线，SC-002 是海岸潮池；本案为浅水岸与观测工具的分层视线"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/duck-bird-standing-on-the-ground-watercolor-illustration-hand-drawn-realistic-waterfowl-mallard-duck-wildlife-avian-on-the-pebble-ground-beautiful-wild-river-lake-pond-animal/581816056",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Binocular Strap Forming a Quiet Border for a Bird List",
+        "target_buyer": "观鸟活动和教材编辑",
+        "design_reuse_cases": [
+          "野外识别清单",
+          "工作坊招募图"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "让薄背带从底边进入，形成指向物种列表的线",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查印刷任务是否真的需留清单表格，作为器材静物与 C09 接近",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "观鸟活动和教材编辑可在野外识别清单、工作坊招募图使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "让薄背带从底边进入，形成指向物种列表的线",
+          "decision": "需查印刷任务是否真的需留清单表格，作为器材静物与 C09 接近"
+        }
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Two Waterbirds Shown at Different Observation Distances",
+        "target_buyer": "自然馆和公园教育团队",
+        "design_reuse_cases": [
+          "识别讲义",
+          "远近观察活动卡"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "用浅岸线与大小轮廓展示近远关系",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "远近可能被当大小物种差异，需更多场景证据",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "自然馆和公园教育团队可在识别讲义、远近观察活动卡使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "用浅岸线与大小轮廓展示近远关系",
+          "decision": "远近可能被当大小物种差异，需更多场景证据"
+        }
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Birding Checklist Beside an Unmarked Footbridge",
+        "target_buyer": "自然团体与亲子营编辑",
+        "design_reuse_cases": [
+          "公园活动导入",
+          "观察记录课"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "把图板角与桥的斜线错开留一侧正文",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "历史有步道与板桥，需进一步确认独立任务，避免地图版式重合",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "自然团体与亲子营编辑可在公园活动导入、观察记录课使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "把图板角与桥的斜线错开留一侧正文",
+          "decision": "历史有步道与板桥，需进一步确认独立任务，避免地图版式重合"
+        }
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Early Morning Silhouette of a Small Bird on One Reed",
+        "target_buyer": "园艺零售和自然营销",
+        "design_reuse_cases": [
+          "春季活动头图",
+          "生态课程插页"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "把鸟放进淡水与苇杆的错落倒影",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "真实信息不足时易成为常见单鸟栖枝，留待验证",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "园艺零售和自然营销可在春季活动头图、生态课程插页使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "把鸟放进淡水与苇杆的错落倒影",
+          "decision": "真实信息不足时易成为常见单鸟栖枝，留待验证"
+        }
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "A Painted Duck Standing Alone on White",
+        "target_buyer": "自然科普编辑与设计供应商",
+        "design_reuse_cases": [
+          "教案素材",
+          "生日装饰"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "将现有鸭羽颜色和配白调整",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 581816056 已为水彩立鸭白底，换羽色与动作幅度不足",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "自然科普编辑与设计供应商可在教案素材、生日装饰使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "将现有鸭羽颜色和配白调整",
+          "decision": "Adobe 581816056 已为水彩立鸭白底，换羽色与动作幅度不足"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/duck-bird-standing-on-the-ground-watercolor-illustration-hand-drawn-realistic-waterfowl-mallard-duck-wildlife-avian-on-the-pebble-ground-beautiful-wild-river-lake-pond-animal/581816056"
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Saltmarsh Bird Silhouettes Along the Whole Lower Edge",
+        "target_buyer": "公园宣传团队和环保社群",
+        "design_reuse_cases": [
+          "活动日期海报",
+          "公园周报"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "照常放剪影，换水色和草根颜色",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 17,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Kirkland 公园实例下右已有长脚鸟和苇草剪影，下沿同类黑剪影容易重合",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "公园宣传团队和环保社群可在活动日期海报、公园周报使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "照常放剪影，换水色和草根颜色",
+          "decision": "Kirkland 公园实例下右已有长脚鸟和苇草剪影，下沿同类黑剪影容易重合"
+        }
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "theme": "Transparent Floating Binocular and Bird Stickers",
+        "target_buyer": "户外品牌和视频运营",
+        "design_reuse_cases": [
+          "海报覆层",
+          "短视频贴纸"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "将工具与鸟拆为透明部件",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "跨色覆层需要独立透明组件",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "户外品牌和视频运营可在海报覆层、短视频贴纸使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "将工具与鸟拆为透明部件",
+          "decision": "跨色覆层需要独立透明组件"
+        }
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "One Action Card Lifted Out of an AI Meeting Recap",
+        "target_buyer": "团队协作软件内容和企业培训设计",
+        "design_reuse_cases": [
+          "会后行动说明卡",
+          "AI 工作指南章节图"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "把一组对话形状折叠到一张纪要卡，再让其中一行成为一张带空复选框的独立待办卡",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 633592903 是蓝色软件循环，A-EXT-01 是产品教学单页的三列会务，旧 Tracing an AI Answer Back to Its Source 是返回证据来源，本案由会议记录到行动卡，避免拟人机器人和界面复刻",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "团队协作软件内容和企业培训设计可在会后行动说明卡、AI 工作指南章节图使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "把一组对话形状折叠到一张纪要卡，再让其中一行成为一张带空复选框的独立待办卡",
+          "decision": "Adobe 633592903 是蓝色软件循环，A-EXT-01 是产品教学单页的三列会务，旧 Tracing an AI Answer Back to Its Source 是返回证据来源，本案由会议记录到行动卡，避免拟人机器人和界面复刻"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/devsecops-software-code-development-cycle-3d-illustration-concept/633592903",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Three Generic Notes Sorted Into a Recap Stack",
+        "target_buyer": "办公教练和教程编辑",
+        "design_reuse_cases": [
+          "纪要说明章节",
+          "会议培训视觉"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "用三组长短行分别归入一份层叠摘要",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "抽象出三块并不能区分手工摘录，和 C17 概念相近，需补复用证据",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "办公教练和教程编辑可在纪要说明章节、会议培训视觉使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "用三组长短行分别归入一份层叠摘要",
+          "decision": "抽象出三块并不能区分手工摘录，和 C17 概念相近，需补复用证据"
+        }
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Paused Transcript with a Distinct Manual Bookmark",
+        "target_buyer": "办公效率内容与远程会议教练",
+        "design_reuse_cases": [
+          "实时记笔记指南",
+          "会议主持清单"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "用停顿小缝和纸签标记开会当下的节奏",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要证实实际产品支持对应使用场景，且无字对暂停和收集的识别不清",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "办公效率内容与远程会议教练可在实时记笔记指南、会议主持清单使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "用停顿小缝和纸签标记开会当下的节奏",
+          "decision": "需要证实实际产品支持对应使用场景，且无字对暂停和收集的识别不清"
+        }
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "A Meeting Summary Passed to an Empty Review Slot",
+        "target_buyer": "主管培训与协作编辑",
+        "design_reuse_cases": [
+          "质量检查手册",
+          "异步回看说明"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "一张摘要卡跨过分隔线抵达空字段",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要和 C17 的行动抽取显著区分，避免读作文件挪动",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "主管培训与协作编辑可在质量检查手册、异步回看说明使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "一张摘要卡跨过分隔线抵达空字段",
+          "decision": "需要和 C17 的行动抽取显著区分，避免读作文件挪动"
+        }
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Meeting Participants Seeing One Shared Notes Sheet",
+        "target_buyer": "办公工具营销与培训方",
+        "design_reuse_cases": [
+          "新手教程",
+          "讨论引导页"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "将人物排半圆，把纸张居中保持屏幕安全区",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "泛会议画面无法说清笔记生成过程，须增具体使用证据",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "办公工具营销与培训方可在新手教程、讨论引导页使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "将人物排半圆，把纸张居中保持屏幕安全区",
+          "decision": "泛会议画面无法说清笔记生成过程，须增具体使用证据"
+        }
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Neon Robot Face Beside Speech Threads",
+        "target_buyer": "技术专栏设计与工具供应",
+        "design_reuse_cases": [
+          "AI 营销首图",
+          "文章封面"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "替换光效和机器颜色",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "无具体工作任务，普通机器人和气泡的组合缺原创结构",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "技术专栏设计与工具供应可在AI 营销首图、文章封面使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "替换光效和机器颜色",
+          "decision": "无具体工作任务，普通机器人和气泡的组合缺原创结构"
+        }
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Glass Cards Crossing Devices with Identical Content",
+        "target_buyer": "软件内容与培训编辑",
+        "design_reuse_cases": [
+          "自动同步首图",
+          "跨端手册"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "换玻璃色和页面厚度",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 One Document Ribbon Connecting Two Devices已有同类，同内容图层加移位无法独立满足新任务",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "软件内容与培训编辑可在自动同步首图、跨端手册使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "换玻璃色和页面厚度",
+          "decision": "旧 One Document Ribbon Connecting Two Devices已有同类，同内容图层加移位无法独立满足新任务"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "theme": "Transparent AI Speech Bubble Overlay Pack",
+        "target_buyer": "视频和演示团队",
+        "design_reuse_cases": [
+          "会议工具覆层",
+          "演示图组件"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "拆开气泡和芯片供独立叠加",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "买家需求依赖真透明组件",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "视频和演示团队可在会议工具覆层、演示图组件使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "拆开气泡和芯片供独立叠加",
+          "decision": "买家需求依赖真透明组件"
+        }
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "A Hanging Coat Behind a Low Cloakroom Counter",
+        "target_buyer": "博物馆访客体验与会场导视设计",
+        "design_reuse_cases": [
+          "访客服务地图配图",
+          "活动场馆设施说明牌"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "从开敞服务台一侧显示一件长外套的完整悬挂轮廓，用短台沿与挂杆高低差提示柜台寄存",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "Adobe 46498335 为方框衣架，650133414 为单独实物衣架，旧 Daypack Crossing an Open Locker Door 是自助柜门与背包，旧 Pickup Slip Meets the Matching Meal Bag at the Counter 用认领票，本案有敞开台沿和可见挂衣杆",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "博物馆访客体验与会场导视设计可在访客服务地图配图、活动场馆设施说明牌使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "从开敞服务台一侧显示一件长外套的完整悬挂轮廓，用短台沿与挂杆高低差提示柜台寄存",
+          "decision": "Adobe 46498335 为方框衣架，650133414 为单独实物衣架，旧 Daypack Crossing an Open Locker Door 是自助柜门与背包，旧 Pickup Slip Meets the Matching Meal Bag at the Counter 用认领票，本案有敞开台沿和可见挂衣杆"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Unclaimed Coat Tag Resting on a Hanger",
+        "target_buyer": "演出场馆运营与活动发票编辑",
+        "design_reuse_cases": [
+          "认领说明",
+          "失物招领配图"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "将吊牌放在挂衣杆最外一件旁，留后期编号位",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与旧领取收据版式相近，需确认范围内常见制度",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "演出场馆运营与活动发票编辑可在认领说明、失物招领配图使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "将吊牌放在挂衣杆最外一件旁，留后期编号位",
+          "decision": "与旧领取收据版式相近，需确认范围内常见制度"
+        }
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Coat Storage Rail Next to an Umbrella Stand",
+        "target_buyer": "展览服务与活动馆指南设计",
+        "design_reuse_cases": [
+          "衣物存放导览",
+          "雨天服务公告"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "用挂杆与短立桶构成两种收纳位置区分",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "博物馆有寄存实际任务，需再查伞与外套在同一视觉构图的必要性",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "展览服务与活动馆指南设计可在衣物存放导览、雨天服务公告使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "用挂杆与短立桶构成两种收纳位置区分",
+          "decision": "博物馆有寄存实际任务，需再查伞与外套在同一视觉构图的必要性"
+        }
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Arrow Beneath a Plain Hanger Outline",
+        "target_buyer": "商用导视承包方和场馆设计师",
+        "design_reuse_cases": [
+          "路线指引",
+          "地图图例"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "用一条开放间隙摆箭头与衣架",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "仅图标和箭头容易接近通用制式标识，需验证非正式的独立版式",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "商用导视承包方和场馆设计师可在路线指引、地图图例使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "用一条开放间隙摆箭头与衣架",
+          "decision": "仅图标和箭头容易接近通用制式标识，需验证非正式的独立版式"
+        }
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Wet Coat Hanging Away from a Public Walkway",
+        "target_buyer": "公共场馆与家居运营编辑",
+        "design_reuse_cases": [
+          "雨季接待提示",
+          "衣帽间提示卡"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "由边缘的低矮地垫连接挂件与通行区域",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与已有门口类排除关联，需要直接买家实例并明确路线信息",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "公共场馆与家居运营编辑可在雨季接待提示、衣帽间提示卡使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "由边缘的低矮地垫连接挂件与通行区域",
+          "decision": "与已有门口类排除关联，需要直接买家实例并明确路线信息"
+        }
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Generic Hanger Symbol Centered on a Circle",
+        "target_buyer": "平面设计和活动主办",
+        "design_reuse_cases": [
+          "图例",
+          "场馆海报"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "仅更改衣架颜色、角度和圆边",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 46498335 方框衣架主体和 Adobe 650133414 单独木衣架为近邻，变色不构成独立构图",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "平面设计和活动主办可在图例、场馆海报使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "仅更改衣架颜色、角度和圆边",
+          "decision": "Adobe 46498335 方框衣架主体和 Adobe 650133414 单独木衣架为近邻，变色不构成独立构图"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335"
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Daypack Being Put in a Closed-Front Storage Locker",
+        "target_buyer": "场馆导引与存包服务",
+        "design_reuse_cases": [
+          "入口说明",
+          "自助柜页面"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "用小幅变色复用背包靠柜门",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Daypack Crossing an Open Locker Door 已覆盖独立柜门和运动背包",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "场馆导引与存包服务可在入口说明、自助柜页面使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "用小幅变色复用背包靠柜门",
+          "decision": "旧 Daypack Crossing an Open Locker Door 已覆盖独立柜门和运动背包"
+        },
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "theme": "Transparent Coat Check Icon for Interactive Maps",
+        "target_buyer": "场馆地图制作与导航产品",
+        "design_reuse_cases": [
+          "可替换标注层",
+          "平面导引图例"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "拆出无背景衣架挂钩供任意底色使用",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "任务前提为可叠加透明组件，与当前栅格画幅不匹配",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "场馆地图制作与导航产品可在可替换标注层、平面导引图例使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "拆出无背景衣架挂钩供任意底色使用",
+          "decision": "任务前提为可叠加透明组件，与当前栅格画幅不匹配"
+        }
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 4,
+      "WATCHLIST": 16,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换食物、背景、幽默、圣诞插画。检验常见早餐餐牌、门店留白、家庭情境及能按年度复用的冬季物件。圣诞当年提前量较短，先核对已入队礼盒、枝饰和节庆边框，持续找适合下一季的通用版式。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Thumb Sliding Open a Remote Control Battery Cover",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "slate plastic, light honey, paper gray, muted teal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a remote control quick start insert and a home electronics help page. From a shallow overhead angle, show the rear of one anonymous household television remote resting face down on a pale desktop. In the left half, an adult thumb presses on the small matte battery cover and slides it toward the lower end along the long axis. Keep the cover partially engaged on two simple side rails. Reveal a short section of the recessed battery bay above the cover, including a hint of one recessed metal spring, without any loose batteries. Show the narrow seam and gentle overlap clearly enough to explain the sliding mechanism. Use subdued slate plastic, fine matte edge highlights, soft window light and restrained gouache shading. Leave the right two fifths quiet and blank for support copy. Deliver one 16:9 image without labels, brand marks, exact product styling or watermarks.",
+      "negative_prompt": "front view, remote buttons, recognizable device model, branded battery, battery polarity text, fully detached cover, hinged lid, disassembly tools, battery leakage, flying parts, tangled fingers, logos, writing, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Technology",
+        "base_topic": "家用电视遥控器与更换电池前开盖",
+        "target_buyer": "家电售后和消费电子内容团队",
+        "design_reuse_cases": [
+          "遥控器快速使用卡",
+          "电池换装 FAQ 横幅"
+        ],
+        "reference_asset_ids": [
+          "266912488",
+          "538782599",
+          "127366779",
+          "259467731"
+        ],
+        "observed_useful_features": "修长外观和手的相对比例能提示家用遥控场景；Philips 手册用窄缝及导轨呈现开盖方向。",
+        "observed_similarity_risk": "前面板按钮、信号弧和商品显示是常见布局；改配色或正面旋转不能示意背盖动作。",
+        "distinctiveness": "从背面斜俯视，将未完全分离的滑盖和刚露出的电池槽沿长轴排列，手指作用点与剩余导轨同框",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 266912488 显示正面商品、T-EXT-01 为带步骤箭头的说明图，旧 Earbud Settling onto Two Charging Contacts 表现入盒充电，本案露出日用遥控器背部与滑盖行程",
+        "demand_context_sources": [
+          "https://www.sony.com.my/electronics/support/televisions-projectors-lcd-tvs/kd-55x8500b/articles/00282309",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2",
+            "visual": "公开手册第2页用多个装换步骤及红色方向箭头，背壳开盖画出沿纵轴滑动。本案用手推进的瞬间与盖缝，避开全套图、红箭头和型号外轮廓。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只表现后盖沿长轴移动。C02 放电池、C03 合盖、C04 收纳及 C05 按钮暂不重复同一个遥控器。",
+        "score_reasoning": {
+          "task": "家电售后和消费电子内容团队可在遥控器快速使用卡、电池换装 FAQ 横幅使用。",
+          "evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+          "difference": "从背面斜俯视，将未完全分离的滑盖和刚露出的电池槽沿长轴排列，手指作用点与剩余导轨同框",
+          "decision": "Adobe 266912488 显示正面商品、T-EXT-01 为带步骤箭头的说明图，旧 Earbud Settling onto Two Charging Contacts 表现入盒充电，本案露出日用遥控器背部与滑盖行程"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/tv-remote-control-isolated-on-white-background-3d-render/266912488",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ],
+        "demand_evidence": "Sony 马来西亚售后把滑开背盖列为可更换电池遥控器的常见结构之一，Philips 的使用手册视觉展示开盖、换装、合盖三个步骤。本案供此类滑盖的售后图文和快速入门步骤卡使用，其他结构由各机型指南说明。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/tv-remote-control-isolated-on-white-background-3d-render/266912488",
+          "https://stock.adobe.com/my/images/flat-hand-isolated-icons-flat-color-illustration-png-68/538782599",
+          "https://stock.adobe.com/my/images/multimedia-and-tv-box-receiver-and-player-with-remote-controller/127366779",
+          "https://stock.adobe.com/my/images/simple-set-drone-with-action-camera-for-aerial-photo-and-video-illustration-line-icons-contains-such-icons-drone-flight-remote-control-mobile-app-takeoff-landing-propeller-blades/259467731",
+          "https://www.documents.philips.com/assets/20230823/8b23a92400be4534a8e0b06700fe0754.pdf#page=2"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 151,
+        "production_visual_checks_and_scoring": "能看出滑盖沿导轨向下移动，拇指放在盖身而非设备按钮；不添加具体型号、正负方向或适用所有遥控器的暗示。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-003 为摄影配件平铺。遥控器仅显示背面和一处机械开盖关系，无展示附件或已知器材品牌造型。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Binoculars on a Rail Above a Quiet Birding Pond",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cedar, slate green, mist blue, quiet ochre, pearl ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K nature illustration for a guided bird walk announcement and a park registration banner. Set one plain compact pair of binoculars on a broad cedar viewing rail in the lower left foreground. Keep their soft strap resting on the rail. Beyond them, place two small pond birds at the edge of still freshwater in the middle left, one swimming with a low wake and one standing near a few short reeds. Show clear distance through scale, open water and soft atmospheric separation. Concentrate cedar grain, a few ripples and small feather shapes in the left and bottom area. Use softly textured gouache in slate green and mist blue, gentle cloud light and a welcoming quiet mood. Leave the upper right two fifths pale and uninterrupted for the event name, location and time. Deliver one 16:9 raster illustration without visitors, place names, logos or typography.",
+      "negative_prompt": "coastal tidal pool, ocean waves, large heron silhouette, continuous reed frame, painted text, binocular vignette, identifiable gear brand, dramatic close bird portrait, reeds across copy, faked optics, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Nature",
+        "base_topic": "公园观鸟活动、水边鸟类观察与报名版式",
+        "target_buyer": "公园活动编辑和自然社团设计师",
+        "design_reuse_cases": [
+          "导览活动横幅",
+          "观鸟报名海报底图"
+        ],
+        "reference_asset_ids": [
+          "581816056",
+          "287245314",
+          "418512838",
+          "157854266"
+        ],
+        "observed_useful_features": "低密度水彩及明确鸟轮廓有辨识度；活动册实际示出时间地点可以独立排版。",
+        "observed_similarity_risk": "白底单鸟、巢或水边黑剪影已见，独立凸显观鸟时要用栏、工具和水鸟产生可读的景深。",
+        "distinctiveness": "用近处扶栏承托一副双筒望远镜，远处浅岸两只水鸟建立观测距离，上侧留活动字段",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 581816056 是白底单立鸭，Kirkland 是下右连续剪影，旧 Trail Marker Aligned With One Branch of a Meadow Fork 表达路线，SC-002 是海岸潮池；本案为浅水岸与观测工具的分层视线",
+        "demand_context_sources": [
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+          "https://www.audubon.org/debs-park/explore",
+          "https://dem.ri.gov/events/come-birding-me-0"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69",
+            "visual": "Kirkland 活动册 PDF 第69页上半配观鸟步行具体地点和时间，两栏右侧与下缘是黑色长脚鸟和草的剪影。本案用左前景望远镜与左中景低水鸟，不采用黑边框和复刻图文。"
+          }
+        ],
+        "same_round_similarity_check": "C09 同时托出近景望远镜、远景鸟和独立活动区。C10 围边、C11 远近教学、C12 步道及 C13 单鸟不共享方案。",
+        "score_reasoning": {
+          "task": "公园活动编辑和自然社团设计师可在导览活动横幅、观鸟报名海报底图使用。",
+          "evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+          "difference": "用近处扶栏承托一副双筒望远镜，远处浅岸两只水鸟建立观测距离，上侧留活动字段",
+          "decision": "Adobe 581816056 是白底单立鸭，Kirkland 是下右连续剪影，旧 Trail Marker Aligned With One Branch of a Meadow Fork 表达路线，SC-002 是海岸潮池；本案为浅水岸与观测工具的分层视线"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/duck-bird-standing-on-the-ground-watercolor-illustration-hand-drawn-realistic-waterfowl-mallard-duck-wildlife-avian-on-the-pebble-ground-beautiful-wild-river-lake-pond-animal/581816056",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ],
+        "demand_evidence": "Kirkland 公园活动页安排系列观鸟步行并列出地点、时间和望远镜提示；Audubon 中心展示面向家庭与学校的观鸟教育任务，Rhode Island 公共活动列出可借望远镜的活动场景。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/duck-bird-standing-on-the-ground-watercolor-illustration-hand-drawn-realistic-waterfowl-mallard-duck-wildlife-avian-on-the-pebble-ground-beautiful-wild-river-lake-pond-animal/581816056",
+          "https://stock.adobe.com/my/images/two-colored-birds-watching-over-their-eggs-in-the-nest-posing-on-a-bended-thin-branch-vintage-illustration-of-eurasian-bullfinch-pyrrhula-pyrrhula-by-john-gould-publ-in-london-1862-1873/287245314",
+          "https://stock.adobe.com/my/images/hand-drawn-watercolor-illustration-bird-goldcrest/418512838",
+          "https://stock.adobe.com/my/images/isolated-painted-sitting-bird-raven/157854266",
+          "https://www.kirklandwa.gov/files/sharedassets/public/v/1/city-council/agenda-documents/2019/march-5-2019/fullpacket_030519.pdf#page=69"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 146,
+        "production_visual_checks_and_scoring": "从双筒望远镜和浅岸自然连到水鸟，鸟形可辨但不占标题区。保留不同景深的三层并提供横幅或报名版面。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-002 为海岸线、潮池与野花广告；本案为淡水池、栏杆和一副双筒镜，景物比例也区别于 Kirkland 的草边黑鸟剪影。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "One Action Card Lifted Out of an AI Meeting Recap",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "ivory, deep ink, calm teal, muted amber, soft violet gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a training guide about AI meeting notes and a workplace follow up article. Across the left portion, show a few small speech shapes with abstract tone marks flowing into one matte ivory summary sheet. Use a short subtle teal connector and keep the speech group distinct from the sheet. Arrange three grey rows on the sheet with one teal row highlighted. Lift a single small task card from the plane next to the highlighted row, angled slightly forward with one empty square checkbox and one short abstract line. Use the same teal on the row and card edge to make their relationship readable. Use simple paper geometry, soft diffuse light and shallow shadows for a clear sequence. Reserve the right third as a clean ivory field for editorial copy. Deliver one 16:9 composition with no text, software chrome, branding or portraits.",
+      "negative_prompt": "interface screenshot, platform colors and logo, chatbot robot, neon circuitry, meeting video thumbnails, unreadable glyphs, multiple action cards, completed checkmark, real user names, brand marks, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Artificial Intelligence",
+        "base_topic": "AI 会后纪要与任务提取",
+        "target_buyer": "团队协作软件内容和企业培训设计",
+        "design_reuse_cases": [
+          "会后行动说明卡",
+          "AI 工作指南章节图"
+        ],
+        "reference_asset_ids": [
+          "633592903",
+          "637718947"
+        ],
+        "observed_useful_features": "用相近颜色和简化卡片层级可快速识别流程组。外部会后资料给出了单独的行动项工作。",
+        "observed_similarity_risk": "齿轮、循环链和舞台式机器人易读成通用自动化；无字时需用明确对话、摘要和待办层级。",
+        "distinctiveness": "把一组对话形状折叠到一张纪要卡，再让其中一行成为一张带空复选框的独立待办卡",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 633592903 是蓝色软件循环，A-EXT-01 是产品教学单页的三列会务，旧 Tracing an AI Answer Back to Its Source 是返回证据来源，本案由会议记录到行动卡，避免拟人机器人和界面复刻",
+        "demand_context_sources": [
+          "https://support.google.com/meet/answer/14754931?hl=en",
+          "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary/",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2",
+            "visual": "公开培训单页第2页含照片和三列会前、会中、会后工作表。会后栏明确行动项的用途；本案只画一份纪要提取一项待办，省去工具界面。"
+          }
+        ],
+        "same_round_similarity_check": "C17 只把纪要一行衍生成待办卡。C18 摘要汇总、C19 标记、C20 复核、C21 共享尚未在同轮入队。",
+        "score_reasoning": {
+          "task": "团队协作软件内容和企业培训设计可在会后行动说明卡、AI 工作指南章节图使用。",
+          "evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+          "difference": "把一组对话形状折叠到一张纪要卡，再让其中一行成为一张带空复选框的独立待办卡",
+          "decision": "Adobe 633592903 是蓝色软件循环，A-EXT-01 是产品教学单页的三列会务，旧 Tracing an AI Answer Back to Its Source 是返回证据来源，本案由会议记录到行动卡，避免拟人机器人和界面复刻"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/devsecops-software-code-development-cycle-3d-illustration-concept/633592903",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ],
+        "demand_evidence": "Google Meet 帮助给出生成 AI 记录及会后摘要用途；Zoom 明确将会后重点、决策以及行动项作为独立内容，也有示范会后如何阅读纪要的培训说明。企业协作手册和产品上手指南可共用内容。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/devsecops-software-code-development-cycle-3d-illustration-concept/633592903",
+          "https://stock.adobe.com/my/images/3d-isometric-industry-4-0-concept-with-internet-of-things-iot-cloud-computing-ai-and-machine-learning-edge-computing-cybersecurity-and-digital-twin/637718947",
+          "https://media.zoom.com/download/assets/Unlock%2BAI%2BCompanion%27s%2BPotential/732c559290c911ef999ea686e1d9339f#page=2"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 147,
+        "production_visual_checks_and_scoring": "保证对话、纪要、待办层级顺序。一张待办对应被强调的一行。依赖图外文案注明 AI，不伪造产品界面，也不暗示所有会议自动准确分派。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "11 项登记中无会议纪要转任务题。避开旧文件同步、AI 回溯和任何具体软件界面，突出待办的空框及与唯一纪要行的关系。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "A Hanging Coat Behind a Low Cloakroom Counter",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm white, ink navy, muted clay, pale oak, soft teal gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create an opaque vertical 4K editorial wayfinding illustration for a museum cloakroom guide and an event venue amenities poster. In the lower half, build a small anonymous service counter in a slight side perspective with a pale oak top and a clean low front panel. Behind it, place one plain coat already hanging on one visible rail. Show the hanger hook, distinct sleeves and curved lower hem, with a quiet open gap between the coat and counter top. Let the rail end before the right side margin and avoid suggesting a wardrobe or a shop floor. Use simple soft edged gouache shapes, ink navy cloth, muted clay details and neutral diffuse lobby light. Keep the upper two fifths warm white and empty for a venue name or multilingual service note. Deliver one 9:16 raster illustration with no people, claim stub, established pictogram, brand marks or text.",
+      "negative_prompt": "unattended luggage locker, closed wardrobe doors, tiled fitting room, retail clothing rack, many hangers, counter handoff, person, price tag, arrows, standardized icon, trademark, letters, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Icons",
+        "base_topic": "博物馆衣帽寄存和接待柜台说明",
+        "target_buyer": "博物馆访客体验与会场导视设计",
+        "design_reuse_cases": [
+          "访客服务地图配图",
+          "活动场馆设施说明牌"
+        ],
+        "reference_asset_ids": [
+          "46498335",
+          "650133414"
+        ],
+        "observed_useful_features": "衣架钩和外套剪影有较快辨识；柜台实例说明服务台和寄存对象的空间关系。",
+        "observed_similarity_risk": "直接复用边框式图标及标准挂钩关系有重叠；格纹、衣柜和零售衣架误匹配也较多。",
+        "distinctiveness": "从开敞服务台一侧显示一件长外套的完整悬挂轮廓，用短台沿与挂杆高低差提示柜台寄存",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "Adobe 46498335 为方框衣架，650133414 为单独实物衣架，旧 Daypack Crossing an Open Locker Door 是自助柜门与背包，旧 Pickup Slip Meets the Matching Meal Bag at the Counter 用认领票，本案有敞开台沿和可见挂衣杆",
+        "demand_context_sources": [
+          "https://www.npg.org.uk/visit/cloakroom.php",
+          "https://www.shanghaimuseum.cn/mu/frontend/pg/en/service/visit-east",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6",
+            "visual": "家庭访客指南的衣帽窗口照片由台沿分隔访客和工作人员，衣物交接是中心。原创方案换为已挂好的一件外套与短台的位置关系，取消人物、袋子及实景色块。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只画已挂好的长外套及敞开服务台。C26 收据、C27 伞桶、C28 图标、C29 雨天通道暂不挤入同一任务。",
+        "score_reasoning": {
+          "task": "博物馆访客体验与会场导视设计可在访客服务地图配图、活动场馆设施说明牌使用。",
+          "evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+          "difference": "从开敞服务台一侧显示一件长外套的完整悬挂轮廓，用短台沿与挂杆高低差提示柜台寄存",
+          "decision": "Adobe 46498335 为方框衣架，650133414 为单独实物衣架，旧 Daypack Crossing an Open Locker Door 是自助柜门与背包，旧 Pickup Slip Meets the Matching Meal Bag at the Counter 用认领票，本案有敞开台沿和可见挂衣杆"
+        },
+        "closest_public_comparison": "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335",
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "demand_evidence": "英国国家肖像馆及上海博物馆访客页面说明外套等可在衣帽间存放。实际访客指南画出柜台窗口服务，可服务地图旁配图和设施说明位；仍需搭配场馆自身导向方案。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/schild-weiss-garderobe/46498335",
+          "https://stock.adobe.com/my/images/wooden-coat-hanger-clothes-hanger-realistic-clothes-coat-wooden-hanger-close-isolated/650133414",
+          "https://d2rqvd0kuag1qx.cloudfront.net/Social-Guide-Family-Visit.pdf#page=6"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261130_r050001.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "柜台前沿为低矮水平线，衣架、外套两袖和短挂杆具有剪影区分。不要呈现制式标识，也不暗示所有场馆服务规定。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-007 为开放房门及地产玄关；本案用低台加长外套和可见挂杆，无门框或封闭柜。"
+      }
+    }
+  ]
+}
