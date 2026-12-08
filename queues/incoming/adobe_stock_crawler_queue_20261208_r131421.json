@@ -1,0 +1,1843 @@
+{
+  "run_id": "TF_category_crawler_20261208_r131421",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-08T13:14:21+08:00",
+  "research": {
+    "research_date": "2026-12-08",
+    "strategy": "第 9 轮「36 条大批量 0 命中高溢价商业赛道集中扩容 + 上轮 10 项观察转正 + 2027 春季全球文化节点抢跑」专场：拉取最新 origin/main 同步至 52 份历史队列（438 条资产，含 12/7 r105313 与 12/8 r050132），全仓深度主题+提示词级查重主动拦截 4 处碰撞（旧 W16 康乃馨+香豌豆、泳池水波焦散、靛蓝蜡染、锦鲤水波），最终严选 9 大商业品类 × 4 条 = 36 条 100% 0 命中高变现背景（24 项 16:9 + 12 项 9:16 竖版占 33.3%），同步覆盖 2027-03-20 春分、2027-03-22 洒红节、2027-05-05 五月五日节与 2027-05-09 母亲节提前窗口。",
+    "prior_watchlist_outcomes": {
+      "promoted_to_approved": [
+        "W53",
+        "W60",
+        "W61",
+        "W62",
+        "W63",
+        "W64",
+        "W65",
+        "W66",
+        "W67",
+        "W68"
+      ],
+      "retained_in_watchlist": [
+        "W22"
+      ],
+      "moved_to_excluded": [
+        "W16"
+      ]
+    },
+    "approved_count": 36,
+    "watchlist_count": 12,
+    "excluded_count": 12,
+    "priority_test_recommendations": [
+      "Minimalist Japanese Kintsugi Matte Ivory Porcelain with Fine Gold-Lacquer Seam Luxury Background (88分 · 16:9)",
+      "Prussian Blue Botanical Cyanotype Sun-Print Fern and Wildflower Vertical Editorial Background (88分 · 9:16)"
+    ],
+    "crawl_and_visual_audit_stats": {
+      "adobe_stock_native": {
+        "probe_status": "HTTP/2 403 (x-datadome: protected) on https://stock.adobe.com/my/illustrations (2026-12-08 13:14:21 +08:00); stopped immediately per compliance policy.",
+        "queries_executed": 0,
+        "raw_cards": 0,
+        "distinct_cards": 0,
+        "previews_attempted": 0,
+        "previews_verified": 0,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 0,
+        "visual_audit_coverage": "不可计算（Adobe Stock 原生抓取去重数为 0，站内供给记为未知）"
+      },
+      "supplementary_public_stock": {
+        "queries_executed": 51,
+        "queries_with_results": 51,
+        "raw_cards": 224,
+        "distinct_cards": 176,
+        "distinct_cards_with_preview_url": 118,
+        "previews_attempted": 36,
+        "previews_verified": 36,
+        "previews_failed_or_illegible": 0,
+        "previews_unattempted": 140,
+        "visual_audit_coverage": "20.45% (36/176)",
+        "unattempted_reason": "按 9 大品类每类 4 张（对应 36 条选题每条 1 张核心对标样张）完成 36 张实看目视核对（9 份 2x2 拼图接触表全量检视），其余 140 条标为「仅标题或元数据」。"
+      }
+    },
+    "history_check": {
+      "github_main_queues_checked": 52,
+      "incoming_files": 48,
+      "production_files": 4,
+      "total_historical_assets_checked": 438,
+      "newly_synced_since_last_run": [
+        "queues/incoming/adobe_stock_crawler_queue_20261207_r105313.json (13 assets)",
+        "queues/incoming/adobe_stock_crawler_queue_20261208_r050132.json (4 assets)"
+      ],
+      "research_page_status": "无法直读直写（https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3 需登录鉴权，已生成完整补录文档）。"
+    },
+    "scoring_note": "严格遵循任务所列 7 项细分满分（25+20+10+15+10+10+5=95），topic_score 为 7 项真实之和；因 Adobe Stock 原生页面受 DataDome 阻断，需求证据分保守封顶于 18/20。",
+    "source_urls": [
+      "https://www.vecteezy.com/photo/73527197-intense-close-up-of-rough-verdigris-copper-patina-texture-with-a-deep-rusty-crack",
+      "https://www.dreamstime.com/weathered-copper-verdigris-patina-texture-background-detailed-shows-old-surface-covered-textured-green-dark-corrosion-image468357061",
+      "https://www.dreamstime.com/illustration/texture-malachite.html",
+      "https://www.vecteezy.com/free-photos/malachite-green-wave",
+      "https://www.dreamstime.com/photos-images/raw-concrete-background.html",
+      "https://www.dreamstime.com/photos-images/detailed-seamless-gray-concrete-wall-background-photo-texture.html",
+      "https://www.dreamstime.com/photos-images/glossy-black-marble-white-veins-elegant-natural-stone-texture.html",
+      "https://www.vecteezy.com/free-photos/black-and-white-marble-texture?page=2",
+      "https://www.dreamstime.com/brown-suede-back-side-leather-texture-background-top-view-brown-suede-back-side-leather-texture-background-image171185888",
+      "https://www.dreamstime.com/brown-suede-back-side-leather-texture-background-top-view-brown-suede-back-side-leather-texture-background-image171185922",
+      "https://www.dreamstime.com/photos-images/pebbled-leather.html",
+      "https://www.vecteezy.com/free-photos/leather-seamless",
+      "https://www.vecteezy.com/free-photos/herringbone-parquet-floor",
+      "https://www.dreamstime.com/illustration/oak-herringbone-parquet-texture.html",
+      "https://www.dreamstime.com/shou-sugi-ban-wood-burning-technique-creating-unique-texture-burnt-plank-showing-beautiful-created-japanese-preserving-image362161270",
+      "https://www.dreamstime.com/photos-images/shou-sugi-ban-wood-burning-technique-creating-rustic-background-texture.html",
+      "https://www.dreamstime.com/photos-images/blue-seersucker-fabric.html",
+      "https://www.dreamstime.com/royalty-free-stock-photos-blue-seersucker-fabric-image11119808",
+      "https://www.dreamstime.com/photos-images/seamless-tatami-texture.html",
+      "https://www.dreamstime.com/photos-images/japanese-tatami-mat-texture.html",
+      "https://www.dreamstime.com/photos-images/rug-kilim.html",
+      "https://www.vecteezy.com/free-vector/kilim-pattern?page=2",
+      "https://www.dreamstime.com/close-up-macrame-rope-knots-texture-close-up-macrame-knots-made-natural-cotton-rope-detailed-texture-craft-diy-image389689961",
+      "https://www.dreamstime.com/photos-images/close-up-handmade-macrame-texture-pattern.html",
+      "https://www.vecteezy.com/free-photos/stained-glass-window-pattern",
+      "https://www.vecteezy.com/free-photos/stained-glass-background-decoration",
+      "https://www.dreamstime.com/illustration/japanese-kintsugi-art-golden-repair.html",
+      "https://www.dreamstime.com/kintsugi-traditional-art-japan-pottery-background-pottery-restoration-aid-golden-cracks-close-up-kintsugi-traditional-art-image324562015",
+      "https://www.vecteezy.com/free-photos/cyanotype",
+      "https://www.dreamstime.com/detailed-cyanotype-print-multiple-fern-species-wildflowers-featuring-silhouettes-diverse-fronds-background-deep-image427940538",
+      "https://www.dreamstime.com/celestial-chart-featuring-glowing-stars-navy-gold-style-navigation-lines-color-scheme-cream-realistic-raw-image357129731",
+      "https://www.vecteezy.com/free-vector/constellation-pattern-wallpaper",
+      "https://www.dreamstime.com/illustration/glassmorphism-background.html",
+      "https://www.vecteezy.com/free-vector/frosted-glass-element",
+      "https://www.vecteezy.com/free-vector/blueprint-grid",
+      "https://www.vecteezy.com/free-vector/blueprint-background",
+      "https://www.dreamstime.com/photos-images/shadow-venetian-blind.html",
+      "https://www.vecteezy.com/free-photos/venetian-blinds",
+      "https://www.dreamstime.com/photos-images/blue-velvet-drapes.html",
+      "https://www.vecteezy.com/free-photos/blue-velvet-curtain",
+      "https://www.vecteezy.com/free-vector/holi-powder?page=4",
+      "https://www.vecteezy.com/vector-art/190643-colourful-holi-background-with-watercolour-texture",
+      "https://www.dreamstime.com/illustration/spring-pussy-willow.html",
+      "https://www.dreamstime.com/photos-images/pussy-willow-watercolor.html",
+      "https://www.vecteezy.com/free-photos/lily-of-the-valley-watercolor",
+      "https://www.vecteezy.com/free-vector/lily-of-the-valley-flower",
+      "https://www.dreamstime.com/illustration/mexican-talavera-tile-border.html",
+      "https://www.vecteezy.com/free-vector/mexican-talavera",
+      "https://www.dreamstime.com/photos-images/watercolor-aperol.html",
+      "https://www.dreamstime.com/illustration/watercolor-aperol-spritz.html",
+      "https://www.dreamstime.com/illustration/watercolor-oyster-lemon-isolated-white-background.html",
+      "https://www.dreamstime.com/illustration/lemon-oyster.html",
+      "https://www.dreamstime.com/illustration/watercolor-nigiri.html",
+      "https://www.vecteezy.com/png/75517994-a-watercolor-illustration-of-a-vertical-stack-of-four-delicious-nigiri-sushi-pieces-including-salmon-tuna-and-avocado-on-a-transparent-background",
+      "https://www.dreamstime.com/stock-illustration-vector-illustration-neapolitan-pizza-hand-lettering-isolated-white-background-template-restaurants-menu-pizzeria-image79727496",
+      "https://www.vecteezy.com/free-vector/neapolitan-pizza?page=2",
+      "https://www.vecteezy.com/vector-art/237795-brioche-bakery-food-vector-pattern",
+      "https://www.dreamstime.com/illustration/baked-brioche.html",
+      "https://www.dreamstime.com/photos-images/bubble-tea-illustration.html",
+      "https://www.vecteezy.com/free-vector/boba-tea",
+      "https://www.dreamstime.com/watercolor-mexican-food-menu-template-tacos-nachos-chili-peppers-sombrero-illustration-vibrant-cuisine-ideal-image350410399",
+      "https://www.dreamstime.com/illustration/tacos-watercolor.html",
+      "https://www.dreamstime.com/vibrant-watercolor-painting-depicts-delicious-mezze-platter-perfect-sharing-platter-includes-creamy-hummus-warm-image372351023",
+      "https://www.dreamstime.com/vibrant-watercolor-painting-showcases-delectable-mediterranean-mezze-platter-featuring-creamy-hummus-warm-pita-bread-juicy-image372352669",
+      "https://www.dreamstime.com/illustration/protea-wedding-invitation.html",
+      "https://www.dreamstime.com/illustration/invitation-protea.html",
+      "https://www.dreamstime.com/illustration/white-orchid-background.html",
+      "https://www.dreamstime.com/photos-images/spa-white-orchids.html",
+      "https://www.vecteezy.com/free-vector/watercolor-seashell",
+      "https://www.vecteezy.com/free-vector/nautilus-shell",
+      "https://www.dreamstime.com/pink-dahlia-watercolor-style-flower-illustration-background-invitation-card-birthday-image189959546",
+      "https://www.dreamstime.com/photos-images/dahlia-painting.html"
+    ],
+    "limitations": "1) stock.adobe.com 仍受 DataDome HTTP 403 阻断，单次探测即止，本轮未采得 Adobe Stock 原生素材卡，站内供给记为未知；2) 研究页 chatgpt.com/space 需登录无法直读直写，已生成完整补录文档；3) 补充公开商用图库 36 张实看样本仅反映已检视画面中的嵌字、低质感失真与同质化特征，不能代表全部未检视结果，且无法仅凭缩略图确认原图四边精确无缝或真实透明通道；4) 本轮全仓提示词级查重主动拦截旧观察项 W16（康乃馨+香豌豆撞车历史队列）、泳池水波焦散（撞车 Shallow Pool Caustic Light）、靛蓝蜡染（撞车 Wax Resist Indigo Silk）及锦鲤水波（邻近 Auspicious Carp Relief），均已替换为 100% 0 命中高变现主题。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Oxidized Verdigris Patina Aged Copper Architectural Surface Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "soft weathered verdigris sage, pale seafoam patina, muted oxidized bronze-copper, subtle mineral slate-teal undertone",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 refined architectural metal surface background crafted for museum exhibition identities, luxury botanical packaging, heritage hospitality websites, and editorial title slides. Fill the entire frame edge-to-edge with an authentic aged architectural copper roof sheet developed into a smooth, powdery verdigris mineral patina in harmonious tones of soft sage-turquoise, pale seafoam carbonate, and gentle warm bronze undertones peeking subtly near the lower edges. Keep the patina gradation velvety, fine-grained, and restrained rather than crusty, heavily corroded, or split by harsh rusty cracks, ensuring broad, calm mid-tone continuity across the upper and central field so crisp ivory or deep charcoal typography remains effortlessly legible. Illuminate with even, diffused gallery skylight that reveals micro-scale mineral bloom and brushed metal depth without hot glare, vignetting, or digital grunge overlays. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, rivets, or border frames.",
+      "negative_prompt": "text, logos, watermarks, deep rusty cracks, heavy flaking rust crust, holes, peeling paint chips, neon cyan oversaturation, industrial rivets, bolts, brick wall, harsh spotlight glare, dark vignette corners, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 1 · 建筑奢石、氧化金属与清水墙面 (Textures / Architecture / Luxury)",
+        "base_topic": "柔和矿粉质感氧化铜绿（Verdigris Patina）建筑铜板横版背景（旧 W60 升格，全仓 0 命中）",
+        "buyer_persona": "博物馆与艺术展览视觉团队、轻奢香氛与茶叶包装设计师、建筑与精品酒店品牌设计公司",
+        "design_reuse_cases": [
+          "艺术展、建筑双年展与精品酒店官网 Hero 高质感铜绿底图",
+          "轻奢茶叶、精油及手工香氛礼盒烫金印刷衬底材质",
+          "建筑可视化 3D 立面贴图及高端企业演示文稿章节页"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 verdigris 命中为 0；氧化铜绿是建筑美学与复古奢品包装全年长青的标志性高级材质。",
+        "supply_status": "Adobe Stock 原生页受 DataDome 403 阻断即停（站内供给未知）；补充公开图库实看样本（Vecteezy:73527197）存在严重粗裂暗铁锈沟与结痂发脏块面，难以直接叠字商用。",
+        "distinctiveness": "剥离粗糙锈蚀裂纹与刺眼荧光蓝绿，还原欧洲历史建筑铜瓦温和细腻的矿粉氧化渐层，中上部保持柔和平稳的鼠尾草青灰留白，直接叠放浅金或深炭灰标题极佳。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 verdigris 命中为 0），与第 8 轮拉丝香槟黄铜在色相、工艺与时代质感上完全区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:73527197",
+          "Dreamstime:468357061"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/photo/73527197-intense-close-up-of-rough-verdigris-copper-patina-texture-with-a-deep-rusty-crack",
+          "https://www.dreamstime.com/weathered-copper-verdigris-patina-texture-background-detailed-shows-old-surface-covered-textured-green-dark-corrosion-image468357061"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Rich Banded Emerald Malachite Natural Mineral Stone Surface Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "deep forest emerald malachite, velvety pine green, soft mint-jade mineral bands, dark obsidian-green shadow arcs",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 macro natural gemstone slab surface background crafted for fine jewelry campaigns, prestige fragrance boxes, luxury hotel editorial banners, and high-end interior design moodboards. Fill the entire canvas seamlessly with a polished cross-section of authentic natural emerald malachite mineral stone displaying organic, sweeping banded rhythms of deep forest green, velvety viridian, rich jade, and delicate pale celadon mineral striations—strictly free of artificial gold glitter veins, resin pour swirls, or neon turquoise dye. Compose the mineral bands in graceful, broad horizontal waves with a calmer, deeper velvety emerald field sweeping across the upper-left and center so refined champagne-gold or crisp white serif headlines remain effortlessly readable. Light with broad museum-grade diffused studio softboxes to capture genuine satin-polished stone density and subtle crystalline depth without harsh reflections or seams. Deliver one opaque edge-to-edge raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, fake gold glitter veins, liquid epoxy resin art, neon cyan paint swirls, cartoon waves, plastic glossy reflection, tiled grid seams, jewelry objects, ring box mockup, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 1 · 建筑奢石、氧化金属与清水墙面 (Textures / Luxury / Jewelry)",
+        "base_topic": "天然深翠绿条带孔雀石（Malachite）抛光原石奢华商业横版背景（旧 W61 升格，全仓 0 命中）",
+        "buyer_persona": "高级珠宝与腕表品牌视觉团队、奢华香水礼盒包装设计师、精品室内设计与软装机构",
+        "design_reuse_cases": [
+          "高级珠宝、腕表及节庆高定香氛礼盒视觉主 KV 背景",
+          "五星级酒店官网、高端私享邀请函及深色系轻奢 PPT 封面",
+          "室内软装壁纸与 3D 家具台面天然孔雀石贴图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 malachite 命中为 0；天然孔雀石是珠宝、高定包装与酒店软装最具辨识度的常青奢石赛道。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:199134538）实为廉价电子金闪粉树脂仿石画，刺眼失真且为方图，缺真正无金粉的天然 16:9 丝绒孔雀石原矿切面。",
+        "distinctiveness": "彻底剔除俗艳金闪粉与塑料树脂波浪，忠实呈现真实孔雀石由深墨绿至柔翡翠绿的丝绒矿带，并在左上方延展沉稳深绿区专为烫金或纯白衬线字留白。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 malachite 命中为 0），与第 8 轮暖蜜透光缟玛瑙（浅暖黄白）冷暖明暗完美互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:199134538",
+          "Vecteezy:75531514"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/texture-malachite.html",
+          "https://www.vecteezy.com/free-photos/malachite-green-wave"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Architectural Smooth Poured Raw Concrete Minimalist Gallery Wall Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm architectural dove grey, pale mineral concrete ash, soft limestone-grey cast shadow, muted graphite tie-rod dots",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 contemporary museum-grade architectural wall background crafted for architecture studios, minimalist technology presentations, Scandinavian interior portfolios, and luxury product hero banners. Fill the entire frame flat and squarely with an authentic smooth board-formed poured raw concrete gallery wall finished in balanced warm dove-grey mineral tones. Feature ultra-subtle, crisp recessed formwork seam lines forming calm wide architectural panels along with faint, evenly spaced circular tie-rod dimples and natural micro-scale air-bubble pinholes that prove real cast concrete authenticity without messy stains, cracks, graffiti, or heavy grunge blotches. Cast gentle, broad diagonal afternoon daylight softly from the upper left to create refined tonal depth across the matte mineral surface while keeping the entire central plane serene and uncluttered for bold dark or clean white typography. Deliver one opaque full-bleed raster background strictly free of text, logos, watermarks, furniture, or frames.",
+      "negative_prompt": "text, logos, watermarks, heavy cracks, crumbling masonry, dirty water stains, moss, graffiti, clothing rack mockup, shadows of people, furniture, harsh dark vignette, blurry grey plaster fog, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 1 · 建筑奢石、氧化金属与清水墙面 (Architecture / Business / Minimalist)",
+        "base_topic": "安藤风平滑浇筑清水混凝土（Raw Concrete）极简美术馆墙面横版背景（旧 W65 升格，全仓 0 命中）",
+        "buyer_persona": "建筑与室内设计事务所、极简科技与硬件品牌视觉团队、高端商业空间及企业战略汇报设计师",
+        "design_reuse_cases": [
+          "建筑设计事务所作品集封面、设计提案 Keynote 与企业年报极简底图",
+          "极简科技硬件、香氛与男装品牌官网 Hero 无干扰背景墙",
+          "画廊海报展示底板与现代商业空间 3D 清水混凝土材质参考"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 concrete 命中为 0；清水混凝土是商业演示、建筑品牌与极简电商需求量最稳定的基础高级背景之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:96001511）仅为模糊腻子灰泥墙，缺失清水混凝土特有的精致模板分缝、对拉螺栓孔与柔和建筑采光层次。",
+        "distinctiveness": "以博物馆级暖鸽灰平滑浇筑清水混凝土还原克制的模板分缝与微气孔肌理，搭配左上角柔光过渡，既具强烈建筑设计感又保证全屏高可读性排版空间。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 concrete 命中为 0），与历史温润石灰泥墙（Lime-Plaster）在工业现代感与分缝秩序上完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:96001511",
+          "Dreamstime:207070247"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/raw-concrete-background.html",
+          "https://www.dreamstime.com/photos-images/detailed-seamless-gray-concrete-wall-background-photo-texture.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Honed Nero Marquina Black Marble with Fine White Calcite Veins Luxury Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep honed obsidian-charcoal marble, soft matte graphite shadow, crisp whisper-fine pure white calcite veins, subtle silver-grey mineral ghosting",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 luxury architectural natural stone surface crafted for prestige watch campaigns, dark-mode executive presentations, fine dining branding, and high-fashion web headers. Fill the entire frame edge-to-edge with a single slab of authentic honed Nero Marquina Spanish black marble featuring a deep, velvety matte charcoal-black mineral body traversed by sparse, poetic diagonal veins of crisp pure white calcite and whisper-thin silver mineral wisps—strictly excluding flashy orange-gold veins, chaotic shattered webs, or glossy mirror glare. Keep the central and upper-left expanse calm, quiet, and predominantly deep obsidian-black with only restrained white veining drifting gracefully toward the lower right so luminous white or champagne-gold typography pops with effortless high-contrast sophistication. Illuminate with broad, low-glare museum softboxes to preserve authentic honed stone grain and velvety depth across the full canvas. Deliver one flat opaque edge-to-edge raster image strictly free of text, logos, watermarks, props, or frames.",
+      "negative_prompt": "text, logos, watermarks, garish orange gold veins, yellow lightning cracks, cluttered shattered marble web, high-gloss mirror reflection, slate board props, flowers, stairs perspective, tiled grout lines, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 1 · 建筑奢石、氧化金属与清水墙面 (Luxury / Business / Textures)",
+        "base_topic": "西班牙马奎纳哑光黑大理石（Nero Marquina）极细纯净白脉深色轻奢底图（新 0 命中）",
+        "buyer_persona": "高端腕表与男装品牌、黑金/深色系高端餐厅与私行演示设计师、室内建筑石材视觉团队",
+        "design_reuse_cases": [
+          "深色模式企业高管 Keynote 封面、奢侈品新品发布主 KV 底图",
+          "高级牛排馆/威士忌酒吧官网 Hero 及 VIP 黑卡礼盒包装肌理",
+          "精品腕表、耳机及高端厨电电商详情页暗调奢石衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 black marble / nero marquina 命中均为 0（全仓无纯正大理石整板背景），深色高端石材是商业设计高频刚需。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:473697824）布满刺眼橘黄金色与碎裂白纹且反光杂乱，缺乏留白克制的纯黑白哑光 Nero Marquina 奢石整板。",
+        "distinctiveness": "坚持西班牙马奎纳黑大理石经典的纯黑底配克制极细白脉，采用哑光柔抛（Honed）工艺消除刺眼镜面反光，并在左中部留出大片沉静墨黑区域，白色大字排版高级利落。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 black marble 命中为 0），与本轮翡翠绿孔雀石及第 8 轮暖蜜缟玛瑙形成“黑/绿/暖白”高端奢石三驾马车，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:473697824",
+          "Vecteezy:73868679"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/glossy-black-marble-white-veins-elegant-natural-stone-texture.html",
+          "https://www.vecteezy.com/free-photos/black-and-white-marble-texture?page=2"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Warm Brushed Tan Suede Leather Soft Tactile Luxury Packaging Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm brushed tan suede, soft camel-sand velour nap, muted biscuit-taupe midtone, gentle cocoa-amber directional shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 top-down macro luxury textile surface designed for heritage fashion lookbooks, prestige fragrance packaging, boutique jewelry box linings, and refined editorial websites. Fill the entire frame edge-to-edge with authentic supple Italian calfskin suede leather in a luminous warm camel-tan tone, revealing ultra-fine, velvety brushed microfiber nap with subtle, natural tonal clouding where gentle hand-brushing shifts the soft fibers across the surface. Keep the color refined, light-to-medium warm biscuit camel rather than heavy muddy maroon or harsh dark brown, maintaining calm, smooth tonal continuity across the entire canvas so dark espresso serif titles or crisp ivory wordmarks sit cleanly anywhere in the composition. Illuminate with broad, low-angle diffused studio daylight that caresses the velvety suede fibers evenly without glare, creases, stitching lines, or dark corner vignettes. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, seams, or frames.",
+      "negative_prompt": "text, logos, watermarks, dark muddy reddish-brown leather, coarse rough hide, shiny plastic sheen, stitching seams, metal rivets, folded creases, leather boots or handbag objects, dark vignette border, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 2 · 高定皮革、精品木作与烧杉工艺 (Fashion / Packaging / Textures)",
+        "base_topic": "意大利暖驼卡其丝绒拉毛麂皮（Tan Suede）奢品包装与时尚画册底图（旧 W66 升格，全仓 0 命中）",
+        "buyer_persona": "奢侈品皮具与鞋履品牌、高端香水及珠宝盒包装设计师、老钱风/静奢风时尚电商视觉团队",
+        "design_reuse_cases": [
+          "静奢风时尚品牌 Lookbook 扉页、官网横幅与新品发布会背景",
+          "高定香氛、珠宝盒内衬与礼品纸袋柔雾触感材质底图",
+          "3D 软装与箱包渲染 PBR 丝绒麂皮材质参考图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 suede 命中为 0；暖驼麂皮是秋冬及静奢时尚、精品包装最高频的触感材质之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:171185888）呈发暗红褐粗糙翻毛皮，颗粒沉闷，缺少高级明快暖驼意大利细绒麂皮的柔和微绒光晕。",
+        "distinctiveness": "将色相精准控制在高端轻奢暖驼卡其区间，呈现真实细腻的麂皮纤维轻抚微色差与柔和侧光绒感，整幅平整无折痕无缝线，叠放深咖或象牙白标题极为出片。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 suede 命中为 0），与历史带钉鞍革边条（Riveted Saddle Leather Side Rail）在材质触感与满幅底图用途上截然不同，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:171185888",
+          "Dreamstime:171185922"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/brown-suede-back-side-leather-texture-background-top-view-brown-suede-back-side-leather-texture-background-image171185888",
+          "https://www.dreamstime.com/brown-suede-back-side-leather-texture-background-top-view-brown-suede-back-side-leather-texture-background-image171185922"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Fine Pebbled Cognac Full-Grain Calfskin Leather Luxury Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "rich warm cognac tan, saddle caramel highlight, subtle chestnut pebble valleys, soft satin-waxed leather luster",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro luxury leather texture crafted for heritage leather-goods branding, bespoke stationery covers, automotive interior visualization, and premium packaging backgrounds. Fill the entire canvas uniformly edge-to-edge with authentic French fine-pebbled full-grain calfskin leather dyed in a timeless, luminous warm cognac saddle tone. Capture crisp, naturally irregular micro-pebble leather grain with subtle semi-matte wax luster along the raised pebble crowns and gentle warm chestnut shading in the fine valleys—avoiding cold washed-out grey tones, overexposed glare patches, synthetic plastic vinyl shine, or tufted buttons. Illuminate evenly with calibrated overhead diffused studio softboxes so brightness and color saturation remain impeccably consistent from corner to corner for seamless tileable repeat and effortless text overlay across any quadrant. Deliver one flat opaque edge-to-edge raster texture strictly free of text, logos, watermarks, stitching, or frames.",
+      "negative_prompt": "text, logos, watermarks, cold grey leather, uneven side lighting, overexposed white glare, gold buttons, diamond quilting, handbag objects, shiny synthetic PVC vinyl, deep wrinkles, stitching seams, dark corner vignette, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 2 · 高定皮革、精品木作与烧杉工艺 (Textures / Luxury / Packaging)",
+        "base_topic": "法式细粒面干邑棕（Cognac）全粒面小牛皮高定无缝材质（新 0 命中）",
+        "buyer_persona": "高端箱包与配饰品牌、豪华汽车内饰与 3D 材质设计师、精品笔记本与奢品酒盒包装团队",
+        "design_reuse_cases": [
+          "高端箱包、皮带及腕表品牌官网质感底图与包装盒覆面纹样",
+          "豪车内饰、家具与工业产品 3D 渲染无缝粒面小牛皮贴图",
+          "男士高定护肤、烈酒礼盒及商务笔记本封面复古轻奢衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 pebbled leather / calfskin 命中均为 0；干邑色粒面小牛皮是欧洲经典奢品皮具最具代表性的常青商业纹理。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:180984512）为冷灰紫发白荔枝纹且左右受光极不均，其他样本混杂金扣绗缝或手提包静物，缺均匀平光干邑棕细粒面无缝整皮。",
+        "distinctiveness": "精确还原顶级法式细荔枝纹小牛皮的半哑光微蜡光泽与温润干邑色泽，四角光照严苛均匀、直接支持大面积无缝平铺或作为品牌主视觉底图。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 pebbled leather / calfskin 命中均为 0），与本轮 C05 哑光雾绒麂皮在表面光学与工艺类型上形成鲜明互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:180984512",
+          "Vecteezy:71246082"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/pebbled-leather.html",
+          "https://www.vecteezy.com/free-photos/leather-seamless"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Warm Honey Oak Herringbone Parquet Architectural Wood Flooring Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "natural pale honey European oak, soft golden-wheat wood grain, understated biscuit-beige plank variation, hairline matte timber seams",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down architectural surface texture tailored for interior design visualization, real-estate marketing websites, home-decor catalogs, and warm editorial backgrounds. Fill the entire frame strictly perpendicular and edge-to-edge with freshly matte-oiled European honey oak wood planks precision-laid in a classic 90-degree herringbone parquet pattern. Keep plank tones harmoniously balanced across pale golden wheat, soft natural honey oak, and understated warm sand-beige with delicate organic wood-grain fibers and crisp hairline joinery—strictly avoiding harsh alternating black-and-orange striped contrast, dramatic center spotlight glare, or blackened vignette corners. Illuminate evenly across the whole surface with neutral, shadow-free architectural daylight so the repeating geometric herringbone rhythm tiles cleanly and supports high-legibility dark typography or product overlays without visual hotspots. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, furniture, or perspective tilt.",
+      "negative_prompt": "text, logos, watermarks, dramatic central spotlight glare, black dark vignette corners, high-contrast alternating black and bright orange planks, glossy wet varnish reflection, angled room perspective, furniture, baseboards, rugs, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 2 · 高定皮革、精品木作与烧杉工艺 (Architecture / Home Decor / 3D PBR)",
+        "base_topic": "欧式暖蜂蜜哑光橡木人字拼（Herringbone Parquet）无缝建筑木地板贴图与家居底图（新 0 命中）",
+        "buyer_persona": "室内设计与建筑 3D 渲染工作室、高端地产与家居电商品牌、软装画册及生活方式海报设计师",
+        "design_reuse_cases": [
+          "室内建筑 3D 渲染（Blender/V-Ray/Unreal）无缝法式人字拼橡木地板 PBR 贴图",
+          "高端房产、地板卫浴及北欧/法式家居品牌官网横幅与详情页背景",
+          "居家生活方式、咖啡器皿与宠物家居电商俯拍平铺展示底板"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 parquet / herringbone parquet 命中均为 0；浅暖橡木人字拼是全球建筑室内可视化与家居营销常青大类。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:72325374）存在刺眼中央白光爆点、四周漆黑暗角以及生硬黑橙拼色条纹，完全不可无缝平铺或叠字。",
+        "distinctiveness": "坚持欧洲天然哑光油饰浅蜂蜜橡木的和谐微色差与严谨 90 度几何正射俯拍，彻底消除射灯热点与暗角，同时满足 3D 建筑无缝贴图与干净商业排版双场景。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 parquet 命中为 0），区别于历史单一榫卯局部研究（Oak Dovetail Joint），通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:72325374",
+          "Dreamstime:484316716"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/herringbone-parquet-floor",
+          "https://www.dreamstime.com/illustration/oak-herringbone-parquet-texture.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Japanese Shou Sugi Ban Charred Cedar Architectural Wood Grain Surface Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "deep velvety matte charcoal-black, carbonized graphite ash ridges, subtle silver-char sheen, understated smoky slate grain",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 luxury dark architectural wood background crafted for modern Japanese restaurants, bespoke spirits packaging, architectural portfolios, and dramatic dark-mode keynote presentations. Fill the entire frame flat and edge-to-edge with authentic vertically brushed Japanese Shou Sugi Ban (Yakisugi) charred cedar timber planks exhibiting a rich, unified velvety matte charcoal-black finish with refined fine alligator-char micro-fissures and linear raised carbonized wood grain—strictly avoiding bright orange blowtorch scorch patches, glossy amber knots, or raw brown streaks. Keep the dark graphite-charcoal tonality deeply consistent, calm, and museum-refined across the full horizontal expanse while gentle low-angle grazing gallery light traces delicate silver-ash highlights along the vertical wood grain so crisp ivory, warm gold, or vermilion editorial headlines read with commanding clarity. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, nails, or frames.",
+      "negative_prompt": "text, logos, watermarks, bright orange flame marks, yellow pine knots, glossy lacquer finish, raw light brown wood streaks, rusty nails, rock stone wall, firewood pile, harsh spotlight hotspot, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 2 · 高定皮革、精品木作与烧杉工艺 (Architecture / Luxury / Japanese Aesthetics)",
+        "base_topic": "日式烧杉板（Shou Sugi Ban / Yakisugi）哑光炭黑雪松建筑木纹高端深色背景（新 0 命中）",
+        "buyer_persona": "现代建筑与东方美学空间设计师、精品威士忌/清酒/日料品牌设计、高端暗调产品官网视觉团队",
+        "design_reuse_cases": [
+          "高端日料、清酒、威士忌与精品咖啡豆包装及官网暗调主视觉",
+          "现代极简建筑与木构空间提案 PPT 深色高级封面",
+          "3D 建筑立面与室内炭化木墙面无缝质感材质库"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 shou sugi ban 命中为 0；日式炭化烧杉板是国际建筑界与东方轻奢商业视觉近年来热度极高的高溢价深色材质。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:362161270）呈喷枪烧焦的亮橘黄油光大木节，严重偏离高端建筑界纯粹沉静的哑光深炭黑烧杉美学。",
+        "distinctiveness": "忠实还原日式传统烧杉拉丝工艺的丝绒哑光炭黑与细腻碳化银灰木纹脊线，零橘黄油腻杂色，微侧光勾勒出克制高级的深色纵深，叠放象牙白或烫金标题极具张力。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 shou sugi ban 命中为 0），与本轮 C07 浅暖蜂蜜橡木地板形成“浅暖欧式木 vs 深炭日式木”绝佳组合，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 10,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:362161270",
+          "Dreamstime:246785190"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/shou-sugi-ban-wood-burning-technique-creating-unique-texture-burnt-plank-showing-beautiful-created-japanese-preserving-image362161270",
+          "https://www.dreamstime.com/photos-images/shou-sugi-ban-wood-burning-technique-creating-rustic-background-texture.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Classic Pale Sky-Blue and Ivory Cotton Seersucker Puckered Stripe Fabric Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp pale sky-blue yarn, fresh warm ivory cotton, soft powdery denim-blue stripe shadow, airy sunlit textile white",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro textile surface crafted for summer resortwear branding, coastal wedding stationery, boutique children's and bedding packaging, and clean lifestyle web banners. Fill the entire canvas straight and edge-to-edge with crisp woven 100-percent organic cotton seersucker fabric alternating classic narrow vertical stripes of fresh pale sky-blue and clean warm ivory. Showcase authentic slack-tension woven seersucker puckering—delicate, rhythmic rippled crinkles running gently along the blue stripes beside smooth flat ivory cotton weave—keeping every stripe straight, aligned, and spotless rather than crooked, wrinkled, yellowed, or dingy green-grey. Illuminate evenly with bright, soft overhead daylight so micro-scale cotton threads and subtle tactile puckers read crisply across the full frame with zero glare or dark edge falloff, ensuring effortless seamless tiling and calm readability for navy serif headlines. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, hems, or frames.",
+      "negative_prompt": "text, logos, watermarks, crooked bent stripes, dingy greenish grey fabric, dirty aged stains, neon orange stripes, folded cloth creases, garment buttons, shirt collar, plastic smooth vector lines, dark corner vignette, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 3 · 世界传统纺织与天然手工编织无缝纹 (Textiles / Fashion / Summer Lifestyle)",
+        "base_topic": "经典淡天蓝与象牙白纯棉泡泡纱（Seersucker）竖条纹无缝清爽织物材质（新 0 命中）",
+        "buyer_persona": "欧美春夏度假服饰与童装品牌、滨海婚礼与派对请柬设计师、精品床品及香皂包装团队",
+        "design_reuse_cases": [
+          "春夏度假服饰电商、滨海酒店与母婴棉品官网清爽条纹底图",
+          "欧美夏日花园婚礼请柬、伴手礼盒及烘焙野餐包装纸无缝花纹",
+          "服饰/家居 3D 渲染无缝纯棉泡泡纱真实织物贴图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 seersucker 命中为 0；天蓝白泡泡纱是欧美春夏季（3–8 月提前窗）最具辨识度的经典预科生与海岸度假纺织符号。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:11119663）呈陈旧发灰偏绿竖条布片且布面斜歪边缘截断，缺乏清新平正的高分辨率 16:9 无缝泡泡纱。",
+        "distinctiveness": "精确刻画纯棉泡泡纱标志性的“平织白条+起皱蓝条”交错微立体肌理，条纹垂直规整、色调清爽洁净如夏日海风，四边平滑可无限无缝拼接。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 seersucker 命中为 0），与历史秋冬粗花呢/千鸟格/灯芯绒形成完美春夏轻量纯棉补位，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:11119663",
+          "Dreamstime:11119808"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/blue-seersucker-fabric.html",
+          "https://www.dreamstime.com/royalty-free-stock-photos-blue-seersucker-fabric-image11119808"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Handwoven Natural Japanese Igusa Tatami Reed Mat Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh pale sage-straw igusa reed, soft warm oat-gold undertone, delicate woven linen-green highlight, fine natural fiber shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro architectural textile surface designed for Japanese hospitality branding, zen spa websites, tea ceremony packaging, and architectural interior rendering. Fill the entire frame edge-to-edge with authentic tightly woven natural Japanese Igusa tatami rush mat texture featuring ultra-fine, crisp parallel reed stalks interlaced with subtle, rhythmic cross-weave ridges. Render the natural reed palette in fresh, serene pale sage-straw and soft warm oat-gold tones reminiscent of newly crafted Kyoto tatami—avoiding washed-out pale yellow dry straw glare, worn frayed patches, or heavy dark black cloth borders cutting across the frame. Light uniformly with gentle, diffused overhead architectural daylight so every delicate woven reed stalk displays crisp micro-texture and quiet tonal harmony from border to border, supporting both effortless seamless tiling and refined minimalist typography overlay. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, cloth edging, or frames.",
+      "negative_prompt": "text, logos, watermarks, black tatami cloth border strip, frayed broken straw, washed-out harsh white glare, yellow dirty stains, room furniture, sliding shoji doors, angled floor perspective, dark corner vignette, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 3 · 世界传统纺织与天然手工编织无缝纹 (Japanese Aesthetics / Architecture / Wellness)",
+        "base_topic": "京都新织微青草色日式蔺草榻榻米（Igusa Tatami）细腻紧致无缝编织材质（新 0 命中）",
+        "buyer_persona": "日系温泉酒店与茶道品牌、高端疗愈 SPA 与极简家居视觉团队、室内建筑 3D 渲染师",
+        "design_reuse_cases": [
+          "精品日料、宇治茶品牌及高端温泉旅馆官网禅意极简底图",
+          "日式侘寂/Japandi 风格室内 3D 渲染无缝榻榻米材质贴图",
+          "疗愈水疗手册、香薰线香包装盒及文化展览清新自然肌理背景"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 tatami / igusa 命中均为 0；Japandi 侘寂风在全球室内、茶饮与健康疗愈商业设计中持续高热。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:88790511）色泽干枯发白且局部反光发糊，缺乏京都新鲜蔺草带柔雅淡青稻香色调的高清紧致编织质感。",
+        "distinctiveness": "捕捉新鲜天然蔺草独有的淡青草绿与暖燕麦金微妙过渡，全幅无黑布包边干扰、光照均匀无高光发白，无缝平铺与商业排版双重适配。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 tatami 命中为 0），与第 7 轮六角维也纳藤编（Rattan Cane）在编织结构与东方禅意语境上完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:88790511",
+          "Dreamstime:154667164"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/seamless-tatami-texture.html",
+          "https://www.dreamstime.com/photos-images/japanese-tatami-mat-texture.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Warm Terracotta, Ochre, and Ivory Anatolian Kilim Flatweave Geometric Rug Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunbaked terracotta wool, muted saffron ochre, unbleached ivory natural yarn, dusty indigo-slate geometric accent, soft cinnamon shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless top-down flatweave textile pattern designed for boutique home-decor brands, artisanal coffee and spice packaging, bohemian editorial backgrounds, and 3D interior rug visualization. Fill the entire canvas edge-to-edge with an authentic handwoven Anatolian kilim wool flatweave pattern composed of crisp stepped geometric diamond medallions, rhythmic zigzag bands, and balanced tribal lozenge motifs woven in warm sunbaked terracotta, muted golden ochre, unbleached ivory, and restrained accents of dusty slate-indigo. Show genuine matte hand-spun wool yarn texture, tight slit-tapestry weave ridges, and crisp geometric motif clarity rather than faded muddy grunge distortion, blurry distressed washes, or flat sterile digital pixels. Illuminate evenly from directly overhead with soft natural gallery light so every geometric repeat remains sharp, harmonious, and seamlessly tileable across all four borders without hotspots or edge shadows. Deliver one flat opaque full-bleed raster pattern strictly free of text, logos, watermarks, fringe tassels, or frames.",
+      "negative_prompt": "text, logos, watermarks, blurry distressed muddy fade, heavy dirty vintage grunge blotches, pixelated digital noise, neon magenta or lime colors, rug fringe tassels, room floor, furniture, angled perspective, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 3 · 世界传统纺织与天然手工编织无缝纹 (Textiles / Home Decor / Artisanal Packaging)",
+        "base_topic": "暖陶土、姜黄与原白安纳托利亚基里姆（Anatolian Kilim）手工平织几何无缝地毯纹（新 0 命中）",
+        "buyer_persona": "波西米亚与地中海风家居软装品牌、精品咖啡与手工巧克力包装设计师、服饰家纺印花采购方",
+        "design_reuse_cases": [
+          "家纺靠枕、挂毯、礼品包装纸及服饰围巾无缝几何印花母版",
+          "精品咖啡豆、手工香料及中东/地中海风餐厅包装底纹",
+          "室内软装 3D 渲染无缝手工平织羊毛地毯材质"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 kilim 命中为 0；安纳托利亚基里姆几何平织纹是全球家居软装与手工食品包装经久不衰的高转化纹样。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:200031241）做旧褪色过度导致图腾模糊发脏成一片像素泥团，缺乏清晰利落且带真实羊毛编织肌理的新鲜无缝基里姆纹。",
+        "distinctiveness": "还原手工平织毛线（Slit-Tapestry）真实颗粒与清晰阶梯菱形几何秩序，以暖陶土、原白与低调姜黄克制配色替代杂乱荧光色，全幅无缝可直接印刷或建模。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 kilim 命中为 0），与第 7 轮扎染晕边伊卡特（Ikat）在锐利阶梯平织结构与安纳托利亚几何语法上清晰区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:200031241",
+          "Vecteezy:77034919"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/rug-kilim.html",
+          "https://www.vecteezy.com/free-vector/kilim-pattern?page=2"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Handwoven Natural Ivory Cotton Macrame Diamond Knot Cord Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached warm ivory cotton cord, soft creamy ecru highlight, delicate oat-beige recessed shadow, warm sand linen backing",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro artisanal craft textile surface created for bohemian bridal stationery, organic skincare packaging, slow-living lifestyle blogs, and cozy home textile branding. Fill the entire canvas straight and edge-to-edge with finely knotted handwoven unbleached ivory braided cotton macrame arranged in a crisp, uniformly repeating lattice of small square knots and open diamond weaves laid smoothly over a matching warm cream-oat raw linen ground—so no messy wooden rods, dark room holes, or cluttered brown gaps break the serene neutral tone. Capture the authentic soft twisted three-ply organic cotton cord fibers with gentle, even raking studio daylight that softly sculpts each knot's tactile relief without harsh dark shadows or glare. Maintain uniform brightness and seamless repeating geometry across all edges for effortless tiling or gentle serif text overlays. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, tassels, or frames.",
+      "negative_prompt": "text, logos, watermarks, brown wooden dowel stick, dark background gaps behind rope, hanging plant pot, messy loose fringe tassels, rainbow dyed yarn, angled close-up blur, harsh shadow holes, wall hook, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 3 · 世界传统纺织与天然手工编织无缝纹 (Crafts / Boho Wedding / Organic Packaging)",
+        "base_topic": "天然原白纯棉手编马克拉美（Macramé）菱格绳结无缝暖浅底纹（替代撞车靛蓝蜡染，全仓 0 命中）",
+        "buyer_persona": "波西米亚婚礼请柬设计师、有机护肤与手工香薰品牌、慢生活手工艺电商与家纺软装团队",
+        "design_reuse_cases": [
+          "波西米亚风婚礼请柬、桌牌与有机护肤品牌暖浅手工质感底图",
+          "手工皂、天然蜡烛礼盒与环保棉品包装无缝绳结纹理背景",
+          "家居软装靠枕与 3D 编织布艺贴图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 macrame 命中为 0（同时主动拦截了与历史 Wax Resist Indigo Silk 撞车的靛蓝蜡染）；马克拉美绳结是波西米亚婚礼与有机生活美学高转化常青纹理。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:389689961）斜拍粗绳后方透出杂乱棕色木条与深洞，完全不可平铺或直接做干净商业底图。",
+        "distinctiveness": "将规整细腻的天然原白棉绳菱格编结平铺于同色系暖奶油亚麻衬底上，消除杂乱孔洞暗斑，保留纯粹柔和的手工纤维立体触感并实现四边无缝秩序。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 macrame 命中为 0），与第 8 轮菱格绗缝棉（平布车线）在手编绳结工艺上截然不同，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:389689961",
+          "Dreamstime:191972592"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/close-up-macrame-rope-knots-texture-close-up-macrame-knots-made-natural-cotton-rope-detailed-texture-craft-diy-image389689961",
+          "https://www.dreamstime.com/photos-images/close-up-handmade-macrame-texture-pattern.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Translucent Warm Amber and Sage Cathedral Stained Glass Geometric Sunlit Vertical Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous pale champagne-ivory seeded glass, warm honey amber, soft botanical sage glass, delicate brushed bronze lead came",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K vertical 9:16 serene architectural stained-glass background crafted for boutique wedding invitations, cultural concert posters, artisanal skincare campaigns, and sunlit social story graphics. Compose straight-on with zero perspective distortion a modern Prairie-inspired geometric cathedral stained-glass panel filled with mouth-blown translucent seeded glass in luminous pale champagne-ivory, soft warm honey amber, and muted botanical sage joined by ultra-slim, refined dark bronze lead came lines—strictly rejecting gaudy primary red-blue-yellow church mosaics or heavy black iron grids. Keep the central and upper vertical expanse dominated by larger, calmly glowing panes of pale translucent champagne and milky alabaster glass framed by subtle amber and sage architectural corner accents near the lower third and outer margins so crisp charcoal serif headlines read effortlessly. Backlight evenly with soft golden morning sun revealing delicate blown-glass air bubbles and gentle refractive warmth. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, gaudy primary red blue yellow church window, thick heavy black iron mullions, angled perspective tilt, religious figures, cluttered tiny multicolored tiles, neon rainbow glow, stone wall frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 4 · 东方金缮、蓝晒法与古典工艺底图 (Architecture / Fine Art / Vertical Poster)",
+        "base_topic": "通透暖琥珀与鼠尾草绿教堂手工气泡彩绘玻璃柔光竖版底图（旧 W67 升格，全仓 0 命中）",
+        "buyer_persona": "艺术音乐会与教堂婚礼请柬设计师、精品香氛/红酒品牌社媒视觉团队、现代建筑美学出版物美编",
+        "design_reuse_cases": [
+          "教堂婚礼、室内乐演奏会与艺术展览 9:16 竖版海报与电子请柬",
+          "轻奢香氛、精酿葡萄酒与高端酒店社媒 Stories 柔光透射背景",
+          "现代杂志竖屏封面与建筑工艺类品牌故事衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 stained glass / cathedral 命中均为 0；克制配色的现代手工彩绘玻璃光影是高端婚礼与文化海报高溢价空白赛道。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:69872693）呈斜拍透视且被粗黑铁框与红黄蓝碎格塞满，毫无可叠字留白与现代静奢通透感。",
+        "distinctiveness": "以正射无畸变的现代几何铅条窗格呈现手工吹制气泡玻璃，克制选用暖香槟、蜜琥珀与鼠尾草绿，中上部大片通透奶白香槟玻璃专为竖版优雅大标题留白。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 stained glass 命中为 0），区别于历史无色压花玻璃与棱镜光学研究，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:69872693",
+          "Vecteezy:73531601"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/stained-glass-window-pattern",
+          "https://www.vecteezy.com/free-photos/stained-glass-background-decoration"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimalist Japanese Kintsugi Matte Ivory Porcelain with Fine Gold-Lacquer Seam Luxury Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "warm matte bone-ivory porcelain, delicate pale stoneware speckle, luminous 24k satin gold urushi lacquer seam, subtle gallery shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 ultra-refined wabi-sabi architectural ceramic surface crafted for luxury skincare branding, executive wellness keynotes, fine dining websites, and minimalist literary editorial covers. Fill the entire frame flat and edge-to-edge with a single expansive slab of tactile matte bone-ivory Japanese stoneware porcelain featuring whisper-fine mineral ceramic grain. Sweeping gracefully across only the lower-right third and curving softly toward the right margin is one authentic hand-repaired Kintsugi hairline seam filled with satin-burnished 24-karat gold urushi lacquer that branches delicately into two slender gilded filaments—strictly avoiding cluttered all-over polygonal Voronoi tile grids, thick cartoon yellow outlines, or broken ceramic bowl objects. Leave over 70 percent of the upper-left and central ivory porcelain canvas serenely unbroken and luminous so refined charcoal or muted gold serif typography commands effortless gallery clarity. Light softly with diffused museum skylight to catch a quiet satin gleam along the slender gold lacquer seam. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, uniform Voronoi polygon mosaic grid, shattered all-over gold cobweb cracks, cartoon lucky cat, ceramic vase or bowl objects, dark black background, cheap bright yellow vector lines, glossy plastic shine, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 4 · 东方金缮、蓝晒法与古典工艺底图 (Luxury / Japanese Aesthetics / Editorial)",
+        "base_topic": "极简日式金缮（Kintsugi）哑光象牙白瓷与单枝 24K 细金漆修补线轻奢底图（新 0 命中 · 优先测试推荐 #1）",
+        "buyer_persona": "高端护肤与抗衰美妆品牌、心理疗愈与高管顾问机构、精品书封与东方美学餐厅视觉团队",
+        "design_reuse_cases": [
+          "高端护肤品、修复精华及静奢品牌官网 Hero 极简东方主视觉",
+          "韧性成长、心理疗愈、领导力峰会及企业年度战略汇报 PPT 封面",
+          "精品出版物书封、香氛礼盒及高定婚礼请柬横版白金质感衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 kintsugi 命中为 0；金缮所承载的“修复、韧性与侘寂奢华”是高端美妆、商业顾问与出版界全球高溢价常青概念。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:486059217）实为廉价 Voronoi 规则多边形满屏矢量碎格，发黄生硬且零留白，完全背离真实日式金缮的留白禅意。",
+        "distinctiveness": "打破满屏碎裂金线的廉价套路，70% 以上保持温润哑光骨白瓷面完整留白，仅在右下方蜿蜒一道带微立体金粉光泽的真实 24K 漆艺金脉，高级感与排版实用性双双拉满。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 kintsugi 命中为 0），与历史朱漆洒金（Cinnabar Lacquer）及釉面缩釉在色相与侘寂金缮工艺上毫无重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 10,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 6,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:486059217",
+          "Dreamstime:324562015"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/japanese-kintsugi-art-golden-repair.html",
+          "https://www.dreamstime.com/kintsugi-traditional-art-japan-pottery-background-pottery-restoration-aid-golden-cracks-close-up-kintsugi-traditional-art-image324562015"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Prussian Blue Botanical Cyanotype Sun-Print Fern and Wildflower Vertical Editorial Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "deep authentic Prussian cyanotype blue, rich indigo-cobalt iron wash, crisp cotton-ivory botanical silhouette, delicate pale sky-blue translucent leaf halo",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K vertical 9:16 authentic 19th-century botanical cyanotype sun-print background designed for independent book covers, art-museum exhibition posters, organic apothecary packaging, and refined editorial social stories. Work across a full-bleed sheet of heavy cold-pressed cotton rag watercolor paper hand-coated in deep, velvety Prussian blue cyanotype emulsion showing subtle organic brush-wash tonal depth and genuine paper tooth. Frame only the lower third and graceful right edge with crisp ivory-white and translucent ice-blue contact-printed silhouettes of woodland maidenhair fern fronds, slender wildflower stems, and delicate meadow seed pods exposed in direct sunlight—revealing authentic semi-transparent petal veins and soft solar exposure gradients. Keep the upper 58 percent and central left expanse open, calm, and deeply saturated Prussian blue so crisp ivory or warm champagne serif headlines read with gallery-poster authority. Light evenly for museum-grade archival print fidelity. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, blue cement tiles, grid squares, wall frame mockup, brass picture frame, room mantelpiece, crowded all-over white silhouettes with no copy space, cartoon flowers, bright neon cyan glow, white paper margin border, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 4 · 东方金缮、蓝晒法与古典工艺底图 (Fine Art / Printmaking / Botanical)",
+        "base_topic": "19 世纪普鲁士蓝博物学蓝晒法（Cyanotype）蕨类与野花日光印竖版海报底图（新 0 命中 · 优先测试推荐 #2）",
+        "buyer_persona": "独立出版社与诗歌/博物书封设计师、植物护肤与芳疗包装团队、美术馆与文化活动海报设计师",
+        "design_reuse_cases": [
+          "文艺书封、独立杂志、音乐节与美术馆植物主题 9:16 竖版海报",
+          "天然植物芳疗、茶饮与有机护肤品复古蓝晒风格包装主背景",
+          "品牌文化故事竖屏社媒封面与高端请柬深蓝白高级排版衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 cyanotype / sun-print 命中均为 0；古典普鲁士蓝晒法（Anna Atkins 美学）是近年欧美出版、文创与植物护肤增长迅猛的高辨识度艺术工艺。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库检索 cyanotype 甚至混入粗糙蓝水泥方块（Vecteezy:9339026），而已有蓝晒图多为满屏居中剪影或壁炉相框样机，缺乏上方 58% 纯净普鲁士蓝留白的竖版海报底图。",
+        "distinctiveness": "忠实还原铁盐感光乳剂在棉质水彩纸上的深邃普鲁士蓝与半透明日光叶脉渗晕，将蕨类与野花优雅收束于底边与右缘，上方大片沉静蓝面让白色衬线标题一目了然。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 cyanotype 命中为 0），与历史绿色压花蕨类无缝纹在古典蓝晒摄影工艺与 9:16 竖版海报留白构图上彻底区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 10,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 6,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:9339026",
+          "Dreamstime:427940538"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/cyanotype",
+          "https://www.dreamstime.com/detailed-cyanotype-print-multiple-fern-species-wildflowers-featuring-silhouettes-diverse-fronds-background-deep-image427940538"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Midnight Navy and Fine Gold-Line Celestial Star Chart Constellation Editorial Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte midnight archival navy, muted Prussian ink shadow, fine antique champagne-gold engraved lines, delicate pinpoint ivory starlight",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 refined antique astronomical celestial chart background designed for luxury fragrance launches, fine watchmaking campaigns, classical concert programs, and executive gala presentations. Set the full-bleed canvas on heavy matte archival paper dyed a rich, velvety midnight indigo-navy showing gentle, authentic cotton-paper grain. Compose delicate antique copperplate-engraved celestial astrolabe arcs, ultra-fine champagne-gold meridian lines, subtle geometric constellation connectors, and pinpoint ivory-gold stars sweeping asymmetrically across the right third and lower corner—strictly eliminating blinding yellow sunburst flares in the center, crowded zodiac figures, Latin lettering, or neon sci-fi network nodes. Keep the left and upper-center 60 percent deeply serene midnight navy with only whisper-quiet scattered distant starlight so luminous champagne-gold or crisp ivory headlines read effortlessly. Render with flat, even archival print illumination and razor-fine linework precision. Deliver one flat opaque full-bleed raster background strictly free of text, numerals, zodiac words, logos, watermarks, or frames.",
+      "negative_prompt": "text, Latin constellation names, numbers, zodiac symbols, blinding central yellow sun flare, glowing sci-fi cyberpunk nodes, cartoon owl or bird, fantasy purple nebula, heavy gold glitter dust, ornate border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 4 · 东方金缮、蓝晒法与古典工艺底图 (Editorial / Luxury / Events)",
+        "base_topic": "复古午夜蓝细金线古典天文星图与星盘弧线横版底图（新 0 命中）",
+        "buyer_persona": "高端腕表与香氛品牌营销团队、交响乐/晚宴活动视觉设计师、出版社与高端占星生活方式品牌",
+        "design_reuse_cases": [
+          "高端腕表、香氛及黑金主题年会晚宴 16:9 主屏与电子邀请函",
+          "古典音乐会、天文科普展览及精品人文社科书封横版视觉",
+          "企业愿景汇报（“星辰大海/战略导航”主题）高级演示文稿封面"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 star chart / constellation 命中均为 0；深蓝细金古典星图在腕表、晚宴、出版与节庆礼盒市场全年长青。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:357129731）中心存在刺眼爆闪黄光核与满屏星尘圆环占死中轴，导致无法顺畅排版大字标题。",
+        "distinctiveness": "完全避开居中爆光球与杂乱拉丁文字，将精致铜版画细金星盘弧线克制安置于右侧与左下角，左中 60% 深邃哑光午夜蓝棉纸留白让标题排版如艺术画册般从容。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 star chart / constellation 命中均为 0），区别于历史月相窄顶边条（Moon Phases Top Border），通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:357129731",
+          "Vecteezy:89423614"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/celestial-chart-featuring-glowing-stars-navy-gold-style-navigation-lines-color-scheme-cream-realistic-raw-image357129731",
+          "https://www.vecteezy.com/free-vector/constellation-pattern-wallpaper"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soft Frosted Glassmorphism Layered Translucent Pearl Cards Clean Tech Keynote Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous alabaster pearl white, whisper-soft ice mist blue, pale champagne-blush refraction tint, crisp frosted glass rim highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 ultra-clean modern architectural tech presentation background styled in refined light-mode glassmorphism for SaaS product launches, AI keynote decks, fintech websites, and minimalist UX case studies. Over a luminous, airy pearl-white and whisper-pale silver-mist gradient field, arrange three gracefully overlapping, gently angled translucent frosted-glass architectural planes clustered calmly along the right third and lower-right margin. Render each frosted glass layer with realistic optical blur, soft matte satin frosting, delicate hairline white specular rim edges, and ultra-subtle refractive pastel tints of cool ice-mist blue and pale pearl champagne diffused behind the glass—strictly excluding harsh neon blue-purple stripes, glowing cyber triangles, UI buttons, or heavy drop shadows. Preserve a spacious, spotless 65-percent alabaster-white copy zone across the left and upper-center so crisp dark slate headlines and data charts read with Apple-keynote clarity. Deliver one flat opaque full-bleed raster background strictly free of text, icons, UI mockups, logos, or frames.",
+      "negative_prompt": "text, UI buttons, website mockup, icons, charts, harsh neon blue and purple diagonal stripes, glowing cyberpunk triangles, dark purple background, heavy black drop shadows, cluttered floating cubes, watermarks, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 5 · 商业演播、科技极简与光影氛围底图 (Technology / Business / Presentations)",
+        "base_topic": "极简浅珍珠白磨砂玻璃态（Glassmorphism）叠层科技发布会与 SaaS 官网底图（新 0 命中）",
+        "buyer_persona": "SaaS 与 AI 科技公司品牌团队、产品经理与高管发布会 Keynote 设计师、现代金融与咨询机构视觉部门",
+        "design_reuse_cases": [
+          "AI/SaaS 新品发布会 Keynote 主视觉、企业融资路演 PPT 首页",
+          "现代科技软件、金融科技与云服务官网浅色极简 Hero 背景",
+          "UX/UI 作品集封面与白皮书、年度科技趋势报告封面衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 glassmorphism 命中为 0；浅色苹果风磨砂玻璃态（Liquid/Frosted Glass UI 美学）是 2026–2027 科技与商业演示搜索量最高的现代底图之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:476825855）仍停留在刺眼电光蓝紫斜条配单薄塑料方块的老旧风格，缺干净留白的浅珍珠白高定科技磨砂叠层。",
+        "distinctiveness": "以苹果发布会级的克制浅珍珠白与微冰蓝折射打造三层轻盈磨砂玻璃切面并收束于右侧，左侧 65% 纯净留白可直接叠放深炭灰标题、产品图或数据图表。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 glassmorphism 命中为 0），与历史磨砂棱镜焦散与桃绿弥散渐变在现代科技玻璃叠层几何结构上清晰区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:476825855",
+          "Vecteezy:52295717"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/glassmorphism-background.html",
+          "https://www.vecteezy.com/free-vector/frosted-glass-element"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimalist Architectural Technical Blueprint White Grid on Deep Prussian Slate Presentation Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte Prussian blueprint slate-navy, subtle steel-indigo drafting paper tone, whisper-fine crisp white drafting grid, delicate pale cyan technical crosshair marks",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 refined architectural engineering blueprint background crafted for architecture firms, construction tech companies, engineering strategy presentations, and industrial design portfolios. Render a full-bleed matte drafting sheet in deep, sophisticated Prussian slate-blue showing authentic subtle cotton-drafting paper grain—distinctly richer and calmer than garish bright cobalt flat vector blue. Lay across the surface a razor-crisp, ultra-delicate white architectural coordinate grid with subtle major and minor subdivisions and understated tiny technical crosshair ticks fading softly in opacity toward the open central presentation zone so white headlines, technical diagrams, and architectural metrics remain impeccably readable. Accent only the lower-right margin with a minimal, abstract geometric compass arc and clean architectural drafting tick marks—strictly avoiding cluttered gear illustrations, house floor plans, numbers, labels, or boxed border frames. Illuminate flatly and evenly across the entire sheet. Deliver one opaque full-bleed raster background strictly free of text, numerals, measurements, logos, watermarks, or outer borders.",
+      "negative_prompt": "text, numbers, dimension labels, house floor plan, mechanical gears, cogwheels, bright garish royal blue, double white outer border frame, futuristic HUD glowing circles, compass icons, logos, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 5 · 商业演播、科技极简与光影氛围底图 (Business / Architecture / Engineering)",
+        "base_topic": "深普鲁士蓝灰极简建筑工程蓝图（Architectural Blueprint）精微白网格演示底图（新 0 命中）",
+        "buyer_persona": "建筑工程与地产开发企业、B2B 工业科技与制造软件公司、商业战略与“增长蓝图”汇报 PPT 设计师",
+        "design_reuse_cases": [
+          "企业“战略蓝图/系统架构/产品路线图”高管汇报 Keynote 与白皮书背景",
+          "建筑设计、工程咨询与工业 SaaS 官网 Hero 专业技术底图",
+          "硬件工业设计作品集封面与技术研讨会主视觉背景"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 blueprint 命中为 0；工程蓝图是 B2B 科技、建筑工程及商业战略“Blueprint”隐喻全年稳定畅销的商用背景。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:48065175）为刺眼高饱和亮蓝纯平矢量方格配四边死框，其他样本则堆满机械齿轮或房屋户型图，缺沉稳高级的深普鲁士蓝纸质极简网格底图。",
+        "distinctiveness": "将俗艳电光蓝降调为极具建筑高级感的深普鲁士蓝灰图纸质感，中央网格柔化退让以保证大字标题与数据图表高可读性，仅右下角点缀极简制图刻度弧线，无文字无外框。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 blueprint 命中为 0），与本轮 C15 植物蓝晒法在几何制图与 B2B 演示功能上完全不同，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:48065175",
+          "Vecteezy:75264185"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/blueprint-grid",
+          "https://www.vecteezy.com/free-vector/blueprint-background"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Warm Golden-Hour Venetian Blind Sunlight Slats Across Pale Plaster Vertical Story Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit ivory-cream plaster, glowing golden-hour honey light bands, soft warm taupe-linen slat shadows, muted alabaster highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K vertical 9:16 poetic minimalist architectural sunlight study crafted for boutique skincare launches, fragrance campaigns, editorial fashion stories, and serene lifestyle quote posters. Shoot straight-on against a full-bleed matte warm ivory-cream Venetian lime-plaster studio wall with whisper-fine artisanal trowel texture. Cast soft, angled late-afternoon golden-hour sunlight through unseen architectural Venetian blinds so gentle diagonal bands of luminous warm honey-cream light and soft feathered warm taupe shadows glide diagonally across the lower half and right wall plane—strictly avoiding stark black noir gloom, harsh sterile grey horizontal bars, or visible plastic window hardware. Allow the upper-left and upper-center vertical expanse to dissolve softly into warm, bathed ivory daylight so refined dark espresso editorial typography, perfume bottles, or minimalist social story headers sit effortlessly in bright, calm harmony. Capture authentic soft-edged optical shadow penumbra with cinematic stillness. Deliver one flat opaque full-bleed raster photo strictly free of text, logos, watermarks, furniture, or frames.",
+      "negative_prompt": "text, logos, watermarks, pitch black noir wall, harsh grey horizontal stripes on black background, visible plastic venetian blinds hardware, window frame, curtains, bedroom furniture, plants, people silhouettes, harsh sharp vector stripes, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 5 · 商业演播、科技极简与光影氛围底图 (Lifestyle / Beauty / Social Stories)",
+        "base_topic": "金色落日百叶窗柔和斜向光条投影暖白墙 9:16 竖版氛围底图（新 0 命中）",
+        "buyer_persona": "轻奢美妆与香氛品牌社媒团队、独立设计师女装与生活方式博主、高端书店/播客竖屏海报美编",
+        "design_reuse_cases": [
+          "香氛、护肤精华与防晒新品 Instagram / 小红书 9:16 竖屏故事底图",
+          "时尚电商 Lookbook 竖版配文背景、品牌金句卡片与静奢电子邀请函",
+          "产品静物后期合成（Natural Sunlight Shadow Overlay）高级暖调光影底板"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 venetian blind / slats 命中均为 0；暖调百叶窗光影是欧美美妆、香氛与生活方式社媒最受追捧的极简“黄金时刻”竖版氛围底图。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:96334132）呈漆黑死寂背景中悬浮 6 条发灰模糊白条的阴森风格，完全缺乏治愈暖金色斜阳与竖版浅墙留白。",
+        "distinctiveness": "以柔焦微羽化的金色午后斜阳取代硬边黑白条纹，在暖象牙白微肌理灰泥墙上形成优雅斜向明暗韵律，上方大片暖光区域天生适配竖屏大标题排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 venetian blind 命中为 0），与第 7 轮 16:9 十字窗格阴影在竖版比例、斜向百叶节奏与暖金色调上完全区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:96334132",
+          "Vecteezy:24208598"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/shadow-venetian-blind.html",
+          "https://www.vecteezy.com/free-photos/venetian-blinds"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Deep Midnight Navy Velvet Drapery Soft Vertical Folds Luxury Gala Stage Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "deep aristocratic midnight navy velvet, plush dark indigo shadow folds, soft slate-sapphire pile sheen, velvety obsidian recess",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Photograph a 4K vertical 9:16 opulent yet restrained textile backdrop designed for black-tie gala invitations, symphony and opera posters, luxury jewelry vertical stories, and prestige award event screens. Fill the entire frame edge-to-edge with heavy, sumptuous deep midnight-navy silk-cotton velvet drapery hanging in graceful, unhurried vertical architectural folds—eliminating cheap glossy theater floor reflections, garish electric royal blue spotlights, or red-carpet stage props. Render the authentic dense short-pile velvet texture catching soft, diffused gallery light gently along the rounded crests of the vertical folds in muted sapphire-slate sheen while the recessed pleats settle into rich velvety ink-indigo shadows. Keep the vertical fold spacing calm, broad, and subtly softer across the upper-center field so metallic champagne-gold or crisp ivory gala headlines read with unmistakable dignity and depth. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, stage floors, cords, or frames.",
+      "negative_prompt": "text, logos, watermarks, shiny mirror stage floor reflection, bright electric neon blue curtain, wooden theater stage, gold tassels, spotlight beams, cinema seats, harsh plastic satin glare, red curtain, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 5 · 商业演播、科技极简与光影氛围底图 (Events / Luxury / Performing Arts)",
+        "base_topic": "贵族午夜深蓝丝绒柔和垂直垂褶（Midnight Navy Velvet Drapery）晚宴与剧场竖版背景（新 0 命中）",
+        "buyer_persona": "慈善晚宴与颁奖礼视觉团队、交响乐/歌剧院演艺海报设计师、高级珠宝与年末盛典品牌方",
+        "design_reuse_cases": [
+          "高端晚宴、颁奖盛典及歌剧/音乐会 9:16 竖版海报与电子邀请函",
+          "高定珠宝、礼服及假日限定美妆礼盒深色丝绒奢华社媒背景",
+          "品牌 VIP 会员黑金通知卡片与活动大屏竖屏迎宾衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 velvet drapery / velvet curtain 命中均为 0（历史 velvet 仅用于圣诞丝带结与针脚细节）；满幅深蓝丝绒垂褶是演艺、晚宴与奢品高转化常青竖版背景。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:36544004）呈刺眼电光蓝并附带俗气镜面舞台地板倒影，完全缺乏静奢满幅午夜蓝丝绒的贵族克制感。",
+        "distinctiveness": "彻底去掉地板倒影与舞台追光灯，将色相压沉至贵族午夜深蓝，真实还原短毛丝绒在垂褶弧面上的柔雾蓝灰微光，全幅柔和起伏让香槟金或象牙白标题极具晚宴质感。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 velvet curtain / drapery 命中为 0），与第 7 轮烟粉液态真丝垂褶在深沉丝绒哑光质地与高端盛典场景上完美互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:36544004",
+          "Vecteezy:35617491"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/blue-velvet-drapes.html",
+          "https://www.vecteezy.com/free-photos/blue-velvet-curtain"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Refined Pastel Rose, Saffron, and Mint Organic Holi Gulal Pigment Powder Swirls on Cream Paper",
+      "source_type": "SEASONAL_EVENT",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm creamy cotton paper, soft organic rose-pink gulal pigment, sunlit marigold-saffron powder, airy mint-pistachio dust, gentle lavender-blush wisp",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal 16:9 elevated editorial seasonal celebration background inspired by Holi, the Festival of Colors, crafted for modern global retail greetings, boutique hospitality invitations, cultural festival banners, and refined corporate diversity cards. Work on a full-bleed heavy sheet of warm creamy cotton paper showing authentic fine deckled paper grain. Along the left border and sweeping playfully across the lower-right corner, depict finely milled natural botanical Holi gulal pigment powder drifting in airy, tactile pastel plumes and soft powdery bursts of dusty rose-magenta, sunlit saffron-marigold, fresh mint-sage, and whisper-soft lilac—strictly avoiding dark purple sale banners, pre-printed holiday text, cartoon peacocks, or garish muddy neon splatters. Leave the central 62 percent clean, luminous warm cream cotton paper dusted only with the faintest delicate micro-specks near the outer clouds so crisp charcoal or deep plum seasonal greetings read effortlessly. Illuminate with bright, crisp studio daylight showing authentic powdery pigment texture. Deliver one flat opaque full-bleed raster background strictly free of text, letters, logos, watermarks, or frames.",
+      "negative_prompt": "text, Happy Holi lettering, HOLI SALE banner, SHOP NOW button, cartoon golden peacocks, dark purple black background, muddy neon rainbow splat, hands throwing powder, portraits, decorative frame border, watermarks, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 6 · 2027 春季与全球文化节庆抢跑 (Seasonal Event · 2027-03-22 Holi 提前 14.8 周)",
+        "base_topic": "2027 洒红节（Holi）高级柔粉、藏红花黄与薄荷绿天然色粉暖白棉纸留白横版背景（新 0 命中）",
+        "buyer_persona": "跨国企业 DEI 文化节日贺卡团队、全球美妆/零售春季营销部门、南亚与海外精品酒店及文化活动方",
+        "design_reuse_cases": [
+          "跨国企业与品牌 2027 年 3 月洒红节（Holi）官方祝福横幅与邮件头图",
+          "春季色彩美学美妆/彩妆营销主视觉与文化庆典活动无字海报",
+          "高端印度/南亚现代餐厅节日特供菜单与请柬雅致粉彩背景"
+        ],
+        "demand_evidence": "2027 年洒红节为 2027-03-22（距今恰提前 14.8 周，处于 Adobe Stock 12–16 周节庆起量黄金窗）；全仓 52 份历史队列（438 条资产）holi / gulal 命中均为 0。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:42328814）在暗紫闷底上直接写死“Happy Holi / HOLI SALE / SHOP NOW”与俗艳卡通金孔雀，彻底缺乏高雅洁净的无字留白精品背景。",
+        "distinctiveness": "跳脱俗艳暗紫与强饱和霓虹泼墨，用暖白手工棉纸承托低饱和天然植物粉彩 Gulal 细腻粉尘云雾，中央 62% 纯净留白既高级优雅又可直接满足国际品牌多语种排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 holi / gulal 命中均为 0），填补全球重要春季文化节庆空白，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 10,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 9,
+          "portfolio_diversity": 3
+        },
+        "reference_ids": [
+          "Vecteezy:42328814",
+          "Vecteezy:190643"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/holi-powder?page=4",
+          "https://www.vecteezy.com/vector-art/190643-colourful-holi-background-with-watercolour-texture"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted White Poet's Narcissus and Silver Pussy Willow Spring Equinox Vertical Greeting Background",
+      "source_type": "SEASONAL_EVENT",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory archival cotton paper, pure creamy white narcissus petals, soft amber-ochre flower cup, silvery-taupe fuzzy pussy willow catkins, muted sage stem",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 refined botanical watercolor seasonal background celebrating the Spring Equinox and early spring renewal, crafted for editorial greeting cards, spring wedding save-the-dates, organic brand newsletters, and luxury stationery. Work on a full-bleed sheet of heavy warm ivory cold-pressed cotton watercolor paper showing natural tactile grain. Anchor a graceful, airy botanical arrangement exclusively along the lower third and rising lightly up the lower-right margin: hand-painted slender silver-grey pussy willow branches lined with soft velvety catkins paired with delicate ivory-white poet's narcissus blooms accented by tiny pale saffron-edged cups and muted sage-blue foliage—strictly omitting Easter eggs, rigid circular clipart wreaths, or harsh stark-white backgrounds. Keep the upper 62 percent serenely open warm ivory watercolor paper with whisper-subtle natural paper texture so refined calligraphy or modern serif seasonal titles breathe effortlessly. Render with transparent botanical gouache-and-watercolor brushwork under soft, flat daylight. Deliver one flat opaque full-bleed raster illustration strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, painted Easter eggs, circular clipart wreath on pure white, cartoon bunnies, yellow bright cartoon daffodils, crowded full-frame flowers, harsh digital vector outlines, card mockup, envelope, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 6 · 2027 春季与全球文化节庆抢跑 (Seasonal Event · 2027-03-20 春分/Nowruz 提前 14.5 周)",
+        "base_topic": "早春白诗人水仙（Poet's Narcissus）与银芽柳手绘水彩春分/早春 9:16 竖版贺卡底图（新 0 命中）",
+        "buyer_persona": "欧美早春婚礼与节庆纸品设计师、精品花艺与生活方式品牌、春分/诺鲁孜节（Nowruz）社媒视觉团队",
+        "design_reuse_cases": [
+          "2027 年 3 月春分（Spring Equinox）、诺鲁孜节（Nowruz）与早春问候 9:16 竖版贺卡",
+          "3–4 月早春花园婚礼请柬、伴手礼吊牌与春季新品上线快拍底图",
+          "精品茶饮、天然香氛春季限定包装与诗意编辑排版衬底"
+        ],
+        "demand_evidence": "2027 年春分与诺鲁孜节在 2027-03-20（距今提前 14.5 周黄金窗口）；全仓 52 份历史队列（438 条资产）narcissus 与 pussy willow 命中均为 0。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:142980180）为纯白底孤立死板细枝彩蛋小圆环，强绑定彩蛋且无暖棉纸与竖版大留白排版价值。",
+        "distinctiveness": "刻意剥离彩蛋使其同时横跨春分、诺鲁孜节、早春婚礼与复活节全季，银芽柳毛茸茸的灰银质感与冰清白水仙在暖象牙水彩纸上清雅脱俗，上方 62% 纯净留白极易二次排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 narcissus / pussy willow 命中均为 0），与第 8 轮蓝鸢尾风信子、亮黄喇叭水仙完全区隔，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 9,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:142980180",
+          "Dreamstime:183647464"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/spring-pussy-willow.html",
+          "https://www.dreamstime.com/photos-images/pussy-willow-watercolor.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted White Lily of the Valley and Pale Silk Ribbon Mother's Day Vertical Card Background",
+      "source_type": "SEASONAL_EVENT",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm pearl-ivory archival cotton paper, luminous pure white bell blossoms, fresh botanical moss-sage broad leaves, delicate blush-champagne silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom botanical watercolor stationery background designed for Mother's Day greeting cards, May Day (Muguet) gifting, royal-inspired bridal invitations, and luxury floral skincare campaigns. Work across a full-bleed sheet of heavy warm pearl-ivory cold-pressed cotton paper with soft tactile grain. Compose a graceful, hand-painted nosegay of white Lily of the Valley (Convallaria majalis) gently anchored in the lower-left third and arching delicately rightward: slender stems lined with translucent ivory bell blossoms nestled within two broad, richly veined botanical sage-emerald leaves tied loosely with a trailing pale champagne-blush silk ribbon. Strictly avoid dark flat studio photographs, stiff isolated clipart PNGs, or heavy borders. Preserve an expansive, untouched 62-percent warm ivory cotton paper field across the upper and middle canvas so calligraphic Mother's Day wishes, monograms, or boutique event details print with heirloom elegance. Illuminate evenly with soft studio daylight. Deliver one flat opaque full-bleed raster illustration strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, Happy Mother's Day lettering, logos, watermarks, dark green-grey photo backdrop, isolated clipart on stark white, cartoon flowers, bright neon pink ribbons, busy full-frame floral pattern, envelope mockup, decorative border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 6 · 2027 春季与全球文化节庆抢跑 (Seasonal Event · 2027-05-09 母亲节 / 5/1 铃兰节 提前 21 周)",
+        "base_topic": "法式铃兰（Lily of the Valley）与香槟淡丝带母亲节/五月高定手绘水彩 9:16 竖版贺卡（替代撞车 W16，全仓 0 命中）",
+        "buyer_persona": "欧美高定母亲节/婚礼纸品设计师、法国五月铃兰节（La Fête du Muguet）与高端香水/礼品电商视觉团队",
+        "design_reuse_cases": [
+          "2027 年 5 月母亲节贺卡、礼品附卡与法国 5 月 1 日铃兰节（Muguet）祝福竖版底图",
+          "欧洲王室经典铃兰风格高端婚礼请柬、菜单卡与伴手礼盒背景",
+          "高端白花调香水与护肤品牌春季社媒 9:16 竖屏故事主视觉"
+        ],
+        "demand_evidence": "经本轮全仓 52 份队列（438 条资产）深度复核，原观察项 W16（康乃馨+香豌豆）与历史队列存在双花卉撞车而被主动拦截，改以全仓 0 命中的法式经典五月幸运花——白色铃兰（lily of the valley = 0 命中）接棒 2027 年母亲节与五月婚礼大窗。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:35343570）为暗灰绿硬底横幅实拍，其余多为纯白抠图剪贴画，缺暖象牙棉纸手绘水彩配淡丝带的 9:16 竖版礼卡精品。",
+        "distinctiveness": "以透明温润的植物水彩精准描绘串串微透光白色小铃铛花朵与宽叶叶脉，左下角轻系一缕淡香槟粉丝带，上方 62% 留白可完美承接母亲节祝福或婚礼手写体排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 lily of the valley / muguet 命中均为 0），成功规避 W16 康乃馨与香豌豆的历史重叠，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 10,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Vecteezy:35343570",
+          "Vecteezy:80176216"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-photos/lily-of-the-valley-watercolor",
+          "https://www.vecteezy.com/free-vector/lily-of-the-valley-flower"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Artisanal Mexican Talavera Cobalt and Marigold Floral Border Cinco de Mayo Card Background",
+      "source_type": "SEASONAL_EVENT",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm hand-glazed ivory ceramic cream, rich artisanal Puebla cobalt blue, warm marigold-ochre gold, muted terracotta spice, subtle sage leaf green",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 refined artisanal festive stationery and hospitality background inspired by authentic Puebla Mexican Talavera hand-painted pottery, designed for Cinco de Mayo invitations, modern Mexican restaurant specials, cultural celebrations, and boutique summer fiesta banners. Set the full-bleed ground on warm, slightly textured ivory-cream glazed earthenware paper tone. Frame only the upper and lower horizontal edges—leaving a generous, spotless 60-percent warm ivory central ribbon completely open—with delicate hand-painted folkloric Talavera floral garlands, petite scalloped tin-glaze petals, and botanical scrolls brushed authentically in rich cobalt blue, sunlit marigold ochre, warm terracotta, and understated sage green. Capture authentic fine hand-painted brushwork, soft ceramic glaze depth, and charming human irregularity rather than harsh flat vector diamond tiles, zigzag clipart strips, or cartoonish sombreros and mustaches. Light evenly with crisp studio daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or harsh boxed frames.",
+      "negative_prompt": "text, Cinco de Mayo lettering, logos, watermarks, jagged diagonal tile strip, flat neon orange and electric blue vector clipart, cartoon sombrero, chili pepper mascots, mustache icons, overcrowded all-over tile pattern with zero copy space, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 6 · 2027 春季与全球文化节庆抢跑 (Seasonal Event · 2027-05-05 Cinco de Mayo 提前 21 周)",
+        "base_topic": "普埃布拉手绘塔拉维拉（Mexican Talavera）钴蓝金盏花釉彩上下留白边框五月五日节横版背景（新 0 命中）",
+        "buyer_persona": "北美及全球餐饮/鸡尾酒吧节庆营销团队、现代墨西哥品牌与派对请柬设计师、文化旅游及食品包装方",
+        "design_reuse_cases": [
+          "2027 年 5 月 5 日 Cinco de Mayo 餐厅特惠横幅、活动海报与品牌邮件头图",
+          "高端墨西哥料理、龙舌兰酒品鉴会及夏日庭院派对 16:9 电子请柬",
+          "手工玉米片、辣酱及拉美风味精品咖啡品牌包装横版主视觉"
+        ],
+        "demand_evidence": "2027 年 Cinco de Mayo（2027-05-05）是北美商业餐饮、酒饮与零售高频爆发节点；全仓 52 份历史队列（438 条资产）talavera / cinco de mayo 命中均为 0。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:62048196）呈纯白底满幅锯齿菱形扁平荧光橙蓝矢量瓷砖拼贴，零排版留白且充满廉价矢量感。",
+        "distinctiveness": "以手绘普埃布拉釉彩笔触取代生硬矢量锯齿砖，上下克制镶嵌钴蓝与暖金盏花植物卷草，中间留出 60% 宽阔暖白釉面供节庆主标题与菜单正文从容排版，彻底告别土俗草帽/胡子套路。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 talavera / cinco de mayo 命中均为 0），与历史全幅地中海陶砖无缝纹在墨西哥普埃布拉纹样及 60% 留白边框构图上截然不同，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 8,
+          "portfolio_diversity": 4
+        },
+        "reference_ids": [
+          "Dreamstime:62048196",
+          "Vecteezy:3549965"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/mexican-talavera-tile-border.html",
+          "https://www.vecteezy.com/free-vector/mexican-talavera"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Italian Blood-Orange Aperitivo Spritz and Green Olive Vertical Bar Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream Italian cotton paper, luminous ruby blood-orange spritz, translucent crystal glass highlight, fresh Castelvetrano green olive, muted rosemary sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 artisanal European hospitality bar-menu background crafted for rooftop aperitivo lounges, boutique Italian trattorias, summer wedding cocktail lists, and culinary social stories. Work across a full-bleed heavy sheet of warm cream cold-pressed cotton watercolor paper with delicate natural tooth. Anchor an appetizing, finely detailed hand-painted watercolor vignette exclusively along the lower-right corner and bottom third: a stemmed crystal wine glass filled with glowing ruby blood-orange aperitivo spritz over clear ice cubes garnished with a fresh crimson blood-orange wheel, paired beside three plump Castelvetrano green olives on a cocktail pick and a tiny rosemary sprig—strictly free of handwritten drink labels, pre-printed menu text, or stark white clipart voids. Preserve an open, calm 62-percent warm cream cotton paper canvas across the upper and left-center areas so cocktail lists, prices, and Italian bar headers print with boutique editorial charm. Light evenly with flat studio daylight. Deliver one flat opaque full-bleed raster illustration strictly free of text, lettering, logos, watermarks, or frames.",
+      "negative_prompt": "text, Aperol Spritz watercolor lettering, handwritten drink names, menu headings, price list, brand bottle labels, stark pure white isolated clipart, centered single glass with no copy space, cartoon outlines, decorative border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 7 · 精品餐饮与酒吧菜单背景 (Food & Drink / Hospitality / Vertical Menu)",
+        "base_topic": "意式血橙开胃酒（Aperitivo Spritz）与绿橄榄手绘水彩 9:16 竖版酒吧酒单底图（旧 W62 升格，全仓 0 命中）",
+        "buyer_persona": "意大利餐酒馆与天台鸡尾酒吧设计师、欧美婚礼鸡尾酒单（Signature Drink Sign）创作者、精品酒店餐饮部",
+        "design_reuse_cases": [
+          "意式餐酒馆、海滨露台酒吧 9:16 竖版开胃酒单与 Happy Hour 宣传海报",
+          "春夏花园婚礼迎宾酒单（Signature Cocktail Menu）高定手绘水彩底图",
+          "精酿起泡酒与柑橘风味利口酒社媒 Stories 竖屏推广衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 aperitivo / spritz / blood orange 命中均为 0；意式开胃酒文化（Aperitivo Hour）是欧美餐饮、婚礼酒单与春夏酒饮全年最热竖版细分赛道之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:314767493）在纯白底孤立居中酒杯左下角写死“Aperol Spritz watercolor”，既涉及品牌词与文字污染，也无竖版酒单大留白。",
+        "distinctiveness": "规避商标词“Aperol”，以通用高定意式血橙 Spritz 与鲜绿橄榄描绘夏日午后阳光感，将水彩静物优雅落于右下与底边，上方 62% 暖棉纸直接供酒单品名与价格排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 aperitivo / spritz 命中均为 0），与第 7 轮暗调浓缩马提尼晚间酒单形成“日光柑橘开胃 vs 夜间深咖鸡尾酒”完美互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:314767493",
+          "Dreamstime:335399998"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/watercolor-aperol.html",
+          "https://www.dreamstime.com/illustration/watercolor-aperol-spritz.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Coastal Raw Oyster Shell and Lemon Wedge Seafood Restaurant Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural off-white archival paper, pearlescent grey-ivory oyster shell, slate-indigo shell ridges, sunlit pale lemon yellow, subtle sea-salt taupe shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 refined coastal culinary watercolor background designed for raw-bar seafood restaurants, luxury coastal resort dining rooms, champagne-and-oyster tasting cards, and nautical wedding menus. Work on a full-bleed heavy sheet of warm off-white cold-pressed cotton watercolor paper with authentic tactile grain. Compose a crisp, museum-quality watercolor culinary illustration tucked neatly along the left third and lower-left corner: three freshly shucked half-shell raw coastal oysters with delicate slate-indigo fluted shells and translucent pearlescent sheen resting near two bright hand-painted fresh lemon wedges and a whisper of sea-salt crushed ice Wash—strictly avoiding isolated centered white clipart stickers, cartoonish fish borders, or dense repeating wallpaper tiles. Leave over 65 percent of the center and right expanse completely clean, serene warm cotton paper so multi-column seafood menus, raw-bar pairings, and elegant serif headlines read with effortless clarity. Illuminate flatly with crisp gallery daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, menu words, logos, watermarks, centered isolated clipart on pure white, cartoon seafood platter, bright orange lobsters, dense seamless tile pattern, black outline doodles, photo cutlery, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 7 · 精品餐饮与酒吧菜单背景 (Food & Drink / Coastal Seafood Menu)",
+        "base_topic": "海岸生蚝半壳与鲜切柠檬手绘水彩海鲜餐厅（Raw Bar）16:9 横版菜单底图（旧 W63 升格，全仓 0 命中）",
+        "buyer_persona": "沿海高端海鲜餐厅与生蚝吧（Oyster Bar）设计师、海滨度假酒店餐饮部、高端海鲜电商与香槟晚宴策划",
+        "design_reuse_cases": [
+          "生蚝吧、法式小酒馆与滨海海鲜餐厅 16:9 横版菜品/香槟配餐菜单底图",
+          "海滨婚礼晚宴菜单卡、官网餐饮 Hero 横幅与美食专栏插画背景",
+          "高端海鲜冷链礼品卡与节庆海鲜礼盒暖棉纸手绘衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 oyster / seafood 命中均为 0；生蚝配柠檬是欧美高级海鲜餐厅、香槟吧与滨海酒店辨识度最高的常青美食视觉符号。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:90056110）仅在纯白底正中央孤立摆一颗生蚝与半颗柠檬剪贴画，缺暖棉纸质感与 16:9 餐厅菜单右侧大片正文排版空间。",
+        "distinctiveness": "以冷暖克制的靛灰生蚝壳珠光肌理搭配明快鲜柠檬水彩，精致收束于画面左三分之一与左下角，右侧 65% 纯净暖棉纸直接适配多栏海鲜菜单正文与酒单排版。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 oyster / seafood 命中均为 0），填补高端海鲜餐饮菜单类空白，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:90056110",
+          "Dreamstime:67452773"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/watercolor-oyster-lemon-isolated-white-background.html",
+          "https://www.dreamstime.com/illustration/lemon-oyster.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Japanese Artisanal Nigiri Sushi and Soy Dish Horizontal Omakase Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm handmade ivory washi paper, rich coral-red tuna maguro, luminous peach-orange salmon, delicate glazed indigo soy dish, fresh pale wasabi green",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 refined Japanese culinary watercolor background designed for modern omakase bars, boutique sushi restaurants, hospitality menus, and gourmet dining websites. Work across a full-bleed sheet of warm off-white artisanal Japanese washi-cotton watercolor paper showing subtle organic fiber texture. Compose a poised, mouthwatering hand-painted watercolor culinary arrangement exclusively along the lower-right third and right edge: three delicately detailed pieces of artisanal nigiri sushi—ruby-red maguro tuna, silky salmon, and glazed shrimp ebi over subtly textured rice—resting beside a small indigo-and-white porcelain soy sauce dish, pale pickled ginger petals, and minimalist cypress chopsticks. Strictly reject murky grey all-over repeating sushi patterns, stacked cartoon clipart towers, or heavy black outlines. Preserve a tranquil, spotless 64-percent warm ivory paper expanse across the left and upper-center so omakase courses, sake pairings, and refined typography read effortlessly. Illuminate flatly with crisp studio daylight. Deliver one flat opaque full-bleed raster background strictly free of text, Japanese characters, logos, watermarks, or frames.",
+      "negative_prompt": "text, Japanese kanji, Sushi lettering, logos, watermarks, muddy grey seamless pattern background, cartoon kawaii sushi faces, thick black vector outlines, centered isolated stack on stark white, bento box clutter, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 7 · 精品餐饮与酒吧菜单背景 (Food & Drink / Japanese Omakase Menu)",
+        "base_topic": "日式手握寿司（Nigiri Sushi）与蓝白酱油碟手绘水彩 Omakase 16:9 横版菜单底图（旧 W64 升格，全仓 0 命中）",
+        "buyer_persona": "全球精品日料与 Omakase 餐厅设计机构、外送平台日料品牌视觉团队、高端酒店亚洲餐饮部",
+        "design_reuse_cases": [
+          "精品日料、Omakase 怀石餐厅 16:9 横版堂食菜单与官网 Hero 背景",
+          "日料外送平台（UberEats/Deliveroo）高级品牌横幅与清酒配餐卡",
+          "日本美食文化杂志专题排版与精品厨艺课程宣传底图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 sushi / nigiri / omakase 命中均为 0；日式手握寿司是全球餐饮设计搜索量常年位居前列的顶级常青细分。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:38382892）在暗沉发脏灰底上满幅堆砌寿司平铺纹，毫无食欲与餐厅菜单排字空间。",
+        "distinctiveness": "用温润手工和纸肌理托举通透诱人的金枪鱼、三文鱼与甜虾手握寿司水彩，落位于右下角配以雅致蓝白小碟与白木箸，左中 64% 清净留白可直接印制高级 Omakase 菜单。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 sushi / nigiri 命中均为 0），与第 8 轮日式豚骨拉面菜单构成高端日料“主食面+冷餐寿司”黄金搭档，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:38382892",
+          "Vecteezy:75517994"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/watercolor-nigiri.html",
+          "https://www.vecteezy.com/png/75517994-a-watercolor-illustration-of-a-vertical-stack-of-four-delicious-nigiri-sushi-pieces-including-salmon-tuna-and-avocado-on-a-transparent-background"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Artisanal Wood-Fired Neapolitan Pizza and Fresh Basil Pizzeria Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm stone-cream cotton paper, golden blistered sourdough crust, rich San Marzano tomato crimson, creamy fior di latte white, vibrant fresh basil leaf green",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 appetizing Italian culinary watercolor background designed for artisanal wood-fired pizzerias, neighborhood trattoria menus, gourmet pizza-box inserts, and hospitality web headers. Work on a full-bleed sheet of warm stone-cream cold-pressed cotton watercolor paper with authentic fine fiber grain. Compose a richly detailed, authentic hand-painted watercolor view cropping gracefully into only the lower-left corner and left margin: a freshly baked Neapolitan Margherita pizza showing blistered leopard-spotted sourdough crust, lush San Marzano tomato sauce, melted creamy mozzarella pools, and crisp emerald basil leaves paired with two scattered cherry tomatoes and a sprig of fresh oregano. Strictly avoid embedded brush lettering such as 'Pizza Neapolitan', flat yellow cartoon wedges, or heavy dark checkered tablecloths. Keep over 64 percent of the central and right canvas serenely open warm cotton paper so pizza menus, pricing columns, and Italian restaurant headings print with effortless clarity. Light flatly with soft daylight. Deliver one flat opaque full-bleed raster background strictly free of text, lettering, logos, watermarks, or frames.",
+      "negative_prompt": "text, Pizza Neapolitan lettering, brush calligraphy words, menu titles, logos, watermarks, flat yellow cartoon pizza clipart, pepperoni icon vector, red checkered tablecloth, centered whole pizza with no copy space, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 7 · 精品餐饮与酒吧菜单背景 (Food & Drink / Italian Pizzeria Menu)",
+        "base_topic": "意式窑烤玛格丽特那不勒斯披萨与鲜罗勒叶手绘水彩 16:9 餐厅菜单底图（旧 W68 升格，全仓 0 命中）",
+        "buyer_persona": "全球精品窑烤披萨店与意式小馆设计师、高端冷冻/手工披萨包装与外送平台品牌团队",
+        "design_reuse_cases": [
+          "窑烤披萨店、意式小酒馆 16:9 横版纸质/电子屏菜单与招牌横幅",
+          "手工酸面团披萨礼盒插页、优惠券与外送平台门店头图背景",
+          "意式烘焙与地中海美食博客、菜谱专栏无字手绘插画背景"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 pizza / neapolitan 命中均为 0；披萨菜单是全球体量最庞大、复购最稳定的高频餐饮商用素材刚需之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:79727496）上方直接写死巨型黑字“Pizza Neapolitan”且配低幼扁平亮黄矢量披萨，严重缺乏精品手工水彩餐单质感。",
+        "distinctiveness": "精细描绘真实意式窑烤“豹纹焦边”手工饼皮、鲜红圣马扎诺番茄酱与嫩绿罗勒的水彩质感，左下裁切入画并留出右中部 64% 暖白棉纸正文区，零嵌字可直接商用。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 pizza / neapolitan 命中均为 0），与历史意式提拉米苏与意大利面图谱精准错位，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:79727496",
+          "Vecteezy:74692462"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/stock-illustration-vector-illustration-neapolitan-pizza-hand-lettering-isolated-white-background-template-restaurants-menu-pizzeria-image79727496",
+          "https://www.vecteezy.com/free-vector/neapolitan-pizza?page=2"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Seamless Hand-Painted Warm Brioche, Butter Curl, and Coffee Bean Bakery Wrap Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "palette": "warm unbleached cream pastry paper, rich egg-washed golden brioche amber, soft cultured ivory butter curl, deep espresso coffee bean brown, subtle toasted crust ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 seamless repeating gourmet watercolor surface pattern designed for boutique French boulangerie greaseproof wrapping paper, artisanal bakery boxes, coffee-shop takeaway bags, and editorial café branding. Work across a warm unbleached cream cotton-paper ground showing gentle tactile tooth. Arrange evenly spaced, charmingly detailed hand-painted watercolor motifs in a balanced, airy all-over toss repeat: glossy golden braided brioche loaves, fluted mini brioche à tête buns, delicate pale-ivory curled butter pats, scattered roasted dark espresso beans, and tiny golden wheat spikes—each painted with warm culinary realism and soft translucent watercolor layering. Strictly reject garish purple frosting cupcakes, pink cartoon donuts, flat isometric kitchen vectors, or crowded clutter. Keep generous breathing room of warm cream paper around every pastry so the seamless tile repeats crisply from edge to edge for packaging printing, fabric aprons, and café wallpaper. Light evenly with flat daylight. Deliver one flat opaque full-bleed raster pattern strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, bakery lettering, logos, watermarks, purple frosting cupcakes, neon pink cartoon donuts, flat isometric kitchen oven vector, piping bag clipart, dark black background, dense overlapping food pile, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 8 · 烘焙包装、茶饮与世界风味餐厅菜单 (Bakery Packaging / Seamless Pattern)",
+        "base_topic": "法式金黄布里欧修面包（Brioche）、奶油卷与咖啡豆手绘水彩烘焙包装无缝花纹（旧 W53 升格，全仓 0 命中）",
+        "buyer_persona": "精品法式烘焙坊与手工面包店包装设计师、早午餐咖啡馆防油纸/外带袋印刷方、美食布艺周边品牌",
+        "design_reuse_cases": [
+          "法式烘焙坊防油垫纸、牛皮/暖白外带纸袋与糕点礼盒无缝包装纹",
+          "精品早午餐咖啡馆菜单封底、桌垫纸与品牌视觉延展印花",
+          "厨房亚麻茶巾、烘焙围裙及美食文创贴纸底纸无缝印花母版"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 brioche 命中为 0；法式精品烘焙包装无缝防油纸花纹是欧美烘焙与咖啡品牌全年高频采购的高转化细分。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:237795）竟是紫红糖霜甜甜圈与纸杯蛋糕卡通等距厨房图，完全缺乏高级法式金黄布里欧修与黄油卷的手绘水彩包装格调。",
+        "distinctiveness": "以金黄亮泽蛋液烤色的法式布里欧修、淡奶白黄油卷与深烘咖啡豆组成低饱和暖调水彩散点无缝纹，留白舒朗高级，直接适配精品烘焙坊包装与餐饮周边印刷。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 brioche 命中为 0），区别于历史可颂/欧包纹样（侧重金黄布里欧修+奶油卷+咖啡豆早午茶组合），通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 24,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 14,
+          "material_credibility": 9,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:237795",
+          "Dreamstime:350294682"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/vector-art/237795-brioche-bakery-food-vector-pattern",
+          "https://www.dreamstime.com/illustration/baked-brioche.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Artisanal Brown Sugar Boba Milk Tea Vertical Cafe Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm milky oat-cream cotton paper, caramelized brown-sugar tiger-stripe syrup, velvety milk-tea caramel beige, glossy dark tapioca boba pearls, muted tea-leaf sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 refined artisanal cafe beverage menu background tailored for modern Taiwanese boba tea houses, specialty Asian dessert cafes, mobile ordering apps, and vertical beverage promotions. Work on a full-bleed heavy sheet of warm milky-oat cold-pressed cotton watercolor paper showing subtle natural grain. Compose a tempting, artistically brushed watercolor vignette anchored neatly in the lower-right corner and bottom third: one tall clear glass of iced brown-sugar boba milk tea showcasing swirling caramelized amber-brown sugar tiger stripes melting into creamy milk tea over dark glossy tapioca pearls, topped with a clean reusable glass straw and flanked by two delicate rolled roasted oolong tea leaves and scattered tapioca pearls. Strictly avoid smiling kawaii cartoon cup mascots, cheap plastic takeaway studio lineups, pink graffiti walls, or embedded menu lettering. Keep the upper 62 percent open, airy warm oat-cream paper so drink flavors, sweetness levels, and cafe pricing read effortlessly. Light flatly with soft daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, Boba Tea lettering, menu prices, kawaii smiling cartoon faces on cups, row of disposable plastic cups on pink studio table, neon graffiti, comic outlines, isolated clipart on pure white, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 8 · 烘焙包装、茶饮与世界风味餐厅菜单 (Food & Drink / Specialty Tea Cafe)",
+        "base_topic": "精品手绘水彩黑糖虎纹珍珠奶茶（Brown Sugar Boba）9:16 竖版茶饮店菜单底图（新 0 命中）",
+        "buyer_persona": "北美/欧洲/亚太精品新茶饮与珍珠奶茶品牌设计师、移动点单小程序界面视觉与社媒营销团队",
+        "design_reuse_cases": [
+          "现代精品奶茶店、台式甜品馆 9:16 竖屏灯箱菜单与手机点单页背景",
+          "新品季（黑糖/乌龙/鲜乳茶）Instagram Stories 及门店立牌水彩衬底",
+          "即饮奶茶礼盒、茶饮品牌联名宣传卡片暖调手绘视觉背景"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 boba / bubble tea 命中均为 0；精品新茶饮在欧美、澳洲及东南亚门店高速扩张，高颜值手绘水彩菜单需求极大。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:107273264）为一次性塑料杯一字排开在粉白桌上的廉价棚拍，其他检索结果充斥萌系笑脸卡通涂鸦，极度稀缺成熟高级的精品手绘水彩茶饮竖版菜单。",
+        "distinctiveness": "彻底告别幼态卡通笑脸与廉价塑料杯，以通透玻璃杯中流淌的焦糖黑糖挂壁纹与细腻珍珠水彩落位右下底边，上方 62% 燕麦奶白棉纸留白专为饮品分类、甜度冰度与价目表服务。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 boba / bubble tea 命中均为 0），填补现代亚洲新茶饮竖版菜单空白，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:107273264",
+          "Vecteezy:2036564"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/photos-images/bubble-tea-illustration.html",
+          "https://www.vecteezy.com/free-vector/boba-tea"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Artisanal Mexican Street Tacos and Fresh Lime Wedge Taqueria Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm creamy limestone paper, toasted golden heirloom corn tortilla, fresh zesty lime green, vibrant cilantro leaf, warm roasted salsa terracotta, crisp pickled red onion magenta",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 vibrant yet refined culinary watercolor background crafted for modern upscale taquerias, craft margarita bars, gourmet food-truck menus, and Mexican restaurant websites. Work on a full-bleed heavy sheet of warm creamy cotton watercolor paper with authentic tactile grain. Anchor a fresh, appetizing hand-painted watercolor vignette exclusively along the lower-left third and bottom-left edge: two artisanal soft heirloom corn tortillas folded neatly with savory fillings, crisp slices of fresh green radish, pickled pink onion ribbons, and fragrant cilantro leaves paired beside two juicy fresh lime wedges and a tiny ceramic salsa bowl. Strictly avoid loud fiery red-orange ink splatters crowding all four borders, cartoon sombreros, or cluttered nacho piles. Preserve a spotless, breathable 65-percent warm cream cotton paper zone across the center and right half so taco varieties, salsa pairings, and modern restaurant typography print with unmistakable legibility. Light flatly with crisp studio daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, Mexican menu lettering, logos, watermarks, crowded orange red splatter frame around all edges, cartoon sombrero hat, chili pepper mascot, cluttered tortilla chips border, heavy dark ink sketch, isolated white clipart sheet, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 8 · 烘焙包装、茶饮与世界风味餐厅菜单 (Food & Drink / Modern Taqueria Menu)",
+        "base_topic": "现代精品墨西哥玉米卷（Artisanal Street Tacos）与鲜青柠手绘水彩 16:9 餐厅菜单底图（新 0 命中）",
+        "buyer_persona": "北美及全球现代墨西哥餐吧（Taqueria）设计师、餐车与精品外卖品牌、美食节与饮品营销团队",
+        "design_reuse_cases": [
+          "现代精品墨西哥餐厅、Taco Bar 16:9 横版菜品/饮品菜单与官网头图",
+          "每周 Taco Tuesday 促销横幅、美食市集海报与餐饮外卖平台背景",
+          "手工玉米饼、墨西哥辣酱与调味料电商包装手绘水彩主视觉"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 taco / taqueria 命中均为 0；墨西哥塔可是北美消费量最大、全年刚需的餐饮菜单主题之一。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:350410399）四周塞满燥热大红大黄泼墨、草帽与玉米片，视觉拥挤杂乱且为竖幅，缺乏清爽现代的 16:9 精品餐吧水彩留白底图。",
+        "distinctiveness": "彻底告别老土草帽与满框辣红泼墨，以手工玉米饼、酸腌紫洋葱、鲜香菜与翠绿青柠角的清新水彩落位于左下角，右中部 65% 干净暖棉纸让现代餐单排版清爽利落。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 taco / taqueria 命中均为 0），与本轮 C24 塔拉维拉节庆瓷砖边框（节庆装饰）完美互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 8,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:350410399",
+          "Dreamstime:150491135"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/watercolor-mexican-food-menu-template-tacos-nachos-chili-peppers-sombrero-illustration-vibrant-cuisine-ideal-image350410399",
+          "https://www.dreamstime.com/illustration/tacos-watercolor.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Mediterranean Mezze Hummus Bowl, Olive Oil, and Warm Pita Restaurant Menu Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural cream watercolor paper, silky chickpea hummus ivory, golden-green cold-pressed olive oil swirl, toasted blistered pita tan, ruby sumac spice speckle, muted olive-leaf sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K horizontal 16:9 sunlit Mediterranean culinary watercolor background designed for modern Levantine and Greek restaurants, healthy Mediterranean cafes, recipe book spreads, and artisanal food packaging. Work across a full-bleed heavy sheet of warm cream cold-pressed cotton watercolor paper with gentle organic grain. Anchor a refined, appetizing watercolor culinary vignette strictly along the right third and lower-right margin: a handmade matte stoneware bowl of creamy swirled hummus drizzled with golden-green olive oil, toasted chickpeas, and a pinch of ruby sumac resting beside two warm charred pita bread wedges, a small olive-leaf sprig, and three plump Kalamata olives. Strictly avoid overcrowded full-frame banquet platters stuffed edge-to-edge with six cluttered side dishes on stark white. Preserve a luminous, completely open 65-percent warm cream cotton paper field across the left and upper-center so mezze sharing menus, nutrition notes, and editorial headlines read effortlessly. Illuminate flatly with soft natural daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, menu labels, logos, watermarks, overcrowded centered full-frame platter with six crowded bowls, stark pure white clipart background, cartoon outlines, heavy black ink doodle, cutlery clutter, decorative border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 8 · 烘焙包装、茶饮与世界风味餐厅菜单 (Food & Drink / Healthy Mediterranean Menu)",
+        "base_topic": "地中海轻食鹰嘴豆泥（Hummus）、橄榄油与烤皮塔饼手绘水彩 16:9 餐厅菜单底图（新 0 命中）",
+        "buyer_persona": "地中海/希腊/中东轻食餐厅与健康沙拉品牌设计师、营养食谱博主、有机鹰嘴豆泥/橄榄油食品包装团队",
+        "design_reuse_cases": [
+          "地中海与中东现代轻食餐厅 16:9 横版 Mezze 分享菜单与官网头图",
+          "健康饮食/地中海饮食法（Mediterranean Diet）电子书、课程与博客横幅",
+          "精品鹰嘴豆泥、冷榨橄榄油及烘焙皮塔脆片品牌包装手绘底图"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 hummus / mezze / pita 命中均为 0；地中海饮食（Mediterranean Diet）连年位居欧美健康饮食与精品餐饮趋势榜首。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:372351023）纯白底正中摆满整盘巨型鹰嘴豆泥与 6 个配菜碟，四边挤爆零留白，根本无法叠字排菜单。",
+        "distinctiveness": "克制精简为一只手工陶碗丝滑鹰嘴豆泥（点缀金绿橄榄油与红漆树粉）、两角烤皮塔饼与几粒卡拉马塔橄榄，优雅退居右侧三分之一，左中部 65% 暖棉纸开阔易用。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 hummus / mezze / pita 命中均为 0），与历史牛油果沙拉在菜系与陶碗轻食风味上截然不同，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:372351023",
+          "Dreamstime:372352669"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/vibrant-watercolor-painting-depicts-delicious-mezze-platter-perfect-sharing-platter-includes-creamy-hummus-warm-image372351023",
+          "https://www.dreamstime.com/vibrant-watercolor-painting-showcases-delectable-mediterranean-mezze-platter-featuring-creamy-hummus-warm-pita-bread-juicy-image372352669"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Blush King Protea and Silver Foliage Minimalist Vertical Bridal Invitation Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural ivory cotton paper, dusty blush-rose protea bracts, creamy silver-velvet flower crown, muted dusty-sage botanical leaves, soft warm terracotta undertone",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 contemporary luxury botanical watercolor stationery background designed for modern bohemian wedding invitations, save-the-date cards, boutique florist branding, and high-end event programs. Work on a full-bleed heavy sheet of warm ivory cold-pressed cotton rag watercolor paper displaying authentic fine fiber texture. Anchor a poised, sculptural hand-painted botanical cluster exclusively across the lower-left third and climbing lightly up the lower-left edge: one large velvety dusty-blush King Protea bloom with layered pale rose-coral bracts and creamy silver-white center paired with slender muted dusty-sage silvery leaves and two tiny blush botanical buds. Strictly avoid outdated black wrought-iron scrollwork arches, rigid oval frames, cartoon petal outlines, or stark white cutouts. Keep the upper and right-center 62 percent completely clean, luminous warm ivory cotton paper so refined bridal calligraphy, monograms, and ceremony dates read with bespoke stationery artistry. Illuminate evenly with flat gallery daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, wedding invitation wording, logos, watermarks, dated black wrought-iron scroll arch frame, rigid geometric gold hexagon border, cartoon flat protea sticker, tropical palm jungle clutter, stark pure white background, envelope mockup, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 9 · 零命中高定花卉、海洋自然与水疗竖版壁纸 (Wedding / Stationery / Botanical)",
+        "base_topic": "粉晕帝王花（King Protea）与灰银叶手绘水彩 9:16 极简波西米亚高定婚礼请柬底图（新 0 命中）",
+        "buyer_persona": "欧美/澳洲波西米亚高定婚礼请柬设计师、精品花艺工作室品牌方、高端婚礼印刷模板平台卖家",
+        "design_reuse_cases": [
+          "现代波西米亚与户外庄园婚礼 9:16 竖版请柬、Save-the-Date 与仪式程序单",
+          "精品花艺品牌、新娘高定礼服与香氛社媒竖屏故事主背景",
+          "手工棉纸贺卡与高端女性沙龙活动电子邀请函留白衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 protea 命中为 0；帝王花（King Protea）是欧美及澳洲现代婚礼请柬市场辨识度极高、客单价突出的常青花卉刚需。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:150782699）采用过时的黑铁艺细卷花拱门配迷你僵硬花朵，缺乏当代大尺度手工水彩帝王花与暖棉纸高留白审美。",
+        "distinctiveness": "舍弃过时黑线卷草拱门与六边形金框，用极具雕塑感的大朵烟粉帝王花水彩与银灰叶片落位左下角，上方与右侧 62% 纯净暖象牙棉纸尽显当代高定纸品气场。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 protea 命中为 0），与历史酒红牡丹、绯红银莲花及甜豌豆在花型雕塑感与低饱和烟粉色调上完全区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:150782699",
+          "Dreamstime:461319605"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/protea-wedding-invitation.html",
+          "https://www.dreamstime.com/illustration/invitation-protea.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Pale Ivory Phalaenopsis Moth Orchid Vertical Spa and Skincare Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm luminous alabaster paper, pure translucent ivory orchid petals, soft pale butter-gold orchid lip, calm botanical olive-jade leaves, whisper-soft pearl wash shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 serene minimalist botanical watercolor background crafted for luxury day-spa menus, prestige skincare launches, holistic wellness branding, and modern bridal invitations. Work across a full-bleed sheet of warm luminous alabaster-ivory cold-pressed cotton watercolor paper with whisper-fine tooth. Compose a single graceful arching stem of white Phalaenopsis moth orchids entering delicately from the upper-right margin and curving gently down along the right edge—featuring luminous translucent ivory petals, subtle pale butter-champagne throats, unopened buds, and two understated olive-sage basal leaves near the lower-right edge. Strictly avoid centered rigid vertical orchid stalks blocking the title axis, harsh stark-white isolated PNG cutouts, or clichéd spa stones and rolled towels. Preserve an expansive, tranquil 65-percent warm alabaster copy zone across the left and center-lower canvas so skincare headlines, spa treatment menus, and quiet serif typography breathe effortlessly. Light flatly with soft gallery daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, spa menu lettering, logos, watermarks, centered straight orchid clipping blocking middle, black massage stones, rolled white towels, candles, bamboo sticks, bright magenta purple orchids, stark pure white digital cutout, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 9 · 零命中高定花卉、海洋自然与水疗竖版壁纸 (Wellness / Spa / Luxury Skincare)",
+        "base_topic": "奶白蝴蝶兰（Phalaenopsis Orchid）右缘垂枝手绘水彩高端水疗与护肤 9:16 竖版背景（新 0 命中）",
+        "buyer_persona": "五星级酒店水疗中心（Luxury Spa）、轻奢护肤品与医美诊所视觉团队、极简婚礼与东方花艺设计师",
+        "design_reuse_cases": [
+          "高端水疗馆 9:16 竖版护理价目表（Spa Treatment Menu）与预约宣传海报",
+          "抗衰/亮白高端护肤品与白花香氛 Instagram / 小红书竖屏新品背景",
+          "静奢极简风现代婚礼请柬、礼盒插卡与高端会所品牌画册衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 orchid / phalaenopsis 命中均为 0；白蝴蝶兰是高端水疗、奢华护肤与现代极简婚礼最具普适性的常青优雅视觉符号。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:178177698）将直立蝴蝶兰硬插纯白底正中央完全堵死标题中轴，而实拍图则充斥陈旧黑按摩石与卷毛巾套路。",
+        "distinctiveness": "彻底告别黑石头+卷毛巾套路，将轻盈弯垂的透明水彩奶白蝴蝶兰花枝收束于右缘弧线，左中 65% 暖雪花石膏棉纸如空气般清净，水疗价目表与护肤主标题排版极度舒展。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 orchid / phalaenopsis 命中均为 0），与本轮 C33 帝王花及 C36 大丽花在清冷极简水疗语境上精准互补，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:178177698",
+          "Dreamstime:37016561"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/illustration/white-orchid-background.html",
+          "https://www.dreamstime.com/photos-images/spa-white-orchids.html"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Coastal Nautilus Shell and Botanical Seaweed Vertical Resort Menu and Wallpaper",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural sand-ivory archival paper, warm russet-cinnamon nautilus stripes, pearlescent oyster cream, muted coastal Prussian-teal kelp fronds, pale seafoam watercolor wash",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 refined 19th-century natural-history marine watercolor background crafted for luxury coastal resort menus, seaside boutique hotels, summer bridal stationery, and fine editorial wallpapers. Work across a full-bleed heavy sheet of warm sand-ivory cold-pressed cotton archival paper showing authentic tactile grain. Anchor an exquisite, museum-grade hand-painted marine botanical composition solely along the lower third and sweeping subtly up the lower-left edge: one finely shaded chambered nautilus shell in warm russet-terracotta and pearlescent ivory paired with two delicate botanical pressed seaweed and kelp fronds brushed in muted coastal slate-teal and pale seafoam—strictly excluding childish cartoon fish, cute nursery starfish doodles, bright neon bubbles, or shiny 3D silver logos. Preserve a serene, untouched 62-percent warm sand-ivory cotton paper expanse across the upper and center-right canvas so coastal resort dining menus, seaside wedding itineraries, or refined headers print with timeless natural-history poise. Light flatly with soft daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, childish nursery cartoon fish, cute smiling starfish, bright blue bubbles, dense scattered toddler seamless pattern, 3D metallic silver shell logo, golden ratio math spiral diagram, stark pure white cutout, border frame, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 9 · 零命中高定花卉、海洋自然与水疗竖版壁纸 (Coastal Resort / Editorial / Marine Art)",
+        "base_topic": "19 世纪博物学水彩鹦鹉螺（Nautilus Shell）与青灰海藻 9:16 海岸度假村菜单与壁纸底图（新 0 命中）",
+        "buyer_persona": "海滨五星级度假村与游艇俱乐部设计团队、海岸目的地婚礼纸品设计师、精品家纺与海洋科普出版方",
+        "design_reuse_cases": [
+          "海滨精品酒店、海岛度假村 9:16 竖版餐厅/水疗菜单与客房欢迎卡",
+          "目的地海滩婚礼请柬、行程卡与夏日游艇晚宴高定博物学风格底图",
+          "高端沿海家居装饰画、海洋护肤品牌故事竖屏封面衬底"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 nautilus / seashell / seaweed 命中均为 0；博物学风格高级海洋贝壳插画在欧美海岸婚礼、度假酒店与夏季营销中溢价极高。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Vecteezy:45737627）为幼童育儿房风涂鸦小鱼海星，或 3D 银色鹦鹉螺 Logo 图标，极缺成人高审美博物学水彩竖版留白底图。",
+        "distinctiveness": "以 19 世纪自然博物学手绘水彩精细刻画红褐条纹鹦鹉螺与莫兰迪海蓝海藻，优雅收敛于左下底边，上方 62% 暖沙象牙棉纸散发出地中海/新英格兰高级海岸度假气质。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 nautilus / seashell / seaweed 命中均为 0），与本轮 C26 生蚝海鲜菜单（美食料理）在博物学艺术与酒店婚礼通用性上明确区分，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 17,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Vecteezy:45737627",
+          "Vecteezy:54665289"
+        ],
+        "source_urls": [
+          "https://www.vecteezy.com/free-vector/watercolor-seashell",
+          "https://www.vecteezy.com/free-vector/nautilus-shell"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Soft Blush Cafe au Lait Dahlia and Sage Foliage Vertical Bridal Stationery Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural ivory archival paper, creamy Cafe au Lait blush-apricot dahlia petals, soft dusty rose heart, muted silver-sage garden foliage, warm linen shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Paint a 4K vertical 9:16 romantic heirloom botanical watercolor stationery background crafted for fine-art wedding invitations, bridal shower menus, boutique perfumery campaigns, and luxury floral greeting cards. Work on a full-bleed heavy sheet of warm ivory cold-pressed cotton watercolor paper showing refined tactile grain. Anchor a lush yet unhurried hand-painted floral corner cluster exclusively in the upper-left corner and trailing lightly down the upper-left margin, balanced by a single tiny bud cluster tucked at the bottom-right corner: sumptuous Café au Lait dahlias with intricately layered creamy blush, soft champagne-peach, and muted rose-ivory petals nestled among delicate muted sage-olive garden leaves. Strictly avoid cool purple-magenta centered flowers surrounded by muddy blotchy watercolor splatters, cluttered full-page prints, or boxed frames. Preserve a generous, radiant 62-percent warm ivory cotton paper center so calligraphic wedding vows, couple monograms, and vertical editorial titles shine cleanly. Light evenly with flat studio daylight. Deliver one flat opaque full-bleed raster background strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, wedding text, logos, watermarks, cool purple centered single dahlia blocking middle, muddy purple splatter halo, neon hot pink petals, busy all-over wallpaper print, gold diamond frame, card mockup, envelopes, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "category": "Cat 9 · 零命中高定花卉、海洋自然与水疗竖版壁纸 (Wedding / Fine Stationery / Floral)",
+        "base_topic": "奶油裸粉拿铁大丽花（Café au Lait Dahlia）对角留白手绘水彩 9:16 高定婚礼请柬底图（新 0 命中）",
+        "buyer_persona": "欧美高端婚礼纸品工作室（Fine-Art Wedding Stationery）、婚庆礼宾品牌与高端香水/礼品视觉团队",
+        "design_reuse_cases": [
+          "夏末秋初与全年经典高定婚礼 9:16 竖版主请柬、回执卡与宴会菜单",
+          "精品香氛、伴手礼品牌社媒 Stories 与电子贺卡浪漫浅粉衬底",
+          "欧美主流婚礼请柬定制平台（Minted/Zola 风格）零文字通用水彩母版"
+        ],
+        "demand_evidence": "全仓 52 份历史队列（438 条资产）深度审计确认 dahlia 命中为 0；Café au Lait（拿铁裸粉）大丽花是欧美高端婚礼花艺与纸品设计圈最炙手可热的顶级花材，商业变现力极强。",
+        "supply_status": "Adobe Stock 原生页 403 停采（站内供给未知）；补充公开图库实看样本（Dreamstime:189959546）把冷调紫粉大丽花孤零零居中配一团发脏紫晕，横幅无排版区，极度缺乏暖裸粉拿铁大丽花对角高留白 9:16 纸品精品。",
+        "distinctiveness": "精准拿捏 Café au Lait 大丽花层次繁复却温柔高级的奶油香槟裸粉色，采用左上繁花垂落+右下轻点花蕾的对角呼应构图，中央 62% 纯净暖白棉纸专供英文手写体与花体字绽放。",
+        "similar_content_review": "已核查 GitHub main 全部 52 份历史队列（438 条资产中 dahlia 命中为 0），区别于历史深酒红牡丹与淡粉毛茛无缝纹，通过复核。",
+        "score_breakdown": {
+          "buyer_utility": 25,
+          "demand_evidence": 18,
+          "differentiation": 9,
+          "composition_usability": 15,
+          "material_credibility": 8,
+          "timeliness": 7,
+          "portfolio_diversity": 5
+        },
+        "reference_ids": [
+          "Dreamstime:189959546",
+          "Dreamstime:197513181"
+        ],
+        "source_urls": [
+          "https://www.dreamstime.com/pink-dahlia-watercolor-style-flower-illustration-background-invitation-card-birthday-image189959546",
+          "https://www.dreamstime.com/photos-images/dahlia-painting.html"
+        ]
+      }
+    }
+  ]
+}
