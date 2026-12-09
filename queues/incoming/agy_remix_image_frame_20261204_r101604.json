@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_FRAME_20261204_r101604",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:16:04+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Batch style-locked remix of remix_image_frame_20261202_r125442.json preserving item 1's 9:16 cold-pressed warm ivory cotton paper top-arch & lower-margin botanical drapery (65% blank center) and item 2's 16:9 cold-pressed warm alabaster asymmetrical upper-arch floral swag with raw-edge silk ribbon (65% open lower/central field), tailored to 2027 Easter/Spring brunch mimosa-anemone invitations and Mediterranean olive-jasmine garden wedding cards.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "remix_image_frame_20261202_r125442.json",
+      "source_run_id": "TF_REMIX_FRAME_20261202_r125442",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留原冷压棉纸透明水彩画风、画幅与 65% 居中排字留白结构，将第1条改为 2027 春季复活节/迎婴派对含羞草金合欢与白银莲花竖版请柬边框，第2条改为春夏花园婚礼橄榄枝白茉莉与鼠尾草丝带横版贺卡底图",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Spring Event & Easter Stationery",
+      "theme": "Hand-Painted Mimosa Wattle and White Anemone Vertical Spring Invitation Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton paper, soft buttercup mimosa yellow, crisp ivory anemone white, muted slate-indigo center, silvery eucalyptus sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 botanical invitation card background for 2027 Easter brunches, spring baby showers, seasonal garden-party invites, and vertical mobile event announcements. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper with authentic tactile tooth and subtle fiber grain. Arrange airy hand-painted watercolor sprays of fluffy soft-buttercup mimosa wattle acacia blooms, crisp ivory-white anemone blossoms with dark slate-indigo centers, delicate pale yellow buds, and silvery-sage eucalyptus leaves draping gracefully across the top arch and anchoring the lower margin. Leave a pristine central vertical copy area covering sixty-five percent of the canvas completely clear of flowers, lines, or inner frames for effortless typography. Render with luminous wet-on-dry watercolor glazes, organic petal translucency, and soft diffused studio daylight. Output one opaque flat image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, invitation lettering, dates, monograms, lorem ipsum, typos, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector flowers, Easter bunnies, eggs, harsh neon yellow, heavy gold geometric borders, pink roses, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-painted translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper, keeping the tactile tooth, airy top-and-bottom floral drapery, and soft studio daylight while adapting tones to sunny mimosa yellow, crisp white anemone, and silvery eucalyptus.",
+        "buyer_persona": "Event stationers, spring brunch hospitality marketers, baby shower template creators, and boutique card publishers.",
+        "buyer_use_case": "Printable Easter brunch invitation, gender-neutral spring baby shower card, Women's Day floral greeting, and vertical mobile story invite.",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper botanical arch and lower margin anchor, completely free of lines or obstructions.",
+        "differentiation_reason": "Replaces romantic pink Valentine roses with a sunlit gender-neutral mimosa wattle and white anemone palette versatile across Women's Day, Easter brunch, and spring baby showers.",
+        "metadata_seed_keywords": [
+          "mimosa watercolor border",
+          "white anemone card background",
+          "spring invitation frame",
+          "easter brunch stationery",
+          "cold pressed cotton paper",
+          "vertical copy space floral",
+          "eucalyptus yellow botanical",
+          "baby shower watercolor invite"
+        ],
+        "trend_signal": "Peak 2027 Q1-Q2 commercial stationery lead window for International Women's Day (mimosa motif), Easter brunch, and spring baby shower invitations.",
+        "remixed_from": {
+          "source_file": "remix_image_frame_20261202_r125442.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Blush Pink Rose Vertical Valentine Greeting Card Border Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Wedding & Garden Party Stationery",
+      "theme": "Hand-Painted Olive Branch, White Jasmine and Sage Silk Ribbon Horizontal Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, silvery olive green, crisp star-jasmine white, muted dusty sage ribbon, pale warm stone",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom botanical stationery background for 2027 spring-summer garden weddings, save-the-date cards, culinary tasting menus, and appreciation gift certificates. Compose across a full-bleed sheet of cold-pressed warm alabaster cotton watercolor paper showing subtle tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor silvery-green Mediterranean olive branches, delicate star-shaped white jasmine blossoms, tiny cream flower buds, and a trailing raw-edge muted dusty-sage silk ribbon curving along the top edge and tapering gently down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for clean typography without tight geometric frames. Render in translucent botanical watercolor with subtle wet-edge pigment blooms and soft morning daylight. Deliver one opaque flat image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, placeholder greeting messages, dates, monograms, logos, watermarks, brand labels, mockups, people, faces, cramped diamond frame, stark pure white digital void, isolated centered clipart, pink carnations, blue hydrangea, harsh neon green, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with subtle wet-edge pigment blooms on cold-pressed warm alabaster cotton paper, faithfully retaining the asymmetrical upper-arch swag and trailing raw-edge silk ribbon while shifting to silvery olive branches, white jasmine, and sage silk.",
+        "buyer_persona": "Luxury wedding stationers, Mediterranean hospitality venues, boutique gift-voucher designers, and seasonal newsletter art directors.",
+        "buyer_use_case": "Horizontal save-the-date card, garden wedding reception menu, spa gift certificate backdrop, and spring-summer retail email banner.",
+        "copy_space": "Expansive uninterrupted central and lower horizontal cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper olive-and-jasmine swag.",
+        "differentiation_reason": "Offers a timeless green-and-ivory Mediterranean olive branch and star-jasmine botanical suite with sage silk ribbon, completely distinct from pink carnations and blue hydrangea.",
+        "metadata_seed_keywords": [
+          "olive branch watercolor border",
+          "white jasmine card background",
+          "sage silk ribbon stationery",
+          "garden wedding card frame",
+          "cold pressed alabaster paper",
+          "horizontal blank copy space",
+          "mediterranean greenery watercolor",
+          "botanical menu backdrop"
+        ],
+        "trend_signal": "High 2027 Q1-Q2 wedding stationery, outdoor garden reception, and quiet-luxury greenery invitation search demand across US and EU.",
+        "remixed_from": {
+          "source_file": "remix_image_frame_20261202_r125442.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Ruffled Carnation and Silk Ribbon Mother's Day Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}

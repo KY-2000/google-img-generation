@@ -1,0 +1,115 @@
+{
+  "run_id": "TF_commercial_background_2026W44_marketing_camera_seller_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-10-28T16:54:30+08:00",
+  "research": {
+    "product_line": "marketing_pack",
+    "pack_name": "Camera Seller Marketing Pack",
+    "market_scope": "Independent camera shops, equipment renters and used-camera resellers",
+    "selection_note": "Editorial scores only, not verified acceptance probability or sales demand",
+    "id_status": "PENDING_REPO_ALLOCATION",
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_id": "AST990056",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Secondhand Mirrorless Camera Shop Hero",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "chalk ivory, graphite, warm sand, olive, soft steel blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for used-camera inventory or trade-in website banner, intended for independent used-camera dealer. SCENE: At far right display one original generic unbranded mirrorless camera body with realistic lens mount and one short plain prime lens on a clean low pedestal. An unmarked microfiber cloth sits beside it. Neutral product-store shadows; do not resemble a particular recognizable proprietary camera design or brand trade dress. COMPOSITION AND COPY SPACE: Left 60 percent open ivory-to-sand studio wall for retailer offer and editable text. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "independent used-camera dealer",
+        "buyer_use_case": "used-camera inventory or trade-in website banner",
+        "copy_space": "Left 60 percent open ivory-to-sand studio wall for retailer offer and editable text.",
+        "original_asset_id": "PENDING_CAM_001",
+        "differentiation_reason": "Specific used-camera stock and trade-in use case, clean IP-safe unbranded design",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990057",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Travel Camera Rental Ready Kit Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sea mist blue, warm off-white, graphite, muted orange, sandy beige",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for travel camera rental weekend story promotion, intended for action-camera rental company. SCENE: In bottom third present a plausible generic compact action camera in a plain protective case, a secured wrist strap, one small neutral carrying pouch and a removable unbranded battery pack on a travel counter. All accessories correctly scaled and grounded; no exact DJI, Insta360 or GoPro product silhouettes. COMPOSITION AND COPY SPACE: Upper 60 percent nearly plain light travel-blue surface for rental dates, offers and CTA; reserve smartphone safe areas. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "action-camera rental company",
+        "buyer_use_case": "travel camera rental weekend story promotion",
+        "copy_space": "Upper 60 percent nearly plain light travel-blue surface for rental dates, offers and CTA; reserve smartphone safe areas.",
+        "original_asset_id": "PENDING_CAM_002",
+        "differentiation_reason": "Functional travel-ready rental bundle rather than product glamour shot",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990058",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Camera Lens Inspection Service Banner",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm porcelain, slate blue, dark graphite, pale wood, sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for lens inspection and cleaning service webpage header, intended for independent camera repair and resale shop. SCENE: Right third contains a real-looking camera inspection bench with generic detached lens, clean microfiber cloth, small manual air blower and lens inspection lamp. Accurate physical placement; blower nozzle points safely away from glass. Avoid exploded diagrams and arbitrary electronics. COMPOSITION AND COPY SPACE: Left 60 percent softly textured pale wall left clear for service promise and booking link. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "independent camera repair and resale shop",
+        "buyer_use_case": "lens inspection and cleaning service webpage header",
+        "copy_space": "Left 60 percent softly textured pale wall left clear for service promise and booking link.",
+        "original_asset_id": "PENDING_CAM_003",
+        "differentiation_reason": "Credible inspection workbench, not a generic camera silhouette",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990059",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Beginner Creator Camera Kit Social Poster",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "oat beige, muted petrol, charcoal, warm apricot, light mint",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for beginner creator gear bundle mobile campaign, intended for camera accessories retailer. SCENE: At the lower edge show one unbranded compact interchangeable-lens camera, a physically plausible miniature tripod folded beside it, a plain camera strap and one closed soft case. No devices suspended midair, no impossible extra lens mounts, no recognizable product logos. COMPOSITION AND COPY SPACE: Top 58 percent smooth oat wall for reseller-added bundle name, price and link; preserve tall mobile UI zones. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "camera accessories retailer",
+        "buyer_use_case": "beginner creator gear bundle mobile campaign",
+        "copy_space": "Top 58 percent smooth oat wall for reseller-added bundle name, price and link; preserve tall mobile UI zones.",
+        "original_asset_id": "PENDING_CAM_004",
+        "differentiation_reason": "Accessible entry creator kit placement with modular generic equipment",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    }
+  ]
+}

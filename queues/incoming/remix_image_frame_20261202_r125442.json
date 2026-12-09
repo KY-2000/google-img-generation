@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_FRAME_20261202_r125442",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-02T12:55:56+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Batch style remix swapping the two cold-pressed cotton watercolor wedding stationery source concepts into 2027 Valentine's Day (9:16 blush pink roses) and Mother's Day (16:9 ruffled pink carnations with trailing silk ribbon) greeting card border backgrounds, preserving original aspect ratios, tactile cotton paper stock, translucent watercolor craft, and generous 65% typography copy space while adapting tonal palettes and avoiding all historical themes.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+      "source_run_id": "TF_category_crawler_20261130_r154816",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "把婚礼请柬改为情人节与母亲节贺卡底图，花材对应换成手绘水彩粉玫瑰与康乃馨，保留原本冷压棉纸与大片排字留白",
+      "source_item_indices": [
+        5,
+        6
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Romantic Greeting Stationery",
+      "theme": "Hand-Painted Blush Pink Rose Vertical Valentine Greeting Card Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "soft blush rose, petal pink, muted dusty mauve, tender sage green, warm ivory cotton paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 botanical greeting card background for 2027 Valentine's Day cards, romantic gift notes, florist flyers, and mobile holiday stories. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper with authentic tactile tooth and subtle fiber grain. Arrange airy hand-painted watercolor sprays of blush pink garden roses, soft petal-pink blooms, half-opened dusty mauve rosebuds, and slender sage leaves draping gracefully across the top arch and anchoring the lower margin. Leave a pristine central vertical copy area covering sixty-five percent of the canvas completely clear of flowers, lines, or inner frames for effortless typography. Render with luminous wet-on-dry watercolor glazes, translucent petal veining, and soft diffused studio daylight. Output one opaque flat image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, greeting card lettering, dates, monograms, lorem ipsum, typos, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector roses, garish neon red hearts, heavy gold geometric borders, centered bouquet blocking copy space, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-painted translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper, preserving the tactile tooth, airy top-and-bottom floral drapery, and soft studio daylight of source item 5 while adapting tones to blush garden roses.",
+        "buyer_persona": "Boutique greeting card designers, florist studios, independent stationers, and e-commerce romance marketers",
+        "buyer_use_case": "Printable Valentine's Day greeting cards, romantic gift enclosures, florist promotional stories, and digital love-note templates",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper floral arch and lower margin anchor, completely free of lines or obstructions",
+        "differentiation_reason": "Distinct from existing seamless rose wrap patterns and crimson anemone or burgundy peony cards by pairing airy blush-pink garden roses with a full-bleed vertical top-and-bottom cotton paper border built specifically for Valentine's Day typography",
+        "metadata_seed_keywords": [
+          "valentine card background",
+          "watercolor pink rose border",
+          "cold pressed cotton paper",
+          "romantic floral stationery",
+          "vertical greeting card frame",
+          "blush rosebud botanical art",
+          "blank copy space invitation",
+          "hand painted floral arch"
+        ],
+        "trend_signal": "Peak 2027-01 to 2027-02 commercial licensing lead window for elevated, non-cliche hand-painted Valentine's Day stationery and mobile gift stories",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Pastel Sweet Pea Vertical Printable Wedding Menu and Invitation Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Floral Gifting Stationery",
+      "theme": "Hand-Painted Ruffled Carnation and Silk Ribbon Mother's Day Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral pink, pastel carnation blush, soft apricot cream, powdery eucalyptus sage, warm alabaster paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom botanical greeting card background for 2027 Mother's Day cards, appreciation vouchers, brunch invites, and floral gift certificates. Compose across a full-bleed sheet of cold-pressed warm alabaster cotton watercolor paper showing subtle tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor ruffled pink and warm coral carnations, soft apricot buds, narrow powdery sage leaves, and trailing ivory silk ribbon curving along the top edge and tapering gently down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for clean typography without tight geometric frames. Render in translucent botanical watercolor with wet-edge pigment blooms and soft morning daylight. Deliver one opaque flat image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, placeholder greeting messages, dates, monograms, logos, watermarks, brand labels, mockups, people, faces, cramped diamond frame, stark pure white digital void, isolated centered flower clipart, harsh neon magenta shading, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with nuanced wet-edge pigment blooms on cold-pressed warm alabaster cotton paper, faithfully retaining source item 6's asymmetrical upper-arch floral swag and raw-edge silk ribbon while shifting to ruffled coral-blush carnations.",
+        "buyer_persona": "Greeting card publishers, hospitality brunch marketers, luxury spa and florist gift-voucher designers, and email campaign creators",
+        "buyer_use_case": "Horizontal Mother's Day greeting cards, printable gift certificates, brunch event banners, and seasonal newsletter headers",
+        "copy_space": "Expansive uninterrupted central and lower horizontal cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper carnation-and-ribbon arch",
+        "differentiation_reason": "Introduces ruffled pink and coral-blush carnations—entirely absent from historical themes—paired with trailing silk ribbon in a warm alabaster horizontal card border distinct from prior blue hydrangea wedding suites",
+        "metadata_seed_keywords": [
+          "mothers day card background",
+          "watercolor pink carnation border",
+          "silk ribbon floral arch",
+          "cold pressed alabaster paper",
+          "horizontal greeting card frame",
+          "coral blush botanical watercolor",
+          "blank gift voucher backdrop",
+          "spring floral stationery art"
+        ],
+        "trend_signal": "Advance 2027-01 to 2027-03 commercial stock purchasing window for UK and international Mother's Day gifting, brunch promotions, and heirloom greeting cards",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Pale Blue Hydrangea and Silk Ribbon Upper-Arch Wedding Invitation Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}

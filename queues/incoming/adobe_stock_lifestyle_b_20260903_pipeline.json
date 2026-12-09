@@ -1,0 +1,82 @@
+{
+  "run_id": "TF_LIFESTYLE_B_20260903",
+  "topic_finder_version": "TF_LIFESTYLE_B_V1",
+  "generated_at": "2026-09-03T12:15:00+08:00",
+  "assets": [
+    {
+      "asset_id": "AST000021",
+      "domain": "Everyday Technology",
+      "theme": "Wireless Earbuds Charge-and-Pack Routine",
+      "source_type": "EVERGREEN",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Earbuds placed into open case",
+      "icon_2": "Charging cable connected to case",
+      "icon_3": "Closed charged earbud case",
+      "icon_4": "Earbud case packed into pouch",
+      "palette": "soft rounded monoline colors: charcoal #263238, muted sage #A9C7BE, dusty coral #E7A8A0",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_B_V1"
+    },
+    {
+      "asset_id": "AST000022",
+      "domain": "Swimwear Care",
+      "theme": "Wet Swimwear Rinse-and-Dry Routine",
+      "source_type": "EVERGREEN",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Used swimsuit ready to rinse",
+      "icon_2": "Swimsuit under rinse stream",
+      "icon_3": "Swimsuit drying on hanger",
+      "icon_4": "Dry folded swimwear in pool bag",
+      "palette": "soft rounded monoline colors: charcoal #263238, muted aqua #85B8C8, dusty coral #E7A8A0",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_B_V1"
+    },
+    {
+      "asset_id": "AST000023",
+      "domain": "Sustainable Household",
+      "theme": "Pantry Refill Jar Restocking Routine",
+      "source_type": "EVERGREEN",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Empty pantry jar",
+      "icon_2": "Dry goods scooped into jar",
+      "icon_3": "Jar sealed with lid",
+      "icon_4": "Filled jar returned to shelf",
+      "palette": "soft rounded monoline colors: charcoal #263238, muted ochre #C9B27A, pale sage #A9C7BE",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_B_V1"
+    },
+    {
+      "asset_id": "AST000024",
+      "domain": "Local Services",
+      "theme": "Neighbourhood Key Duplication Pickup",
+      "source_type": "EVERGREEN",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Original key presented",
+      "icon_2": "Key blank placed in cutting machine",
+      "icon_3": "Original and duplicate keys matched",
+      "icon_4": "Finished key handed to customer",
+      "palette": "soft rounded monoline colors: charcoal #263238, muted gold #D7B76A, pale sage #A9C7BE",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_B_V1"
+    },
+    {
+      "asset_id": "AST000025",
+      "domain": "Creative Hobbies",
+      "theme": "Beginner Pottery Studio Session",
+      "source_type": "EVERGREEN",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Clay prepared on pottery board",
+      "icon_2": "Bowl shaped by two hands",
+      "icon_3": "Cup glazed with brush",
+      "icon_4": "Finished pottery mug",
+      "palette": "soft rounded monoline colors: charcoal #263238, terracotta #C98E72, pale sage #A9C7BE",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_B_V1"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "run_id": "TF_commercial_background_20261031_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-10-31T13:01:32+08:00",
+  "research": {
+    "product_line": "commercial_background",
+    "research_date": "2026-10-31",
+    "candidate_count": 36,
+    "selected_count": 8,
+    "evergreen_count": 6,
+    "timely_count": 2,
+    "score_note": "Editorial priority score, not demand volume, acceptance probability, downloads or revenue. Official sources support context or recurring event dates; buyer-use plausibility is inference.",
+    "id_verification": {
+      "database": "C:\\Users\\tanke\\OneDrive\\Desktop\\google-img-generation\\data\\stock_pipeline.sqlite",
+      "checked_at": "2026-10-31T13:01:32.858797+08:00",
+      "registered_assets": 112,
+      "max_registered_id": "AST990071",
+      "allocator_next_number": 990024,
+      "candidate_reservations_checked": true,
+      "local_queue_and_text_references_checked": true,
+      "local_text_files_scanned": 1156,
+      "remote_main_tree_sha": "f51a52907a3cae71470d32b056a409e18a721c7b",
+      "remote_queue_files_checked": 9,
+      "proposed_range": "AST990072-AST990079",
+      "collisions": [],
+      "note": "Snapshot check only; production database and queues were not modified or reserved. AST999999 is a test fixture. Existing allocator value is stale but allocator implementation uses max(existing assets)+1. Do not infer availability from allocator alone."
+    },
+    "pilot_feedback": {
+      "reported_on": "2026-10-28",
+      "accepted": 7,
+      "pending": 1,
+      "asset_outcome_mapping": null,
+      "note": "User-reported review-side pilot only. No per-ID mapping, downloads, royalties, live-days or costs available; local performance columns unpopulated."
+    },
+    "human_review_required": true,
+    "production_mode": "one distinct image per concept; no variants requested",
+    "source_urls": [
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://www.oecd.org/en/publications/2021/02/the-digital-transformation-of-smes_ec3163f5.html",
+      "https://www.wto.org/english/tratop_e/msmesandtra_e/msmesandtra_e.htm",
+      "https://www.unep.org/topics/finance-and-economic-transformations/scp-and-circularity/circularity-redesigning-systems",
+      "https://www.unep.org/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report",
+      "https://www.ilo.org/publications/flagship-reports/lifelong-learning-and-skills-future",
+      "https://www.un.org/en/observances/day-of-persons-with-disabilities",
+      "https://www.fao.org/world-soil-day/en/",
+      "https://www.unv.org/international-volunteer-day",
+      "https://www.un.org/en/observances/sustainable-transport-day",
+      "https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/keeping-proper-records-and-accounts",
+      "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/facilitation/ressources/permanent-technical-committee/245-246/pc0759eae2.pdf",
+      "https://www.un.org/observances/list-days-weeks"
+    ]
+  },
+  "assets": [
+    {
+      "asset_id": "AST990072",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Returns inspection bench",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm chalk, petrol blue, kraft brown, dusty coral",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original landscape 16:9 commercial illustration background for an ecommerce returns-inspection service. Use a restrained architectural gouache style with matte paper grain and precise practical objects. At the far right, show a low inspection bench with one opened plain corrugated return carton, a neatly folded unbranded cotton shirt partly removed from its protective tissue, a small handheld inspection light resting on the bench, and a shallow empty sorting tray. Depict an orderly inbound condition-check station, with believable carton flaps and shirt seams, not a holiday gift-wrapping station. Keep the entire left 58 percent a continuous pale chalk wall with low contrast and no objects for a buyer's service headline and call to action. A slim shelf may sit behind the bench at the extreme right only. Warm diffused daylight, carefully balanced scale, gently tactile edges, professional calm. All shipping labels and tags must be absent. One coherent environment, no collage or repeated panels. No people, logos, text, barcodes, QR codes, brand packaging, interface, watermarks, arrows, floating symbols, photography or 3D rendering.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Outbound gift wrapping, conveyor maze, torn clothing, printed address label, fake barcode, duplicated shirt sleeves, impossible carton flaps, clutter in left copy area",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-001",
+        "buyer_use_case": "Online retailers / returns-service landing-page hero",
+        "score_breakdown": {
+          "buyer_task": 28,
+          "distinction": 23,
+          "layout_utility": 18,
+          "execution_rights": 18,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/facilitation/ressources/permanent-technical-committee/245-246/pc0759eae2.pdf"
+        ],
+        "differentiation_reason": "Distinct inbound inspection, not outbound holiday packing; blank labels need checking.",
+        "copy_space": "Left 58% calm wall",
+        "quality_screen": "Check carton geometry, garment anatomy and whether the scene reads as inbound inspection rather than gift wrapping.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990073",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Visible garment mending studio",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "oatmeal, indigo denim, terracotta, soft charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original vertical 9:16 commercial illustration background for a garment-mending studio advertising a visible-repair workshop. In the lower 35 percent, depict a close, believable worktable with a single worn indigo denim cuff stretched over a small wooden darning mushroom, an oatmeal woven repair patch already secured by a few clear running stitches, one spool of rust-colored thread and small closed fabric scissors placed safely beside the fabric. The needle rests flat on a plain felt pad, with a single continuous thread, and no hands are present. This is a tactile repair lesson, not a fashion collection or clothing pickup counter. Reserve the upper 58 percent as uninterrupted warm oatmeal paper-colored negative space for workshop title, date and booking details, keeping the top 8 percent especially quiet for mobile interface clearance. Refined contemporary cut-paper and dry-brush gouache, soft directional daylight, physically coherent stitched fabric texture. Show only this one setting. No writing, labels, sewing-machine brand, logos, visible person, watermark, four-icon grid, embroidery words, photo realism or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Floating needle, tangled thread, impossible stitches, open scissors aimed upward, pristine undamaged fashion garment, repeated sewing icons, dense upper background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-002",
+        "buyer_use_case": "Repair ateliers / workshop-registration story",
+        "score_breakdown": {
+          "buyer_task": 27,
+          "distinction": 24,
+          "layout_utility": 18,
+          "execution_rights": 18,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.unep.org/topics/finance-and-economic-transformations/scp-and-circularity/circularity-redesigning-systems"
+        ],
+        "differentiation_reason": "Mending a worn cuff is distinct from clothing pickup icons; inspect stitches and needle.",
+        "copy_space": "Upper 58%, quiet top 8%",
+        "quality_screen": "Inspect stitch continuity, scissors, needle safety and fabric construction.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990074",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Restaurant surplus planning counter",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "celadon, warm ivory, tomato red, stainless gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original wide 16:9 commercial illustration background for restaurant food-waste reduction training. Depict an empty clean professional preparation counter concentrated on the right 40 percent. On the counter place one shallow stainless tray holding a modest amount of intact surplus carrots and leafy greens, two clear empty reusable food containers with matching lids stacked separately, a compact countertop scale with its display turned away, and one closed blank planning notebook. Make this an ordinary planning and portioning workspace before service, not spoiled food, a donation distribution scene, or a claim that any storage practice is safe. Keep ingredients visually plausible and separate from the notebook. Reserve the left 56 percent as a smooth light celadon kitchen wall with subtle matte grain, free of shelves or shadows crossing the headline area. Premium editorial gouache with crisp but natural kitchen geometry and soft daylight. No hands, people, food-safety symbols, labels, measurements, timers, temperature readings, logos, statistics, typography, packaging claims, watermarks, floating arrows, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Rotten food, overflowing waste bin, medical claims, expiry dates, fake scale numbers, sealed hot meal, food touching notebook, duplicated container rims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-003",
+        "buyer_use_case": "Food-service trainers / waste-reduction webinar hero",
+        "score_breakdown": {
+          "buyer_task": 28,
+          "distinction": 23,
+          "layout_utility": 18,
+          "execution_rights": 17,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.unep.org/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report"
+        ],
+        "differentiation_reason": "Surplus preparation rather than coffee or plated meal advertising; no food-safety claims.",
+        "copy_space": "Left 56% low-detail wall",
+        "quality_screen": "Check food/container geometry; image must not imply validated food handling, storage duration or donation safety.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990075",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Industrial spare-parts service stock",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "slate blue, limestone, muted orange, brushed steel gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original landscape 16:9 B2B commercial illustration background for an industrial maintenance spare-parts supplier. On the far right, build a small realistic service-stock shelving unit with three separate open plain bins: one contains several simple metal washers, one contains two sealed generic bearing cartons without printing, and one contains a short coiled rubber drive belt. Below the bins is a narrow clean steel work surface with one intact bearing presented flat and a closed blank stock notebook. Components should be sized consistently, supported by the surface, and mechanically plausible without showing an operating machine or repair instruction. Keep the left 58 percent as uninterrupted limestone-colored workshop wall reserved for replenishment-service advertising copy. Render in precise flat architectural gouache with restrained ink-like outlines, matte paper texture and soft side lighting. The visual should communicate a small supplier's organized replacement inventory, not a futuristic factory. No people, machinery in operation, hazard pictograms, product codes, text, numbers, logos, gear wallpaper, floating exploded parts, watermarks, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Impossible bearing rings, toothed washer, unreadable bin labels, operating machinery, invented safety certification, huge warehouse panorama, repeated gears",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-004",
+        "buyer_use_case": "Maintenance suppliers / replenishment-service hero",
+        "score_breakdown": {
+          "buyer_task": 28,
+          "distinction": 23,
+          "layout_utility": 18,
+          "execution_rights": 17,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.wto.org/english/tratop_e/msmesandtra_e/msmesandtra_e.htm"
+        ],
+        "differentiation_reason": "Organized replacement components, not generic factory skyline; check part geometry.",
+        "copy_space": "Left 58% quiet workshop wall",
+        "quality_screen": "Inspect bearing construction, belt continuity, physical scale and absence of pseudo product labels.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990076",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Microbusiness receipt sorting",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream, ink blue, muted mustard, sage",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original vertical 9:16 commercial illustration background for a small-business bookkeeping service promoting monthly receipt organization. Use an elegant overhead desk composition restricted to the lower 36 percent: a shallow plain inbox tray holding a few completely blank narrow receipt-shaped slips, a second empty tray alongside it, a closed simple ledger notebook, a capped pen and the edge of an unbranded closed laptop. Paper slips must have clean edges with absolutely no pseudo-writing or numbers. These are generic visual props, not financial records or a compliance checklist. Keep the upper 58 percent an uninterrupted warm cream tabletop with soft subtle paper grain for the buyer's headline, service details and booking button, and leave the top 8 percent visually quiet. Sophisticated flat editorial gouache, restrained cast shadows, careful paper layering and clear object separation. One calm coherent workspace. No cash, currency symbols, charts, tax forms, company names, confidential information, logos, calculators with fake digits, hands, text, watermarks, four-panel icons, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Tax deadline, invoice figures, fake handwriting, bank statements, money stacks, guaranteed savings, return percentages, calendar dates, dense upper area",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-005",
+        "buyer_use_case": "Bookkeeping firms / monthly-recordkeeping story",
+        "score_breakdown": {
+          "buyer_task": 28,
+          "distinction": 21,
+          "layout_utility": 18,
+          "execution_rights": 18,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/keeping-proper-records-and-accounts"
+        ],
+        "differentiation_reason": "Service-ad background rather than e-invoice process icons; blank documents avoid false figures.",
+        "copy_space": "Upper 58%, quiet top 8%",
+        "quality_screen": "Check all papers are blank and no financial result, tax deadline or regulatory promise is implied.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990077",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Guesthouse luggage storage nook",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "sand, dusty teal, warm walnut, soft sienna",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original vertical 9:16 commercial illustration background for an independent guesthouse offering luggage storage before check-in. In the lower 36 percent show a welcoming small purpose-built luggage nook with one plain upright carry-on suitcase and one soft weekender bag resting separately on a sturdy low wooden rack. Include believable wheels, handles and zippers, with no locks, labels, tags or brand details emphasized. A sliver of a generic reception doorway at the far lower right may establish hospitality context without recognizable architecture. Reserve the upper 58 percent as a broad uninterrupted sandy plaster wall with soft even light for an accommodation's service message and booking details; keep the uppermost 8 percent calm for mobile interface clearance. Refined architectural gouache, matte warm texture, gentle daylight, clear supported objects and realistic proportions. Communicate a practical guest amenity, not an airline advertisement, security certification or promise of insured storage. No people, destination landmarks, room numbers, signage, hotel logos, passports, maps, readable tickets, watermarks, typography, four-icon grid, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Airport baggage carousel, airline branding, passport details, famous hotel interior, floating suitcase, extra wheels, insurance seal, security guarantee",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-006",
+        "buyer_use_case": "Independent stays / before-check-in storage-service story",
+        "score_breakdown": {
+          "buyer_task": 27,
+          "distinction": 23,
+          "layout_utility": 18,
+          "execution_rights": 18,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.oecd.org/en/publications/2021/02/the-digital-transformation-of-smes_ec3163f5.html"
+        ],
+        "differentiation_reason": "Specific hospitality service instead of generic destination landscape; buyer fit is inference.",
+        "copy_space": "Upper 58%, quiet top 8%",
+        "quality_screen": "Inspect handles/wheels and support; no identifiable property or security/insurance promise.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": null,
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990078",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Inclusive workplace entry",
+      "source_type": "TIMELY_SEASONAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, muted teal, pale oak, soft graphite",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original landscape 16:9 commercial illustration background for a workplace inclusion awareness campaign. Design a fictional modest office entrance with the entire visual interest on the right 40 percent: a broad open doorway with a flush floor transition, a level uncluttered approach, a low reception surface with clear knee space, and a simple nearby bench. Use coherent architectural perspective and an ordinary welcoming scale. Do not use a wheelchair as a symbolic prop or depict any people. Preserve the left 56 percent as uninterrupted warm ivory interior wall, evenly lit and low-detail so the buyer can add its own December inclusion event message. Premium architectural cut-paper gouache, subtle tactile grain, calm daylight and dignified functional design. This is a conceptual illustration of a welcoming workplace, not a technical drawing or evidence of compliance with any accessibility standard. One single interior, no montage. No accessibility certification seals, measurements, floor plans, organization emblems, campaign logos, official annual-theme text, signs, slogans, typography, watermarks, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Stair-only entrance, raised threshold, blocked approach, decorative wheelchair, compliance badge, UN emblem, regulation dimensions, fake braille, pity imagery",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-007",
+        "buyer_use_case": "Facilities/HR teams / December inclusion campaign hero",
+        "score_breakdown": {
+          "buyer_task": 27,
+          "distinction": 23,
+          "layout_utility": 18,
+          "execution_rights": 17,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.un.org/en/observances/day-of-persons-with-disabilities"
+        ],
+        "differentiation_reason": "December 3 hook plus year-round facility use; no accessibility certification claim.",
+        "copy_space": "Left 56% even wall",
+        "quality_screen": "Check flush transition and clear approach; avoid claiming certified accessibility. December 3 date verified, annual 2026 theme not asserted.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": "2026-12-03",
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    },
+    {
+      "asset_id": "AST990079",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soil sampling workshop table",
+      "source_type": "TIMELY_SEASONAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm parchment, earth brown, muted olive, clay orange",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one original vertical 9:16 commercial illustration background for a community soil-sampling education workshop. Concentrate a grounded tabletop still life in the lower 35 percent: a shallow clean tray containing a small naturally textured soil sample with a few fine roots, a short hand trowel resting beside the tray, two small plain empty sample jars with lids placed separately, and a closed blank field notebook. Make the soil look like ordinary garden soil, without colorful laboratory reactions, contamination imagery or a claim about measured fertility. Reserve the upper 58 percent as continuous warm parchment-colored negative space for a garden educator's workshop title and December event details; keep the top 8 percent especially quiet. Sophisticated botanical editorial gouache with restrained dry-brush texture, earthy pigments, soft morning light and clear object silhouettes. This is one coherent teaching table rather than a landscape or botanical border. No people, hands, laboratory results, soil pH numbers, chemical bottles, readable labels, FAO logo, official campaign artwork, annual-theme words, typography, watermarks, four-icon grid, photography or 3D.",
+      "negative_prompt": "text, lettering, numbers, watermark, logo, trademark, four-icon grid, collage, multiple panels, identifiable people or private property, Fake pH scale, fertilizer efficacy claim, glowing roots, hazard symbols, branded soil bag, plant landscape, scientific chart, dirty food table, crowded upper area",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "CB-20261031-008",
+        "buyer_use_case": "Garden educators/agronomy providers / December workshop story",
+        "score_breakdown": {
+          "buyer_task": 26,
+          "distinction": 24,
+          "layout_utility": 18,
+          "execution_rights": 17,
+          "timing": 5
+        },
+        "evidence_level": "Official source supports context/date only; buyer demand and score are editorial inference.",
+        "source_urls": [
+          "https://www.fao.org/world-soil-day/en/"
+        ],
+        "differentiation_reason": "December 5 educational service, not another botanical landscape; no fake lab results.",
+        "copy_space": "Upper 58%, quiet top 8%",
+        "quality_screen": "Check trowel/jar geometry and plausible soil; no diagnosis, contamination assertion or official event endorsement.",
+        "similarity_risk": "medium; concept screened against local queue themes, not an exhaustive Adobe collection search",
+        "event_date": "2026-12-05",
+        "rights_notes": "Original fictional scene; no artist names, protected designs, identifiable people, campaign logos or reference images. Verify generation-tool licensing before eventual submission. Mark as generative AI and review final pixels.",
+        "human_review_required": true
+      }
+    }
+  ]
+}

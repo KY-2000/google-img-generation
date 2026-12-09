@@ -1,0 +1,338 @@
+{
+  "run_id": "TF_REMIX_HOL_W47R01_20261204_r141505",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T14:15:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked 1:1 batch_swap remix of creative_components_holiday_queue_2026W47_r01.json preserving all 8 high-craft holiday macro photography disciplines (letterpress foil, fiber border, artisan bakery macro, paper engineering, botanical food macro, urushi lacquer, stationery flat lay, sculptural paper craft) and exact 4 Christmas + 4 Lunar New Year split with zero overlap against both the original queue and Round 1 (r103005).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+      "source_run_id": "TF_creative_components_holiday_2026W47_r01",
+      "remix_round": 2,
+      "avoided_prior_remix": "agy_remix_image_holiday_w47r01_20261204_r103005.json",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "第2轮 Holiday W47 R01 remix：保留8种高质感节庆微距实拍风格、圣诞4+农历新年4配比、画幅与留白结构，完全避开原队列及第1轮(r103005)材质，替换为全新节庆物理质感元件",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blind-Embossed Scalloped Pine-Scale Arcs and Antique Silver Foil on Deep Burgundy Cotton Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep burgundy oxblood, muted antique silver, charcoal wine shadow, matte cotton crimson",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Design a reusable luxury Christmas print texture for stationery art directors, suitable for wide corporate holiday greeting headers and upscale gift-packaging sleeves with typography added later. Subject and material: Present one continuous sheet of thick heavyweight deep burgundy-oxblood cotton rag cardstock photographed straight on. Sparse overlapping scalloped winter-pine arc impressions are formed by authentic shallow blind embossing pressed into the cotton fibers, with select curved ridges catching subtle, slightly imperfect antique-silver foil transfer. Show authentic fibrous rag grain, natural bevel shadows, and realistic tiny metallic foil skips. Composition: Horizontal 16:9 full-bleed surface. Keep a broad calm matte burgundy field across the left and center for light typography while the scalloped embossed arcs and silver glints cluster subtly along the far right and upper edge. Art style: Luxury Foil Letterpress Macro Photography, tactile uncoated cotton, restrained metallic gleam, true physical scale. Lighting: Broad diffused studio side light producing soft relief shadows without harsh glare. Constraints: No text, numbers, stars, pinholes, chevron lines, logos, watermarks, fake alpha, or seamless-tile claims.",
+      "negative_prompt": "starbursts, pinholes, chevron ribs, midnight blue, spruce green, copper foil, glitter confetti, logos, lettering, seamless-pattern claims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Luxury Foil Letterpress Macro Photography on deep burgundy rag cotton card with blind-embossed scalloped arcs and subtle antique-silver foil.",
+        "buyer_persona": "Luxury stationery art director, wine-and-spirits holiday marketer, and corporate gifting designer.",
+        "buyer_use_case": "Wide festive corporate greeting header, luxury wine-gift sleeve, and holiday brand lookbook cover.",
+        "copy_space": "Expansive calm matte burgundy left and center field; embossed silver-foil arcs gathered along far right and upper edge.",
+        "differentiation_reason": "Distinct from midnight-blue perforated stars (orig) and spruce-green copper chevrons (R1) via rich oxblood burgundy cotton and scalloped antique-silver emboss.",
+        "metadata_seed_keywords": [
+          "burgundy cotton letterpress",
+          "silver foil christmas texture",
+          "blind emboss wine holiday card",
+          "luxury festive stationery macro"
+        ],
+        "trend_signal": "Deep wine-burgundy paired with restrained antique silver leads prestige hospitality and luxury winter gifting.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Microperforated Star Foil on Midnight Cotton Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Combed Cream Merino Wool Yarn Strands and Gold Lurex Thread Border on Deep Pine Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep pine evergreen, soft cream wool, antique gold lurex thread, matte forest shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Provide a warm tactile winter-Christmas edge border for retail designers producing vertical holiday stories and cozy gift-catalog pages. Subject and material: Show a slender loose sweep of unspun cream-ivory merino wool yarn fibers gently interlaced with three ultra-fine twisted antique-gold metallic embroidery threads lying strictly along the right edge of a dark matte pine-green cardstock plane. Individual natural wool fibers show soft downy micro-crimps, authentic wispy strands, and subtle grounded contact shadows—no yarn ball, knitting needles, velvet ribbon, or metallic tinsel. Composition: Portrait 9:16 overhead macro photograph confining the wool-and-gold fiber edge exclusively to the far right quarter and lower-right corner while preserving a spacious uninterrupted matte pine-green left-center field for light copy and clear top/bottom mobile UI safe zones. Art style: Studio Textile Fiber Macro Photography with organic natural fiber warmth, matte card grain, and soft directional light. Constraints: One original raster backdrop, zero lettering, brands, watermarks, velvet ribbon, tinsel, glitter clouds, or fake transparency.",
+      "negative_prompt": "metallic tinsel, burgundy velvet ribbon, ribbon spool, yarn ball, knitting needles, fake text, glitter stickers, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Studio Textile Fiber Macro Photography contrasting airy cream merino wool fibers and fine gold lurex threads against matte pine cardstock.",
+        "buyer_persona": "Knitwear retail campaign designer, winter home-goods marketer, and holiday catalog editor.",
+        "buyer_use_case": "Vertical winter sale story, cozy holiday lookbook cover, and seasonal knitwear promo graphic.",
+        "copy_space": "Right-quarter soft wool-and-gold edge preserving a broad quiet matte pine-green left-center copy zone.",
+        "differentiation_reason": "Distinct from silver tinsel (orig) and frayed burgundy velvet (R1) via cozy hygge cream merino fibers and fine gold thread on deep pine.",
+        "metadata_seed_keywords": [
+          "merino wool gold thread border",
+          "pine green holiday macro",
+          "cozy winter textile story",
+          "tactile christmas fiber background"
+        ],
+        "trend_signal": "Tactile wool-and-gold photography aligns seamlessly with winter apparel, cashmere gifting, and Nordic holiday retail.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Brushed Metallic Tinsel Filament Border on Dark Slate",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dark Cocoa Spiced Biscuit Surface with Pressed Lattice Relief and Powdered Sugar Dust",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Dutch cocoa brown, toasted espresso, dusted powdered sugar white, warm dark umber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a photorealistic winter confectionery food-material background for artisan chocolatiers, bakery packaging designers, and seasonal dessert banners. Subject and material: Depict one continuous baked dark-cocoa spiced winter biscuit surface seen closely from directly above. Show authentic fine matte dark-chocolate crumb pores, subtle baked micro-fractures, shallow pressed diamond-lattice relief impressions concentrated along the right third, and a delicate whisper of micro-fine white powdered sugar settled sparingly inside the recessed grooves on the right side. Avoid cookie silhouettes, royal icing drawings, plates, mugs, utensils, or tabletop scenes. Composition: Horizontal 16:9 full-bleed macro photograph keeping the left-central two-thirds smoother, darker, and calmer for crisp ivory or gold editorial headlines while the shallow lattice relief adds rich tactile contrast toward the right. Art style: Macro Artisan Bakery Surface Photography, genuine crumb realism, rich warm dark grading. Lighting: Soft diffuse overhead daylight with gentle low-angle texture relief. Constraints: Original food surface only, zero lettering, logos, watermarks, gingerbread crust, butter shortbread, or seamless-tile claims.",
+      "negative_prompt": "gingerbread crust, golden butter shortbread, cookie cutter shapes, decorated icing, plates, mugs, cinnamon sticks, text, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Macro Artisan Bakery Surface Photography revealing rich matte Dutch-cocoa biscuit crumb, pressed diamond relief, and fine powdered-sugar dusting.",
+        "buyer_persona": "Artisan chocolatier marketer, winter dessert packaging designer, and holiday bakery web designer.",
+        "buyer_use_case": "Luxury winter chocolate-biscuit sleeve, holiday patisserie hero banner, and gourmet gift-tin backdrop.",
+        "copy_space": "Calm deep matte-cocoa surface across left-central two-thirds providing high contrast for light typography.",
+        "differentiation_reason": "Completes the dark-to-light bakery surface spectrum alongside toasted gingerbread (orig) and pale butter shortbread (R1) with dark Dutch cocoa and snow-like powdered sugar.",
+        "metadata_seed_keywords": [
+          "dark cocoa biscuit texture",
+          "chocolate cookie macro christmas",
+          "powdered sugar bakery background",
+          "artisan patisserie surface"
+        ],
+        "trend_signal": "Dark cocoa surfaces give holiday chocolatiers and winter cafes high-contrast typography backdrops with unmistakable gourmet warmth.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Gingerbread Crust Relief with Sparse Coarse Sugar",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Slotted Interlocking Curved Collar Folds on Matte Midnight-Navy Board",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight navy, matte indigo shadow, soft steel slate, crisp paper bevel edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Build a sleek seasonal paper-engineering backdrop for luxury winter packaging designers, structural gift-box concept presentations, and vertical holiday retail promotions. Subject and material: Photograph thick, unprinted matte midnight-navy architectural paperboard displaying precision die-cut curved interlocking slot-and-tab closure collars and crisp sweeping curved score lines. Two adjacent scalloped paper tabs sit minutely lifted along crisp die-cut bevel edges, showcasing authentic dense paperboard thickness, subtle cotton microfibers, and restrained occlusion shadows. Keep every surface completely blank for external buyer design overlays. Composition: Portrait 9:16 frontal macro view cropping the curved interlocking paperboard folds across the right two-thirds while preserving a wide, smooth, uninterrupted midnight-navy left vertical column for light typography and safe mobile UI margins. Art style: Minimal Paper Engineering Product Photograph, exact architectural die-cut clarity and serene structural refinement. Lighting: Broad upper-left softbox casting gentle curved crease relief. Constraints: No text, numbers, Advent calendar windows, origami triangular flaps, logos, watermarks, or editable template claims.",
+      "negative_prompt": "advent calendar doors, triangular origami folds, oat beige board, spruce green board, numerals, cartoon gifts, text, digital grid, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Minimal Paper Engineering Product Photograph featuring curved interlocking slot-and-tab die cuts on thick matte midnight-navy paperboard.",
+        "buyer_persona": "Luxury structural packaging studio, winter fragrance art director, and holiday tech-gifting marketer.",
+        "buyer_use_case": "Prestige winter packaging pitch deck, dark-mode holiday campaign story, and luxury brand announcement.",
+        "copy_space": "Curved interlocking collar cuts across right two-thirds; uninterrupted matte midnight-navy left column for light text.",
+        "differentiation_reason": "Distinct from oat Advent windows (orig) and spruce triangular origami folds (R1) via curved architectural collar-lock tabs on dark midnight-navy board.",
+        "metadata_seed_keywords": [
+          "midnight navy die cut board",
+          "curved slot paperboard packaging",
+          "luxury winter paper engineering",
+          "dark architectural packaging macro"
+        ],
+        "trend_signal": "Deep midnight-navy structural paper packaging fills strong demand for men's grooming, watches, spirits, and tech holiday gifting.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Unnumbered Die Cut Advent Calendar Tabs on Oat Board",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dried Festive Persimmon Skin with Natural White Sugar-Frost Microtexture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm persimmon amber, deep russet honey, natural white fruit-sugar frost, burnt caramel",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a culturally authentic, original Lunar New Year culinary-material texture for Asian heritage confectionery designers and festive gourmet e-commerce headers. Subject and material: Show a believable extreme macro photograph filling the entire frame with one continuous tactile surface of traditional dried festive persimmon (shibing, symbolizing auspicious harmony for Lunar New Year). Render supple soft-wrinkled warm amber-russet dried fruit skin veiled beneath a delicate natural white powdery frost of fine crystallized natural fruit sugar (shishuang) settled softly across shallow organic skin creases. Avoid whole fruit outlines, stems, plates, candy trays, or tabletop scenes. Composition: Horizontal 16:9 full-bleed organic material crop keeping the middle-left area calmer and smoother in warm amber for clean typography while allowing slightly richer frosted crease texture toward the lower right. Art style: Scientific Botanical Food Macro Photography, authentic natural crystalline frost detail, warm auspicious amber-russet palette. Lighting: Soft diffuse daylight capturing delicate powdery microtexture without synthetic sparkle. Constraints: One original raster material texture, zero text, logos, watermarks, mandarin peel pores, candied pomelo, whole fruits, or seamless-tile claims.",
+      "negative_prompt": "mandarin orange pores, candied pomelo peel, whole fruit, calyx stem, fruit bowl, fireworks, plastic gel, text, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Scientific Botanical Food Macro Photography revealing supple amber dried-persimmon skin veiled with delicate natural white sugar frost.",
+        "buyer_persona": "Asian heritage confectionery brand designer, specialty grocery marketer, and CNY gifting studio.",
+        "buyer_use_case": "Lunar New Year traditional snack packaging, heritage food web header, and editorial culinary backdrop.",
+        "copy_space": "Calmer smooth warm-amber dried persimmon zone across middle-left; denser natural frost creases near lower right.",
+        "differentiation_reason": "Distinct from fresh mandarin oil pores (orig) and glistening candied pomelo pith (R1) via authentic auspicious dried persimmon (shibing) sugar frost.",
+        "metadata_seed_keywords": [
+          "dried persimmon shibing texture",
+          "lunar new year fruit frost macro",
+          "auspicious amber food background",
+          "asian heritage confection packaging"
+        ],
+        "trend_signal": "Persimmon ('shishi ruyi' — all wishes fulfilled) is a top-loved East Asian Lunar New Year motif rarely represented in macro texture stock.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Mandarin Rind Pore Texture in Golden Tangerine",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Carved Tixi Layered Vermilion-and-Ebony Lacquer Relief Edge Detail",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "rich vermilion lacquer, deep ebony charcoal layer, warm cinnabar shadow, satin oxblood",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an upscale East Asian craft material backdrop for prestige Lunar New Year gifting designers, suitable for luxury packaging boxes and product landing pages with independently typeset copy. Subject and material: Depict a continuous hand-rubbed satin vermilion-red lacquer plane showcasing deep layered craft finish. Confined sparingly along the lower-right margin, three restrained shallow beveled carved curves consistent with traditional Chinese tixi (guri) stratified lacquerware reveal crisp alternating thin horizontal strata of ebony charcoal and rich vermilion lacquer neatly exposed along the smooth V-shaped carved slopes—strictly abstract curved geometry with zero dragons, flowers, characters, gold powder, or mother-of-pearl inlay. Composition: Horizontal 16:9 flat-on macro photograph preserving a broad calm uninterrupted satin-vermilion field across the center and left for headlines and flexible crops. Art style: Museum Grade Lacquer Detail Photography, tactile hand-polished depth, authentic beveled strata realism. Lighting: Soft wide angled studio illumination avoiding harsh mirror glare. Constraints: One original raster surface, zero text, symbols, gold cracks, shell inlay, logos, watermarks, or seamless claims.",
+      "negative_prompt": "gold powder grooves, mother of pearl inlay, kintsugi cracks, dragon motif, fake Chinese characters, shiny plastic red, glitter fields, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Museum Grade Lacquer Detail Photography showcasing authentic beveled tixi stratified vermilion-and-ebony lacquer curves along the lower right.",
+        "buyer_persona": "Luxury Lunar New Year fragrance/beauty art director, fine-tea packaging studio, and museum-gift designer.",
+        "buyer_use_case": "Prestige CNY limited-edition box backdrop, luxury campaign hero, and heritage craft editorial slide.",
+        "copy_space": "Broad uninterrupted satin-vermilion lacquer across center and left; carved layered bevels confined strictly to lower right.",
+        "differentiation_reason": "Distinct from incised gold qiangjin (orig) and flush mother-of-pearl luodian (R1) via rare museum-authentic stratified tixi carved lacquer.",
+        "metadata_seed_keywords": [
+          "tixi carved lacquer macro",
+          "vermilion ebony chinese lacquer",
+          "luxury lunar new year texture",
+          "heritage craft packaging surface"
+        ],
+        "trend_signal": "Authentic Chinese lacquerware heritage crafts resonate strongly with high-end Lunar New Year luxury campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Cinnabar Lacquer with Recessed Gold Powder Traces",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unprinted Gold-Flecked Vermilion Xuan Paper Scroll Corner with Bamboo Dowel",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "vermilion xuan paper, sparse gold-leaf flecks, pale natural bamboo, warm cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a versatile vertical Lunar New Year stationery component for cultural invitation designers and seasonal brand stories with generous space for buyer copy. Subject and material: Show strictly the clean partially unrolled lower-right corner of one completely blank vermilion handmade xuan paper scroll subtly dotted with tiny sparse authentic gold-leaf flecks, mounted smoothly along a slender pale turned-bamboo scroll dowel rod with neat natural timber end grain. Capture authentic fine fibrous paper edges, gentle paper curl, and realistic soft daylight contact shadows on a calm warm-cream matte paper surface—with zero calligraphy, seals, red envelopes, or silk cords. Composition: Portrait 9:16 overhead macro flat lay confining the crimson scroll corner and bamboo rod exclusively to the lower-right quarter while reserving the entire middle and upper-left two-thirds as clean uninterrupted warm-cream copy space with safe mobile margins. Art style: Premium Paper Stationery Macro Flat Lay, delicate tactile paper fiber realism and calm studio elegance. Constraints: One original raster asset, zero text, Chinese characters, triangular envelope flaps, braided cords, coins, logos, or watermarks.",
+      "negative_prompt": "red envelope flap, hongbao triangle, braided gold cord, mulberry greeting card, Chinese characters, ink brush, coins, text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Paper Stationery Macro Flat Lay contrasting fibrous gold-flecked vermilion xuan paper and pale turned bamboo against warm cream.",
+        "buyer_persona": "Lunar New Year cultural invitation designer, tea-brand marketer, and seasonal social storyteller.",
+        "buyer_use_case": "Vertical CNY banquet invitation, cultural festival story, and calligraphy-workshop announcement.",
+        "copy_space": "Partially unrolled vermilion scroll corner in lower right; expansive uninterrupted warm-cream middle and upper-left copy zone.",
+        "differentiation_reason": "Distinct from red-packet envelope flap (orig) and silk-cord folded card (R1) via an authentic unprinted gold-flecked xuan paper scroll and bamboo dowel.",
+        "metadata_seed_keywords": [
+          "gold flecked xuan paper scroll",
+          "bamboo dowel lunar new year",
+          "vermilion stationery flat lay",
+          "vertical cny invitation copy space"
+        ],
+        "trend_signal": "Unprinted gold-flecked xuan scrolls provide unmistakable Lunar New Year elegance while letting designers typeset clean authentic text.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Unprinted Red Packet Gilded Closure Flap Detail",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Standing Crimson Paper Ribbon Contours from Lower-Left Corner",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte crimson paper, warm porcelain ivory, whisper-thin antique gold rim, soft rose-gray shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Offer an original modern Lunar New Year sculptural paper-craft background for luxury brand announcements, gallery event posters, and vertical social stories. Subject and material: Depict an architectural partial arrangement of sleek edge-standing curved matte crimson heavy-cardstock strips (contemporary museum paper-contour / edge-quilling relief sculpture) rising cleanly perpendicular from an opaque warm-porcelain ivory backing plane. Five flowing parallel concentric paper curves sweep gracefully from the lower-left edge toward the lower middle, showcasing crisp cut paper thickness, subtle burnished antique-gold accent along two outer rims, and rhythmic directional cast shadows—never accordion fan pleats, pointed origami petals, or floral illustrations. Composition: Portrait 9:16 top-down studio macro composition anchoring the sculptural paper ribbon contours strictly within the lower-left third while preserving the upper-right and central-right two-thirds as calm warm porcelain-ivory copy space with mobile-safe margins. Art style: Contemporary Paper Folding Studio Macro with museum-grade crisp architectural shadows and tactile uncoated paper grain. Constraints: Original raster asset, zero text, characters, paper fans, lotus origami, lanterns, logos, or watermarks.",
+      "negative_prompt": "accordion paper fan, radial pleats, pointed origami lotus petals, lanterns, calligraphy, cloud illustrations, logos, text, plastic shine",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Paper Folding Studio Macro featuring museum-grade standing crimson paper-contour curves and disciplined directional shadows on porcelain ivory.",
+        "buyer_persona": "Modern Asian luxury brand art director, cultural gallery designer, and vertical campaign marketer.",
+        "buyer_use_case": "Vertical Lunar New Year luxury story, contemporary art-event invite, and modern festive retail poster.",
+        "copy_space": "Sculptural curved paper contours anchored in lower-left third; calm porcelain-ivory upper-right two-thirds.",
+        "differentiation_reason": "Distinct from accordion fan pleats (orig) and pointed origami lotus petals (R1) via flowing architectural edge-standing paper-ribbon curves.",
+        "metadata_seed_keywords": [
+          "sculptural red paper contours",
+          "edge quilling lunar new year",
+          "modern chinese new year paper art",
+          "vertical luxury cny copy space"
+        ],
+        "trend_signal": "Minimalist architectural paper-edge relief appeals strongly to contemporary beauty, fashion, and museum Lunar New Year campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r01.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Vermilion Paper Fan Pleats with Restrained Gilded Tips",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

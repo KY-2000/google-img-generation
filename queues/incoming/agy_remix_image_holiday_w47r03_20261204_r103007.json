@@ -1,0 +1,336 @@
+{
+  "run_id": "TF_REMIX_HOL_W47R03_20261204_r103007",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:07+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_holiday_queue_2026W47_r03.json preserving all 8 mainstream classic commercial media (botanical watercolor corner frame, flat vector-style wrap field, copperplate engraving, studio photography blank stationery, traditional Chinese stationery print, festive gold line art, colored-pencil SEA food, soft 3D advertising object) and exact 4 Christmas + 4 Lunar New Year split while replacing every subject.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+      "source_run_id": "TF_creative_components_holiday_2026W47_r03",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留 Holiday W47 R03 的 8 种经典主流商业媒介（水彩角框/扁平礼纸/铜版画/实拍空白文具/传统中式印刷/金线描/东南亚彩铅美食/软3D节庆器物）、画幅与圣诞4+农历新年4配比，全部替换为全新节庆物件",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Winter Hellebore, Silver Eucalyptus and Frosted Juniper Double Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "smooth warm ivory, creamy hellebore white, silvery eucalyptus sage, dusty juniper blue, soft moss",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a refined, commercially versatile winter Christmas botanical watercolor border for boutique holiday stationery designers, suitable for greeting cards and seasonal retail newsletters with typography added later.\nSubject: Paint delicate mixed clusters of creamy ivory winter hellebore (Christmas rose) blossoms with pale lime centers, silvery-sage rounded eucalyptus stems, and dusty-blue frosted juniper sprigs. Each botanical form shows plausible organic structure, luminous translucent watercolor washes, and varied hand-painted edges.\nComposition: Horizontal 16:9 composition on a clean smooth warm-ivory field. Anchor one compact bouquet cluster entering from the upper-right corner balanced by a smaller complementary sprig cluster in the lower left, preserving the entire central and middle-left expanse as calm uninterrupted copy space without forming a closed wreath.\nArt Style: Classic Botanical Watercolor Illustration with translucent pigment layering, controlled wet-on-dry contours, and delicate granulation.\nLighting and mood: Even flat paper impression, serene upscale winter-botanical warmth.\nConstraints: Original winter botanical asset only, zero cedar branches, orange slices, red berries, pink magnolia, lettering, logos, or watermarks.",
+      "negative_prompt": "cedar branch, dried orange, red berries, pink magnolia, single branch, full closed wreath, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Botanical Watercolor Illustration with airy white-and-silver winter foliage arranged in balanced upper-right and lower-left corners.",
+        "buyer_persona": "Boutique winter stationery designer, luxury gifting marketer, and holiday email art director.",
+        "buyer_use_case": "Upscale Christmas greeting card, winter boutique newsletter header, and holiday dinner menu.",
+        "copy_space": "Asymmetric upper-right and lower-left winter botanical corners leaving an expansive clean central copy zone.",
+        "differentiation_reason": "Pivots from warm red-and-orange cedar citrus to a serene quiet-luxury palette of ivory winter hellebore, silvery eucalyptus, and frosted blue juniper.",
+        "metadata_seed_keywords": [
+          "winter hellebore watercolor border",
+          "eucalyptus juniper christmas card",
+          "botanical corner copy space",
+          "quiet luxury winter stationery"
+        ],
+        "trend_signal": "Strong winter stationery demand for neutral ivory-sage-silver Christmas botanicals beyond classic red/green.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Cedar Citrus and Berry Watercolor Double Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Evergreen Diamond Lattice and Gold Pin-Dot Holiday Wrap Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep evergreen, warm cream white, antique matte gold, crimson pin-dot accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a crisp retail-ready Christmas wrapping graphic for packaging designers, festive e-commerce panels, and holiday gift-card backgrounds.\nSubject: Construct an orderly geometric field of slender intersecting evergreen diagonal lattice lines creating balanced open diamonds over a clean warm-cream background. Place tiny alternating antique-gold four-point pin-dots and miniature crimson diamond centers evenly within the lattice spaces so the pattern reads unmistakably festive while staying calm and disciplined.\nComposition: Horizontal 16:9 edge-to-edge orthographic flat illustration with no horizon, 3D objects, typography, or product staging. Keep line weight delicate and contrast restrained so external headlines and product cutouts overlay effortlessly. Avoid asserting certified seamless edge tiling.\nArt Style: Clean Commercial Flat Vector-Style Illustration with razor-sharp solid fills, crisp consistent line weights, no simulated paper grain, and no cast shadows.\nLighting and mood: Even flat graphic color with cheerful, polished mass-market gift-wrap elegance.\nConstraints: One original flat raster graphic, zero diagonal candy-cane stripes, bows, snowflakes, lettering, logos, or watermarks.",
+      "negative_prompt": "candy cane stripes, diagonal red bands, 3d bows, snowflakes, paper texture, shadows, logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Vector-Style Illustration using crisp evergreen diamond lattice lines and tiny crimson/gold center accents on warm cream.",
+        "buyer_persona": "Consumer packaging graphic designer and holiday e-commerce campaign creator.",
+        "buyer_use_case": "Holiday gift-wrap panel, retail promo tile, and festive product backdrop.",
+        "copy_space": "Uniform low-noise flat geometric field engineered for crisp external badge and product overlays.",
+        "differentiation_reason": "Replaces diagonal candy-cane stripes with a classic green diamond harlequin lattice accented by micro crimson and gold pin-dots.",
+        "metadata_seed_keywords": [
+          "evergreen diamond lattice wrap",
+          "flat holiday geometric pattern",
+          "christmas gift wrap graphic",
+          "minimal retail festive background"
+        ],
+        "trend_signal": "Clean geometric holiday wrap fields remain evergreen staples across retail packaging and digital promos.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Candy Cane Pinstripe and Berry Dot Holiday Wrap Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Nutcracker Soldier and Laurel Scroll Copperplate Corner Cartouche",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep antique sepia, warm parchment ivory, muted umber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a formal heritage holiday engraving frame for ballet-season Christmas programs, luxury winter charity invitations, and classic greeting postcards with separately typeset copy.\nSubject: Illustrate one classic unbranded wooden holiday nutcracker soldier standing at crisp formal attention with accurate proportions, traditional plumed hat, neat mustache, and simplified coat trim, framed closely by delicate curling acanthus and laurel pen scrolls rendered in antique copperplate hatching and fine crosshatching. Keep every line readable at invitation scale with zero lettering or maker marks.\nComposition: Vertical 9:16 editorial page on clean warm parchment ivory. Position the narrow asymmetrical nutcracker-and-scroll cartouche across the upper-left corner, echoed by a smaller hatched laurel flourish tucked cleanly in the lower right, leaving an expansive uncluttered center and safe top/bottom margins.\nArt Style: Traditional Copperplate Engraving Illustration using fine sepia ink line weights, measured crosshatching, and crisp printmaking formality.\nLighting and mood: Flat archival print appearance with dignified formal holiday elegance.\nConstraints: Entirely original graphic, zero rocking horses, bells, letters, numerals, logos, signatures, watermarks, or editable vector claims.",
+      "negative_prompt": "rocking horse, carousel horse, legible antique text, copied historical print, cartoon character, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Copperplate Engraving Illustration in deep sepia ink with precise crosshatching and formal upper-left/lower-right corner balance.",
+        "buyer_persona": "Performing-arts program designer, winter charity gala planner, and heritage stationery brand.",
+        "buyer_use_case": "Holiday ballet concert program, formal winter charity invitation, and heritage Christmas card.",
+        "copy_space": "Slim upper-left engraved cartouche and lower-right accent preserving a large uninterrupted central typography field.",
+        "differentiation_reason": "Swaps the wooden rocking horse for a classic upright wooden nutcracker soldier framed by antique laurel scrolls.",
+        "metadata_seed_keywords": [
+          "nutcracker copperplate engraving",
+          "vintage christmas invitation frame",
+          "sepia holiday ballet program",
+          "heritage engraved corner"
+        ],
+        "trend_signal": "Nutcracker-themed vintage engraving stationery peaks sharply every holiday season for concerts, galas, and luxury retail.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Traditional Rocking Horse Copperplate Corner Cartouche",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Two Blank Unprinted Holiday Envelopes with Antique Gold Velvet Ribbon",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cream, deep forest spruce, soft oatmeal cotton, antique matte gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Make a refined holiday retail stationery mockup background for small businesses and card studios to composite their own logo, promo offer, or seasonal greeting onto blank envelopes.\nSubject: Present exactly two crisp unprinted heavyweight cotton greeting-card envelopes—one deep matte spruce-green envelope stacked neatly at a gentle offset atop one warm oatmeal-ivory envelope—bound together horizontally by a single slender antique-gold velvet ribbon tied cleanly at one side. Show realistic paper flap edges, believable cotton grain, and soft velvety ribbon texture with completely unmarked front faces.\nComposition: Portrait 9:16 direct overhead studio photograph on a smooth warm-ivory plane. Anchor the two envelopes cleanly in the lower center with comfortable side clearance, leaving the entire upper third calm and uninterrupted for headlines and mobile UI margins.\nArt Style: Classic Premium Retail Studio Photography with accurate paper construction, restrained color grading, and soft grounded shadows.\nLighting and mood: Broad diffused studio daylight, quiet trustworthy holiday gifting atmosphere.\nConstraints: One original raster mockup photo, zero gift tags, twine loops, placeholder text, logos, watermarks, or extra props.",
+      "negative_prompt": "hanging gift tags, punched holes, twine loops, printed words, price labels, wrapped boxes, advent flaps, red packets",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Retail Studio Photography overhead mockup with matte spruce and oatmeal cotton envelopes tied in antique-gold velvet.",
+        "buyer_persona": "Stationery e-commerce studio, boutique holiday gift-card marketer, and print shop designer.",
+        "buyer_use_case": "Vertical holiday gift-card promo story, stationery brand mockup, and seasonal email campaign.",
+        "copy_space": "Clean planar blank envelope front in lower center plus uninterrupted warm-ivory upper third for headlines.",
+        "differentiation_reason": "Replaces twine-looped gift tags with stacked spruce-and-oatmeal heavyweight envelopes tied in antique-gold velvet ribbon.",
+        "metadata_seed_keywords": [
+          "blank holiday envelope mockup",
+          "spruce green velvet ribbon",
+          "christmas stationery flat lay",
+          "vertical retail promo background"
+        ],
+        "trend_signal": "Gift-card and stationery flat-lay mockups maintain high conversion throughout December gifting promos.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Two Blank Holiday Gift Tags with Natural Twine Loops",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Vermilion Diamond Doufang Squares with Fine Gold Corner Rules",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "vermilion red, antique matte gold, warm cream ivory, subtle warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an ultra-reusable traditional Lunar New Year stationery layout background for Chinese-language designers and festive retailers, supplying clean empty panels for real externally typeset blessings and promo headlines.\nSubject: Present two crisp unprinted diamond-oriented square vermilion doufang paper panels trimmed inside with delicate antique-gold hairline double rules and tiny minimalist geometric corner ticks. Both vermilion interiors must remain 100 percent blank so designers can place authentic typeset Chinese characters cleanly without AI pseudo-calligraphy.\nComposition: Portrait 9:16 straight-on editorial graphic on a clean warm-ivory ground. Arrange one larger blank vermilion diamond cleanly in the upper-left middle and a smaller complementary blank vermilion diamond offset neatly toward the lower right, preserving ample clean ivory copy areas and safe mobile-story top and bottom margins. Show no wooden doors or room architecture.\nArt Style: Traditional Chinese Stationery Print Design with crisp screenprint-like matte red fills, exact gold hairline geometry, and subtle paper tooth.\nLighting and mood: Even commercial print illumination, celebratory and sharp without glossy glare.\nConstraints: Zero Chinese characters, pseudo-glyphs, couplet strips, numerals, logos, watermarks, or editable vector claims.",
+      "negative_prompt": "Chinese characters, legible calligraphy, spring couplet strips, wooden doors, architecture, red envelopes, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Chinese Stationery Print Design featuring matte vermilion diamond doufang squares with crisp hairline antique-gold inner rules.",
+        "buyer_persona": "Chinese New Year retail designer, community festival organizer, and bilingual brand studio.",
+        "buyer_use_case": "Vertical Lunar New Year greeting poster, mobile flash-sale story, and customizable Chinese blessing card.",
+        "copy_space": "Two crisp completely blank vermilion diamond typography zones plus balanced open warm-ivory margins.",
+        "differentiation_reason": "Moves from parallel vertical spring-couplet strips to iconic diamond-rotated doufang square panels, equally zero-text and buyer-ready.",
+        "metadata_seed_keywords": [
+          "blank doufang square",
+          "lunar new year typography layout",
+          "vermilion diamond gold border",
+          "chinese new year poster background"
+        ],
+        "trend_signal": "Blank red-and-gold doufang diamonds solve designers' #1 pain point—getting crisp Chinese New Year print layout bases without garbled AI text.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Spring Couplet Pair with Fine Gold Ruled Borders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Auspicious Endless Knot and Ruyi Fretwork Gold Line Ornament Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep imperial crimson, simulated antique gold ink, warm burgundy tone",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Produce a timeless upscale Lunar New Year decorative gold-line background for gift packaging sleeves and horizontal corporate festival banners.\nSubject: Draw an original minimalist border composition of fine continuous-stroke geometric auspicious endless-knot medallions linked smoothly with clean linear ruyi corner fretwork and slender framing hairlines. Keep stroke weights crisp, consistent, and graphically flat—no coins, ingots, characters, dragons, or metallic 3D shine.\nComposition: Horizontal 16:9 layout on a rich smooth matte crimson field. Confine the refined antique-gold line ornament strictly along the far right vertical border and upper-right corner edge, leaving more than 60 percent of the left and center completely uninterrupted for separately typeset corporate greetings, promotions, or logos.\nArt Style: Classic Festive Gold Line Illustration with confident architectural stroke precision, flat lithographic simulated-gold ink, and refined editorial poise.\nLighting and mood: Even flat commercial print illumination, dignified warm celebratory atmosphere.\nConstraints: One original flattened raster artwork, zero sycee ingots, currency symbols, Chinese text, lanterns, logos, watermarks, or vector-editability claims.",
+      "negative_prompt": "gold sycee ingots, coins, Chinese writing, cloud brocade, lanterns, foil star macro, excessive pattern density, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Festive Gold Line Illustration pairing crisp flat antique-gold endless-knot fretwork with a rich matte crimson copy field.",
+        "buyer_persona": "Corporate Lunar New Year campaign designer and luxury gift-sleeve art director.",
+        "buyer_use_case": "Horizontal corporate CNY greeting banner, luxury gift-box sleeve, and festive email header.",
+        "copy_space": "Right-edge gold line ornament strip preserving over 60% uninterrupted matte crimson left-center copy zone.",
+        "differentiation_reason": "Substitutes geometric endless-knot medallions and architectural ruyi corner fretwork for curved sycee ingot contours.",
+        "metadata_seed_keywords": [
+          "chinese endless knot gold line",
+          "ruyi fretwork crimson banner",
+          "lunar new year corporate header",
+          "red gold packaging border"
+        ],
+        "trend_signal": "Evergreen geometric red-and-gold line borders rank among the safest, highest-reused corporate Lunar New Year assets.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Golden Sycee Outline Festival Ornament Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Crispy Lunar New Year Love Letter Egg Rolls Colored Pencil Side Motifs",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted wafer gold, warm caramel amber, soft cream paper, muted tea-leaf sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an inviting traditional colored-pencil culinary border for Southeast Asian Lunar New Year bakery preorder stories and festive cookie-tin enclosure cards, preserving ample space for externally added offer details.\nSubject: Illustrate three delicate traditional Southeast Asian Lunar New Year love-letter crispy egg rolls (kuih kapit)—two rolled slender cylindrical wafers and one folded fan-triangle wafer—rendering convincing thin flaky layers, fine honeycomb waffle grid shading, and lightly toasted golden-amber edges. Angle each pastry naturally with authentic food texture and zero plates, tins, or table props.\nComposition: Portrait 9:16 warm off-white illustration paper canvas. Arrange two rolled egg-roll motifs cleanly near the lower-right edge and one folded triangle wafer tucked along the bottom-left border, keeping the broad upper and central two-thirds completely clear for preorder pricing, headlines, and mobile UI safe zones.\nArt Style: Traditional Colored Pencil Food Illustration with fine layered pencil strokes, soft golden-amber shading, and warm textured paper tooth.\nLighting and mood: Gentle warm editorial illustration shading with nostalgic festive bakery charm.\nConstraints: Original raster illustration only, zero pineapple tarts, gingerbread, text, characters, logos, watermarks, or fake labels.",
+      "negative_prompt": "pineapple tarts, jam cookies, gingerbread, nian gao, plates, cafe table, packaging labels, typography, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Colored Pencil Food Illustration with delicate layered wafer texture and generous clean upper-central copy space.",
+        "buyer_persona": "Singapore and Malaysia CNY bakery marketer, artisanal cookie brand, and festive recipe publisher.",
+        "buyer_use_case": "CNY kuih kapit preorder vertical ad, festive cookie-tin insert card, and seasonal bakery story.",
+        "copy_space": "Pastry studies confined neatly along bottom-left and lower-right edges; expansive upper and central warm off-white field.",
+        "differentiation_reason": "Expands the high-converting Southeast Asian CNY pastry niche from pineapple tarts to iconic crispy love-letter wafers (kuih kapit).",
+        "metadata_seed_keywords": [
+          "kuih kapit illustration",
+          "cny love letter egg rolls",
+          "colored pencil asian bakery",
+          "lunar new year cookie story"
+        ],
+        "trend_signal": "Strong regional Malaysia/Singapore/Hong Kong CNY biscuit preorder seasonal demand with low stock saturation.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Golden Pineapple Tart Colored Pencil Side Motifs",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Tiered Crimson Lacquer Festive Gift Carrier Soft 3D Lunar New Year Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "festival crimson red, satin antique gold, warm ivory cream, muted jade clasp",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Deliver a polished soft-3D Lunar New Year hospitality and gifting visual component for seasonal hamper campaigns, restaurant reunion promotions, and festive web headers with generous copy space.\nSubject: Illustrate one classic three-tier cylindrical crimson lacquer Chinese festive food-gift carrier (shihe / tiered tiffin basket) viewed from a clean three-quarter elevated studio angle. Render three neatly stacked rounded matte-crimson lacquer compartments with crisp slim satin-gold rim bands, a sleek arched wooden-and-brass carrying handle, and a small muted-jade decorative clasp—completely unbranded with clean simple geometry and no museum-antique imitation.\nComposition: Horizontal 16:9 advertising background. Anchor the complete tiered carrier cleanly inside the right third on a smooth warm-ivory studio plane, reserving the entire left and middle-left 60 percent as quiet uncluttered copy space for headlines and campaign details.\nArt Style: Classic Soft 3D Advertising Illustration featuring rounded sculptural forms, smooth satin gradients, gentle studio contact shadows, and clean thumbnail readability.\nLighting and mood: Bright warm diffuse commercial lighting with welcoming festive sophistication.\nConstraints: One original raster illustration, zero open candy trays, branded wrappers, Chinese characters, year numbers, logos, watermarks, or room scenes.",
+      "negative_prompt": "open candy tray, eight compartments, branded wrappers, invented Chinese characters, red packet, banquet table, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Soft 3D Advertising Illustration with clean satin crimson-and-gold lacquer geometry and an open warm-ivory left copy zone.",
+        "buyer_persona": "Festive hamper retailer, hotel reunion-dinner marketer, and seasonal e-commerce banner designer.",
+        "buyer_use_case": "Lunar New Year hamper promo hero, hotel reunion takeaway banner, and cultural gifting campaign graphic.",
+        "copy_space": "Single tiered lacquer carrier cleanly positioned in the right third; left 60% smooth warm-ivory copy space.",
+        "differentiation_reason": "Replaces the open eight-section snack tray with an iconic closed three-tier crimson lacquer festive gift carrier (shihe).",
+        "metadata_seed_keywords": [
+          "tiered lacquer gift carrier",
+          "chinese new year hamper 3d",
+          "lunar new year food basket",
+          "soft 3d festival banner"
+        ],
+        "trend_signal": "High commercial fit for luxury hotel CNY hampers, reunion takeaway bundles, and seasonal retail promotions.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r03.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Eight Section Tray of Togetherness Soft 3D Festive Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

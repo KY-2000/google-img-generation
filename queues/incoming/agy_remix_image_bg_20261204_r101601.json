@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BG_20261204_r101601",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:16:01+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Batch style-locked remix of agy_image_bg_20261202_r023705.json preserving item 1's 16:9 matte editorial gouache right-42% flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent cold-press botanical watercolor lower-38% glass-vessel windowsill / upper-60% copy-space layout, adapted to 2027 Q1-Q2 botanical skincare spa rituals and spring culinary herb rooting jars.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_image_bg_20261202_r023705.json",
+      "source_run_id": "TF_AGY_BG_20261202_r023705",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留每条原本的水粉/水彩媒介、纸纹光影与留白结构，匹配 2027 Q1-Q2 植物护肤芳疗平拍与春日玻璃瓶香草水培场景，全库去重并微调色相",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Wellness & Clean Beauty",
+      "theme": "Artisanal Botanical Skincare and Linen Spa Ritual Flat-Lay Right-Anchor Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm oat ivory, amber glass honey, muted eucalyptus sage, raw sandstone beige, soft linen taupe",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm oat-ivory copy-safe surface completely free of clutter for headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded artisanal botanical skincare and spa ritual objects: a small frosted amber-glass dropper bottle with plain matte cap, a shallow speckled raw ceramic balm dish, a neatly folded waffle-weave natural oat-linen spa cloth, a smooth pale sandstone pumice stone, a tiny carved beechwood scoop, and one slender fresh eucalyptus sprig. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Strictly unbranded, physically grounded objects with zero readable text, no letters, no numbers, no labels, no logos, no price tags, no people, no hands, no watermarks, and no collage panels.",
+      "negative_prompt": "readable text, letters, numbers, cosmetic labels, ingredient lists, brand logos, trademarks, watermarks, price tags, fake UI, people, hands, faces, 4-panel grid, collage, floating icons, cluttered left side, harsh neon lighting, glossy 3D plastic render, travertine swatches, walnut ruler",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft directional morning studio shadows and crisp organic material contrast across amber glass, stoneware, waffle linen, and eucalyptus foliage.",
+        "buyer_persona": "Clean-beauty skincare brands, boutique day spas, aromatherapy marketers, and wellness editorial designers.",
+        "buyer_use_case": "Website hero banner, spring skincare launch landing page header, spa treatment menu cover, or wellness newsletter banner.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm oat-ivory cotton-board field with low surface contrast for clean typography overlay.",
+        "differentiation_reason": "Translates the architectural swatch flat-lay grammar into an unbranded botanical skincare and linen spa ritual niche, completely distinct from travertine building materials and Valentine gift wrapping.",
+        "metadata_seed_keywords": [
+          "botanical skincare background",
+          "spa ritual flat lay",
+          "amber glass bottle illustration",
+          "editorial gouache texture",
+          "horizontal copy space banner",
+          "clean beauty backdrop",
+          "waffle linen eucalyptus",
+          "minimalist wellness aesthetic"
+        ],
+        "trend_signal": "Sustained 2027 Q1-Q2 clean-beauty, slow wellness, and artisanal apothecary branding demand ahead of spring self-care campaigns.",
+        "remixed_from": {
+          "source_file": "agy_image_bg_20261202_r023705.json",
+          "source_index": 1,
+          "source_asset_id": "AST990649",
+          "source_theme": "Architectural Material Swatches and Travertine Stone Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Culinary & Home Gardening",
+      "theme": "Hand-Painted Fresh Culinary Herb Cuttings Rooting in Apothecary Glass Jars Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "soft sunlit ivory, tender basil green, muted rosemary sage, pale olive glass, warm cream linen",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, uncluttered soft sunlit-ivory paper field with gentle natural window-light falloff and generous top and side mobile UI safe margins for clean copy placement. Grounded gracefully in the lower 38 percent along a quiet warm cream-linen kitchen windowsill ledge is a cohesive spring still life of three unbranded slender clear and pale olive-tinted apothecary glass jars holding fresh culinary herb cuttings—rosemary sprigs, sweet basil stems, and garden spearmint—rooting in luminous water with fine delicate ivory roots visible beneath the waterline. Soft diffused spring morning daylight illuminates glass refractions and organic watercolor granulation. Strictly zero readable text, no letters, no numbers, no labels, no logos, no people, no faces, no watermarks, and no split panels.",
+      "negative_prompt": "readable text, letters, numbers, plant tags, jar labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated colors, cartoon outlines, anthropomorphic elements, crocus bulbs, dried roses",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and soft mineral-pigment granulation on cold-press cotton paper with luminous apothecary-glass water refractions and airy spring morning daylight.",
+        "buyer_persona": "Organic food brands, home-gardening apps, farm-to-table cafes, culinary bloggers, and eco-lifestyle social marketers.",
+        "buyer_use_case": "Vertical mobile story campaign, spring herb-gardening workshop announcement, farm-to-table menu story, or sustainable living greeting backdrop.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous soft sunlit-ivory watercolor paper field with safe top and side mobile UI margins.",
+        "differentiation_reason": "Pivots the windowsill glass-vessel watercolor grammar to kitchen culinary herb propagation (rosemary, basil, spearmint roots in water), distinct from crocus bulbs and dried Valentine roses.",
+        "metadata_seed_keywords": [
+          "herb propagation watercolor",
+          "rosemary basil glass jars",
+          "vertical spring copy space",
+          "kitchen windowsill botanical",
+          "culinary herbs story backdrop",
+          "cold press watercolor art",
+          "sustainable home gardening",
+          "minimalist green botanical"
+        ],
+        "trend_signal": "Peak 2027 Q1-Q2 indoor kitchen-garden, Earth Day sustainability, and fresh spring culinary editorial licensing window.",
+        "remixed_from": {
+          "source_file": "agy_image_bg_20261202_r023705.json",
+          "source_index": 2,
+          "source_asset_id": "AST990650",
+          "source_theme": "Hand-Painted Forced Crocus and Paperwhite Bulbs Glass Vase Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

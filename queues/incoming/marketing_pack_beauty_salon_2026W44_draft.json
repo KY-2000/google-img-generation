@@ -1,0 +1,115 @@
+{
+  "run_id": "TF_commercial_background_2026W44_marketing_beauty_salon_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-10-28T16:54:30+08:00",
+  "research": {
+    "product_line": "marketing_pack",
+    "pack_name": "Beauty Salon Marketing Pack",
+    "market_scope": "Independent salons, nail studios, non-medical beauty services",
+    "selection_note": "Editorial scores only, not verified acceptance probability or sales demand",
+    "id_status": "PENDING_REPO_ALLOCATION",
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_id": "AST990052",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Relaxing Facial Studio Service Banner",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm porcelain, pale sage, natural flax, dusty rose, muted stone",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for facial treatment booking website banner, intended for non-medical facial salon owner. SCENE: Far right shows a peaceful professional studio corner: neatly folded treatment towels on a clean couch, one plain ceramic skincare bowl, two unbranded closed product bottles and a small botanical branch. Keep tools credible and hygienically arranged; no patient, needles or medical claims. COMPOSITION AND COPY SPACE: Left 61 percent blank matte porcelain wall for service introduction and booking call-to-action. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "non-medical facial salon owner",
+        "buyer_use_case": "facial treatment booking website banner",
+        "copy_space": "Left 61 percent blank matte porcelain wall for service introduction and booking call-to-action.",
+        "original_asset_id": "PENDING_BEA_001",
+        "differentiation_reason": "Operational salon service scene without efficacy or dermatological claims",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990053",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Modern Nail Appointment Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "milk white, mauve taupe, blush pink, cool lavender, soft charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for nail appointment availability vertical poster, intended for local nail studio manager. SCENE: In the lower third show a clean manicure workstation: one small generic UV nail lamp, a closed unbranded polish bottle with blank surface, a tidy nail file and an immaculate towel. Accurate equipment proportions, understated hand-care aesthetic, no visible client and no salon brand. COMPOSITION AND COPY SPACE: Top 60 percent calm off-white wall for date, time and appointment details; mobile top and bottom safe margins. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "local nail studio manager",
+        "buyer_use_case": "nail appointment availability vertical poster",
+        "copy_space": "Top 60 percent calm off-white wall for date, time and appointment details; mobile top and bottom safe margins.",
+        "original_asset_id": "PENDING_BEA_002",
+        "differentiation_reason": "Actual nail service setup rather than generic makeup palette or flowers",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990054",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hair Studio New Stylist Introduction Header",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "soft mushroom, pale stone, cognac brown, smoky blue, cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for new stylist service webpage hero or promotion, intended for independent hair salon. SCENE: A tidy hairdressing station occupies the far right: unbranded wall mirror with no reflected human, a grounded professional hair dryer, combs in a holder, a neatly folded dark cape and a single salon chair. Believable cord and chair structure, soft midday light. COMPOSITION AND COPY SPACE: Leave left 58 percent as continuous muted warm-beige wall for the business's own introduction. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "independent hair salon",
+        "buyer_use_case": "new stylist service webpage hero or promotion",
+        "copy_space": "Leave left 58 percent as continuous muted warm-beige wall for the business's own introduction.",
+        "original_asset_id": "PENDING_BEA_003",
+        "differentiation_reason": "Specific hair-salon station with empty promotional field",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990055",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Brow and Lash Studio Gift Appointment Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "oat cream, dusty plum, blush beige, soft sage, charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for gift appointment or seasonal booking Instagram Story, intended for brow and lash studio marketer. SCENE: Near the bottom show an understated eyebrow and lash treatment tray with clean spoolie brushes, sterile-looking generic sealed pads without labels, a folded linen towel and a small closed plain gift envelope. Tools must be simple and anatomically plausible; no before/after face comparisons. COMPOSITION AND COPY SPACE: Upper 60 percent warm cream negative space for editable booking message; generous phone UI margins. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "brow and lash studio marketer",
+        "buyer_use_case": "gift appointment or seasonal booking Instagram Story",
+        "copy_space": "Upper 60 percent warm cream negative space for editable booking message; generous phone UI margins.",
+        "original_asset_id": "PENDING_BEA_004",
+        "differentiation_reason": "Booking gift workflow instead of unsubstantiated beauty transformations",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "run_id": "TF_REMIX_DECOR_R02_20261204_r103004",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:04+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_decorative_queue_2026W48_r02.json preserving all 8 distinct commercial art media (classic gouache, geometric flat, academic flat, vintage celestial line art, stationery watercolor, botanical ink-watercolor, festive ink-gouache, storybook tempera), aspect ratios, and 58-65% copy-space zones while replacing every motif with fresh non-overlapping subjects.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+      "source_run_id": "TF_creative_components_decorative_2026W48_r02",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留 Decorative R02 每条的独立画风、构图留白与画幅，保留复活节/农历新年/圣诞节庆对应方向并将常青条换为全新主题（园艺浇水壶、热气球、荣誉月桂钢笔、太阳浑天仪线稿、春季木鸟屋郁金香、迷迭香橄榄花环、农历新年铜锣琵琶、圣诞木雪橇礼物）",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Spring Enamel Watering Cans and Garden Trowels Along a Seedling Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "buttercup yellow, garden sage, terracotta clay, pale sky mint, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 decorative illustration for a school gardening activity sheet, community plant-swap flyer, and spring nursery web banner. Along the bottom quarter, arrange three cheerful vintage-style enamel watering cans in buttercup yellow, garden sage, and soft sky blue interspersed with two terracotta seedling pots holding tiny green sprouts and two wooden-handled metal hand trowels. Give each watering can a plausible spout, rose nozzle, and curved handle, keeping all tool proportions clear and grounded along a light shallow soil-and-clover edge. Render in classic commercial gouache illustration with opaque matte pigment, crisp friendly silhouettes, gentle layered shading, and fine brush texture. Preserve the upper-central 65 percent as a calm, nearly uniform pale cream-mint wash for dark headlines and educational text; keep key objects inside safe cropping margins. No people, umbrellas, rain boots, shop scenes, text, numbers, logos, watermarks, or divided panels.",
+      "negative_prompt": "umbrellas, rain boots, puddles, malformed spouts, cluttered greenhouse, text, logos, watermarks, divided panels",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Gouache Illustration with opaque matte brush grain, cheerful garden tool silhouettes, and open upper 65% copy space.",
+        "buyer_persona": "School gardening coordinator, plant nursery marketer, and family eco-workshop designer.",
+        "buyer_use_case": "Community garden flyer, Earth Day school worksheet, and spring nursery website banner.",
+        "copy_space": "Bottom-quarter gardening tool band leaving the upper-central 65% clear pale cream-mint field.",
+        "differentiation_reason": "Substitutes enamel watering cans, terracotta seedlings, and trowels for rain umbrellas and boots while keeping the crisp bottom-band gouache grammar.",
+        "metadata_seed_keywords": [
+          "watering can garden border",
+          "spring gardening gouache",
+          "nursery banner copy space",
+          "earth day classroom background"
+        ],
+        "trend_signal": "Strong Q1-Q2 spring gardening, Earth Day education, and home-nursery promotional demand.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Spring Rain Umbrellas and Boots Along a Puddle Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Colorful Vintage Hot Air Balloons and Pennant Streamers Diagonal Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cerulean sky, coral red, sunflower gold, teal mint, luminous ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design one horizontal 16:9 decorative background for a family travel festival banner, summer camp flyer, and children's adventure program announcement. Position four distinct patterned hot air balloons near the upper-right edge and two smaller distant balloons near the far upper left, creating an uplifting diagonal rhythm that never crosses the central copy area. Depict recognizable teardrop balloon envelopes with crisp vertical stripes, chevron bands, small woven wicker baskets, and delicate suspension cables, accented by two minimal flat cream clouds near the outer corners. Render with clean geometric commercial illustration, crisp balanced flat shapes, subtle matte paper texture, and gentle tonal folds across each balloon gore. Use cerulean sky, coral red, sunflower gold, and teal mint against a luminous ivory-sky center. Preserve the center and lower-left 60 percent clear and low contrast with no horizon or people. No kites, captions, logos, watermarks, or sample panels.",
+      "negative_prompt": "paper kites, kite strings, people, busy clouds, text, logo, watermark, photographic sky",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Geometric Commercial Illustration featuring flat crisp vintage balloon patterns, fine matte paper tooth, and clear diagonal copy space.",
+        "buyer_persona": "Family recreation marketer, summer camp designer, and nursery travel-theme publisher.",
+        "buyer_use_case": "Outdoor family festival header, summer adventure camp poster, and children's event banner.",
+        "copy_space": "Upper-right and far upper-left diagonal clusters leaving center and lower-left 60% clear ivory sky.",
+        "differentiation_reason": "Swaps paper kites and ribbon tails for classic striped hot air balloons with broad travel, summer camp, and nursery versatility.",
+        "metadata_seed_keywords": [
+          "hot air balloon geometric border",
+          "family festival banner",
+          "summer camp background",
+          "adventure illustration copy space"
+        ],
+        "trend_signal": "Evergreen high-converting motif for spring-summer festivals, camps, and children's milestone campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Colorful Paper Kites and Long Ribbon Tails Diagonal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Academic Gold Laurel Sprigs, Seal Ribbon and Fountain Pen Corner Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight navy, antique gold, warm ivory, muted burgundy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one polished horizontal 16:9 academic and award background for scholarship ceremonies, honors convocation invitations, and formal university congratulatory headers. Near the lower-left corner, arrange a refined cluster of curved antique-gold laurel olive sprigs, one classic unembossed gold circular honor seal with neat muted-burgundy ribbon tails, and a sleek vintage fountain pen with a clean brass nib. Balance it in the opposite upper-right corner with two smaller curved laurel sprigs and crisp minimal four-point gold stars, keeping generous open breathing space between corners. Render in classic commercial flat illustration with razor-clean silhouettes, disciplined matte shading, and an authoritative midnight-navy, antique-gold, and ivory palette. Reserve the middle 65 percent as a smooth, nearly uniform deep midnight-navy field for white or cream externally typeset headlines. No graduation caps, rolled diplomas, school crests, lettering, dates, logos, watermarks, or mockups.",
+      "negative_prompt": "mortarboard caps, graduation hats, diploma scrolls, university emblems, readable text, dates, excessive glitter, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Flat Illustration in formal midnight navy, antique gold, and burgundy with razor-clean silhouettes and dark center copy field.",
+        "buyer_persona": "University communications designer, corporate awards planner, and academic event marketer.",
+        "buyer_use_case": "Scholarship award banner, academic honors invitation, and formal graduation gala header.",
+        "copy_space": "Opposite lower-left and upper-right corner clusters preserving a 65% clean deep midnight-navy central text field.",
+        "differentiation_reason": "Expands beyond graduation caps and diplomas into gold laurel sprigs, honor seal ribbons, and a classic fountain pen suitable for both graduation and corporate/academic honors.",
+        "metadata_seed_keywords": [
+          "academic laurel corner frame",
+          "award ceremony navy gold",
+          "scholarship banner background",
+          "honors invitation copy space"
+        ],
+        "trend_signal": "Strong spring graduation, academic honors, and year-round corporate award ceremony licensing demand.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Graduation Mortarboards and Diploma Scroll Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Engraved Sunburst, Armillary Rings and Compass Star Top Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep celestial indigo, engraved warm ivory, muted antique gold, soft silver",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make one vertical 9:16 decorative astronomical background for editorial book covers, museum lecture posters, and luxury stationery notebooks. Across the upper quarter, arrange a poised engraved celestial ornament arc centered on a finely hatched sunburst with alternating straight and wavy rays, flanked symmetrically by thin intersecting armillary sphere rings and two delicate eight-point navigational compass stars tucked toward the upper corners. Confine all engraved linework cleanly inside the top 28 percent and upper side edges without adding lunar phase cycles, faces on the sun, or mystical zodiac glyphs. Render in vintage celestial line art featuring crisp ivory engraved strokes, subtle stipple shading, and muted antique-gold accents over a deep celestial-indigo paper ground. Preserve the lower-central 65 percent as a calm dark indigo field with gentle matte grain for light typography and safe mobile margins. No captions, numbers, moon phases, logos, or watermarks.",
+      "negative_prompt": "moon phases, crescent moons, faces on sun, astrology zodiac glyphs, constellation names, dense stars in center, watermark, logo",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Celestial Line Art with fine ivory-and-gold engraved rays, stippled shading, and deep calm indigo negative space.",
+        "buyer_persona": "Book cover designer, science museum event marketer, and boutique stationery publisher.",
+        "buyer_use_case": "Vertical editorial journal cover, astronomy symposium poster, and boutique solstice event invite.",
+        "copy_space": "Upper 28% celestial sunburst and armillary arc leaving lower-central 65% dark indigo copy field.",
+        "differentiation_reason": "Replaces the 7-disc lunar phase cycle with a classical solar burst, intersecting armillary rings, and navigational compass stars.",
+        "metadata_seed_keywords": [
+          "vintage sunburst line art",
+          "armillary celestial border",
+          "indigo gold book cover",
+          "engraved astronomy background"
+        ],
+        "trend_signal": "Consistent editorial publishing, boutique journal, and science-museum vertical poster aesthetic.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Moon Phases and Fine Celestial Orbit Top Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Pastel Wooden Birdhouses and Spring Tulips Meadow Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, soft robin blue, buttercream yellow, coral pink tulip, tender meadow green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single wide 16:9 spring and Easter decorative background for garden-party invitations, spring boutique flyers, and seasonal greeting cards. Along the bottom edge, arrange three charming miniature pastel-painted wooden birdhouses resting at staggered low heights amid fresh spring tulip blossoms, tiny pale-blue forget-me-nots, and slender blades of tender meadow grass. Vary the three wooden birdhouses subtly with pitched shingled roofs, small round entrance holes, tiny wooden perches, and gentle pastel coats of robin blue, buttercream yellow, and soft sage—keeping the entire vignette low and cohesive rather than a full landscape. Render in traditional stationery watercolor with translucent layered washes, delicate soft pigment edges, and subtle warm cotton-paper tooth. Preserve the upper-central 65 percent as a clean bright warm-ivory copy field for externally typeset event titles. Keep elements comfortably within crop boundaries. No Easter eggs, birds, rabbits, baskets, text, logos, watermarks, or tiled repeats.",
+      "negative_prompt": "easter eggs, bird nests, rabbits, baskets, distorted roofs, overly tall trees, crowded grass in copy space, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Stationery Watercolor on warm cotton paper with soft pastel washes and a crisp low botanical-birdhouse border.",
+        "buyer_persona": "Spring event stationery designer, neighborhood festival marketer, and boutique gift-shop advertiser.",
+        "buyer_use_case": "Easter garden brunch invitation, spring market promotional header, and greeting card backdrop.",
+        "copy_space": "Low bottom meadow band leaving the upper-central 65% bright warm ivory field completely clear.",
+        "differentiation_reason": "Swaps painted Easter eggs and twig nests for charming pastel wooden birdhouses and fresh spring tulips, usable from Easter all the way through late spring.",
+        "metadata_seed_keywords": [
+          "pastel birdhouse watercolor",
+          "spring tulip meadow border",
+          "easter garden invitation",
+          "stationery copy space background"
+        ],
+        "trend_signal": "Longer spring commercial shelf life spanning Easter brunch, Mother's Day garden parties, and neighborhood spring fairs.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Painted Easter Eggs and Spring Meadow Nest Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Oval Rosemary, Olive Twig and Silver Sage Botanical Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "silvery olive green, rosemary pine, muted gray-sage, warm parchment ivory, charcoal ink",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one portrait 9:16 botanical decorative background for culinary wedding menus, farm-to-table dinner invitations, and holistic apothecary event posters. Form an airy open elongated oval wreath along both left and right margins using four slender woody rosemary stems with fine needle-like leaves alternating with four silvery Mediterranean olive twigs and small textured sage leaves. Curve the slender tips gracefully inward toward the upper and lower quarters while preserving deliberate open breaks at both top and bottom so the vertical frame feels light and adaptable. Render in elegant botanical ink and watercolor combining fine crisp charcoal-ink botanical contours with luminous transparent olive, silvery-sage, and muted pine washes over subtle cold-press paper tooth. Maintain the central 58 percent as uninterrupted warm parchment ivory for vertically stacked typography with generous mobile UI margins. No fern fronds, eucalyptus leaves, blossoms, text, logos, watermarks, or swatch panels.",
+      "negative_prompt": "fern fronds, eucalyptus leaves, flowers, pink blossoms, tangled greenery blocking center, text, logo, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Botanical Ink and Watercolor pairing delicate ink-pen stem contours with transparent silvery-sage and olive washes.",
+        "buyer_persona": "Wedding menu designer, farm-to-table restaurant marketer, and herbal wellness studio.",
+        "buyer_use_case": "Vertical dinner reception menu, culinary workshop flyer, and apothecary ceremony program.",
+        "copy_space": "Open elongated side oval frame with intentional top and bottom breaks; central 58% clear warm ivory.",
+        "differentiation_reason": "Replaces fern and eucalyptus with aromatic culinary Mediterranean herbs (rosemary needles, olive twigs, textured silver sage).",
+        "metadata_seed_keywords": [
+          "rosemary olive oval frame",
+          "botanical ink watercolor menu",
+          "culinary herb stationery",
+          "vertical greenery wreath"
+        ],
+        "trend_signal": "Strong Mediterranean wedding, culinary tasting menu, and herbal wellness vertical stationery utility.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Open Oval Fern and Eucalyptus Botanical Wreath",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Lunar New Year Brass Gong, Silk Mallet and Pipa Side Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep vermilion, burnished antique brass, lacquer charcoal, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single horizontal 16:9 Lunar New Year decorative background for cultural concert posters, temple fair web headers, and seasonal retail event banners. Within the rightmost third of the canvas, arrange a compact traditional festive music ornament cluster: one round hand-hammered brass festival gong suspended cleanly from a simplified dark timber crossbar, one silk-wrapped padded gong mallet resting diagonally beside it, and the graceful pear-shaped acoustic body of a classic wooden pipa lute with four accurate strings and minimal tuning pegs. Add two restrained curved golden brush strokes suggesting resonant sound waves tucked tightly near the right edge, with no stage or musicians. Render in traditional festive ink and gouache featuring decisive charcoal contours, rich matte vermilion pigment, hand-brushed antique-brass gold tones, and subtle directional shading. Reserve the left and middle 60 percent as a smooth, uncluttered deep vermilion field with clear contrast for cream headlines. No drums, cymbals, fireworks, lanterns, zodiac figures, text, Chinese characters, logos, or watermarks.",
+      "negative_prompt": "barrel drums, cymbals, drumsticks, pseudo Chinese characters, performers, stage, lanterns, fireworks, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Festive Ink and Gouache with bold charcoal contours, rich matte vermilion, and hand-brushed brass highlights.",
+        "buyer_persona": "Cultural performance promoter, shopping mall festival designer, and Lunar New Year event marketer.",
+        "buyer_use_case": "Lunar New Year concert banner, community heritage gala poster, and festive mall header.",
+        "copy_space": "Compact instrument grouping in rightmost third; left and middle 60% uninterrupted deep vermilion copy field.",
+        "differentiation_reason": "Substitutes a suspended brass gong, silk mallet, and classic pipa lute for barrel drums and cymbals while keeping the bold festive ink-and-gouache identity.",
+        "metadata_seed_keywords": [
+          "lunar new year brass gong",
+          "traditional pipa festival border",
+          "chinese new year music banner",
+          "vermilion ink gouache copy space"
+        ],
+        "trend_signal": "Distinctive non-cliche Lunar New Year cultural event graphics with zero zodiac expiration.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Festival Drum and Cymbal Side Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Christmas Painted Wooden Sleigh and Carved Toy Figurines Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "cranberry red, spruce green, warm carved maple, cream ivory, pale winter blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate one horizontal 16:9 Christmas decorative background for holiday toy-store web banners, family concert flyers, and children's seasonal invitations. Along the bottom quarter, arrange a charming painted wooden folk sleigh with curved maple runners stacked neatly with three blank ribbon-tied gift parcels, flanked gracefully by two small painted wooden toy nutcracker soldiers and three turned wooden miniature pine-tree figurines resting along a shallow snow strip. Keep all carved wooden shapes physically coherent, compact, and nicely grounded with comfortable side breathing room. Render in classic storybook tempera illustration with tactile matte painted-wood grain, crisp friendly silhouettes, fine brush marks, and gentle soft shadows. Combine cranberry red, spruce green, warm maple, and ivory with a whisper of pale winter-blue wash right behind the lower border. Keep the upper-central 65 percent a calm bright ivory field for externally typeset headlines. No toy trains, tracks, people, village scenes, text, logos, watermarks, or franchise toys.",
+      "negative_prompt": "toy train, locomotive, railroad tracks, disconnected wheels, floating parcels, trademarked toys, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Storybook Tempera Illustration with matte painted wooden-toy grain, crisp silhouettes, and open upper 65% ivory copy space.",
+        "buyer_persona": "Holiday toy retailer, family event designer, and children's Christmas stationery creator.",
+        "buyer_use_case": "Toy store holiday promo banner, children's Christmas party invite, and family gift-guide header.",
+        "copy_space": "Compact bottom-quarter wooden sleigh and carved figurine border; upper-central 65% bright ivory field.",
+        "differentiation_reason": "Replaces the wooden toy train with a heirloom painted wooden sleigh, gift stack, and turned wooden nutcracker/pine figurines.",
+        "metadata_seed_keywords": [
+          "wooden christmas sleigh border",
+          "painted wooden holiday toys",
+          "storybook tempera christmas banner",
+          "children holiday copy space"
+        ],
+        "trend_signal": "Warm heirloom wooden-toy Christmas aesthetic appeals strongly to upscale family retail and kids' holiday events.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r02.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Christmas Wooden Toy Train with Wrapped Parcel Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

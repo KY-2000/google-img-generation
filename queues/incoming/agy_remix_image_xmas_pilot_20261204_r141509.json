@@ -1,0 +1,104 @@
+{
+  "run_id": "TF_REMIX_XMAS_PILOT_20261204_r141509",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T14:15:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked 1:1 batch_swap remix of creative_components_queue_2026W46_christmas_pilot.json preserving item 1's 16:9 tactile matte-gouache right-40% open pastry box / left-55% copy space and item 2's 9:16 matte packaging lower-third closed carrier / upper-60% copy space while introducing fresh Christmas macaron/financier box and twine-tied square cake box subjects with zero overlap against both the original queue and Round 1 (r103009).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+      "source_run_id": "TF_creative_components_2026W46_r02",
+      "remix_round": 2,
+      "avoided_prior_remix": "agy_remix_image_xmas_pilot_20261204_r103009.json",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "第2轮圣诞烘焙试水队列remix：保留哑光水粉与包装编辑插画风格、右侧40%/下方三分之一重心与大片留白，完全避开原队列曲奇礼盒/松绿封条手提盒及第1轮(r103009)水果派史多伦/高身潘娜托尼盒，替换为圣诞马卡龙与蔓越莓费南雪开放礼盒、红白棉绳奶油方形蛋糕提盒",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Christmas Spiced Macaron and Cranberry Financier Gift Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory paper, muted winter sage box, spiced cinnamon tan, cranberry ruby, golden almond amber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for holiday patisserie preorder pages and Christmas dessert email campaigns, offering a calm uninterrupted area for pricing, cutoff dates, and pickup windows.\nSubject and Material: Show one open unbranded matte winter-sage and warm-ivory lined rectangular patisserie gift box containing six delicate holiday macarons in spiced-cinnamon, cream-vanilla, and deep-cranberry hues beside two golden-brown rectangular almond financier cakes each crowned with a single glazed red cranberry, nestled neatly inside crisp folded parchment dividers. Render authentic delicate macaron feet, lightly toasted financier crumbs, and crisp box fold geometry.\nComposition: Create a horizontal 16:9 layout. Position the entire open patisserie box cleanly inside the right 40 percent of a continuous warm-ivory paper surface. Reserve the left 55 percent as quiet, evenly toned copy space with at least seven percent safe margin from all outer edges.\nArt Direction: Render tactile product illustration in refined matte gouache with clean paper edges, delicate cold-press tooth, and controlled appetizing confectionery detail.\nLighting and Mood: Use soft diffuse morning daylight and a compact grounded contact shadow tucked beneath the box.\nConstraints: Output one clean 4K composition strictly free of lettering, logos, watermarks, brand packaging, star cookies, shortbread, mince pies, stollen, coffee cups, and extra table props.",
+      "negative_prompt": "star cookies, round shortbread, mince pies, stollen slices, pine branch borders, cafe drinks, scattered ornaments, icing text, deep shadows in copy space, cropped box",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration pairing a sage-and-ivory patisserie macaron/financier box with expansive warm-ivory copy space.",
+        "buyer_persona": "Boutique patisserie e-commerce designer and festive dessert preorder marketer.",
+        "buyer_use_case": "Holiday patisserie preorder hero banner and Christmas gift-box email header with price and deadline overlay.",
+        "copy_space": "Left 55% continuous calm warm-ivory paper surface; open patisserie box cleanly anchored inside right 40%.",
+        "differentiation_reason": "Distinct from cookies/shortbread (orig) and mince pies/stollen (R1) via high-margin French-style holiday macarons and glazed-cranberry almond financiers.",
+        "metadata_seed_keywords": [
+          "christmas macaron gift box",
+          "holiday patisserie preorder banner",
+          "cranberry financier bakery illustration",
+          "gouache dessert copy space"
+        ],
+        "trend_signal": "Artisan patisserie gift boxes (macarons, financiers) command strong December preorder demand among modern urban bakeries.",
+        "remixed_from": {
+          "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Cookie Gift Box with Copy Space for Bakery Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Twine-Bound Cream Square Bakery Cake Box with Blank Pine Tag for Holiday Pickup Notices",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm oatmeal paper, matte cream carton, festive red-and-white baker twine, natural kraft tag",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical design background for Christmas bakery collection reminders, mobile cake-pickup stories, and portrait store signage with generous room for store address, hours, and pickup instructions.\nSubject and Material: Show one closed low-profile square unbranded matte-cream folded artisan cake carton tied cleanly crosswise with classic red-and-white striped cotton baker's twine knotted in a tidy centered bow atop the lid, with one small completely blank unprinted natural-kraft pine-tree-shaped cardstock tag tucked gently beneath the twine. Show crisp tucked carton flaps, authentic layered paper thickness, and natural twisted twine fibers.\nComposition: Build a vertical 9:16 image on a continuous soft warm-oatmeal paper ground. Anchor the closed cake carton cleanly inside the lower third. Reserve the upper and middle 60 percent evenly toned for an editorial text block while keeping generous top and bottom mobile interface safe margins.\nArt Direction: Use matte editorial packaging illustration with crisp folded carton geometry, gentle paper grain, and restrained holiday spot color.\nLighting and Mood: Use soft directional side light and a compact grounded contact shadow.\nConstraints: Deliver one clean 4K composition with zero legible text, logos, watermarks, branded shapes, tall octagonal boxes, paper handles, spruce bands, scenery, or extra props.",
+      "negative_prompt": "tall panettone box, octagonal carton, folded paper handle, spruce green band, burgundy seal, open cookie tray, cafe table, wreath, fake label lettering",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration showcasing a low square matte-cream cake box bound in red-and-white baker's twine over soft warm oatmeal.",
+        "buyer_persona": "Independent cake-studio designer managing holiday pickup reminders and vertical mobile store updates.",
+        "buyer_use_case": "Vertical mobile holiday cake-pickup story and portrait bakery counter collection signage.",
+        "copy_space": "Upper and middle 60% uninterrupted soft warm-oatmeal paper field with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Distinct from handled kraft takeaway box (orig) and tall octagonal panettone carrier (R1) via a classic twine-tied low square cake box with blank kraft pine tag.",
+        "metadata_seed_keywords": [
+          "christmas cake box pickup",
+          "baker twine pastry carton",
+          "holiday bakery mobile story",
+          "vertical bakery copy space"
+        ],
+        "trend_signal": "Twine-tied cream cake boxes are the #1 most recognizable independent-bakery packaging silhouette for holiday collection notices.",
+        "remixed_from": {
+          "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Sealed Christmas Bakery Takeaway Box for Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

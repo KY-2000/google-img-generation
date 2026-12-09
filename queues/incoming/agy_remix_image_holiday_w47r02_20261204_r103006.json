@@ -1,0 +1,336 @@
+{
+  "run_id": "TF_REMIX_HOL_W47R02_20261204_r103006",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:06+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_holiday_queue_2026W47_r02.json preserving all 8 distinct non-photographic art media (two-ink linocut, monochrome ink-wash, midcentury geometric flat, isometric fine-line craft, 3-color screenprint, transparent food watercolor, kinetic handmade paper collage, soft matte ceramic 3D relief) and exact 4 Christmas + 4 Lunar New Year split while replacing every single subject.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+      "source_run_id": "TF_creative_components_holiday_2026W47_r02",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留 Holiday W47 R02 的 8 种独立非摄影艺术媒介（油毡刻印/单色水墨/中世纪几何/等轴测线稿/三色丝网/食物水彩/动势剪纸/哑光陶瓷3D浮雕）、画幅与圣诞4+农历新年4配比，全部替换为全新节庆主体",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Winter Juniper Berry and Bough Two-Ink Linocut Print Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep pine indigo, warm cranberry brick, uncoated warm ivory, ink charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original reusable Christmas printmaking background for artisanal gift-wrap and independent stationery designers. Depict organic clusters of carved winter juniper twigs, spiky needle tufts, and small round berry clusters printed from two hand-carved linoleum blocks in deep pine-indigo and warm cranberry-brick ink over matte warm-ivory uncoated stock. Keep physical relief-print authenticity visible through subtle gouge chatter, tiny ink skips, delicate registration drift between the two ink blocks, and natural ink pressure variation—never a digitally perfect vector repeat. Compose a horizontal 16:9 full-bleed print scan with denser juniper clusters gathering gracefully along the right and lower edges while the middle-left remains open and calm for independently added typography. Art style: Hand-Carved Two-Ink Linocut with bold graphic contrast and crisp carved negative shapes. Flat even archival lighting with zero cast shadows, pinecones, text, logos, watermarks, or digital gradients.",
+      "negative_prompt": "pinecones, pinecone scales, Christmas tree photo, smooth vector shapes, perfect repeating tile, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Carved Two-Ink Linocut with deep pine-indigo and cranberry-brick ink textures, gouge chatter, and quiet middle-left ivory space.",
+        "buyer_persona": "Independent stationery studio, artisan wrapping paper brand, and bookshop marketer.",
+        "buyer_use_case": "Holiday gift-wrap panel, boutique winter website header, and printmaking-style greeting card.",
+        "copy_space": "Denser carved juniper foliage along right and lower edges; calm open warm-ivory middle-left typography zone.",
+        "differentiation_reason": "Replaces monochrome pinecone scales with two-color pine-indigo and cranberry juniper boughs and berries.",
+        "metadata_seed_keywords": [
+          "juniper linocut christmas",
+          "two ink relief print holiday",
+          "handmade block print background",
+          "artisan winter gift wrap"
+        ],
+        "trend_signal": "Strong editorial and indie-retail demand for authentic hand-carved linocut winter graphics.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Winter Pinecone Scale Linocut Giftwrap Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Winter Pine Needle Bough Expressive Ink-Wash Corner on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep charcoal pine, diluted slate gray, pale warm cream, muted ink wash",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a reusable illustrated Christmas-season decorative corner for hospitality menu designers, winter tasting invitations, and seasonal editorial newsletters. Using an expressive dark charcoal-ink brush and diluted warm slate-gray washes, paint a single graceful winter Scots-pine bough bearing radiating clusters of crisp needle strokes and two tiny hanging closed cones. Describe the branch through disciplined calligraphic brush economy, subtle dry-brush breaks, organic wet-on-dry pigment granulation, and varied ink weight without imitating any historical painting. Anchor the pine bough as a compact diagonal sweep in the lower-right corner extending naturally from the right border. Compose horizontally in 16:9, preserving the broad left and upper-central two-thirds as an uninterrupted pale cream paper field for separately typeset menus or greetings. Art style: Expressive Monochrome Ink-Wash Illustration, refined contemporary brushwork, understated tonal restraint. Even flat illustration lighting, no spices, cups, tables, flowers, lettering, logos, or watermarks.",
+      "negative_prompt": "cinnamon sticks, star anise, cloves, coffee cups, fake calligraphy, magnolia branch, colorful flowers, paint splatters in copy space",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Monochrome Ink-Wash Illustration using crisp dry-brush charcoal strokes and soft slate dilutions on pale cream paper.",
+        "buyer_persona": "Fine-dining hospitality designer, winter winery marketer, and seasonal editorial publisher.",
+        "buyer_use_case": "Winter tasting menu header, minimalist Christmas dinner card, and holiday editorial banner.",
+        "copy_space": "Compact lower-right pine bough sweep leaving the left and upper-central two-thirds clear pale cream.",
+        "differentiation_reason": "Swaps sepia mulled spices for crisp charcoal-slate expressive winter pine needles suited to minimalist fine-dining and winter stationery.",
+        "metadata_seed_keywords": [
+          "pine bough ink wash",
+          "monochrome winter brush art",
+          "minimalist christmas menu background",
+          "expressive ink corner"
+        ],
+        "trend_signal": "Minimalist monochrome ink botanicals appeal strongly to upscale hospitality and quiet-luxury holiday communications.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Mulled Spice Expressive Ink Corner with Open Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Midcentury Geometric Evergreen Triangle and Starburst Vertical Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "spruce teal, cranberry persimmon, warm mustard gold, matte off-white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical 9:16 Christmas graphic background for contemporary retail campaign designers producing holiday social stories and modern craft-market flyers. Construct a bold yet disciplined arrangement of reduced midcentury festive silhouettes built solely from crisp solid triangles, nested semicircular boughs, narrow stem rectangles, and minimalist four-point starburst diamonds suggesting stylized midcentury evergreen trees and winter stars. Use a tight retro-editorial palette of spruce teal, cranberry persimmon, warm mustard gold, and matte off-white with subtle flat print warmth and zero gradients or 3D shading. Let large cropped geometric shapes enter cleanly from the far left and upper right while preserving an uncluttered central vertical column for separately typeset headlines and clear mobile interface margins. Art style: Midcentury Geometric Flat Editorial with sharp shape reduction and balanced negative space. No hanging bells, photorealism, text, numbers, logos, or watermarks.",
+      "negative_prompt": "hanging bells, bell clappers, photoreal trees, 3d chrome, gradients, random confetti, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Midcentury Geometric Flat Editorial with crisp flat matte fills, disciplined retro holiday colors, and a clean vertical center copy column.",
+        "buyer_persona": "Modern retail campaign graphic designer and holiday pop-up market marketer.",
+        "buyer_use_case": "Vertical Christmas sale story, modern holiday pop-up flyer, and retro festive newsletter visual.",
+        "copy_space": "Outer left and upper-right cropped midcentury shapes framing a clean uncluttered vertical center column.",
+        "differentiation_reason": "Replaces trapezoid bell silhouettes with crisp midcentury triangular evergreen and starburst geometry.",
+        "metadata_seed_keywords": [
+          "midcentury geometric christmas",
+          "retro holiday vertical story",
+          "minimalist triangle tree starburst",
+          "flat editorial festive background"
+        ],
+        "trend_signal": "Midcentury modern flat geometric Christmas art remains a top performer for contemporary retail and design-led brands.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Modular Holiday Bell Arcs with Open Editorial Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Nordic Wooden Candle Arch Bridge Fine-Line Isometric Craft Illustration",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm maple wood, crisp slate ink, muted forest green, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce an original Christmas craft design illustration for a Nordic design workshop hero and sustainable holiday decor brochure, inspired by the traditional Scandinavian stepped wooden Advent candle arch (adventsljusstake). Render one crisp architectural stepped triangular timber bridge supporting seven slender, straight, unlit ivory tapered candles seated neatly in small brass bobeches. All wooden miter joints, stepped tiers, and vertical candles must obey strict isometric structural geometry with zero warped lines or impossible joins. Draw in controlled isometric projection with fine warm-slate ink contours, sparse flat warm-maple wood tints, delicate muted-green collar accents, and light geometric alignment shadows. Compose horizontally in 16:9 placing the wooden candle arch cleanly inside the right third while leaving a generous uninterrupted warm-ivory copy field across the left two-thirds. Art style: Fine-Line Isometric Craft Illustration with airy architectural draftsmanship. No straw himmeli, flames, glowing effects, people, text, logos, or watermarks.",
+      "negative_prompt": "straw himmeli, tetrahedrons, bright candle flames, glowing neon, crooked candles, instruction labels, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-Line Isometric Craft Illustration combining exact architectural slate linework with warm maple and muted forest flat tints.",
+        "buyer_persona": "Scandinavian homeware brand designer, craft workshop marketer, and architecture-school holiday publisher.",
+        "buyer_use_case": "Nordic holiday craft workshop hero, architectural Christmas greeting banner, and decor brochure cover.",
+        "copy_space": "Isometric wooden candle arch positioned cleanly in the right third; wide uninterrupted warm-ivory left field.",
+        "differentiation_reason": "Pivots from Finnish straw himmeli tetrahedrons to a classic Scandinavian stepped wooden candle bridge rendered with crisp architectural clarity.",
+        "metadata_seed_keywords": [
+          "nordic candle bridge isometric",
+          "scandinavian christmas line art",
+          "wooden advent arch illustration",
+          "architectural holiday copy space"
+        ],
+        "trend_signal": "Distinctive Scandinavian craft-blueprint visual language valued by design studios and modern homeware brands.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Finnish Himmeli Straw Tetrahedron Technical Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Lunar New Year Ceremonial Silk Sash and Endless-Knot Rhythm Screenprint",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "vermilion red, warm ochre gold, deep jade green, natural cream stock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable Lunar New Year festival print graphic for cultural event designers and seasonal community program covers. Depict a bold, joyful abstract close rhythm of curving ceremonial red-and-gold festival silk sash bands interlaced with simplified geometric endless-knot loops and scalloped border arcs—without depicting lion costumes, faces, performers, lanterns, or individual troupe emblems. Build the artwork strictly as three hand-pulled screenprint ink layers in vermilion red, warm ochre gold, and deep jade green over natural uncoated cream paper. Keep authentic fine silkscreen mesh pinholes, subtle off-register color edge shifts, and natural ink-coverage texture clearly legible. Compose horizontally in 16:9 with the sweeping ceremonial sash rhythm rising diagonally from the lower right into the right margin while leaving the upper-left half calm and open for independently typeset event headlines. Art style: Three-Color Hand-Pulled Screenprint, crisp rhythmic silhouettes, tactile flat print illumination. No characters, faux Chinese lettering, logos, or watermarks.",
+      "negative_prompt": "lion dance fringe, lion head, performers, lanterns, red packets, fake Chinese characters, photographic stage, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Three-Color Hand-Pulled Screenprint in vermilion, ochre gold, and deep jade on natural cream paper with tactile ink pinholes and subtle misregistration.",
+        "buyer_persona": "Cultural festival art director, museum event designer, and community Lunar New Year publisher.",
+        "buyer_use_case": "Festival webpage hero banner, Lunar New Year gala program cover, and cultural exhibition poster.",
+        "copy_space": "Sweeping silk-sash and endless-knot screenprint bands in lower right; clean open upper-left cream half for typography.",
+        "differentiation_reason": "Replaces lion-dance fringe and peacock teal with ceremonial silk sash folds, stylized endless-knot loops, and deep jade green.",
+        "metadata_seed_keywords": [
+          "lunar new year screenprint",
+          "chinese silk sash endless knot",
+          "three color festival print",
+          "vermilion jade copy space"
+        ],
+        "trend_signal": "Contemporary risograph/screenprint Lunar New Year graphics stand out sharply for museums, cultural events, and modern brands.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Lion Dance Fringe Rhythm in Three-Layer Screenprint",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Golden Kumquat Fruits and Glossy Leaves Transparent Watercolor Study",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous kumquat orange, warm honey gold, deep citrus leaf green, pale warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original Lunar New Year botanical-food illustration for specialty tea and gifting packaging designers and vertical festive recipe stories. Paint three plump whole golden-orange oval kumquats—one still attached to a slender woody twig with two translucent deep-green glossy citrus leaves and two resting softly beside it—depicting luminous layered citrus skin warmth, delicate tiny green calyx tips, and subtle natural color pooling without inked outlines. Avoid mandarin peel close-ups, rice cakes, plates, bowls, or table settings. Compose a vertical 9:16 airy background placing two kumquats with leaves gently near the lower right and one smaller kumquat along the outer bottom left. Preserve the entire upper half as a pristine, softly tinted warm-ivory watercolor paper field for independently added typography and mobile interface safe margins. Art style: Transparent Layered Food Watercolor with delicate wet-on-wet pigment blooms and refined natural contours. No labels, invented words, recipes, logos, or watermarks.",
+      "negative_prompt": "nian gao, rice cake, gingerbread, mandarin peel macro, plates, bowls, table, ink outlines, letters, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Transparent Layered Food Watercolor without ink outlines, capturing luminous golden-orange kumquats and crisp botanical washes on airy warm ivory.",
+        "buyer_persona": "Lunar New Year specialty-food packaging studio, tea brand designer, and festive social creator.",
+        "buyer_use_case": "Vertical CNY gifting story, kumquat-tea product card, and auspicious seasonal recipe backdrop.",
+        "copy_space": "Kumquat studies anchored gracefully along lower right and bottom left; upper 55% clean warm-ivory field.",
+        "differentiation_reason": "Swaps amber nian gao slices for auspicious golden kumquat fruits (symbolizing prosperity/gold) in matching luminous transparent watercolor.",
+        "metadata_seed_keywords": [
+          "golden kumquat watercolor",
+          "lunar new year citrus illustration",
+          "vertical cny food story",
+          "auspicious fruit copy space"
+        ],
+        "trend_signal": "Kumquats are one of the highest-demand universal Lunar New Year auspicious symbols across Greater China and Southeast Asia.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Amber Nian Gao Watercolor Slices on Minimal Wash",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gold-Flecked Crimson Paper Streamers and Fan Arches Kinetic Collage",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep crimson paper, warm antique gold fleck, muted amber ochre, warm cream backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable Lunar New Year handmade paper-collage background for cultural venue posters and vertical festive announcements. Arrange crisp abstract curved streamers, slim hand-cut crescent fan arches, and delicate deckled paper ribbons cut from gold-flecked crimson xuan paper and matte warm-ochre stock. Sweep the layered cut shapes dynamically around the upper-left and lower-right perimeter in an uplifting rhythmic arc, displaying genuine fibrous torn edges, subtle paper curl, overlapping material thickness, and soft overhead shadows against an opaque warm-cream paper ground. Keep the central vertical band calm, open, and uncluttered for independently typeset festival titles and mobile UI margins. Art style: Kinetic Handmade Paper Collage, disciplined directional cut shapes, physical paper depth, clearly one flattened raster artwork. No firecrackers, exploded scraps, fuses, red packets, Chinese text, logos, or watermarks.",
+      "negative_prompt": "firecrackers, explosive wrappers, fuses, flames, red envelope, lanterns, Chinese text, alpha grid, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Kinetic Handmade Paper Collage featuring gold-flecked crimson xuan paper streamers and crescent cut arches with authentic fibrous shadows.",
+        "buyer_persona": "Cultural center poster designer, festival brand identity team, and vertical social advertiser.",
+        "buyer_use_case": "Vertical Lunar New Year exhibition poster, concert announcement story, and festive program cover.",
+        "copy_space": "Dynamic perimeter streamers and arches framing a clean calm central vertical cream copy band.",
+        "differentiation_reason": "Moves from discarded firecracker wrapper bits to intentional ceremonial gold-flecked xuan paper streamers and crescent arches.",
+        "metadata_seed_keywords": [
+          "crimson paper streamer collage",
+          "lunar new year kinetic paper art",
+          "gold flecked xuan paper",
+          "vertical cny poster background"
+        ],
+        "trend_signal": "Expressive paper-craft collage brings fresh modern gallery appeal to Lunar New Year digital campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Festive Firecracker Paper Echoes in Kinetic Collage",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculpted Crane Wing and Cloud-Ridge Relief on Matte Celadon Porcelain",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "mist celadon porcelain, warm bone ivory, muted jade shadow, subtle vermilion ridge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a reusable luxury Lunar New Year sculptural component for prestige gifting website headers and contemporary festive greetings. Sculpt one poised, gracefully stylized red-crowned crane wing curve sweeping gently above two soft overlapping auspicious cloud ridges in shallow bas-relief within a continuous matte mist-celadon porcelain ceramic plane. Render balanced, anatomically graceful layered feather planes, smooth rounded clay bevels, delicate ceramic micro-grain, and one whisper-thin muted-vermilion accent along a single upper ridge—without showing a full bird face, fish, dragon, or imitating museum antiques. Compose horizontally in 16:9 anchoring the relief cluster cleanly in the lower right while keeping the broad left half open, smooth, and low contrast for separately typeset headlines. Art style: Soft Matte Ceramic 3D Relief Illustration, serene sculptural geometry, diffused studio skylight shadows, zero glossy glaze or chrome glare. No text, year numbers, logos, watermarks, or room interiors.",
+      "negative_prompt": "carp, koi fish, dragon, glossy glaze, blue and white pottery copy, fortune lettering, year numbers, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Matte Ceramic 3D Relief Illustration featuring serene sculpted crane-wing feathers and cloud ridges in pale celadon porcelain.",
+        "buyer_persona": "Luxury skincare, fragrance, and prestige gifting art director.",
+        "buyer_use_case": "Prestige Lunar New Year hero banner, luxury greeting card, and brand presentation title slide.",
+        "copy_space": "Shallow celadon ceramic relief anchored in lower right; smooth broad left half open for independent typography.",
+        "differentiation_reason": "Replaces the ivory carp-and-ripple relief with an auspicious longevity crane-wing and cloud-ridge relief in pale mist celadon.",
+        "metadata_seed_keywords": [
+          "celadon ceramic relief",
+          "crane wing lunar new year",
+          "matte porcelain 3d background",
+          "luxury cny hero copy space"
+        ],
+        "trend_signal": "Matte celadon ceramic 3D minimalism strongly aligns with prestige East Asian luxury New Year campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W47_r02.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Auspicious Carp Ripple Relief on Matte Porcelain",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

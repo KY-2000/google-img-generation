@@ -1,0 +1,282 @@
+{
+  "run_id": "TF_REMIX_PATTERN_20261204_r101603",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:16:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "seamless_pattern",
+    "batch_notes": "Batch style-locked 6-item 1:1 seamless miniature ditsy botanical surface pattern remix of remix_image_pattern_20261202_r125126.json, strictly preserving the finely woven warm antique-ivory cotton ground, multi-directional dress-scale scatter, and refined matte gouache brushwork while introducing six brand-new 2027 spring-summer orchard, woodland, and heirloom botanical themes (wild strawberry, Meyer lemon blossom, English bluebell, pink camellia, sweet garden pea, wild blueberry & heather).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "remix_image_pattern_20261202_r125126.json",
+      "source_run_id": "TF_REMIX_PATTERN_20261202_r125126",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留完全一致的暖象牙棉布底、哑光水粉细腻笔触与 1:1 无缝小碎花排布，替换成 6 种全新的 2027 春夏果园与山野植物主题（野草莓、柠檬花果、风铃草蓝铃花、粉色山茶花、香豌豆花蔓、野生蓝莓与石楠），与前批 6 种花卉零重复",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Apparel & Cottage Textile Print",
+      "theme": "Seamless Hand-Painted Petite Wild Strawberry and Blossom Ditsy Cotton Fabric Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, ripe wild berry crimson, creamy white blossom, soft golden seed center, woodland leaf green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale botanical surface pattern crafted for spring-summer children's and women's cotton apparel, kitchen linen tea towels, artisanal jam packaging wrap, and heirloom stationery. Design a single continuous miniature wild strawberry ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted crimson-red woodland strawberries with tiny golden seeds, delicate five-petal creamy-white strawberry blossoms, slender notched forest-green leaves, and fine curling stems rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature berry clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon red clipart, oversized giant fruit, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, insects, cherry blossoms",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy scatter on finely woven warm antique-ivory cotton ground with delicate brush-tip wild berries, tiny white blossoms, and even overhead daylight.",
+        "buyer_persona": "Cottagecore apparel textile designer, organic children's wear brand, and artisanal gourmet food packaging buyer.",
+        "buyer_use_case": "Summer cotton sundress print, babywear fabric yardage, berry jam gift wrap paper, and kitchen linen tea towel textile.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature strawberry clusters; no empty copy-space block.",
+        "differentiation_reason": "Adds the perennial bestseller wild-strawberry-and-blossom miniature textile motif on warm woven ivory cotton, distinct from all floral-only repeats in the previous batch.",
+        "metadata_seed_keywords": [
+          "wild strawberry ditsy pattern",
+          "seamless berry fabric print",
+          "gouache strawberry textile",
+          "cottagecore cotton repeat",
+          "miniature berry blossom",
+          "warm ivory woven fabric",
+          "summer dress surface print",
+          "botanical kitchen linen"
+        ],
+        "trend_signal": "Top-performing evergreen cottagecore and 2027 Q2 spring-summer apparel, nursery, and gourmet wrap surface pattern motif.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Sakura Cherry Blossom and Bud Ditsy Cotton Fabric Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Resort Apparel & Mediterranean Packaging",
+      "theme": "Seamless Hand-Painted Petite Meyer Lemon and Citrus Blossom Ditsy Cotton Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft Meyer lemon yellow, warm ochre shade, creamy citrus white, muted olive leaf green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale botanical surface pattern crafted for Mediterranean spring-summer resort fabrics, culinary gift wrapping paper, artisanal olive-oil and citrus packaging, and sunlit kitchen textiles. Design a single continuous miniature Meyer lemon and blossom ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted sunlit Meyer lemons with soft warm-ochre shading, delicate waxy creamy-white citrus blossoms with tiny golden stamens, unopened pale buds, and slender muted-olive citrus leaves rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish neon clipart shapes. Maintain airy balanced negative space between the miniature orchard clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon yellow clipart, oversized giant lemons, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, lavender sprigs",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature orchard ditsy scatter on finely woven warm antique-ivory cotton featuring muted Meyer lemon yellow, creamy citrus blossoms, and olive-green leaves in soft overhead daylight.",
+        "buyer_persona": "Resortwear fabric print designer, Mediterranean tableware brand, and gourmet culinary packaging art director.",
+        "buyer_use_case": "Summer linen skirt and scarf print, Italian-inspired gift tissue wrap, kitchen apron cotton yardage, and stationery bookcloth.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature lemon and blossom sprigs; no empty copy-space block.",
+        "differentiation_reason": "Brings an airy couture-scale miniature citrus orchard print on warm ivory cotton, distinct from previous purple lavender and floral repeats.",
+        "metadata_seed_keywords": [
+          "lemon blossom ditsy pattern",
+          "seamless citrus fabric print",
+          "meyer lemon gouache repeat",
+          "mediterranean cotton textile",
+          "summer kitchen wrap paper",
+          "miniature lemon leaf print",
+          "ivory woven botanical",
+          "resort apparel surface pattern"
+        ],
+        "trend_signal": "Peak 2027 Q2 spring-summer Mediterranean citrus, Amalfi linen, and resortwear surface design licensing demand.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite French Lavender and Silver Sage Ditsy Fabric Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Spring Textile & Heirloom Wallpaper",
+      "theme": "Seamless Hand-Painted Petite English Bluebell and Woodland Fern Ditsy Cotton Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft English bluebell indigo, dusty periwinkle mist, pale spring moss, muted woodland fern green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for heirloom spring apparel cottons, cottage bedroom wallpaper, nursery quilt fabrics, and boutique stationery wrap. Design a single continuous miniature English bluebell and fern ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted arching stems of nodding dusty-periwinkle and soft indigo bluebell blossoms, tiny closed buds, and delicate unfurling woodland fern fronds in muted moss green rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature woodland clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon blue clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, chamomile daisies",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature woodland ditsy repeat on finely woven warm antique-ivory cotton pairing dusty periwinkle bluebells with muted moss-green fern fronds in flat neutral daylight.",
+        "buyer_persona": "British heritage fabric merchant, nursery bedding designer, and boutique wallpaper studio.",
+        "buyer_use_case": "Spring quilting cotton yardage, cottagecore wallpaper repeat, heirloom baby quilt fabric, and bookbinding endpaper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature bluebell sprigs; no empty copy-space block.",
+        "differentiation_reason": "Introduces delicate woodland English bluebells and curled fern fronds in a cool periwinkle-moss palette completely absent from prior floral repeats.",
+        "metadata_seed_keywords": [
+          "english bluebell ditsy pattern",
+          "woodland fern fabric print",
+          "seamless blue floral cotton",
+          "gouache spring textile",
+          "periwinkle miniature flowers",
+          "cottagecore wallpaper repeat",
+          "heirloom quilting fabric",
+          "warm ivory cotton texture"
+        ],
+        "trend_signal": "Strong 2027 April-May British woodland spring botanical and heritage cottagecore textile sourcing window.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Meadow Chamomile and Feathery Foliage Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Luxury Gifting & Boutique Apparel",
+      "theme": "Seamless Hand-Painted Petite Blush Camellia and Tea Leaf Ditsy Cotton Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft camellia rose blush, dusty coral pink, pale cream bud, deep muted jade tea leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale floral surface pattern crafted for luxury silk-cotton scarves, artisanal tea tin packaging wrap, Mother's Day gift tissue, and boutique stationery linings. Design a single continuous miniature blush camellia ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted multi-layered blush-pink and dusty-coral camellia blossoms, plump pale-rose flower buds, and slender deep-muted jade serrated tea leaves rendered in refined matte gouache with delicate brush-tip charm and subtle tonal layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature floral clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon pink clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, lily of the valley bells",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy repeat on finely woven warm antique-ivory cotton combining layered blush-coral camellia rosettes with deep muted jade tea leaves under even daylight.",
+        "buyer_persona": "Luxury tea and fragrance packaging designer, scarf textile director, and upscale gift-wrap publisher.",
+        "buyer_use_case": "Artisanal tea box wrap paper, Mother's Day boutique gift tissue, silk-cotton scarf fabric print, and luxury journal endpapers.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature camellia rosettes; no empty copy-space block.",
+        "differentiation_reason": "Delivers structured, sculpted miniature camellia rosettes with serrated dark-jade foliage, visually distinct from loose sakura petals and nodding bell flowers.",
+        "metadata_seed_keywords": [
+          "camellia ditsy pattern",
+          "seamless blush floral fabric",
+          "tea leaf botanical repeat",
+          "gouache camellia print",
+          "luxury gift wrap textile",
+          "mothers day packaging pattern",
+          "ivory woven cotton print",
+          "couture scarf floral"
+        ],
+        "trend_signal": "Evergreen quiet-luxury botanical packaging and Q1-Q2 2027 Mother's Day boutique gifting print demand.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Lily of the Valley Ditsy Wedding Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Bridal Stationery & Spring Apparel",
+      "theme": "Seamless Hand-Painted Petite Sweet Pea Vine and Tendril Ditsy Cotton Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft lilac mauve, pale blush petal, creamy pearl, tender sage curling tendril",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for spring-summer wedding envelope liners, romantic cotton sundresses, bridal shower gift wrap, and heirloom linen pouches. Design a single continuous miniature sweet pea blossom ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted ruffled soft-lilac, pale-mauve, and blush-cream sweet pea florets paired with delicate curling sage-green tendrils and tiny oval leaflets rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature vine snippets for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon purple clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, red poppies, wheat oats",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy scatter on finely woven warm antique-ivory cotton featuring pastel lilac-mauve ruffled sweet pea florets and delicate curling sage tendrils under soft daylight.",
+        "buyer_persona": "Bridal stationery designer, spring dressmaking textile brand, and boutique paper-goods art director.",
+        "buyer_use_case": "Wedding invitation envelope liner, pastel cotton dress fabric, bridal shower tissue wrap, and heirloom keepsake box cover.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature sweet pea vine clusters; no empty copy-space block.",
+        "differentiation_reason": "Translates delicate curling sweet pea tendrils into an all-over miniature matte-gouache 1:1 woven cotton repeat, completely distinct from card frames and bold red poppies.",
+        "metadata_seed_keywords": [
+          "sweet pea ditsy pattern",
+          "seamless pastel floral cotton",
+          "bridal envelope liner print",
+          "gouache floral vine repeat",
+          "lilac blush textile pattern",
+          "curling tendril botanical",
+          "spring dress fabric print",
+          "warm ivory surface design"
+        ],
+        "trend_signal": "Peak 2027 spring-summer wedding stationery and romantic pastel dress fabric commercial licensing demand.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Wild Red Poppy and Oat Sprig Ditsy Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Nordic Home Linen & Natural Packaging",
+      "theme": "Seamless Hand-Painted Petite Wild Blueberry and Heather Sprig Ditsy Cotton Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, dusty Nordic blueberry indigo, soft slate blue bloom, pale blush heather, muted mountain sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for Nordic home linens, artisanal bakery and herbal tea packaging, organic kids' apparel cottons, and eco gift wrapping paper. Design a single continuous miniature wild blueberry and heather ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted powdery indigo-blue wild blueberries in tiny pairs, fine blush-white heather floret twigs, and muted mountain-sage oval leaves rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature woodland berry sprigs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon blue clipart, oversized giant berries, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, orange marigold, calendula",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Nordic botanical scatter on finely woven warm antique-ivory cotton pairing dusty indigo blueberries with pale heather twigs and mountain-sage leaves under soft daylight.",
+        "buyer_persona": "Scandinavian home-textile brand, organic bakery packaging designer, and children's clothing print buyer.",
+        "buyer_use_case": "Nordic linen kitchen napkin print, artisanal tea and jam wrap paper, organic cotton babywear, and botanical craft notebook cover.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature blueberry and heather sprigs; no empty copy-space block.",
+        "differentiation_reason": "Adds a cool Scandinavian wild-berry and heather miniature repeat completely distinct from warm saffron calendula and tropical or bright floral motifs.",
+        "metadata_seed_keywords": [
+          "wild blueberry ditsy pattern",
+          "nordic botanical fabric print",
+          "seamless berry cotton repeat",
+          "heather sprig gouache art",
+          "scandinavian home linen",
+          "indigo berry wrap paper",
+          "organic kids fabric print",
+          "warm ivory textile pattern"
+        ],
+        "trend_signal": "Steady year-round Nordic home textile, clean-food packaging, and gender-neutral botanical craft wrap demand.",
+        "remixed_from": {
+          "source_file": "remix_image_pattern_20261202_r125126.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Calendula Marigold and Herbal Leaf Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    }
+  ]
+}

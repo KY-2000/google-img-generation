@@ -1,0 +1,86 @@
+{
+  "run_id": "TF_AGY_BG_20261202_r023705",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-02T02:38:32+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Two non-overlapping Q1 2027 commercial background concepts balancing 16:9 and 9:16 formats: one trend-driven interior renovation architectural swatch hero background linked to rising US wallpaper and home-refresh queries, and one Jan-Mar 2027 seasonal watercolor forced spring bulb vertical story background. Both enforce generous copy-safe zones, distinct palettes and buyer verticals, tactile physical credibility, and zero overlap with existing themes or restricted subjects.",
+    "trends_files": [
+      "google_trends_20261202_r022226.json"
+    ],
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Interior Design & Architecture",
+      "theme": "Architectural Material Swatches and Travertine Stone Right-Anchor Hero Background",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster, smoked walnut, muted eucalyptus, brushed bronze, pale travertine",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile architectural print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm alabaster copy-safe surface free of clutter for headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded interior design materials: a beveled pale travertine stone slab, a small fluted smoked walnut wood block, a neatly folded raw linen-boucle textile swatch, two blank matte mineral-pigment swatch cards in muted eucalyptus and warm putty, and a slender brushed antique bronze rod. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Strictly unbranded, physically grounded objects with zero readable text, no letters, no numbers, no paint codes, no ruler markings, no logos, no people, no watermarks, and no collage panels.",
+      "negative_prompt": "readable text, letters, numbers, paint swatch codes, ruler markings, brand logos, trademarks, watermarks, price tags, fake UI, charts, people, hands, faces, 4-panel grid, collage, floating icons, cluttered left side, harsh neon lighting, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile architectural print texture on cold-press cotton board with soft morning studio shadows and crisp material contrast.",
+        "buyer_persona": "Interior design studios, home renovation agencies, architectural consultants, and boutique home-decor e-commerce brands.",
+        "buyer_use_case": "Website hero banner, B2B design-service landing page header, client proposal slide deck, or Q1 home-refresh email newsletter banner.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm alabaster drafting-paper field with low surface contrast for clean typography overlay.",
+        "differentiation_reason": "Introduces an interior architecture material-swatch flatlay vertical absent from the historical archive, distinct from prior architectural corridors, floral borders, culinary scenes, and abstract washes.",
+        "metadata_seed_keywords": [
+          "interior design background",
+          "architectural material flatlay",
+          "copy space hero banner",
+          "travertine stone illustration",
+          "editorial gouache texture",
+          "home renovation background",
+          "minimalist studio backdrop",
+          "neutral swatch aesthetic"
+        ],
+        "trend_signal": "US Google Trends radar shows strong ongoing wallpaper interest (latest 56, +3.3%) and surging home-renovation queries including peel and stick wallpaper (+40%) and wallpaper removal (+400% to +3,450%), indicating high Q1 interior refresh commercial demand."
+      },
+      "asset_id": "AST990649"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Hand-Painted Forced Crocus and Paperwhite Bulbs Glass Vase Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "morning mist ivory, soft violet-blue, fresh sprout green, pale sea-glass, warm linen",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, low-detail morning mist ivory paper field with gentle natural window-light falloff and generous top and side mobile UI safe margins for clean copy placement. Grounded gracefully in the lower 38 percent along a quiet warm linen windowsill ledge is a single cohesive early-spring still life of three unbranded ribbed clear and pale sea-glass bulb-forcing vases holding sprouting paperwhite narcissus and soft violet-blue crocus bulbs, showing fine ivory roots suspended in luminous water and slender fresh sprout-green shoots rising gently toward the lower third. Soft diffused spring daylight illuminates the glass refractions and organic watercolor granulations. Strictly no readable text, no letters, no numbers, no labels, no logos, no people, no faces, no watermarks, and no split panels.",
+      "negative_prompt": "readable text, letters, numbers, plant tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated colors, cartoon outlines, anthropomorphic elements",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and soft mineral-pigment granulation on cold-press cotton paper with luminous glass refractions and airy spring daylight.",
+        "buyer_persona": "Boutique florists, garden centers, seasonal lifestyle brands, wellness retreat organizers, and digital stationery marketers.",
+        "buyer_use_case": "Vertical mobile story campaign, early-spring workshop announcement, seasonal retail promotion, or mobile editorial greeting background.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous morning mist ivory watercolor paper field with safe top and side mobile UI margins.",
+        "differentiation_reason": "Focuses on indoor late-winter glass bulb forcing with visible roots and sprouting crocus/narcissus bulbs, avoiding overlap with previously covered cut-flower borders, meadow illustrations, and wedding arches.",
+        "metadata_seed_keywords": [
+          "spring watercolor background",
+          "vertical copy space",
+          "forced crocus bulbs",
+          "glass vase botanical",
+          "early spring story backdrop",
+          "paperwhite narcissus illustration",
+          "minimalist floral background",
+          "botanical stationery art"
+        ],
+        "trend_signal": "Targets the Jan-Mar 2027 seasonal lead window for late-winter renewal and early-spring retail while aligning with rising US Google Trends for floral wallpaper (+100%), wallpaper iphone (+50%), and steady watercolor background demand."
+      },
+      "asset_id": "AST990650"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "run_id": "TF_REMIX_DECOR_R01_20261204_r103003",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_decorative_queue_2026W48_r01.json preserving each item's distinct illustration medium (airbrush botanical, flat commercial, storybook gouache, botanical watercolor, vintage colored pencil, holiday storybook, festive flat line-gouache, cut paper) and 60-65% copy-space placement geometry while swapping all 8 subjects and preserving winter/Christmas/Lunar New Year seasonal alignment.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+      "source_run_id": "TF_creative_components_decorative_2026W48_r01",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留 Decorative R01 每条的独立画风、构图位置与 60%-65% 排字留白结构，节庆条保留冬日/圣诞/农历新年方向，常青条换全新高转化主题与物件",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Maple Samara Winged Seeds Drifting on Warm Dawn Sky",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm apricot mist, pale champagne ivory, russet amber, muted olive",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single decorative background for seasonal lifestyle newsletters and nature education handouts, featuring a generous uninterrupted area for externally added typography. In a wide 16:9 composition, anchor two slender maple twigs at the extreme lower left with clusters of paired winged samara seeds, while eight to twelve individual helicopter-winged maple seeds detach and drift gracefully diagonally toward the lower middle. Render believable delicate wing venation and tapered seed capsules with natural scale variation and zero duplicated shapes. Let the drift dissipate cleanly before reaching the upper-right two-thirds, which remains a serene warm apricot-ivory to pale champagne atmospheric wash. Use soft airbrush botanical illustration with smooth pastel gradients, refined organic silhouettes, and very light fine paper grain. Keep the copy zone low contrast and clean full-bleed with no horizon or staged landscape. No text, logos, watermark, border panels, dandelions, ginkgo leaves, or butterflies.",
+      "negative_prompt": "dandelions, ginkgo leaves, butterflies, magnolia blossoms, dense seeds over copy area, heavy vignette, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Airbrush Botanical Illustration with delicate pastel atmospheric transitions, crisp botanical silhouettes, and faint paper tooth.",
+        "buyer_persona": "Nature education publisher, wellness newsletter editor, and seasonal editorial designer.",
+        "buyer_use_case": "Editorial newsletter header, nature science activity sheet, and autumn-to-spring mindfulness banner.",
+        "copy_space": "Lower-left diagonal seed drift leaving the upper-right 65% open as a calm warm apricot-ivory wash.",
+        "differentiation_reason": "Substitutes winged maple samara seeds in warm dawn tones for dandelion parachutes while retaining the exact lower-left airborne motion geometry.",
+        "metadata_seed_keywords": [
+          "maple samara seeds",
+          "botanical drift background",
+          "airbrush nature illustration",
+          "diagonal copy space banner"
+        ],
+        "trend_signal": "Evergreen editorial botanical nature backdrop with clear directional motion and wide headline clearance.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Dandelion Seed Drift on Soft Morning Sky",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Pastel Paper Lantern and Tassel Celebration Arch with Blank Copy Field",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "soft coral peach, sage mint, buttercream yellow, powder blue, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single vertical 9:16 celebration background for party invitations, garden gathering stories, and milestone announcements, leaving a generous blank field for event details. Arrange nine individually sized accordion-pleated round and oval paper lanterns suspended along an asymmetrical graceful arch entering from the upper right and curving down the right border. Color the lanterns harmoniously in soft coral peach, sage mint, buttercream yellow, and powder blue, each finished with a slender hanging silk tassel and delicate cord. Add a sparse scatter of tiny geometric diamond sparkles immediately beside the lanterns only. Keep the central and left 60 percent an uninterrupted clean warm ivory surface with safe top and bottom mobile interface margins. Art direction: clean commercial flat illustration with crisp smooth silhouettes, fine subtle pleat lines, and restrained flat dimensional shading. No venue interior, people, balloons, lettering, numbers, logos, or watermarks.",
+      "negative_prompt": "helium balloons, lanterns across text zone, dense confetti, letters, numbers, logos, photographic venue, panel grid",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Illustration with crisp pleated paper-lantern geometry, soft pastel color blocks, and generous left-center ivory copy space.",
+        "buyer_persona": "Event invitation designer, community festival planner, and mobile greeting template seller.",
+        "buyer_use_case": "Vertical party invite story, bridal or baby shower announcement, and garden celebration header.",
+        "copy_space": "Upper-right and right-edge asymmetrical lantern arch preserving 60% clean central-left warm ivory field.",
+        "differentiation_reason": "Replaces helium balloons with pleated pastel paper lanterns and silk tassels for a chic all-age celebration aesthetic.",
+        "metadata_seed_keywords": [
+          "pastel paper lantern arch",
+          "celebration invitation story",
+          "vertical party copy space",
+          "flat illustration event background"
+        ],
+        "trend_signal": "High year-round invitation demand for modern pastel garden party and milestone event stories.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Pastel Balloon Arch with Floating Confetti",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gentle Woodland Pond Frogs and Ducklings Along a Lily Pad Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "soft pond mint, buttercup yellow, moss green, warm otter brown, sky ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single wide 16:9 decorative nature background for preschool classroom posters, children's storytime flyers, and kids' birthday invitations. Along the bottom third, arrange five friendly original freshwater pond creatures at naturally varied heights along a gentle shallow water edge: a cheerful little green tree frog sitting on a floating lily pad, two fluffy yellow ducklings paddling gently, a small patterned pond turtle on a smooth pebble, and a playful river otter peeking beside slender cattail reeds. Separate their silhouettes cleanly with a few rounded lily pads and tiny water ripples without crowding the border. Above them, preserve a broad, quiet pale sky-mint field occupying approximately 65 percent of the canvas for independently added titles and classroom notices. Render in soft storybook gouache illustration with matte velvety pigment, gentle rounded contours, light hand-painted grain, and warm readable expressions. Maintain accurate animal anatomy and zero text, logos, watermarks, ocean creatures, or franchise characters.",
+      "negative_prompt": "octopus, sea turtle, ocean fish, malformed animals, crowded swamp, text, logos, watermark, famous cartoon characters",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Storybook Gouache Illustration with gentle matte brush texture, friendly animal silhouettes, and calm upper 65% copy space.",
+        "buyer_persona": "Preschool teacher resource designer, children's library marketer, and kids' stationery creator.",
+        "buyer_use_case": "Classroom welcome poster, children's birthday invite, and nursery storytime banner.",
+        "copy_space": "Low freshwater pond band confined below 35% height; upper 65% clear pale sky-mint field.",
+        "differentiation_reason": "Pivots from marine seabed life to a charming freshwater pond ensemble (tree frog, ducklings, pond turtle, otter) with zero overlap.",
+        "metadata_seed_keywords": [
+          "pond animals gouache",
+          "frog duckling classroom border",
+          "children invitation background",
+          "storybook copy space"
+        ],
+        "trend_signal": "Strong evergreen preschool education, pediatric clinic, and kids' birthday stationery licensing demand.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Underwater Friends Along a Gentle Seabed",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cascading White Star Jasmine and Ivy Vine Canopy on Warm Ivory",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "creamy jasmine white, deep English ivy green, muted sage, warm alabaster ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single portrait 9:16 botanical decorative background for wedding ceremony invitations, bridal shower stationery, and refined garden announcements. Compose a graceful hanging canopy along the upper edge built from six distinct trailing vines of creamy-white five-petal star jasmine blossoms intertwined with slender dark-sage English ivy leaves and delicate unopened buds. Vary the vine lengths naturally so the longest trailing jasmine spray descends gently along the upper-right margin while the middle and lower two-thirds remain an uninterrupted warm alabaster-ivory paper field for independently typeset invitations. Allow only two or three tiny fallen white blossoms near the upper margin. Use elegant commercial botanical watercolor with luminous transparent glazes, controlled soft edges, subtle cold-press paper tooth, and refined stationery restraint. Preserve clean mobile interface margins. One continuous artwork with no wisteria, pink magnolia, cherry blossom, text, logos, watermarks, or swatch panels.",
+      "negative_prompt": "wisteria, purple flowers, magnolia, cherry blossom, dense flowers in copy space, illegible botanical anatomy, text, logo, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Commercial Botanical Watercolor featuring translucent green-and-ivory trailing vines on warm cold-press cotton paper.",
+        "buyer_persona": "Wedding invitation studio, bridal stationery designer, and luxury garden event planner.",
+        "buyer_use_case": "Vertical wedding invitation, save-the-date story, and outdoor ceremony program background.",
+        "copy_space": "Upper hanging canopy confined to top edge and upper right; open center and lower 65% clean warm ivory.",
+        "differentiation_reason": "Transforms purple wisteria racemes into timeless green-and-white star jasmine and ivy vines versatile across all wedding palettes.",
+        "metadata_seed_keywords": [
+          "white jasmine watercolor canopy",
+          "ivy vine wedding invitation",
+          "vertical botanical copy space",
+          "greenery stationery background"
+        ],
+        "trend_signal": "Evergreen green-and-white bridal stationery remains the #1 most versatile wedding backdrop palette.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cascading Wisteria Canopy on Ivory",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Winter Red Cardinals and Silver Birch Twig Border on Pale Frost",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cardinal crimson, silver birch ivory, frost mist gray, warm rosehip rust, charcoal bark",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 winter decorative background for Christmas greeting cards, winter charity newsletters, and seasonal community announcements. Confine a lightly snow-dusted border of slender silver-birch twigs and sparse red winter rosehips along the lower quarter of the canvas, with four crisp red Northern cardinals perched at staggered intervals along the branches. Render accurate crested cardinal profiles, natural perched feet gripping twigs, delicate white bark peelings, and soft shallow snow accents without adding pine forest backdrops or large foreground birds. Keep the upper two-thirds a calm, low-contrast pale frost-gray to warm ivory wash with only a whisper of tiny snow specks near the twigs. Render in vintage colored pencil and watercolor illustration combining crisp directional pencil feather strokes over soft translucent watercolor washes on lightly textured paper. Maintain a modest low gap near center for flexible cropping. No text, logos, watermarks, European robins, white snowberries, or exaggerated faces.",
+      "negative_prompt": "european robins, white snowberries, reindeer, rabbits, dense pine forest, heavy snowfall, anatomical errors, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Colored Pencil and Watercolor Illustration with fine naturalistic feather pencil work over soft winter washes.",
+        "buyer_persona": "Winter holiday card publisher, nature charity marketer, and seasonal newsletter designer.",
+        "buyer_use_case": "Horizontal winter holiday greeting card, Christmas newsletter header, and charity appeal banner.",
+        "copy_space": "Low silver-birch and cardinal border confined to lower quarter; upper 65% clean pale frost-ivory wash.",
+        "differentiation_reason": "Replaces European robins and white snowberries with iconic North American red cardinals, pale silver birch bark, and winter rosehips.",
+        "metadata_seed_keywords": [
+          "red cardinal winter border",
+          "silver birch watercolor card",
+          "winter bird greeting background",
+          "colored pencil christmas nature"
+        ],
+        "trend_signal": "Red cardinals are one of the highest-selling North American winter and Christmas stationery bird subjects.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Winter Robins and Snowberry Hedge Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Christmas Knitted Mitten and Brass Bell Garland with Blank Lower Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "berry red, spruce green, oatmeal knit cream, antique brass gold, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a single vertical 9:16 Christmas decorative background for retail holiday stories, winter craft-fair posters, and seasonal gift-guide covers. Across the top quarter, suspend a gently curved evergreen twine garland holding five distinct cozy knitted winter mittens alternating with four small antique-brass jingle bells. Vary the mittens tastefully with Nordic snowflake knits, ribbed cuffs, berry-red stripes, and oatmeal cable-knit stitches, each hanging naturally by a tiny wooden clothespin or yarn loop with consistent proportions. Let the outer mittens sit slightly higher so the garland frames the top edge gracefully without enclosing the middle. Leave the lower 65 percent an uncluttered warm-ivory paper field with a subtle smooth wash for promotional headlines or product cutouts. Use classic commercial storybook illustration with clean contours, soft knit texture, restrained shading, and warm festive colors. Maintain safe mobile UI margins. No fireplace, Christmas stockings, tree, text, logos, or watermarks.",
+      "negative_prompt": "christmas stockings, fireplace, christmas tree, clutter, garland across copy area, tangled strings, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Storybook Illustration with tactile knit-yarn details, clean contours, and generous lower 65% ivory copy zone.",
+        "buyer_persona": "Seasonal retail campaign designer, winter market organizer, and holiday social-story creator.",
+        "buyer_use_case": "Vertical Christmas sale story, winter knitwear promo graphic, and holiday gift-guide cover.",
+        "copy_space": "Top-quarter suspended mitten-and-bell garland; lower 65% uninterrupted warm ivory copy space.",
+        "differentiation_reason": "Swaps fireplace stockings for cozy Nordic-knit winter mittens and brass jingle bells suitable across both Christmas and full-winter retail.",
+        "metadata_seed_keywords": [
+          "knitted mitten garland",
+          "christmas vertical story background",
+          "winter bell bunting illustration",
+          "holiday retail copy space"
+        ],
+        "trend_signal": "High commercial utility extending from late November Christmas promos through January winter knitwear sales.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Festive Stocking Garland with Blank Lower Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Lunar New Year Gold Silk Ribbon Swirls and Cloud-Scroll Canopy",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep imperial crimson, luminous antique gold, soft vermilion, warm burgundy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one wide 16:9 Lunar New Year decorative background for retail website headers, gala invitations, and community festival greetings. Along the upper edge and upper corners, compose graceful overlapping streams of flowing golden celebration silk ribbons intertwined with fine minimalist auspicious cloud-scroll linework and a sparse trail of tiny golden stardust dots. Let the rhythmic golden curves sweep cleanly near the top margin without encroaching on the middle. Preserve the lower and central two-thirds as a calm, richly toned deep imperial-crimson field with restrained matte grain and strong contrast for pale cream or gold externally added typography. Use elegant flat line and matte gouache illustration with crisp fine strokes, smooth opaque gold fills, and understated print texture—never heavy glitter or photographic 3D shine. Reusable across years with zero numbers, text, Chinese characters, zodiac animals, fireworks, lanterns, red packets, logos, or watermarks.",
+      "negative_prompt": "fireworks, firecracker collage, lanterns, zodiac year, Chinese characters, letters, dense glitter, city skyline, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Flat Line and Gouache Illustration combining crisp metallic-toned golden ribbon curves and minimalist cloud scrolls over matte crimson.",
+        "buyer_persona": "Lunar New Year retail campaign designer, hospitality gala planner, and corporate greeting creator.",
+        "buyer_use_case": "Horizontal Lunar New Year website hero banner, corporate greeting card, and festival dinner header.",
+        "copy_space": "Decorative golden silk ribbon and cloud-scroll canopy confined to upper edge and upper corners; lower-central 65% deep crimson field.",
+        "differentiation_reason": "Replaces radial firework bursts with fluid golden silk celebration ribbons and refined minimalist cloud-scroll linework, evergreen across every zodiac year.",
+        "metadata_seed_keywords": [
+          "lunar new year gold ribbon",
+          "chinese new year red gold banner",
+          "cloud scroll festival background",
+          "evergreen lny copy space"
+        ],
+        "trend_signal": "Year-agnostic Lunar New Year red-and-gold hero headers sustain peak Q1 e-commerce and corporate licensing volume.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Gold Firework Canopy",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut-Paper Artist Palette, Brushes and Color Swatches Lower Corner",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream, terracotta coral, dusty teal, ochre yellow, soft indigo",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single wide 16:9 decorative background for art-workshop posters, creative school flyers, and design studio newsletters. Assemble a compact, charming cluster of layered cut-paper artist tools in the bottom-right corner: one smooth kidney-shaped wooden paper palette dotted with five matte pastel pigment circles, three neatly angled paintbrushes with crisp colored handles, one blank corner of a spiral sketchbook, and four tiny teardrop cut-paper paint shapes floating immediately above the cluster. Keep every tool silhouette physically plausible, clearly separated, and cleanly layered. Leave the left and upper-central 65 percent as an uninterrupted warm cream paper surface ideal for workshop headlines and schedules. Use handmade cut-paper illustration featuring matte fibrous colored cardstock, clean scissor-cut edges, shallow realistic contact shadows, and a friendly palette of dusty teal, terracotta coral, and ochre yellow. No people, studio interior, books, paper stars, text, logos, watermarks, or sample panels.",
+      "negative_prompt": "books, paper stars, readable labels, brand paint tubes, messy paint splatter in copy space, heavy shadows, letters, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Illustration with tactile layered matte cardstock, crisp scissor edges, and gentle shallow contact shadows.",
+        "buyer_persona": "Art school marketer, community workshop organizer, and creative newsletter designer.",
+        "buyer_use_case": "Painting workshop poster, art-class registration banner, and creative club newsletter header.",
+        "copy_space": "Compact cut-paper art-supplies cluster anchored in bottom-right corner; left and upper-central 65% clean warm cream.",
+        "differentiation_reason": "Transforms the literacy books-and-stars corner into a lively cut-paper painting and creative workshop toolkit.",
+        "metadata_seed_keywords": [
+          "cut paper art supplies",
+          "paint palette workshop background",
+          "creative class banner",
+          "layered paper craft copy space"
+        ],
+        "trend_signal": "Strong evergreen demand for creative workshops, kids' art camps, and studio event announcements.",
+        "remixed_from": {
+          "source_file": "creative_components_decorative_queue_2026W48_r01.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Storybook Books and Paper Stars Lower Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

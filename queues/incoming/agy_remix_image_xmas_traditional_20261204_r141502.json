@@ -1,0 +1,338 @@
+{
+  "run_id": "TF_REMIX_XMAS_TRAD_20261204_r141502",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T14:15:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked 1:1 batch_swap remix of creative_components_christmas_traditional_queue_2026W48_r01.json preserving crisp mass-market commercial surface patterns (4 standalone seamless repeats) and polished retail clipart sheets (4 multi-object sheets) across exact aspect ratios while introducing 8 brand-new commercial Christmas concepts with zero overlap against both the original queue and Round 1 (r103002).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+      "source_run_id": "TF_creative_components_christmas_traditional_2026W48_r01",
+      "remix_round": 2,
+      "avoided_prior_remix": "agy_remix_image_xmas_traditional_20261204_r103002.json",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "第2轮传统主流商业圣诞系列remix：保留扁平印刷图案、商业水粉与故事书插画风格、4张单幅无缝图案+4张Clipart素材纸定位与画幅，完全避开原队列及第1轮(r103002)图案与物件，替换为全新高转化主流商业圣诞题材",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Holiday Argyle Diamond and Gold Cross-Stitch Seamless Christmas Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "classic holiday crimson, deep pine green, warm cream ivory, antique gold stitch",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single commercially versatile Christmas seamless background for mainstream retail packaging, festive greeting cards, holiday gift bags, and e-commerce campaign banners. The entire 16:9 canvas must display one continuous repeatable surface pattern, not a swatch board. Construct a crisp traditional argyle diamond tessellation alternating rich crimson red, deep pine green, and warm cream ivory diamonds, overlaid precisely with slender dashed antique-gold diagonal cross-stitch lines passing cleanly through the diamond centers. Keep geometric alignment razor-sharp and evenly tiled across all four borders. Art style: polished commercial flat surface-pattern design with crisp graphic edges, subtle matte print-paper texture, and classic mass-market department-store gift-wrap polish. Ensure believable edge continuity and wide retail usability. No text, no logo, no watermark, no straight candy-cane stripes, no chevron zigzags, no mockup packaging, and no copied listing cover.",
+      "negative_prompt": "text, logo, watermark, board preview, mockup package, candy cane stripes, chevron zigzag, poor repeat seam, blurry edges, neon palette",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Flat Pattern combining classic red-green-ivory argyle geometry with fine dashed gold overstitch lines.",
+        "buyer_persona": "Department-store packaging designer and mainstream retail holiday web marketer.",
+        "buyer_use_case": "Holiday gift-wrap rolls, festive retail gift bags, promo headers, and classic winter stationery.",
+        "copy_space": "Full edge-to-edge crisp argyle repeat engineered for free cropping and center badge overlays.",
+        "differentiation_reason": "Distinct from candy-cane stripes (orig) and herringbone chevron (R1) via timeless stitched heritage argyle diamonds.",
+        "metadata_seed_keywords": [
+          "christmas argyle pattern",
+          "holiday diamond stitch wrap",
+          "red green gold seamless",
+          "retail festive background"
+        ],
+        "trend_signal": "Classic heritage argyle remains an evergreen retail favorite for menswear gifting, sweater promos, and mass-market wrap.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Classic Candy Cane Diagonal Stripe Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Winter Amaryllis, Pine Sprig and Velvet Bow Seamless Gift Wrap Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "ruby amaryllis red, deep pine green, soft blush ivory, muted champagne gold, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate a single seamless Christmas background tailored to mainstream gift wrap, festive greeting cards, holiday tissue paper, and retail display signage. The entire 16:9 image must present one continuous all-over repeating surface pattern rather than sample panels. Arrange a balanced multi-directional repeat of crisp commercial-style trumpet-shaped ruby amaryllis blossoms, neat pine-needle sprigs, small tied velvet-red bows, and subtle tiny golden sparkle dots across a clean warm cream ground. Keep density lively yet tidy so it reads unmistakably premium at both thumbnail and full-print scale. Art style: polished commercial flat botanical illustration with crisp vector-like edges, restrained printed-paper tooth, and dependable mass-market appeal. Ensure multiple clear repeats and believable seamless continuity at every edge. No text, no watermark, no holly leaves, no poinsettias, no brand marks, and no collection-board framing.",
+      "negative_prompt": "title text, logo, badge, holly leaves, poinsettias, multiple swatches, watermark, sparse empty layout, photographic props, visible seams",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Botanical Pattern showcasing crisp flat-illustrated ruby amaryllis flowers, pine sprigs, and dainty tied bows on warm cream.",
+        "buyer_persona": "Mainstream wrapping-paper publisher, seasonal stationery buyer, and retail display designer.",
+        "buyer_use_case": "Holiday gift wrap, boxed greeting cards, floral seasonal tissue paper, and retail promo banners.",
+        "copy_space": "Full-bleed steady botanical seamless pattern optimized for cropping and clean central text plaques.",
+        "differentiation_reason": "Distinct from holly/berries (orig) and poinsettia starbursts (R1) by spotlighting winter trumpet amaryllis blossoms and neat velvet bows.",
+        "metadata_seed_keywords": [
+          "amaryllis christmas pattern",
+          "holiday bow floral gift wrap",
+          "traditional winter botanical seamless",
+          "red cream festive repeat"
+        ],
+        "trend_signal": "Amaryllis and dainty bow repeats bridge traditional Christmas gift wrap with elevated contemporary retail aesthetics.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Holly Berry Dot Seamless Gift Wrap Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Holiday Buffalo Check and Miniature Evergreen Wreath Seamless Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "festive cardinal red, deep forest evergreen, crisp winter cream, muted gold bow accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one seamless Christmas background for mainstream retail use, filling the entire 16:9 composition with a single continuous repeat pattern. Build a bold classic holiday buffalo-check weave in rich cardinal red and deep forest evergreen squares with subtle crisp cream double-pinstripe accents, punctuated cleanly at alternating open squares by small simplified circular evergreen wreaths tied with miniature gold bows. Keep the woven check geometry bold and dominant while the crisp little wreaths establish instant holiday charm. Art style: clean commercial surface-pattern design with crisp print edges, light matte paper texture, and dependable department-store finish. Read unmistakably as one seamless gift-wrap background, never a swatch board or draped fabric photo. No text, no seller branding, no snowflakes, no four-point stars, no watermark, and no copied fashion-house plaid.",
+      "negative_prompt": "grid of swatches, logo, text, snowflakes, gold stars, gingham micro check, noisy watercolor, visible seam, fashion brand copy",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Plaid Pattern combining bold red-and-pine buffalo check with tidy miniature gold-bow evergreen wreaths.",
+        "buyer_persona": "Mass-market holiday carton designer, retail catalog editor, and festive paper-goods studio.",
+        "buyer_use_case": "Holiday gift boxes, supermarket seasonal flyers, wrapping paper, and cozy retail banners.",
+        "copy_space": "Full edge-to-edge seamless buffalo-check pattern with steady visual rhythm.",
+        "differentiation_reason": "Distinct from snowflake tartan (orig) and gold-star gingham (R1) via bolder red-and-forest buffalo check accented by miniature evergreen wreaths.",
+        "metadata_seed_keywords": [
+          "christmas buffalo check pattern",
+          "plaid evergreen wreath seamless",
+          "red green holiday check wrap",
+          "commercial festive textile repeat"
+        ],
+        "trend_signal": "Red-and-green buffalo check consistently achieves top retail conversion across North American and European holiday merchandising.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Red Green Tartan Snowflake Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimal Christmas Stocking, Snowflake and Mini Wreath Seamless Vertical Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "cheerful holiday red, spruce green, warm cream ivory, muted antique gold, soft powder blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce a single vertical Christmas seamless background engineered for mobile promo stories, retail social ads, and printable gift sheets. The entire 9:16 image must be one continuous repeatable pattern, not a multi-panel board. Arrange a clean, compact all-over repeat of small red-and-cream cuffed Christmas stockings, crisp geometric six-point pale-blue snowflakes, tiny green berry wreaths, and subtle antique-gold dot fillers on a smooth warm cream ground. Keep motif scale compact, evenly distributed, and low clutter so overlaid promotional cards and mobile headlines stay immediately legible. Art style: crisp mainstream commercial flat illustration with tidy silhouettes, consistent stroke weight, and light matte printed grain. Show plentiful visible repeats with believable seamless edge continuity. No text, no logos, no gift boxes, no sleigh bells, no pine trees, no glass baubles, no mockups, and no visible seams.",
+      "negative_prompt": "title text, logo, watermark, panel board, gift boxes, sleigh bells, pine trees, round baubles, large single motif, visible seam, glitter overload",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Icon Pattern with crisp compact flat silhouettes and calm evenly distributed vertical mobile rhythm.",
+        "buyer_persona": "Mobile retail campaign designer, e-commerce social team, and festive app merchandiser.",
+        "buyer_use_case": "Vertical holiday flash-sale stories, mobile countdown graphics, and retail e-gift backgrounds.",
+        "copy_space": "Calm miniature icon repeat built to sit cleanly behind overlaid sale badges and story copy.",
+        "differentiation_reason": "Distinct from baubles/trees (orig) and gift boxes/bells (R1) via cozy cuffed stockings, crisp geometric snowflakes, and miniature berry wreaths.",
+        "metadata_seed_keywords": [
+          "christmas stocking seamless vertical",
+          "snowflake wreath holiday repeat",
+          "mobile story christmas pattern",
+          "flat retail festive background"
+        ],
+        "trend_signal": "Small-scale multi-icon vertical Christmas repeats excel for December mobile-commerce storytelling and gift guides.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Minimal Ornament and Pine Tree Seamless Holiday Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Wrapped Christmas Gift Boxes and Ribbon Parcel Variety Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "festive red, deep emerald green, satin champagne gold, kraft brown, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a Christmas clipart sheet for mainstream greeting card publishers, e-commerce promo designers, printable craft shops, and retail merchandise teams. Present ten separate, unmistakably distinct wrapped holiday gift boxes neatly arranged on a light neutral cream background in a 16:9 composition: candy-striped cube with fluffy red satin bow, tall kraft parcel wrapped in twine and tiny pine sprig, emerald octagonal hatbox with gold ribbon, cream polka-dot cylinder gift, classic tartan rectangular parcel, matte-gold flat shirt box with velvet tie, scalloped deep-red oval keepsake box, tidy stack of three graduating mini gifts, pleated holiday paper gift bag with blank tag, and spruce-green square box belted in wide plaid ribbon. Art style: polished commercial storybook gouache illustration with crisp edges, tidy isometric-friendly proportions, subtle satin sheen, and catalog-ready clarity. Every parcel must be fully visible and cleanly separated with generous whitespace. No readable text, no logo, no watermark, no Christmas trees, no hanging baubles, and no copied listing cover.",
+      "negative_prompt": "title, badge, watermark, christmas trees, glass baubles, hanging ornaments, overlapping boxes, identical gifts, hyperreal photo, brand logo",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Illustration sheet showcasing ten distinct wrapped Christmas parcels with clean catalog separation.",
+        "buyer_persona": "Retail gifting banner designer, greeting card illustrator, and printable sticker pack producer.",
+        "buyer_use_case": "Holiday gift-guide promos, e-commerce sale graphics, greeting cards, and festive classroom crafts.",
+        "copy_space": "Generous neutral cream whitespace isolating every one of the ten individually crop-safe gift boxes.",
+        "differentiation_reason": "Completes the top-3 retail holiday object-sheet triad alongside trees (orig) and ornaments (R1) with ten modular wrapped gift boxes.",
+        "metadata_seed_keywords": [
+          "christmas gift box clipart",
+          "wrapped holiday parcel set",
+          "gouache present illustrations",
+          "retail gifting christmas sheet"
+        ],
+        "trend_signal": "Gift-box variety clipart sheets convert strongly across Black Friday, Cyber Monday, and December retail promotions.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Traditional Christmas Tree Variety Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Holiday Village Parade and Toy Box Characters Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "bright holiday red, pine green, warm cream ivory, brass gold, winter sky blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a vertical Christmas character clipart sheet for family event flyers, school winter concert posters, mobile holiday stories, and cheerful retail campaigns. Arrange eight completely original festive characters neatly in a clean 2-column layout on a light warm-ivory ground within a 9:16 frame: cheerful North Pole postman carrying a canvas mailbag, festive teddy bear marching-band leader holding a small brass horn, vintage painted tin wind-up robot wearing a red satin neck bow, rosy-cheeked ice-skating child in a striped wool sweater, painted wooden ballerina figurine in a crimson tutu, cozy alpine St. Bernard dog wearing a plaid winter scarf, cheerful owl bell-ringer wearing a miniature top hat, and a folk-painted wooden winter nesting doll in a fur-trimmed cloak. Every figure must be complete, anatomically clean, separated with ample whitespace, and easy to crop individually. Art style: bright mainstream commercial storybook illustration with crisp outlines, friendly expressions, and soft shading. No readable text, no seller branding, no Santa or Mrs. Claus, no reindeer, no snowman, no watermarks, and no copyrighted entertainment characters.",
+      "negative_prompt": "text, logo, watermark, santa claus, mrs claus, reindeer, snowman, elf, penguin, dachshund, overlapping figures, copyrighted franchise, extra limbs",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Storybook Illustration in a crisp 2-column vertical character sheet with bright cheerful holiday charm.",
+        "buyer_persona": "Family event marketer, school concert designer, and children's holiday stationery publisher.",
+        "buyer_use_case": "Winter parade flyers, holiday concert programs, vertical mobile stories, and kids' sticker packs.",
+        "copy_space": "Clean vertical 2-column separation whitespace around all eight isolated festive characters.",
+        "differentiation_reason": "Zero character overlap with both orig (Santa/reindeer/snowman/elf) and R1 (Mrs. Claus/caroler/drummer/angel/penguin/dachshund) using whimsical vintage toy-box and parade archetypes.",
+        "metadata_seed_keywords": [
+          "holiday toy character clipart",
+          "christmas parade storybook sheet",
+          "festive teddy bear ballerina",
+          "vertical family christmas graphics"
+        ],
+        "trend_signal": "Toy-box and winter parade characters broaden family and school holiday event licensing beyond standard Santa graphics.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Santa Reindeer Snowman and Elf Character Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Christmas Savories, Winter Brunch and Candy Tin Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "glazed honey amber, cranberry ruby, warm brioche gold, sage rosemary, cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a commercially versatile Christmas feast, winter brunch, and sweet-shop object sheet for caterers, grocery flyers, holiday menu designers, and food-editorial studios. Present nine separate festive culinary objects cleanly isolated on a warm light cream background in a tidy 16:9 layout: clove-studded honey-glazed holiday ham slice, rosemary-and-cranberry topped baked brie wheel, frosted spiral cinnamon brioche bun, clear glass apothecary jar filled with striped peppermint humbugs, nutmeg-dusted glass of spiced winter eggnog, braided chocolate-and-poppyseed holiday babka loaf, warm baked red apple stuffed with toasted oats, dark-chocolate-dipped candied orange strips, and a delicate assortment of pastel marzipan fruit bonbons. Every item must be complete, clearly separated, and immediately croppable. Art style: polished commercial gouache food illustration with appetizing realistic texture, warm festive palette, and crisp editorial clarity. No text, no logos, no brand labels, no gingerbread, no plum pudding, no yule log, no panettone, no watermarks, and no staged table scene.",
+      "negative_prompt": "recipe text, logo, branded packaging, watermark, gingerbread man, plum pudding, yule log, panettone, mince pie, baking tools, messy table scene",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Food Illustration showcasing appetizing holiday brunch, savory catering, and candy-jar favorites on clean warm cream.",
+        "buyer_persona": "Supermarket flyer designer, holiday catering marketer, and culinary editorial publisher.",
+        "buyer_use_case": "Christmas grocery catalogs, festive brunch menus, holiday catering flyers, and gourmet recipe graphics.",
+        "copy_space": "Clean evenly spaced light-cream margins isolating all nine festive culinary illustrations.",
+        "differentiation_reason": "Zero overlap with baking tools/cookies (orig) and European cakes/puddings (R1) by covering high-demand savory feast, brunch, and sweet-shop items.",
+        "metadata_seed_keywords": [
+          "christmas feast food clipart",
+          "holiday brunch catering sheet",
+          "baked brie eggnog babka gouache",
+          "festive menu food illustrations"
+        ],
+        "trend_signal": "Supermarket holiday meal deals, brunch menus, and gourmet cheese/catering flyers represent major underserved food-clipart segments.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Christmas Baking Object Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Christmas Greeting Card Borders and Scalloped Frame Templates Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "festive red, deep evergreen, warm cream ivory, muted antique gold, soft kraft",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a Christmas utility clipart sheet for greeting-card makers, printable invitation studios, classroom designers, and e-commerce social marketers. Arrange eight distinct blank outer holiday card frames neatly in two balanced columns on a clean neutral cream ground in a vertical 9:16 composition: scalloped rectangular frame with holly-leaf corners, arched pine-needle window border, slim peppermint-striped oval medallion frame, stitched kraft vintage postcard frame, twin-bell arched top-header frame, double-ruled evergreen botanical rectangle, snowflake-dotted scalloped ticket frame, and winter-berry geometric diamond frame. Keep every frame interior 100 percent blank, flat, and uniform so buyers can effortlessly drop in their own invitations, greetings, or product photos. Art style: polished commercial craft illustration with crisp contours, subtle matte print-paper texture, and tidy catalog alignment. No readable text, no hanging string-hole gift tags, no ribbon scrolls, no logos, no watermarks, and no mockup scenes.",
+      "negative_prompt": "readable text, logo, watermark, hanging gift tags, string holes, ribbon scrolls, crest seals, crowded overlap, product mockup",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Craft Illustration utility sheet delivering eight varied blank decorative holiday borders with crisp matte paper tooth.",
+        "buyer_persona": "Printable greeting-card creator, classroom newsletter designer, and holiday social-media marketer.",
+        "buyer_use_case": "Customizable Christmas greeting cards, invitation text boxes, menu callout frames, and social story borders.",
+        "copy_space": "Large 100% blank flat interior typography zone inside every one of the eight decorative card frames.",
+        "differentiation_reason": "Distinct from string-hole gift tags (orig) and ribbon scrolls/crests (R1) by providing full multi-format blank greeting-card borders.",
+        "metadata_seed_keywords": [
+          "blank christmas card frames",
+          "holiday border templates clipart",
+          "festive scalloped frame set",
+          "customizable invitation borders"
+        ],
+        "trend_signal": "Blank drop-in holiday text frames solve buyers' top workflow need for fast cards, party invites, and seasonal social templates.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_traditional_queue_2026W48_r01.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Blank Holiday Gift Tag and Label Object Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

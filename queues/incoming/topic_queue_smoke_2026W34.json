@@ -1,0 +1,52 @@
+{
+  "run_id": "TF_SMOKE_2026W34",
+  "topic_finder_version": "TF_V1",
+  "generated_at": "2026-08-24T00:43:47+08:00",
+  "assets": [
+    {
+      "asset_id": "AST990001",
+      "domain": "Cybersecurity",
+      "theme": "Phishing Awareness",
+      "source_type": "EVERGREEN",
+      "topic_score": 90.8,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Suspicious sender",
+      "icon_2": "Malicious attachment",
+      "icon_3": "Fake login page",
+      "icon_4": "Report phishing",
+      "palette": "navy, cyan, teal, coral accent",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_V1"
+    },
+    {
+      "asset_id": "AST990002",
+      "domain": "AI & Technology",
+      "theme": "AI Output Verification",
+      "source_type": "EMERGING",
+      "topic_score": 90.8,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Source check",
+      "icon_2": "Fact check",
+      "icon_3": "Bias check",
+      "icon_4": "Human approval",
+      "palette": "indigo, electric blue, cyan, warm yellow accent",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_V1"
+    },
+    {
+      "asset_id": "AST990003",
+      "domain": "Small Business",
+      "theme": "Small Business Cash Flow",
+      "source_type": "EVERGREEN",
+      "topic_score": 90.8,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Incoming payments",
+      "icon_2": "Operating expenses",
+      "icon_3": "Cash reserve",
+      "icon_4": "Forecast gap",
+      "palette": "deep blue, teal, mint, orange accent",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_V1"
+    }
+  ]
+}

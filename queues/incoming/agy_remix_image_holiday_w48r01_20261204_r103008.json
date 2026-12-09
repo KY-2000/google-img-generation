@@ -1,0 +1,570 @@
+{
+  "run_id": "TF_REMIX_HOL_W48R01_20261204_r103008",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:08+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_holiday_queue_2026W48_r01.json preserving all 14 distinct heritage craft, textile scan, packaging photography, hospitality flat-lay, engraving, papercut, food illustration, and tea still-life disciplines alongside the exact 6 Christmas + 8 Lunar New Year split and aspect ratios while introducing 14 fresh, non-overlapping holiday components.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+      "source_run_id": "TF_creative_components_holiday_2026W48_r01",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留 Holiday W48 R01 全部 14 条的对应艺术媒介、画幅、留白区域以及圣诞6+农历新年8配比，替换全部节庆元件为全新高商业复用物件与配色变体",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Pleated Froebel Woven Paper Star Garland with Central Ivory Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep burgundy red, warm cream paper, muted flax twine, soft paper shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Christmas design component for holiday stationery designers, suited to vertical greeting cards and independent craft-market stories.\nSubject: Show three traditional German-Nordic woven Froebel paper stars crafted from interlaced matte burgundy-red and warm-cream paper strips; each star displays physically accurate folded triangular points, crisp flat strip overlaps, and small punched string loops threaded loosely along a slender natural flax twine.\nComposition: Single vertical 9:16 overhead flat lay. Anchor the three overlapping woven paper stars entering cleanly from the upper left and left border, reserving the middle-right two-thirds as uninterrupted warm-ivory paper with mobile-safe top and bottom margins.\nArt style: Commercial Heritage Paper Craft Flat Lay with authentic cut edges, fine paper thickness, crisp fold creases, and restrained heirloom palette.\nLight and finish: Soft overhead daylight with delicate shallow contact shadows and matte print-ready brightness.\nConstraints: One flat raster component, zero woven paper hearts, gift tags, letters, logos, watermarks, plastic shine, or fake alpha claims.",
+      "negative_prompt": "woven paper hearts, heart stickers, gift tags, impossible paper folds, plastic gloss, gibberish text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Commercial Heritage Paper Craft Flat Lay highlighting folded matte burgundy-and-cream Froebel stars along a flax twine border.",
+        "buyer_persona": "Heritage Christmas stationery designer and independent craft market marketer.",
+        "buyer_use_case": "Vertical Christmas greeting card panel and artisan winter market social story.",
+        "copy_space": "Woven paper stars confined to upper-left and left edge; middle-right two-thirds open warm ivory paper.",
+        "differentiation_reason": "Replaces Scandinavian woven paper hearts with intricate geometric Froebel folded paper stars.",
+        "metadata_seed_keywords": [
+          "froebel paper star",
+          "nordic christmas paper craft",
+          "holiday vertical greeting border",
+          "heritage folded star flat lay"
+        ],
+        "trend_signal": "Heritage German/Scandinavian paper-star craft enjoys strong editorial and boutique stationery appeal.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Nordic Woven Paper Heart Garland with Central Ivory Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cranberry and Oatmeal Houndstooth Wool-Blend Twill Textile Scan",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "muted cranberry rust, warm oatmeal ivory, deep spruce pine, soft charcoal thread",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable winter holiday textile surface for apparel gift-wrap designers and warm seasonal e-commerce headers.\nSubject: Present one continuous flat woven houndstooth wool-blend twill fabric surface combining muted cranberry-rust, warm oatmeal ivory, and slender accent threads of deep spruce pine. Show believable diagonal twill yarn intersections, fine natural wool fuzz, and organic subtle yarn thickness variations.\nComposition: Single horizontal 16:9 level macro copy-stand crop extending naturally past all four borders, with moderate rhythm and a slightly calmer, low-contrast lower-center patch accommodating an independently placed logo or banner badge.\nArt style: High-Fidelity Commercial Textile Scan with authentic tactile wool-twill fibers, calibrated warm festive color restraint, and zero harsh moire.\nLight and finish: Even diffuse copy-stand lighting revealing micro-weave detail without folds or heavy shadows.\nConstraints: One flat raster textile background, zero windowpane checks, tartan stripes, garments, letters, logos, watermarks, or certified seamless claims.",
+      "negative_prompt": "windowpane plaid, straight check grid, garment folds, clothing tags, sharp digital moire, text, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Fidelity Commercial Textile Scan capturing tactile cranberry-and-oatmeal woven wool houndstooth fibers.",
+        "buyer_persona": "Winter apparel brand marketer, holiday gift-wrap designer, and home-textile editorial team.",
+        "buyer_use_case": "Holiday retail masthead, winter fabric gift-wrap backdrop, and lookbook section cover.",
+        "copy_space": "Full-bleed soft-contrast woven wool surface designed for crisp badge or headline overlays.",
+        "differentiation_reason": "Swaps forest windowpane plaid for a richly tactile cranberry-and-oatmeal wool houndstooth twill weave.",
+        "metadata_seed_keywords": [
+          "cranberry houndstooth wool",
+          "winter festive textile scan",
+          "holiday tweed fabric texture",
+          "woven gift wrap background"
+        ],
+        "trend_signal": "Heritage winter houndstooth tweed carries high seasonal retail utility from November through February.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Forest Windowpane Plaid with Fine Woven Fiber Slubs",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unbranded Matte Ivory Pillow Gift Carton with Forest Velvet Cord",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm matte ivory card, deep forest spruce velvet, pale parchment shadow, subtle warm beige",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Christmas packaging component for retail gifting art directors, suitable for unbranded festive promotional heroes and luxury packaging moodboards.\nSubject: Show one sculptural unprinted matte warm-ivory cardstock curved pillow gift box (cushion carton) featuring crisp scored crescent end-flap closures, believable cardstock bevel thickness, and one slender deep-forest velvet cord wrapped cleanly around its waist with a small neat knot—completely free of logos, prints, stickers, or gift tags.\nComposition: Single horizontal 16:9 studio flat lay. Position the full pillow gift carton diagonally inside the lower-right third of a calm warm-cream studio surface, keeping the entire left half and upper center completely open for externally placed headlines and offers.\nArt style: Premium Retail Packaging Product Photography with architectural paper geometry, realistic fold tension, and refined minimalist finish.\nLight and finish: Broad upper-left studio softbox casting gentle grounded contact shadows without glossy glare.\nConstraints: One flat raster component, zero Christmas crackers, rosette ends, gift boxes with bows, text, logos, watermarks, or editable template claims.",
+      "negative_prompt": "christmas cracker, twisted rosette ends, square gift box, fake labels, packaging template grids, text, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Retail Packaging Product Photography highlighting crisp curved scored cardstock geometry and soft forest-velvet accents.",
+        "buyer_persona": "Retail gifting packaging designer and boutique e-commerce campaign art director.",
+        "buyer_use_case": "Holiday gifting hero banner, jewelry/cosmetics seasonal promo, and packaging concept board.",
+        "copy_space": "Curved pillow carton anchored in lower-right third; broad uninterrupted warm-cream left half and upper center.",
+        "differentiation_reason": "Replaces the twisted party cracker sleeve with an upscale unprinted matte-ivory curved pillow gift carton bound in forest velvet cord.",
+        "metadata_seed_keywords": [
+          "blank pillow gift box",
+          "holiday packaging mockup",
+          "ivory carton velvet cord",
+          "christmas retail hero background"
+        ],
+        "trend_signal": "Minimalist unbranded pillow boxes are widely licensed by jewelry, beauty, and boutique gifting brands for December promos.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Unbranded Christmas Cracker Sleeve with Hand-Folded Rosette Ends",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Fluted Crystal Glass Icicle Finials at Upper Right on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "clear crystal glass, smoky champagne tint, antique silver cap, warm vanilla cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable winter Christmas visual component for upscale department-store stories and luxury seasonal greeting e-cards.\nSubject: Display three elongated hand-blown fluted glass icicle finial ornaments suspended at staggered vertical drops from delicate antique-silver metal caps and fine threads near the upper-right corner—two clear twisted-rib crystal drops and one subtle smoky-champagne fluted drop. Render physically accurate glass refraction, slender tapered tips, and soft specular edges without colored paint or glitter.\nComposition: Single vertical 9:16 studio still-life framing confining the hanging glass finials strictly to the upper-right quarter while their ultra-fine threads exit the top edge. Preserve the expansive center, bottom, and left as clean smooth vanilla-cream copy space with safe mobile margins.\nArt style: Classic Premium Glass Ornament Still Life with crisp physical optics and refined catalog elegance.\nLight and finish: Soft large-area studio illumination from upper left producing subtle prismatic glints and delicate faint shadows—no artificial bokeh circles or falling snow.\nConstraints: One flat raster component, zero spherical baubles, plastic ornaments, text, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "round glass baubles, spherical balls, red ornaments, snow globe, artificial bokeh, string tangles, text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Glass Ornament Still Life showcasing elongated clear and smoky-champagne fluted crystal icicle drops against smooth vanilla cream.",
+        "buyer_persona": "Luxury department-store digital marketer and winter gala invitation designer.",
+        "buyer_use_case": "Vertical luxury holiday social story, New Year's Eve e-card, and winter fragrance banner.",
+        "copy_space": "Suspended glass finials restricted to upper-right quarter; broad smooth vanilla-cream center, bottom, and left.",
+        "differentiation_reason": "Moves from spherical ruby/olive baubles to slender architectural fluted crystal icicle drops suited across Christmas and New Year's Eve.",
+        "metadata_seed_keywords": [
+          "crystal glass icicle ornament",
+          "luxury winter finial still life",
+          "vertical christmas cream backdrop",
+          "minimal glass holiday story"
+        ],
+        "trend_signal": "Clear and champagne architectural glass ornaments bridge December holiday retail straight into New Year's Eve luxury campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Handblown Glass Baubles at the Upper Right with Clean Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Burgundy Bookcloth Holiday Menu Cover with Cream Ribbon Marker",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep burgundy wine cloth, warm ivory cream, pale champagne ribbon, soft taupe shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Christmas hospitality design component for restaurant and hotel designers, ideal for festive tasting-menu presentations and winter reservation web heroes.\nSubject: Show one closed unprinted deep burgundy bookcloth-linen bound hardcover menu folder with crisp wrapped board corners, a fine blind-debossed rectangular border frame pressed cleanly into the cloth cover, and one narrow cream silk bookmark ribbon peeking gently out from the lower spine edge. Keep the cover completely blank without plates, glasses, holly, text, or brass hardware.\nComposition: Single horizontal 16:9 overhead flat lay placing the closed burgundy menu cover cleanly as a poised rectangle on the far right over a smooth pale warm-ivory surface, reserving an expansive uninterrupted left copy field for reservation headlines and event dates.\nArt style: Clean Editorial Hospitality Flat Lay featuring authentic woven bookcloth grain, crisp bookbinding edges, and quiet festive dining refinement.\nLight and finish: Soft north-facing daylight with shallow grounded paper contact shadow.\nConstraints: One flat raster component, zero spruce green folders, brass clips, printed menus, table dishes, text, logos, or watermarks.",
+      "negative_prompt": "spruce green folder, brass corner clips, printed menu text, wine glasses, plates, silverware, fake calligraphy, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Editorial Hospitality Flat Lay featuring woven burgundy bookcloth texture, blind-debossed border frame, and cream silk ribbon marker.",
+        "buyer_persona": "Fine-dining hospitality brand designer and luxury hotel F&B marketer.",
+        "buyer_use_case": "Festive wine-pairing menu backdrop, hotel holiday booking hero, and New Year dining banner.",
+        "copy_space": "Closed burgundy menu anchored at far right; generous uninterrupted pale warm-ivory left field.",
+        "differentiation_reason": "Replaces spruce-green cardstock and brass clips with woven burgundy bookcloth hardcover binding and a subtle cream silk bookmark.",
+        "metadata_seed_keywords": [
+          "burgundy linen menu cover",
+          "blank holiday wine list mockup",
+          "hospitality flat lay christmas",
+          "fine dining reservation banner"
+        ],
+        "trend_signal": "High conversion among hotels and restaurants seeking blank, zero-gibberish seasonal menu presentation backgrounds.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Deep Green Holiday Menu Folio with Brass Corner Clips",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Die-Cut Nordic Pine-Bough Paper Lace Border on Pale Slate Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp white cotton paper, pale cool slate gray, pearl shadow, soft graphite",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Christmas stationery design component for print greeting-card and winter invitation designers.\nSubject: Show one continuous interconnected strip of intricate white die-cut paper lace shaped from delicate interlocking evergreen pine-needle boughs, tiny cut-out berries, and miniature geometric four-point stars. Every paper bridge and negative cutout must be physically sturdy and continuously linked, showing fine matte paper thickness and subtle cut-edge texture—zero snowflakes or red paper cutting.\nComposition: Single vertical 9:16 direct overhead photograph on smooth pale slate-gray heavy cardstock. Anchor the continuous white pine-lace border along the bottom margin and rising slightly along the lower-right edge, preserving the entire upper two-thirds as calm uninterrupted pale slate-gray copy space for vertical invitation typography.\nArt style: Precision Die-Cut Commercial Stationery Photograph with crisp negative cutouts, delicate edge lift, and restrained winter neutrality.\nLight and finish: Gentle directional upper-right daylight casting crisp shallow contact shadows onto the slate card.\nConstraints: One flat raster component, zero snowflakes, detached paper bits, foil stars, red paper-cut windows, text, logos, or watermarks.",
+      "negative_prompt": "snowflakes, sixfold snow crystals, detached floating paper, red Chinese paper cutting, foil stars, text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Precision Die-Cut Commercial Stationery Photograph contrasting crisp white pine-bough paper cutwork against smooth pale slate card.",
+        "buyer_persona": "Luxury winter invitation designer and boutique greeting card studio.",
+        "buyer_use_case": "Vertical winter wedding invitation, minimalist Christmas greeting card, and holiday concert invite.",
+        "copy_space": "White die-cut pine-bough lace border along bottom and lower right; upper two-thirds smooth pale slate card.",
+        "differentiation_reason": "Transforms snow-crystal lace into intricate interconnected Nordic pine-bough and micro-star die-cut lace on cool slate card.",
+        "metadata_seed_keywords": [
+          "die cut pine paper lace",
+          "winter invitation cutwork border",
+          "white paper lace slate card",
+          "christmas stationery macro"
+        ],
+        "trend_signal": "Tactile white-on-neutral die-cut stationery photography excels for high-end winter greetings and holiday weddings.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Die-Cut Snow Crystal Paper Lace on a Warm Grey Greeting Ground",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "2027 Year of the Goat Octagonal Plum-Crest Wood Engraving on Crimson",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep imperial crimson, warm parchment cream, antique gold ink, deep charcoal line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable 2027 Lunar New Year zodiac editorial component for seasonal campaign art directors and print invitation designers.\nSubject: Render one crisp hand-engraved octagonal heritage crest medallion depicting an anatomically credible 2027 mountain goat mid-stride ascending a small stylized stone ledge in dynamic three-quarter profile, with curved textured horns, crisp hooves, and flowing fleece hatching. Trim the outer octagonal border cleanly with delicate engraved winter plum-blossom twigs and geometric corner facets—strictly free of Chinese characters, calendar numbers, or copied historical seals.\nComposition: Single horizontal 16:9 editorial print background anchoring the octagonal engraved crest cleanly inside the right third over a smooth matte deep imperial-crimson paper field. Preserve the entire left and central two-thirds as uninterrupted crimson copy space for buyer-added 2027 greetings and logos.\nArt style: Classic Commercial Zodiac Wood Engraving with disciplined varying etched line weights, fine crosshatching, cream-and-gold print ink accents, and crisp banner readability.\nLight and finish: Even flat archival print illumination with fine matte paper tooth.\nConstraints: One flat raster component, zero circular medallions, standing side-profile goats, letters, numerals, faux Chinese text, logos, or watermarks.",
+      "negative_prompt": "round circular medallion, standing still profile goat, letters, 2027 numerals, faux Chinese characters, extra legs, gold ingots, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Zodiac Wood Engraving pairing a dynamic striding mountain goat inside an octagonal plum-blossom crest on deep crimson.",
+        "buyer_persona": "2027 Lunar New Year brand campaign designer and festive stationery studio.",
+        "buyer_use_case": "2027 Year of the Goat retail hero banner, corporate zodiac greeting card, and gala invitation.",
+        "copy_space": "Octagonal engraved goat crest anchored in the right third; expansive uninterrupted deep crimson left-center field.",
+        "differentiation_reason": "Distinct from the circular standing-profile goat via an energetic ascending mountain-goat silhouette, octagonal geometric frame, and engraved plum-blossom trim.",
+        "metadata_seed_keywords": [
+          "2027 year of the goat",
+          "zodiac wood engraving crest",
+          "lunar new year 2027 banner",
+          "octagonal crimson gold medallion"
+        ],
+        "trend_signal": "Peak upcoming 2027 Year of the Fire Goat commercial licensing window with zero text risk.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "2027 Fire Goat Zodiac Wood Engraving Medallion with Blank Scarlet Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Tangyuan Sweet Rice Balls and Osmanthus Petals Papercut Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm rice ivory, soft rose pink, golden osmanthus yellow, muted ginger amber, cream card",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year and Lantern Festival culinary design component for Asian dessert shops, supermarkets, and festive social marketers.\nSubject: Construct an airy, playful corner framing arrangement of plump matte cut-paper tangyuan (sweet glutinous rice balls) in warm ivory, soft rose pink, and subtle sesame-swirl tones nestled amid tiny golden-yellow osmanthus blossom cutouts and two slender curved pale-amber syrup ripple arcs. Interpret every ingredient as crisp layered contemporary paper-cut shapes with clean scissor-cut edges—avoiding bowls, spoons, hands, or completed soup scenes.\nComposition: Single vertical 9:16 composition confining the layered cut-paper tangyuan and osmanthus accents strictly to the upper-left and lower-right corners, preserving an expansive clean central warm-cream field and safe mobile top/bottom margins.\nArt style: Contemporary Retail Papercut Food Illustration with crisp overlapping cut stock, cheerful restrained palette, and delicate paper separation shadows.\nLight and finish: Soft even studio illustration lighting with subtle physical paper-edge relief.\nConstraints: One flat raster component, zero shredded vegetables, bowls, spoons, noodles, text, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "yu sheng, shredded carrots, vegetable strips, soup bowl, spoon, hands, random confetti, text, fake menu labels",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Retail Papercut Food Illustration pairing layered matte cut-paper tangyuan rice balls and golden osmanthus blossoms.",
+        "buyer_persona": "Asian dessert retailer, supermarket festive marketer, and Lantern Festival restaurant designer.",
+        "buyer_use_case": "Lunar New Year reunion dessert story, Lantern Festival supermarket ad, and seasonal sweet-soup menu.",
+        "copy_space": "Upper-left and lower-right cut-paper corner clusters framing a wide clear central warm-cream typography zone.",
+        "differentiation_reason": "Expands festive papercut food art from savory yu sheng ribbons to auspicious sweet tangyuan rice balls and golden osmanthus.",
+        "metadata_seed_keywords": [
+          "tangyuan papercut illustration",
+          "lantern festival dessert story",
+          "osmanthus rice ball border",
+          "lunar new year food copy space"
+        ],
+        "trend_signal": "Strong dual-holiday commercial span covering both Lunar New Year reunion dinners and Lantern Festival (Yuanxiao).",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Golden Crisp Spring Rolls and Scallion Ribbons Ink-Accented Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm off-white, golden pastry amber, toasted crust ochre, fresh scallion green, fine ink charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year culinary border for Asian restaurants, frozen-food packaging studios, and festive catering banners.\nSubject: Illustrate four crisp golden fried Chinese spring rolls (chunjuan, symbolizing wealth and gold bars) with believable blistered flaky pastry folds, neatly tapered tucked ends, and two delicate emerald-green scallion curls resting gently beside them. Render with refined translucent watercolor washes anchored by crisp minimal fine-ink contour accents—without plates, dipping sauces, chopsticks, or dining tables.\nComposition: Single horizontal 16:9 illustration arranging the four spring rolls in a compact, gently staggered bottom-edge group strictly within the lower quarter, leaving the broad upper and left three-quarters warm off-white and completely calm for independently placed headlines and pricing.\nArt style: Clean Traditional Food Illustration with Ink Accents, classic cookbook editorial clarity, warm appetizing shading, and delicate line weight.\nLight and finish: Soft illustrated warm side light with subtle grounded shadows.\nConstraints: One flat raster component, zero jiaozi dumplings, noodles, chopsticks, text, Chinese characters, logos, or watermarks.",
+      "negative_prompt": "jiaozi dumplings, bao buns, noodles, chopsticks, sauce dishes, plates, strange pastry folds, text, character glyphs",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Traditional Food Illustration with Ink Accents depicting crisp golden spring rolls in delicate watercolor and fine ink linework.",
+        "buyer_persona": "Asian restaurant menu designer, specialty frozen-food packaging studio, and CNY catering marketer.",
+        "buyer_use_case": "Reunion banquet promotional banner, spring-roll packaging sleeve, and festive menu header.",
+        "copy_space": "Compact bottom-quarter spring-roll border preserving broad clean warm off-white upper and left space.",
+        "differentiation_reason": "Swaps pleated crescent dumplings for auspicious golden crisp spring rolls (chunjuan) with fresh emerald scallion accents.",
+        "metadata_seed_keywords": [
+          "chinese spring roll illustration",
+          "lunar new year food border",
+          "ink watercolor chunjuan",
+          "asian restaurant banner copy space"
+        ],
+        "trend_signal": "Spring rolls are universally recognized across global Lunar New Year hospitality and grocery campaigns.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Hand-Pleated Jiaozi Dumpling Rim as a Premium Horizontal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Honey-Glazed Walnut and Sesame Brittle Squares on Folded Waxed Paper",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm toasted amber, roasted walnut bronze, charcoal sesame, matte parchment white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year gourmet food-packaging background for specialty confectioners, festive gift-box ads, and Asian snack web banners.\nSubject: Photograph three neatly hand-cut artisanal square pieces of traditional Lunar New Year honey-glazed walnut and toasted black-and-white sesame brittle resting atop one softly creased sheet of unprinted matte white waxed parchment paper. Show believable amber caramelized sugar gloss binding authentic walnut halves and dense sesame seeds cleanly together without loose messy crumbs, branded wrappers, plates, utensils, or hands.\nComposition: Single horizontal 16:9 high-key overhead studio photograph anchoring the brittle squares and folded paper corner cleanly within the lower-right third while keeping the broad left half calm, bright matte parchment with gentle natural creases for independent headlines and offer text.\nArt style: High-Key Heritage Food Packaging Photograph with crisp appetizing nut-and-caramel realism and clean commercial hygiene.\nLight and finish: Soft overhead studio daylight giving subtle specular highlights on the amber glaze and soft contact shadows.\nConstraints: One flat raster component, zero bak kwa meat slices, skewers, brand printing, labels, text, logos, or watermarks.",
+      "negative_prompt": "bak kwa, grilled meat, pork jerky, raw meat, fake package printing, skewers, messy crumbs in copy space, labels, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Heritage Food Packaging Photograph contrasting glossy amber walnut-sesame brittle against clean creased white parchment.",
+        "buyer_persona": "Festive gourmet snack marketer, tea-house confectioner, and Asian gifting e-commerce designer.",
+        "buyer_use_case": "CNY snack hamper web hero, traditional nut-brittle packaging concept, and seasonal retail banner.",
+        "copy_space": "Brittle pieces anchored in lower-right third; expansive calm creased white parchment across the left half.",
+        "differentiation_reason": "Moves from grilled bak kwa pork jerky to universally licensable vegetarian Lunar New Year honey-walnut and sesame brittle.",
+        "metadata_seed_keywords": [
+          "sesame walnut brittle",
+          "lunar new year confection photo",
+          "waxed paper food packaging",
+          "asian festive snack hero"
+        ],
+        "trend_signal": "Vegetarian traditional Lunar New Year nut-and-sesame sweets have broader global retail and gift-hamper applicability.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Bak Kwa Glazed Edges on Folded Unprinted Greaseproof Paper",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Braided Natural Rattan Tea-Tray Rim Arc as an Open Invitation Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "warm honey rattan, natural woven cane, linen ivory paper, soft warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year hospitality and craft framing component for tea-house reunion invites and vertical culinary promotions.\nSubject: Study strictly the graceful curved outer edge of a traditional hand-braided natural rattan round serving tray featuring authentic tight herringbone cane plaiting, warm honey-toned reed grain, and neatly wrapped rattan rim bindings. Present only a poised curved crescent rim arc entering along the lower right and bottom edge of an unmarked linen-ivory heavy card—zero food, teacups, lids, or tabletop scenes.\nComposition: Single vertical 9:16 overhead studio still life preserving an expansive uninterrupted linen-ivory upper and central two-thirds for independent vertical invitation typography while confining the woven rattan arc neatly to the lower-right margin.\nArt style: Traditional Woven Cane Craft Product Detail with realistic natural fiber depth, subtle handmade variation, and calm editorial hospitality restraint.\nLight and finish: Gentle grazing daylight from the left sculpting soft natural braid shadows.\nConstraints: One flat raster component, zero bamboo steamer slats, full baskets, distorted ellipses, text, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "bamboo steamer, dim sum basket, full round basket, food scenes, artificial repeated weave, text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Woven Cane Craft Product Detail highlighting honey-toned braided rattan plaiting along a clean vertical linen-ivory card.",
+        "buyer_persona": "Asian tea-house marketer, boutique hospitality invitation designer, and heritage craft brand.",
+        "buyer_use_case": "Vertical Lunar New Year tea-gathering invitation, festive banquet menu cover, and artisan brand story.",
+        "copy_space": "Curved braided rattan arc restricted to lower right and bottom; upper and central two-thirds open linen ivory.",
+        "differentiation_reason": "Replaces stacked pale bamboo steamer splints with rich honey-toned braided natural rattan tray plaiting.",
+        "metadata_seed_keywords": [
+          "braided rattan tray rim",
+          "woven cane invitation frame",
+          "lunar new year hospitality story",
+          "natural craft copy space"
+        ],
+        "trend_signal": "Warm natural rattan textures bridge Lunar New Year hospitality cleanly with evergreen Asian resort and tea branding.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Round Bamboo Steamer Weave Rim as an Open Invitation Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Smooth Porcelain Go Stones and Woven Rush-Mat Margin for Reunion Social Design",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "warm porcelain ivory, matte slate black, pale woven rush beige, soft natural shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year family gathering and cultural club design component for vertical community event posts and heritage game-evening invitations.\nSubject: Arrange seven smooth unmarked traditional Go (weiqi) game stones—four creamy matte-porcelain white stones and three deep slate-black biconvex stones—resting gracefully along the bottom and lower-right margin of a pale finely woven natural rush mat. Render accurate rounded lens-like stone thickness, subtle soft specular sheen, and calm fine woven mat texture with zero board grid lines, numerals, chips, cards, dice, or gambling props.\nComposition: Single vertical 9:16 overhead studio still life placing the seven Go stones in an artful restrained diagonal cluster near the bottom and lower right, preserving the broad upper and central two-thirds as a calm uninterrupted woven-mat copy space with safe mobile margins.\nArt style: High-Key Product Still Life for Retail Graphics with serene cultural elegance, clean tactile contrast, and balanced negative space.\nLight and finish: Soft top-left diffused softbox producing crisp gentle stone contact shadows.\nConstraints: One flat raster component, zero mahjong tiles, green felt, playing cards, dice, coins, Chinese text, logos, or watermarks.",
+      "negative_prompt": "mahjong tiles, green felt, dice, playing cards, poker chips, Chinese writing, board grid lines, logos, text",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Product Still Life for Retail Graphics contrasting smooth black-and-ivory porcelain Go stones against pale woven rush mat.",
+        "buyer_persona": "Cultural club event organizer, family holiday social designer, and Asian lifestyle publisher.",
+        "buyer_use_case": "Lunar New Year cultural social invite, community strategy-club flyer, and evergreen heritage lifestyle story.",
+        "copy_space": "Diagonal stone grouping at bottom and lower right; spacious calm pale woven rush-mat upper and central field.",
+        "differentiation_reason": "Moves from green-felt mahjong tile backs to serene ivory-and-slate porcelain Go stones on woven rush mat with zero gambling risk.",
+        "metadata_seed_keywords": [
+          "porcelain go stones weiqi",
+          "lunar new year cultural social",
+          "woven rush mat flat lay",
+          "vertical heritage copy space"
+        ],
+        "trend_signal": "Zero-gambling traditional heritage board-game motifs clear ad-platform policies effortlessly while remaining culturally resonant.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Mahjong Tile Backs and Jade Felt Margin for Reunion Social Design",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Crimson Rigid Magnetic Keepsake Box with Satin Ribbon Pull",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "deep festive crimson, warm chalk ivory, satin ruby ribbon, soft studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year luxury packaging mockup background for retail gifting designers, limited-edition product launches, and seasonal e-commerce headers.\nSubject: Feature one closed unprinted matte crimson rigid square-cornered magnetic keepsake gift box displaying crisp mitered paper-wrapped board seams, subtle tactile paper grain, and a tiny neatly tucked crimson satin ribbon pull-tab peeking cleanly at the front lid flap. Keep the broad flat box lid 100 percent blank so designers can composite logos or embossing externally—zero handles, paper bags, red envelopes, tassels, or printed patterns.\nComposition: Single horizontal 16:9 overhead studio flat lay placing the complete rigid gift box cleanly inside the right half over a smooth warm chalk-ivory backdrop while keeping the entire left half calm and unobstructed for promotional headlines.\nArt style: Modern Premium Gift Packaging Flat Lay with crisp architectural box corners, realistic satin-matte finish, and restrained editorial shadows.\nLight and finish: Large soft overhead studio light casting a refined grounded shadow beside the box edge.\nConstraints: One flat raster component, zero paper shopping bags, gussets, red packets, Chinese text, logos, watermarks, or editable PSD claims.",
+      "negative_prompt": "paper shopping bag, gift sack gusset, red envelope, fake Chinese text, dangling tassel, warped corners, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Modern Premium Gift Packaging Flat Lay featuring a crisp matte-crimson rigid magnetic box with subtle satin pull-tab on warm ivory.",
+        "buyer_persona": "Luxury cosmetics, confectionery, and corporate gifting packaging designer.",
+        "buyer_use_case": "Lunar New Year limited-edition gift-box mockup, e-commerce launch hero, and brand pitch presentation.",
+        "copy_space": "Planar blank crimson lid on right half for logo compositing plus broad warm chalk-ivory left half for headlines.",
+        "differentiation_reason": "Swaps the paper shopping sack for a prestige rigid magnetic keepsake box widely used in luxury Lunar New Year gift sets.",
+        "metadata_seed_keywords": [
+          "blank red rigid gift box",
+          "lunar new year magnetic box",
+          "crimson packaging mockup",
+          "luxury cny retail flat lay"
+        ],
+        "trend_signal": "Rigid red keepsake boxes are the premier packaging format for Lunar New Year beauty, tea, and chocolate editions.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Blank Vermilion Gift Sack Gusset with Wide Ivory Insert",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Celadon Tea Scoop and Unglazed Zisha Teapot Lid on Pearl Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "pale mist celadon, warm terracotta zisha clay, pearl ivory paper, soft gray shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Lunar New Year and year-round specialty tea advertising background for boutique tea brands and seasonal gifting brochures.\nSubject: Place two minimalist, unbranded Chinese gongfu-tea craft components viewed from a controlled elevated overhead angle on one smooth pearl-ivory unprinted sheet: one gracefully curved pale-celadon glazed porcelain chahe (tea presentation scoop) resting gently beside one small round unglazed matte terracotta-brown zisha clay teapot lid with a simple spherical knob. Capture authentic smooth celadon glaze sheen contrasted against fine porous zisha clay grain—zero loose tea leaves, poured liquid, cups, tea tables, or decorative characters.\nComposition: Single horizontal 16:9 composition anchoring both small ceramic tea components cleanly in the far lower right while leaving the expansive left and upper center as calm uninterrupted pearl-ivory copy space.\nArt style: Elegant Editorial Tea Product Still Life with authentic physical ceramic contrast, serene spatial balance, and understated luxury restraint.\nLight and finish: Quiet diffuse morning light casting delicate soft-edged contact shadows.\nConstraints: One flat raster component, zero white gaiwans, tea liquid halos, poured streams, calligraphy, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "white porcelain gaiwan, liquid tea halo, loose tea leaves, complete tea ceremony table, cups, fake calligraphy, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Editorial Tea Product Still Life contrasting pale-celadon porcelain glaze with unglazed matte zisha clay on pearl ivory.",
+        "buyer_persona": "Specialty Chinese tea boutique marketer and luxury seasonal gifting art director.",
+        "buyer_use_case": "Lunar New Year specialty tea launch hero, evergreen gongfu-tea lookbook, and gift-card banner.",
+        "copy_space": "Small celadon chahe scoop and zisha lid clustered at far lower right; broad clean pearl-ivory left and upper center.",
+        "differentiation_reason": "Pivots from a white porcelain gaiwan saucer with liquid reflection to a tactile celadon porcelain chahe scoop paired with an unglazed zisha clay lid.",
+        "metadata_seed_keywords": [
+          "celadon tea scoop chahe",
+          "zisha clay teapot lid",
+          "lunar new year tea gift banner",
+          "editorial gongfu tea copy space"
+        ],
+        "trend_signal": "Authentic gongfu tea ceramics hold steady year-round value and peak sharply during Lunar New Year gifting.",
+        "remixed_from": {
+          "source_file": "creative_components_holiday_queue_2026W48_r01.json",
+          "source_index": 14,
+          "source_asset_id": "",
+          "source_theme": "White Porcelain Gaiwan Lid and Amber Tea Halo on Pearl Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

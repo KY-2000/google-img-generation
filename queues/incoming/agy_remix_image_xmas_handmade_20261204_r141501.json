@@ -1,0 +1,338 @@
+{
+  "run_id": "TF_REMIX_XMAS_HANDMADE_20261204_r141501",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T14:15:01+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked 1:1 batch_swap remix of creative_components_christmas_handmade_queue_2026W48_r01.json preserving handmade-shop watercolor, colored-pencil gouache, Nordic folk gouache, and cut-paper collage aesthetics across 4 standalone seamless patterns and 4 multi-object clipart sheets while introducing 8 brand-new Christmas motifs with zero overlap against both the original queue and Round 1 (r103001).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+      "source_run_id": "TF_creative_components_christmas_handmade_2026W48_r01",
+      "remix_round": 2,
+      "avoided_prior_remix": "agy_remix_image_xmas_handmade_20261204_r103001.json",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "第2轮手作圣诞系列remix：保持水彩/彩铅水粉/北欧民俗水粉/剪纸拼贴画风、4张单幅无缝图案+4张Clipart素材纸功能与画幅比例，完全避开原队列及第1轮(r103001)所有元素，替换为全新圣诞手作题材与柔和配色",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Watercolor Winter Poinsettia Buds, Magnolia Seed Pods and Gold Eucalyptus Seamless Christmas Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep crimson coral, velvety cinnamon brown, muted antique gold, dusty sage green, warm blush ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single seamless Christmas background in a handmade-shop style for independent craft brands, artisanal holiday stationery, printable wrapping sheets, and boutique packaging. The entire 16:9 image must be one continuous edge-to-edge repeat pattern, not a multi-panel board. Depict hand-painted watercolor winter poinsettia bud clusters, velvety cinnamon-brown magnolia seed pods, delicate gold-dusted eucalyptus twigs, and scattered tiny star dots balanced evenly across a soft warm blush-ivory cotton-paper ground. Ensure seamless edge continuity and multiple clearly repeated botanical motifs across the full frame. Art style: translucent watercolor paired with light matte gouache accents, soft organic brush grain, and authentic handmade cold-press paper texture. Keep the composition airy and commercially usable so buyers can crop any area or overlay clean branding. No text, no logo, no watermark, no pinecones, no mistletoe, no cranberries, and no marketplace mockup board.",
+      "negative_prompt": "text, logo, watermark, preview board, visible seam, pinecones, fir sprigs, mistletoe, cranberries, photoreal plants, neon colors",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor Surface Pattern featuring warm crimson poinsettia buds, magnolia pods, and gold-tinted eucalyptus on blush-ivory paper.",
+        "buyer_persona": "Independent stationery maker and boutique holiday paper-goods seller.",
+        "buyer_use_case": "Artisanal Christmas gift wrap, printable greeting stationery, craft tags, and festive social backdrops.",
+        "copy_space": "Balanced all-over seamless botanical pattern with airy negative space for flexible cropping or light labels.",
+        "differentiation_reason": "Distinct from both pinecone/fir (orig) and mistletoe/cranberry (R1) via rich cinnamon magnolia pods and painterly poinsettia buds.",
+        "metadata_seed_keywords": [
+          "watercolor poinsettia bud pattern",
+          "magnolia pod christmas seamless",
+          "handmade winter botanical paper",
+          "artisanal holiday repeat"
+        ],
+        "trend_signal": "Warm winter botanical repeats with earthy magnolia-pod neutrals remain high-converting for boutique gift stationery.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Watercolor Pinecone and Fir Seamless Christmas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Drawn Roasted Chestnuts, Frosted Sugar Plums and Spiced Pear Slices Seamless Holiday Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "roasted chestnut brown, frosted plum violet, spiced pear gold, muted sage leaf, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate one seamless Christmas background for handmade-shop use, filling the entire 16:9 frame with a single continuous repeat pattern. Feature charming hand-drawn split roasted chestnuts, sugar-dusted purple winter plums, dried spiced pear slices, tiny rosemary sprigs, and delicate dotted berry fillers scattered evenly on a warm cream paper ground. Keep the repeat welcoming and artisanal, ideal for winter farmers-market food packaging, holiday gourmet bakeries, and craft printables. Art style: whimsical colored-pencil and matte gouache illustration with softly imperfect hand-drawn outlines, subtle paper tooth, and cozy boutique warmth. Maintain believable seamless edge continuity and balanced motif distribution so the image reads clearly as one standalone digital paper rather than a swatch board. No text, no logo, no watermark, no gingerbread cookies, no candy canes, no cocoa mugs, and no pretzels.",
+      "negative_prompt": "text, logo, watermark, collection board, gingerbread cookies, candy canes, cocoa mugs, pretzels, harsh vector look, visible seams, photoreal food",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Drawn Colored Pencil and Gouache Pattern with cozy imperfect linework and warm artisanal winter-harvest food colors.",
+        "buyer_persona": "Gourmet holiday food-packaging designer, winter market maker, and scrapbook printable shop.",
+        "buyer_use_case": "Festive food wrap, bakery tissue paper, holiday recipe stationery, and craft sticker backgrounds.",
+        "copy_space": "Evenly spaced seamless culinary repeat on warm cream ground suitable for cropped sections and clean badges.",
+        "differentiation_reason": "Distinct from gingerbread/candy canes (orig) and cocoa/pretzels (R1) via nostalgic winter chestnuts, sugar plums, and spiced pears.",
+        "metadata_seed_keywords": [
+          "roasted chestnut christmas pattern",
+          "sugar plum holiday seamless",
+          "hand drawn winter food paper",
+          "spiced pear gouache repeat"
+        ],
+        "trend_signal": "Old-world winter harvest treats (chestnuts, sugar plums, spiced pears) strongly attract artisan food and gourmet gift brands.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand Drawn Gingerbread and Star Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Nordic Folk Tomte Gnomes, Straw Yule Goats and Painted Peace Doves Seamless Handmade Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "Nordic cranberry red, golden wheat straw, muted slate navy, spruce green, warm linen cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single seamless Christmas background for handmade-product sellers and Scandinavian holiday gift packaging. Fill the full 16:9 canvas with one continuous repeat pattern crafted from traditional Scandinavian pointed-hat tomte gnomes with fluffy white beards, ribbon-tied golden straw Yule goats, folk-painted white peace doves holding tiny olive-green sprigs, and small geometric diamond stars over a warm linen-cream ground. Keep the repeat evenly weighted and convincingly seamless across all borders. Art style: hand-painted Nordic folk gouache with charming simplified silhouettes, lightly brushed matte pigment edges, and a cozy block-printed paper feel. Suitable for boutique gift wrap, craft stationery, and winter textile prints. No text, no logos, no watermark, no reindeer, no evergreen trees, no Dala horses, no mittens, no multi-panel presentation, and no imitation of copyrighted folk art.",
+      "negative_prompt": "title text, logo, watermark, panel board, reindeer, christmas trees, dala horses, knit mittens, glossy realism, visible seams, copied artwork",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Nordic Folk Gouache Pattern with matte pigment texture, warm linen paper grain, and charming Scandinavian heirloom motifs.",
+        "buyer_persona": "Scandinavian gift-wrap designer, boutique craft store, and seasonal home-textile creator.",
+        "buyer_use_case": "Nordic Christmas gift wrap, craft paper packs, festive textile surface, and boutique packaging.",
+        "copy_space": "Full edge-to-edge seamless folk repeat with steady spacing across the 16:9 canvas.",
+        "differentiation_reason": "Distinct from reindeer/trees (orig) and Dala horses/mittens (R1) by celebrating beloved Scandinavian tomte gnomes, straw Yule goats, and peace doves.",
+        "metadata_seed_keywords": [
+          "nordic tomte gnome pattern",
+          "straw yule goat seamless",
+          "folk peace dove christmas",
+          "scandinavian gouache wrap"
+        ],
+        "trend_signal": "Tomte gnomes and traditional straw Yule motifs see peak seasonal search demand among Scandinavian craft and gift-wrap buyers.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Nordic Folk Reindeer and Tree Seamless Handmade Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut Paper Collage Snowflakes, Scalloped Paper Swags and Tiny Velvet Bells Seamless Holiday Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "frosty dusty blue, antique crimson, warm cream cardstock, muted kraft gold, deep spruce",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single vertical seamless Christmas background in a tactile handmade collage style for mobile holiday stories, craft templates, and boutique wrapping sheets. Fill the full 9:16 image with one continuous repeatable pattern constructed from scissor-cut paper snowflakes, small scalloped bunting swags, tiny crimson paper bells, and fine torn-paper crescent accents arranged smoothly over a warm cream fibrous paper ground. The artwork must read as one seamless edge-to-edge repeat rather than a preview board. Art style: handcrafted cut-paper collage illustration showing crisp scissor-cut cardstock edges, restrained shallow paper contact shadows, authentic matte fiber tooth, and studio-craft warmth. Keep contrast calm and spacing even so mobile copy overlays cleanly. No text, no logo, no watermark, no holly leaves, no ribbon bows, no red cardinals, no birch twigs, and no packaging mockup.",
+      "negative_prompt": "text, logo, watermark, multi-panel board, holly leaves, ribbon bows, red cardinals, birds, messy scrapbook page, visible seams, heavy shadows",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Collage Pattern combining frosty dusty-blue snowflakes, antique crimson paper bells, and scalloped swags with subtle paper shadows.",
+        "buyer_persona": "Mobile holiday template creator, DIY printable designer, and boutique greeting card maker.",
+        "buyer_use_case": "Vertical mobile holiday stories, printable craft wrap, card backings, and boutique social templates.",
+        "copy_space": "Calm all-over vertical repeat with gentle tonal rhythm supporting overlaid messaging panels.",
+        "differentiation_reason": "Distinct from holly/bows (orig) and cardinals/stars (R1) via frosty-blue paper snowflakes, scalloped bunting swags, and crimson paper bells.",
+        "metadata_seed_keywords": [
+          "cut paper snowflake pattern",
+          "holiday paper bell seamless",
+          "vertical collage christmas",
+          "handmade craft story background"
+        ],
+        "trend_signal": "Frosty blue paired with antique crimson in tactile paper collage broadens winter craft usage through January.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cut Paper Collage Holly and Ribbon Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Festive Winter Farm and Arctic Pets Handmade Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm highland caramel, snowy ivory, cranberry plaid, pine green, soft slate blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a handmade-shop Christmas clipart sheet displaying eight separate cozy winter farm and Arctic pet characters neatly arranged on a warm cream paper background in a 16:9 layout. Include a shaggy Highland calf wearing a mini holly forehead garland, a fluffy white Samoyed puppy in a cranberry plaid bandana, a plump ginger tabby cat in a knit winter pom-pom cap, a snow-white Arctic hare wrapped in a spruce scarf, a woolly cream lamb wearing an antique brass bell collar, a sturdy Shetland pony carrying a tiny strapped pine sapling, a charming white winter goose wearing a tartan ribbon bow, and a playful baby Arctic seal pup in rosy knit earmuffs. Every animal must be complete, anatomically accurate, generously separated with clean whitespace, and easy to crop individually. Art style: soft watercolor and colored-pencil illustration with delicate tonal shading, warm paper grain, and boutique craft-market charm. No readable text, no watermark, no logo, no forest foxes or deer, no songbirds, and no copyrighted character resemblance.",
+      "negative_prompt": "text, logo, watermark, overlapping animals, reindeer, fox, bear, rabbit, owl, cardinal, famous characters, extra limbs, hyperreal fur",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Colored-Pencil Character Illustration sheet with warm craft-paper grain and wide separation margins.",
+        "buyer_persona": "Handmade sticker seller, pet-lover stationery brand, and holiday nursery printable shop.",
+        "buyer_use_case": "Holiday greeting cards, craft sticker packs, pet-brand Christmas promos, and nursery gift tags.",
+        "copy_space": "Generous warm cream whitespace isolating all eight individual animal illustrations for effortless cropping.",
+        "differentiation_reason": "Replaces forest woodland mammals (orig) and songbirds/cottages (R1) with high-demand cozy farm and pet favorites (Highland calf, Samoyed, ginger cat, lamb, Shetland pony, goose, seal pup).",
+        "metadata_seed_keywords": [
+          "highland cow christmas clipart",
+          "festive pet watercolor sheet",
+          "winter farm animals holiday",
+          "handmade christmas sticker graphics"
+        ],
+        "trend_signal": "Highland cows, festive pets, and farm-winter watercolor characters rank among the fastest-growing holiday craft sticker niches.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Woodland Christmas Animals Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Cozy Christmas Cottages and Alpine Chalets Handmade Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm timber brown, Nordic barn red, snow ivory, spruce green, lantern amber gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a handmade-shop Christmas village architecture clipart sheet presenting ten separate, distinct miniature snow-roofed holiday dwellings neatly spaced on a light warm-cream textured paper ground in a 16:9 layout. Vary all ten buildings unmistakably: carved timber alpine chalet, red Scandinavian gabled barn, stone storybook cottage with wreath door, pale-blue shuttered winter townhouse, cozy modern A-frame pine cabin, brick corner bakery storefront with warm glowing windows, deep-green timber mountain lodge, slender white-steepled village church, snow-dusted glass conservatory greenhouse, and lantern-trimmed stone watermill cottage. Art style: hand-painted watercolor and matte gouache with lively organic brushwork, gentle cold-press paper texture, and giftable artisanal charm. Keep every building completely visible, isolated cleanly in generous whitespace, and effortless to crop individually for cards, village banners, and sticker kits. No readable signage text, no logo, no watermark, no standalone tree sets, no wreaths-only sheet, and no marketplace cover framing.",
+      "negative_prompt": "text signage, shop words, logo, watermark, overlapping houses, identical cottages, standalone christmas trees, circular wreaths, photoreal architecture",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Gouache Architectural Vignette sheet showcasing ten individually distinct snow-dusted holiday houses.",
+        "buyer_persona": "Greeting card illustrator, holiday advent-village printable maker, and boutique stationery seller.",
+        "buyer_use_case": "Christmas village card borders, sticker kits, real-estate winter mailers, and festive paper crafts.",
+        "copy_space": "Clean separation whitespace around every one of the ten individually crop-safe miniature dwellings.",
+        "differentiation_reason": "Expands the 10-variant handmade object sheet from trees (orig) and wreaths (R1) into a versatile modular 10-dwelling snowy Christmas village kit.",
+        "metadata_seed_keywords": [
+          "watercolor christmas houses",
+          "snowy village cottage clipart",
+          "alpine chalet holiday sheet",
+          "handmade winter building graphics"
+        ],
+        "trend_signal": "Modular watercolor winter-village houses are top sellers for holiday card borders, advent crafts, and seasonal stationery.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand Painted Christmas Tree Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cozy Holiday Gift-Wrapping and Craft Studio Objects Handmade Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "natural kraft tan, antique brass, cranberry velvet, spruce sage, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a handmade-shop holiday craft and gift-wrapping studio object sheet for small-business packaging brands, DIY bloggers, and craft-fair printables. Arrange nine separate, cleanly isolated wrapping-studio objects on a soft warm-cream paper ground in a balanced 16:9 layout: twine-tied roll of kraft wrapping paper, vintage brass tailoring scissors, wooden spool of cranberry velvet ribbon, glass apothecary jar of dried citrus wheels, brass wax-seal stamp with tiny melting spoon, carved wooden rubber stamp block, cone of red-and-cream baker's twine, neatly fanned stack of blank scalloped gift tags, and a speckled ceramic trinket dish holding small spruce clippings. Art style: warm matte gouache and colored-pencil illustration with delicate tactile paper grain, slightly handcrafted outlines, and inviting workshop warmth. Keep every item complete, generously spaced, and easy to crop without staged tabletop backgrounds. No readable text, no branding, no watermark, no cocoa mugs, no lanterns, no kettles, and no wool blankets.",
+      "negative_prompt": "text, logo, watermark, staged table scene, overlapping items, cocoa mug, lantern, kettle, fireplace blanket, nutcracker, hyperreal glare",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cozy Gouache and Colored-Pencil Illustration with authentic kraft, brass, and velvet craft-studio warmth.",
+        "buyer_persona": "DIY craft blogger, handmade stationery shop owner, and holiday packaging workshop marketer.",
+        "buyer_use_case": "Gift-wrapping workshop flyers, small-shop holiday newsletters, craft planner stickers, and Etsy-style inserts.",
+        "copy_space": "Clean cream whitespace cleanly separating all nine isolated gift-wrapping studio tools.",
+        "differentiation_reason": "Distinct from outdoor market items (orig) and fireplace hearth items (R1) by celebrating hands-on holiday gift-wrapping and craft studio tools.",
+        "metadata_seed_keywords": [
+          "holiday gift wrapping clipart",
+          "craft studio christmas objects",
+          "brass scissors ribbon gouache",
+          "handmade diy winter illustrations"
+        ],
+        "trend_signal": "Strong seasonal appeal for small-business shipping notices, DIY gift-wrap guides, and craft-workshop social graphics.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Cozy Holiday Market Objects Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handmade Winter Tea-Time and Baking Trinkets Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "porcelain ivory, muted berry rose, frosted sage, antique brass, warm biscuit amber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical handmade-shop clipart sheet featuring eight charming winter tea-time and festive parlor trinkets neatly aligned in two clean columns on a light warm-cream textured paper ground in a 9:16 composition. Include a floral-rimmed porcelain teacup with a resting cinnamon stick, a miniature glass snow-globe dome enclosing a tiny pine tree, a quilted pastel knit tea-cozy pot, a glass cake cloche covering a dusted mini bundt cake, antique brass sugar tongs holding two sugar cubes, a carved wooden honey dipper paired with a star-anise pod, a velvet-ribbon linen napkin ring, and a fluted ivory porcelain cream pitcher. Every object must be complete, softly separated with comfortable whitespace, and rendered with boutique handcrafted charm. Art style: delicate translucent watercolor and matte gouache with fine colored-pencil accent lines and gentle cold-press paper tooth. Ideal for winter planner stickers, vertical recipe stories, tea-party invitations, and boutique gift tags. No readable text, no logos, no watermarks, no sleigh bells, no gift boxes, and no product badges.",
+      "negative_prompt": "text, logo, watermark, heavy badge, sleigh bells, gift box, stocking, candy cane, chamberstick, cluttered overlap, hyperreal photo",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Boutique Watercolor and Gouache Object Illustration with refined winter parlor porcelain, glass, and brass charm.",
+        "buyer_persona": "Planner sticker creator, winter afternoon-tea marketer, and boutique invitation designer.",
+        "buyer_use_case": "Vertical winter tea-party invitations, planner sticker kits, recipe story accents, and craft tags.",
+        "copy_space": "Clean two-column vertical whitespace isolating all eight cozy parlor objects for quick cropping.",
+        "differentiation_reason": "Distinct from ornaments/gifts (orig) and brass bells/scrolls (R1) via refined winter afternoon-tea and parlor baking trinkets.",
+        "metadata_seed_keywords": [
+          "winter tea time clipart",
+          "holiday teacup snowglobe watercolor",
+          "festive parlor stickers",
+          "boutique christmas tea sheet"
+        ],
+        "trend_signal": "Winter afternoon tea, holiday brunch invitations, and cozy aesthetic planner stickers show strong recurring December licensing.",
+        "remixed_from": {
+          "source_file": "creative_components_christmas_handmade_queue_2026W48_r01.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Handmade Ornament Bow and Gift Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

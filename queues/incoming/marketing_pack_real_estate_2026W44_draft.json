@@ -1,0 +1,115 @@
+{
+  "run_id": "TF_commercial_background_2026W44_marketing_real_estate_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-10-28T16:54:30+08:00",
+  "research": {
+    "product_line": "marketing_pack",
+    "pack_name": "Real Estate Marketing Pack",
+    "market_scope": "Residential estate agents, property managers and home-staging services",
+    "selection_note": "Editorial scores only, not verified acceptance probability or sales demand",
+    "id_status": "PENDING_REPO_ALLOCATION",
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_id": "AST990060",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Small Apartment Living Room Website Header",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft linen, pale oak, warm stone, olive, powder blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for generic apartment listing category website banner, intended for real estate agency marketer. SCENE: On far right depict a credible modest light-filled contemporary apartment living room: one simple sofa, a low coffee table, a plant by a realistic window and a glimpse of timber flooring. Accurate room geometry, no impossibly spacious luxury scale, no property address, no implied actual listed property. COMPOSITION AND COPY SPACE: Left 57 percent unobstructed softly lit off-white interior wall for editable website headline. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "real estate agency marketer",
+        "buyer_use_case": "generic apartment listing category website banner",
+        "copy_space": "Left 57 percent unobstructed softly lit off-white interior wall for editable website headline.",
+        "original_asset_id": "PENDING_REA_001",
+        "differentiation_reason": "Affordable-scale generic housing illustration without misrepresenting a real listing",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990061",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open House Visit Invitation Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "cream limestone, sage, walnut, warm taupe, pale terracotta",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for vertical open house announcement, intended for estate agent or open house coordinator. SCENE: Lower third shows a welcoming generic residential entryway with simple door slightly ajar, tidy doormat, narrow console table, one indoor plant and realistic perspective. No house number, address plate, logo, location-specific landmark, or person. COMPOSITION AND COPY SPACE: Upper 60 percent smooth cream interior wall reserved for added event details; respect story UI margins. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "estate agent or open house coordinator",
+        "buyer_use_case": "vertical open house announcement",
+        "copy_space": "Upper 60 percent smooth cream interior wall reserved for added event details; respect story UI margins.",
+        "original_asset_id": "PENDING_REA_002",
+        "differentiation_reason": "Actionable viewing invitation rather than a vague skyline or gold key graphic",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990062",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Rental Home Staging Consultation Banner",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, dusty blue, natural jute, walnut, muted green",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for home staging consultation service website hero, intended for property staging business. SCENE: At right stage a plausible compact rental dining corner with a small round table, two different but harmonious simple chairs, a neutral vase and a folded fabric swatch near a plain sideboard. Correct furniture support, coherent perspective and believable everyday scale. COMPOSITION AND COPY SPACE: Left 60 percent uninterrupted warm matte wall for consultation service copy. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "property staging business",
+        "buyer_use_case": "home staging consultation service website hero",
+        "copy_space": "Left 60 percent uninterrupted warm matte wall for consultation service copy.",
+        "original_asset_id": "PENDING_REA_003",
+        "differentiation_reason": "Concrete home-staging service, not a claimed photo of a for-sale home",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990063",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "New Tenant Move-In Welcome Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "muted sand, pale mint, walnut, slate, cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for tenant onboarding or moving-in social announcement, intended for property management company. SCENE: Grounded small moving-in scene in the lower third: a pair of ordinary unlabeled moving boxes, a plain brass house key on a simple tray and one small welcoming potted plant in an apartment doorway. No logo, printed label, exact property address or recognizable building exterior. COMPOSITION AND COPY SPACE: Top 61 percent low-contrast pale wall for tenancy welcome instructions later; top and bottom mobile safe zones. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "property management company",
+        "buyer_use_case": "tenant onboarding or moving-in social announcement",
+        "copy_space": "Top 61 percent low-contrast pale wall for tenancy welcome instructions later; top and bottom mobile safe zones.",
+        "original_asset_id": "PENDING_REA_004",
+        "differentiation_reason": "Tenant onboarding rather than generic luxury property promotion",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    }
+  ]
+}

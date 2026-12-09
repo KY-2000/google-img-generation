@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BG_20261202_r124441",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-02T12:46:17+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Batch style-remix swap preserving source 1's matte editorial gouache 16:9 left-58% copy-space flat-lay structure and source 2's translucent botanical watercolor 9:16 upper-60% copy-space windowsill structure, while swapping both themes, objects, and adapted tonal palettes to Valentine's Day handmade gift-box wrapping materials and preserved dried roses in ribbed glass bud vases for the 2027-01 to 2027-03 licensing window.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_image_bg_20261202_r023705.json",
+      "source_run_id": "TF_AGY_BG_20261202_r023705",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留每条原本的水粉/水彩媒介、纸纹光影与留白结构，把主题和物件改为情人节手作礼盒包装材料平拍与玫瑰干花玻璃花瓶场景",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Seasonal Retail & Gifting",
+      "theme": "Handmade Valentine Gift Box Wrapping Materials Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm chalk ivory, muted terracotta rose, smoked walnut, brushed antique brass, soft parchment",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm chalk ivory copy-safe surface free of clutter for headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded handmade Valentine gift-wrapping materials: a matte muted terracotta-rose rigid gift box corner, folded deckled cotton wrapping paper, pleated warm parchment tissue, a smoked-walnut spool of raw silk ribbon, slender brushed antique brass craft shears, and a neat coil of linen twine. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Strictly unbranded, physically grounded objects with zero readable text, no letters, no numbers, no logos, no price tags, no people, no watermarks, and no collage panels.",
+      "negative_prompt": "readable text, letters, numbers, gift tag writing, price tags, brand logos, trademarks, watermarks, fake UI, charts, people, hands, faces, 4-panel grid, collage, floating icons, cluttered left side, harsh neon pink, glossy 3D plastic render, cartoon hearts",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft directional morning studio shadows and crisp material contrast across paper, silk ribbon, walnut wood, and brushed brass.",
+        "buyer_persona": "Boutique e-commerce marketers, artisan gifting brands, stationery shops, and craft workshop organizers preparing Valentine's Day campaigns.",
+        "buyer_use_case": "Website hero banner, Valentine gift-wrapping workshop landing page header, seasonal e-commerce promo banner, or email newsletter masthead.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm chalk ivory cotton-board field with low surface contrast for clean typography overlay.",
+        "differentiation_reason": "Avoids cliché glossy red hearts and seamless wrap repeats by pairing an editorial matte-gouache craft flat-lay with a disciplined 58% horizontal copy-safe field and restrained warm terracotta-rose tones.",
+        "metadata_seed_keywords": [
+          "valentine gift wrapping",
+          "handmade gift box flat lay",
+          "silk ribbon spool illustration",
+          "editorial gouache background",
+          "minimalist horizontal copy space",
+          "boutique seasonal retail banner",
+          "brass craft shears stationery",
+          "warm ivory paper texture"
+        ],
+        "trend_signal": "Lead-window seasonal demand (10 weeks ahead of Valentine's Day 2027) for tactile, slow-craft handmade gifting and sustainable paper-wrapping visuals.",
+        "remixed_from": {
+          "source_file": "agy_image_bg_20261202_r023705.json",
+          "source_index": 1,
+          "source_asset_id": "AST990649",
+          "source_theme": "Architectural Material Swatches and Travertine Stone Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Floristry & Editorial",
+      "theme": "Hand-Painted Preserved Dried Roses and Ribbed Glass Vases Valentine Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm pearl ivory, faded antique rose, deep mulberry wine, muted sage leaf, pale rose-smoke glass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, uncluttered warm pearl ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean copy placement. Grounded gracefully in the lower 38 percent along a pale linen windowsill ledge is a cohesive still life of three unbranded ribbed clear and pale rose-smoke glass bud vases holding preserved dried roses in faded antique rose and deep mulberry wine, with muted sage dried stems and two fallen petals on the sill. Soft diffused morning daylight illuminates glass refractions and organic watercolor granulation. Strictly zero readable text, no letters, no numbers, no labels, no logos, no people, no faces, no watermarks, and no split panels.",
+      "negative_prompt": "readable text, letters, numbers, florist tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated red, cartoon outlines, anthropomorphic elements, artificial neon glow",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and soft mineral-pigment granulation on cold-press cotton paper with luminous ribbed-glass refractions and airy diffused morning window daylight.",
+        "buyer_persona": "Floral ateliers, dried-botanical studios, boutique hospitality marketers, and lifestyle social media designers creating mobile-first Valentine's promotions.",
+        "buyer_use_case": "Vertical mobile story campaign, Valentine dried-floral workshop announcement, boutique seasonal retail promotion, or mobile greeting background.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm pearl ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Replaces overused bright-red bouquet tropes with an airy, editorial watercolor still life of preserved dried roses in ribbed glass bud vases anchored cleanly below mobile-safe copy space.",
+        "metadata_seed_keywords": [
+          "dried rose watercolor background",
+          "ribbed glass bud vase illustration",
+          "vertical mobile copy space",
+          "valentine botanical still life",
+          "preserved roses windowsill art",
+          "minimalist floral story template",
+          "cold press watercolor texture",
+          "muted antique rose aesthetic"
+        ],
+        "trend_signal": "Peak Q1 commercial licensing window for romantic botanical floristry and long-lasting dried-flower aesthetics ahead of February 2027 campaigns.",
+        "remixed_from": {
+          "source_file": "agy_image_bg_20261202_r023705.json",
+          "source_index": 2,
+          "source_asset_id": "AST990650",
+          "source_theme": "Hand-Painted Forced Crocus and Paperwhite Bulbs Glass Vase Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

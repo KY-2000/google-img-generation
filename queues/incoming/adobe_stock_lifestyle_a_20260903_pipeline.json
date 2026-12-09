@@ -1,0 +1,82 @@
+{
+  "run_id": "TF_LIFESTYLE_A_20260903",
+  "topic_finder_version": "TF_LIFESTYLE_A_V1",
+  "generated_at": "2026-09-03T12:00:00+08:00",
+  "assets": [
+    {
+      "asset_id": "AST000016",
+      "domain": "Everyday Lifestyle",
+      "theme": "Foldable Umbrella Dry-and-Pack Routine",
+      "source_type": "EVERGREEN",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Open umbrella after rain",
+      "icon_2": "Umbrella air-drying upside down",
+      "icon_3": "Umbrella folded with strap",
+      "icon_4": "Folded umbrella stored in sleeve",
+      "palette": "bold geometric flat colors: deep teal #075968, coral #FF6B57, light aqua #8FE3DE",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_A_V1"
+    },
+    {
+      "asset_id": "AST000017",
+      "domain": "Cycling and Commuting",
+      "theme": "Bicycle Helmet Visor Cleaning After a Ride",
+      "source_type": "EVERGREEN",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Helmet with dusty visor",
+      "icon_2": "Visor with cleaner bottle",
+      "icon_3": "Visor wiped with cloth",
+      "icon_4": "Clean helmet on wall hook",
+      "palette": "bold geometric flat colors: cobalt blue #1155CC, orange #FF6B2C, warm yellow #F4D37A",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_A_V1"
+    },
+    {
+      "asset_id": "AST000018",
+      "domain": "Household Organization",
+      "theme": "Reusable Lunchbox Reset After Work",
+      "source_type": "EVERGREEN",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Empty open lunchbox",
+      "icon_2": "Lunchbox rinsed under water",
+      "icon_3": "Lunchbox drying upside down",
+      "icon_4": "Closed lunchbox packed in tote",
+      "palette": "bold geometric flat colors: forest green #176B4D, golden yellow #F2B705, warm beige #EAD9B4",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_A_V1"
+    },
+    {
+      "asset_id": "AST000019",
+      "domain": "Local Services",
+      "theme": "Neighbourhood Clothing Alteration Pickup",
+      "source_type": "EVERGREEN",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Shirt measured with tape",
+      "icon_2": "Sewing machine altering fabric",
+      "icon_3": "Finished shirt on hanger",
+      "icon_4": "Garment bag handed to customer",
+      "palette": "bold geometric flat colors: plum #672060, burnt orange #E85D32, soft pink #F4B8B8",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_A_V1"
+    },
+    {
+      "asset_id": "AST000020",
+      "domain": "Weekend Recreation",
+      "theme": "Weekend Kite Flying Setup and Pack-Away",
+      "source_type": "EVERGREEN",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "icon_1": "Kite assembled with cross spars",
+      "icon_2": "Kite connected to spool",
+      "icon_3": "Kite flying on curved string",
+      "icon_4": "Folded kite packed with spool",
+      "palette": "bold geometric flat colors: cobalt blue #1155CC, bright yellow #F2C300, red #ED3D45",
+      "status": "APPROVED",
+      "topic_finder_version": "TF_LIFESTYLE_A_V1"
+    }
+  ]
+}

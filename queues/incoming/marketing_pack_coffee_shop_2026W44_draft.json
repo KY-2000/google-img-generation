@@ -1,0 +1,115 @@
+{
+  "run_id": "TF_commercial_background_2026W44_marketing_coffee_shop_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-10-28T16:54:30+08:00",
+  "research": {
+    "product_line": "marketing_pack",
+    "pack_name": "Coffee Shop Marketing Pack",
+    "market_scope": "Independent cafes, bakeries and small roasters",
+    "selection_note": "Editorial scores only, not verified acceptance probability or sales demand",
+    "id_status": "PENDING_REPO_ALLOCATION",
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_id": "AST990048",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cafe New Menu Launch Website Hero",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, roast brown, dusty teal, honey ochre, natural oak",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for new drink menu homepage banner, intended for independent cafe marketer. SCENE: At far right, one credible unbranded espresso counter with a compact functional espresso machine, a ceramic espresso on a saucer, a folded cloth, and a short glass of iced coffee. Restrained daylight and oak shelf at the very edge. All objects sit naturally on the counter, never float. COMPOSITION AND COPY SPACE: Left 60 percent is an uninterrupted low-detail warm-ivory plaster wall for an editable website heading and CTA. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "independent cafe marketer",
+        "buyer_use_case": "new drink menu homepage banner",
+        "copy_space": "Left 60 percent is an uninterrupted low-detail warm-ivory plaster wall for an editable website heading and CTA.",
+        "original_asset_id": "PENDING_COF_001",
+        "differentiation_reason": "Menu launch instead of the earlier coffee cupping workshop",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990049",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Morning Pastry Cafe Social Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "butter cream, cocoa, sage green, soft apricot, light wood",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for morning pastry social story advertisement, intended for bakery cafe social media manager. SCENE: At the bottom third place a grounded small wooden cafe table with one visibly flaky crescent croissant on an unmarked plate, a plain cappuccino cup and a neatly folded napkin. Soft morning window shadow, believable food proportions, no additional props. COMPOSITION AND COPY SPACE: Upper 58 percent is calm cream wall; leave top and bottom phone interface safe margins. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "bakery cafe social media manager",
+        "buyer_use_case": "morning pastry social story advertisement",
+        "copy_space": "Upper 58 percent is calm cream wall; leave top and bottom phone interface safe margins.",
+        "original_asset_id": "PENDING_COF_002",
+        "differentiation_reason": "Specific breakfast offer rather than generic coffee icon wallpaper",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990050",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Reusable Cup Loyalty Website Campaign",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "chalk white, eucalyptus green, pale cedar, oat brown, charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 16:9 full-canvas premium commercial illustration background for reusable cup loyalty campaign email banner, intended for coffee shop loyalty marketer. SCENE: On the right third show a single completely unbranded reusable insulated coffee cup, a smaller plain ceramic cup, and a folded linen tote on a cafe pickup shelf. Natural cast shadows, realistic cup lids, subtle greenery only at the far edge. No environmental certification icon. COMPOSITION AND COPY SPACE: Left 60 percent clear, softly painted eucalyptus-to-chalk wall for terms and call to action. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "coffee shop loyalty marketer",
+        "buyer_use_case": "reusable cup loyalty campaign email banner",
+        "copy_space": "Left 60 percent clear, softly painted eucalyptus-to-chalk wall for terms and call to action.",
+        "original_asset_id": "PENDING_COF_003",
+        "differentiation_reason": "Concrete cup-based loyalty offer, not a generic refill shop illustration",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    },
+    {
+      "asset_id": "AST990051",
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Whole Bean Coffee Subscription Story",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "cream parchment, espresso brown, copper, dusty sea glass, sand",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create ONE original 9:16 full-canvas premium commercial illustration background for monthly whole-bean subscription mobile campaign, intended for independent coffee roaster. SCENE: Lower third features one entirely blank matte kraft coffee pouch with physically plausible gusset and sealed top, a small scoop of roasted beans resting on wood, and one plain shipping carton partially behind. No fake labels, excessive bean confetti or print. COMPOSITION AND COPY SPACE: Top 60 percent quiet parchment surface for advertiser text; respect vertical phone safe zones. Render in a refined contemporary 2D gouache illustration style with subtle tactile cut-paper edges and matte pigment texture, gentle natural shadows, a coherent single perspective and legible visual hierarchy. The background is a reusable blank marketing canvas, NOT a finished ad: buyers will add their own text later. The reserved copy region must be genuinely clean and low contrast. All props must be grounded, accurately proportioned and recognizable. Never depict a grid, panels, text, numbers, branding, logos, watermarks, fake interfaces, glossy 3D or photographic realism.",
+      "negative_prompt": "text, letters, digits, random typography, signage, price labels, words, watermark, logos, brand symbols, famous product trade dress, four-icon grid, multi-panel layout, collage, floating objects, distorted tools, busy copy space, 3D render, photorealism",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "buyer_persona": "independent coffee roaster",
+        "buyer_use_case": "monthly whole-bean subscription mobile campaign",
+        "copy_space": "Top 60 percent quiet parchment surface for advertiser text; respect vertical phone safe zones.",
+        "original_asset_id": "PENDING_COF_004",
+        "differentiation_reason": "Subscription order fulfillment rather than coffee education",
+        "style": "original single-scene tactile 2D gouache/paper-cut editorial illustration"
+      }
+    }
+  ]
+}

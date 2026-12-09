@@ -1,0 +1,427 @@
+{
+  "run_id": "TF_creative_components_2026W46_r01",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-11-11T12:38:00+08:00",
+  "research": {
+    "finder": "creative_components",
+    "product_line": "commercial_background",
+    "editorial_scope": "reusable foundational visual design assets",
+    "screened_count": 36,
+    "approved_count": 8,
+    "source_urls": [
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/submit-generative-ai-content.html",
+      "https://helpx.adobe.com/stock/contributor/get-started/manage-your-account/account-submission-guidelines.html",
+      "https://www.adobe.com/express/learn/blog/design-trends-2026"
+    ],
+    "exclusion_registry_url": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+    "id_allocation_note": "All asset_id fields intentionally omitted. Verified run_stock_pipeline.py calls prepare_queue_asset_ids to allocate from local SQLite if all are missing; strict contract validation happens after allocation. Local reservation is not simulated or claimed here."
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Recycled Pulp Fiber with Sparse Thread Inclusions",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm oatmeal, chalk ivory, pale taupe, muted flax",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Produce an adaptable handmade-paper photographic texture for a packaging designer who needs a tactile base for a sustainable product mockup and a sustainability report cover.\nSubject and Material: Render an uninterrupted sheet of recycled cotton pulp mixed with a few irregular flax strands. Show fine cellulose filaments, compressed pale fiber flecks, small pores, natural surface densification and restrained paper tooth. Fiber thickness, density, and direction should vary at a believable microscopic scale. Avoid loose stationery, floral branches, large distressed cracks and recognizable decorative marks.\nComposition: Horizontal 16:9 extreme close-up, nearly perpendicular to the flat paper plane. The surface fills every edge. Keep the central left two thirds comparatively quiet for external typography, with a slightly denser fiber cluster toward the outer right. Make the image useful under different banner crops without an obvious repeated tile.\nArt Direction: Macro Tactile Material Photography, subtle relief, warm oatmeal and chalk ivory, fine organic irregularity, no fake bokeh or exaggerated distress.\nLighting and Mood: Broad diffused upper-left raking light produces very shallow coherent fibers shadows; calm, warm and practical.\nConstraints: One continuous original surface, without writing, logos, watermarks, labels, transparent-background claims, artificial border, or visual artifacts.",
+      "negative_prompt": "flower, poster props, repeated grain stamp, legible letters",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Paper & Sustainable Material Texture",
+        "material": "recycled paper pulp and occasional short flax fiber",
+        "designer_persona": "Sustainable packaging designer",
+        "buyer_use_case": "Packaging presentation backdrop",
+        "design_placement": "Packaging presentation backdrop",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Natural surface behind packaging typography",
+          "Sustainability report cover background"
+        ],
+        "integration_guidance": "Crop-safe matte full-bleed surface, no alpha or tiling claim",
+        "reusability_rationale": "Realistic fiber depth and small natural inclusions are difficult to emulate with a flat colored fill",
+        "art_style": "Macro Tactile Material Photography",
+        "style_rationale": "Avoid SC-001: mineralized fibers only, no flowers or floral poster framing",
+        "distinctiveness": "Avoid SC-001: mineralized fibers only, no flowers or floral poster framing",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "recycled paper",
+          "cotton pulp",
+          "fibers",
+          "material texture",
+          "uncoated stock"
+        ],
+        "original_asset_id": "CC-2026W46-001",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990080"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dry Risograph Offset Halftone on Uncoated Stock",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "brick coral, muted cyan, graphite, creamy paper",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Supply a reusable imperfect-print texture for an editorial art director applying analog character to vertical posters and independent music campaign graphics.\nSubject and Material: Show a flat sheet of warm uncoated paper covered by broad abstract coral and muted cyan ink zones. The printing displays authentic dry risograph behavior: slight registration displacement at color boundaries, irregular small halftone clusters, small ink dropout marks, organic dot gain and uneven absorption into fiber. Keep the image entirely nonrepresentational with no objects, letters, symbols or imagery from existing posters.\nComposition: Portrait 9:16 full-frame top-down scan-like view. Stronger ink appears in lower and right bands. The upper-left region stays lighter and relatively uncluttered for future title layout. Retain generous top and bottom mobile interface margins and let the colored texture extend naturally beyond the edges.\nArt Direction: Analog Risograph Print Surface, matte limited-ink palette, authentic tactile paper micrograin and restrained registration imperfection. Avoid clean digital gradient transitions, synthetic glitch bars and dense rigid vector dot screens.\nLighting and Mood: Neutral even archival scan illumination, intimate independent-print mood.\nConstraints: A single original abstract printing texture, no lettering, logo, watermark, infographic panels, brand styling or obvious repeated artifacts.",
+      "negative_prompt": "typography, printed poster scene, barcode, rigid halftone dots",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Printmaking & Grunge Texture",
+        "material": "matte dual-color risograph ink and uncoated paper",
+        "designer_persona": "Editorial poster designer",
+        "buyer_use_case": "Vertical printed event poster overlay",
+        "design_placement": "Vertical printed event poster overlay",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Analog grain for an independent event poster",
+          "Distressed color layer for social media launch art"
+        ],
+        "integration_guidance": "Layer as raster texture using blending modes in an editor; no embedded lettering",
+        "reusability_rationale": "Dot gain and registration irregularity mimic imperfect physical printing",
+        "art_style": "Analog Risograph Print Surface",
+        "style_rationale": "Abstract offset ink bands with physical texture, no existing posters or brand graphics",
+        "distinctiveness": "Abstract offset ink bands with physical texture, no existing posters or brand graphics",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "risograph",
+          "offset ink",
+          "halftone",
+          "grain",
+          "print wear",
+          "analog texture"
+        ],
+        "original_asset_id": "CC-2026W46-002",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990081"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Angled Herringbone Wool Felt Acoustic Surface",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "charcoal slate, fog gray, warm pebble, soft shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Create a highly reusable neutral wool textile image for an interior design specialist preparing material specification slides and refined home-living marketing backgrounds.\nSubject and Material: Depict one continuous plane of dense felted wool with a restrained diagonal herringbone structure. Individual fine wool fibers are tangled and slightly compressed into believable shallow ribs. A subtle alternation in pile direction creates a natural chevron rhythm. Include irregular material pressure and realistic microscale fuzz while avoiding clothing stitches, sample cards, seams, furniture, and sharply drawn zigzag graphics.\nComposition: Horizontal 16:9 near-orthogonal macro photograph, filling the frame with consistent scale. Let the wool structure be clearly legible on the right but quieter and slightly smoother on the left for typography. Extend the felt beyond all edges for versatile cropping; do not imply its edges have been proven seamless.\nArt Direction: Photorealistic Textile Macro, soft slate and fog-gray fibers, understated physical relief, no unnatural pore sharpening and no digital moiré.\nLighting and Mood: Wide upper-left softbox, coherent shallow rib shadows and calm architectural-material presentation.\nConstraints: One original textured surface, no text, logos, watermarks, impossible interwoven strands, exaggerated mesh, or repeated stamp artifacts.",
+      "negative_prompt": "fabric swatch grid, garments, sharp zigzag pattern, moire",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Material Pattern & Textile",
+        "material": "dense wool felt with subtle herringbone ribs",
+        "designer_persona": "Interior-design presentation specialist",
+        "buyer_use_case": "Acoustic materials slide",
+        "design_placement": "Acoustic materials slide",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Neutral visual base for interior material specification deck",
+          "Fabric-texture banner for a home-living website"
+        ],
+        "integration_guidance": "Full-bleed matte surface that tolerates crops; seamless tiling not claimed",
+        "reusability_rationale": "Plausible fiber pile and diagonal rib compression add tactile depth",
+        "art_style": "Photorealistic Textile Macro",
+        "style_rationale": "No fashion apparel, swatch cards, or generic clean zigzag graphic",
+        "distinctiveness": "No fashion apparel, swatch cards, or generic clean zigzag graphic",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "wool felt",
+          "textile macro",
+          "herringbone",
+          "acoustic material",
+          "fabric"
+        ],
+        "original_asset_id": "CC-2026W46-003",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990082"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Layered Glassine Windows with Hand-Torn Paper Hinges",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "milk white, translucent parchment, pale sand, soft stone",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Create a practical tactile collage base for a magazine art director composing an editorial opener and a minimalist cosmetics story with independently typeset copy.\nSubject and Material: Arrange several overlapping translucent glassine sheets and a few short unprinted hand-torn paper hinge tabs on a warm cream background. Show physically believable diffuse light through multiple paper layers, fine frayed fibers at the hinge edges, gentle curling and subtle contact shadows. Sheets are blank with no adhesive branding, decorative stickers, flowers, scissors, handwriting or other complete scrapbook props.\nComposition: Portrait 9:16 top-down flat lay. Place the glassine stacks near lower left and upper right margins, creating a broad quiet central rectangular window. Maintain natural visual balance with space at the top and bottom for mobile story UI and editorial headline placement. Compose one cohesive field, with no tiled asset sheet.\nArt Direction: Minimal Editorial Paper Assemblage, restrained hand-made edges, realistic paper thinness, milk white, sand and translucent parchment. Keep the layering purposefully useful rather than cluttered.\nLighting and Mood: Soft upper-left daylight, delicate real shadows, calm premium editorial mood.\nConstraints: Original flattened raster design background, no fake PNG transparency, text, logos, watermark, template labels or artifacts.",
+      "negative_prompt": "sticker sheets, scissors, visible text, paper flower",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Collage & Assembly Components",
+        "material": "translucent glassine sheets with tiny torn-paper connectors",
+        "designer_persona": "Magazine art director",
+        "buyer_use_case": "Magazine opener and brand story",
+        "design_placement": "Magazine opener and brand story",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Editorial type canvas for a magazine opener",
+          "Beauty product story layout background"
+        ],
+        "integration_guidance": "Flat raster composition; overlapping translucent paper edges frame real quiet area, no alpha claim",
+        "reusability_rationale": "Paper translucency and small realistic hinges offer ready-made editorial depth",
+        "art_style": "Minimal Editorial Paper Assemblage",
+        "style_rationale": "Constructive translucent paper windows, not generic sticker-filled scrapbook frame",
+        "distinctiveness": "Constructive translucent paper windows, not generic sticker-filled scrapbook frame",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "glassine",
+          "vellum",
+          "layered paper",
+          "collage",
+          "torn paper",
+          "typography space"
+        ],
+        "original_asset_id": "CC-2026W46-004",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990083"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Reeded Glass Rainlight Refraction on Lime Plaster",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "chalk cream, pale aqua, cool gray, sunlit ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Produce a refined optical-light image for a premium skincare brand designer, intended as a website hero base and an editorial wellness advertisement background.\nSubject and Material: Depict the light cast from an unseen vertically reeded glass panel onto a lightly limewashed plaster wall. The wall has subdued mineral pores, matte reflectance and slight tonal imperfections. Sunlight breaks into narrow luminous ribbons with plausible optical distortion, very soft doubled edges and restrained pale-aqua color separation. Avoid showing the actual glass panel, bottles, furniture, people or a photographed room.\nComposition: Horizontal 16:9 wide front-facing wall surface. Place strongest refracted illumination in the upper right, letting the pattern feather toward the far right border. Preserve an uninterrupted quiet middle-left area suitable for headlines, and ensure the arrangement survives a moderate horizontal crop.\nArt Direction: Architectural Optical Photography, realistic reeded-lens behavior, fine pale plaster, chalk cream and gentle aqua. Light appears naturally projected rather than drawn as a digital neon effect.\nLighting and Mood: Single gentle morning sunlight direction, coherent penumbra, fresh and understated luxury mood.\nConstraints: Original continuous background, no text, logos, watermark, product photography, false alpha transparency or unnatural rainbow bands.",
+      "negative_prompt": "visible glass panel, bottles, vivid rainbows, neon stripes",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Optical Light & Refraction Background",
+        "material": "sunlight through reeded glass onto matte lime plaster",
+        "designer_persona": "Premium skincare brand designer",
+        "buyer_use_case": "Website hero background",
+        "design_placement": "Website hero background",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Elegant soft-light background behind website headline",
+          "Editorial wellness print advertisement layer"
+        ],
+        "integration_guidance": "Light ribbons confined to right and top; clean middle-left for composition",
+        "reusability_rationale": "Plausible vertical glass rib caustics have optical nuance beyond basic blur gradient",
+        "art_style": "Architectural Optical Photography",
+        "style_rationale": "Light behavior depends on ribbed glass; no objects or artificial rainbow streaks",
+        "distinctiveness": "Light behavior depends on ribbed glass; no objects or artificial rainbow streaks",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "reeded glass",
+          "refraction",
+          "plaster",
+          "caustic light",
+          "minimal background"
+        ],
+        "original_asset_id": "CC-2026W46-005",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990084"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Perforated Terracotta Screen Shadow on Chalk Surface",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm chalk, terracotta ochre, beige gray, cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Make a versatile architectural shadow background for a boutique hospitality designer creating a brochure cover and an atmospheric vertical travel story.\nSubject and Material: Portray an empty warm chalk-plaster surface lit through an unseen handmade terracotta screen with rounded rectangular openings. The projected pattern exhibits believable compression with perspective, gentle imperfections in the screen spacing and shadow-edge softening with distance from the light filter. Subtle chalk grains and mineral specks reveal the wall material. Keep the scene free of any actual door, entryway, room, furniture, person, sacred pattern or recognizable destination building.\nComposition: Portrait 9:16 front-facing view. Lattice shadows enter from the upper right and fade diagonally into a broad quiet central and lower-left field suited for text placement. Leave functional top and bottom mobile margins and avoid a decorative picture frame or a clearly repeated wallpaper tile.\nArt Direction: Sunlit Architectural Surface Study, photographically plausible warm clay projection, beige-gray penumbra, creamy matte plaster and understated regional atmosphere without culture-specific symbols.\nLighting and Mood: One consistent afternoon sun direction, soft atmospheric warmth, gentle tonal falloff.\nConstraints: One original raster backdrop without text, logos, watermark, fake alpha transparency, interior staging or artifacts.",
+      "negative_prompt": "doorway, people, ornate religious motif, repetitive tile",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Architectural Shadow Background",
+        "material": "sunlight filtered through an unseen perforated terracotta screen",
+        "designer_persona": "Hospitality graphic designer",
+        "buyer_use_case": "Resort brochure cover",
+        "design_placement": "Resort brochure cover",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Boutique hotel brochure title background",
+          "Warm shadow composition for a vertical destination social story"
+        ],
+        "integration_guidance": "Raster shadow image that tolerates crop, not isolated alpha overlay",
+        "reusability_rationale": "Realistic penumbra and perspective gradation provide useful architectural atmosphere",
+        "art_style": "Sunlit Architectural Surface Study",
+        "style_rationale": "Abstract shadow only, excludes SC-007 door and entryway layouts",
+        "distinctiveness": "Abstract shadow only, excludes SC-007 door and entryway layouts",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "terracotta",
+          "perforated screen",
+          "architectural shadow",
+          "chalk wall",
+          "sunlight"
+        ],
+        "original_asset_id": "CC-2026W46-006",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990085"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unglazed Ceramic Ribbon Relief with Open Spatial Void",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "powder blue, chalk white, porcelain gray, cool mint",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Create a reusable minimal spatial illustration for a technology presentation designer, ideal for an innovation keynote slide and an architecture software landing page with separately added typography.\nSubject and Material: Construct one thick continuous unglazed ceramic ribbon that bends twice in a gently asymmetrical path. Its visible wall thickness, rounded edge radii, powdery ceramic surface and grounded soft contact shadow must obey plausible spatial geometry. The ribbon forms an open central void, reading as a single sculptural object rather than a staircase or series of decorative architectural fins. Exclude buildings, people, product branding and impossible self-intersections.\nComposition: Horizontal 16:9 medium-wide studio view, perspective controlled and physically consistent. Keep the sculpture within the rightmost forty percent, while the left and middle-left remain a broad smooth low-contrast space for future copy. Let the large curves convey scale without spreading repeated elements across the frame.\nArt Direction: Minimal Ceramic Architectural Render, matte powder blue and chalk-white planes, restrained mint reflections, smooth sculptural shapes, no chrome or plastic gloss.\nLighting and Mood: Large soft key light from upper left with gentle coherent shadowing, clean modern editorial feel.\nConstraints: Original full-frame composition, no text, logo, watermark, floating steps or graphic panels.",
+      "negative_prompt": "parallel fins, staircases, chrome, warped geometry, text",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Abstract 3D Geometry",
+        "material": "thick sculptural unglazed ceramic ribbon",
+        "designer_persona": "Technology presentation designer",
+        "buyer_use_case": "Corporate keynote slide",
+        "design_placement": "Corporate keynote slide",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Sculptural spatial base for a technology presentation",
+          "Calm hero background for architecture software landing page"
+        ],
+        "integration_guidance": "Sculpture on right leaves large clean left field; fixed raster graphic",
+        "reusability_rationale": "Physically coherent sculptural void adds useful depth beyond a gradient",
+        "art_style": "Minimal Ceramic Architectural Render",
+        "style_rationale": "One thick ceramic band, avoiding seller-inspired repeated fins and staircase patterns",
+        "distinctiveness": "One thick ceramic band, avoiding seller-inspired repeated fins and staircase patterns",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "3d ceramic",
+          "abstract geometry",
+          "spatial void",
+          "architectural render",
+          "sculptural"
+        ],
+        "original_asset_id": "CC-2026W46-007",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990086"
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Aged Copper Foil with Subtle Oxidation Fractures",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished copper, muted verdigris, deep umber, warm gold",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Purpose: Produce a reusable premium metallic material background for a packaging designer, suitable for luxury label concepts and an industrial design editorial spread.\nSubject and Material: Show one continuous thin sheet of copper foil at macro scale. Its surface has subtle linear brushed grain, shallow stress fractures, occasional minute scratches and thin lines of restrained verdigris oxidation collecting selectively within natural creases. Much of the metal remains warm burnished copper with nuanced matte-to-satin reflectance. Avoid recognizable coins, jewelry, emblems, holographic security marks and printed ornaments.\nComposition: Horizontal 16:9 close near-orthogonal view with metal extending beyond every edge. Place stronger fracture details toward the lower right and outer margin; the upper left stays smoother and less contrasty for independently overlaid typography. Preserve organic irregularity without a visible repeated stamp or separate product objects.\nArt Direction: High-Fidelity Industrial Surface Macro, realistic copper roughness, deep umber shading, measured blue-green patina and coherent metal grain. Texture remains physically detailed without becoming a noisy image.\nLighting and Mood: Broad studio raking light from one side, gentle satin highlights rather than mirror shine, refined tactile atmosphere.\nConstraints: One original continuous material surface, no text, logos, watermarks, artificial metallic liquid, fake transparency or obvious repeat seams.",
+      "negative_prompt": "coins, engraved writing, logos, flooded turquoise paint, mirror reflections",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Metallic Material Texture",
+        "material": "thin copper foil with natural oxidation stress lines",
+        "designer_persona": "Premium packaging graphic designer",
+        "buyer_use_case": "Luxury package moodboard",
+        "design_placement": "Luxury package moodboard",
+        "design_function": "reusable foundational visual asset",
+        "design_reuse_cases": [
+          "Metal accent for luxury packaging concepts",
+          "Material surface for an industrial design lookbook"
+        ],
+        "integration_guidance": "Edge-to-edge raster texture; smooth upper-left field, no editable vector claims",
+        "reusability_rationale": "Natural microfracture and patina variation offer richer material cues than bronze gradients",
+        "art_style": "High-Fidelity Industrial Surface Macro",
+        "style_rationale": "No embossed emblem, coins, recognizable security print, or logo",
+        "distinctiveness": "No embossed emblem, coins, recognizable security print, or logo",
+        "copy_space": "Function-specific area is defined in the image prompt",
+        "metadata_seed_keywords": [
+          "copper foil",
+          "oxidation",
+          "patina",
+          "metal texture",
+          "microfracture",
+          "packaging"
+        ],
+        "original_asset_id": "CC-2026W46-008",
+        "source_urls": [
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+          "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html"
+        ]
+      },
+      "asset_id": "AST990087"
+    }
+  ]
+}

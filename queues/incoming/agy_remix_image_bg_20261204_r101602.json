@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BG_20261204_r101602",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:16:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Batch style-locked remix of remix_image_bg_20261202_r124441.json preserving item 1's 16:9 matte editorial gouache craft flat-lay / left-58% copy-space layout and item 2's 9:16 translucent botanical watercolor ribbed glass vases / upper-60% copy-space composition, updated for 2027 Spring stationery wax-seal correspondence and Mother's Day peach ranunculus and white freesia floristry.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "remix_image_bg_20261202_r124441.json",
+      "source_run_id": "TF_REMIX_BG_20261202_r124441",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "沿用原水粉平拍与水彩棱纹玻璃瓶画风及留白比例，替换为 2027 春季手作火漆信封文具平拍与母亲节蜜桃洋牡丹小苍兰花瓶场景，微调色相并全库去重",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Heirloom Stationery & Events",
+      "theme": "Handmade Spring Stationery Envelope and Beeswax Seal Flat-Lay Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream cotton, soft buttercream yellow, dusty sage mist, antique honey brass, pale oat beige",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm cream-cotton copy-safe surface free of clutter for headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded spring correspondence and invitation-making craft materials: a blank deckle-edge dusty-sage cotton envelope corner, a loosely folded buttercream raw-silk ribbon, a turned wooden-and-antique-brass wax stamp handle resting beside an unembossed smooth honey-beeswax seal, two delicate pale dried wheat stalks, and a small handmade ivory paper card corner. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Strictly unbranded, physically grounded objects with zero readable text, no calligraphy, no letters, no numbers, no logos, no monograms, no people, no watermarks, and no collage panels.",
+      "negative_prompt": "readable text, letters, numbers, calligraphy, monograms, carved symbols on wax seal, brand logos, trademarks, watermarks, price tags, fake UI, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon colors, glossy 3D plastic render, red gift box, craft shears, Valentine hearts",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning studio shadows and crisp craft-material contrast across deckled paper, silk ribbon, beeswax, and aged brass.",
+        "buyer_persona": "Wedding stationers, boutique event planners, spring tea-party hosts, and handmade paper goods e-commerce marketers.",
+        "buyer_use_case": "Website hero banner, spring wedding invitation suite landing page, Mother's Day brunch announcement, or artisanal stationery newsletter header.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm cream-cotton board field with low surface contrast for clean typography overlay.",
+        "differentiation_reason": "Shifts the matte gouache right-anchor flat-lay into spring correspondence and unembossed beeswax-seal stationery in buttercream and sage tones, distinct from terracotta Valentine wrapping boxes.",
+        "metadata_seed_keywords": [
+          "spring stationery flat lay",
+          "wax seal envelope illustration",
+          "deckle edge cotton paper",
+          "editorial gouache background",
+          "horizontal copy space hero",
+          "wedding stationery backdrop",
+          "buttercream silk ribbon",
+          "sage mist craft aesthetic"
+        ],
+        "trend_signal": "Peak 2027 Q1-Q2 spring wedding planning, Easter brunch invitations, and bespoke stationery commercial sourcing window.",
+        "remixed_from": {
+          "source_file": "remix_image_bg_20261202_r124441.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Handmade Valentine Gift Box Wrapping Materials Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Floristry & Spring Retail",
+      "theme": "Hand-Painted Peach Ranunculus and White Freesia in Ribbed Glass Vases Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlight ivory, soft peach apricot, creamy freesia white, tender fern green, pale champagne glass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, uncluttered warm sunlight-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean copy placement. Grounded gracefully in the lower 38 percent along a pale oat-linen windowsill ledge is a cohesive fresh-floral still life of three unbranded ribbed clear and pale champagne-tinted glass bud vases holding layered peach-apricot ranunculus blossoms, airy creamy-white freesia stems with delicate unopened buds, and slender tender-green maidenhair fern fronds. Soft diffused morning daylight illuminates glass refractions and organic watercolor granulation. Strictly zero readable text, no letters, no numbers, no labels, no logos, no people, no faces, no watermarks, and no split panels.",
+      "negative_prompt": "readable text, letters, numbers, florist tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated orange, cartoon outlines, anthropomorphic elements, dried roses, red petals",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and soft mineral-pigment granulation on cold-press cotton paper with luminous ribbed champagne-glass refractions and airy spring daylight.",
+        "buyer_persona": "Floral boutiques, spring gift retailers, Mother's Day campaign designers, and lifestyle social media creators.",
+        "buyer_use_case": "Vertical mobile story promotion, Mother's Day floral delivery ad, Easter brunch digital invite, or spring lifestyle newsletter graphic.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm sunlight-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Introduces luminous fresh peach ranunculus and creamy white freesia with delicate fern foliage in champagne ribbed vases, clearly distinct from mulberry dried roses and winter bulb jars.",
+        "metadata_seed_keywords": [
+          "peach ranunculus watercolor",
+          "white freesia bud vases",
+          "vertical spring floral backdrop",
+          "mothers day story background",
+          "ribbed glass vase botanical",
+          "cold press watercolor paper",
+          "mobile copy space floral",
+          "apricot spring floristry"
+        ],
+        "trend_signal": "High 2027 March-May commercial demand for fresh pastel spring floristry, Easter gifting, and Mother's Day vertical mobile campaigns.",
+        "remixed_from": {
+          "source_file": "remix_image_bg_20261202_r124441.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Preserved Dried Roses and Ribbed Glass Vases Valentine Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

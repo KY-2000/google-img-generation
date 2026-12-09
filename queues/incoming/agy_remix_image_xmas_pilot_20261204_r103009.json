@@ -1,0 +1,102 @@
+{
+  "run_id": "TF_REMIX_XMAS_PILOT_20261204_r103009",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-04T10:30:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Style-locked 1:1 batch_swap remix of creative_components_queue_2026W46_christmas_pilot.json preserving item 1's 16:9 tactile matte-gouache right-40% pastry box / left-55% copy space and item 2's 9:16 matte packaging lower-third carrier / upper-60% copy space while introducing fresh Christmas mince-pie/stollen and tall panettone packaging subjects.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+      "source_run_id": "TF_creative_components_2026W46_r02",
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留原圣诞烘焙试水队列的哑光水粉与包装编辑插画风格、右侧40%/下方三分之一重心与大片留白，替换为圣诞水果派与史多伦开放礼盒、丝带高身潘娜托尼手提盒",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Christmas Mince Pie and Stollen Bakery Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm parchment cream, golden pastry amber, powdered sugar ivory, forest sage, natural kraft",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for holiday bakery preorder pages and Christmas pastry email campaigns, with a generous calm field for pricing, cutoff dates, and pickup windows.\nSubject and Material: Show one open unbranded matte cream-and-kraft fluted bakery box holding four star-topped golden mince pies dusted lightly with powdered sugar and two thick candied-fruit stollen slices nestled in folded greaseproof liners. Render believable golden-baked crust edges, crisp box folds, and authentic pastry texture.\nComposition: Create a horizontal 16:9 layout. Position the entire open pastry box cleanly within the right 40 percent of a continuous warm parchment-cream paper surface. Reserve the left 55 percent as quiet, evenly toned copy space with at least seven percent safe margin from all outer edges.\nArt Direction: Render tactile product illustration in refined matte gouache with crisp paper edges, fine paper tooth, and controlled appetizing food detail.\nLighting and Mood: Use soft diffuse morning daylight and a compact grounded contact shadow tucked beneath the box.\nConstraints: Output one clean 4K composition strictly free of lettering, logos, watermarks, brand packaging, star cookies, coffee cups, and extra table props.",
+      "negative_prompt": "star cookies, round shortbread, pine branch borders, cafe drinks, scattered ornaments, icing text, deep shadows in copy space, cropped pastry box",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration with clean matte pastry-box folds and warm parchment copy-safe surface.",
+        "buyer_persona": "Independent artisan bakery e-commerce designer and holiday pastry brand marketer.",
+        "buyer_use_case": "Christmas bakery preorder landing banner and seasonal email masthead with price and cutoff details.",
+        "copy_space": "Left 55% continuous low-contrast warm parchment-cream paper surface; box cleanly anchored within right 40%.",
+        "differentiation_reason": "Swaps star cookies and shortbread for higher-ticket European holiday bakery staples (mince pies and sliced stollen) in a cream-and-kraft box.",
+        "metadata_seed_keywords": [
+          "christmas mince pie box",
+          "stollen bakery preorder banner",
+          "holiday pastry packaging",
+          "gouache bakery copy space"
+        ],
+        "trend_signal": "Strong seasonal artisan bakery preorder and gourmet Christmas pastry e-commerce campaign demand.",
+        "remixed_from": {
+          "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Cookie Gift Box with Copy Space for Bakery Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Ribbon-Tied Tall Panettone Kraft Carrier Box for Holiday Pickup Notices",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster ivory, toasted kraft brown, deep cranberry red, antique gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical design background for Christmas bakery collection reminders, mobile pickup stories, and portrait store signage with generous room for store address, hours, and order-pickup instructions.\nSubject and Material: Show one tall closed octagonal unbranded kraft panettone gift carrier box secured at the folded top peak with a neatly tied deep-cranberry grosgrain ribbon bow and wrapped around its center with a clean blank warm-ivory belly band accented by a thin antique-gold border line. Show believable scored folds, layered kraft flaps, and woven ribbon texture.\nComposition: Build a vertical 9:16 composition on a continuous warm alabaster-ivory paper surface. Anchor the tall carrier cleanly in the lower third. Keep the upper and central 60 percent evenly toned for an editorial text block while preserving generous top and bottom mobile interface safe margins.\nArt Direction: Use matte editorial packaging illustration with crisp architectural paper folds, gentle paper grain, and refined spot-color restraint.\nLighting and Mood: Use soft directional side light and a compact grounded contact shadow.\nConstraints: Deliver one clean 4K composition with zero legible text, logos, watermark, branded shapes, spruce bands, scenery, or extra props.",
+      "negative_prompt": "open cookie tray, flat rectangular box, spruce green band, cafe table, wreath, ornament scatter, fake label lettering, shadows crossing text area",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration with tall octagonal kraft carrier folds, cranberry grosgrain bow, and warm ivory paper grain.",
+        "buyer_persona": "Artisan bakery brand designer managing holiday order-pickup notices and vertical retail displays.",
+        "buyer_use_case": "Vertical mobile pickup reminder story and portrait bakery counter digital display.",
+        "copy_space": "Upper and central 60% uninterrupted warm alabaster-ivory paper plane with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Replaces the short takeaway box and spruce band with an iconic tall octagonal panettone carrier and cranberry grosgrain bow.",
+        "metadata_seed_keywords": [
+          "panettone gift box",
+          "christmas bakery pickup story",
+          "kraft carrier illustration",
+          "vertical bakery copy space"
+        ],
+        "trend_signal": "Rising seasonal panettone gifting and specialty holiday bakery vertical mobile campaign needs.",
+        "remixed_from": {
+          "source_file": "creative_components_queue_2026W46_christmas_pilot.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Sealed Christmas Bakery Takeaway Box for Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

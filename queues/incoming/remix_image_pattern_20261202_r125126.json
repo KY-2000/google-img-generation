@@ -1,0 +1,277 @@
+{
+  "run_id": "TF_REMIX_PATTERN_20261202_r125126",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-02T12:53:41+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "seamless_pattern",
+    "batch_notes": "Style-expanded 6-item 1:1 seamless ditsy floral surface pattern collection preserving the source's finely woven warm antique-ivory cotton ground, multi-directional miniature scatter, and refined matte gouache hand-painted aesthetic while adapting accent palettes across six distinct, non-overlapping botanical themes aligned with 2027-01 through 2027-03 seasonal lead demand and evergreen textile/packaging licensing.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+      "source_run_id": "TF_category_crawler_20261130_r154816",
+      "mode": "style_expand",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "保留完全一致的暖象牙棉布底与哑光水粉细腻小碎花画风，分别换成6种不同花卉与季节植物主题（如山茶花、樱花、薰衣草、野草莓、柠檬花、洋甘菊）",
+      "source_item_indices": [
+        10
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Apparel & Textile Print",
+      "theme": "Seamless Hand-Painted Petite Sakura Cherry Blossom and Bud Ditsy Cotton Fabric Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft sakura blush pink, dusty rose bud, muted cedar twig, tender spring green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale floral surface pattern crafted for spring women's boutique apparel fabrics, cotton scarves, seasonal gift wrap, and heirloom stationery. Design a single continuous miniature sakura cherry blossom ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted blush-pink sakura blossoms, tiny dusty-rose closed buds, delicate muted cedar twig snippets, and tender spring-green stipules rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the petite clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh primary neon clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy scatter on finely woven warm antique-ivory cotton ground with delicate brush-tip petals, soft blush-pink tonal layering, and even overhead daylight.",
+        "buyer_persona": "Spring women's apparel textile designer and boutique stationery brand art director",
+        "buyer_use_case": "Spring cotton dress fabric print, lightweight woven scarf, hanami seasonal gift wrap, and bookcloth journal cover",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature floral clusters; no empty copy-space block.",
+        "differentiation_reason": "Translates cherry blossom into a dress-scale 1:1 seamless ditsy textile print on warm woven ivory cotton, distinct from the existing upper-canopy silk-paper background and all prior floral repeats.",
+        "metadata_seed_keywords": [
+          "sakura ditsy pattern",
+          "cherry blossom fabric print",
+          "seamless floral cotton",
+          "gouache floral repeat",
+          "spring dress textile",
+          "blush pink miniature flowers",
+          "ivory woven background",
+          "botanical gift wrap"
+        ],
+        "trend_signal": "Peak 2027-02 to 2027-03 spring bloom licensing window 10 to 14 weeks ahead of cherry blossom retail campaigns",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Bath & Apothecary Packaging",
+      "theme": "Seamless Hand-Painted Petite French Lavender and Silver Sage Ditsy Fabric Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, dusty French lavender, soft periwinkle violet, silvery sage leaf, muted eucalyptus stem",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for artisanal bath and apothecary packaging, soap wrapping paper, Provence-inspired cotton dresses, linen sachets, and journal covers. Design a single continuous miniature French lavender ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted dusty-lavender flower spikes, tiny periwinkle florets, slender silvery-sage leaves, and delicate muted eucalyptus-toned stems rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish neon clipart shapes. Maintain airy balanced negative space between the miniature herbal sprigs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon purple clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, bees, insects, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy botanical repeat on finely woven warm antique-ivory cotton with muted Provence lavender-violet spikes, silvery sage foliage, and flat neutral daylight.",
+        "buyer_persona": "Artisanal bath-and-body packaging designer and cottage-apparel surface print buyer",
+        "buyer_use_case": "Handmade soap wrap paper, linen drawer sachets, apothecary gift box lining, and Provence-style cotton apparel print",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature lavender sprigs; no empty copy-space block.",
+        "differentiation_reason": "Delivers an all-over seamless ditsy lavender textile repeat on warm ivory cotton without insects or borders, distinct from the existing lavender-and-honeybee asymmetric header background.",
+        "metadata_seed_keywords": [
+          "french lavender pattern",
+          "ditsy botanical fabric",
+          "seamless gouache floral",
+          "provence textile print",
+          "apothecary wrap paper",
+          "purple floral repeat",
+          "warm ivory cotton texture",
+          "sage leaf sprigs"
+        ],
+        "trend_signal": "Strong evergreen commercial demand across natural bath packaging, wellness stationery, and cottagecore textiles",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Nursery & Baby Textile",
+      "theme": "Seamless Hand-Painted Petite Meadow Chamomile and Feathery Foliage Ditsy Cotton Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, creamy daisy white, warm honey ochre, muted herbal olive, soft moss stem",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for organic baby and nursery textiles, swaddle cottons, quilting fabrics, herbal tea gift wrap, and cottagecore stationery. Design a single continuous miniature meadow chamomile ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted creamy-white chamomile blossoms with warm honey-ochre domes, nodding green flower buds, and wispy feathery herbal-olive foliage rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature floral clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon yellow clipart, oversized giant daisies, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, animals",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy scatter on finely woven warm antique-ivory cotton with soft creamy daisy petals, warm honey-ochre centers, wispy olive foliage, and even daylight.",
+        "buyer_persona": "Organic babywear fabric designer and handmade nursery textile merchant",
+        "buyer_use_case": "Cotton muslin swaddle fabric, nursery bedding print, quilting cotton yardage, and calming herbal tea packaging wrap",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature chamomile clusters; no empty copy-space block.",
+        "differentiation_reason": "Offers a tiny all-over ditsy chamomile cotton print with feathery stems, completely distinct from the existing pressed-chamomile archway invitation frame.",
+        "metadata_seed_keywords": [
+          "chamomile ditsy pattern",
+          "seamless daisy fabric",
+          "nursery cotton print",
+          "gouache botanical repeat",
+          "cottagecore floral textile",
+          "honey ochre daisy",
+          "quilting fabric pattern",
+          "ivory cotton background"
+        ],
+        "trend_signal": "Perennial high-converting nursery, gender-neutral baby textile, and herbal cottagecore surface pattern niche",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Bridal & Spring Stationery",
+      "theme": "Seamless Hand-Painted Petite Lily of the Valley Ditsy Wedding Cotton Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, crisp pearl white, pale celadon bud, muted meadow emerald, soft jade leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale floral surface pattern crafted for spring wedding envelope liners, bridal gift tissue, heirloom baby layette cottons, bookcloth bindings, and luxury stationery. Design a single continuous miniature lily of the valley ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted arching sprays of crisp pearl-white nodding bell blossoms, tiny pale-celadon buds, and slender muted meadow-emerald and soft-jade leaves rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between the miniature floral sprays for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon green clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy botanical repeat on finely woven warm antique-ivory cotton pairing pearl-white nodding bells with fresh muted meadow-emerald leaves under neutral daylight.",
+        "buyer_persona": "Luxury wedding stationer and heirloom children's apparel print director",
+        "buyer_use_case": "Wedding invitation envelope liner, bridal gift tissue wrap, spring layette cotton print, and linen-bound keepsake album cover",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature bell-blossom sprays; no empty copy-space block.",
+        "differentiation_reason": "Introduces lily of the valley—completely absent from prior library themes—with a cool pearl-white and meadow-emerald botanical palette on the signature warm woven cotton ground.",
+        "metadata_seed_keywords": [
+          "lily of the valley pattern",
+          "wedding envelope liner",
+          "seamless spring floral",
+          "white bell flower print",
+          "gouache ditsy cotton",
+          "emerald leaf repeat",
+          "bridal stationery pattern",
+          "heirloom fabric surface"
+        ],
+        "trend_signal": "Early spring wedding planning and May-bloom stationery sourcing window peaking from 2027-01 through 2027-03",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Home Linen & Gift Wrap",
+      "theme": "Seamless Hand-Painted Petite Wild Red Poppy and Oat Sprig Ditsy Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, muted vermilion poppy, soft crimson petal, golden oat straw, dusky olive stem",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless surface pattern crafted for heritage summer dressmaking cottons, country-kitchen linen tea towels, artisan gift wrap, and editorial book endpapers. Design a single continuous miniature wild meadow poppy ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted muted vermilion and soft crimson poppy blossoms with tiny charcoal-ink seed centers, nodding fuzzy buds, fine golden-oat sprigs, and dusky olive stems rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish primary clipart shapes. Maintain airy balanced negative space between the petite clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh primary red clipart, oversized giant poppies, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, faces",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy scatter on finely woven warm antique-ivory cotton featuring muted vermilion poppies, delicate golden-oat accents, and dusky olive stems in soft overhead daylight.",
+        "buyer_persona": "European home-textile print designer and boutique bookbinding paper buyer",
+        "buyer_use_case": "Kitchen linen tea towel print, heritage cotton dress fabric, artisan book endpapers, and rustic floral gift wrap",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature poppy and oat clusters; no empty copy-space block.",
+        "differentiation_reason": "Adds a classic red wildflower and grain silhouette absent from all existing themes while preserving the exact warm woven cotton ground and miniature gouache brushwork.",
+        "metadata_seed_keywords": [
+          "wild poppy ditsy pattern",
+          "red floral cotton print",
+          "seamless meadow repeat",
+          "gouache poppy fabric",
+          "country linen textile",
+          "oat sprig botanical",
+          "editorial endpaper pattern",
+          "warm ivory surface print"
+        ],
+        "trend_signal": "Steady evergreen demand for European heritage wildflower fabrics, rustic home linens, and boutique paper wraps",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Packaging & Craft",
+      "theme": "Seamless Hand-Painted Petite Calendula Marigold and Herbal Leaf Ditsy Cotton Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft apricot marigold, muted saffron petal, warm burnt ochre, dusty sage leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless botanical surface pattern crafted for natural skincare packaging, botanical kraft and gift wraps, boho cotton apparel fabrics, and handmade craft paper goods. Design a single continuous miniature calendula marigold ditsy repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted soft apricot-orange and muted saffron calendula blossoms with warm burnt-ochre centers, tiny unopened marigold buds, and delicate dusty-sage herbal leaves rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish neon clipart shapes. Maintain airy balanced negative space between the miniature floral clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile with zero text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon orange clipart, oversized giant flowers, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature ditsy botanical scatter on finely woven warm antique-ivory cotton combining soft apricot-saffron calendula rosettes with dusty sage leaves under soft neutral daylight.",
+        "buyer_persona": "Natural botanical skincare packaging designer and independent slow-fashion print buyer",
+        "buyer_use_case": "Clean-beauty box wrap paper, herbal salve gift tissue, slow-fashion cotton skirt print, and botanical craft notebook cover",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature marigold clusters; no empty copy-space block.",
+        "differentiation_reason": "Introduces calendula marigold—absent from the existing theme archive—with a distinct warm apricot-and-saffron herbal palette harmonized to the warm antique-ivory woven cotton base.",
+        "metadata_seed_keywords": [
+          "calendula ditsy pattern",
+          "marigold floral fabric",
+          "seamless herbal repeat",
+          "apricot gouache flowers",
+          "botanical skincare wrap",
+          "saffron textile print",
+          "sage leaf ditsy",
+          "ivory cotton surface pattern"
+        ],
+        "trend_signal": "Year-round commercial growth in clean-beauty botanical packaging, herbal apothecary branding, and earthy slow-fashion prints",
+        "remixed_from": {
+          "source_file": "adobe_stock_crawler_queue_20261130_r154816.json",
+          "source_indices": [
+            10
+          ],
+          "mode": "style_expand"
+        },
+        "content_style": "seamless_pattern"
+      }
+    }
+  ]
+}

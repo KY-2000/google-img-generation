@@ -10,8 +10,6 @@ final_runs/
 data/*.sqlite
 data/*.sqlite-shm
 data/*.sqlite-wal
-queues/incoming/**/*.json
-!queues/incoming/**/*.example.json
 queues/video/**/*.json
 !queues/video/**/*.example.json
 work_io/**/*.json
