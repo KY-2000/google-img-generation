@@ -1,0 +1,344 @@
+{
+  "run_id": "TF_REMIX_DECOR_R02_20261209_r170509",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 4 (V2) style-locked 1:1 batch_swap remix of agy_remix_image_decorative_r02_20261204_r141504.json introducing 8 brand-new 2027 Spring/Summer and Evergreen commercial themes while strictly locking all 8 distinct art media (classic gouache, geometric flat, refined editorial flat, vintage engraved line art, stationery watercolor, botanical ink-watercolor, expressive artisanal ink-gouache, and storybook tempera), aspect ratios, content_style, and 58-65% copy-space zones with zero overlap against source or V1 (r111009).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+      "source_run_id": "TF_REMIX_DECOR_R02_20261204_r141504",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r02.json",
+        "agy_remix_image_decorative_r02_20261204_r103004.json",
+        "agy_remix_image_decorative_r02_20261204_r141504.json",
+        "agy_remix_image_decorative_r02_20261209_r111009.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 4 V2 2027 Spring/Summer & Evergreen Decorative R02 remix: preserve all 8 commercial illustration media, aspect ratios, and copy-space geometries while crafting completely distinct motifs (botanical market stalls, paper-craft pinwheel gliders, linen travel atlas and pocket sundial, engraved celestial armillary dial and swallow wings, enamel garden buckets with geraniums, trailing maidenhair and sweet-alyssum oval frame, hibiscus iced-tea pitcher side border, and painted wooden biplanes with hot-air balloons).",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sunlit Botanical Market Stalls, Striped Awnings and Fresh Flower Buckets Horizon Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "terracotta awning stripe, soft sage canvas, galvanized tin pewter, coral ranunculus, buttercup yellow, pale sunlit ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 decorative illustration for a spring flower-market flyer, open-air botanical fair banner, and neighborhood weekend market poster. Along the bottom quarter, arrange three charming low sunlit botanical market stalls topped with scalloped striped canvas awnings in terracotta-and-cream, soft sage-and-ivory, and buttercup yellow, sheltering simple pale-timber trestle tables lined with neat galvanized tin flower buckets brimming with fresh white daisies, coral ranunculus blooms, and leafy garden stems grounded along a slender sunlit cobblestone edge. Keep awning scallops, slender wooden stall posts, and flower-bucket silhouettes crisp, cheerful, and cleanly grounded without crowding. Render in classic commercial gouache illustration with opaque matte pigment, clean silhouettes, gentle layered shading, and fine brush texture. Preserve the upper-central 65 percent as a calm, nearly uniform pale sunlit ivory-sky wash for dark headlines and market schedules; keep all stall roofs comfortably inside crop margins. No vendors, shoppers, price chalkboards, parking streets, text, numbers, logos, watermarks, or divided panels.",
+      "negative_prompt": "people, shoppers, florists, street traffic, chalkboard signs, price tags, dense overhead clouds, photorealistic brickwork, harsh neon shading, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Gouache Illustration with opaque matte brush grain, cheerful striped botanical market stalls and tin flower buckets along a low cobblestone horizon, leaving upper 65% sunlit ivory.",
+        "buyer_persona": "Weekend flower-market organizer, spring retail marketer, and neighborhood festival planner.",
+        "buyer_use_case": "Spring botanical market flyer, farmers-fair web header, and garden-district event poster.",
+        "copy_space": "Bottom-quarter market stalls and flower-bucket horizon leaving upper-central 65% pale ivory-sky field.",
+        "differentiation_reason": "Distinct from woven picnic baskets (R2 source), rain boots/umbrellas (orig), and striped coastal beach umbrellas/raffia totes (V1 r111009) via charming sunlit botanical flower-market stalls and tin buckets.",
+        "metadata_seed_keywords": [
+          "botanical market stall gouache",
+          "striped awning flower bucket",
+          "spring fair horizon border",
+          "flower market copy space"
+        ],
+        "trend_signal": "Open-air European flower-market vignettes with striped awnings lead Q2 2027 community market, retail pop-up, and neighborhood food-and-garden event licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Woven Picnic Baskets, Gingham Napkins and Fresh Strawberries Meadow Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Paper-Craft Geometric Pinwheel Gliders and Dashed Wind-Stream Curves Diagonal Margin",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal sky blue, apricot coral, sunlit marigold, fresh pistachio mint, luminous warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design one horizontal 16:9 decorative background for spring design-festival announcements, editorial newsletter headers, and creative studio launch banners. Position four crisp paper-craft geometric pinwheel gliders—angled four-vaned folded windmill spinners with faceted triangular breeze fins mounted on sleek slender shafts—in apricot coral, coastal sky blue, sunlit marigold, and fresh pistachio mint sweeping in a joyful diagonal cluster near the upper-right edge, balanced by two smaller folded paper pinwheels spinning near the far upper left. Add slender dashed ink-like wind-stream curves curling gently behind the outer pinwheels without ever crossing into the central copy area. Keep every folded paper blade physically plausible with crisp angular facets and subtle matte tonal creases. Render with clean geometric commercial illustration, balanced flat shapes, and subtle uncoated paper tooth against a luminous pale ivory-sky center. Preserve the center and lower-left 60 percent completely clear and low contrast with no horizon, clouds, or people. No captions, spinning motion blur, logos, watermarks, or sample panels.",
+      "negative_prompt": "motion blur streaks, plastic toys, wooden sticks crossing center, heavy clouds, landscape horizon, people, harsh drop shadows, photorealistic sky, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Geometric Commercial Illustration pairing faceted paper-craft pinwheel gliders with slender dashed wind-stream curves and a clear diagonal luminous-ivory copy zone.",
+        "buyer_persona": "Editorial newsletter designer, creative agency marketer, and spring festival brand planner.",
+        "buyer_use_case": "Creative workshop web header, spring studio launch banner, and digital newsletter hero.",
+        "copy_space": "Upper-right and far upper-left diagonal pinwheel clusters leaving center and lower-left 60% clear ivory.",
+        "differentiation_reason": "Distinct from folded paper airplanes (R2 source), paper kites (orig), and origami swallows with breeze ribbons (V1 r111009) via sculptural paper-craft geometric pinwheel gliders and dashed wind curves.",
+        "metadata_seed_keywords": [
+          "geometric pinwheel glider art",
+          "dashed wind stream border",
+          "paper craft flat illustration",
+          "diagonal spring copy space"
+        ],
+        "trend_signal": "Playful faceted paper-craft pinwheels bring fresh kinetic energy to 2027 creative newsletters, clean-energy storytelling, and spring retail headers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Folded Origami Paper Airplanes and Dotted Flight-Path Trails Diagonal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Linen Travel Atlas, Brass Pocket Sundial and Pressed Fern Seal Corner Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep coastal petrol teal, brushed antique brass, weathered sand-oat linen, terracotta wax, crisp warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one polished horizontal 16:9 editorial travel-and-exploration background for boutique cultural tour invitations, heritage-publishing lecture headers, and curated expedition announcements. Near the lower-left corner, arrange a poised cluster of one closed vintage cloth-bound linen travel atlas in weathered sand-oat and warm ochre linen detailed with crisp antique-brass corner guards and an unprinted spine, one open hinged brushed-brass pocket sundial showing a neat triangular gnomon resting beside it, and a circular matte terracotta wax seal embossed with a delicate pressed fern silhouette. Balance the opposite upper-right corner with two slender arched antique-brass fern fronds and tiny crisp geometric compass-point sparks, keeping wide open space between both corners. Render in classic commercial flat illustration with razor-sharp silhouettes, restrained matte shading, and an authoritative deep coastal petrol-teal, brushed-brass, and sand-linen palette. Preserve the middle 65 percent as a smooth, uninterrupted deep petrol-teal copy field suited to crisp ivory headlines. No printed map labels, world continents, lettering, dates, logos, or watermarks.",
+      "negative_prompt": "readable map text, printed labels, world globe clutter, messy luggage, photographic hands, vintage stamps with words, excessive glitter, dates, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Flat Illustration in deep coastal petrol teal, brushed brass, and sand-oat linen uniting a travel atlas, pocket sundial, and pressed-fern seal around dark center copy space.",
+        "buyer_persona": "Cultural travel publisher, boutique expedition marketer, and heritage museum designer.",
+        "buyer_use_case": "Cultural tour launch banner, travel-writing symposium header, and boutique atlas promo.",
+        "copy_space": "Opposite lower-left and upper-right travel-heritage clusters preserving 65% deep petrol-teal center.",
+        "differentiation_reason": "Distinct from academic bound volumes and drafting compass (R2 source) and botanical field journals with magnifying loupe (V1 r111009) via a linen travel atlas, hinged brass pocket sundial, and fern seal.",
+        "metadata_seed_keywords": [
+          "vintage linen travel atlas frame",
+          "brass pocket sundial flat art",
+          "pressed fern seal dark banner",
+          "editorial expedition copy space"
+        ],
+        "trend_signal": "Slow-travel heritage objects like linen atlases and brass pocket sundials perform strongly across boutique hospitality, publishing, and cultural tour brands in 2027.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Academic Bound Volumes, Brass Drafting Compass and Faceted Gold Star Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Engraved Celestial Armillary Dial, Swallow Wings and Dawn-Ray Arc Top Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep dawn slate-blue, engraved warm cream, pale antique brass gold, delicate silver stipple",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make one vertical 9:16 decorative heritage-astronomy background for literary journal covers, summer solstice concert posters, and artisanal stationery notebooks. Across the upper quarter, compose an elegant vintage engraved top border centered on a finely detailed brass celestial armillary dial with crisp intersecting equatorial rings, slender central axis, and delicate hatched shading poised along a thin curved dawn-ray horizon arc radiating fine stippled morning-light beams, flanked gracefully toward the upper-left and upper-right corners by a symmetrical pair of outstretched engraved swallow wings displaying fine tapered primary feathers and sparse tiny stippled morning-star flecks. Confine all engraved linework cleanly inside the top 28 percent and upper outer margins without adding planets, astrological symbols, or human figures. Render in vintage engraved line art combining crisp warm-cream strokes, delicate stippling, and restrained antique-brass highlights over deep dawn slate-blue. Preserve the lower-central 65 percent as a calm matte slate-blue field with safe mobile UI margins. No captions, numerals, faces, horoscope charts, logos, or watermarks.",
+      "negative_prompt": "astrology glyphs, mystical sigils, faces on sun, readable Roman numerals, dense hatching in center, cartoon birds, photorealistic sky, engraved captions, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Engraved Line Art pairing fine warm-cream and antique-brass celestial armillary dial hatching, swallow wings, and dawn-ray stippling over calm deep dawn slate-blue.",
+        "buyer_persona": "Literary book-cover art director, summer chamber-music promoter, and boutique stationery brand.",
+        "buyer_use_case": "Vertical hardcover book jacket, solstice concert poster, and artisanal notebook cover.",
+        "copy_space": "Upper 28% engraved armillary dial and swallow-wing arc preserving lower-central 65% matte slate-blue.",
+        "differentiation_reason": "Distinct from engraved ringed planet and comets (R2 source) and maritime brass sextant with curling sea waves (V1 r111009) via an engraved celestial armillary dial, graceful swallow wings, and dawn rays.",
+        "metadata_seed_keywords": [
+          "engraved celestial armillary dial",
+          "swallow wings dawn ray border",
+          "vintage slate book cover art",
+          "vertical stationery copy space"
+        ],
+        "trend_signal": "Fine copperplate-style celestial instruments paired with dawn-ray and bird-wing motifs lead 2027 literary publishing, boutique perfumery, and heritage stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Vintage Engraved Ringed Planet, Streaking Comets and Meridian Star Arc Top Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Enamel Garden Buckets, Blooming Geraniums and Pruning Shears Spring Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "speckled cream enamel, duck-egg sky blue, coral-scarlet geranium, soft salmon blossom, garden leaf green, antique brass, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single wide 16:9 spring gardening decorative background for flower-farm invitations, courtyard garden-club flyers, and seasonal home-and-garden greeting headers. Along the bottom edge, arrange three charming vintage speckled cream and duck-egg blue enamel garden buckets trimmed with slender slate rims and curved wire bail handles, overflowing with cheerful coral-scarlet and soft salmon blooming geranium umbels and scalloped green foliage beside one pair of classic antique-brass and steel garden pruning shears tucked gently among low tender spring clover and grass blades. Keep the entire enamel-bucket garden band cohesive, low, and comfortably inside crop boundaries rather than constructing a full backyard landscape. Render in traditional stationery watercolor with translucent layered pigment washes, delicate hand-painted edges, and subtle warm cotton-paper tooth. Preserve the upper-central 65 percent as a pristine bright warm-ivory copy field for separately typeset titles and schedules. No garden sheds, wheelbarrows, people, wooden fences, insects, text, logos, watermarks, or tiled repeats.",
+      "negative_prompt": "garden sheds, wheelbarrows, people, wooden fences, cluttered backyard scenery, heavy black outlines, flat digital vector fills, insects, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Stationery Watercolor on warm cotton paper showcasing speckled enamel garden buckets, blooming coral geraniums, and brass pruning shears beneath open warm ivory.",
+        "buyer_persona": "Botanical flower-farm marketer, spring stationery designer, and outdoor homeware brand.",
+        "buyer_use_case": "Spring flower-club flyer, garden-party invitation header, and seasonal nursery banner.",
+        "copy_space": "Low bottom enamel-bucket and geranium border preserving upper-central 65% pristine warm ivory.",
+        "differentiation_reason": "Distinct from terracotta daffodil bulb pots (R2 source) and glazed ceramic watering cans with blooming lavender (V1 r111009) via speckled enamel buckets, coral geraniums, and brass pruning shears.",
+        "metadata_seed_keywords": [
+          "enamel garden bucket watercolor",
+          "blooming geranium spring border",
+          "pruning shears stationery art",
+          "flower farm copy space"
+        ],
+        "trend_signal": "Cottage-garden enamelware and bright geranium clusters drive steady Spring/Summer 2027 licensing across nurseries, bridal brunches, and home-lifestyle retailers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Terracotta Bulb Pots, Blooming Daffodils and Wire Cloche Spring Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Oval Trailing Maidenhair, Myrtle Twigs and Pale Sweet-Alyssum Botanical Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "airy maidenhair emerald, soft myrtle green, pale sweet-alyssum cream, warm parchment ivory, fine charcoal ink",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one portrait 9:16 botanical decorative background for spring-summer wedding invitations, botanical tasting menus, and garden-conservatory ceremony programs. Form a graceful open elongated oval side frame along both left and right margins using four arching trailing maidenhair-fern fronds with fine dark wiry stems and delicate fan-shaped emerald pinnae alternating with four slender spring myrtle twigs bearing petite pointed leaves and wispy airy clusters of tiny pale cream-white sweet-alyssum florets. Curve the upper and lower botanical tips gently inward while leaving clear deliberate open breaks at both top and bottom so the vertical frame feels airy and versatile. Render in elegant botanical ink and watercolor pairing crisp fine charcoal-ink stem and leaf contours with luminous transparent maidenhair-emerald, soft myrtle, and pale ivory washes over fine cold-press paper tooth. Keep the central 58 percent uninterrupted warm parchment ivory for vertically stacked typography with generous mobile safe margins. No large heavy roses, thick garlands, dense greenery blocking the center, ribbons, text, logos, or watermarks.",
+      "negative_prompt": "oversized garden roses, heavy peonies, thick wreaths blocking center, satin ribbons, dark moody borders, photorealistic foliage, neon flowers, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Botanical Ink and Watercolor uniting fine charcoal-ink stem lines with feathery maidenhair fern, myrtle twigs, and pale sweet-alyssum washes on warm parchment.",
+        "buyer_persona": "Bridal stationery designer, botanical wedding planner, and fine-dining menu art director.",
+        "buyer_use_case": "Vertical wedding invitation suite, garden ceremony program, and botanical tasting menu.",
+        "copy_space": "Open elongated oval maidenhair and myrtle side frame with top/bottom breaks; central 58% warm ivory.",
+        "differentiation_reason": "Distinct from bay laurel and Italian ruscus (R2 source) and silver-dollar eucalyptus with olive and waxflower (V1 r111009) via delicate trailing maidenhair fern, bridal myrtle twigs, and sweet alyssum.",
+        "metadata_seed_keywords": [
+          "maidenhair fern oval frame",
+          "myrtle sweet alyssum watercolor",
+          "botanical ink wedding border",
+          "vertical menu copy space"
+        ],
+        "trend_signal": "Featherlight maidenhair fern and royal-tradition myrtle twigs with dainty white alyssum offer fresh differentiation in the 2027 fine-art bridal stationery market.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Open Oval Bay Laurel, Italian Ruscus and Sweet-Bay Greenery Botanical Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Hibiscus Iced-Tea Glass Pitcher, Citrus Wheel and Ceramic Tumbler Side Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep botanical olive, luminous ruby hibiscus, sunlit lemon citrus, warm matte ceramic cream, ebony ink, brushed warm gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single horizontal 16:9 artisanal summer-tea decorative background for botanical cafe menu headers, craft beverage launch flyers, and patio brunch banners. Within the rightmost third of the canvas, arrange a poised botanical refreshment cluster: one shapely clear curved glass pitcher filled with luminous ruby-rose hibiscus iced tea, crisp translucent ice cubes, and a subtle steeped hibiscus blossom silhouette, flanked neatly at its base by one bright sliced sunlit citrus wheel and one handleless matte cream handmade ceramic tumbler resting on a slender round cork coaster. Add two restrained sweeping warm-gold brush-stroke wave accents tucked neatly along the right margin, avoiding crowded patios or servers. Render in expressive artisanal ink and gouache with bold charcoal contours, rich matte botanical-olive pigment, hand-brushed warm-gold accents, and subtle directional shading. Reserve the left and middle 60 percent as a smooth uncluttered deep botanical-olive field with strong contrast for cream typography. No steaming teapots, cafe interiors, plastic straws, waiters, brand labels, lettering, logos, or watermarks.",
+      "negative_prompt": "steaming hot teapots, waiters, crowded patio tables, plastic drinking straws, neon cafe signs, printed beverage labels, photorealistic splash, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Artisanal Ink and Gouache featuring bold charcoal contours, ruby hibiscus iced-tea glass pitcher, citrus wheel, and ceramic tumbler over a deep matte olive field.",
+        "buyer_persona": "Botanical tea-bar marketer, summer patio menu designer, and craft beverage brand.",
+        "buyer_use_case": "Summer iced-tea menu header, craft beverage tasting flyer, and sunlit cafe hero banner.",
+        "copy_space": "Compact hibiscus pitcher and ceramic tumbler cluster in rightmost third; left 60% matte olive.",
+        "differentiation_reason": "Distinct from bamboo flute and hardwood clapper (R2 source) and cold-brew coffee carafe on terracotta (V1 r111009) via a ruby hibiscus iced-tea glass pitcher, citrus wheel, and ceramic tumbler over deep olive.",
+        "metadata_seed_keywords": [
+          "hibiscus iced tea gouache",
+          "citrus glass pitcher border",
+          "botanical cafe olive banner",
+          "summer tea copy space"
+        ],
+        "trend_signal": "Botanical floral iced teas like ruby hibiscus with fresh citrus lead Summer 2027 zero-proof beverage and specialty tea-house menu campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Bamboo Dizi Flute, Silk Tassel and Wooden Clapper Side Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Storybook Painted Wooden Biplane Toys and Striped Hot-Air Balloon Stack Lower Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit buttercup yellow, dusty sky blue, soft apricot coral, warm painted ivory, pale sage meadow, morning sky wash",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate one horizontal 16:9 whimsical heirloom-toy decorative background for children's boutique promotions, aviation-themed nursery announcements, and family summer-fair banners. Along the bottom quarter, arrange three charming folk-painted carved wooden miniature vintage biplane toys in sunlit buttercup yellow, dusty sky blue, and soft apricot coral—each showing chunky rounded timber fuselages, crisp double parallel wooden wings, tiny carved nose propellers, and smooth turned wooden wheels—alternating neatly with two compact coral-and-cream striped painted wooden hot-air balloon ornaments perched on neat little wooden baskets and three stacked painted wooden cloud blocks resting along a shallow warm-ivory edge. Keep every heirloom wooden toy physically solid, compact, and grounded with generous side breathing room. Render in classic storybook tempera illustration with matte painted-wood grain, crisp friendly silhouettes, fine brushwork, and soft contact shadows. Pair a faint whisper of pale morning sky-blue wash behind the low border while keeping the upper-central 65 percent a calm bright ivory field for separately typeset headlines. No plastic planes, pilots, airport runways, people, text, logos, watermarks, or branded toys.",
+      "negative_prompt": "plastic model planes, cartoon pilots, modern jetliners, airport scenery, people, glossy 3d plastic, cluttered toy room, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Storybook Tempera Illustration depicting folk-painted wooden biplane toys and striped hot-air balloon figurines along a low border beneath open bright ivory.",
+        "buyer_persona": "Children's boutique marketer, nursery stationery designer, and family summer-fair organizer.",
+        "buyer_use_case": "Kids' gift-shop hero banner, baby-shower invitation header, and family event catalog cover.",
+        "copy_space": "Low bottom-quarter wooden biplane and hot-air balloon border; upper-central 65% clean bright ivory.",
+        "differentiation_reason": "Distinct from wooden carousel ponies and toy drums (R2 source) and coastal wooden sailboats and lighthouses (V1 r111009) via folk-painted wooden biplane toys and striped hot-air balloon stacks.",
+        "metadata_seed_keywords": [
+          "wooden biplane toy tempera",
+          "hot air balloon nursery border",
+          "heirloom kids boutique banner",
+          "storybook aviation copy space"
+        ],
+        "trend_signal": "Heirloom painted wooden aviation and hot-air balloon toys enjoy evergreen demand across Montessori boutiques, nursery decor, and children's bookshop promotions.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Christmas Painted Wooden Carousel Ponies and Toy Drum Stack Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

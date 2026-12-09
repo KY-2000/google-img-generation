@@ -1,0 +1,344 @@
+{
+  "run_id": "TF_REMIX_HANDMADE_SS27_20261209_r170506",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:06+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 4 V2 style-locked cross-season 1:1 batch_swap remix of agy_remix_image_xmas_handmade_20261204_r141501.json converting all 8 slots into fresh 2027 Spring/Summer & Evergreen handmade-shop commercial assets completely distinct from both source rounds and Round 3 V1 (r111006), while strictly preserving watercolor, colored-pencil gouache, Scandinavian folk gouache, and cut-paper collage aesthetics across 4 standalone seamless patterns and 4 isolated crop-safe clipart sheets with exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+      "source_run_id": "TF_REMIX_XMAS_HANDMADE_20261204_r141501",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_handmade_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_handmade_20261204_r103001.json",
+        "agy_remix_image_xmas_handmade_20261204_r141501.json",
+        "agy_remix_image_handmade_spring_20261209_r111006.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 4 V2 cross-season 2027 Spring/Summer & Evergreen handmade-shop remix: lock exact handmade watercolor, colored-pencil gouache, Scandinavian folk gouache, and cut-paper collage mediums, exact 4 seamless_pattern + 4 isolated clipart sheet functions, and exact aspect ratios while replacing every subject and palette with fresh motifs 100% distinct from both source and V1 (r111006).",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Watercolor Sunlit Loquat Fruit, White Apple Blossom and Silver-Leaf Sage Seamless Orchard Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit golden loquat, crisp blossom white, blush apple bud, silver-leaf sage, warm oatmeal cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single seamless spring orchard background in a handmade-shop style for independent craft brands, botanical stationery makers, printable gift-wrapping sheets, and boutique packaging. The entire 16:9 image must be one continuous edge-to-edge repeat pattern, never a multi-panel board or swatch grid. Depict hand-painted watercolor clusters of sunlit golden-amber loquat fruits tipped with tiny star calyxes and ribbed oblong leaves, open five-petaled white apple blossoms with pale-blush outer buds, velvety silver-leaf sage sprigs, and delicate scattered golden pollen dots balanced evenly across a warm oatmeal-cream cold-press cotton-paper ground. Ensure seamless edge continuity and multiple clearly repeated orchard motifs across the full frame. Art style: translucent watercolor paired with light matte gouache accents, soft organic brush grain, and authentic handmade paper tooth. Keep the composition airy and commercially versatile so buyers can crop any section or overlay clean branding effortlessly. No text, no logo, no watermark, no visible seams, no harsh vector outlines, and no marketplace mockup board.",
+      "negative_prompt": "text, logo, watermark, preview board, swatch grid, visible seam, photorealistic photography, glossy 3D fruit, harsh vector outlines, neon colors, cluttered overlap, marketplace mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor Surface Pattern showcasing sunlit golden loquat clusters, crisp white apple blossoms, and velvety silver-leaf sage on warm oatmeal-cream cold-press paper.",
+        "buyer_persona": "Independent stationery maker and boutique orchard-inspired paper-goods seller.",
+        "buyer_use_case": "Artisanal spring gift wrap, botanical greeting stationery, packaging tissue, and sunlit craft backdrops.",
+        "copy_space": "Balanced all-over seamless orchard pattern with airy warm-cream breathing room for cropping or light labels.",
+        "differentiation_reason": "Completely distinct from R2 poinsettia/magnolia (r141501) and V1 peach-blossom/almond-pod/chamomile (r111006) via sunlit golden loquats, white apple blossoms, and silver-leaf sage in identical watercolor craft.",
+        "metadata_seed_keywords": [
+          "watercolor loquat orchard pattern",
+          "apple blossom sage seamless",
+          "botanical spring wrapping paper",
+          "handmade cotton orchard print"
+        ],
+        "trend_signal": "Heirloom orchard fruits like loquats paired with crisp apple blossoms and silvery sage foliage drive high-margin 2027 Spring boutique stationery and gift-wrap licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Watercolor Winter Poinsettia Buds, Magnolia Seed Pods and Gold Eucalyptus Seamless Christmas Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Drawn Fresh Watermelon Wedges, Sun-Kissed Cherries and Mint Sprigs Seamless Picnic Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "juicy coral watermelon, glossy ruby cherry, striated rind green, cool garden mint, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate one seamless summer picnic background for handmade-shop use, filling the entire 16:9 frame with a single continuous edge-to-edge repeat pattern. Feature charming hand-drawn triangular fresh watermelon wedges showing rosy coral flesh, crisp pale-green striated rinds, and neat dark teardrop seeds, paired sun-kissed ruby cherries on slender curved twin stems, fresh serrated garden mint sprigs, and delicate dotted seed accents distributed evenly across a warm cream paper ground. Keep the repeat cheerful, sunlit, and artisanal, ideal for summer farmers-market food packaging, patisserie tissue sheets, picnic recipe cards, and craft printables. Art style: whimsical colored-pencil and matte gouache illustration with softly imperfect hand-drawn outlines, subtle paper tooth, and boutique studio warmth. Maintain believable seamless edge continuity and balanced motif distribution so the artwork reads unmistakably as one standalone digital paper rather than a swatch board. No text, no logo, no watermark, no glossy 3D fruit, no harsh vector fills, and no packaging mockup.",
+      "negative_prompt": "text, logo, watermark, collection board, swatch grid, visible seams, harsh vector outlines, photorealistic food photography, glossy 3D fruit, plastic shine, cluttered crowding, packaging mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Drawn Colored Pencil and Gouache Pattern with softly imperfect outlines and joyful sunlit watermelon, cherry, and mint summer-picnic warmth on cream paper.",
+        "buyer_persona": "Gourmet summer food-packaging designer, craft bakery brand, and printable stationery shop.",
+        "buyer_use_case": "Summer picnic wrap, bakery tissue paper, recipe stationery, and farmers-market craft stickers.",
+        "copy_space": "Evenly spaced seamless summer fruit repeat on warm cream paper suitable for cropped sections and clean badges.",
+        "differentiation_reason": "Distinct from R2 roasted chestnuts/pears (r141501) and V1 cantaloupe/figs/apricots (r111006) by featuring fresh watermelon wedges, paired ruby cherries, and mint sprigs in identical colored-pencil gouache.",
+        "metadata_seed_keywords": [
+          "watermelon cherry seamless pattern",
+          "hand drawn summer picnic paper",
+          "mint sprig gouache fruit repeat",
+          "artisanal bakery summer wrap"
+        ],
+        "trend_signal": "Crisp hand-drawn watermelon wedges and twin cherries in warm matte gouache rank among the strongest 2027 Summer sellers for gourmet packaging, food blogs, and picnic printables.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Drawn Roasted Chestnuts, Frosted Sugar Plums and Spiced Pear Slices Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Scandinavian Folk Painted Wooden Roosters, Meadow Clover Garlands and Sun-Wheels Seamless Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "Nordic terracotta red, meadow clover rose, golden sun ochre, Baltic slate blue, warm linen cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single seamless midsummer folk background for handmade-product sellers and Scandinavian seasonal gift packaging. Fill the entire 16:9 canvas with one continuous repeat pattern crafted from traditional Scandinavian folk-painted wooden roosters ornamented with tiny scrolled tail plumage and dotted wing details, curved meadow red-clover and green trefoil garlands, geometric spoked folk sun-wheel medallions, and tiny folk floral stars arranged evenly over a warm linen-cream ground. Keep the repeat evenly weighted and convincingly seamless across all four borders. Art style: hand-painted Scandinavian folk gouache with charming simplified silhouettes, lightly brushed matte pigment edges, and a cozy block-printed paper feel. Suitable for boutique spring-summer gift wrap, craft stationery, kitchen tea-towel prints, and sunlit home textiles. No text, no logos, no watermark, no multi-panel presentation, no dark heavy backgrounds, no photorealistic animals, and no imitation of copyrighted folk art.",
+      "negative_prompt": "title text, logo, watermark, panel board, swatch sheet, visible seams, glossy 3D realism, photorealistic birds, dark heavy background, neon palette, copied artwork",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Scandinavian Folk Gouache Pattern with matte pigment texture, warm linen paper grain, and heirloom wooden roosters, clover garlands, and folk sun-wheels.",
+        "buyer_persona": "Scandinavian gift-wrap designer, boutique craft store, and seasonal kitchen-textile creator.",
+        "buyer_use_case": "Midsummer gift wrap, craft paper packs, linen kitchen textile prints, and boutique packaging.",
+        "copy_space": "Full edge-to-edge seamless Scandinavian folk repeat with steady balanced spacing across the 16:9 canvas.",
+        "differentiation_reason": "Distinct from R2 tomte/Yule goats (r141501) and V1 Dala horses/wildflower crowns/swallows (r111006) via Scandinavian folk-painted wooden roosters, meadow clover garlands, and sun-wheels in identical gouache.",
+        "metadata_seed_keywords": [
+          "scandinavian folk rooster pattern",
+          "meadow clover garland seamless",
+          "nordic sun wheel gouache wrap",
+          "midsummer folk textile print"
+        ],
+        "trend_signal": "Folk-painted wooden roosters and geometric sun-wheels tap growing 2027 Nordic farmhouse and midsummer kitchen-textile licensing demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Nordic Folk Tomte Gnomes, Straw Yule Goats and Painted Peace Doves Seamless Handmade Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut Paper Collage Sailboats, Scalloped Beach Parasols and Tiny Starfish Seamless Coastal Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal Aegean blue, warm sandy beige, coral terracotta, sunlit butter yellow, warm cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single vertical seamless coastal background in a tactile handmade collage style for mobile brand stories, summer craft templates, and boutique wrapping sheets. Fill the full 9:16 image with one continuous repeatable pattern constructed from miniature scissor-cut paper sailboats with striped triangular sails, scalloped layered cardstock beach parasols in breezy coastal wedges, tiny five-armed coral-sand paper starfish, and fine torn-paper sea-wave curls arranged smoothly over a warm cream fibrous cardstock ground. The artwork must read as one seamless edge-to-edge repeat rather than a preview board. Art style: handcrafted cut-paper collage illustration showing crisp scissor-cut cardstock edges, restrained shallow paper contact shadows, authentic matte fiber tooth, and sunny studio-craft warmth. Keep tonal contrast calm and motif spacing even so mobile copy overlays cleanly. No text, no logo, no watermark, no messy scrapbook framing, no heavy drop shadows, and no packaging mockup.",
+      "negative_prompt": "text, logo, watermark, multi-panel board, messy scrapbook page, visible seams, heavy drop shadows, glossy plastic texture, photorealistic ocean, packaging mockup, neon colors",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Collage Pattern uniting miniature sailboats, scalloped beach parasols, and tiny starfish with crisp cardstock edges and restrained shallow shadows.",
+        "buyer_persona": "Mobile resort template creator, DIY printable designer, and boutique summer card maker.",
+        "buyer_use_case": "Vertical coastal mobile stories, printable summer wrap, card backings, and beach-boutique templates.",
+        "copy_space": "Calm all-over vertical repeat with balanced coastal rhythm supporting overlaid mobile messaging panels.",
+        "differentiation_reason": "Distinct from R2 winter paper motifs (r141501) and V1 sunbursts/bunting/terracotta pots (r111006) via cut-paper sailboats, scalloped beach parasols, and starfish on identical vertical fibrous cardstock.",
+        "metadata_seed_keywords": [
+          "cut paper sailboat pattern",
+          "beach parasol collage seamless",
+          "vertical coastal craft background",
+          "starfish mobile story repeat"
+        ],
+        "trend_signal": "Tactile cut-paper coastal repeats with scalloped parasols and sailboats drive peak May-to-August mobile resort stories and handmade stationery downloads.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cut Paper Collage Snowflakes, Scalloped Paper Swags and Tiny Velvet Bells Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gentle Woodland Fawns, Hedgehogs and Meadow Songbirds Handmade Watercolor Clipart Sheet",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm fawn caramel, hazelnut brown, soft woodland sage, buttercream ochre, pale sky blue, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a handmade-shop woodland clipart sheet displaying eight separate gentle woodland fawns, hedgehogs, and meadow songbirds neatly arranged on a warm cream paper background in a balanced 16:9 layout. Include a spotted fallow woodland fawn curled peacefully beside tender green fern fronds, a slender standing fawn stretching gently toward a tiny white blossom, a cozy curled hazelnut-brown hedgehog carrying a wild red strawberry on its back, a curious walking baby hedgehog sniffing a pale mushroom cap, a plump speckled Eurasian wren perched gracefully on a mossy twig, a golden-bellied willow warbler perched on a curving daisy stem, a gentle speckled song thrush standing beside clover leaves, and a tiny pastel long-tailed tit fluttering with spread wings. Every creature must be complete, anatomically accurate, generously separated with clean whitespace, and effortless to crop individually. Art style: soft watercolor and colored-pencil illustration with delicate tonal shading, warm paper grain, and boutique craft-market charm. No readable text, no watermark, no logo, and no copyrighted character resemblance.",
+      "negative_prompt": "text, logo, watermark, overlapping animals, cropped limbs, extra legs, distorted anatomy, hyperreal fur, franchise cartoon characters, busy forest backdrop, harsh black outlines",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Colored-Pencil Character Illustration sheet presenting eight isolated gentle woodland fawns, hedgehogs, and meadow songbirds with wide crop-safe margins.",
+        "buyer_persona": "Nursery printable creator, baby-shower stationer, and handmade woodland sticker shop.",
+        "buyer_use_case": "Nursery wall art stickers, baby-shower invitations, storybook craft tags, and seasonal greeting cards.",
+        "copy_space": "Generous warm cream whitespace cleanly isolating all eight individual woodland creatures for effortless cropping.",
+        "differentiation_reason": "Distinct from R2 winter farm/Arctic pets (r141501) and V1 spring farm babies/pollinators (r111006) via gentle woodland fawns, hedgehogs, and meadow songbirds rendered in identical watercolor-pencil craft.",
+        "metadata_seed_keywords": [
+          "woodland fawn watercolor clipart",
+          "hedgehog songbird illustration sheet",
+          "nursery forest animals stickers",
+          "handmade meadow bird graphics"
+        ],
+        "trend_signal": "Gentle woodland fawns, hedgehogs, and delicate songbirds sustain evergreen high-volume demand across baby-shower suites, nursery prints, and boutique planner stickers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Festive Winter Farm and Arctic Pets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Provencal Lavender Stone Cottages and Sunlit Garden Greenhouses Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm Provencal limestone, soft lavender violet, sage shutter green, weathered terracotta, glass aqua, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a handmade-shop Provencal garden architecture clipart sheet presenting ten separate, unmistakably distinct miniature Provencal lavender stone cottages and sunlit garden greenhouses neatly spaced on a light warm-cream textured paper ground in a 16:9 layout. Vary all ten structures clearly: honey-limestone Provencal mas farmhouse with pale-lilac shutters, tall narrow Luberon stone village house with terracotta roof tiles and iron balcony, weathered fieldstone potting cottage draped in climbing roses, white-framed Victorian glasshouse filled with seedling benches, curved iron-and-glass botanical orangery with domed skylight, round stone Provencal dovecote tower with conical tiled roof, sunlit cedar-and-glass lean-to herb conservatory against a stone wall, rustic stone lavender-distillery barn with sage carriage doors, hexagonal wrought-iron garden pavilion trimmed in trailing jasmine, and low stone vineyard cottage shaded by an ivy timber trellis. Art style: hand-painted watercolor and matte gouache with lively organic brushwork, cold-press paper tooth, and artisanal charm. Keep every building complete and isolated in generous whitespace. No readable text, no logo, no watermark, and no mockup cover.",
+      "negative_prompt": "text signage, shop words, logo, watermark, overlapping buildings, identical cottages, cropped roofs, photorealistic architecture, gloomy lighting, marketplace cover frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Gouache Architectural Vignette sheet showcasing ten individually distinct Provencal lavender stone cottages and sunlit garden greenhouses.",
+        "buyer_persona": "Botanical wedding stationer, travel journal publisher, and boutique greeting-card studio.",
+        "buyer_use_case": "Countryside wedding maps, garden club invitations, stationery stickers, and Provencal travel planners.",
+        "copy_space": "Clean separation whitespace around every one of the ten individually crop-safe cottages and greenhouses.",
+        "differentiation_reason": "Distinct from R2 snowy village chalets (r141501) and V1 Mediterranean coastal villas/boathouses (r111006) via ten Provencal lavender stone cottages and glass garden greenhouses in identical gouache.",
+        "metadata_seed_keywords": [
+          "provencal stone cottage clipart",
+          "garden greenhouse watercolor sheet",
+          "french countryside wedding graphics",
+          "handmade lavender village stickers"
+        ],
+        "trend_signal": "Sunlit Provencal stone cottages and glasshouse conservatories rank high for 2027 countryside wedding stationery, botanical journals, and French-garden branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Cozy Christmas Cottages and Alpine Chalets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Botanical Printmaking, Carved Woodblocks and Natural Ink Studio Objects Clipart Sheet",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm walnut ink brown, muted botanical indigo, carved pearwood ochre, sage relief green, deckled cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a handmade-shop artisanal printmaking studio clipart sheet for maker workshops, craft brands, art-school newsletters, and DIY printables. Arrange nine separate, cleanly isolated botanical printmaking objects on a soft warm-cream paper ground in a balanced 16:9 layout: a hand-carved pearwood relief woodblock engraved with a fern frond, a classic rubber ink brayer roller with turned maple handle tinted in muted indigo, a pair of wooden-handled steel U-gouge and V-chisel carving tools crossed cleanly, a stoppered glass apothecary bottle filled with walnut-brown botanical ink, a tied bamboo-sheathed baren burnishing pad, a flat glass ink-mixing slab with a brass palette knife spreading sage relief ink, a fresh hand-printed deckled cotton sheet showing an unlabelled poppy block print, a ceramic mortar and pestle grinding dried botanical petals, and a stoneware jar holding fine brushes beside pressed leaves. Art style: warm matte gouache and colored-pencil illustration with tactile paper grain and slightly handcrafted outlines. Keep every tool complete and crop-safe. No readable text, no branding, no watermark, and no staged tabletop background.",
+      "negative_prompt": "text, lettering, logo, watermark, staged tabletop scene, overlapping tools, hyperreal metal glare, modern plastic equipment, cluttered studio backdrop, cropped handles",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cozy Gouache and Colored-Pencil Illustration celebrating carved pearwood blocks, natural botanical inks, brayers, and artisan printmaking warmth.",
+        "buyer_persona": "Craft workshop host, indie stationery studio, art educator, and slow-living planner creator.",
+        "buyer_use_case": "Printmaking workshop flyers, maker newsletter accents, art-journal stickers, and studio packaging inserts.",
+        "copy_space": "Clean warm-cream whitespace cleanly separating all nine isolated botanical printmaking studio objects.",
+        "differentiation_reason": "Distinct from R2 gift-wrapping tools (r141501) and V1 spring potting-bench gardening tools (r111006) via nine tactile woodblock printmaking and natural botanical ink studio objects in identical craft.",
+        "metadata_seed_keywords": [
+          "woodblock printmaking clipart",
+          "botanical natural ink gouache",
+          "carving gouge brayer illustration",
+          "handmade maker studio objects"
+        ],
+        "trend_signal": "Block-printing workshops, natural botanical pigments, and slow-craft studio aesthetics represent a fast-growing evergreen niche for maker brands and creative newsletters.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Cozy Holiday Gift-Wrapping and Craft Studio Objects Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handmade Summer Lemonade Pitcher, Iced-Tea Glassware and Citrus Patisserie Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "bright Meyer lemon, blush pink grapefruit, iced-tea amber, lime leaf green, clear glass sky, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical handmade-shop clipart sheet featuring eight sunlit summer lemonade, iced-tea glassware, and citrus patisserie objects neatly aligned in two clean columns on a light warm-cream textured paper ground in a 9:16 composition. Include a ribbed clear glass lemonade pitcher filled with sliced lemon wheels, ice cubes, and thyme sprigs, a tall fluted amber iced-tea tumbler garnished with a blood-orange wedge and brass straw, an ivory ceramic citrus reamer beside a halved pink grapefruit, a stemmed coupe glass holding sparkling lime spritz with coiled zest, a glazed Meyer-lemon loaf slice drizzled with translucent citrus icing, a petite scalloped dessert dish holding two sugar-dusted orange blossom madeleines, a miniature fluted citrus curd tartlet crowned with toasted pale-cream meringue peaks, and a tall glass botanical carafe of pale peach-and-hibiscus cold brew. Every object must be complete, softly separated with generous whitespace, and rendered with artisanal charm. Art style: delicate translucent watercolor and matte gouache with fine colored-pencil accents and cold-press paper tooth. No readable text, no logos, no watermarks, and no product badges.",
+      "negative_prompt": "text, logo, watermark, heavy badge, cluttered overlap, hyperreal food photo, messy counter scene, dark moody shadows, cropped rims, plastic cups",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Boutique Watercolor and Gouache Object Illustration showcasing luminous summer glassware, citrus infusions, and airy patisserie treats in two crisp vertical columns.",
+        "buyer_persona": "Cafe social marketer, summer bridal-brunch stationer, and vertical planner-sticker designer.",
+        "buyer_use_case": "Vertical summer drink menus, citrus party invitations, planner sticker kits, and recipe story accents.",
+        "copy_space": "Clean two-column vertical whitespace isolating all eight sunlit glassware and citrus patisserie objects.",
+        "differentiation_reason": "Distinct from R2 winter parlor teaware (r141501) and V1 floral porcelain tea/berry picnic trinkets (r111006) via refreshing lemonade pitchers, iced-tea glassware, and citrus patisserie in exact 2-column 9:16.",
+        "metadata_seed_keywords": [
+          "summer lemonade pitcher clipart",
+          "iced tea glassware watercolor",
+          "citrus patisserie vertical stickers",
+          "handmade lemon tartlet graphics"
+        ],
+        "trend_signal": "Luminous iced-beverage glassware paired with Meyer-lemon and meringue patisserie leads summer cafe menu graphics, recipe reels, and planner sticker downloads.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Handmade Winter Tea-Time and Baking Trinkets Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

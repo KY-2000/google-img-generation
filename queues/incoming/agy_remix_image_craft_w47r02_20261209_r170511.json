@@ -1,0 +1,344 @@
+{
+  "run_id": "TF_REMIX_CRAFT_W47R02_20261209_r170511",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:11+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 4 (V2) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r02_20261204_r141506.json introducing 8 completely fresh 2027 Spring/Summer and Evergreen subjects while strictly locking all 8 distinct non-photographic art media (two-ink linocut, monochrome ink-wash corner, midcentury geometric vertical band, fine-line isometric craft, three-layer screenprint, transparent food watercolor, kinetic hand-torn paper collage, and soft matte ceramic 3D relief), aspect ratios, content_style, and copy-space geometries with zero overlap against source or V1 (r111011).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+      "source_run_id": "TF_REMIX_HOL_W47R02_20261204_r141506",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r02.json",
+        "agy_remix_image_holiday_w47r02_20261204_r103006.json",
+        "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+        "agy_remix_image_craft_w47r02_20261209_r111011.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 4 V2 2027 Spring/Summer & Evergreen Craft Art Media W47 R02 remix: lock all 8 non-photographic craft art mediums, aspect ratios, and copy-space zones while introducing coastal sea-shell and coral linocut, spring olive and wild rosemary sepia ink wash, midcentury striped parasols and wave crests, Mediterranean stone windmill isometric, sunlit meadow poppies screenprint, apricot frangipane tartlets watercolor, coastal cerulean-sand-coral paper wave collage, and stoneware bas-relief swallows with terrace louver.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Summer Coastal Sea-Shell, Coral Branch and Carved Tide-Ring Two-Ink Linocut Print Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep coastal Prussian navy, warm coral terracotta ink, natural cream uncoated rag paper, muted sea-slate",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original reusable coastal summer printmaking background for seaside boutique gift-wrap makers, independent coastal bookshops, and artisanal stationery studios. Depict hand-carved clusters of ridged scallop and spiral auger sea-shells, graceful stylized branching sea-coral fans, and rhythmic gouge-cut concentric tide-ring arcs printed from two hand-carved linoleum blocks in deep coastal Prussian-navy and warm coral-terracotta ink over natural cream uncoated rag paper. Preserve tactile relief-print authenticity through crisp gouge chatter, subtle registration drift between the two ink layers, occasional small ink skips, and organic ink pressure texture—never a smooth digital vector tile. Compose a horizontal 16:9 full-bleed archival print scan with carved sea-shell, coral-branch, and tide-ring clusters gathering along the right and lower margins while keeping the middle-left open and quiet for independently added headlines. Art style: Hand-Carved Two-Ink Linocut with bold graphic contrast and carved negative marks. Even flat archival scan light with zero cast shadows, digital gradients, photorealistic shells, text, logos, or watermarks.",
+      "negative_prompt": "smooth digital vector, seamless repeating tile, photographic seashells, watercolor washes, soft airbrush gradients, beach scenery, cast shadows, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Carved Two-Ink Linocut pairing deep coastal Prussian-navy and warm coral-terracotta ink with authentic carving chatter and print registration drift on cream rag paper.",
+        "buyer_persona": "Coastal boutique stationery publisher, seaside restaurant marketer, and indie gift-wrap brand.",
+        "buyer_use_case": "Summer gift-wrap print panel, coastal bookshop banner, and artisanal seafood-menu card.",
+        "copy_space": "Carved sea-shell, coral, and tide-ring clusters along right and lower edges; open middle-left cream.",
+        "differentiation_reason": "Distinct from winter oak acorns and stars (R2 source) and summer wild fennel with honeybees (V1 r111011) via coastal sea-shells, branching coral, and carved tide-rings in navy and coral ink.",
+        "metadata_seed_keywords": [
+          "coastal seashell linocut print",
+          "coral branch two ink block print",
+          "tide ring summer gift wrap",
+          "navy coral artisanal relief"
+        ],
+        "trend_signal": "Two-ink nautical and coastal-shell linocut prints command high Q2-Q3 2027 demand across seaside retailers, sustainable surf brands, and artisanal paper makers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Winter Oak-Acorn, Holly-Thorn and Carved Starfield Two-Ink Linocut Print Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Spring Olive Shoot and Wild Rosemary Sprig Expressive Sepia-Ink Wash Corner on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep warm walnut sepia, diluted pale parchment-sepia wash, warm pale cream paper, toasted umber ink",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a reusable illustrated Mediterranean botanical corner component for artisanal olive-oil tasting menus, culinary newsletter headers, and refined hospitality stationery. Using an expressive deep warm walnut-sepia ink brush and diluted pale parchment-sepia washes, paint a single graceful arching young spring olive shoot bearing slender pointed leaves intertwined with a delicate wild rosemary sprig lined with crisp narrow needle-like culinary leaves. Describe every botanical curve through disciplined calligraphic economy, crisp dry-brush breaks, organic wet-on-dry pigment granulation, and confident ink-weight variation without imitating any historical masterwork. Anchor the sepia-ink botanical sweep cleanly as a compact diagonal accent in the lower-right corner extending from the outer border. Compose horizontally in 16:9, leaving the broad left and upper-central two-thirds an uninterrupted pale cream paper ground for independently typeset menu copy or seasonal invitations. Art style: Expressive Monochrome Ink-Wash Illustration with contemporary brushwork poise. Even flat illustration lighting, no bright multicolored blooms, bottles, tableware, heavy splatters in copy space, lettering, logos, or watermarks.",
+      "negative_prompt": "multicolored flowers, olive oil bottles, ceramic tableware, messy ink splatters in center, hard vector edges, photographic herbs, calligraphy characters, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Monochrome Ink-Wash Illustration using confident walnut-sepia brushwork and pale parchment-sepia dilutions depicting spring olive and rosemary on clean cream paper.",
+        "buyer_persona": "Mediterranean restaurant menu designer, artisan olive-oil brand, and culinary editorial director.",
+        "buyer_use_case": "Spring-summer tasting menu card, gourmet pantry hero banner, and quiet-luxury invitation.",
+        "copy_space": "Compact lower-right sepia olive-and-rosemary sweep leaving broad left and upper-central pale cream.",
+        "differentiation_reason": "Distinct from indigo winter cedar twigs (R2 source) and forest-green willow with meadow grass (V1 r111011) via expressive warm sepia-ink spring olive shoot and wild rosemary sprig.",
+        "metadata_seed_keywords": [
+          "sepia ink wash olive shoot",
+          "wild rosemary brush illustration",
+          "minimalist culinary menu corner",
+          "monochrome herb ink background"
+        ],
+        "trend_signal": "Warm sepia monochrome herb illustrations pair effortlessly with 2027 Mediterranean dining, artisan gourmet pantries, and understated botanical stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Winter Cedar Twig and Bare Berry-Stem Expressive Indigo Ink-Wash Corner on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Midcentury Geometric Striped Parasols, Wave Crests and Ceramic Jugs Vertical Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal cobalt blue, warm coral orange, sunlit ochre yellow, crisp off-white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical 9:16 summer coastal graphic background for modern resort retail designers crafting seasonal social stories and Riviera-inspired pop-up flyers. Construct a buoyant yet architecturally disciplined arrangement of midcentury abstract seaside forms built strictly from clean solid geometric striped parasol wedges, cropped quarter-circle wave-crest arcs, minimalist rippled stripe bars, and simplified flat-profile handled ceramic water jugs. Apply a tight retro-editorial palette of coastal cobalt blue, warm coral orange, sunlit ochre yellow, and crisp off-white with zero gradients, drop shadows, or photorealistic textures. Position bold cropped shapes cleanly along the far left and upper-right edges while maintaining an uncluttered central vertical column for separately designed headlines and safe mobile interface margins. Art style: Midcentury Geometric Flat Editorial with decisive reduction, exact flat color fields, and slight vintage print warmth. No photorealistic oceans, people, soft gradients, scattered confetti, text, numbers, logos, or watermarks.",
+      "negative_prompt": "photorealistic beaches, people, 3d glossy shading, soft digital gradients, drop shadows, watercolor smudges, scattered confetti, text, numbers, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Midcentury Geometric Flat Editorial using bold solid striped parasol wedges, wave-crest arcs, and flat ceramic jugs framing a clean vertical copy band.",
+        "buyer_persona": "Resort-wear campaign designer, summer pop-up market organizer, and coastal hotel marketer.",
+        "buyer_use_case": "Vertical summer resort story, seaside design-market flyer, and travel newsletter mobile card.",
+        "copy_space": "Outer left and upper-right cropped geometric parasols and waves framing an open central column.",
+        "differentiation_reason": "Distinct from midcentury gift-block stacks and sled arcs (R2 source) and terracotta sun-discs with amphora (V1 r111011) via cobalt-and-coral striped parasols, wave crests, and flat ceramic jugs.",
+        "metadata_seed_keywords": [
+          "midcentury striped parasol story",
+          "geometric wave crest coastal art",
+          "retro riviera flat editorial",
+          "vertical summer copy space"
+        ],
+        "trend_signal": "Riviera midcentury geometry in cobalt blue, coral, and sunlit ochre drives strong Summer 2027 resort retail, swimwear, and boutique hotel social campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Midcentury Geometric Gift-Block Stacks, Sled Arcs and Crescent Moons Vertical Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Mediterranean Stone Windmill and Terraced Olive-Grove Fine-Line Isometric Craft Illustration",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp warm slate ink, sun-bleached limestone ivory, weathered cedar-ochre wood, muted Mediterranean olive green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce an original heritage-architecture craft illustration for a Mediterranean travel-journal hero and cultural-landscape brochure, inspired by traditional whitewashed stone hillside windmills. Render one cleanly proportioned cylindrical dry-stone Mediterranean windmill crowned with a conical timber cap and accurately angled wooden lattice sail vanes standing neatly atop two stepped terraced stone retaining ledges dotted with four tiny stylized miniature olive trees—zero cartoon figures, tourists, harsh glare, or impossible structural joins. Draw in crisp controlled isometric projection with fine warm-slate ink lines, sparse flat sun-bleached limestone-ivory, cedar-ochre, and muted olive-green fills, and restrained projected alignment shadows. Compose horizontally in 16:9 placing the isometric stone windmill and terraced olive grove cleanly inside the right third while leaving a generous uninterrupted warm-ivory field across the left two-thirds. Art style: Fine-Line Isometric Craft Illustration with airy architectural draftsmanship. No sprawling villages, coastlines, blueprint numbers, people, text, logos, or watermarks.",
+      "negative_prompt": "crowded coastal villages, people, tourists, blueprint dimensions, watercolor sky washes, photorealistic stone walls, lens flare, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-Line Isometric Craft Illustration rendering an architectural Mediterranean stone windmill and terraced olive-grove ledges in crisp warm-slate lines and limestone tints.",
+        "buyer_persona": "Cultural travel publisher, boutique Mediterranean hotel marketer, and architecture studio.",
+        "buyer_use_case": "Mediterranean travel brochure hero, cultural retreat header, and architectural greeting card.",
+        "copy_space": "Isometric stone windmill and olive terraces cleanly inside right third; broad warm-ivory left field.",
+        "differentiation_reason": "Distinct from carved German pyramid carousel (R2 source) and Victorian arched glasshouse (V1 r111011) via a Mediterranean stone windmill and stepped terraced olive-grove isometric study.",
+        "metadata_seed_keywords": [
+          "mediterranean windmill isometric",
+          "terraced olive grove line art",
+          "architectural stone craft graphic",
+          "cultural travel copy space"
+        ],
+        "trend_signal": "Isometric Mediterranean heritage landmarks like stone windmills and olive terraces differentiate travel publishers, slow-living hotels, and artisan olive-oil brands in 2027.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "German Carved Wooden Christmas Pyramid Carousel Fine-Line Isometric Craft Illustration",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Botanical Sunlit Meadow Poppies and Rolling Hill Rhythm Three-Layer Editorial Screenprint",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "poppy coral red, sunlit meadow gold ochre, deep botanical olive-green, natural uncoated cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable spring-summer botanical print graphic for outdoor music festivals, countryside exhibition banners, and independent literary journal covers. Depict a vibrant, sun-warmed abstract close rhythm of simplified nodding meadow poppy blooms with crisp rounded petals swaying on arching stems across layered sweeping rolling hillside contours—zero literal farmhouses, people, trees, or photographic fields. Construct the image strictly as three hand-pulled screenprint ink layers in poppy coral red, sunlit meadow gold ochre, and deep botanical olive-green over natural uncoated cream paper. Keep authentic fine silkscreen ink pinholes, subtle off-register color edge shifts, and natural ink-coverage variation clearly visible while maintaining sharp legibility at thumbnail scale. Compose horizontally in 16:9 with the energetic poppy-and-hillside print bands surging from the lower right into the right border while preserving the upper-left half calm and open for independently typeset event titles. Art style: Three-Color Hand-Pulled Screenprint, crisp rhythmic flat illumination. No photographic wildflowers, painterly clouds, lettering, logos, or watermarks.",
+      "negative_prompt": "photographic poppy field, realistic farmhouses, painterly sky clouds, soft digital gradients, airbrush shading, people, handwritten lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Three-Color Hand-Pulled Screenprint in poppy coral red, sunlit meadow gold ochre, and deep botanical olive-green on natural cream paper with tactile ink misregistration.",
+        "buyer_persona": "Outdoor arts-festival designer, countryside hospitality marketer, and indie book publisher.",
+        "buyer_use_case": "Summer festival hero banner, botanical exhibition poster, and editorial magazine header.",
+        "copy_space": "Dynamic screenprinted poppy and rolling-hill bands surging lower right; open upper-left cream.",
+        "differentiation_reason": "Distinct from scalloped sea-wave and cloud screenprint (R2 source) and coastal citrus grove with archways (V1 r111011) via sunlit meadow poppies and rhythmic rolling hills in three botanical inks.",
+        "metadata_seed_keywords": [
+          "meadow poppy editorial screenprint",
+          "rolling hill three color print",
+          "botanical summer risograph art",
+          "coral olive cream copy space"
+        ],
+        "trend_signal": "Three-layer hand-pulled botanical meadow screenprints bring expressive gallery warmth to Spring/Summer 2027 music festivals, organic wineries, and publishing campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Auspicious Wave Crest and Cloud-Arc Rhythm Three-Layer Screenprint",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Apricot Frangipane Tartlets and Mint Leaves Transparent Food Watercolor Study",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit golden apricot, baked pastry honey ochre, toasted almond cream, fresh garden mint green, warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original spring-summer patisserie illustration for artisan bakeries, orchard-cafe menu studios, and vertical seasonal recipe stories. Paint three recognizable individual fluted-crust French artisanal apricot frangipane tartlets—displaying flaky golden-ochre baked pastry rims cradling toasted almond-cream filling topped with glossy caramelized halved sunlit apricots—accented softly beside them by a few fresh translucent green garden mint leaves. Capture delicate buttery crust layers, warm roasted fruit sheen, and luminous transparent layered watercolor pigment pooling with zero inked outlines, plates, forks, or table scenes. Compose a vertical 9:16 airy background placing two apricot frangipane tartlets softly near the lower right and one smaller tartlet tucked with fresh mint leaves along the outer bottom left. Preserve the entire upper half as a pristine, lightly tinted warm-ivory watercolor paper field for independently added typography and mobile UI safe margins. Art style: Transparent Layered Food Watercolor with delicate wet edges and understated editorial warmth. No ceramic plates, coffee mugs, utensils, bakery boxes, labels, invented words, logos, or watermarks.",
+      "negative_prompt": "ceramic plates, pastry forks, coffee cups, cardboard bakery boxes, heavy dark ink outlines, opaque gouache blocks, printed recipe text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Transparent Layered Food Watercolor without ink outlines depicting flaky golden apricot frangipane tartlets and fresh green mint leaves on clean warm ivory.",
+        "buyer_persona": "Artisan patisserie designer, summer orchard-cafe marketer, and culinary content creator.",
+        "buyer_use_case": "Vertical patisserie menu story, orchard-fruit recipe card, and gourmet bakery label.",
+        "copy_space": "Apricot frangipane tartlets and mint leaves at lower right and bottom left; upper 55% warm ivory.",
+        "differentiation_reason": "Distinct from steamed prosperity cakes (R2 source) and glazed French lemon madeleines (V1 r111011) via flaky fluted apricot frangipane tartlets and fresh translucent mint leaves in lineless watercolor.",
+        "metadata_seed_keywords": [
+          "apricot frangipane tart watercolor",
+          "summer patisserie food art",
+          "mint pastry vertical story",
+          "artisan bakery copy space"
+        ],
+        "trend_signal": "Stone-fruit patisserie studies like apricot frangipane tartlets see strong Q2-Q3 2027 demand across bakeries, brunch salons, and seasonal food publishing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Steamed Golden Prosperity Cake (Fa Gao) Blooming-Crown Transparent Watercolor Study",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Coastal Cerulean, Sand and Coral Hand-Torn Cotton Paper Wave Strips Kinetic Collage",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal cerulean blue, warm beach sand cotton, soft coral-peach paper, opaque warm cream backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable coastal summer handmade paper-collage background for contemporary seaside gallery posters, resort event announcements, and vertical lifestyle social stories. Arrange crisp hand-torn fibrous cotton-paper undulating wave strips, slim tapering curved paper ribbons, and small organic hand-torn pebble-oval accents crafted from uncoated matte coastal cerulean-blue, warm beach-sand, and soft coral-peach heavy cotton cardstock. Sweep the layered torn shapes in an uplifting diagonal kinetic arc hugging the upper-left and lower-right corners, displaying genuine deckled torn cotton fibers, subtle paper bends, overlapping material thickness, and soft overhead shadows against an opaque warm-cream backing ground. Preserve the central vertical band clean, calm, and uninterrupted for externally typeset summer headlines and mobile-story UI safe zones. Art style: Kinetic Handmade Paper Collage with disciplined modern asymmetry and tactile physical relief, clearly one flattened raster artwork. No glossy cardstock, photographic ocean water, painted brush strokes, alpha grids, lettering, logos, or watermarks.",
+      "negative_prompt": "glossy laminated paper, photographic ocean waves, painted brush strokes, symmetrical tiled grid, checkerboard alpha grid, cartoon fish, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Kinetic Handmade Paper Collage uniting fibrous coastal cerulean, warm sand, and soft coral-peach hand-torn cotton paper wave strips over opaque warm cream.",
+        "buyer_persona": "Coastal arts-venue poster designer, summer festival marketer, and resort brand art director.",
+        "buyer_use_case": "Vertical seaside gallery poster, summer workshop social story, and coastal retail launch.",
+        "copy_space": "Perimeter kinetic torn cotton wave strips framing a calm central vertical warm-cream copy zone.",
+        "differentiation_reason": "Distinct from vermilion-and-jade diamond tabs (R2 source) and terracotta-sage washi arch strips (V1 r111011) via coastal cerulean, beach sand, and soft coral hand-torn cotton paper wave strips.",
+        "metadata_seed_keywords": [
+          "coastal cerulean paper collage",
+          "hand torn cotton wave strips",
+          "kinetic summer craft poster",
+          "vertical seaside copy space"
+        ],
+        "trend_signal": "Tactile hand-torn coastal cotton paper collages in cerulean, sand, and coral bring gallery freshness to Summer 2027 resort events, surf culture, and boutique packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Vermilion and Jade Hand-Torn Paper Diamond Tabs and Ribbon Strips Kinetic Collage",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bas-Relief Carved Swallows and Mediterranean Terrace Louver on Biscuit Stoneware Clay",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm biscuit stoneware clay, unglazed oat-sand bisque, soft mineral speckle shadow, whisper dusty sky-gray",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a reusable quiet-luxury architectural sculptural component for boutique Mediterranean hotel website heroes, artisan ceramics launches, and serene editorial invitations. Sculpt two poised gliding spring swallows with sleek tapered wings sweeping cleanly across a partial vertical Mediterranean slatted terrace shutter louver frame in refined low bas-relief within a continuous matte warm biscuit-oatmeal stoneware clay plane. Render smooth softly rounded clay bevels, delicate unglazed raw stoneware grain dotted with faint natural mineral speckles, and a whisper-light dusty sky-gray shadow tint tucked subtly between the carved louver slats—avoiding glossy ceramic glaze, painted folk tiles, decorative urns, or ornate baroque scrollwork. Compose horizontally in 16:9 anchoring the carved swallows and slatted terrace louver relief cleanly inside the lower right while keeping the broad left half smooth, open, and low contrast for separately typeset headlines. Art style: Soft Matte Ceramic 3D Relief Illustration with diffused sunlit skylight shadows and serene architectural calm. No text, dates, pottery vessels, logos, watermarks, or room walls.",
+      "negative_prompt": "glossy ceramic glaze, painted folk tiles, decorative urns, ornate baroque plaster, furnished rooms, harsh dark shadows, photorealistic live birds, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Matte Ceramic 3D Relief Illustration presenting carved gliding swallows and a slatted Mediterranean terrace louver in unglazed warm biscuit stoneware clay.",
+        "buyer_persona": "Boutique Mediterranean hotel art director, artisan homeware studio, and skincare marketer.",
+        "buyer_use_case": "Luxury resort website hero, ceramics exhibition slide, and quiet-luxury invitation header.",
+        "copy_space": "Shallow stoneware swallow-and-louver relief in lower right; broad smooth biscuit-clay left half.",
+        "differentiation_reason": "Distinct from winter plum-blossom and moon-gate porcelain (R2 source) and olive-branch archway porcelain (V1 r111011) via bas-relief gliding swallows and a Mediterranean louver on speckled stoneware.",
+        "metadata_seed_keywords": [
+          "carved swallow stoneware relief",
+          "mediterranean terrace louver clay",
+          "matte biscuit ceramic 3d hero",
+          "architectural clay copy space"
+        ],
+        "trend_signal": "Raw unglazed speckled stoneware bas-reliefs combining architectural louvers and gliding swallows anchor 2027 quiet-luxury hospitality, fragrance, and homeware campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculpted Winter Plum-Blossom Bough and Moon-Gate Arch Relief on Matte Warm Cream Porcelain",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}
