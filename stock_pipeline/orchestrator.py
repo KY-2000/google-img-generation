@@ -24,7 +24,7 @@ from .gflow_image import (
     GFlowDeferred,
     GFlowImages,
 )
-from .image_generator import generate_original_image, save_original_image
+from .image_generator import NANO_BANANA_3_MODEL, generate_original_image, save_original_image
 from .image_qc import inspect_image
 from .local_image_test import LOCAL_IMAGE_MODELS, LocalGenerationStopped
 from .logging import AssetLogger
@@ -119,6 +119,7 @@ class StockPipeline:
         self.usage_recorder = usage_recorder
         self.model_call_recorder = model_call_recorder
         self._image_client: Any = None
+        self._global_image_client: Any = None
         self._metadata_client: Any = None
         self._metadata_clients: dict[str, Any] = {}
         self.source_root = Path(__file__).resolve().parents[1]
@@ -247,6 +248,12 @@ class StockPipeline:
     def _get_image_client(self) -> Any:
         if self.image_generate_bytes is not None:
             return object()
+        if self.image_model.rsplit("/", 1)[-1] == NANO_BANANA_3_MODEL:
+            import main as legacy
+
+            if self._global_image_client is None:
+                self._global_image_client = legacy.build_global_vertex_client(self.project_root)
+            return self._global_image_client
         return self._get_google_client()
 
     def _get_google_client(self) -> Any:

@@ -223,12 +223,17 @@ class ManagerTests(unittest.TestCase):
         (self.root / ".env").write_text("IMAGE_MODEL=gemini-3-pro-image\n")
         generate = Mock(side_effect=self.generate)
         self.generate = generate
-        report = self.run_batch(image_model="gemini-nano-banana-2.1", image_thinking_level="MINIMAL")
+        model = stock_batch_manager.IMAGE_MODELS["Nano Banana 3"]
+        with patch("stock_pipeline.batch_manager.GFlowImages") as gflow:
+            report = self.run_batch(image_model=model, image_thinking_level="MINIMAL", prefer_gflow=True)
+        gflow.assert_not_called()
         self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(generate.call_args.kwargs["model"], "gemini-nano-banana-2.1")
-        self.assertEqual(report["image_model"], "gemini-nano-banana-2.1")
+        self.assertEqual(generate.call_args.kwargs["model"], "gemini-nano-banana-3")
+        self.assertEqual(report["image_model"], "gemini-nano-banana-3")
         self.assertEqual(generate.call_args.kwargs["thinking_level"], "MINIMAL")
         self.assertEqual(report["image_thinking_level"], "MINIMAL")
+        self.assertIsNone(report["temperature"])
+        self.assertIsNone(report["top_p"])
 
     def test_metadata_model_selection_reaches_vertex_and_records_actual_model(self):
         self.write("metadata.json", self.production("Metadata"))
@@ -1066,6 +1071,20 @@ class ManagerTests(unittest.TestCase):
               patch("main.build_google_client", return_value=marker) as build):
             self.assertIs(pipeline._get_metadata_client("vertex"), marker)
         build.assert_called_once_with(project="test", location="global")
+
+    def test_nano_banana_3_uses_global_vertex_client(self):
+        pipeline = StockPipeline(project_root=self.root, registry=Mock(), image_model="gemini-nano-banana-3")
+        config = {"project": "test", "location": "us-central1"}
+        with (patch("main.get_google_auth_mode", return_value="adc"),
+              patch("main.get_vertex_ai_config", return_value=config),
+              patch("main.build_google_client", side_effect=[object(), object()]) as build):
+            image_client = pipeline._get_image_client()
+            self.assertIs(pipeline._get_image_client(), image_client)
+            self.assertIsNot(pipeline._get_metadata_client("vertex"), image_client)
+        self.assertEqual([invocation.kwargs for invocation in build.call_args_list], [
+            {"project": "test", "location": "global"},
+            {"project": "test", "location": "us-central1"},
+        ])
 
     def test_parallel_stop_finishes_active_assets_without_starting_another(self):
         queue = self.production("Parallel", two=True)

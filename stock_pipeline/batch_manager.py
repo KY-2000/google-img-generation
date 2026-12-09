@@ -17,6 +17,7 @@ from uuid import uuid4
 import main as legacy
 
 from .ai_usage import UsageLedger
+from .image_generator import IMAGE_MODELS_WITHOUT_SAMPLING
 from .cli_metadata import (
     AGY_CLI_MODEL,
     AGY_CLI_PROVIDER,
@@ -546,7 +547,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 or os.environ.get("IMAGE_MODEL") or "gemini-3-pro-image"
             )
             report["image_model"] = selected_model
-            sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
+            sampling = selected_model.rsplit("/", 1)[-1] not in IMAGE_MODELS_WITHOUT_SAMPLING
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
             resolved_chain: list[str] | None = None

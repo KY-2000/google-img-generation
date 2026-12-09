@@ -26,6 +26,35 @@ class FinalImageSelectionTests(unittest.TestCase):
 
 
 class ApiUsageCallbackTests(unittest.TestCase):
+    def test_nano_banana_3_uses_image_output_and_supported_thinking_levels(self):
+        generate = mock.Mock(return_value=SimpleNamespace(candidates=[
+            SimpleNamespace(content=SimpleNamespace(parts=[
+                SimpleNamespace(inline_data=SimpleNamespace(data=b"final")),
+            ])),
+        ]))
+        client = SimpleNamespace(models=SimpleNamespace(generate_content=generate))
+        for level in (None, "MINIMAL", "MEDIUM", "HIGH"):
+            with self.subTest(level=level):
+                result = main.generate_image_bytes(
+                    client, "scene", "gemini-nano-banana-3", 0.7, 0.8, "16:9", "2K",
+                    thinking_level=level,
+                )
+                self.assertEqual(result, b"final")
+                config = generate.call_args.kwargs["config"].model_dump(exclude_none=True, by_alias=True)
+                expected = {
+                    "imageConfig": {"aspectRatio": "16:9", "imageSize": "2K"},
+                    "responseModalities": ["TEXT", "IMAGE"],
+                }
+                if level:
+                    expected["thinkingConfig"] = {"thinkingLevel": level}
+                self.assertEqual(config, expected)
+        generate.reset_mock()
+        with self.assertRaisesRegex(ValueError, "Thinking level LOW is unsupported"):
+            main.generate_image_bytes(
+                client, "scene", "gemini-nano-banana-3", 0.7, 0.8, "16:9", "2K", thinking_level="LOW",
+            )
+        generate.assert_not_called()
+
     def test_nano_banana_21_omits_unsupported_sampling_parameters(self):
         response = SimpleNamespace(candidates=[SimpleNamespace(content=SimpleNamespace(parts=[
             SimpleNamespace(thought=True, inline_data=SimpleNamespace(data=b"draft")),

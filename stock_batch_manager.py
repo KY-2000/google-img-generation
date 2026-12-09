@@ -35,6 +35,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
+    GFLOW_MODELS,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_TRANSPORT_UI,
@@ -48,6 +49,7 @@ from stock_pipeline.gflow_image import (
     parse_gflow_profiles,
     read_gflow_profile_cooldowns,
 )
+from stock_pipeline.image_generator import IMAGE_THINKING_LEVELS, NANO_BANANA_3_MODEL
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
     verify_reviewed_checkout,
@@ -60,6 +62,7 @@ TITLE = "Adobe Stock Batch Manager"
 IMAGE_MODELS = {
     "Nano Banana Pro": "gemini-3-pro-image",
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
+    "Nano Banana 3": NANO_BANANA_3_MODEL,
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
@@ -1951,7 +1954,6 @@ class Desktop:
         self.refresh_generation_entries()
 
     def refresh_generation_entries(self):
-        from stock_pipeline.image_generator import IMAGE_THINKING_LEVELS
         from stock_pipeline.local_image_test import configured_local_image_models
 
         local = self.local_test.get() or self.generation_route.get() == "Local"
@@ -1977,13 +1979,15 @@ class Desktop:
         self.image_model.set(f"MiniMax H3 Image {self.local_image_quant.get()}" if local else self.cloud_image_model)
         self.image_model_label.configure(text="Cloud image model" if not local and self.generation_route.get() == "Both" else "Image model")
         self.model_picker.state(["disabled" if locked else "!disabled"])
-        levels = IMAGE_THINKING_LEVELS[IMAGE_MODELS[self.cloud_image_model]]
+        cloud_model = IMAGE_MODELS[self.cloud_image_model]
+        levels = IMAGE_THINKING_LEVELS[cloud_model]
         choices = ("Default", *(level.title() for level in levels))
         self.thinking_picker.configure(values=choices)
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
         self.thinking_picker.state(["disabled" if locked or local else "!disabled"])
-        self.gflow_fallback_picker.state(["disabled" if locked or local else "!disabled"])
+        gflow_enabled = not (locked or local) and cloud_model in GFLOW_MODELS
+        self.gflow_fallback_picker.state(["!disabled" if gflow_enabled else "disabled"])
         pro = self.image_model.get() == "Nano Banana Pro"
         self.endpoint_entry.state(["disabled" if locked or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if locked or self.local_test.get() else "!disabled"])
@@ -1993,12 +1997,12 @@ class Desktop:
         for index, entry in enumerate(self.generation_entries):
             entry.state(["disabled" if locked or (index < 2 and (local or not pro)) else "!disabled"])
         for entry in self.gflow_entries:
-            entry.state(["disabled" if locked or local else "!disabled"])
+            entry.state(["!disabled" if gflow_enabled else "disabled"])
         if getattr(self, "gflow_profiles_entry", None) is not None:
-            self.gflow_profiles_entry.state(["disabled" if locked or local else "!disabled"])
+            self.gflow_profiles_entry.state(["!disabled" if gflow_enabled else "disabled"])
         if getattr(self, "gflow_detect_button", None) is not None:
             self.gflow_detect_button.state(
-                ["disabled" if locked or local or self.detecting_gflow_profiles else "!disabled"]
+                ["!disabled" if gflow_enabled and not self.detecting_gflow_profiles else "disabled"]
             )
         for attr in (
             "gflow_visibility_picker",
@@ -2008,7 +2012,7 @@ class Desktop:
         ):
             widget = getattr(self, attr, None)
             if widget is not None:
-                widget.state(["disabled" if locked or local else "!disabled"])
+                widget.state(["!disabled" if gflow_enabled else "disabled"])
 
     def append(self, message, stamp=None):
         if stamp:
@@ -2052,7 +2056,8 @@ class Desktop:
             if live and not metadata_model:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
-            if live and self.generation_route.get() != "Local":
+            if (live and self.generation_route.get() != "Local"
+                    and IMAGE_MODELS[self.image_model.get()] in GFLOW_MODELS):
                 generation_args.extend(self.gflow_worker_args())
             if not testing:
                 limit = self.max_images.get().strip()
@@ -2216,7 +2221,8 @@ class Desktop:
                 raise ValueError("Enter a metadata model ID.")
             generation_args = []
             if needs_images:
-                generation_args.extend(self.gflow_worker_args())
+                if IMAGE_MODELS[self.cloud_image_model] in GFLOW_MODELS:
+                    generation_args.extend(self.gflow_worker_args())
                 limit = self.max_images.get().strip()
                 if limit:
                     try:

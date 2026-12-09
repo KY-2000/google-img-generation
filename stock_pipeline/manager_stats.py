@@ -17,6 +17,7 @@ import main as legacy
 
 from . import local_image_test
 from .ai_usage import UsageLedger
+from .image_generator import IMAGE_MODELS_WITHOUT_SAMPLING
 from .batch_manager import (
     COUNTERS, DONE, FAILED, QueueState, has_generated_image, model_call_rows, upload_process, write_report,
 )
@@ -904,7 +905,7 @@ def run_recovery(
                 or os.environ.get("IMAGE_MODEL") or "gemini-3-pro-image"
             )
             report["image_model"] = selected_model
-            sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
+            sampling = selected_model.rsplit("/", 1)[-1] not in IMAGE_MODELS_WITHOUT_SAMPLING
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
             resolved_chain: list[str] | None = None

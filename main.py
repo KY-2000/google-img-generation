@@ -677,6 +677,11 @@ def build_google_client(
     return build_client(project=project, location=location, api_key=api_key)
 
 
+def build_global_vertex_client(project_root: Path):
+    config = get_vertex_ai_config(project_root)
+    return build_google_client(project=config["project"], location="global")
+
+
 def build_gemini_developer_client(project_root: Path):
     return build_client(api_key=get_gemini_developer_api_key(project_root), vertexai=False)
 
@@ -727,18 +732,22 @@ def generate_image_bytes(
             "google-genai is not installed. Install it with: pip install google-genai"
         ) from exc
 
+    from stock_pipeline.image_generator import (
+        IMAGE_MODELS_WITHOUT_SAMPLING,
+        IMAGE_THINKING_LEVELS,
+        NANO_BANANA_3_MODEL,
+    )
+
     model = resolve_image_model_alias(model)
     config_kwargs = {
         "imageConfig": types.ImageConfig(aspectRatio=aspect_ratio, imageSize=resolution),
     }
-    # Nano Banana 2.1 rejects sampling controls instead of ignoring them.
-    # Do not send temperature/topP, including SDK defaults or null values.
     model_id = model.rsplit("/", 1)[-1]
-    if model_id != "gemini-nano-banana-2.1":
+    if model_id not in IMAGE_MODELS_WITHOUT_SAMPLING:
         config_kwargs.update(temperature=temperature, topP=top_p)
+    if model_id == NANO_BANANA_3_MODEL:
+        config_kwargs["response_modalities"] = ["TEXT", "IMAGE"]
     if thinking_level is not None:
-        from stock_pipeline.image_generator import IMAGE_THINKING_LEVELS
-
         if thinking_level not in IMAGE_THINKING_LEVELS.get(model_id, ()):
             raise ValueError(f"Thinking level {thinking_level} is unsupported for {model}.")
         config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
@@ -1146,9 +1155,13 @@ def run(
     run_dir: Path | None = None,
     remove_background: bool = True,
 ) -> Path:
+    from stock_pipeline.image_generator import NANO_BANANA_3_MODEL
+
     run_started_at = time.perf_counter()
     google_auth_mode = get_google_auth_mode(project_root)
-    if google_auth_mode == "adc":
+    if resolve_image_model_alias(model).rsplit("/", 1)[-1] == NANO_BANANA_3_MODEL:
+        image_client = build_global_vertex_client(project_root)
+    elif google_auth_mode == "adc":
         vertex_ai_config = get_vertex_ai_config(project_root)
         image_client = build_google_client(
             project=vertex_ai_config["project"],

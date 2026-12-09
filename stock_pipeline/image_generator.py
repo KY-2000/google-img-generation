@@ -10,9 +10,13 @@ from typing import Any
 from PIL import Image
 
 
+NANO_BANANA_3_MODEL = "gemini-nano-banana-3"
+IMAGE_MODELS_WITHOUT_SAMPLING = frozenset({"gemini-nano-banana-2.1", NANO_BANANA_3_MODEL})
+
 IMAGE_THINKING_LEVELS = {
     "gemini-3-pro-image": ("HIGH",),
     "gemini-nano-banana-2.1": ("MINIMAL", "MEDIUM", "HIGH"),
+    NANO_BANANA_3_MODEL: ("MINIMAL", "MEDIUM", "HIGH"),
 }
 
 
