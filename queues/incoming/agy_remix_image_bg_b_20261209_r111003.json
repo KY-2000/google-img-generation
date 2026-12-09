@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BG_B_20261209_r111003",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked remix of agy_remix_image_bg_20261204_r101602.json preserving item 1's 16:9 matte editorial gouache craft flat-lay / left-58% copy-space layout and item 2's 9:16 translucent botanical watercolor ribbed glass vessels / upper-60% copy-space architecture, adapted to 2027 natural-dyed silk ribbon studio tools and Coral Charm peony buds with white stock stems in ribbed glass carafes.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101602.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101602",
+      "remix_round": 2,
+      "avoided_prior_remixes": [
+        "remix_image_bg_20261202_r124441.json",
+        "agy_remix_image_bg_20261204_r101602.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Maintain exact 16:9 matte editorial gouache right-anchor flat-lay and 9:16 cold-press botanical watercolor ribbed-glass windowsill grammar while swapping subjects to natural-dyed silk ribbons with brass tailor shears and Coral Charm peony buds with white stock stems.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textile Craft & Botanical Dye Studio",
+      "theme": "Natural-Dyed Silk Ribbon Spools, Dried Marigolds and Brass Tailor Shears Right-Anchor Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream cotton board, natural marigold saffron, muted madder blush rose, dusty sage silk, antique burnished brass, raw birchwood spool",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm cream-cotton copy-safe surface completely free of clutter for brand headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded botanical textile-dyeing and atelier ribbon craft objects: three turned raw-birchwood spools wound with soft frayed-edge natural-dyed silk ribbons in marigold saffron, muted madder blush, and dusty sage with one sinuous ribbon tail trailing gently downward, a pair of closed heirloom antique burnished-brass tailor shears, four dried golden-amber marigold flower heads, and a neatly folded swatch of raw natural linen. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Deliver one opaque full-bleed raster background of strictly unbranded, physically grounded objects with zero readable text, letters, numbers, spool labels, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, letters, numbers, brand tags, spool labels, logos, trademarks, watermarks, price tags, fake UI, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon colors, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with gentle morning studio shadows highlighting frayed silk ribbons, dried marigold blossoms, birch spools, and burnished brass shears.",
+        "buyer_persona": "Slow-fashion textile ateliers, botanical dye educators, luxury bridal ribbon makers, and artisan craft e-commerce marketers.",
+        "buyer_use_case": "Atelier website hero banner, natural-dyeing workshop header, luxury bridal styling landing page, or craft-brand newsletter banner.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm cream-cotton board field with low surface contrast for effortless typography overlay.",
+        "differentiation_reason": "Shifts the source beeswax-seal stationery flat-lay into a tactile botanical textile-dyeing and silk ribbon atelier arrangement distinct from stationery envelopes and gift wrapping.",
+        "metadata_seed_keywords": [
+          "natural dyed silk ribbons",
+          "brass tailor shears flat lay",
+          "dried marigold craft gouache",
+          "atelier hero copy space",
+          "botanical dye studio backdrop"
+        ],
+        "trend_signal": "Rising 2027 slow-fashion, natural-pigment botanical dyeing, and heirloom haberdashery styling demand across wedding and craft retail.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Handmade Spring Stationery Envelope and Beeswax Seal Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Floristry & Spring Retail",
+      "theme": "Hand-Painted Coral Charm Peony Buds and White Stock Stems in Ribbed Glass Carafes Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit ivory paper, luminous coral-charm blush, creamy ivory stock blossom, muted blue-green peony leaf, clear ribbed crystal glass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, uncluttered warm sunlit-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for effortless copy placement. Grounded gracefully in the lower 38 percent along a pale oat-linen windowsill ledge is a cohesive fresh-floral still life of three unbranded vertically ribbed clear crystal glass carafes of varied heights holding cupped semi-open Coral Charm peony buds transitioning softly from luminous coral-rose to pale apricot-cream, fragrant upright spires of creamy-white stock blossoms, and muted blue-green peony leaves resting in luminous water. Soft diffused spring morning daylight illuminates delicate ribbed glass refractions and organic watercolor granulation. Deliver one opaque full-bleed raster background strictly free of readable text, letters, numbers, labels, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, florist tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated magenta, cartoon outlines, anthropomorphic elements",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and delicate mineral-pigment granulation on cold-press cotton paper highlighting luminous vertically ribbed glass carafes and soft spring morning daylight.",
+        "buyer_persona": "Luxury floral designers, spring bridal planners, boutique gift retailers, and seasonal lifestyle social media teams.",
+        "buyer_use_case": "Vertical mobile story promotion, May–June peony season florist campaign, bridal shower digital invite, or spring-summer retail announcement.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm sunlit-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Refreshes the source peach ranunculus and freesia vases with iconic late-spring Coral Charm peony buds and creamy stock spires arranged in clear ribbed glass carafes.",
+        "metadata_seed_keywords": [
+          "coral charm peony watercolor",
+          "ribbed glass carafe floral",
+          "white stock spring botanical",
+          "vertical florist story backdrop",
+          "cold press mobile copy space"
+        ],
+        "trend_signal": "Peak 2027 late-spring peony season and elevated coastal-garden floral social campaign licensing demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Peach Ranunculus and White Freesia in Ribbed Glass Vases Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

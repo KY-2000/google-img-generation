@@ -1,0 +1,577 @@
+{
+  "run_id": "TF_REMIX_LIFESTYLE_W48R01_20261209_r111013",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:13+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 cross-season style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w48r01_20261204_r141508.json preserving all 14 distinct craft flat-lay, linen textile scan, matte packaging product photography, handblown glass still life, hospitality menu folio, die-cut paper lace, diamond-lozenge wood engraving, contemporary papercut food corners, ink-accented food border, high-key parchment confection photo, curved rim frame still life, carved wood object still life, blank magnetic gift box flat-lay, and editorial porcelain still-life disciplines while shifting cleanly into 2027 Spring/Summer & Evergreen commercial subjects.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+      "source_run_id": "TF_REMIX_HOL_W48R01_20261204_r141508",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W48_r01.json",
+        "agy_remix_image_holiday_w48r01_20261204_r103008.json",
+        "agy_remix_image_holiday_w48r01_20261204_r141508.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 cross-season 2027 Spring/Summer & Evergreen batch_swap remix of W48 R01 strictly locking all 14 craft, textile, packaging, glass, hospitality, engraving, papercut, culinary, and porcelain media, aspect ratios, and copy-space geometries while replacing all prior Q4 and festival motifs with fresh spring-summer and year-round high-conversion commercial assets.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Stitched Linen Pennant Flags and Cotton Tassel Summer Garland with Ivory Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "soft dusty sage linen, pale buttercream cloth, muted terracotta rose, natural cotton twine, warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable summer craft design component for boutique event stationers, suited to vertical garden-party invitations and artisanal market stories.\nSubject: Show three small hand-stitched triangular washed-linen pennant flags alternating soft dusty-sage, pale buttercream, and muted terracotta-rose woven cloth with neat fine perimeter running stitches, separated along a slender natural cotton twine cord by two petite knotted raw-cotton tassels. Every stitched hem, woven linen fiber, and soft knotted tassel thread must appear physically consistent and craft-authentic.\nComposition: Single vertical 9:16 overhead flat lay. Anchor the gently curved pennant-and-tassel garland entering cleanly from the upper-left and left boundary, leaving at least the middle-right two-thirds as uninterrupted warm-ivory paper with mobile-safe top and bottom margins.\nArt style: Commercial Heritage Textile Craft Flat Lay with authentic raw-edge stitching, tactile linen slubs, crisp twine geometry, and restrained sunlit color.\nLight and finish: Soft overhead daylight casting delicate shallow fabric shadows with matte print-ready brightness.\nConstraints: One flat raster component, zero pleated rosettes, plastic pennants, neon bunting, confetti, letters, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "paper rosettes, plastic party flags, neon bunting, confetti, balloons, impossible stitching, plastic gloss, gibberish text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Commercial Heritage Textile Craft Flat Lay featuring hand-stitched sage, buttercream, and terracotta linen pennants with cotton tassels along twine.",
+        "buyer_persona": "Boutique event stationer, nursery-decor brand marketer, and summer farmers-market promoter.",
+        "buyer_use_case": "Vertical garden-party invitation panel, summer craft-fair mobile story, and baby-shower card.",
+        "copy_space": "Stitched linen pennants and tassels confined to upper-left and left margin; middle-right two-thirds smooth warm-ivory paper.",
+        "differentiation_reason": "Cross-season 2027 shift from accordion-pleated evergreen paper rosettes (R2) to hand-stitched linen pennants and cotton tassels for warm-season celebrations.",
+        "metadata_seed_keywords": [
+          "linen pennant summer garland",
+          "hand stitched bunting flat lay",
+          "cotton tassel vertical invitation",
+          "sage terracotta craft copy space"
+        ],
+        "trend_signal": "Hand-stitched natural linen bunting aligns with eco-conscious 2027 summer gatherings, bridal showers, and artisanal markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Accordion-Pleated Evergreen and Cream Paper Medallion Rosettes Garland with Ivory Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Soft Sky-Blue and Warm Ivory Fine Herringbone Washed Summer Linen Textile Scan",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "soft washed sky blue, warm ivory flax, pale coastal chambray shadow, natural unbleached linen fleck",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable spring-summer textile background for coastal resortwear brands, home-linen designers, and airy seasonal e-commerce web headers.\nSubject: Present one continuous flat woven fine herringbone washed summer flax-linen textile plane displaying disciplined alternating narrow V-shaped twill chevron columns woven from soft washed sky-blue and warm ivory flax yarns with delicate natural unbleached linen slubs. Render authentic breathable washed-linen matte texture, crisp fine diagonal twill crossings, and subtle organic yarn variation.\nComposition: Single horizontal 16:9 level macro copy-stand crop naturally continuing beyond all four borders, maintaining calm small-to-medium woven rhythm and low glare so overlaid headlines or badges sit effortlessly over the surface.\nArt style: High-Fidelity Commercial Textile Scan with authentic tactile washed-flax fibers, breezy coastal color restraint, and zero digital moire.\nLight and finish: Even diffuse copy-stand daylight revealing crisp linen weave without garment folds, wrinkles, or heavy cast shadows.\nConstraints: One flat raster textile background, zero brushed wool nap, plaid grids, denim seams, clothing tags, letters, logos, watermarks, or verified seamless-tile claims.",
+      "negative_prompt": "brushed wool flannel, heavy tweed, plaid grid, denim seams, garment wrinkles, clothing tags, digital moire, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Fidelity Commercial Textile Scan showcasing fine sky-blue and warm-ivory washed summer herringbone linen with delicate flax slubs.",
+        "buyer_persona": "Coastal apparel marketer, luxury bedding art director, and boutique summer packaging designer.",
+        "buyer_use_case": "Spring-summer lookbook masthead, home-linen web hero backdrop, and tactile stationery texture.",
+        "copy_space": "Full-bleed soft low-contrast washed herringbone linen surface engineered for crisp external logo or headline overlays.",
+        "differentiation_reason": "Cross-season 2027 shift from deep pine brushed wool-flannel herringbone (R2) to breathable sky-blue and ivory washed summer flax linen.",
+        "metadata_seed_keywords": [
+          "sky blue herringbone linen scan",
+          "washed summer flax textile background",
+          "coastal chambray woven fabric",
+          "editorial linen header texture"
+        ],
+        "trend_signal": "Airy sky-blue and ivory washed herringbone linen is a leading quiet-coastal texture across 2027 homeware and apparel campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Deep Pine and Warm Ivory Herringbone Brushed Wool-Flannel Textile Scan",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unbranded Matte Terracotta Hexagonal Apothecary Tea Tin with Brushed Brass Lid",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "matte warm terracotta, brushed satin brass, smooth warm cream backdrop, soft neutral studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original evergreen packaging component for specialty botanical tea, artisan spice, and apothecary gifting art directors and moodboards.\nSubject: Show one sculptural unprinted matte warm-terracotta hexagonal metal apothecary tea tin laid horizontally at a gentle diagonal, with its fitted brushed-brass hexagonal slip lid eased ajar by half an inch to reveal a recessed brushed-brass inner rim. Render crisp faceted edges, powder-coated matte terracotta finish, satin brass grain, and completely blank surfaces free of stickers or prints.\nComposition: Horizontal 16:9 studio flat lay placing the hexagonal tea tin cleanly inside the lower-right third over a smooth warm-cream backdrop, preserving the entire left half and upper center completely empty for headlines.\nArt style: Premium Retail Packaging Product Photography with exact faceted geometry and quiet contemporary luxury.\nLight and finish: Broad upper-left studio softbox casting soft grounded facet shadows without glossy metallic hotspots.\nConstraints: One flat raster component, zero round cylinders, ribbons, loose tea, text, logos, or watermarks.",
+      "negative_prompt": "round cylinder tube, paperboard box, ribbons, bows, loose tea leaves, fake labels, packaging grids, harsh metallic glare, text, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Retail Packaging Product Photography spotlighting a minimalist matte terracotta hexagonal tea caddy with a slightly ajar brushed-brass lid.",
+        "buyer_persona": "Specialty herbal-tea brand designer, artisanal pantry marketer, and luxury apothecary art director.",
+        "buyer_use_case": "Botanical tea launch hero banner, e-commerce gift-collection header, and retail packaging moodboard.",
+        "copy_space": "Hexagonal terracotta tea tin anchored neatly in lower-right third; broad uninterrupted warm-cream left half and upper center.",
+        "differentiation_reason": "Cross-season 2027 shift from sage cylindrical paperboard gift tube (R2) to an architectural matte terracotta hexagonal apothecary tin with brushed brass lid.",
+        "metadata_seed_keywords": [
+          "blank hexagonal tea tin mockup",
+          "matte terracotta apothecary packaging",
+          "brushed brass lid caddy hero",
+          "artisan tea retail background"
+        ],
+        "trend_signal": "Powder-coated matte terracotta tins with brushed brass lids command strong evergreen demand across herbal tea and wellness brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Unbranded Matte Sage Cylindrical Gift Tube with Recessed Kraft Collar",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Ribbed Sea-Glass Aqua and Pale Amber Handblown Glass Float Ornaments at Upper Right on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent sea-glass aqua, sunlit pale amber, matte seafoam pearl, brushed aged brass, warm vanilla cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original coastal summer luxury component for resort retail vertical stories, spa gift e-cards, and sunlit homeware announcements.\nSubject: Display three hand-blown artisanal coastal ribbed glass float ornaments (rounded organic buoy and teardrop silhouettes with delicate vertical ribs and aged-brass hanging loops) suspended at staggered heights near the upper-right corner from ultra-fine natural linen threads: one translucent sea-glass aqua, one sunlit pale-amber, and one satin seafoam-pearl float. Capture realistic optical wall thickness and restrained sunlit reflections without glitter.\nComposition: Vertical 9:16 studio still life confining all three suspended glass floats strictly within the upper-right quarter while slender threads exit the top border, keeping the broad center, bottom, and left smooth vanilla cream.\nArt style: Classic Premium Handblown Glass Still Life with faithful glass optics and calm coastal elegance.\nLight and finish: Soft large-area upper-left daylight producing refined refracted aqua-and-amber warmth without artificial bokeh.\nConstraints: One flat raster component, zero fishing nets, glitter, plastic spheres, text, logos, or watermarks.",
+      "negative_prompt": "fishing net, coarse rope, glitter, plastic spheres, water droplets, artificial bokeh, string tangles, beach sand, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Handblown Glass Still Life showcasing suspended sea-glass aqua, sunlit amber, and seafoam-pearl ribbed glass floats on vanilla cream.",
+        "buyer_persona": "Coastal home-decor marketer, luxury resort social designer, and sunlit lifestyle e-card publisher.",
+        "buyer_use_case": "Vertical summer homeware social story, boutique resort gift card, and coastal collection announcement.",
+        "copy_space": "Suspended handblown ribbed glass floats restricted strictly to upper-right quarter; wide smooth vanilla-cream center, bottom, and left.",
+        "differentiation_reason": "Cross-season 2027 shift from smoked forest-green ribbed glass onions (R2) to coastal sea-glass aqua and sunlit pale-amber handblown glass float ornaments.",
+        "metadata_seed_keywords": [
+          "sea glass aqua float ornament",
+          "handblown ribbed glass still life",
+          "coastal summer vertical cream story",
+          "pale amber glass copy space"
+        ],
+        "trend_signal": "Translucent sea-glass aqua and warm sunlit amber glassware evoke effortless modern coastal luxury for 2027 home and spa campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Ribbed Honey-Amber and Forest-Green Glass Onion Ornaments at Upper Right on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Raw Sand-Linen Hardcover Cafe Menu Folio with Woven Elastic Corner Band",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "raw sand linen bookcloth, warm oat woven elastic, crisp pale warm ivory surface, subtle neutral shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable year-round hospitality design component for contemporary cafés, coastal bistros, and bakery-brunch studios, ideal for tasting-menu presentations and reservation web heroes.\nSubject: Show one closed unprinted raw sand-linen hardcover café menu folio featuring authentic fine-slub woven bookcloth texture, sharp clean mitered cover corners, and one taut neutral oat-toned woven elastic strap stretched cleanly diagonally across its lower-right cover corner. Keep the entire hardcover planar and completely blank without printed restaurant names, plates, glassware, greenery, or silk ribbons.\nComposition: Single horizontal 16:9 direct overhead flat lay placing the closed raw sand-linen menu folio cleanly as a strong architectural rectangle at the far right over a smooth pale warm-ivory surface, reserving a spacious uninterrupted left copy field for reservation headlines, brunch hours, and event details.\nArt style: Clean Editorial Hospitality Flat Lay highlighting tactile natural linen bookcloth weave, crisp woven elastic tension, and sunlit modern dining calm.\nLight and finish: Large north-facing diffused soft daylight with restrained grounded contact shadow.\nConstraints: One flat raster component, zero dark leather covers, metal rivets, brass clips, dishes, coffee cups, text, logos, or watermarks.",
+      "negative_prompt": "black leatherette, brass screw posts, metal clips, silk ribbon bookmark, printed menu text, coffee cups, plates, silverware, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Editorial Hospitality Flat Lay pairing a raw sand-linen hardcover café menu folio and oat woven elastic corner band against pale warm ivory.",
+        "buyer_persona": "Contemporary café brand designer, coastal bistro marketer, and boutique hotel F&B art director.",
+        "buyer_use_case": "Summer brunch reservation web hero, artisanal café menu mockup, and hospitality brand presentation slide.",
+        "copy_space": "Closed raw sand-linen menu folio anchored cleanly at far right; expansive smooth pale warm-ivory left copy field.",
+        "differentiation_reason": "Cross-season 2027 shift from charcoal leatherette with brass screw-posts (R2) to sunlit raw sand-linen bookcloth with a tactile woven elastic corner band.",
+        "metadata_seed_keywords": [
+          "blank sand linen menu folio",
+          "elastic band cafe menu mockup",
+          "minimal hospitality flat lay",
+          "bistro reservation web banner"
+        ],
+        "trend_signal": "Sunlit raw-linen bookcloth menu covers with minimal elastic bands are the defining aesthetic of 2027 specialty cafés and Mediterranean bistros.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Charcoal-Slate Pebbled Leatherette Holiday Menu Board with Antique Brass Screw-Posts",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Die-Cut Pressed Fern-Frond and Botanical Eyelet Paper Lace Border on Warm Sand Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp ivory cotton paper, warm sand taupe cardstock, soft champagne shadow, subtle pearl edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original botanical stationery component for wedding invitation studios, garden-event planners, and luxury greeting-card publishers.\nSubject: Show one sturdy continuous interconnected strip of crisp ivory-white die-cut paper lace shaped from repeating pressed fern-frond silhouettes linked seamlessly by dainty circular botanical eyelet cutouts and fine curved stem bridges. Every paper bridge and negative perforation must appear physically robust and continuously joined, exhibiting genuine uncoated cotton thickness and crisp precision cut edges.\nComposition: Vertical 9:16 overhead studio photograph on smooth matte warm sand-taupe cardstock. Confine the continuous ivory fern-and-eyelet lace border strictly along the bottom margin and lower-right edge, keeping the entire upper two-thirds calm uninterrupted copy space.\nArt style: Precision Die-Cut Commercial Stationery Photograph with clean botanical cutwork, subtle edge lift, and heirloom neutrality.\nLight and finish: Soft directional daylight from upper right casting fine crisp shadows onto sand card.\nConstraints: One flat raster component, zero geometric stars, detached scraps, foil, text, logos, or watermarks.",
+      "negative_prompt": "geometric stars, detached floating paper, red paper cutting, metallic foil, glitter, real green leaves, messy cutouts, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Precision Die-Cut Commercial Stationery Photograph pairing crisp ivory pressed-fern and eyelet paper lace against matte warm sand-taupe cardstock.",
+        "buyer_persona": "Luxury wedding invitation designer, botanical greeting-card publisher, and fine stationery art director.",
+        "buyer_use_case": "Vertical botanical wedding invitation, spring bridal-shower card, and luxury garden-event flyer.",
+        "copy_space": "Ivory die-cut fern-frond paper lace along bottom and lower right; smooth warm sand-taupe upper two-thirds.",
+        "differentiation_reason": "Cross-season 2027 shift from scalloped star-and-swag cutwork (R2) to an evergreen pressed fern-frond and botanical eyelet die-cut paper lace border.",
+        "metadata_seed_keywords": [
+          "die cut fern paper lace",
+          "botanical eyelet stationery border",
+          "ivory cutwork sand card",
+          "wedding invitation paper macro"
+        ],
+        "trend_signal": "Organic botanical die-cut paper lace over neutral sand cardstock resonates strongly with quiet-luxury 2027 wedding and stationery buyers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Die-Cut Scalloped Winter-Star and Swag Arch Paper Lace Border on Warm Sand Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Botanical Honeybee and Wildflower Diamond Lozenge Wood Engraving on Warm Ochre",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit ochre paper, deep espresso-charcoal ink, parchment ivory cream, muted antique umber line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable botanical heritage wood-engraving editorial component for artisanal honey producers, organic apothecary brands, and craft stationery designers.\nSubject: Render one crisp hand-engraved vertical diamond-lozenge heritage crest depicting an anatomically credible European honeybee with finely hatched veined wings, segmented thorax, and delicate legs centered cleanly in poised vertical flight. Frame the interior top and bottom points of the elongated diamond lozenge with compact finely engraved meadow wildflower sprigs (small chamomile blossoms and clover leaves)—strictly free of letters, calendar numerals, banner ribbons, or copied historical seals.\nComposition: Single horizontal 16:9 editorial print background placing the vertical diamond-lozenge engraved crest cleanly inside the right third over a flat warm-ochre paper ground. Preserve the entire left and central two-thirds as calm uninterrupted warm-ochre copy space for buyer-added headlines and logos.\nArt style: Classic Commercial Heritage Wood Engraving with disciplined varying etched line weights, crisp crosshatching, espresso-and-cream print ink contrast, and strong banner readability.\nLight and finish: Even flat archival print illumination with gentle matte paper tooth.\nConstraints: One flat raster component, zero circular crests, animal quadrupeds, clouds, letters, numerals, logos, or watermarks.",
+      "negative_prompt": "round circular medallion, octagonal frame, goat, mammals, auspicious clouds, banner text, numerals, cartoon bee, extra wings, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Heritage Wood Engraving featuring an anatomically detailed honeybee and wildflower sprigs inside a vertical diamond lozenge on warm ochre.",
+        "buyer_persona": "Artisanal honey and pantry packaging designer, organic skincare brand studio, and editorial print art director.",
+        "buyer_use_case": "Artisanal food website hero banner, organic apothecary editorial cover, and heritage craft stationery card.",
+        "copy_space": "Vertical diamond-lozenge engraved honeybee crest in right third; expansive uninterrupted warm-ochre left-center field.",
+        "differentiation_reason": "Cross-season 2027 shift from vermilion zodiac goat diamond engraving (R2) to an evergreen botanical honeybee and wildflower diamond lozenge engraving on warm ochre.",
+        "metadata_seed_keywords": [
+          "honeybee diamond wood engraving",
+          "botanical wildflower lozenge crest",
+          "ochre heritage print banner",
+          "artisanal honey packaging engraving"
+        ],
+        "trend_signal": "Heritage wood-engraved pollinator and wildflower crests deliver strong commercial crossover across gourmet pantry, honey, and clean beauty brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "2027 Year of the Goat Diamond Lozenge Wood Engraving with Auspicious Clouds on Vermilion",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Fresh Sun-Ripened Peaches and Trailing Mint Leaves Contemporary Papercut Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit apricot peach, soft coral blush, fresh spearmint green, pale butter yellow, warm cream card",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable summer orchard culinary design component for artisanal gelaterias, fruit-forward bakeries, farmers-market promoters, and sunlit social marketers.\nSubject: Construct an inviting, cheerful corner framing arrangement of plump sun-ripened whole and halved peaches crafted from layered soft apricot, warm coral-blush, and pale golden cardstock pieces with neat stone-hollow detailing, nestled beside crisp matte spearmint trailing leaf cutouts and two tiny butter-yellow decorative paper-cut blossom dots. Render every element cleanly as layered contemporary matte paper-cut shapes with crisp scissor-cut edges—avoiding baskets, bowls, plates, hands, or full tabletop scenes.\nComposition: Single vertical 9:16 composition confining the layered cut-paper peaches and trailing mint leaves strictly to the upper-left and lower-right corners, preserving an expansive clean central warm-cream field and safe mobile top and bottom interface margins.\nArt style: Contemporary Retail Papercut Food Illustration with crisp overlapping cardstock edges, joyful restrained summer color planes, and delicate paper separation shadows.\nLight and finish: Soft even studio illustration lighting with refined physical paper-edge relief.\nConstraints: One flat raster component, zero steamed buns, steamers, plates, cutlery, scattered confetti, text, logos, watermarks, or fake alpha claims.",
+      "negative_prompt": "steamed buns, bowls, fruit baskets, plates, spoons, hands, messy confetti, photorealistic fruit, water drops, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Retail Papercut Food Illustration pairing layered sunlit apricot-blush peaches and trailing spearmint leaves in opposite corners.",
+        "buyer_persona": "Summer bakery marketer, artisanal juice and gelato brand designer, and farmers-market social creator.",
+        "buyer_use_case": "Summer stone-fruit menu story, seasonal bakery preorder poster, and orchard festival invitation.",
+        "copy_space": "Upper-left and lower-right layered cut-paper peach corners framing a wide clear central warm-cream typography zone.",
+        "differentiation_reason": "Cross-season 2027 shift from steamed peach longevity buns (R2) to fresh sun-ripened orchard peaches and trailing mint leaves in contemporary cut-paper craft.",
+        "metadata_seed_keywords": [
+          "sun ripened peach papercut frame",
+          "summer orchard mint corner border",
+          "layered paper fruit vertical story",
+          "bakery summer menu copy space"
+        ],
+        "trend_signal": "Tactile paper-cut stone-fruit motifs (peaches, apricots) lead 2027 summer beverage, gelato, and pastry campaign visuals.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Steamed Longevity Peach Buns (Shoutao) and Jade Leaves Papercut Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Golden Focaccia Squares with Rosemary and Flaky Sea Salt Ink-Accented Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm off-white paper, golden olive-oil crust amber, creamy sourdough ivory, fresh rosemary sage, fine ink charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Mediterranean culinary border for sourdough bakeries, Italian bistro menus, artisanal olive-oil brands, and gourmet catering banners.\nSubject: Illustrate three cleanly cut rectangular squares of golden-baked artisanal focaccia bread, showing dimpled olive-oil-brushed golden-amber crusts, airy creamy-ivory open sourdough crumb along the cut sides, tiny fresh sage-green rosemary needles tucked inside the baked dimples, and crisp scattered flakes of white sea salt. Render with controlled appetizing cookbook watercolor washes anchored by crisp minimal fine-ink contour accents—without cutting boards, plates, dipping oil bowls, knives, or dining tables.\nComposition: Single horizontal 16:9 illustration arranging the three staggered focaccia squares compactly along the bottom edge strictly within the lower quarter, leaving the broad upper and left three-quarters warm off-white and completely quiet for externally placed headlines and menu pricing.\nArt style: Clean Traditional Food Illustration with Ink Accents, classic editorial cookbook precision, gentle warm shading, and refined ink line weight.\nLight and finish: Soft illustrated warm side light with subtle grounded shadows.\nConstraints: One flat raster component, zero chopsticks, dipping bowls, wooden boards, cutlery, distorted bread geometry, text, logos, or watermarks.",
+      "negative_prompt": "cutting boards, plates, olive oil bowls, knives, chopsticks, tomatoes, messy crumbs, distorted bread shapes, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Traditional Food Illustration with Ink Accents depicting dimpled golden rosemary and flaky sea-salt focaccia squares in watercolor and fine ink.",
+        "buyer_persona": "Artisanal sourdough bakery marketer, Italian bistro menu designer, and gourmet catering brand studio.",
+        "buyer_use_case": "Bakery menu hero header, Mediterranean catering web banner, and artisanal olive-oil recipe card.",
+        "copy_space": "Compact bottom-quarter illustrated focaccia border preserving broad clean warm off-white upper and left space.",
+        "differentiation_reason": "Cross-season 2027 shift from pan-seared turnip cake slices (R2) to universally licensable golden rosemary and flaky sea-salt focaccia squares.",
+        "metadata_seed_keywords": [
+          "rosemary focaccia ink watercolor",
+          "artisan bread bakery menu border",
+          "sea salt focaccia food illustration",
+          "mediterranean cafe banner copy space"
+        ],
+        "trend_signal": "Editorial ink-and-watercolor sourdough focaccia studies enjoy broad year-round licensing across bakeries, cafés, and culinary blogs.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Pan-Seared Golden Turnip Cake (Lo Bak Go) Squares and Scallion Flecks Ink-Accented Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Glazed Candied Citrus Peel Strips and Crystallized Ginger Slices on Folded Matte Parchment Paper",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent candied orange amber, pale lemon gold, warm ginger honey, crisp matte parchment white, subtle warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable artisan confection packaging background for specialty patisseries, herbal-tea houses, gourmet pantry brands, and gift-box web banners.\nSubject: Photograph a neat curated grouping of luminous glazed candied orange and lemon peel strips beside three thinly sliced sugar-crystal-coated translucent crystallized ginger medallions resting cleanly atop one softly folded sheet of unprinted matte white parchment paper. Render authentic jewel-like golden citrus translucency, crisp fine natural sugar crystals catching gentle light, and clean dry confection edges—with zero plates, forks, branded wrappers, sticky syrup puddles, or hands.\nComposition: Single horizontal 16:9 high-key overhead studio photograph anchoring the candied citrus peel strips, ginger slices, and crisp folded parchment corner cleanly within the lower-right third while keeping the entire left half calm, bright matte parchment with delicate natural folds for independent headlines and pricing.\nArt style: High-Key Heritage Food Packaging Photograph with luminous culinary realism and hygienic modern commercial polish.\nLight and finish: Soft diffuse studio daylight creating gentle glowing amber translucency and soft grounded shadows.\nConstraints: One flat raster component, zero gelatin cubes, meat jerky, messy sugar spills, brand printing, labels, text, logos, or watermarks.",
+      "negative_prompt": "gelatin cubes, meat jerky, sticky syrup puddles, chocolate dip, messy loose sugar piles, plates, forks, fake package printing, labels, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Heritage Food Packaging Photograph contrasting luminous candied citrus peel strips and crystallized ginger against crisp creased matte parchment.",
+        "buyer_persona": "Gourmet confectioner marketer, boutique tea-house patisserie designer, and specialty food e-commerce studio.",
+        "buyer_use_case": "Artisan confection gift-box hero banner, gourmet pantry web header, and patisserie packaging concept.",
+        "copy_space": "Candied citrus peel and ginger grouped cleanly in lower-right third; broad calm folded matte parchment across left half.",
+        "differentiation_reason": "Cross-season 2027 shift from amber osmanthus jelly cubes (R2) to luminous glazed candied citrus peel strips and crystallized ginger on folded parchment.",
+        "metadata_seed_keywords": [
+          "candied citrus peel parchment photo",
+          "crystallized ginger confection flat lay",
+          "artisan patisserie high key hero",
+          "gourmet sweet copy space background"
+        ],
+        "trend_signal": "Sunlit artisanal candied citrus and botanical confections on creased white parchment deliver clean, high-converting gourmet packaging visuals.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Translucent Golden Osmanthus Jelly Squares (Guihua Gao) on Folded Matte Parchment Paper",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handwoven Natural Seagrass Placemat Braided Rim Arc as an Open Summer Invitation Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "natural sun-dried seagrass oat, pale golden straw, warm linen ivory card, soft grazing shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original summer hospitality and coastal-craft framing component for alfresco dinner invitations, resort dining events, and lifestyle stories.\nSubject: Study strictly the graceful curved outer braided rim arc of a circular handwoven natural seagrass placemat showing neat concentric coiled straw twists, tight fiber binding stitches, and sun-dried oat-and-gold tonal variation. Present only a poised curved crescent woven-rim segment entering cleanly along the lower right and bottom edge of an unmarked warm-linen card.\nComposition: Vertical 9:16 overhead studio still life preserving an expansive uninterrupted warm-linen upper and central two-thirds for vertical invitation typography while confining the tactile curved seagrass rim neatly to the lower-right margin.\nArt style: Traditional Coastal Craft Product Detail with authentic woven natural-fiber relief and calm resort restraint.\nLight and finish: Gentle grazing morning daylight from the left revealing warm straw texture and shadow.\nConstraints: One flat raster component, zero wood trays, full round mats, tableware, text, logos, or watermarks.",
+      "negative_prompt": "dark walnut wood, lacquered tray, bamboo steamer, full round placemat, plates, napkins, cutlery, distorted ellipse, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Coastal Craft Product Detail contrasting a coiled natural seagrass braided rim arc against warm pale linen card.",
+        "buyer_persona": "Coastal resort event designer, alfresco dining invitation studio, and summer homeware marketer.",
+        "buyer_use_case": "Vertical summer dinner-party invitation, coastal restaurant event cover, and resort lifestyle story.",
+        "copy_space": "Curved braided seagrass rim arc confined to lower right and bottom; upper and central two-thirds smooth warm linen.",
+        "differentiation_reason": "Cross-season 2027 shift from turned dark-walnut tea-tray rim (R2) to a sun-dried braided natural seagrass placemat rim arc for open summer invitations.",
+        "metadata_seed_keywords": [
+          "braided seagrass rim invitation frame",
+          "woven coastal placemat border",
+          "summer alfresco dining story",
+          "minimal linen craft copy space"
+        ],
+        "trend_signal": "Organic braided seagrass accents bring immediate resort-table authenticity to summer hospitality invitations and coastal brand storytelling.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Turned Dark-Walnut Lacquered Round Tea-Tray Rim Arc as an Open Invitation Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Carved Olive-Wood Mortar Corner and Dried Lavender Buds Still Life on Pale Oat Linen",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm swirled honey olive-wood, rich espresso wood grain, dusty Provence lavender violet, pale oat linen cloth",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Mediterranean culinary and botanical-wellness component for vertical artisanal kitchenware posts, herbal apothecary promotions, and culinary invitations.\nSubject: Show strictly one clean curved edge corner of a hand-carved swirled-grain Mediterranean olive-wood culinary mortar resting along the bottom and lower-right margin of calm finely woven pale oat-linen cloth, accented sparingly by a tidy pinch of dusty-violet dried lavender buds beside its satin-carved lip. Render authentic honey-and-espresso figured olive-wood grain and delicate dried buds completely unmarked without pestles or clutter.\nComposition: Vertical 9:16 overhead studio still life confining the partial olive-wood mortar rim and tidy lavender buds cleanly to the bottom and lower right while preserving the broad upper and central pale oat-linen zone.\nArt style: High-Key Product Still Life for Retail Graphics with authentic tactile woodcraft and editorial restraint.\nLight and finish: Soft top-left diffused daylight producing gentle rim highlights and fine grounded shadows.\nConstraints: One flat raster component, zero pestles, beads, spice jars, bouquets, text, logos, or watermarks.",
+      "negative_prompt": "beads, wooden counting frame, pestle, glass jars, fresh lavender bouquet, messy scattered herbs, kitchen counter, green felt, text, logos",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Product Still Life for Retail Graphics framing a carved olive-wood mortar edge and tidy dried lavender buds on pale oat linen.",
+        "buyer_persona": "Botanical apothecary marketer, artisanal kitchenware brand designer, and Mediterranean culinary publisher.",
+        "buyer_use_case": "Vertical herbal-wellness promotion story, farm-to-table workshop flyer, and Mediterranean pantry post.",
+        "copy_space": "Carved olive-wood mortar edge and small lavender buds confined along bottom and lower right; spacious calm pale oat-linen upper and central zone.",
+        "differentiation_reason": "Cross-season 2027 shift from rosewood counting-frame corner (R2) to a Mediterranean carved olive-wood mortar corner with dried lavender buds on pale oat linen.",
+        "metadata_seed_keywords": [
+          "carved olive wood mortar flat lay",
+          "dried lavender oat linen background",
+          "mediterranean herbal wellness story",
+          "artisan kitchen craft copy space"
+        ],
+        "trend_signal": "Figured Mediterranean olive wood paired with dried Provence lavender bridges culinary, clean beauty, and slow-living 2027 editorial trends.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Carved Rosewood Abacus Corner and Smooth Wooden Beads on Pale Oat Linen",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Matte Sage-Green Magnetic-Flap Keepsake Gift Box with Grosgrain Ribbon Tab",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "matte soft sage green, warm chalk ivory backdrop, pale oat grosgrain ribbon tab, refined studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original evergreen luxury packaging mockup background for clean-beauty skincare, bridal gifting, artisanal fragrance, and e-commerce web headers.\nSubject: Feature one closed unprinted matte soft sage-green rigid rectangular magnetic-flap keepsake gift box viewed overhead, showing sharp mitered paperboard edges, a flush horizontal magnetic-flap closure seam along the front edge, and one tidy centered pale-oat woven grosgrain ribbon pull-tab peeking neatly out. Render authentic uncoated heavy paperboard grain and a completely planar blank sage lid for buyer logos.\nComposition: Horizontal 16:9 overhead studio flat lay anchoring the complete closed magnetic gift box cleanly inside the right half over smooth warm chalk-ivory while keeping the entire left half calm and unobstructed for headlines.\nArt style: Modern Premium Gift Packaging Flat Lay with crisp box edges, satin-matte finish, and restrained shadows.\nLight and finish: Broad soft overhead studio daylight casting crisp shallow shadows along the lid and tab.\nConstraints: One flat raster component, zero open boxes, sliding drawers, ribbon bows, text, logos, or watermarks.",
+      "negative_prompt": "open gift box, sliding drawer tray, red paper sleeve, big ribbon bow, tissue paper, shopping bag, warped corners, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Modern Premium Gift Packaging Flat Lay highlighting a closed matte sage-green magnetic-flap keepsake box with a pale-oat grosgrain pull-tab.",
+        "buyer_persona": "Clean-beauty skincare packaging designer, bridal gift-box curator, and luxury D2C e-commerce marketer.",
+        "buyer_use_case": "Skincare gift-set launch banner, bridesmaid keepsake mockup, and minimalist brand hero header.",
+        "copy_space": "Planar blank matte sage-green box lid on right half for logo compositing plus broad unobstructed warm chalk-ivory left half.",
+        "differentiation_reason": "Cross-season 2027 shift from vermilion sliding-drawer box (R2) to an evergreen matte sage-green magnetic-flap keepsake gift box with woven grosgrain tab.",
+        "metadata_seed_keywords": [
+          "blank sage green gift box mockup",
+          "magnetic flap keepsake box flat lay",
+          "grosgrain ribbon tab packaging",
+          "minimalist luxury ecommerce banner"
+        ],
+        "trend_signal": "Matte sage-green magnetic keepsake boxes are the premier packaging aesthetic for 2027 botanical skincare, fragrance, and bridal gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Blank Deep Vermilion Rigid Sliding Drawer Gift Box with Antique Gold Pull Ribbon",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Matte Ivory Porcelain Espresso Demitasse Saucer and Brass Demitasse Spoon on Pearl Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm matte porcelain ivory, brushed satin brass, luminous pearl cotton paper, delicate soft shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original evergreen specialty-coffee and hospitality advertising background for artisan roasters, European café studios, and luxury lookbooks.\nSubject: Arrange two poised minimalist unbranded café tableware objects from a slightly elevated overhead angle on one smooth pearl-ivory unprinted cotton sheet: one refined matte-ivory porcelain espresso demitasse saucer with a subtle recessed well and clean thin rim resting beside one slender brushed satin-brass demitasse spoon placed parallel at its right edge. Show silky porcelain smoothness and warm brushed brass grain.\nComposition: Horizontal 16:9 still life anchoring both minimalist objects cleanly at the far lower right while leaving the expansive left and upper center as calm uninterrupted pearl-ivory copy space.\nArt style: Elegant Editorial Porcelain Product Still Life with refined material contrast and understated hospitality luxury.\nLight and finish: Quiet diffuse morning daylight casting delicate soft-edged contact shadows on pearl paper.\nConstraints: One flat raster component, zero cups, liquid stains, coffee beans, bamboo scoops, text, logos, or watermarks.",
+      "negative_prompt": "tea strainer, bamboo scoop, espresso cup, coffee stains, coffee beans, croissants, cluttered cafe table, chrome mirror glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Editorial Porcelain Product Still Life uniting a matte-ivory porcelain demitasse saucer and brushed satin-brass spoon on smooth pearl cotton paper.",
+        "buyer_persona": "Specialty coffee roaster designer, boutique hotel café marketer, and editorial hospitality art director.",
+        "buyer_use_case": "Specialty coffee subscription hero banner, café brand lookbook cover, and minimalist hospitality web header.",
+        "copy_space": "Porcelain demitasse saucer and brass spoon grouped cleanly at far lower right; broad uninterrupted pearl-ivory left and upper center.",
+        "differentiation_reason": "Cross-season 2027 shift from porcelain tea strainer and bamboo rest (R2) to an evergreen European-inspired matte porcelain demitasse saucer and brushed brass spoon.",
+        "metadata_seed_keywords": [
+          "porcelain demitasse saucer flat lay",
+          "brass espresso spoon pearl card",
+          "minimalist specialty coffee banner",
+          "editorial cafe hospitality copy space"
+        ],
+        "trend_signal": "Minimalist matte porcelain and brushed brass coffee details offer high evergreen conversion across specialty cafés and luxury hospitality brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 14,
+          "source_asset_id": "",
+          "source_theme": "Matte Ivory Porcelain Tea Strainer and Carved Bamboo Scoop Rest on Pearl Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

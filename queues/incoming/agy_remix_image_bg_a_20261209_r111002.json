@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BG_A_20261209_r111002",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked remix of agy_remix_image_bg_20261204_r101601.json preserving item 1's 16:9 matte editorial gouache right-42% flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent cold-press botanical watercolor lower-38% windowsill apothecary-vessel / upper-60% copy-space composition, refreshed for 2027 ceramic pottery studio craft tools and fresh-picked chamomile with lemon verbena stems.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101601.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101601",
+      "remix_round": 2,
+      "avoided_prior_remixes": [
+        "agy_image_bg_20261202_r023705.json",
+        "agy_remix_image_bg_20261204_r101601.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Preserve item 1's 16:9 matte gouache right-anchor flat-lay and item 2's 9:16 cold-press watercolor windowsill glass-bottle layout 1:1 while refreshing subjects to terracotta ceramic studio tools and chamomile-lemon verbena stems with adapted 2027 Spring/Summer palettes.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Artisanal Craft & Creative Studios",
+      "theme": "Artisanal Ceramic Pottery Studio Tools and Raw Terracotta Clay Flat-Lay Right-Anchor Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm unbleached canvas ivory, raw earthy terracotta clay, smooth beechwood rib tan, muted kiln stoneware gray, soft brushed brass wire",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm unbleached-ivory copy-safe surface completely free of clutter for crisp headlines, course titles, and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded artisanal ceramic pottery tools and raw clay materials: a neatly wedged block of earthy raw terracotta clay showing subtle wire-cut texture, a curved smooth beechwood pottery rib, a brushed-brass clay-cutting wire with turned wooden toggles, a slender metal loop trimming tool, a small natural sea sponge, and one tiny unglazed speckled stoneware pinch cup resting over a folded raw canvas apron corner. Soft directional morning studio light casts gentle, realistic shadows across the matte cotton grain. Strictly unbranded, physically grounded craft objects rendered as one opaque full-bleed raster background with zero readable text, letters, numbers, maker marks, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, letters, numbers, brand stamps, maker marks, logos, trademarks, watermarks, price tags, fake UI, people, hands, faces, 4-panel grid, collage, floating icons, cluttered left side, harsh neon lighting, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning studio shadows and grounded material contrast across raw terracotta clay, beechwood ribs, brass wire, and unglazed stoneware.",
+        "buyer_persona": "Independent ceramic studios, craft workshop platforms, artisanal homeware e-commerce brands, and creative-living editorial designers.",
+        "buyer_use_case": "Pottery class landing-page hero banner, artisanal ceramics brand header, creative workshop newsletter backdrop, or maker-market web banner.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm unbleached-ivory cotton-board field with low surface contrast for clean headline overlay.",
+        "differentiation_reason": "Reimagines the source botanical skincare spa flat-lay into a tactile terracotta pottery and ceramicist tool flat-lay while avoiding all prior architectural swatch and beauty-bottle motifs.",
+        "metadata_seed_keywords": [
+          "pottery studio flat lay",
+          "terracotta clay tools gouache",
+          "ceramic craft hero banner",
+          "horizontal copy space backdrop",
+          "artisanal workshop background"
+        ],
+        "trend_signal": "Sustained 2027 hands-on slow-craft, pottery-studio workshop, and handmade stoneware e-commerce branding momentum.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Artisanal Botanical Skincare and Linen Spa Ritual Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Herbal Apothecary & Spring Botanical",
+      "theme": "Hand-Painted Fresh Picked Chamomile and Lemon Verbena Stems in Clear Apothecary Bottles Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit warm ivory paper, crisp chamomile white, golden button-center ochre, bright tender lemon-verbena green, clear glass pale mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper. The upper 60 percent forms a continuous, calm, uncluttered sunlit warm-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean vertical typography placement. Grounded gracefully in the lower 38 percent along a quiet pale oat-linen windowsill ledge is a cohesive spring botanical still life of three unbranded slender clear glass apothecary bottles of staggered heights holding freshly picked white chamomile daisies with sunny golden button centers and slender, pointed tender-green lemon verbena leaf stems standing in luminous clear water with subtle submerged stem refractions. Soft diffused spring morning daylight illuminates delicate glass highlights and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of readable text, letters, numbers, labels, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, apothecary labels, price tags, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated yellow, cartoon outlines, anthropomorphic elements",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and mineral-pigment granulation on textured cold-press cotton paper with luminous clear apothecary-bottle water refractions and fresh spring daylight.",
+        "buyer_persona": "Herbal tea brands, natural apothecary skincare marketers, boutique florists, and spring wellness social media creators.",
+        "buyer_use_case": "Vertical mobile story promotion, spring herbal-infusion campaign backdrop, wellness workshop flyer, or botanical tea seasonal announcement.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous sunlit warm-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Refreshes the source rooting kitchen-herb jars into sunlit blooming chamomile daisies and crisp lemon verbena sprigs in clear slender apothecary bottles.",
+        "metadata_seed_keywords": [
+          "chamomile lemon verbena watercolor",
+          "apothecary bottle spring floral",
+          "vertical botanical copy space",
+          "herbal tea story backdrop",
+          "cold press windowsill art"
+        ],
+        "trend_signal": "Peak Q1–Q2 2027 herbal infusion, calming chamomile wellness, and airy spring botanical mobile story licensing demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Fresh Culinary Herb Cuttings Rooting in Apothecary Glass Jars Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

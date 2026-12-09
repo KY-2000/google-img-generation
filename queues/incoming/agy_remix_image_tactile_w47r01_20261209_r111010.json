@@ -1,0 +1,343 @@
+{
+  "run_id": "TF_REMIX_TACTILE_W47R01_20261209_r111010",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:10+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r01_20261204_r141505.json transforming all 8 luxury tactile macro photography disciplines (letterpress foil card, textile fiber border, artisan cracker/bakery surface macro, slotted paper engineering, botanical dried-fruit skin microtexture, carved stratified relief edge, unrolled paper scroll with turned wooden dowel, and sculptural standing folded paper craft) completely into 2027 Spring/Summer and Evergreen palettes and materials with zero prior-round overlap.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+      "source_run_id": "TF_REMIX_HOL_W47R01_20261204_r141505",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r01.json",
+        "agy_remix_image_holiday_w47r01_20261204_r103005.json",
+        "agy_remix_image_holiday_w47r01_20261204_r141505.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 2027 Spring/Summer & Evergreen Tactile Macro W47 R01 remix: lock all 8 tactile studio macro photography mediums, structured prompt grammar, aspect ratios, and copy-space layouts while shifting 100% of surfaces and materials to botanical sage, unbleached flax, toasted sesame cracker, eucalyptus paperboard, sun-dried golden apricot, terracotta sand plaster, deckled cotton scroll, and apricot-sand folds.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blind-Embossed Botanical Sunburst Arcs and Champagne Foil on Pale Sage Cotton Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "pale botanical sage cotton, soft champagne gold foil, muted celadon shadow, matte mineral gray-green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Design a reusable luxury spring-summer botanical print texture for stationery art directors, suitable for wide editorial wedding headers and upscale skincare packaging sleeves with typography added later. Subject and material: Present one continuous sheet of thick heavyweight pale sage-green cotton rag cardstock photographed straight on. Sparse overlapping botanical sunburst arc impressions are formed by authentic shallow blind embossing pressed into the soft cotton fibers, with select radiating curved ridges catching subtle, slightly imperfect pale champagne-gold foil transfer. Show authentic fibrous rag grain, natural debossed bevel shadows, and realistic tiny metallic foil skips. Composition: Horizontal 16:9 full-bleed surface. Keep a broad calm matte pale-sage field across the left and center for dark charcoal typography while the blind-embossed sunburst arcs and champagne glints cluster subtly along the far right and upper edge. Art style: Luxury Foil Letterpress Macro Photography, tactile uncoated cotton, restrained metallic gleam, true physical scale. Lighting: Broad diffused studio side light producing soft relief shadows without harsh glare. Constraints: No text, numbers, printed ink florals, loose glitter, harsh glare, logos, watermarks, fake alpha, or seamless-tile claims.",
+      "negative_prompt": "harsh specular glare, metallic glitter confetti, printed ink florals, glossy plastic paper, crinkled card corners, dark moody shadows, lettering, logos, watermarks, seamless-pattern claims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Luxury Foil Letterpress Macro Photography on heavyweight pale sage cotton rag card with blind-embossed botanical sunburst arcs and restrained champagne-gold foil.",
+        "buyer_persona": "Luxury bridal stationery art director, botanical skincare designer, and hospitality marketer.",
+        "buyer_use_case": "Wide bridal suite hero header, clean-beauty packaging sleeve, and resort lookbook backdrop.",
+        "copy_space": "Expansive calm matte pale-sage left and center field; embossed champagne arcs gathered at far right.",
+        "differentiation_reason": "Transforms burgundy scalloped pine-scale silver-foil card (R2) into an airy 2027 pale sage cotton stock with blind-embossed botanical sunburst arcs and champagne foil.",
+        "metadata_seed_keywords": [
+          "pale sage cotton letterpress",
+          "champagne foil sunburst texture",
+          "blind emboss botanical stationery",
+          "luxury wedding card macro"
+        ],
+        "trend_signal": "Pale sage cotton rag paired with quiet champagne-gold foil leads 2027 luxury wedding, clean skincare, and botanical wellness packaging design.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Blind-Embossed Scalloped Pine-Scale Arcs and Antique Silver Foil on Deep Burgundy Cotton Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Combed Raw Unbleached Linen Flax Strands and Pale Gold Silk Thread Border on Soft Terracotta Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft sunbaked terracotta, raw unbleached flax beige, pale gold silk thread, warm clay shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Provide a warm tactile spring-summer textile edge border for fashion and interior retail designers producing vertical seasonal stories and natural-fiber lookbook pages. Subject and material: Show a slender loose sweep of combed raw unbleached linen flax strands gently interlaced with three ultra-fine twisted pale-gold silk embroidery threads lying strictly along the right edge of a matte soft terracotta cardstock plane. Individual natural flax fibers show crisp botanical sheen, organic wispy taper, subtle natural straw slubs, and soft grounded contact shadows—no woven fabric swatch, spool, synthetic ribbon, or sewing needles. Composition: Portrait 9:16 overhead macro photograph confining the flax-and-silk fiber edge exclusively to the far right quarter and lower-right corner while preserving a spacious uninterrupted matte soft-terracotta left-center field for crisp cream copy and clear top and bottom mobile UI safe zones. Art style: Studio Textile Fiber Macro Photography with sun-warmed organic fiber honesty, matte card grain, and soft directional light. Constraints: One original raster backdrop, zero lettering, brands, watermarks, thick yarn skeins, synthetic ribbon, loose glitter, or fake transparency.",
+      "negative_prompt": "thick yarn skeins, ribbon spools, sewing needles, woven cloth patches, frayed burlap scraps, metallic glare, glitter clouds, lettering, logos, watermarks, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Studio Textile Fiber Macro Photography contrasting raw unbleached linen flax strands and fine pale-gold silk threads against matte soft-terracotta cardstock.",
+        "buyer_persona": "Linen apparel campaign designer, Mediterranean home-textile marketer, and editorial art director.",
+        "buyer_use_case": "Vertical spring-summer linen launch story, organic homeware catalog cover, and brand promo.",
+        "copy_space": "Right-quarter combed flax-and-silk fiber border preserving a broad quiet terracotta left-center zone.",
+        "differentiation_reason": "Replaces cream merino wool and gold lurex on deep pine (R2) with breathable raw unbleached linen flax strands and pale gold silk thread on sunbaked soft terracotta.",
+        "metadata_seed_keywords": [
+          "unbleached linen flax macro",
+          "pale gold silk thread border",
+          "terracotta textile story background",
+          "natural fiber fashion backdrop"
+        ],
+        "trend_signal": "Unbleached raw flax and sun-warmed terracotta surfaces align closely with Spring/Summer 2027 sustainable linen fashion and artisan home-goods campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Combed Cream Merino Wool Yarn Strands and Gold Lurex Thread Border on Deep Pine Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Toasted Sesame Wafer Cracker Surface with Crisp Flaky Grain and Sea Salt Crystals",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm toasted oat gold, crisp honey crust, pale amber sesame, translucent sea-salt white, light wheat umber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a photorealistic artisan savory-bakery food-material background for gourmet cracker brands, specialty food packaging designers, and culinary hero banners. Subject and material: Depict one continuous baked artisanal toasted-sesame wafer cracker surface seen closely from directly above. Show authentic crisp flaky golden-oat laminated grain, delicate blistered bake pores, tiny golden-brown oven-toasted micro-crispness, unevenly embedded white and toasted-amber sesame seeds concentrated along the right third, and a restrained scatter of translucent flaky pyramid sea-salt crystals catching gentle raking light across the right side. Avoid cracker outlines, cheese boards, bowls, herbs, utensils, or tabletop scenes. Composition: Horizontal 16:9 full-bleed macro photograph keeping the left-central two-thirds smoother, evenly toasted, and calmer in warm golden-oat for crisp dark espresso editorial headlines while the sesame seeds and salt flakes add rich tactile contrast toward the right. Art style: Macro Artisan Bakery Surface Photography, genuine flaky crumb realism, clean warm daylight grading. Lighting: Soft diffuse overhead daylight with subtle low-angle relief. Constraints: Original food surface only, zero lettering, logos, watermarks, sweet frosting, crumb heaps, utensils, or seamless-tile claims.",
+      "negative_prompt": "sweet frosting, chocolate glaze, cut cracker silhouettes, plates, cheese slices, herb sprigs, utensils, messy crumb piles, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Macro Artisan Bakery Surface Photography revealing crisp flaky toasted-sesame wafer cracker grain and translucent sea-salt crystals concentrated along the right third.",
+        "buyer_persona": "Gourmet food packaging designer, artisan bakery marketer, and culinary editorial web designer.",
+        "buyer_use_case": "Artisan cracker box backdrop, gourmet picnic hero banner, and specialty deli web header.",
+        "copy_space": "Smoother golden-oat baked surface across left-central two-thirds providing clean contrast for dark text.",
+        "differentiation_reason": "Shifts from dark cocoa spiced biscuit with powdered sugar (R2) to a light, savory toasted-sesame wafer cracker surface with crisp flaky grain and sea-salt crystals.",
+        "metadata_seed_keywords": [
+          "toasted sesame cracker texture",
+          "sea salt wafer bakery macro",
+          "artisan flatbread surface background",
+          "gourmet savory packaging backdrop"
+        ],
+        "trend_signal": "Artisanal seeded crackers and flaky sea-salt culinary macros serve year-round gourmet grocers, Mediterranean charcuterie brands, and summer entertaining campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Dark Cocoa Spiced Biscuit Surface with Pressed Lattice Relief and Powdered Sugar Dust",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Slotted Interlocking Curved Petal Folds on Matte Dusty-Eucalyptus Architectural Paperboard",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "matte dusty eucalyptus, muted sage shadow, pale celadon highlight, crisp raw paperboard bevel edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Build a serene botanical paper-engineering backdrop for sustainable packaging studios, structural cosmetic-box presentations, and vertical spring-summer retail promotions. Subject and material: Photograph thick, unprinted matte dusty-eucalyptus architectural paperboard displaying precision die-cut curved interlocking botanical petal-shaped slot-and-tab folds and crisp sweeping curved score lines. Two adjacent curved petal tabs sit minutely lifted along crisp die-cut bevel edges, showcasing authentic dense recycled-paperboard thickness, subtle matte cotton microfibers, and restrained occlusion shadows. Keep every surface completely blank for external buyer design overlays. Composition: Portrait 9:16 frontal macro view cropping the curved interlocking petal folds across the right two-thirds while preserving a wide, smooth, uninterrupted matte dusty-eucalyptus left vertical column for typography and safe mobile UI margins. Art style: Minimal Paper Engineering Product Photograph, exact architectural die-cut clarity and calm structural poise. Lighting: Broad upper-left softbox casting gentle curved crease relief. Constraints: No text, numbers, printed ink graphics, sharp triangular creases, glossy lamination, logos, watermarks, or editable template claims.",
+      "negative_prompt": "sharp triangular creases, printed numbers, glossy plastic lamination, corrugated cardboard waves, metal fasteners, digital grid lines, lettering, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Minimal Paper Engineering Product Photograph featuring curved interlocking petal slot-and-tab die cuts on thick matte dusty-eucalyptus architectural paperboard.",
+        "buyer_persona": "Sustainable structural packaging studio, clean-beauty art director, and eco-retail marketer.",
+        "buyer_use_case": "Sustainable packaging pitch deck, clean-skincare launch story, and architectural brand announcement.",
+        "copy_space": "Curved interlocking petal cuts across right two-thirds; uninterrupted dusty-eucalyptus left column.",
+        "differentiation_reason": "Transforms dark midnight-navy collar folds (R2) into soft matte dusty-eucalyptus architectural paperboard with organic curved interlocking petal folds for eco-luxury 2027 packaging.",
+        "metadata_seed_keywords": [
+          "dusty eucalyptus paperboard macro",
+          "interlocking petal die cut",
+          "sustainable paper engineering background",
+          "botanical packaging structural photo"
+        ],
+        "trend_signal": "Glue-free interlocking botanical paperboard structures are a signature 2027 sustainability trend for clean skincare, fragrance, and eco-conscious retail brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Slotted Interlocking Curved Collar Folds on Matte Midnight-Navy Board",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sun-Dried Golden Apricot Halves Skin with Delicate Natural Crystallized Bloom Microtexture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "sun-dried golden apricot, warm orchard amber, delicate natural sugar-bloom ivory, toasted honey ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a sun-warmed, tactile orchard culinary-material texture for Mediterranean gourmet food designers, artisanal preserve makers, and summer e-commerce headers. Subject and material: Show a believable extreme macro photograph filling the entire frame with one continuous tactile surface of sun-dried golden orchard apricot halves skin. Render supple soft-wrinkled warm golden-apricot and toasted honey-amber fruit skin veiled beneath a delicate natural pale-ivory crystallized fruit-sugar bloom settled softly across shallow organic drying creases and velvety skin contours. Avoid whole apricot outlines, pits, leaves, bowls, cheese boards, or tabletop scenes. Composition: Horizontal 16:9 full-bleed organic material crop keeping the middle-left area calmer and smoother in luminous golden-apricot amber for clean dark or cream editorial typography while allowing slightly richer crinkled bloom creases toward the lower right. Art style: Scientific Botanical Food Macro Photography, authentic natural crystalline bloom microtexture, warm sunlit orchard grading. Lighting: Soft diffuse daylight capturing fine matte bloom detail without synthetic sparkle. Constraints: One original raster material texture, zero text, logos, watermarks, fresh wet slices, whole fruits, pits, stems, or seamless-tile claims.",
+      "negative_prompt": "whole apricots, fruit pits, fresh wet slices, glossy syrup glaze, wooden boards, ceramic bowls, synthetic sparkle, plastic texture, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Scientific Botanical Food Macro Photography revealing supple sun-dried golden apricot skin veiled with delicate natural crystallized fruit-sugar bloom.",
+        "buyer_persona": "Mediterranean gourmet brand designer, specialty organic grocer, and culinary web marketer.",
+        "buyer_use_case": "Orchard dried-fruit packaging backdrop, summer gourmet hero banner, and culinary editorial slide.",
+        "copy_space": "Calmer smooth warm golden-apricot zone across middle-left; richer natural bloom creases at lower right.",
+        "differentiation_reason": "Transitions from dried Lunar New Year persimmon skin (R2) into luminous Mediterranean sun-dried golden apricot skin with natural crystallized orchard sugar bloom.",
+        "metadata_seed_keywords": [
+          "dried golden apricot texture",
+          "orchard fruit skin macro",
+          "natural sugar bloom background",
+          "mediterranean gourmet food surface"
+        ],
+        "trend_signal": "Sun-dried Mediterranean orchard fruits bring authentic warm-amber organic texture to 2027 artisanal pantry, tea, and natural-food brand identities.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Dried Festive Persimmon Skin with Natural White Sugar-Frost Microtexture",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Carved Stratified Pale Terracotta and Warm Sand Plaster Relief Edge Detail",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "pale sunbaked terracotta, warm sandstone cream, chalky bone plaster, soft mineral clay shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a tactile Mediterranean architectural material backdrop for interior design studios, boutique hospitality websites, and artisan ceramic packaging with independently typeset copy. Subject and material: Depict a continuous hand-troweled satin-matte pale terracotta lime-plaster plane showcasing deep layered mineral craft finish. Confined sparingly along the lower-right margin, three restrained shallow beveled hand-carved relief curves reveal crisp alternating thin stratified bands of warm sandstone cream, chalky bone plaster, and pale sunbaked terracotta neatly exposed along smooth V-shaped carved mineral slopes—strictly abstract curved geometry with zero figurative motifs, floral carvings, lettering, metallic leaf, or glazed tiles. Composition: Horizontal 16:9 flat-on macro photograph preserving a broad calm uninterrupted matte pale-terracotta plaster field across the center and left for headlines and flexible crops. Art style: Museum Grade Architectural Plaster Detail Photography, tactile mineral depth, authentic hand-carved stratified edge realism. Lighting: Soft wide angled daylight illumination avoiding harsh mirror glare. Constraints: One original raster surface, zero text, glossy glaze, carved symbols, metallic leaf, logos, watermarks, or seamless claims.",
+      "negative_prompt": "glossy ceramic glaze, metallic leaf cracks, carved floral reliefs, stone inscriptions, brick masonry joints, shiny plastic surface, harsh reflections, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Museum Grade Architectural Plaster Detail Photography showcasing hand-carved stratified pale terracotta and warm sandstone plaster curves along the lower right.",
+        "buyer_persona": "Interior architecture studio, Mediterranean spa art director, and boutique fragrance designer.",
+        "buyer_use_case": "Architectural portfolio hero, luxury resort web banner, and mineral-skincare packaging backdrop.",
+        "copy_space": "Broad uninterrupted satin-matte pale terracotta field across center and left; carved strata at lower right.",
+        "differentiation_reason": "Shifts from vermilion-and-ebony carved Chinese lacquerware (R2) to sun-bleached Mediterranean stratified terracotta and warm sand lime-plaster relief.",
+        "metadata_seed_keywords": [
+          "carved terracotta plaster macro",
+          "stratified warm sand relief",
+          "mediterranean architectural texture",
+          "mineral lime stucco background"
+        ],
+        "trend_signal": "Layered lime plaster and carved raw mineral terracotta surfaces anchor 2027 quiet-luxury hospitality, architecture, and Mediterranean lifestyle design.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Carved Tixi Layered Vermilion-and-Ebony Lacquer Relief Edge Detail",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unprinted Deckled Cotton Rag Watercolor Scroll Corner with Turned Pale Ash-Wood Dowel",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "natural deckled cotton white, turned pale ash wood, soft sand-oat paper, warm pebble shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a serene vertical fine-stationery macro component for wedding invitation studios, botanical gallery announcements, and editorial brand stories with generous space for buyer copy. Subject and material: Show strictly the clean partially unrolled lower-right corner of one completely blank thick heavyweight natural-white handmade cotton-rag watercolor paper scroll displaying soft organic fibrous deckled edges, mounted smoothly along a slender turned pale ash-wood scroll dowel rod with neat fine blonde timber end grain. Capture authentic toothy cold-press cotton grain, gentle natural paper curl, and realistic soft daylight contact shadows on a calm pale sand-oat matte paper surface—with zero painting, calligraphy, wax seals, envelopes, or braided cords. Composition: Portrait 9:16 overhead macro flat lay confining the unrolled deckled scroll corner and pale ash-wood dowel exclusively to the lower-right quarter while reserving the entire middle and upper-left two-thirds as clean uninterrupted pale sand-oat copy space with safe mobile margins. Art style: Premium Paper Stationery Macro Flat Lay, delicate tactile cotton-fiber realism and calm studio elegance. Constraints: One original raster asset, zero text, painted washes, ink brushes, wax seals, ribbons, logos, or watermarks.",
+      "negative_prompt": "painted watercolor stains, calligraphy text, wax seals, paintbrushes, folded envelopes, tied ribbons, metal clips, wrinkled parchment, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Paper Stationery Macro Flat Lay pairing thick deckled white cotton-rag watercolor paper and turned pale ash wood against calm pale sand-oat cardstock.",
+        "buyer_persona": "Fine-art stationery designer, bridal suite art director, and contemporary gallery marketer.",
+        "buyer_use_case": "Vertical wedding invitation story, fine-art print exhibition invite, and workshop announcement.",
+        "copy_space": "Partially unrolled deckled scroll corner in lower right; clean pale sand-oat middle and upper-left.",
+        "differentiation_reason": "Replaces the gold-flecked vermilion scroll and bamboo dowel (R2) with an evergreen unprinted deckled cotton-rag watercolor scroll and Scandinavian pale ash-wood dowel.",
+        "metadata_seed_keywords": [
+          "deckled cotton watercolor scroll",
+          "pale ash wood dowel stationery",
+          "handmade rag paper flat lay",
+          "vertical wedding copy space"
+        ],
+        "trend_signal": "Tactile deckled cotton rag and pale blonde ash wood remain perennial favorites for 2027 minimalist weddings, art galleries, and slow-living brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Unprinted Gold-Flecked Vermilion Xuan Paper Scroll Corner with Bamboo Dowel",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Standing Pleated Warm Apricot-Sand Paper Fan Folds from Lower-Left Corner",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm apricot sand, sunlit clay peach, porcelain ivory backing, whisper warm taupe shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Offer an original sun-warmed sculptural paper-craft background for spring-summer luxury beauty launches, design-gallery posters, and vertical social stories. Subject and material: Depict an architectural partial arrangement of crisp edge-standing pleated matte warm apricot-sand heavy cardstock paper fan folds rising cleanly perpendicular from an opaque warm porcelain-ivory backing plane. Five rhythmic radiating pleated paper ridges sweep gracefully upward and outward from the lower-left corner toward the lower middle, showcasing crisp folded paper thickness, subtle sun-warmed ochre-sand edge catches along two outer crests, and disciplined directional cast shadows—never draped fabric cloth, coiled ribbons, metallic foil, or floral illustrations. Composition: Portrait 9:16 top-down studio macro composition anchoring the sculptural pleated paper fan folds strictly within the lower-left third while preserving the upper-right and central-right two-thirds as calm warm porcelain-ivory copy space with mobile-safe margins. Art style: Contemporary Paper Folding Studio Macro with museum-grade crisp architectural shadows and tactile uncoated paper grain. Constraints: Original raster asset, zero text, fabric curtains, botanical stems, glossy coatings, metallic foil, logos, or watermarks.",
+      "negative_prompt": "glossy plastic folds, draped silk fabric, painted botanical petals, coiled ribbons, harsh dark shadows, neon gradients, handwritten text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Paper Folding Studio Macro featuring museum-grade standing pleated warm apricot-sand paper fan folds and disciplined directional shadows on porcelain ivory.",
+        "buyer_persona": "Luxury skincare campaign director, contemporary gallery designer, and resort brand marketer.",
+        "buyer_use_case": "Vertical summer beauty launch story, gallery exhibition poster, and modern editorial retail card.",
+        "copy_space": "Sculptural standing pleated paper fan folds anchored in lower-left third; calm ivory upper-right two-thirds.",
+        "differentiation_reason": "Shifts from crimson standing ribbon contours (R2) to sun-washed warm apricot-sand sculptural pleated paper fan folds engineered for Spring/Summer 2027 beauty and design storytelling.",
+        "metadata_seed_keywords": [
+          "pleated apricot paper fan macro",
+          "sculptural folded paper relief",
+          "warm sand modern paper art",
+          "vertical luxury beauty copy space"
+        ],
+        "trend_signal": "Sun-warmed apricot-sand sculptural paper pleats deliver clean architectural drama for Spring/Summer 2027 fragrance, suncare, and gallery promotions.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculptural Standing Crimson Paper Ribbon Contours from Lower-Left Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

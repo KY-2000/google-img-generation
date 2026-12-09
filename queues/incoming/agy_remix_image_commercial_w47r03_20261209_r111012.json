@@ -1,0 +1,343 @@
+{
+  "run_id": "TF_REMIX_COMMERCIAL_W47R03_20261209_r111012",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:12+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 cross-season style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r03_20261204_r141507.json converting all 8 classic mainstream commercial media (botanical watercolor double corner frame, flat vector-style wrap field, antique sepia copperplate engraving cartouche, overhead blank stationery flat-lay photo, structured two-panel print stationery layout, fine gold-line ornament band, colored-pencil culinary side motifs, and soft 3D hamper layout) into 2027 Spring/Summer & Evergreen commercial subjects while strictly locking medium discipline, aspect ratios, and copy space.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+      "source_run_id": "TF_REMIX_HOL_W47R03_20261204_r141507",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r03.json",
+        "agy_remix_image_holiday_w47r03_20261204_r103007.json",
+        "agy_remix_image_holiday_w47r03_20261204_r141507.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 cross-season 2027 Spring/Summer & Evergreen batch_swap remix of W47 R03 strictly locking all 8 classic commercial media, aspect ratios, and copy-space geometries while replacing all prior Q4/festival motifs with fresh botanical, coastal, linen stationery, Mediterranean menu, filigree vine, almond tuile, and summer wicker picnic hamper subjects.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sunlit White Dogwood Blossoms, Fresh Mint Sprigs and Wild Strawberries Watercolor Double Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "smooth warm ivory, sunlit dogwood white, fresh spearmint green, wild strawberry coral-red, soft honey-gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a classic, commercially versatile spring-summer botanical watercolor border for greeting-card publishers, artisanal tea brands, and sunlit email headers with typography inserted later.\nSubject: Paint fresh hand-painted mixed clusters of four-bract sunlit white dogwood blossoms showing delicate pale-ochre notched tips and honey-gold centers, crinkled veined sprigs of fresh green mint, and diminutive ruby-coral wild strawberries hanging from slender stems alongside tiny white blossoms. Every botanical form shows plausible organic scale, luminous layered transparent washes, and varied hand-painted wet-on-dry edges.\nComposition: Horizontal 16:9 layout on a clean smooth warm-ivory paper field. Anchor one compact bouquet entering gracefully from the upper-right corner balanced by a smaller complementary sprig tucked into the lower left, preserving the entire central and left-center expanse as calm uninterrupted copy space without forming a closed wreath.\nArt Style: Classic Botanical Watercolor Illustration with luminous translucent layering, fine pigment granulation, and refined botanical clarity.\nLighting and mood: Even softly illuminated paper finish with fresh sunlit garden warmth.\nConstraints: Original botanical artwork only, zero closed wreaths, insects, vases, harsh borders, lettering, logos, or watermarks.",
+      "negative_prompt": "closed wreath, full circle border, vases, mason jars, butterflies, heavy ink outline, neon pink, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Botanical Watercolor Illustration pairing sunlit white dogwood blossoms, veined mint sprigs, and wild strawberries in opposite corners.",
+        "buyer_persona": "Spring greeting-card publisher, boutique garden-event stationer, and organic food marketer.",
+        "buyer_use_case": "Spring greeting card cover, Mother's Day newsletter masthead, and garden brunch menu background.",
+        "copy_space": "Asymmetric upper-right and lower-left botanical watercolor corners preserving an expansive clean central copy field.",
+        "differentiation_reason": "Cross-season 2027 shift from snow-dusted holly and white pine (R2) to sunlit dogwood blossoms, fresh mint, and wild strawberries while preserving the exact watercolor double-corner layout.",
+        "metadata_seed_keywords": [
+          "dogwood wild strawberry watercolor",
+          "spring botanical corner frame",
+          "mint blossom greeting border",
+          "watercolor ivory copy space"
+        ],
+        "trend_signal": "Heirloom garden berries and crisp white spring blossoms lead 2027 bridal, brunch, and Mother's Day stationery demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Snow-Dusted Holly Sprigs, Soft White Pine Needles and Scarlet Rosehips Watercolor Double Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Summer Sun-Ray Scallop Tile and Tiny Sea-Star Flat Wrap Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm Mediterranean terracotta, coastal cerulean slate, crisp warm cream, muted sun-ochre gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a crisp retail-ready summer wrapping graphic for boutique packaging studios, coastal e-commerce campaign tiles, and gift-card backdrops.\nSubject: Build an orderly geometric field of rhythmic overlapping scalloped half-circle sun-ray tiles filled with subtle radiating fan flutes alternating cleanly across warm Mediterranean terracotta, coastal cerulean-slate, and warm cream tones, accented evenly inside selected cream scallops by tiny crisp sun-ochre five-point geometric sea-stars. Keep every scallop arc and radiating ray razor-clean, uniform in scale, and graphically flat.\nComposition: Horizontal 16:9 edge-to-edge orthographic flat illustration with no horizon, 3D props, typography, or product staging. Maintain disciplined low-clutter geometric rhythm so external retail badges and product cutouts layer effortlessly on top. Avoid asserting verified seamless edge tiling.\nArt Style: Clean Commercial Flat Vector-Style Illustration with solid opaque fills, crisp consistent stroke weight, zero simulated paper grain, and zero cast shadows.\nLighting and mood: Even bright graphic print color with breezy sunlit coastal gift-wrap polish.\nConstraints: One original flat raster artwork, zero diagonal stripes, realistic shells, gradients, ribbon bows, lettering, logos, or watermarks.",
+      "negative_prompt": "diagonal stripes, realistic 3d seashells, beach photo, gradients, paper texture, cast shadows, ribbon bows, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Vector-Style Illustration combining terracotta, coastal cerulean, and cream sun-ray scallop tiles with tiny ochre sea-stars.",
+        "buyer_persona": "Boutique gift-wrap designer, resort retail campaign marketer, and summer e-commerce brand studio.",
+        "buyer_use_case": "Summer gift-wrap surface, coastal promo e-commerce banner, and digital gift-card backdrop.",
+        "copy_space": "Uniform calm flat geometric surface engineered for clean promotional badge and headline overlays.",
+        "differentiation_reason": "Cross-season 2027 shift from crimson-and-evergreen scalloped arches (R2) to Mediterranean sun-ray scallop tiles and miniature sea-stars in warm coastal hues.",
+        "metadata_seed_keywords": [
+          "summer sun ray scallop tile",
+          "coastal sea star flat wrap",
+          "terracotta cerulean geometric pattern",
+          "boutique summer retail backdrop"
+        ],
+        "trend_signal": "Sun-washed Mediterranean geometric tile prints outperform generic beach clichés across summer packaging and retail banners.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Scalloped Arch and Tiny Gold Starburst Flat Wrap Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Antique Botanical Butterfly and Ribboned Laurel Sprig Copperplate Engraving Corner Cartouche",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep antique sepia, warm parchment ivory, muted umber line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a formal heritage botanical engraving border for wedding invitation suites, chamber music programs, and artisanal apothecary stationery with separately typeset information.\nSubject: Illustrate one graceful swallowtail botanical butterfly with finely etched veined wing markings and slender antennae poised lightly beside an arched sweet-bay laurel sprig bound with flowing engraved silk ribbon tails, rendered strictly in antique copperplate line hatching and delicate crosshatching. Keep every wing vein, laurel leaf contour, and ribbon fold crisp and legible at invitation scale with zero lettering or maker stamps.\nComposition: Vertical 9:16 editorial page on clean warm parchment ivory. Anchor the narrow asymmetrical butterfly-and-laurel engraved cartouche across the upper-left corner, balanced by a smaller crosshatched laurel-and-ribbon flourish tucked cleanly at the lower right, reserving an expansive uninterrupted central field and safe top and bottom margins.\nArt Style: Traditional Copperplate Engraving Illustration using disciplined sepia ink line weights, varied hatching density, and crisp printmaking formality.\nLighting and mood: Flat archival print finish with dignified timeless botanical refinement.\nConstraints: Entirely original graphic, zero musical instruments, antique crests, legible text, numerals, logos, signatures, watermarks, or editable vector claims.",
+      "negative_prompt": "musical instruments, horns, coats of arms, legible antique text, cartoon insects, watercolor wash, color gradients, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Copperplate Engraving Illustration in deep sepia ink uniting a finely etched botanical butterfly, laurel sprig, and silk ribbon in corner balance.",
+        "buyer_persona": "Fine wedding stationer, classical concert designer, and heritage botanical packaging studio.",
+        "buyer_use_case": "Formal spring wedding invitation, garden gala program cover, and heirloom apothecary enclosure card.",
+        "copy_space": "Slim upper-left engraved butterfly cartouche and lower-right laurel flourish framing a broad uninterrupted central copy zone.",
+        "differentiation_reason": "Cross-season 2027 shift from coiled French horn and winter pine swag (R2) to an evergreen botanical butterfly and ribboned laurel sprig engraving.",
+        "metadata_seed_keywords": [
+          "botanical butterfly copperplate engraving",
+          "laurel sprig sepia corner border",
+          "vintage wedding invitation engraving",
+          "heritage archival parchment frame"
+        ],
+        "trend_signal": "Archival natural-history copperplate engravings remain a high-margin staple for luxury wedding suites and botanical brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Antique Coiled French Horn and Ribboned Pine Swag Copperplate Corner Cartouche",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Deckled Hand-Torn Linen Stationery Envelope with Pressed Chamomile Twig and Brass Clip",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached flax linen ivory, pale warm limestone, brushed satin brass, dried chamomile cream-ochre, soft neutral shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Make an upscale evergreen stationery mockup background for wedding stationers and boutique brands to composite messages or monograms onto a blank envelope.\nSubject: Show one crisp unprinted heavyweight hand-torn deckled flax-linen stationery envelope viewed straight from above over a subtle matching deckled card edge, accented neatly near its upper-left corner by one slim brushed-brass wire clip holding a single flat-pressed chamomile twig with two golden-centered white blossoms. Both envelope face and backing edge remain completely unmarked.\nComposition: Portrait 9:16 direct overhead studio photograph on smooth pale warm-limestone. Anchor the envelope cleanly in the lower center with balanced side margins while keeping the entire upper third uninterrupted for headlines and mobile UI.\nArt Style: Classic Premium Retail Studio Photography with tactile flax-linen weave, authentic deckled fibers, and soft grounded shadows.\nLighting and mood: Broad diffused morning daylight with calm artisanal stationery poise.\nConstraints: One original raster mockup photo, zero wax seals, stamps, ribbons, placeholder text, logos, or watermarks.",
+      "negative_prompt": "wax seals, postage stamps, twine loops, velvet ribbons, handwritten calligraphy, embossed initials, scattered petals, floral clutter, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Retail Studio Photography overhead mockup showcasing a blank deckled flax-linen envelope clipped with a single pressed chamomile stem.",
+        "buyer_persona": "Wedding invitation designer, artisanal stationery retailer, and botanical lifestyle marketer.",
+        "buyer_use_case": "Vertical stationery launch mockup, spring announcement story, and bespoke brand promo card.",
+        "copy_space": "Large unmarked planar deckled linen envelope face in lower center plus clean pale limestone upper third for headlines.",
+        "differentiation_reason": "Cross-season 2027 shift from crimson wax-sealed greeting cards (R2) to an evergreen hand-torn linen envelope with pressed chamomile and brushed brass clip.",
+        "metadata_seed_keywords": [
+          "blank deckled linen envelope mockup",
+          "pressed chamomile brass clip stationery",
+          "botanical flat lay vertical background",
+          "artisan wedding stationery template"
+        ],
+        "trend_signal": "Minimalist unbleached linen stationery with single pressed wildflower stems dominates 2027 editorial wedding and boutique marketing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Two Blank Unprinted Cotton Greeting Cards with Smooth Crimson Wax Seal",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Terracotta-and-Gold Arched Menu Header and Notched Rectangular Plaque Stationery Layout",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm matte terracotta, antique matte gold hairline, crisp warm cream ivory, subtle print shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an ultra-reusable two-panel stationery typography layout for hospitality designers, wedding planners, and retail marketers, offering blank terracotta-and-gold print panels for external copy.\nSubject: Present two crisp unprinted matte-terracotta paper print panels trimmed inside with delicate antique-gold hairline double rules and minimalist corner ticks: one wide arched-top menu header plaque across the upper middle paired below with one symmetrical notched rectangular body plaque in the lower middle. Both terracotta interiors remain 100 percent empty and flat.\nComposition: Portrait 9:16 straight-on editorial graphic on calm warm-ivory cotton paper with generous open ivory spacing between the two panels and clear mobile-story top and bottom safe zones. Show no tabletops or props.\nArt Style: Structured Commercial Stationery Print Design featuring matte screenprint terracotta solids, razor-sharp hairline gold geometry, and fine paper tooth.\nLighting and mood: Uniform commercial print light with refined Mediterranean architectural clarity.\nConstraints: Zero letters, numerals, pseudo-glyphs, baroque flourishes, cutlery, architecture, logos, watermarks, or editable vector claims.",
+      "negative_prompt": "printed text, menu typography, numerals, pseudo glyphs, ornate baroque scrolls, plates, wine glasses, doors, shadows, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Structured Commercial Stationery Print Design pairing a blank arched-top header and notched rectangular body plaque in matte terracotta and hairline gold.",
+        "buyer_persona": "Hospitality menu designer, Mediterranean restaurant marketer, and modern wedding stationer.",
+        "buyer_use_case": "Vertical café special menu layout, summer event schedule story, and boutique invitation template.",
+        "copy_space": "Two structured 100% blank matte terracotta print panels (arched upper header + notched lower plaque) framed by clean warm-ivory margins.",
+        "differentiation_reason": "Cross-season 2027 shift from vermilion festival lintel-and-octagon panels (R2) to an evergreen Mediterranean terracotta arched header and notched rectangular plaque layout.",
+        "metadata_seed_keywords": [
+          "blank terracotta arched menu layout",
+          "gold hairline stationery plaque template",
+          "vertical hospitality flyer background",
+          "notched rectangular card layout"
+        ],
+        "trend_signal": "Dual-zone blank stationery layouts (arched header + body plaque) offer immediate plug-and-play conversion for hospitality and event buyers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Vermilion Horizontal Hengpi Lintel and Notched Octagonal Plaque Stationery Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Mediterranean Botanical Vine Trellis and Delicate Sun-Medallion Gold Filigree Edge Band",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte Mediterranean olive-slate, simulated antique gold ink, muted sage shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Produce a refined upscale decorative gold-line background for boutique olive-oil sleeves, resort hotel newsletters, and horizontal luxury brand banners.\nSubject: Draw an original minimalist architectural border uniting slender interlaced Mediterranean botanical vine trellis diamonds paired cleanly with small stylized olive-leaf pairs and delicate geometric rayed sun-medallion outlines. Maintain crisp uniform thin graphic stroke weights in completely flat simulated-gold lithographic linework with zero coins, knots, letters, baroque curls, or metallic 3D foil glare.\nComposition: Horizontal 16:9 layout on a smooth deep matte Mediterranean olive-slate field. Confine the refined antique-gold vine-trellis and sun-medallion filigree band strictly along the far right vertical border and upper-right edge, leaving over 60 percent of the left and center uninterrupted for headlines, editorial copy, or brand marks.\nArt Style: Classic Fine Gold-Line Ornamental Illustration with architectural precision, balanced flat gold-ink lines, and distinguished stationery calm.\nLighting and mood: Even flat print illumination with refined coastal heritage poise.\nConstraints: One original flattened raster artwork, zero heavy brocade density, metallic bevels, calligraphy, emblems, logos, watermarks, or editable vector claims.",
+      "negative_prompt": "heavy brocade, dense wallpaper fill, 3d gold foil glare, embossed bevel, baroque rococo curls, calligraphy, lanterns, logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Fine Gold-Line Ornamental Illustration pairing delicate Mediterranean vine-trellis geometry and rayed sun medallions on deep matte olive-slate.",
+        "buyer_persona": "Luxury resort hotel brand studio, artisanal pantry packaging designer, and fine-dining marketer.",
+        "buyer_use_case": "Horizontal hotel newsletter masthead, Mediterranean tasting-menu banner, and boutique gift sleeve.",
+        "copy_space": "Right-edge antique-gold filigree vine band leaving over 60% smooth uninterrupted matte olive-slate left-center copy field.",
+        "differentiation_reason": "Cross-season 2027 shift from burgundy architectural window lattice and bamboo (R2) to a Mediterranean vine-trellis and sun-medallion gold line band on olive-slate.",
+        "metadata_seed_keywords": [
+          "mediterranean vine gold line art",
+          "sun medallion filigree edge border",
+          "olive slate luxury hotel banner",
+          "botanical trellis gold ink header"
+        ],
+        "trend_signal": "Deep matte olive-slate accented with hairline gold botanical geometry drives quiet-luxury hospitality and artisanal food branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Geometric Ice-Crackle Window Lattice and Stylized Bamboo Gold Line Ornament Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Golden Almond Tuile Biscuits and Candied Orange Peel Colored Pencil Side Motifs",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted biscuit gold, warm almond cream, translucent candied orange amber, soft ivory paper, muted sage accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a charming traditional colored-pencil patisserie border for café menu inserts, artisanal bakery preorder stories, and gourmet biscuit-tin enclosure cards, preserving ample space for externally added typography.\nSubject: Illustrate three delicate paper-thin curved French almond tuile biscuits featuring lacy caramelized golden-amber rims and thinly shaved toasted almond flakes nestled beside slender translucent strips of lightly sugar-dusted candied orange peel. Angle each curved biscuit naturally with credible crisp wafer thinness and warm golden shading—avoiding plates, cookie tins, café tables, or packaging props.\nComposition: Portrait 9:16 warm off-white illustration-paper canvas. Arrange two curved golden almond tuiles and two candied orange strips cleanly near the lower-right edge and one slightly smaller tuile tucked along the bottom-left border, reserving the broad upper and central two-thirds completely clear for menu lists, pricing, and mobile-story safe margins.\nArt Style: Traditional Colored Pencil Food Illustration with finely layered dry-pigment shading, crisp toasted highlights, and gentle illustration-paper grain.\nLighting and mood: Warm editorial illustration shading with inviting European patisserie charm.\nConstraints: Original raster illustration only, zero plates, coffee cups, packaging labels, text, logos, watermarks, or messy scattered crumbs.",
+      "negative_prompt": "plates, saucers, cookie tins, coffee cups, cafe table, messy crumb clutter, jam cookies, packaging labels, typography, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Colored Pencil Food Illustration detailing curved toasted almond tuile biscuits and candied orange peel along clean lower margins.",
+        "buyer_persona": "Artisanal bakery marketer, European café menu designer, and specialty biscuit packaging studio.",
+        "buyer_use_case": "Vertical patisserie preorder story, gourmet biscuit enclosure card, and dessert tasting menu backdrop.",
+        "copy_space": "Delicate pastry studies tucked along bottom-left and lower-right borders; expansive clear warm off-white upper and central zone.",
+        "differentiation_reason": "Cross-season 2027 shift from regional honeycomb rosette cookies (R2) to evergreen French golden almond tuiles and candied orange peel.",
+        "metadata_seed_keywords": [
+          "almond tuile colored pencil illustration",
+          "candied orange peel bakery border",
+          "patisserie vertical menu copy space",
+          "artisan biscuit food drawing"
+        ],
+        "trend_signal": "Hand-shaded colored-pencil French patisserie studies carry strong year-round licensing velocity for bakeries, cafés, and gourmet gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Golden Honeycomb Kuih Loyang Rosette Cookies Colored Pencil Side Motifs",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Woven Wicker Summer Picnic Hamper Chest with Brass Clasp Soft 3D Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm honey-toned woven willow, soft camel-tan leather straps, brushed satin brass clasp, smooth warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Deliver a polished commercial soft-3D summer gifting component for gourmet picnic retailers, luxury resorts, and seasonal e-commerce headers with generous copy space.\nSubject: Illustrate one closed horizontal rectangular artisanal woven wicker summer picnic hamper chest viewed from a clean three-quarter elevated studio angle. Render softly beveled honey-toned woven willow sides with braided trim, two slim unbranded camel-tan leather buckle straps, refined brushed satin-brass front clasps and corner rivets, and a curved leather-wrapped handle—completely closed with zero protruding picnic props.\nComposition: Horizontal 16:9 advertising background placing the complete closed picnic hamper chest neatly within the right third over a smooth warm-ivory studio plane, preserving the left and middle-left 60 percent as uncluttered copy space.\nArt Style: Classic Soft 3D Advertising Illustration with clean rounded craft geometry, satin tonal shading, and soft contact shadows.\nLighting and mood: Warm diffuse sunlit studio illumination with upscale summer-gifting polish.\nConstraints: One original raster illustration, zero open baskets, bottles, gingham cloth, grass scenery, text, logos, or watermarks.",
+      "negative_prompt": "open picnic basket, wine bottles, gingham cloth, baguette, grass lawn, outdoor park, plastic toys, text, brand tags, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Soft 3D Advertising Illustration highlighting a closed honey-willow wicker picnic hamper with camel leather straps and brushed brass clasp on warm ivory.",
+        "buyer_persona": "Gourmet food-hamper retailer, luxury hotel concierge marketer, and summer gifting e-commerce designer.",
+        "buyer_use_case": "Summer picnic-hamper hero banner, gourmet gift-catalog cover, and Father's Day or garden-party promo ad.",
+        "copy_space": "Closed rectangular woven wicker hamper chest anchored cleanly in right third; smooth left 60% warm-ivory copy space.",
+        "differentiation_reason": "Cross-season 2027 shift from crimson lacquered wooden gift chest (R2) to an artisanal woven wicker summer picnic hamper with camel leather and brass hardware.",
+        "metadata_seed_keywords": [
+          "woven wicker picnic hamper 3d",
+          "summer gourmet gift chest banner",
+          "brass clasp picnic basket hero",
+          "soft 3d retail gifting background"
+        ],
+        "trend_signal": "Closed luxury wicker picnic hampers anchor spring-summer gourmet gifting, resort packages, and editorial e-commerce banners.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Traditional Crimson-and-Gold Lacquered Wooden Festive Hamper Chest Soft 3D Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

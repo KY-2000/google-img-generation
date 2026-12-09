@@ -1,0 +1,343 @@
+{
+  "run_id": "TF_REMIX_HANDMADE_SS27_20261209_r111006",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:06+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked cross-season 1:1 batch_swap remix of agy_remix_image_xmas_handmade_20261204_r141501.json converting all 8 slots into 2027 Spring/Summer handmade-shop commercial assets while strictly preserving watercolor, colored-pencil gouache, Nordic folk gouache, and cut-paper collage aesthetics across 4 standalone seamless patterns and 4 isolated crop-safe clipart sheets with exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+      "source_run_id": "TF_REMIX_XMAS_HANDMADE_20261204_r141501",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_handmade_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_handmade_20261204_r103001.json",
+        "agy_remix_image_xmas_handmade_20261204_r141501.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 cross-season 2027 Spring/Summer handmade-shop remix: lock exact handmade watercolor, colored-pencil gouache, Nordic folk gouache, and cut-paper collage mediums, exact 4 seamless_pattern + 4 isolated clipart sheet functions, and exact aspect ratios while converting all motifs and palettes cleanly to sunlit Spring/Summer themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Watercolor Sunlit Peach Blossom, Green Almond Pod and Golden Chamomile Seamless Spring Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit blush peach, tender almond sage, golden chamomile yellow, soft olive stem, warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single seamless spring botanical background in a handmade-shop style for independent craft brands, artisanal garden stationery, printable gift-wrapping sheets, and boutique spring packaging. The entire 16:9 image must be one continuous edge-to-edge repeat pattern, never a multi-panel board or swatch grid. Depict hand-painted watercolor sunlit peach blossom sprays with delicate five-petaled blooms and rosy buds, velvety green almond pods clinging to slender twigs, golden-centered white chamomile flowers, and tiny scattered pollen dots balanced evenly across a soft warm cream-ivory cotton-paper ground. Ensure seamless edge continuity and multiple clearly repeated botanical motifs across the full frame. Art style: translucent watercolor paired with light matte gouache accents, soft organic brush grain, and authentic handmade cold-press paper texture. Keep the composition airy and commercially usable so buyers can crop any section or overlay clean branding effortlessly. No text, no logo, no watermark, no rose bouquets, no tropical palms, no visible seams, and no marketplace mockup board.",
+      "negative_prompt": "text, logo, watermark, preview board, swatch grid, visible seam, rose bouquets, tropical palms, photorealistic plants, neon colors, harsh vector outlines, cluttered overlap",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor Surface Pattern featuring sunlit peach blossoms, velvety green almond pods, and golden chamomile on warm cream-ivory cold-press cotton paper.",
+        "buyer_persona": "Independent stationery maker and boutique spring paper-goods seller.",
+        "buyer_use_case": "Artisanal spring gift wrap, printable greeting stationery, craft tags, and sunlit social backdrops.",
+        "copy_space": "Balanced all-over seamless botanical pattern with airy negative space for flexible cropping or light labels.",
+        "differentiation_reason": "Shifts Round 2 poinsettia/magnolia winter botany into a fresh 2027 Spring sunlit orchard pairing of peach blossoms, green almond pods, and chamomile while retaining identical handmade watercolor craft.",
+        "metadata_seed_keywords": [
+          "watercolor peach blossom pattern",
+          "green almond botanical seamless",
+          "chamomile spring wrapping paper",
+          "handmade orchard cotton print"
+        ],
+        "trend_signal": "Orchard-fruit blossoms paired with botanical pods and warm cream paper tooth lead 2027 Spring boutique stationery and gift-wrap licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Watercolor Winter Poinsettia Buds, Magnolia Seed Pods and Gold Eucalyptus Seamless Christmas Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Drawn Fresh Cantaloupe Wedges, Heirloom Figs and Honeyed Apricots Seamless Summer Harvest Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "ripe cantaloupe melon, heirloom fig plum, honeyed apricot gold, fresh basil sage, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate one seamless summer harvest background for handmade-shop use, filling the entire 16:9 frame with a single continuous repeat pattern. Feature charming hand-drawn curved cantaloupe melon wedges with delicately netted rinds, halved heirloom purple-and-green figs showing soft ruby seeded interiors, plump honeyed apricots with warm blush cheeks, tiny fresh basil and thyme sprigs, and delicate dotted seed fillers scattered evenly across a warm cream paper ground. Keep the repeat welcoming and artisanal, ideal for summer farmers-market food packaging, gourmet patisseries, jam labels, and craft printables. Art style: whimsical colored-pencil and matte gouache illustration with softly imperfect hand-drawn outlines, subtle paper tooth, and sunny boutique warmth. Maintain believable seamless edge continuity and balanced motif distribution so the image reads clearly as one standalone digital paper rather than a swatch board. No text, no logo, no watermark, no watermelon slices, no lemon wedges, no glossy 3D fruit, and no packaging mockup.",
+      "negative_prompt": "text, logo, watermark, collection board, swatch grid, watermelon slices, lemon wedges, harsh vector look, visible seams, photorealistic food photography, glossy 3D fruit",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Drawn Colored Pencil and Gouache Pattern with softly imperfect outlines and warm sunlit summer-orchard harvest tones on cream paper.",
+        "buyer_persona": "Gourmet summer food-packaging designer, farmers-market artisan, and printable stationery shop.",
+        "buyer_use_case": "Artisan jam wrap, bakery tissue paper, summer recipe stationery, and craft sticker backgrounds.",
+        "copy_space": "Evenly spaced seamless culinary fruit repeat on warm cream ground suitable for cropped sections and clean badges.",
+        "differentiation_reason": "Replaces Round 2 roasted chestnuts and spiced pears with sunlit cantaloupe wedges, heirloom figs, and honeyed apricots while locking the exact colored-pencil gouache culinary pattern style.",
+        "metadata_seed_keywords": [
+          "cantaloupe fig seamless pattern",
+          "hand drawn summer harvest paper",
+          "apricot gouache food repeat",
+          "farmers market fruit stationery"
+        ],
+        "trend_signal": "Heirloom orchard stone fruit and melons in hand-drawn gouache strongly attract gourmet food brands, patisseries, and 2027 summer lifestyle packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Drawn Roasted Chestnuts, Frosted Sugar Plums and Spiced Pear Slices Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Nordic Midsummer Folk Painted Dala Horses, Wildflower Crowns and Meadow Swallows Seamless Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "meadow cornflower blue, midsummer poppy coral, buttercup ochre, birch leaf sage, warm linen cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single seamless midsummer folk background for handmade-product sellers and Scandinavian seasonal gift packaging. Fill the entire 16:9 canvas with one continuous repeat pattern crafted from traditional Scandinavian folk-painted wooden Dala horses decorated with tiny curved kurbits floral strokes, woven midsummer wildflower head crowns of white daisies and blue cornflowers, swooping folk-painted meadow swallows carrying small clover sprigs, and delicate geometric botanical rosettes arranged evenly over a warm linen-cream ground. Keep the repeat evenly weighted and convincingly seamless across all four borders. Art style: hand-painted Nordic folk gouache with charming simplified silhouettes, lightly brushed matte pigment edges, and a cozy block-printed paper feel. Suitable for boutique spring-summer gift wrap, craft stationery, and sunlit home-textile prints. No text, no logos, no watermark, no multi-panel presentation, no dark heavy backgrounds, no photorealistic animals, and no imitation of copyrighted folk art.",
+      "negative_prompt": "title text, logo, watermark, panel board, swatch sheet, glossy 3D realism, visible seams, photorealistic birds, dark gloomy background, copied artwork, neon palette",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Nordic Folk Gouache Pattern with matte pigment texture, warm linen paper grain, and cheerful Scandinavian midsummer heirloom motifs.",
+        "buyer_persona": "Scandinavian gift-wrap designer, boutique craft store, and seasonal home-textile creator.",
+        "buyer_use_case": "Midsummer gift wrap, craft paper packs, linen tea-towel prints, and boutique packaging.",
+        "copy_space": "Full edge-to-edge seamless Nordic folk repeat with steady balanced spacing across the 16:9 canvas.",
+        "differentiation_reason": "Transforms Round 2 winter tomte and straw goats into bright Midsummer Dala horses, wildflower crowns, and meadow swallows with identical block-printed Nordic gouache craft.",
+        "metadata_seed_keywords": [
+          "nordic midsummer folk pattern",
+          "painted dala horse seamless",
+          "wildflower crown swallow wrap",
+          "scandinavian summer gouache print"
+        ],
+        "trend_signal": "Scandinavian Midsummer folk motifs in sunlit linen palettes drive growing spring-summer demand across gift paper, kitchen textiles, and craft marketplaces.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Nordic Folk Tomte Gnomes, Straw Yule Goats and Painted Peace Doves Seamless Handmade Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut Paper Collage Sunbursts, Scalloped Garden Bunting and Tiny Terracotta Pots Seamless Spring Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm terracotta clay, sunlit marigold yellow, fresh sage green, pale sky blue, warm cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single vertical seamless spring background in a tactile handmade collage style for mobile brand stories, craft templates, and boutique wrapping sheets. Fill the full 9:16 image with one continuous repeatable pattern constructed from scissor-cut paper sunburst medallions with radiating petals, small scalloped garden bunting swags in pastel paper strips, tiny potted terracotta herb pots holding cut-paper sprouts, and fine torn-paper leaf snippets arranged smoothly over a warm cream fibrous paper ground. The artwork must read as one seamless edge-to-edge repeat rather than a preview board. Art style: handcrafted cut-paper collage illustration showing crisp scissor-cut cardstock edges, restrained shallow paper contact shadows, authentic matte fiber tooth, and studio-craft warmth. Keep contrast calm and motif spacing even so mobile copy overlays cleanly. No text, no logo, no watermark, no messy scrapbook framing, no birds, no heavy drop shadows, and no packaging mockup.",
+      "negative_prompt": "text, logo, watermark, multi-panel board, messy scrapbook page, visible seams, heavy shadows, glossy plastic texture, photorealistic pottery, packaging mockup, neon colors",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Collage Pattern combining terracotta pots, marigold sunbursts, and scalloped garden bunting with restrained shallow cardstock shadows.",
+        "buyer_persona": "Mobile social template creator, DIY printable designer, and boutique greeting card maker.",
+        "buyer_use_case": "Vertical spring mobile stories, printable craft wrap, card backings, and garden workshop templates.",
+        "copy_space": "Calm all-over vertical repeat with gentle tonal rhythm supporting overlaid mobile messaging panels.",
+        "differentiation_reason": "Transitions Round 2 winter paper snowflakes and bells into sunny cut-paper sunbursts, garden bunting, and terracotta herb pots while keeping exact vertical fibrous cardstock craft.",
+        "metadata_seed_keywords": [
+          "cut paper sunburst pattern",
+          "terracotta pot collage seamless",
+          "vertical spring craft background",
+          "garden bunting mobile repeat"
+        ],
+        "trend_signal": "Tactile cut-paper collage repeats in terracotta and sunlit marigold stand out strongly for 2027 Spring mobile brand storytelling and DIY craft packs.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cut Paper Collage Snowflakes, Scalloped Paper Swags and Tiny Velvet Bells Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cheerful Spring Meadow Farm Animals and Garden Pollinators Handmade Watercolor Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "buttercup yellow, warm meadow caramel, pastel sky blue, blush poppy coral, tender sage green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a handmade-shop spring clipart sheet displaying eight separate cheerful spring meadow farm animals and garden pollinators neatly arranged on a warm cream paper background in a balanced 16:9 layout. Include a fluffy yellow duckling wearing a miniature white daisy chain, a playful caramel-spotted dairy calf peeking around a dandelion tuft, a gentle woolly cream lamb nibbling fresh green clover, a cozy cinnamon lop-eared bunny resting beside a tiny woven willow basket, a cheerful speckled barn hen standing proudly, a plump honeybee with translucent wings hovering beside a clover bloom, a delicate swallowtail garden butterfly with pastel-ochre wings, and a rosy red-spotted ladybug perched on a curved mint leaf. Every creature must be complete, anatomically accurate, generously separated with clean whitespace, and effortless to crop individually. Art style: soft watercolor and colored-pencil illustration with delicate tonal shading, warm paper grain, and boutique craft-market charm. No readable text, no watermark, no logo, no woodland foxes, and no copyrighted character resemblance.",
+      "negative_prompt": "text, logo, watermark, overlapping animals, cropped limbs, extra legs, distorted anatomy, hyperreal fur, franchise cartoon characters, busy meadow scene, harsh black outlines",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Colored-Pencil Character Illustration sheet showcasing eight isolated spring farm animals and pollinators with wide crop-safe margins.",
+        "buyer_persona": "Handmade sticker seller, nursery printable shop, and children's spring stationery brand.",
+        "buyer_use_case": "Spring greeting cards, nursery wall stickers, farm-market children's flyers, and boutique gift tags.",
+        "copy_space": "Generous warm cream whitespace cleanly isolating all eight individual spring animal illustrations for effortless cropping.",
+        "differentiation_reason": "Evolves Round 2 cozy winter farm and pet characters into sunlit spring meadow farm babies and garden pollinators with the exact same watercolor and colored-pencil craft warmth.",
+        "metadata_seed_keywords": [
+          "spring farm animal clipart",
+          "meadow pollinator watercolor sheet",
+          "duckling bunny lamb stickers",
+          "handmade nursery spring graphics"
+        ],
+        "trend_signal": "Cottage-farm baby animals paired with bees and butterflies rank among the highest-converting spring nursery, planner-sticker, and Easter-to-summer craft graphics.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Festive Winter Farm and Arctic Pets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Sunlit Mediterranean Stone Villas and Coastal Boathouses Handmade Watercolor Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "sun-baked terracotta, warm limestone cream, Mediterranean cobalt blue, bougainvillea rose, olive sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a handmade-shop summer travel architecture clipart sheet presenting ten separate, unmistakably distinct miniature sunlit Mediterranean stone villas and coastal boathouses neatly spaced on a light warm-cream textured paper ground in a 16:9 layout. Vary all ten buildings clearly: terracotta-tiled Tuscan limestone farmhouse framed by slim cypresses, whitewashed Aegean domed coastal house with cobalt door, pastel-ochre shuttered Italian cliffside villa, weathered timber seaside boathouse beside a striped mooring post, honey-stone Provencal cottage with lavender window boxes, terracotta-arched courtyard pergola villa, sunlit sage-shuttered village bakery storefront with striped awning, tiny whitewashed hillside stone chapel with open bell archway, coastal limestone lighthouse keeper cottage, and vine-covered glass lemon-grove orangery conservatory. Art style: hand-painted watercolor and matte gouache with lively organic brushwork, gentle cold-press paper texture, and giftable artisanal charm. Keep every building completely visible, cleanly isolated in generous whitespace, and effortless to crop individually. No readable signage text, no logo, no watermark, and no marketplace cover framing.",
+      "negative_prompt": "text signage, shop words, logo, watermark, overlapping houses, identical villas, cropped roofs, photorealistic architecture, gloomy sky, marketplace cover frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Gouache Architectural Vignette sheet showcasing ten individually distinct sunlit Mediterranean villas and coastal boathouses.",
+        "buyer_persona": "Destination wedding stationer, summer travel planner brand, and boutique greeting-card studio.",
+        "buyer_use_case": "Destination wedding maps, coastal travel journals, summer stationery stickers, and boutique resort mailers.",
+        "copy_space": "Clean separation whitespace around every one of the ten individually crop-safe miniature Mediterranean buildings.",
+        "differentiation_reason": "Converts Round 2 ten-dwelling snowy village clipart into a modular ten-building Mediterranean villa and coastal boathouse kit while strictly locking painterly watercolor-gouache architecture style.",
+        "metadata_seed_keywords": [
+          "mediterranean villa watercolor clipart",
+          "coastal boathouse illustration sheet",
+          "italian cottage wedding map graphics",
+          "handmade summer architecture stickers"
+        ],
+        "trend_signal": "Modular hand-painted Mediterranean villas and coastal cottages remain top sellers for 2027 destination wedding stationery, travel journals, and European-summer branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Cozy Christmas Cottages and Alpine Chalets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Spring Gardening, Seed-Sowing and Terracotta Potting Bench Objects Handmade Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "weathered terracotta, verdigris copper, sage herb green, natural raffia tan, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a handmade-shop spring gardening and potting-bench object clipart sheet for botanical brands, seed-shop marketers, DIY lifestyle bloggers, and craft printables. Arrange nine separate, cleanly isolated gardening studio objects on a soft warm-cream paper ground in a balanced 16:9 layout: a classic ribbed copper watering can with rose spout, a wooden-handled steel hand trowel and garden fork neatly crossed, a tidy stack of three weathered terracotta seedling pots, a blank kraft paper seed packet tied with twine beside loose sunflower seeds, vintage brass botanical pruning shears, a woven willow garden trug basket brimming with fresh radishes and leafy herbs, a coiled spool of natural jute garden twine, a pair of botanical-cuffed canvas gardening gloves, and a wooden seedling tray sprouting tender green shoots. Art style: warm matte gouache and colored-pencil illustration with delicate tactile paper grain, slightly handcrafted outlines, and inviting studio warmth. Keep every object complete, generously spaced, and crop-safe without staged tabletop backgrounds. No readable text, no seed-packet words, no branding, and no watermark.",
+      "negative_prompt": "text, seed packet words, logo, watermark, staged tabletop scene, overlapping tools, hyperreal metal glare, plastic modern gear, cluttered garden backdrop",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cozy Gouache and Colored-Pencil Illustration highlighting weathered terracotta, copper, raffia, and fresh botanical potting-bench warmth.",
+        "buyer_persona": "Botanical newsletter creator, indie nursery brand, and DIY gardening planner designer.",
+        "buyer_use_case": "Spring planting guides, nursery workshop flyers, garden planner stickers, and small-shop inserts.",
+        "copy_space": "Clean warm-cream whitespace cleanly separating all nine isolated spring gardening studio tools.",
+        "differentiation_reason": "Adapts Round 2 nine-piece gift-wrapping craft studio objects into artisanal spring gardening and seed-sowing tools with identical gouache and colored-pencil studio warmth.",
+        "metadata_seed_keywords": [
+          "spring gardening tools clipart",
+          "terracotta potting bench gouache",
+          "watering can seed packet sheet",
+          "handmade botanical studio objects"
+        ],
+        "trend_signal": "Cottage gardening, slow-living seed sowing, and potting-shed aesthetics drive peak March-to-June demand across lifestyle newsletters and planner stickers.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Cozy Holiday Gift-Wrapping and Craft Studio Objects Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handmade Summer Garden Picnic Teaware and Berry Patisserie Trinkets Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "porcelain cream, wild strawberry rose, chamomile butter yellow, fresh mint green, antique brass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical handmade-shop clipart sheet featuring eight charming summer garden picnic teaware and berry patisserie trinkets neatly aligned in two clean columns on a light warm-cream textured paper ground in a 9:16 composition. Include a floral-rimmed ivory porcelain teapot with arched handle, a matching scalloped teacup and saucer beside a fresh sprig of mint, a miniature fluted strawberry and blueberry cream tartlet, a small woven wicker picnic basket with soft gingham cloth peeking from the lid, a miniature glass stand displaying pastel lemon macarons, a clear glass pitcher of sliced lemon iced tea infused with basil leaves, antique brass pastry tongs holding a sugar-dusted scone, and a folded pastel linen napkin tied with twine and a daisy stem. Every object must be complete, softly separated with comfortable whitespace, and rendered with boutique handcrafted charm. Art style: delicate translucent watercolor and matte gouache with fine colored-pencil accent lines and gentle cold-press paper tooth. No readable text, no logos, no watermarks, and no product badges.",
+      "negative_prompt": "text, logo, watermark, heavy badge, cluttered overlap, hyperreal food photo, messy picnic table, dark moody shadows, cropped handles, plastic tableware",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Boutique Watercolor and Gouache Object Illustration with refined summer porcelain, glass, berry patisserie, and woven wicker charm.",
+        "buyer_persona": "Planner sticker creator, garden tea-party marketer, and bridal shower invitation designer.",
+        "buyer_use_case": "Vertical garden tea invitations, summer planner sticker kits, recipe story accents, and craft tags.",
+        "copy_space": "Clean two-column vertical whitespace isolating all eight sunlit picnic and patisserie objects for quick cropping.",
+        "differentiation_reason": "Reimagines Round 2 winter parlor tea trinkets into airy summer garden picnic teaware and berry patisserie graphics while keeping the exact 2-column 9:16 watercolor-gouache layout.",
+        "metadata_seed_keywords": [
+          "summer garden tea clipart",
+          "berry tart picnic watercolor sheet",
+          "vertical patisserie planner stickers",
+          "floral porcelain teapot graphics"
+        ],
+        "trend_signal": "Garden afternoon-tea parties, bridal luncheons, and patisserie planner stickers generate strong spring-through-summer editorial and craft licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Handmade Winter Tea-Time and Baking Trinkets Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

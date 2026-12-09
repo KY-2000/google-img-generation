@@ -1,0 +1,343 @@
+{
+  "run_id": "TF_REMIX_CLASSIC_SS27_20261209_r111007",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:07+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked cross-season 1:1 batch_swap remix of agy_remix_image_xmas_traditional_20261204_r141502.json converting all 8 slots into 2027 Spring/Summer & Evergreen mainstream retail assets while preserving crisp commercial flat surface patterns (4 standalone seamless repeats) and catalog-ready retail clipart sheets (4 multi-object sheets) across exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+      "source_run_id": "TF_REMIX_XMAS_TRAD_20261204_r141502",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_traditional_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_traditional_20261204_r103002.json",
+        "agy_remix_image_xmas_traditional_20261204_r141502.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 cross-season 2027 Spring/Summer & Evergreen classic retail remix: lock exact commercial flat pattern, storybook gouache, food gouache, and utility frame illustration styles, exact 4 seamless_pattern + 4 clipart sheet roles, and exact aspect ratios while replacing all motifs with sunlit Spring/Summer & year-round retail themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Spring Sage-and-Buttercream Argyle Diamond and Fine Stitch Seamless Commercial Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "soft spring sage, warm buttercream yellow, fresh alabaster ivory, muted warm-ochre stitch",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single commercially versatile spring seamless background for mainstream retail packaging, seasonal greeting cards, boutique gift bags, and e-commerce campaign banners. The entire 16:9 canvas must display one continuous repeatable surface pattern, never a swatch board. Construct a crisp traditional argyle diamond tessellation alternating soft spring sage green, warm buttercream yellow, and fresh alabaster ivory diamonds, overlaid precisely with slender dashed warm-ochre and soft-olive diagonal cross-stitch lines passing cleanly through every diamond center. Keep geometric alignment razor-sharp and evenly tiled across all four borders. Art style: polished commercial flat surface-pattern design with crisp graphic edges, subtle matte print-paper texture, and classic mass-market department-store gift-wrap polish. Ensure believable seamless edge continuity and broad retail usability across print and web layouts. No text, no logo, no watermark, no diagonal stripes, no chevron zigzags, no mockup packaging, and no copied listing cover.",
+      "negative_prompt": "text, logo, watermark, board preview, mockup package, diagonal stripes, chevron zigzag, poor repeat seam, blurry edges, neon palette, heavy grunge",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Flat Pattern uniting crisp sage, buttercream, and alabaster argyle geometry with fine dashed warm-ochre overstitch lines.",
+        "buyer_persona": "Department-store packaging designer and mainstream retail seasonal web marketer.",
+        "buyer_use_case": "Spring gift-wrap rolls, boutique retail gift bags, promo headers, and classic pastel stationery.",
+        "copy_space": "Full edge-to-edge crisp argyle repeat engineered for flexible cropping and clean center badge overlays.",
+        "differentiation_reason": "Shifts Round 2 red-green-gold heritage argyle into a fresh 2027 Spring sage-and-buttercream palette while maintaining identical razor-sharp commercial flat textile alignment.",
+        "metadata_seed_keywords": [
+          "spring sage argyle pattern",
+          "buttercream diamond stitch wrap",
+          "pastel preppy seamless background",
+          "retail spring stationery print"
+        ],
+        "trend_signal": "Soft sage-and-buttercream preppy argyle answers rising 2027 Spring demand for Easter gifting, garden-party packaging, and clean menswear-to-home retail promos.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Argyle Diamond and Gold Cross-Stitch Seamless Christmas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Summer Hydrangea Sprig, Sunlit Citrus Leaf and Satin Bow Seamless Gift Wrap Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "periwinkle hydrangea blue, sunlit citrus leaf green, pale lemon cream, champagne satin, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate a single seamless summer botanical background tailored to mainstream gift wrap, bridal and seasonal greeting cards, boutique tissue paper, and retail display signage. The entire 16:9 image must present one continuous all-over repeating surface pattern rather than sample panels. Arrange a balanced multi-directional repeat of crisp commercial-style clustered periwinkle and sky-blue hydrangea blossoms, sunlit green citrus-leaf sprigs, neat tied champagne-satin ribbon bows, and subtle tiny lemon-gold dot fillers across a clean warm cream-ivory ground. Keep motif density lively yet tidy so the wrap reads unmistakably premium at both thumbnail and full-print scale. Art style: polished commercial flat botanical illustration with crisp vector-like edges, restrained printed-paper tooth, and dependable mass-market appeal. Ensure multiple clear repeats and believable seamless continuity at every edge. No text, no watermark, no brand marks, no photographic props, and no collection-board framing.",
+      "negative_prompt": "title text, logo, badge, multiple swatches, watermark, sparse empty layout, photographic props, visible seams, messy watercolor bleed, tropical neon colors",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Botanical Pattern showcasing crisp flat-illustrated periwinkle hydrangeas, sunlit citrus leaves, and neat champagne satin bows on warm ivory.",
+        "buyer_persona": "Mainstream wrapping-paper publisher, seasonal stationery buyer, and retail display designer.",
+        "buyer_use_case": "Summer gift wrap, bridal shower greeting cards, floral boutique tissue paper, and promo banners.",
+        "copy_space": "Full-bleed steady botanical seamless pattern optimized for cropping and clean central text plaques.",
+        "differentiation_reason": "Replaces Round 2 ruby amaryllis and velvet bows with breezy summer periwinkle hydrangeas, citrus leaves, and champagne satin bows in the exact same flat retail wrap finish.",
+        "metadata_seed_keywords": [
+          "hydrangea satin bow pattern",
+          "summer citrus leaf gift wrap",
+          "blue floral commercial seamless",
+          "bridal stationery botanical repeat"
+        ],
+        "trend_signal": "Periwinkle hydrangeas paired with neat satin ribbon bows bridge classic bridal gifting and elevated 2027 Summer department-store wrapping collections.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Winter Amaryllis, Pine Sprig and Velvet Bow Seamless Gift Wrap Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Coastal Chambray-Blue Picnic Check and Miniature Daisy Wreath Seamless Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal chambray blue, crisp linen white, soft denim slate, sunlit daisy yellow, meadow sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one seamless summer background for mainstream retail use, filling the entire 16:9 composition with a single continuous repeat pattern. Build a bold classic coastal chambray-blue and crisp linen-white woven picnic-check grid accented with subtle pale-sky double-pinstripe crossings, punctuated cleanly at alternating open squares by small simplified circular white-daisy floral wreaths featuring sunny yellow centers and tiny meadow-sage leaves. Keep the woven check geometry bold and dominant while the crisp miniature daisy wreaths establish instant sunlit summer charm. Art style: clean commercial surface-pattern design with crisp print edges, light matte paper texture, and dependable department-store finish. Read unmistakably as one seamless gift-wrap background, never a swatch board or draped fabric photo. No text, no seller branding, no dark tartan, no watermark, no noisy watercolor bleed, and no copied fashion-house check.",
+      "negative_prompt": "grid of swatches, draped fabric photo, logo, text, watermark, noisy watercolor, visible seam, dark red tartan, fashion brand copy, blurry plaid",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Check Pattern combining crisp coastal chambray picnic checks with tidy miniature white-daisy wreaths.",
+        "buyer_persona": "Mass-market summer packaging designer, retail catalog editor, and picnic paper-goods studio.",
+        "buyer_use_case": "Summer gift boxes, grocery picnic flyers, wrapping paper, and breezy coastal retail banners.",
+        "copy_space": "Full edge-to-edge seamless chambray picnic-check pattern with steady visual rhythm.",
+        "differentiation_reason": "Converts Round 2 red-and-forest buffalo check into sunlit coastal chambray picnic check accented by miniature white-daisy wreaths while preserving identical commercial print crispness.",
+        "metadata_seed_keywords": [
+          "chambray picnic check pattern",
+          "daisy wreath coastal seamless",
+          "blue white summer gingham wrap",
+          "commercial beach textile repeat"
+        ],
+        "trend_signal": "Coastal chambray checks punctuated by miniature daisies consistently achieve high retail conversion across summer table-goods, picnic promos, and gift wrap.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Buffalo Check and Miniature Evergreen Wreath Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimal Summer Sunhat, Seashell and Citrus Slice Seamless Vertical Commercial Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "woven straw sand, coral seashell pink, sunny citrus lemon, coastal aqua, warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce a single vertical summer seamless background engineered for mobile promo stories, retail social ads, and printable seasonal gift sheets. The entire 9:16 image must be one continuous repeatable pattern, never a multi-panel board. Arrange a clean, compact all-over repeat of small ribbon-banded woven straw sunhats, crisp fan-shaped coral-pink scallop seashells, bright sliced yellow citrus lemon wheels, and subtle coastal-aqua dot fillers evenly distributed across a smooth warm cream-ivory ground. Keep motif scale compact, evenly spaced, and low clutter so overlaid promotional cards and mobile headlines stay immediately legible. Art style: crisp mainstream commercial flat illustration with tidy silhouettes, consistent stroke weight, and light matte printed grain. Show plentiful visible repeats with believable seamless edge continuity across every margin. No text, no logos, no sunglasses, no palm trees, no mockups, no glitter overload, and no visible seams.",
+      "negative_prompt": "title text, logo, watermark, panel board, sunglasses, palm trees, large single motif, visible seam, glitter overload, photographic collage, dark colors",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Icon Pattern with crisp compact flat summer silhouettes and calm evenly distributed vertical mobile rhythm.",
+        "buyer_persona": "Mobile retail campaign designer, e-commerce social team, and summer resort app merchandiser.",
+        "buyer_use_case": "Vertical summer flash-sale stories, travel countdown graphics, and retail e-gift backgrounds.",
+        "copy_space": "Calm miniature summer icon repeat built to sit cleanly behind overlaid sale badges and story copy.",
+        "differentiation_reason": "Transforms Round 2 vertical stocking-and-snowflake mobile icons into compact sunhats, seashells, and citrus slices with identical crisp flat-vector retail restraint.",
+        "metadata_seed_keywords": [
+          "summer sunhat seamless vertical",
+          "seashell citrus mobile pattern",
+          "flat coastal story background",
+          "minimal retail resort repeat"
+        ],
+        "trend_signal": "Low-clutter miniature summer icon vertical repeats outperform busy beach scenes for mobile flash-sale stories and resort e-commerce templates.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Minimal Christmas Stocking, Snowflake and Mini Wreath Seamless Vertical Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Botanical Keepsake Hatboxes, Linen Favor Pouches and Satin-Tied Gift Bags Clipart Sheet",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "sage eucalyptus, blush apricot, champagne satin, natural oat linen, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an evergreen boutique gifting clipart sheet for greeting-card publishers, wedding favor brands, e-commerce promo designers, and retail merchandise teams. Present ten separate, unmistakably distinct botanical keepsake hatboxes, favor pouches, and gift bags neatly arranged on a light neutral cream background in a 16:9 composition: round sage-botanical printed hatbox topped with a champagne satin bow, tall ivory pleated paper gift bag with blank scalloped tag, drawstring natural-oat linen favor pouch tucked with a dried lavender sprig, octagonal blush-apricot keepsake box belted in wide silk ribbon, butter-yellow polka-dot cylindrical gift tin, flat botanical-print stationery box tied with woven cotton tape, scalloped pale-blue oval hatbox with cream trim, neat stack of three graduating pastel nesting boxes, sheer cream organza ribbon pouch holding dried petals, and woven straw-textured square gift box with coral ribbon clasp. Art style: polished commercial storybook gouache illustration with crisp edges, tidy proportions, subtle satin sheen, and catalog-ready clarity. Keep every container fully visible and cleanly separated with generous whitespace. No readable text, no logo, no watermark, and no copied listing cover.",
+      "negative_prompt": "title, badge, watermark, brand logo, overlapping boxes, identical containers, hyperreal studio photo, cropped handles, harsh glare, dark background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Illustration sheet showcasing ten distinct botanical hatboxes, linen favor pouches, and satin-tied gift bags with clean catalog separation.",
+        "buyer_persona": "Boutique gifting banner designer, wedding stationer, and printable sticker pack producer.",
+        "buyer_use_case": "Mother's Day and wedding gift guides, e-commerce boutique promos, greeting cards, and favor tags.",
+        "copy_space": "Generous neutral cream whitespace isolating every one of the ten individually crop-safe gift containers.",
+        "differentiation_reason": "Refreshes Round 2 wrapped holiday parcels into year-round botanical hatboxes, linen favor pouches, and satin-tied gift bags while locking crisp catalog-ready storybook gouache clarity.",
+        "metadata_seed_keywords": [
+          "botanical hatbox gift clipart",
+          "linen favor pouch gouache set",
+          "satin tied gift bag illustrations",
+          "boutique wedding packaging sheet"
+        ],
+        "trend_signal": "Botanical hatboxes and linen favor pouches drive strong year-round downloads across Mother's Day, bridal showers, boutique unboxing campaigns, and gifting promos.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Traditional Wrapped Christmas Gift Boxes and Ribbon Parcel Variety Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Storybook Summer Garden Farmers Market and Picnic Characters Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunny straw ochre, gingham coral red, meadow sage green, chambray sky blue, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a vertical summer character clipart sheet for community market flyers, family picnic posters, mobile event stories, and cheerful seasonal retail campaigns. Arrange eight completely original storybook characters neatly in a clean 2-column layout on a light warm-ivory ground within a 9:16 frame: a cheerful farmers-market florist in a linen apron cradling fresh sunflowers, a smiling fruit vendor carrying a wooden crate of ripe peaches, a friendly straw-hatted beekeeper holding a clear golden honey jar, a joyful child carrying a woven wicker picnic basket and kite spool, a golden retriever puppy wearing a gingham neckerchief beside a yellow ball, an artisan baker in a striped shirt cradling a crusty sourdough loaf, a whimsical white garden goose wearing a tiny ruffled sunbonnet, and a relaxed cyclist in pastel summer attire standing beside a flower-filled basket. Every figure must be complete, anatomically clean, separated with ample whitespace, and easy to crop individually. Art style: bright mainstream commercial storybook illustration with crisp outlines, friendly expressions, and soft shading. No readable text, no branding, no watermarks, and no copyrighted entertainment characters.",
+      "negative_prompt": "text, logo, watermark, overlapping figures, extra limbs, distorted hands, copyrighted franchise characters, busy market scene, photorealistic portraits, cropped feet",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Storybook Illustration in a crisp 2-column vertical character sheet with bright, welcoming farmers-market and picnic charm.",
+        "buyer_persona": "Community event marketer, summer farmers-market organizer, and family stationery publisher.",
+        "buyer_use_case": "Farmers-market posters, community picnic flyers, vertical event stories, and kids' sticker packs.",
+        "copy_space": "Clean vertical 2-column separation whitespace around all eight isolated summer storybook characters.",
+        "differentiation_reason": "Replaces Round 2 winter parade and toy-box figures with sunlit farmers-market vendors, picnickers, and cheerful companions while strictly preserving the 2-column storybook illustration style.",
+        "metadata_seed_keywords": [
+          "farmers market character clipart",
+          "summer picnic storybook sheet",
+          "florist baker puppy illustrations",
+          "vertical community event graphics"
+        ],
+        "trend_signal": "Local farmers-market and outdoor picnic characters see strong recurring spring-to-autumn demand for municipal calendars, family events, and indie grocery branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Village Parade and Toy Box Characters Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Sunny Mediterranean Brunch, Artisanal Cheese Board and Berry Tart Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "golden pastry amber, ripe raspberry ruby, olive-oil gold, burrata cream, fresh basil green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a commercially versatile sunny Mediterranean brunch and gourmet patisserie clipart sheet for caterers, grocery flyers, cafe menu designers, and food-editorial studios. Present nine separate appetizing culinary objects cleanly isolated on a warm light cream background in a tidy 16:9 layout: a round wooden cheese board holding brie wedges, green olives, and grapes, a golden flaky tart topped with fresh raspberries and blueberries, a creamy white burrata bowl drizzled with golden olive oil and heirloom cherry tomatoes, crisp toasted sourdough bruschetta layered with smashed avocado and herbs, a flaky spiral apricot-and-almond Danish pastry, a chilled glass carafe of sparkling citrus spritz garnished with orange slices, a small terracotta dish of marinated Mediterranean olives and rosemary, a warm stack of ricotta pancakes topped with sliced figs and honey drizzle, and a rustic stoneware plate of pastel fruit macarons. Every item must be complete, clearly separated, and immediately croppable. Art style: polished commercial gouache food illustration with appetizing texture, sunlit Mediterranean palette, and crisp editorial clarity. No text, no logos, no brand labels, no watermarks, and no staged table scene.",
+      "negative_prompt": "recipe text, logo, branded packaging, watermark, messy table scene, overlapping plates, dark moody shadows, hyperreal stock photo, cropped dishes, unappetizing texture",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Food Illustration showcasing sunlit Mediterranean brunch boards, berry tarts, and artisanal cafe favorites on clean warm cream.",
+        "buyer_persona": "Cafe menu designer, summer catering marketer, and culinary editorial publisher.",
+        "buyer_use_case": "Mediterranean brunch menus, grocery summer flyers, catering lookbooks, and recipe graphics.",
+        "copy_space": "Clean evenly spaced light-cream margins isolating all nine appetizing Mediterranean culinary illustrations.",
+        "differentiation_reason": "Reimagines Round 2 winter savory feast dishes into sunlit Mediterranean brunch, artisanal cheese boards, and fresh berry tarts with identical editorial food-gouache clarity.",
+        "metadata_seed_keywords": [
+          "mediterranean brunch food clipart",
+          "artisanal cheese board gouache",
+          "berry tart burrata illustrations",
+          "summer cafe menu food sheet"
+        ],
+        "trend_signal": "Mediterranean grazing boards, burrata bowls, and berry tarts are top-performing visual anchors for 2027 spring-summer cafe menus, catering flyers, and food blogs.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Traditional Christmas Savories, Winter Brunch and Candy Tin Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Botanical Wildflower Invitation Plaques and Oval Medallion Label Clipart Sheet",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "meadow sage green, chamomile butter yellow, blush wildflower rose, muted champagne gold, warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a botanical utility clipart sheet for wedding stationers, printable invitation studios, boutique label designers, and social marketers. Arrange eight distinct blank botanical wildflower invitation plaques and oval medallion label frames neatly in two balanced columns on a clean neutral cream ground in a vertical 9:16 composition: a scalloped rectangular plaque with miniature chamomile corner sprigs, an arched conservatory-window frame trimmed in climbing olive leaves, a slender oval medallion encircled by painted pastel wildflower garlands, a stitched deckled-paper vintage stationery frame accented with pressed fern fronds, a notched apothecary rectangle edged in fine double sage rules, a ribbon-crested oval seal medallion with dainty blush rosebuds, a geometric diamond botanical plaque framed by hairline champagne borders, and a classic ticket-cornered garden label dotted with tiny lavender sprays. Keep every plaque interior 100 percent blank, flat, and uniform so buyers can effortlessly drop in custom invitations, menus, or product copy. Art style: polished commercial craft illustration with crisp contours, subtle matte print-paper texture, and tidy alignment. No readable text, no logos, no watermarks, and no mockup scenes.",
+      "negative_prompt": "readable text, placeholder lettering, logo, watermark, hanging string holes, crowded overlap, product mockup, dark shaded interiors, heavy drop shadows, distorted symmetry",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Craft Illustration utility sheet delivering eight varied blank botanical invitation plaques and oval medallion labels with crisp matte paper tooth.",
+        "buyer_persona": "Wedding invitation creator, artisanal product-label designer, and boutique social marketer.",
+        "buyer_use_case": "Customizable bridal and garden invitations, apothecary product labels, menu headers, and story callout frames.",
+        "copy_space": "Large 100% blank flat interior typography zone inside every one of the eight decorative botanical plaques.",
+        "differentiation_reason": "Converts Round 2 seasonal card borders into year-round botanical wildflower invitation plaques and oval medallion labels while keeping the exact 8-frame 2-column vertical utility layout.",
+        "metadata_seed_keywords": [
+          "blank wildflower invitation plaques",
+          "botanical oval medallion labels",
+          "customizable garden frame clipart",
+          "wedding stationery border templates"
+        ],
+        "trend_signal": "Blank drop-in botanical plaques and oval medallions consistently drive high-volume evergreen licensing for wedding suites, artisanal food labels, and social templates.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Blank Christmas Greeting Card Borders and Scalloped Frame Templates Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_FRAME_20261209_r111005",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Round 2 style-locked remix of agy_remix_image_frame_20261204_r101604.json preserving item 1's 9:16 cold-pressed warm ivory cotton watercolor top-arch & lower-margin drapery (65% blank center) and item 2's 16:9 cold-pressed warm alabaster asymmetrical upper-arch floral swag with trailing raw-edge silk ribbon (65% open central/lower field), updated to 2027 bridal white neroli orange blossom with pale peach stock and trailing star jasmine with rosemary sprigs and champagne silk ribbon.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_frame_20261204_r101604.json",
+      "source_run_id": "TF_REMIX_FRAME_20261204_r101604",
+      "remix_round": 2,
+      "avoided_prior_remixes": [
+        "remix_image_frame_20261202_r125442.json",
+        "agy_remix_image_frame_20261204_r101604.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Preserve exact cold-pressed cotton watercolor medium, paper grain, lighting, and 65% open center/lower copy fields while swapping item 1 to white neroli orange blossom and pale peach stock bridal drapery and item 2 to trailing star jasmine, rosemary sprigs, and champagne silk ribbon.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Bridal Stationery & Spring Events",
+      "theme": "Hand-Painted White Neroli Orange Blossom and Pale Peach Stock Vertical Bridal Invitation Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton paper, crisp white neroli blossom, soft pale peach stock, muted citrus-leaf olive green, delicate warm gold stamen",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom bridal invitation card background crafted for 2027 spring and summer weddings, bridal shower stationery, engagement announcements, and vertical mobile event invitations. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper displaying authentic tactile tooth and subtle natural fiber grain. Arrange airy hand-painted watercolor sprays of waxy crisp white neroli orange blossoms with tiny warm-gold stamens, plump pearl-white citrus buds, feathery spires of soft pale-peach stock florets, and muted olive-green citrus leaves draping gracefully across the top arch and anchoring the lower margin. Preserve a pristine central vertical copy column covering sixty-five percent of the canvas completely clear of flowers, lines, or inner frames for effortless calligraphy and invitation typography. Render with luminous wet-on-dry watercolor glazes, organic petal translucency, and soft diffused morning studio daylight. Output one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, invitation lettering, dates, monograms, lorem ipsum, typos, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector flowers, harsh neon orange, heavy gold geometric borders, inner frame lines, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper, preserving airy top-arch and lower-margin floral drapery with white neroli orange blossom, pale peach stock, and soft studio daylight.",
+        "buyer_persona": "Bespoke bridal stationers, printable wedding invitation template creators, luxury event planners, and boutique stationery publishers.",
+        "buyer_use_case": "Printable vertical wedding invitation suite, bridal shower card, engagement RSVP template, and vertical mobile event announcement.",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper neroli arch and lower margin anchor, completely free of lines or obstructions.",
+        "differentiation_reason": "Replaces the source yellow mimosa and anemone border with classic bridal white neroli orange blossoms and soft pale-peach stock tailored to 2027 Spring/Summer weddings.",
+        "metadata_seed_keywords": [
+          "neroli orange blossom border",
+          "bridal watercolor invitation frame",
+          "pale peach stock stationery",
+          "vertical wedding copy space",
+          "cold pressed ivory floral"
+        ],
+        "trend_signal": "High 2027 Spring/Summer Mediterranean bridal stationery trend spotlighting symbolic white orange blossoms and whisper-peach garden florals.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Mimosa Wattle and White Anemone Vertical Spring Invitation Border Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Wedding & Garden Party Stationery",
+      "theme": "Hand-Painted Trailing Star Jasmine, Rosemary Sprig and Champagne Silk Ribbon Horizontal Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, crisp ivory star jasmine, muted aromatic rosemary green, luminous pale champagne silk ribbon, soft warm sand shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom botanical stationery background crafted for 2027 spring-summer garden weddings, save-the-date cards, culinary tasting menus, and boutique gift certificates. Compose across a full-bleed sheet of heavy cold-pressed warm alabaster cotton watercolor paper showing subtle tactile tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor trailing ivory star-jasmine vines studded with delicate pinwheel florets and closed buds interwoven with feathery silver-green Mediterranean rosemary sprigs and a flowing raw-edge luminous pale-champagne silk ribbon curving gracefully along the top edge and tapering softly down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for crisp editorial typography without rigid geometric frames. Render in translucent botanical watercolor with subtle wet-edge pigment blooms and soft diffused morning daylight. Deliver one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, placeholder greeting messages, dates, monograms, logos, watermarks, brand labels, mockups, people, faces, cramped geometric frame, stark pure white digital void, isolated centered clipart, harsh neon green, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with gentle wet-edge blooms on cold-pressed warm alabaster cotton paper, preserving the asymmetrical upper-arch floral swag and trailing raw-edge silk ribbon in star jasmine, rosemary, and champagne silk.",
+        "buyer_persona": "Luxury wedding stationers, Mediterranean hospitality venues, boutique gift-voucher designers, and seasonal lifestyle email art directors.",
+        "buyer_use_case": "Horizontal save-the-date card, al-fresco wedding reception menu, spa gift certificate backdrop, and spring-summer boutique email banner.",
+        "copy_space": "Expansive uninterrupted central and lower horizontal warm-alabaster cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper botanical swag.",
+        "differentiation_reason": "Shifts the source olive-branch and sage-ribbon arch into fragrant trailing star jasmine, feathery rosemary sprigs, and luminous champagne raw-edge silk ribbon.",
+        "metadata_seed_keywords": [
+          "star jasmine watercolor border",
+          "rosemary champagne ribbon stationery",
+          "horizontal garden wedding card",
+          "alabaster cotton copy space",
+          "botanical tasting menu backdrop"
+        ],
+        "trend_signal": "Sustained 2027 Q2–Q3 outdoor garden wedding, culinary herb-garland stationery, and champagne-silk quiet-luxury invitation demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Olive Branch, White Jasmine and Sage Silk Ribbon Horizontal Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}

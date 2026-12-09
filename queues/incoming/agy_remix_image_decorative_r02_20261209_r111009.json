@@ -1,0 +1,343 @@
+{
+  "run_id": "TF_REMIX_DECOR_R02_20261209_r111009",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked 1:1 batch_swap remix of agy_remix_image_decorative_r02_20261204_r141504.json shifting all 8 slots cleanly into 2027 Spring/Summer and Evergreen commercial themes while strictly preserving all 8 distinct art media (classic gouache, geometric flat, refined editorial flat, vintage engraved line art, stationery watercolor, botanical ink-watercolor, expressive artisanal ink-gouache, and storybook tempera), aspect ratios, content_style, and 58-65% copy-space zones with zero overlap against prior rounds.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+      "source_run_id": "TF_REMIX_DECOR_R02_20261204_r141504",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r02.json",
+        "agy_remix_image_decorative_r02_20261204_r103004.json",
+        "agy_remix_image_decorative_r02_20261204_r141504.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 2027 Spring/Summer & Evergreen Decorative R02 remix: lock all 8 distinct commercial illustration media, aspect ratios, and copy-space geometries while replacing every motif with fresh coastal, botanical, maritime, gardening, cold-brew cafe, and wooden coastal sailboat themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Coastal Striped Beach Umbrellas, Woven Tote Bags and Sand Dunes Horizon Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal coral stripe, cerulean sky blue, natural woven raffia, warm sunlit sand, pale sea-mist ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 decorative illustration for a summer coastal resort flyer, seaside travel newsletter banner, and outdoor beach-club event poster. Along the bottom quarter, arrange three charming tilted coastal striped beach umbrellas in sunlit coral-and-cream and cerulean blue stripes shading two structured woven raffia tote bags, a neatly rolled linen beach towel, and tiny seashells nestled along gently contoured warm sand dunes dotted with sparse green sea-oat grass blades. Keep umbrella ribs, woven tote handles, and dune curves crisp, friendly, and cleanly grounded. Render in classic commercial gouache illustration with opaque matte pigment, clean silhouettes, gentle layered shading, and fine brush texture. Preserve the upper-central 65 percent as a calm, nearly uniform pale sunlit ivory-sky wash for dark headlines and travel details; keep all coastal motifs comfortably inside crop margins. No people, swimmers, surfboards, cluttered palm trees, harsh neon gradients, text, numbers, logos, watermarks, or split panels.",
+      "negative_prompt": "people, swimmers, crowded shoreline, surfboards blocking sky, cluttered palm trees, harsh neon gradients, photorealistic waves, messy sand clutter, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Gouache Illustration with opaque matte brush grain, cheerful striped beach umbrellas and woven raffia totes along a sand-dune base, leaving upper 65% sunlit ivory-sky copy space.",
+        "buyer_persona": "Coastal resort marketer, summer travel newsletter designer, and beachside hospitality planner.",
+        "buyer_use_case": "Summer seaside getaway banner, coastal pop-up announcement, and beach-club event flyer.",
+        "copy_space": "Bottom-quarter beach umbrella and sand-dune band leaving upper-central 65% clear pale ivory-sky field.",
+        "differentiation_reason": "Shifts cleanly from woven picnic baskets and strawberries (R2) and earlier spring rain/garden rounds into a breezy 2027 coastal summer striped-umbrella and sand-dune horizon border.",
+        "metadata_seed_keywords": [
+          "striped beach umbrella gouache",
+          "coastal summer sand dune border",
+          "woven tote travel banner",
+          "seaside event copy space"
+        ],
+        "trend_signal": "Sun-washed retro coastal stripes and tactile raffia textures drive strong Q2-Q3 2027 hospitality, travel, and summer retail campaign licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Woven Picnic Baskets, Gingham Napkins and Fresh Strawberries Meadow Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Folded Origami Paper Swallows and Curved Breeze-Ribbon Trails Diagonal Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cerulean sky blue, warm coral terracotta, sunlit buttercup ochre, fresh seafoam mint, luminous ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design one horizontal 16:9 decorative background for spring creative-workshop announcements, editorial newsletter headers, and eco-travel launch banners. Position four crisp folded origami paper swallows with angular tapered wings and forked tails in warm coral terracotta, cerulean blue, sunlit buttercup ochre, and seafoam mint soaring in a joyful diagonal flock near the upper-right edge, balanced by two smaller folded paper swallows gliding near the far upper left. Add slender curved breeze-ribbon trails curling gently behind the outer birds without ever entering the central copy area. Keep every geometric crease and faceted paper wing physically plausible with sharp fold edges and subtle matte tonal shifts. Render in clean geometric commercial illustration with balanced flat shapes and faint uncoated paper tooth against a luminous pale ivory-sky center. Preserve the center and lower-left 60 percent completely clear and low contrast with no horizon, clouds, or people. No airplanes, realistic feathered birds, captions, logos, watermarks, or divided panels.",
+      "negative_prompt": "paper airplanes, realistic feathered birds, busy clouds, ribbons crossing center, people, harsh drop shadows, photorealistic sky, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Geometric Commercial Illustration pairing faceted folded origami swallows with airy curved breeze ribbons and a clear diagonal luminous-ivory copy zone.",
+        "buyer_persona": "Editorial newsletter designer, creative studio marketer, and spring travel brand planner.",
+        "buyer_use_case": "Spring launch web header, creative workshop invitation banner, and lifestyle newsletter hero.",
+        "copy_space": "Upper-right and far upper-left diagonal swallow clusters leaving center and lower-left 60% clear ivory.",
+        "differentiation_reason": "Evolves from folded origami paper airplanes and dotted flight paths (R2) into graceful folded origami swallows with flowing curved breeze ribbons aligned with Spring/Summer 2027 renewal.",
+        "metadata_seed_keywords": [
+          "origami paper swallow border",
+          "breeze ribbon geometric banner",
+          "spring creative flat illustration",
+          "diagonal bird copy space"
+        ],
+        "trend_signal": "Minimal geometric origami birds deliver poetic spring renewal energy with high versatility across publishing, wellness, travel, and creative brand campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Folded Origami Paper Airplanes and Dotted Flight-Path Trails Diagonal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Botanical Field Journals, Brass Magnifying Loupe and Pressed Leaf Medallion Corner Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep botanical forest slate, brushed antique brass, warm terracotta linen, sage leaf, crisp warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one polished horizontal 16:9 editorial botanical-research background for garden-museum symposium invitations, natural-history lecture headers, and artisanal publishing announcements. Near the lower-left corner, arrange a poised cluster of three sleek blank cloth-bound botanical field journals in warm terracotta linen, muted sage, and warm ivory accented with narrow brass spine bands, one open precision brushed-brass folding magnifying loupe resting neatly beside them, and a crisp circular pressed-leaf brass medallion seal. Balance the opposite upper-right corner with two slender arched antique-brass botanical leaf sprigs and tiny crisp diamond sparks, keeping wide open breathing room between both corners. Render in classic commercial flat illustration with razor-sharp silhouettes, restrained matte shading, and an authoritative deep forest-slate, brushed-brass, and terracotta palette. Preserve the middle 65 percent as a smooth, uninterrupted deep forest-slate copy field suited to crisp cream or ivory headlines. No handwritten notes, botanical labels, crests, desk clutter, lettering, dates, logos, or watermarks.",
+      "negative_prompt": "handwritten pages, readable text, botanical labels, messy desk clutter, photorealistic hands, vintage seals with words, dates, excessive glitter, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Flat Illustration in deep botanical forest slate, brushed brass, and terracotta linen with crisp architectural contours and dark center copy space.",
+        "buyer_persona": "Botanical conservatory marketer, natural-history publisher, and museum symposium designer.",
+        "buyer_use_case": "Botanical symposium banner, nature-publishing hero header, and herbarium exhibition invitation.",
+        "copy_space": "Opposite lower-left and upper-right botanical clusters preserving 65% smooth deep forest-slate center.",
+        "differentiation_reason": "Replaces academic leather volumes and drafting compass (R2) with linen botanical field journals, a brass magnifying loupe, and pressed-leaf medallion in a rich botanical forest-slate palette.",
+        "metadata_seed_keywords": [
+          "botanical field journal frame",
+          "brass magnifying loupe flat art",
+          "herbarium symposium dark banner",
+          "natural history copy space"
+        ],
+        "trend_signal": "Botanical archive and field-naturalist aesthetics sustain high demand across museums, gardening publishers, eco-brands, and boutique hospitality.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Academic Bound Volumes, Brass Drafting Compass and Faceted Gold Star Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Engraved Maritime Brass Sextant, Wave Crest and Latitude Arc Top Border",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep maritime indigo, engraved warm ivory, antique brass gold, pale sea-mist stipple",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make one vertical 9:16 decorative maritime-heritage background for coastal museum posters, literary nautical book covers, and seaside boutique stationery journals. Across the upper quarter, compose an elegant vintage engraved top border centered on a finely detailed brass maritime sextant with crisp graduated arc, sight mirror, and delicate hatched shading resting along a thin curved latitude line, flanked gracefully toward the upper-left and upper-right corners by two curling engraved sea-wave crests with fine stippled sea-spray curls and sparse tiny navigational tick marks. Confine all engraved linework cleanly inside the top 28 percent and upper outer margins without adding ships, anchors, maps, or human figures. Render in vintage engraved line art combining crisp warm-ivory strokes, fine stippling, and restrained antique-brass highlights over deep maritime indigo. Preserve the lower-central 65 percent as a calm matte deep-indigo field with safe mobile UI margins. No sailing ships, anchors, maritime maps, captions, numbers, logos, or watermarks.",
+      "negative_prompt": "sailing ships, anchors, maritime maps, cartoon waves, readable numerals, engraved labels, dense hatching in center, photorealistic ocean, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Maritime Engraved Line Art pairing fine warm-ivory and antique-brass sextant hatching and stippled wave crests with calm deep ocean-indigo copy space.",
+        "buyer_persona": "Maritime museum designer, literary book-cover art director, and coastal hospitality brand.",
+        "buyer_use_case": "Vertical coastal exhibition poster, nautical notebook cover, and summer sailing-club story.",
+        "copy_space": "Upper 28% engraved sextant and latitude wave arc preserving lower-central 65% clean maritime indigo.",
+        "differentiation_reason": "Transitions from the engraved ringed planet and comets (R2) into an heirloom maritime brass sextant, curved latitude arc, and curling sea-wave engraving tailored for coastal 2027 storytelling.",
+        "metadata_seed_keywords": [
+          "vintage engraved maritime sextant",
+          "nautical wave crest top border",
+          "indigo coastal book cover",
+          "seaside exhibition copy space"
+        ],
+        "trend_signal": "Heirloom maritime cartography and brass-instrument engravings appeal strongly to summer travel publishers, coastal hotels, and boutique heritage stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Vintage Engraved Ringed Planet, Streaking Comets and Meridian Star Arc Top Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Glazed Ceramic Watering Cans, Blooming Lavender Pots and Garden Trowel Spring Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "glazed sage ceramic, dusty French lavender, warm terracotta clay, brushed brass, meadow green, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single wide 16:9 spring gardening decorative background for botanical workshop invitations, nursery flower-market flyers, and spring home-and-garden greeting headers. Along the bottom edge, arrange two charming hand-painted glazed ceramic watering cans in soft sage green and dusty sky blue with slender curved spouts, flanked by three weathered clay pots brimming with fragrant blooming purple-violet lavender spikes and silvery-green leaves alongside one slender wooden-handled brass garden trowel tucked softly among low tender spring grass blades. Keep the entire garden-bench border cohesive, low, and comfortably inside crop margins rather than constructing a full backyard landscape. Render in traditional stationery watercolor with translucent layered pigment washes, delicate hand-painted edges, and subtle warm cotton-paper tooth. Preserve the upper-central 65 percent as a pristine bright warm-ivory copy field for separately typeset titles and event schedules. No garden sheds, tall trees, people, wooden fences, insects, text, logos, watermarks, or tiled repeats.",
+      "negative_prompt": "garden sheds, tall trees, people, wooden fences, cluttered backyard scenery, heavy dark ink outlines, digital vector flat fills, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Stationery Watercolor on warm cotton paper showcasing glazed ceramic watering cans, potted blooming lavender, and a brass trowel below an open warm-ivory copy field.",
+        "buyer_persona": "Botanical nursery marketer, spring event stationery designer, and lifestyle homeware brand.",
+        "buyer_use_case": "Spring garden-market flyer, botanical brunch invitation, and seasonal nursery web header.",
+        "copy_space": "Low bottom watering-can and potted-lavender border preserving upper-central 65% clean warm ivory.",
+        "differentiation_reason": "Refreshes terracotta daffodil bulb pots and wire cloche (R2) with glazed ceramic watering cans, blooming French lavender pots, and a wooden-handled brass trowel for late-spring utility.",
+        "metadata_seed_keywords": [
+          "glazed watering can watercolor",
+          "blooming lavender spring border",
+          "garden workshop stationery background",
+          "botanical trowel copy space"
+        ],
+        "trend_signal": "Potted culinary and ornamental lavender paired with glazed ceramics remains a top Spring/Summer 2027 theme across nurseries, Mother's Day stationery, and organic skincare.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Terracotta Bulb Pots, Blooming Daffodils and Wire Cloche Spring Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Oval Silver-Dollar Eucalyptus, Olive Sprig and White Waxflower Botanical Frame",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "silvery sage eucalyptus, muted Mediterranean olive, crisp white waxflower, warm parchment ivory, charcoal ink",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one portrait 9:16 botanical decorative background for spring-summer wedding ceremony programs, upscale reception dinner menus, and garden retreat invitations. Form a graceful open elongated oval side frame along both left and right margins using four arched silver-dollar eucalyptus stems bearing soft round dusty-sage leaves alternating with four slender silvery-green olive sprigs and delicate clusters of tiny star-like white waxflowers. Curve the upper and lower branch tips gently inward while leaving clear deliberate open breaks at both top and bottom so the vertical frame feels breathable and versatile. Render in elegant botanical ink and watercolor pairing crisp fine charcoal-ink stem and leaf contours with luminous transparent silver-sage, muted olive, and soft ivory-white washes over fine cold-press paper tooth. Keep the central 58 percent uninterrupted warm parchment ivory for vertically stacked typography with generous mobile safe margins. No oversized roses, heavy peonies, dense foliage blocking the center, ribbons, text, logos, or watermarks.",
+      "negative_prompt": "oversized roses, bright neon blooms, dense foliage blocking center, heavy dark borders, photorealistic bouquet, ribbons, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Botanical Ink and Watercolor uniting fine charcoal-ink venation with airy silver-dollar eucalyptus, olive sprigs, and white waxflower washes on warm parchment.",
+        "buyer_persona": "Bridal stationery designer, boutique hotel menu art director, and botanical event planner.",
+        "buyer_use_case": "Vertical wedding ceremony program, Mediterranean reception menu, and bridal shower card.",
+        "copy_space": "Open elongated oval greenery side frame with top and bottom breaks; central 58% clean warm ivory.",
+        "differentiation_reason": "Shifts from bay laurel and Italian ruscus greenery (R2) to bridal-favorite silver-dollar eucalyptus, Mediterranean olive sprigs, and delicate white waxflower clusters.",
+        "metadata_seed_keywords": [
+          "silver dollar eucalyptus frame",
+          "olive sprig waxflower watercolor",
+          "open oval wedding menu border",
+          "vertical botanical copy space"
+        ],
+        "trend_signal": "Silver-dollar eucalyptus, olive branches, and subtle white waxflowers rank among the top bridal stationery requests for 2027 outdoor and Mediterranean weddings.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Open Oval Bay Laurel, Italian Ruscus and Sweet-Bay Greenery Botanical Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Cold-Brew Glass Carafe, Citrus Twist and Ceramic Tasting Cup Side Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep sunbaked terracotta, rich cold-brew amber, sunlit Valencia orange, speckled stoneware cream, ebony ink, brushed warm gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single horizontal 16:9 artisanal specialty-cafe decorative background for summer cold-brew menu headers, boutique roastery launch flyers, and craft beverage banners. Within the rightmost third of the canvas, arrange a poised craft-coffee tasting cluster: one sleek fluted clear glass cold-brew carafe filled with deep amber-mahogany coffee and crisp translucent ice cubes, a graceful curled strip of sunlit orange citrus-peel twist resting cleanly beside it, and one handleless speckled cream stoneware tasting cup seated on a small wooden coaster. Add two restrained sweeping warm-gold brush-stroke wave accents tucked neatly along the right margin, avoiding cafe rooms or baristas. Render in expressive artisanal ink and gouache with bold charcoal contours, rich matte terracotta pigment, hand-brushed warm-gold highlights, and subtle directional shading. Reserve the left and middle 60 percent as a smooth uncluttered deep sunbaked-terracotta field with high contrast for cream typography. No hot coffee steam, espresso machines, baristas, brand labels, lettering, logos, or watermarks.",
+      "negative_prompt": "hot latte art, steam clouds, espresso machines, baristas, crowded cafe interior, plastic straws, neon signs, readable coffee labels, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Artisanal Ink and Gouache featuring bold ebony contours, amber glass cold-brew carafe, citrus peel, and speckled stoneware over a deep matte terracotta copy field.",
+        "buyer_persona": "Specialty coffee roastery marketer, summer cafe menu designer, and craft beverage brand.",
+        "buyer_use_case": "Summer cold-brew menu header, roastery tasting event flyer, and seasonal cafe hero banner.",
+        "copy_space": "Compact cold-brew carafe and tasting-cup grouping in rightmost third; left and middle 60% matte terracotta.",
+        "differentiation_reason": "Transforms the Lunar New Year bamboo flute and clapper side border (R2) completely into a warm-weather artisanal cold-brew coffee and citrus-twist cafe border while locking the bold ink-and-gouache style.",
+        "metadata_seed_keywords": [
+          "cold brew carafe gouache border",
+          "citrus coffee ink illustration",
+          "summer cafe terracotta banner",
+          "artisanal roastery copy space"
+        ],
+        "trend_signal": "Citrus-infused cold-brew and craft espresso tonics lead 2027 summer specialty-coffee menu marketing across independent cafes and hospitality groups.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Bamboo Dizi Flute, Silk Tassel and Wooden Clapper Side Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Storybook Painted Wooden Sailboat Toys and Striped Coastal Lighthouse Stack Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal coral red, maritime navy blue, soft seafoam sage, warm painted ivory, sunlit sand, pale coastal sky blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate one horizontal 16:9 coastal summer decorative background for children's boutique retail promotions, seaside camp invitations, and family vacation greeting banners. Along the bottom quarter, arrange three charming folk-painted carved wooden miniature sailboat toys in warm ivory, coastal coral red, and maritime navy—each featuring sturdy rounded wooden hulls and crisp solid painted triangular wooden sails—alternating neatly with two small classic coral-and-cream striped wooden toy coastal lighthouses and three stacked carved wooden wave-and-scallop blocks resting along a shallow sandy-cream edge. Keep every heirloom wooden toy physically solid, compact, and grounded with generous side breathing room. Render in classic storybook tempera illustration with matte painted-wood grain, crisp friendly silhouettes, fine brushwork, and soft contact shadows. Pair a faint whisper of pale coastal sky-blue wash behind the low border while keeping the upper-central 65 percent a calm bright ivory field for separately typeset headlines. No plastic beach toys, people, harbor buildings, breaking waves, text, logos, watermarks, or branded toys.",
+      "negative_prompt": "plastic beach toys, realistic ocean waves, people, harbor buildings, modern cruise ships, glossy 3d plastic, cluttered beach scene, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Storybook Tempera Illustration depicting heirloom painted wooden sailboats and striped coastal lighthouses along a sandy base beneath an open bright-ivory copy field.",
+        "buyer_persona": "Children's coastal boutique marketer, summer family camp organizer, and nursery stationery designer.",
+        "buyer_use_case": "Kids' summer shop header, seaside camp flyer, and coastal family gift-catalog banner.",
+        "copy_space": "Low bottom-quarter wooden sailboat and lighthouse border; upper-central 65% clean bright ivory.",
+        "differentiation_reason": "Replaces Christmas wooden carousel ponies and toy drums (R2) with heirloom folk-painted wooden sailboat toys and striped coastal lighthouses in a sunny 2027 seaside palette.",
+        "metadata_seed_keywords": [
+          "wooden sailboat toy tempera",
+          "striped lighthouse summer border",
+          "heirloom coastal kids banner",
+          "storybook nursery copy space"
+        ],
+        "trend_signal": "Heirloom painted wooden coastal toys appeal strongly to Montessori shops, family beach resorts, and children's Spring/Summer 2027 retail campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Christmas Painted Wooden Carousel Ponies and Toy Drum Stack Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

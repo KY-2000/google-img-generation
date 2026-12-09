@@ -1,0 +1,109 @@
+{
+  "run_id": "TF_REMIX_BAKERY_PILOT_20261209_r111014",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T11:10:14+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 cross-season style-locked 1:1 batch_swap remix of agy_remix_image_xmas_pilot_20261204_r141509.json preserving item 1's 16:9 tactile matte-gouache right-40% open pastry box / left-55% copy space and item 2's 9:16 matte packaging lower-third closed carrier / upper-60% copy space while introducing 2027 Summer bakery subjects (open peach galette & pistachio madeleine gift box; folded unbleached kraft pastry bag with peach silk bow and blank oval seal).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+      "source_run_id": "TF_REMIX_XMAS_PILOT_20261204_r141509",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "creative_components_queue_2026W46_christmas_pilot.json",
+        "agy_remix_image_xmas_pilot_20261204_r103009.json",
+        "agy_remix_image_xmas_pilot_20261204_r141509.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 3 cross-season 2027 Spring/Summer & Evergreen batch_swap remix of the bakery pilot queue strictly locking the 16:9 matte-gouache open pastry gift box (right 40% / left 55% copy space) and 9:16 matte packaging lower-third pastry carrier (upper 60% copy space) while swapping to fresh summer peach galettes, pistachio madeleines, and an unbleached kraft patisserie bag with peach silk bow.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Summer Peach Galette and Pistachio Madeleine Bakery Gift Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory paper, soft pale-sage lined cream box, golden flaky crust, sunlit blush peach, pale pistachio green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for summer patisserie preorder pages and bakery campaigns, offering calm space for pricing and cutoffs.\nSubject and Material: Show one open unbranded matte pale-sage and warm-ivory rectangular patisserie box holding two mini flaky golden-crust summer peach galettes with fanned caramelized blush-amber peach slices beside four scalloped golden pistachio madeleines lightly dipped in pale green glaze with tiny crushed pistachio flecks, nestled inside crisp parchment dividers with authentic pastry folds and crisp box corners.\nComposition: Horizontal 16:9 layout anchoring the open patisserie box cleanly within the right 40 percent of a continuous warm-ivory paper surface, reserving the left 55 percent as quiet evenly toned copy space with generous outer margins.\nArt Direction: Tactile matte gouache illustration with clean paper edges, delicate cold-press tooth, and appetizing detail.\nLighting and Mood: Soft diffuse morning daylight with a compact grounded shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, macarons, financiers, coffee cups, or table props.",
+      "negative_prompt": "macarons, almond financiers, cookies, shortbread, iced biscuits, coffee cups, cutlery, icing text, deep shadows in copy space, cropped box, logos",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration pairing a sage-and-ivory summer peach galette and pistachio madeleine gift box with expansive warm-ivory copy space.",
+        "buyer_persona": "Boutique patisserie e-commerce designer and summer bakery preorder marketer.",
+        "buyer_use_case": "Summer bakery preorder hero banner and stone-fruit patisserie gift-box email header with price overlay.",
+        "copy_space": "Left 55% continuous calm warm-ivory paper surface; open patisserie box cleanly anchored inside right 40%.",
+        "differentiation_reason": "Cross-season 2027 shift from spiced macarons and cranberry financiers (R2) to rustic summer peach galettes and glazed pistachio madeleines in the exact right-40% gouache layout.",
+        "metadata_seed_keywords": [
+          "summer peach galette gift box",
+          "pistachio madeleine bakery banner",
+          "patisserie preorder gouache hero",
+          "artisan bakery copy space"
+        ],
+        "trend_signal": "Stone-fruit galettes and pistachio patisserie boxes drive peak spring-summer weekend preorder volume for boutique bakeries.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Spiced Macaron and Cranberry Financier Gift Box with Copy Space for Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Folded Unbleached Kraft Patisserie Pastry Bag with Peach Silk Bow and Blank Oval Seal for Pickup Notices",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft warm oatmeal paper, unbleached natural kraft, delicate peach-blush silk ribbon, warm ivory blank oval seal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical background for bakery collection reminders, mobile pastry-pickup stories, and counter signage with generous space for hours and instructions.\nSubject and Material: Show one upright closed unbranded folded unbleached natural-kraft gusseted patisserie bag featuring a crisp double-folded top cuff secured at center by one small completely blank unprinted warm-ivory matte oval paper seal and finished with a delicate hand-tied pale peach-blush silk ribbon bow across the fold. Render speckled kraft fibers, crisp gussets, and soft ribbon drape.\nComposition: Vertical 9:16 layout on a continuous soft warm-oatmeal paper ground. Anchor the closed kraft pastry bag neatly inside the lower third, reserving the upper and middle 60 percent evenly toned with mobile-safe top and bottom margins.\nArt Direction: Matte editorial packaging illustration with crisp folded paper geometry, gentle tooth, and restrained color.\nLighting and Mood: Soft directional morning side light with a compact grounded shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, cake boxes, baker twine, scenery, or extra props.",
+      "negative_prompt": "square cake box, baker twine, tree shaped tag, cardboard handle box, open pastries, cafe counter, floral wreath, fake label lettering, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration showcasing a folded unbleached kraft pastry bag with a peach silk bow and blank oval seal over warm oatmeal.",
+        "buyer_persona": "Independent bakery and viennoiserie studio designer managing daily pickup notices and vertical mobile updates.",
+        "buyer_use_case": "Vertical mobile pastry-pickup story, weekend bake-sale alert, and portrait bakery counter signage.",
+        "copy_space": "Upper and middle 60% uninterrupted soft warm-oatmeal paper field with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Cross-season 2027 shift from twine-bound square cake box with tree tag (R2) to an upright unbleached kraft pastry bag sealed with a blank oval sticker and peach silk bow.",
+        "metadata_seed_keywords": [
+          "kraft patisserie bag pickup notice",
+          "peach silk bow bakery packaging",
+          "blank oval seal pastry story",
+          "vertical bakery copy space"
+        ],
+        "trend_signal": "Minimalist unbleached kraft pastry bags accented with pastel silk bows and blank seals are iconic for modern weekend bakehouses.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Twine-Bound Cream Square Bakery Cake Box with Blank Pine Tag for Holiday Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}
