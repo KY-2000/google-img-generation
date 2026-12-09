@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_COMMERCIAL_20261209_r210512",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:12+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 Global Multicultural & Religious Festivals style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r03_20261204_r141507.json strictly locking all 8 classic commercial media (botanical watercolor double corner frame, flat vector-style wrap field, antique sepia intaglio engraving corner ornament, overhead blank stationery flat-lay photo, structured two-panel print stationery layout, gilded fine-line ornament border strip, colored-pencil culinary side motifs, and soft 3D retail hamper layout) while adapting tone and authentic subjects across Diwali, Eid-al-Fitr, Venetian Carnevale, Hanukkah, and New Year's Eve Gala.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+      "source_run_id": "TF_REMIX_HOL_W47R03_20261204_r141507",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r03.json",
+        "agy_remix_image_holiday_w47r03_20261204_r103007.json",
+        "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+        "agy_remix_image_commercial_w47r03_20261209_r111012.json",
+        "agy_remix_image_commercial_w47r03_20261209_r170512.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals batch_swap + adapt_tone remix of W47 R03 locking all 8 classic commercial media, aspect ratios, structured prompt sections, and copy-space geometries while delivering authentic Diwali marigold/mango-leaf/jasmine watercolor corners, Eid-al-Fitr Moroccan zellige tile flat wrap, sepia Venetian gondola-mask intaglio crest, blank sapphire-blue deckled Hanukkah card with pewter seal and olive sprig, emerald-and-gold pointed Islamic arch/octagonal Eid stationery layout, gilded Art Deco NYE sunburst/champagne-bubble strip, Diwali kaju katli & pistachio barfi colored-pencil motifs, and embossed brass-clasp Diwali mithai velvet hamper box.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sunlit Diwali Marigold Blossoms, Mango Leaves and Jasmine Buds Watercolor Double Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "smooth warm ivory, radiant saffron-orange marigold, turmeric gold blossom, deep glossy mango-leaf emerald, soft alabaster jasmine bud",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a classic Diwali botanical watercolor border for festive greeting-card publishers, Indian hospitality invitations, and seasonal headers with typography inserted later.\nSubject: Paint hand-painted clusters of plump ruffled saffron-orange and turmeric-gold Indian marigold blossoms with scalloped petals, elongated glossy emerald mango leaves showing pale midribs and fine veining, and airy sprays of unopened ivory jasmine buds cupped in sage sepals. Every flower and leaf displays organic scale, luminous transparent watercolor washes, and varied wet-on-dry edges.\nComposition: Horizontal 16:9 layout on smooth warm-ivory paper. Anchor one compact bouquet entering gracefully from the upper-right corner balanced by a smaller marigold-and-jasmine sprig in the lower left, preserving the central and left-center expanse as calm copy space without forming a closed wreath.\nArt Style: Classic Botanical Watercolor Illustration with translucent washes, fine granulation, and crisp botanical clarity.\nLighting and mood: Even softly illuminated paper with radiant sunlit Diwali warmth.\nConstraints: Original artwork only, zero closed wreaths, lamps, vases, thick outlines, lettering, logos, or watermarks.",
+      "negative_prompt": "closed wreath, full circle border, oil lamps, brass bowls, vases, thick ink outlines, muddy washes, neon magenta, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Botanical Watercolor Illustration pairing sunlit saffron marigold blossoms, auspicious emerald mango leaves, and ivory jasmine buds in opposite corners.",
+        "buyer_persona": "Diwali greeting-card publisher, South Asian luxury hospitality marketer, and festive invitation stationer.",
+        "buyer_use_case": "Diwali greeting card cover, festive retail email header, and autumn banquet invitation background.",
+        "copy_space": "Asymmetric upper-right and lower-left Diwali botanical watercolor corners preserving an expansive clean central copy field.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from cedar/citrus (orig), hellebore (R1), holly/rosehips (R2), dogwood/strawberries (V1), and honeysuckle/cherries (V2) to auspicious Diwali marigolds, mango leaves, and jasmine buds.",
+        "metadata_seed_keywords": [
+          "diwali marigold watercolor corner",
+          "mango leaf jasmine botanical frame",
+          "indian festival greeting card border",
+          "saffron watercolor ivory copy space"
+        ],
+        "trend_signal": "Authentic marigold, mango-leaf, and jasmine botanical watercolor frames lead premium global Diwali greeting and luxury retail campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Snow-Dusted Holly Sprigs, Soft White Pine Needles and Scarlet Rosehips Watercolor Double Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Eid-al-Fitr Moroccan Zellige Star Tile and Tiny Crescent-Dot Flat Wrap Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep jewel emerald, rich Moroccan cobalt-teal, crisp warm cream ivory, matte antique gold accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a crisp retail-ready Eid-al-Fitr wrapping graphic for gift packaging studios, seasonal e-commerce campaign tiles, and festive gift-card backdrops.\nSubject: Build an orderly geometric field of interlocking Moroccan zellige-inspired eight-point star tiles and symmetrical cross-petal polygons alternating cleanly across deep jewel emerald, rich cobalt-teal, and warm-cream opaque fills, accented evenly inside selected cream star centers by tiny crisp antique-gold crescent-and-dot emblems. Keep every star point, facet, and crescent dot razor-clean, uniform in scale, and graphically flat.\nComposition: Horizontal 16:9 edge-to-edge orthographic flat illustration with no horizon, 3D props, typography, or staging. Maintain low-clutter geometric rhythm so external retail badges and cutouts layer effortlessly on top. Avoid asserting verified seamless edge tiling.\nArt Style: Clean Commercial Flat Vector-Style Illustration with solid opaque fills, consistent line weights, zero paper grain, and zero cast shadows.\nLighting and mood: Even bright print color with refined Eid gift-wrap polish.\nConstraints: One flat raster artwork, zero ceramic bevels, Arabic calligraphy, gradients, ribbons, lettering, logos, or watermarks.",
+      "negative_prompt": "3d tile grout, ceramic bevel, color gradients, painted florals, Arabic calligraphy, paper grain, cast shadows, ribbon bows, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Vector-Style Illustration combining jewel-emerald, cobalt-teal, and cream Moroccan zellige star tiles with tiny antique-gold crescent-dot accents.",
+        "buyer_persona": "Eid gift-wrap designer, Middle Eastern and global retail promo marketer, and seasonal e-commerce studio.",
+        "buyer_use_case": "Eid-al-Fitr gift-wrap surface, boutique seasonal promo tile, and festive digital gift-card backdrop.",
+        "copy_space": "Uniform calm flat geometric surface engineered for clean promotional badge and headline overlays.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from striped/lattice/scalloped winter fields (orig/R1/R2) and terracotta/sage tiles (V1/V2) to classic Eid-al-Fitr Moroccan zellige eight-point star tiles and crescent dots.",
+        "metadata_seed_keywords": [
+          "eid al fitr zellige star wrap",
+          "moroccan geometric tile flat pattern",
+          "emerald cobalt gold crescent graphic",
+          "islamic festival retail gift backdrop"
+        ],
+        "trend_signal": "Clean geometric Moroccan zellige star wraps in emerald, cobalt, and gold drive high commercial licensing across global Eid gifting and retail banners.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Scalloped Arch and Tiny Gold Starburst Flat Wrap Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sepia Etched Venetian Gondola Mask and Baroque Scroll Crest Intaglio Carnevale Corner Ornament",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep antique sepia ink, warm parchment ivory, muted raw-umber line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a formal heritage engraving border for Venetian masquerade gala invitations, opera programs, and boutique Carnevale stationery with separately typeset information.\nSubject: Illustrate one classic sculpted Venetian Colombina half-mask in graceful three-quarter profile with arched eye cutouts, delicate ribbon ties, and curving plumes, paired cleanly with the curved iron ferro prow silhouette of a Venetian gondola and open asymmetrical Baroque acanthus-scroll linework rendered strictly in antique sepia copperplate intaglio hatching and stipple shading. Keep every contour crisp at invitation scale with zero lettering.\nComposition: Vertical 9:16 editorial page on clean warm parchment ivory. Anchor the narrow asymmetrical mask-and-scroll ornament across the upper-left corner, balanced by a smaller crosshatched Baroque flourish tucked cleanly at the lower right, reserving a wide uninterrupted central field and safe top and bottom margins.\nArt Style: Traditional Copperplate Intaglio Engraving Illustration with disciplined sepia ink line weights and printmaking formality.\nLighting and mood: Flat archival print finish with theatrical Venetian refinement.\nConstraints: Original graphic only, zero human faces, heraldic shields, color washes, numerals, lettering, logos, or watermarks.",
+      "negative_prompt": "human faces, portraits, heraldic shields, closed baroque frames, watercolor wash, color gradients, neon masks, legible text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Copperplate Intaglio Engraving Illustration in deep sepia ink uniting a Venetian Colombina mask, gondola prow silhouette, and Baroque acanthus crest.",
+        "buyer_persona": "Opera-house program designer, masquerade gala stationer, and European luxury event agency.",
+        "buyer_use_case": "Venetian Carnevale masquerade invitation, symphony gala program cover, and heritage costume-ball menu.",
+        "copy_space": "Slim upper-left engraved Venetian mask-and-scroll crest and lower-right flourish preserving a wide uninterrupted central copy field.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from rocking horse (orig), nutcracker (R1), French horn (R2), swallowtail (V1), and nightingale (V2) to an intaglio Venetian gondola-prow and Colombina mask Baroque crest.",
+        "metadata_seed_keywords": [
+          "venetian carnevale intaglio engraving",
+          "gondola mask baroque sepia border",
+          "masquerade gala invitation ornament",
+          "copperplate parchment corner crest"
+        ],
+        "trend_signal": "Archival sepia copperplate Venetian Carnevale engravings convert strongly for European opera seasons, masquerade balls, and heritage hospitality suites.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Antique Coiled French Horn and Ribboned Pine Swag Copperplate Corner Cartouche",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Deckled Sapphire-Blue Cotton Hanukkah Card with Embossed Pewter Seal and Olive Sprig",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep sapphire-blue cotton, warm ivory cotton underlay, brushed pewter-silver wax seal, silvery-green olive sprig, pale warm-stone surface",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Make an upscale Hanukkah stationery mockup background for greeting-card studios and boutique gifting brands to composite custom titles or monograms onto a blank card.\nSubject: Show one crisp unprinted heavyweight deep sapphire-blue handmade deckled-edge cotton flat card resting neatly angled atop a slightly offset warm-ivory cotton backing sheet, viewed straight from above and accented near its lower corner by one round brushed pewter-silver sealing-wax disc embossed with a subtle purely geometric unlettered six-point star relief and organic melted rim, beside one slender silvery-green olive sprig. Both cotton fronts remain 100 percent unmarked.\nComposition: Portrait 9:16 direct overhead studio photograph on smooth pale warm-stone. Anchor the sapphire card cleanly in the lower center with balanced margins while keeping the entire upper third uninterrupted for headlines and mobile UI safe zones.\nArt Style: Classic Premium Retail Studio Photography with tactile deckled cotton tooth, authentic pewter-wax relief, and soft grounded shadows.\nLighting and mood: Broad diffused daylight with serene artisanal Hanukkah dignity.\nConstraints: One raster mockup photo, zero envelopes, candles, Hebrew letters, text, logos, or watermarks.",
+      "negative_prompt": "envelopes, menorah candles, ribbon bows, twine ties, Hebrew text, handwritten calligraphy, embossed initials, cluttered flowers, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Retail Studio Photography overhead mockup featuring a blank deckled sapphire-blue cotton Hanukkah card with an embossed pewter-silver seal and olive sprig.",
+        "buyer_persona": "Hanukkah greeting-card shop, boutique gifting studio, and Jewish cultural event stationer.",
+        "buyer_use_case": "Vertical Hanukkah greeting-card showcase, seasonal boutique announcement story, and bespoke suite mockup.",
+        "copy_space": "Large unmarked planar deckled sapphire cotton card face in lower center plus clean pale stone upper third for headlines.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from gift tags (orig), velvet envelopes (R1), crimson wax cards (R2), flax envelope (V1), and vellum folder (V2) to a deckled sapphire-blue Hanukkah card with embossed pewter seal and olive sprig.",
+        "metadata_seed_keywords": [
+          "blank hanukkah sapphire card mockup",
+          "pewter wax seal olive sprig flat lay",
+          "deckled blue cotton stationery photo",
+          "vertical hanukkah invitation template"
+        ],
+        "trend_signal": "Heirloom deckled sapphire-blue cotton stationery paired with pewter wax seals and fresh olive sprigs leads elevated modern Hanukkah gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Two Blank Unprinted Cotton Greeting Cards with Smooth Crimson Wax Seal",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Emerald-and-Gold Pointed Islamic Arch Header and Octagonal Plaque Eid Stationery Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte jewel emerald, antique brushed-gold hairline, crisp warm ivory cotton, subtle print edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an ultra-reusable two-panel Eid stationery typography layout for event designers, hospitality studios, and festival retailers, offering completely blank emerald-and-gold print panels for externally typeset copy.\nSubject: Present two crisp unprinted matte jewel-emerald paper print panels trimmed inside with delicate antique-gold hairline double rules and minimalist geometric corner notches: one wide horizontal pointed Islamic ogee-arch crest header panel across the upper middle, paired below with one symmetrical eight-sided notched octagonal plaque centered in the lower middle. Both matte emerald interiors remain 100 percent empty and flat for buyer-added bilingual greetings.\nComposition: Portrait 9:16 straight-on editorial graphic on calm warm-ivory cotton paper with generous ivory spacing between panels and clear mobile-story top and bottom UI safe zones. Show no buildings or props.\nArt Style: Structured Commercial Stationery Print Design featuring matte screenprint emerald solids, sharp hairline antique-gold geometry, and light cotton tooth.\nLighting and mood: Uniform commercial print light with dignified celebratory Eid clarity.\nConstraints: Zero Arabic script, letters, pseudo-glyphs, numerals, lanterns, tableware, logos, watermarks, or editable vector claims.",
+      "negative_prompt": "Arabic calligraphy, printed typography, numerals, pseudo glyphs, lanterns, mosque scenery, plates, heavy drop shadows, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Structured Commercial Stationery Print Design pairing a blank pointed Islamic arch header and centered octagonal plaque in matte jewel emerald and hairline antique gold.",
+        "buyer_persona": "Eid hospitality menu designer, bilingual retail campaign marketer, and luxury invitation publisher.",
+        "buyer_use_case": "Vertical Eid-al-Fitr banquet menu card, mobile sale story layout, and bilingual greeting template.",
+        "copy_space": "Two structured 100% blank matte emerald print zones (upper pointed-arch header + lower octagonal plaque) surrounded by clean warm-ivory margins.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Chinese couplets/doufang/hengpi (orig/R1/R2) and terracotta/sage layouts (V1/V2) to an authentic Eid emerald-and-gold pointed Islamic arch header and octagonal plaque.",
+        "metadata_seed_keywords": [
+          "blank eid islamic arch layout",
+          "emerald gold octagonal plaque template",
+          "vertical eid stationery flyer background",
+          "two panel arabic english card layout"
+        ],
+        "trend_signal": "Structured blank two-panel emerald-and-gold Islamic arch templates directly serve bilingual Eid hospitality menus and social-commerce stories.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Vermilion Horizontal Hengpi Lintel and Notched Octagonal Plaque Stationery Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gilded Fine-Line Art Deco Sunburst Ray and Champagne-Bubble Geometric Gala Border Strip",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte midnight-obsidian navy, simulated pale champagne-gold lithographic ink, muted indigo shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Produce a refined upscale New Year's Eve gala gilded fine-line background for luxury hotel invitations, champagne-bar newsletters, and horizontal corporate countdown banners.\nSubject: Draw an original minimalist Art Deco architectural border strip uniting crisp stepped geometric fan arches, radiating sunburst rays, parallel framing hairlines, and delicate rising clusters of open fine-line circular champagne-bubble rings. Maintain disciplined uniform thin graphic stroke weights in flat simulated pale champagne-gold lithographic linework with zero clock numerals, year digits, glasses, letters, or 3D foil glare.\nComposition: Horizontal 16:9 layout on a smooth deep matte midnight-obsidian navy field. Confine the gilded Art Deco sunburst and champagne-bubble border strip strictly along the far right vertical border and upper-right edge, leaving over 60 percent of the left and center calm for gala headlines or brand marks.\nArt Style: Classic Fine Gold-Line Ornamental Illustration with Roaring-Twenties architectural precision and distinguished black-tie stationery calm.\nLighting and mood: Even flat print illumination with crisp midnight-gala poise.\nConstraints: One flattened raster artwork, zero dense wallpaper, bevels, fireworks, year numbers, logos, watermarks, or vector claims.",
+      "negative_prompt": "clock numerals, year numbers, fireworks, champagne bottles, dense brocade wallpaper, 3d foil glare, embossed bevel, calligraphy, logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Fine Gold-Line Ornamental Illustration uniting crisp Art Deco sunburst rays and delicate rising champagne-bubble geometry in flat pale-gold ink on matte midnight navy.",
+        "buyer_persona": "Luxury hotel gala art director, fine-dining event marketer, and corporate countdown banner designer.",
+        "buyer_use_case": "Horizontal New Year's Eve gala web hero, black-tie dinner invitation, and luxury hospitality newsletter masthead.",
+        "copy_space": "Right-edge gilded Art Deco sunburst and champagne-bubble strip leaving over 60% smooth uninterrupted matte midnight-navy left-center copy field.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Chinese gold-line bands (orig/R1/R2) and vine/cypress strips (V1/V2) to an evergreen black-tie Art Deco sunburst ray and champagne-bubble New Year's Eve gala border.",
+        "metadata_seed_keywords": [
+          "art deco sunburst gold line border",
+          "new years eve gala midnight banner",
+          "champagne bubble geometric filigree strip",
+          "gilded fine line horizontal header"
+        ],
+        "trend_signal": "Flat architectural Art Deco sunburst gold linework on deep matte midnight navy dominates upscale global New Year's Eve gala collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Geometric Ice-Crackle Window Lattice and Stylized Bamboo Gold Line Ornament Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Golden Diwali Kaju Katli Diamond Sweets and Pistachio Barfi Colored Pencil Side Motifs",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "creamy toasted-cashew ivory, whisper silver-pearl sheen, warm saffron-gold fudge, vibrant crushed-pistachio emerald, warm off-white paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a charming colored-pencil Diwali sweet-shop border for artisanal mithai preorder stories, confectionery inserts, and festive dessert cards with generous typography space.\nSubject: Illustrate three diamond-cut pieces of traditional Indian kaju katli cashew fudge in creamy ivory kissed with delicate silver-pearl edible-leaf sheen, paired with two neatly cut square golden-saffron and emerald-flecked pistachio barfi sweets topped with slivered pistachios and fine saffron wisps. Render dense confection grain and beveled cut edges without plates, brass trays, boxes, or props.\nComposition: Portrait 9:16 warm off-white illustration-paper canvas. Arrange two kaju katli diamonds and one pistachio barfi near the lower-right edge and one diamond with a square barfi along the bottom-left border, keeping the upper and central two-thirds clear for pricing and mobile-story safe margins.\nArt Style: Traditional Colored Pencil Food Illustration with layered dry-pigment shading, nutty highlights, and gentle paper tooth.\nLighting and mood: Warm editorial illustration shading with inviting Diwali sweet-shop charm.\nConstraints: Original raster illustration only, zero plates, tins, labels, crumbs, text, logos, or watermarks.",
+      "negative_prompt": "plates, brass trays, sweet tins, cups, table surface, messy crumb clutter, packaging labels, glossy plastic, typography, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Colored Pencil Food Illustration detailing diamond-cut kaju katli cashew fudge and pistachio-studded saffron barfi tucked neatly along clean bottom margins.",
+        "buyer_persona": "Indian mithai patisserie marketer, Diwali gifting boutique designer, and culinary magazine art director.",
+        "buyer_use_case": "Vertical Diwali mithai preorder story, festive sweet-box enclosure card, and artisanal dessert menu backdrop.",
+        "copy_space": "Delicate kaju katli and pistachio barfi studies tucked along bottom-left and lower-right borders; expansive clear warm off-white upper and central zone.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from SEA biscuit motifs (orig/R1/R2) and French pastry motifs (V1/V2) to iconic Diwali diamond kaju katli and pistachio barfi in colored pencil.",
+        "metadata_seed_keywords": [
+          "kaju katli colored pencil illustration",
+          "pistachio barfi diwali sweet border",
+          "indian mithai vertical preorder story",
+          "artisan confection menu copy space"
+        ],
+        "trend_signal": "Hand-drawn colored-pencil Indian mithai illustrations fill a major stock gap for modern South Asian gourmet sweet houses and diaspora Diwali campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Golden Honeycomb Kuih Loyang Rosette Cookies Colored Pencil Side Motifs",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Embossed Brass-Clasp Diwali Mithai Velvet Hamper Box Soft 3D Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "plush deep royal-plum velvet, warm antique burnished brass, subtle dusty-rose highlight, smooth warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Deliver a polished soft-3D Diwali gifting visual component for luxury mithai boutiques, corporate hamper catalogs, and festive e-commerce headers with generous copy space.\nSubject: Illustrate one closed horizontal rectangular artisanal Diwali mithai velvet hamper box viewed from a three-quarter elevated studio angle. Render plush matte deep royal-plum velvet sides displaying subtle blind-embossed geometric lotus-petal corner borders, antique-brass corner brackets, a centered scalloped brass lock clasp, and a slim arched brass top handle—completely unbranded with a smooth planar lid and zero protruding sweets or ribbons.\nComposition: Horizontal 16:9 advertising background positioning the complete closed velvet hamper box neatly within the right third over a smooth warm-ivory studio plane, preserving the left 60 percent as calm copy space.\nArt Style: Classic Soft 3D Advertising Illustration with rounded craft geometry, rich velvet shading, soft brass highlights, and grounded contact shadows.\nLighting and mood: Warm diffuse studio illumination with opulent Diwali gifting polish.\nConstraints: One raster illustration, zero open trays, loose sweets, lamps, ribbons, price tags, text, logos, or watermarks.",
+      "negative_prompt": "open sweet tray, loose mithai, oil lamps, candles, ribbon bows, branded wrappers, price tags, banquet table, brand logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Soft 3D Advertising Illustration spotlighting a closed royal-plum velvet Diwali mithai hamper box with blind-embossed lotus corners and antique brass clasp on warm ivory.",
+        "buyer_persona": "Corporate Diwali hamper retailer, luxury Indian department-store marketer, and festive e-commerce banner designer.",
+        "buyer_use_case": "Diwali corporate hamper hero banner, luxury festive gift-catalog cover, and seasonal e-commerce ad.",
+        "copy_space": "Closed rectangular velvet-and-brass Diwali hamper box anchored cleanly in right third; smooth left 60% warm-ivory copy space.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Asian lacquered trays/tiffin/chest (orig/R1/R2) and wicker/rattan totes (V1/V2) to an artisanal embossed brass-clasp royal-plum velvet Diwali mithai hamper box.",
+        "metadata_seed_keywords": [
+          "diwali mithai velvet hamper 3d",
+          "brass clasp luxury gift box banner",
+          "indian corporate festive hamper hero",
+          "soft 3d plum velvet retail background"
+        ],
+        "trend_signal": "Plush jewel-toned velvet keepsake hamper trunks with antique brass clasps are flagship formats for luxury corporate Diwali gifting worldwide.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Traditional Crimson-and-Gold Lacquered Wooden Festive Hamper Chest Soft 3D Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

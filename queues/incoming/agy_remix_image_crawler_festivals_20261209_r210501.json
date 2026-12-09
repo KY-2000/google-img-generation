@@ -1,0 +1,550 @@
+{
+  "run_id": "TF_REMIX_FEST_CRAWLER_20261209_r210501",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:01+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 3 style-locked 1:1 batch remix of agy_image_crawler_20261207_r115101.json (13 assets: 8x 16:9, 5x 9:16) for the 2027 Global Multicultural & Religious Festivals Matrix, strictly locking every item's distinct physical craft medium—cyanotype sun-print, metallic foil engraving wrap, heirloom needle-lace gala stationery, handwoven textile wallcovering, satin-oiled architectural timber grain, brushed anodized brass surface, honed mineral-veined stone slab, sunlit architectural pedestal stage, kintsugi-glazed porcelain, palette-knife impasto canvas, hand-embroidered folk cloth, pressed-botanical watercolor wash, and gouache-ink culinary menu—while pivoting 100% into Diwali, Hanukkah, Venetian Carnevale, Bavarian Oktoberfest, New Year's Eve Gala, Moroccan Eid, Mid-Autumn, and Dia de los Muertos commercial assets with zero overlap against r115101, r111001, or r170501.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_image_crawler_20261207_r115101.json",
+      "source_run_id": "TF_AGY_CRAWLER_20261207_r115101",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "agy_remix_image_crawler_20261209_r111001.json",
+        "agy_remix_image_crawler_20261209_r170501.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Lock all 13 physical craft media, studio lighting rigs, camera geometry, and copy-space or seamless-repeat architectures 1:1 while adapting subjects and tonal palettes to 2027 Global Multicultural & Religious Festivals (Diwali, Hanukkah, Venetian Carnevale, Bavarian Oktoberfest, NYE Gala, Moroccan Eid, Mid-Autumn, Dia de los Muertos) with strict zero-text discipline and zero overlap against r115101, r111001, or r170501.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festivals & Poster Design",
+      "theme": "Prussian-Indigo Cyanotype Sun-Print Diwali Lotus Mandala and Jasmine Garland Vertical Poster Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Prussian cyanotype indigo, luminous mineral cobalt blue, sun-bleached chalk ivory, translucent pale-cerulean halo, raw cotton cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal cyanotype sun-print Diwali festival background crafted for cultural exhibition posters, boutique festive mobile stories, luxury event invitations, and 2027 Diwali editorial campaigns. Print onto a full-bleed sheet of heavy cold-press 100-percent cotton watercolor paper hand-coated in velvety deep Prussian-indigo and mineral cobalt iron-salt emulsion showing authentic hand-brushed pigment grain and crisp archival paper tooth. Anchor delicate, luminous chalk-ivory photogram silhouettes across the lower 36 percent rising organically from the bottom edge: a symmetrical half-emergent sacred blooming Diwali lotus mandala with layered pointed petals framed by graceful looping garlands of tiny mogra jasmine blossoms and slender mango leaves showing true sun-print edge feathering and translucent pale-cerulean mid-tone halos. Reserve the entire upper 62 percent as a serene, continuous, richly textured Prussian-indigo emulsion field with generous top and side mobile-safe margins so crisp white or pale-gold serif headlines read effortlessly. Illuminate evenly with flat gallery studio daylight. Deliver one opaque full-bleed raster background strictly free of text, Devanagari script, letters, numbers, borders, frames, logos, watermarks, or people.",
+      "negative_prompt": "text, typography, Devanagari script, letters, numbers, logos, watermarks, white border frame, polaroid border, cluttered upper half, neon cyan glow, flat digital vector mandala, glossy plastic surface, collage grid, human hands, deity statues, signatures",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Authentic iron-salt Prussian-indigo cyanotype photogram on heavy cold-press cotton paper featuring hand-brushed emulsion grain and luminous chalk-ivory Diwali lotus mandala and jasmine garland silhouettes.",
+        "buyer_persona": "Cultural festival curators, South Asian luxury lifestyle brands, boutique Diwali event planners, and editorial social story designers.",
+        "buyer_use_case": "Vertical 9:16 Diwali cultural poster, festival mobile story backdrop, artisanal gift guide cover, or concert announcement.",
+        "copy_space": "Upper 62% continuous deep Prussian-indigo emulsion field with uniform tactile cotton grain and mobile-safe margins for white or gold serif copy.",
+        "differentiation_reason": "Replaces the source Queen Anne's lace meadow cyanotype and prior r111001/r170501 botanical sun-prints with an iconic Diwali sacred lotus mandala and mogra jasmine garland photogram in Prussian indigo.",
+        "metadata_seed_keywords": [
+          "diwali cyanotype poster background",
+          "prussian indigo lotus mandala",
+          "jasmine garland sun print",
+          "festival vertical copy space",
+          "cotton paper indigo photogram"
+        ],
+        "trend_signal": "Strong 2027 global Diwali luxury editorial demand blending artisanal cyanotype craft with refined Prussian-indigo lotus and jasmine iconography.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Botanical Luminous-Blue Cyanotype Sun-Print Queen Annes Lace Vertical Poster Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Deep Royal-Navy and Silver-Foil Hanukkah Dreidel and Starburst Luxury Gift Wrap Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "matte deep royal navy, brushed antique silver foil, luminous pale pewter highlight, dark midnight sapphire, cool silver mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless edge-to-edge luxury Hanukkah gift wrap and boutique packaging pattern printed on heavy matte deep royal-navy uncoated cotton wrapping paper. Distribute finely detailed antique brushed-silver metallic engravings evenly across the entire surface: graceful unlettered ceremonial spinning dreidels showing clean blank geometric facets with strictly zero Hebrew letters, delicate radiating eight-point celestial starbursts, slender six-point geometric star medallions, arching silver olive-leaf sprigs, and scattered pinprick star dots arranged in a balanced, harmonious all-over repeating rhythm with generous dark royal-navy breathing space between motifs. Render crisp letterpress-style brushed-silver foil ink catching soft, even overhead diffused studio light with subtle satin pewter luster, strictly avoiding harsh chrome mirror glare, gaudy glitter flecks, yellow gold tones, or flat digital clipping. Maintain perfectly flat top-down geometry and seamless tileable motif continuity across all four borders with zero folds, ribbons, shadows, or perspective skew. Deliver one opaque full-bleed raster pattern strictly free of text, Hebrew script, letters, logos, watermarks, boxes, or frames.",
+      "negative_prompt": "text, Hebrew letters, typography, numbers, logos, watermarks, bright yellow gold, glitter confetti, harsh chrome glare, wrapped gift box mockup, silk ribbon bow, creased paper folds, neon blue, cartoon clipart, thick black outlines, perspective distortion, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-line antique brushed-silver metallic letterpress engraving of unlettered Hanukkah dreidels, starbursts, and olive sprigs printed on heavy matte deep royal-navy uncoated cotton paper.",
+        "buyer_persona": "Luxury gift-wrap publishers, Jewish heritage stationery studios, upscale boutique packaging teams, and seasonal hospitality designers.",
+        "buyer_use_case": "Seamless Hanukkah luxury gift wrapping paper, rigid presentation-box skin, boutique tissue liner, or festive e-commerce hero background.",
+        "copy_space": "Full-bleed seamless all-over repeating Hanukkah foil pattern with balanced deep royal-navy breathing space.",
+        "differentiation_reason": "Replaces the source obsidian silver pomegranate wrap and prior r111001/r170501 botanical foil wraps with refined silver-foil unlettered Hanukkah dreidels and celestial starbursts on matte royal navy.",
+        "metadata_seed_keywords": [
+          "hanukkah silver foil wrap",
+          "royal navy dreidel pattern",
+          "seamless starburst gift paper",
+          "luxury jewish festival packaging",
+          "antique silver engraving print"
+        ],
+        "trend_signal": "Rising 2027 upscale Hanukkah retail packaging demand favoring restrained royal-navy uncoated papers stamped with fine satin silver-foil engravings.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Midnight Obsidian and Antique Silver-Foil Pomegranate Luxury Gift Wrap Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Cards, Invitations & Borders",
+      "theme": "Heirloom Ivory Venetian Carnevale Filigree Lace Border on Deep Plum-Velvet Cotton Gala Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep plum-velvet aubergine, heirloom ivory Venetian lace, warm parchment linen thread, dark mulberry shadow, muted pearl white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 heirloom luxury gala stationery and Venetian Carnevale invitation background crafted for 2027 masquerade balls, opera society galas, Italian heritage celebrations, and formal evening event suites. Lay a flat full-bleed sheet of heavy, velvety matte deep plum-velvet aubergine cotton cardstock displaying fine archival deckled cotton tooth. Frame the lower third and softly accent the upper-left and upper-right corners with genuine, gossamer-fine heirloom ivory Venetian Burano filigree needle-lace trim featuring ornate Baroque acanthus scrolls, scalloped carnevale fan arches, and intricate hand-worked openwork mesh bridges resting naturally flat against the rich plum paper. Reserve the entire central and upper-middle 62 percent completely clear, smooth, and uninterrupted deep plum-velvet cardstock so crisp ivory-ink or gold-foil calligraphy, gala titles, and formal event details read with museum-grade opulence. Illuminate with soft, even diffused overhead studio daylight casting only whisper-thin realistic thread shadows. Deliver one opaque full-bleed raster background strictly free of text, names, dates, masks, envelopes, wax seals, logos, or watermarks.",
+      "negative_prompt": "text, Italian lettering, event wording, dates, monograms, names, envelopes, masquerade masks, wax seals, stiff plastic doily, harsh flash glare, cluttered center, neon purple, cartoon lace vector, white picture frame, mockups, hands, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat-lay macro photograph of authentic heirloom ivory Venetian Burano filigree needle-lace framing velvety matte deep plum-velvet cotton cardstock under soft gallery daylight.",
+        "buyer_persona": "Luxury gala event planners, Italian heritage stationery studios, opera and theater marketing teams, and formal masquerade invitation creators.",
+        "buyer_use_case": "Vertical 9:16 Venetian Carnevale masquerade invitation, formal charity gala program cover, mobile RSVP backdrop, or white-ink stationery card.",
+        "copy_space": "Central and upper-middle 62% completely clear velvety matte deep plum-velvet cardstock engineered for crisp ivory-ink or gold-foil calligraphy.",
+        "differentiation_reason": "Transforms the source midnight-slate Chantilly lace and prior r111001/r170501 bridal lace stationery into sumptuous Venetian Carnevale Burano filigree lace resting on deep plum-velvet cotton cardstock.",
+        "metadata_seed_keywords": [
+          "venetian carnevale lace card",
+          "plum velvet gala invitation",
+          "ivory filigree border backdrop",
+          "masquerade stationery copy space",
+          "italian heirloom vertical card"
+        ],
+        "trend_signal": "2027 Q1 Venetian Carnevale and black-tie gala stationery resurgence pairing theatrical deep plum-velvet cotton stocks with intricate heirloom ivory needle-lace.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Ivory Chantilly Floral Lace Border on Deep Midnight-Slate Cotton Wedding Invitation Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Handwoven Golden Jute and Raw Tussar Silk Diwali Festive Textile Wallpaper Texture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished golden jute fiber, luminous raw Tussar silk champagne, warm saffron-honey sheen, pale sandalwood beige, matte ivory backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro architectural textile surface crafted for luxury Diwali gifting campaigns, South Asian hospitality interiors, artisanal sweet-box packaging wraps, and 3D architectural PBR wallcoverings. Fill the entire frame edge-to-edge with authentic handwoven Indian golden jute and softly lustrous raw Tussar silk wallcovering laminated flat onto warm ivory backing paper. Showcase finely woven horizontal natural golden-jute bast fibers interlaced with luminous raw Tussar silk weft yarns displaying organic tonal warmth across burnished honey gold, pale saffron-champagne silk, warm sandalwood beige, and subtle toasted-amber slubs bound evenly by whisper-fine vertical ecru cotton warp threads. Capture genuine fibrous artisanal texture, natural handloom weave irregularity, and refined satin-matte festive sheen without vertical panel seams, dark blotches, wrinkles, gaudy metallic sequins, or synthetic vinyl glare. Illuminate flatly and evenly with soft low-angle studio daylight so delicate micro-relief remains seamlessly tileable edge-to-edge and supports crisp dark typography overlay. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, visible wallpaper seam line, sequins, plastic gold glitter, stained blotches, torn frayed edges, basket weave holes, glossy vinyl sheen, dark vignette, room furniture, perspective tilt, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of handwoven Indian golden jute ribbons interlaced with lustrous raw Tussar silk weft threads under soft even low-angle studio daylight.",
+        "buyer_persona": "Luxury South Asian hospitality designers, festive packaging studios, 3D interior archviz artists, and Diwali boutique retail creative directors.",
+        "buyer_use_case": "Seamless Diwali luxury box wrap, 3D PBR warm-gold wallcovering, festive website hero background, or artisanal invitation backing texture.",
+        "copy_space": "Uniform low-contrast handwoven golden jute and Tussar silk surface across full 16:9 frame ready for deep espresso, maroon, or indigo headline overlay.",
+        "differentiation_reason": "Pivots the handwoven wallcovering macro beyond source warm oat sisal grasscloth and prior r111001/r170501 coastal weaves into authentic Indian golden jute and lustrous raw Tussar silk.",
+        "metadata_seed_keywords": [
+          "golden jute tussar silk",
+          "diwali woven textile texture",
+          "seamless indian wallcovering pbr",
+          "festive gold fabric backdrop",
+          "handloom packaging wrap surface"
+        ],
+        "trend_signal": "Surging 2027 quiet-luxury Diwali packaging and hospitality design preference for authentic Indian raw Tussar silk and handwoven golden jute textures.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Natural Woven Warm Oat Grasscloth Luxury Interior Wallpaper Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Satin-Oiled Bavarian Aged Oak Beer-Hall Barrel Stave Architectural Wood Grain Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "aged Bavarian amber oak, toasted malt honey, deep chestnut-umber grain, satin oiled caramel wood, pale medullary oak fleck",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro heritage timber surface crafted for Oktoberfest hospitality menus, craft brewery packaging, Alpine beer-hall branding, and architectural 3D interior visualization. Fill the entire frame edge-to-edge with continuous hand-oiled aged Bavarian oak barrel-stave architectural wood veneer displaying rich, tight quarter-sawn linear grain figure, authentic open oak pores, subtle pale silvery-tan medullary ray flecks, and warm tonal banding across toasted amber oak, roasted malt honey, and deep chestnut-umber striations. Render a seasoned hand-rubbed satin-matte natural oil patina with quiet artisanal warmth, strictly avoiding thick mirror-gloss lacquer glare, harsh white specular hotspots, dark plank gaps, iron barrel hoops, rusty nails, or synthetic wood prints. Illuminate flatly and evenly with museum-grade diffused overhead studio light so warm heritage tones remain smooth, cohesive, and seamlessly tileable across all four borders while letting crisp cream or pale-gold headlines read cleanly. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, cracks, or frames.",
+      "negative_prompt": "text, logos, watermarks, iron barrel hoops, rusty metal rivets, wide black plank gaps, shiny mirror lacquer glare, herringbone parquet, rough bark, beer mugs, dark black vignette, bright orange stain, synthetic vector wood, perspective skew, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of satin-oiled aged Bavarian oak barrel-stave timber veneer showing seasoned amber-malt grain figure, open pores, and pale medullary flecks.",
+        "buyer_persona": "Craft breweries, Bavarian restaurant groups, Oktoberfest event agencies, and architectural 3D hospitality visualization studios.",
+        "buyer_use_case": "Oktoberfest beverage menu backdrop, craft-beer label substrate, 3D tavern paneling PBR texture, or heritage culinary campaign banner.",
+        "copy_space": "Continuous even-lit aged Bavarian oak grain across full 16:9 canvas ready for crisp ivory or warm gold display titles and seamless tiling.",
+        "differentiation_reason": "Evolves the satin-oiled wood veneer series from source American walnut burl and prior r111001/r170501 maple and smoked ash into seasoned Bavarian amber oak barrel-stave timber for Oktoberfest and brewery branding.",
+        "metadata_seed_keywords": [
+          "bavarian aged oak texture",
+          "oktoberfest barrel wood grain",
+          "seamless oiled oak veneer",
+          "brewery menu timber backdrop",
+          "architectural amber wood pbr"
+        ],
+        "trend_signal": "Peak 2027 autumn Oktoberfest hospitality and craft-brewery packaging demand for authentic aged European oak barrel-stave surfaces.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Oiled Honey-Walnut Burl Wood Veneer Luxury Architectural Grain Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Brushed Satin Midnight-Champagne Anodized Brass New Years Eve Gala Presentation Surface",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "smoky midnight-bronze brass, luminous pale champagne gold, brushed satin dark pewter-brass, muted warm charcoal shadow, soft pearlescent highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sleek architectural metallic surface background crafted for New Year's Eve gala keynote decks, luxury countdown event banners, prestige hospitality invitations, and upscale evening editorial campaigns. Fill the entire frame edge-to-edge with a single seamless sheet of finely brushed satin midnight-champagne anodized brass displaying ultra-crisp, even horizontal micro-hairline grain across the full span. Sculpt the dark gilded alloy with broad, gallery-grade diffused studio softboxes so a serene, luminous pale-champagne gold diagonal sheen glides smoothly across the center-left while the right and outer borders transition seamlessly into smoky midnight-bronze and deep espresso-brass shadow, ensuring effortless high-contrast legibility for crisp ivory, warm gold, or minimalist gala display headlines without garish fireworks, gaudy glitter, harsh chrome reflections, vertical zebra stripes, scratches, or synthetic gradient banding. Capture authentic satin anodized metallic depth and clean full-frame flatness. Deliver one opaque edge-to-edge raster surface strictly free of text, numbers, clock hands, logos, rivets, bevel frames, or watermarks.",
+      "negative_prompt": "text, numbers, 2027 digits, clock dials, fireworks, glitter confetti, champagne glasses, logos, watermarks, harsh yellow chrome glare, metal rivets, bolts, scratched grunge sheet, rust, zebra stripes, 3D beveled frame, border, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Gallery-lit horizontal macro of finely brushed satin midnight-champagne anodized brass transitioning from a luminous pale-champagne center-left softbox glow into smoky midnight-bronze edges.",
+        "buyer_persona": "Luxury hotel gala marketers, New Year's Eve event production agencies, prestige spirits brands, and executive year-end presentation designers.",
+        "buyer_use_case": "New Year's Eve gala invitation header, hotel countdown digital banner, executive year-end keynote slide, or luxury metallic box skin.",
+        "copy_space": "Full-frame refined brushed midnight-champagne brass surface with calm luminous center-left glow calibrated for crisp ivory or bright gold typography.",
+        "differentiation_reason": "Pivots the architectural brushed-metal surface beyond source cool nickel-silver and prior r111001/r170501 pewter and rose-titanium into smoky midnight-champagne anodized brass tailored to New Year's Eve galas.",
+        "metadata_seed_keywords": [
+          "midnight champagne brass texture",
+          "new years eve metallic backdrop",
+          "brushed anodized gold surface",
+          "luxury gala presentation slide",
+          "dark bronze satin metal"
+        ],
+        "trend_signal": "High-converting Q4 2027 quiet-luxury New Year's Eve gala branding shifting away from gaudy glitter toward architectural brushed midnight-champagne metals.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Brushed Satin Architectural Nickel-Silver Anodized Aluminum Tech Presentation Surface",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Honed Midnight-Lapis and Pyrite-Gold Veined Architectural Stone Luxury Surface Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight lapis lazuli, mineral royal ultramarine, natural metallic pyrite gold vein, smoky indigo slate, soft muted calcite mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless macro architectural natural stone surface tailored for prestige Eid, Hanukkah, Diwali, and New Year's Eve evening campaigns, fine-jewelry e-commerce heroes, luxury fragrance branding, and 3D interior visualization. Fill the entire canvas edge-to-edge with a flat honed slab of authentic deep midnight-lapis lazuli stone featuring velvety dark ultramarine and mineral royal-indigo crystalline fields interlaced with slender, sculptural veins of authentic natural metallic pyrite-gold mineral inclusions and soft smoky calcite clouds. Compose the geological flow so the upper-left and center-left fields remain calmer, deeper, and smoother for effortless crisp white or warm gold serif headline placement while richer pyrite-gold veining sweeps organically toward the lower-right and maintains seamless continuity across all four borders. Capture genuine matte-honed semi-precious mineral luster under soft, even diffused studio illumination without harsh glossy glare, tile grout lines, or fake digital glitter dust. Deliver one opaque flat full-bleed raster slab strictly free of text, logos, watermarks, props, or frames.",
+      "negative_prompt": "text, logos, watermarks, cheap glitter dust, liquid acrylic resin pour, neon cyan blue, glossy mirror reflection, square tile grid grout lines, jewelry props, perfume bottles, perspective angle, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down honed macro slab of deep midnight-lapis lazuli balancing serene royal-indigo upper-left copy zones with organic metallic pyrite-gold mineral veining.",
+        "buyer_persona": "Luxury fine-jewelry brands, prestige fragrance houses, multicultural gala event agencies, and upscale hospitality 3D interior designers.",
+        "buyer_use_case": "Evening festival luxury web hero, fine-jewelry packaging wrap, gala invitation background, or seamless 3D boutique countertop PBR texture.",
+        "copy_space": "Upper-left and center-left predominantly calm deep midnight-lapis stone calibrated for crisp white, ivory, or pale champagne gold headlines.",
+        "differentiation_reason": "Evolves the luxury veined stone slab beyond source burgundy Calacatta Viola and prior r111001/r170501 green and blush marbles into regal honed midnight-lapis lazuli veined with natural pyrite gold.",
+        "metadata_seed_keywords": [
+          "midnight lapis pyrite stone",
+          "blue gold marble seamless",
+          "honed lapis lazuli texture",
+          "luxury gala stone backdrop",
+          "dark indigo veined surface"
+        ],
+        "trend_signal": "2027 evening-festival luxury branding and hospitality interiors spotlighting celestial midnight-lapis lazuli stone accented by organic pyrite-gold veining.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Seamless Calacatta Viola Cream and Deep Burgundy Veined Italian Marble Luxury Surface Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Product Stage & Mockup",
+      "theme": "Minimalist Sunlit Moroccan Tadelakt Archway Pedestal Stage with Pierced Brass Lantern Shadow Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm Moroccan sand tadelakt, sunlit alabaster plaster, soft desert sandstone, muted pierced-brass shadow umber, warm golden afternoon light",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sunlit minimalist Moroccan architectural product display stage crafted for Eid luxury gifting campaigns, artisanal oud fragrance launches, Middle Eastern skincare e-commerce heroes, and upscale hospitality compositing mockups. Build a serene, physically credible sunlit Marrakech riad studio scene: reserve the entire left 56 percent as a continuous, quiet warm sand-ivory hand-burnished Moroccan tadelakt lime-plaster wall featuring a subtle recessed architectural pointed-arch niche contour softly brushed across the upper area by delicate, natural geometric light and lacy shadow patterns cast from an off-camera pierced brass lantern, providing effortless clutter-free copy space for brand headlines. Anchored cleanly within the right 42 percent on a smooth matching sand-stone ledge sits a single empty, sculptural low honed warm-sand tadelakt rectangular pedestal with softly hand-rounded architectural edges, bathed in warm directional afternoon sunlight so designers can cleanly composite a perfume flacon, gift box, or ceramic vessel on top. Deliver one opaque full-bleed raster stage strictly empty of bottles, lanterns, props, text, logos, hands, or watermarks.",
+      "negative_prompt": "perfume bottle, oud flacon, candle, visible brass lantern on stage, dates bowl, gift box, vase, plastic 3D render, neon lighting, floating geometric spheres, cluttered left side, Arabic text, calligraphy, logos, watermarks, people, hands",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Sunlit Moroccan riad architectural studio photograph pairing hand-burnished sand-ivory tadelakt plaster, soft off-camera pierced-brass lantern shadows, and one empty honed tadelakt pedestal.",
+        "buyer_persona": "Luxury oud fragrance houses, Eid gifting e-commerce brands, Moroccan resort hospitality agencies, and Middle Eastern beauty mockup creators.",
+        "buyer_use_case": "Eid luxury product compositing hero banner, oud fragrance launch ad, boutique gift-guide header, or artisan wellness landing stage.",
+        "copy_space": "Left 56% serene warm sand-ivory Moroccan tadelakt wall with gentle upper lantern shadows for clean copy; right 42% empty sunlit pedestal landing stage.",
+        "differentiation_reason": "Transforms the sunlit empty podium stage beyond source limestone-olive and prior r111001/r170501 sandstone-palm and travertine-fig scenes into a Moroccan tadelakt archway stage with pierced brass lantern shadows.",
+        "metadata_seed_keywords": [
+          "moroccan tadelakt pedestal stage",
+          "eid fragrance mockup backdrop",
+          "pierced lantern shadow wall",
+          "empty luxury product podium",
+          "sunlit desert plaster banner"
+        ],
+        "trend_signal": "High-converting 2027 Ramadan and Eid luxury gifting e-commerce demand for serene Moroccan tadelakt compositing stages with refined lantern shadow play.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Minimalist Sunlit Limestone Product Podium Stage with Dappled Olive Shadow Copy Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Kintsugi-Inspired Mid-Autumn Indigo-Ash Ru-Ware Ceramic Glaze with Hairline Gold Seam Luxury Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "misty indigo-ash Ru-ware glaze, pale moonlit celadon blue, muted slate-twilight porcelain, satin antique 24k gold urushi seam, soft kiln-ash shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 refined wabi-sabi luxury ceramic surface background crafted for Mid-Autumn Festival gifting campaigns, artisanal oolong tea packaging, heritage cultural keynotes, and upscale mooncake presentation decks. Fill the entire frame edge-to-edge with a flat overhead macro view of hand-thrown Song-inspired indigo-ash Ru-ware porcelain glaze displaying tranquil misty twilight-indigo and moonlit celadon-ash tonal depth, whisper-fine translucent ice-crackle mineral veining, and velvety satin-matte ceramic stillness. Sweep one delicate, asymmetrical river-like ceramic repair fissure cleanly across the lower-right third, mended in authentic kintsugi craft with a fine, slightly raised hairline vein of satin antique 24k gold urushi lacquer branching gracefully into two slender golden filaments toward the right border. Keep the entire upper-left and central 62 percent calm, unbroken misty indigo-ash porcelain glaze completely free of clutter so crisp pale-ivory or warm-gold typography reads with museum-grade poise. Illuminate with soft directional museum daylight without garish glitter. Deliver one opaque full-bleed raster background strictly free of text, Chinese characters, logos, watermarks, bowls, or borders.",
+      "negative_prompt": "text, Chinese characters, hanzi, calligraphy, logos, watermarks, shattered ceramic shards, chaotic cracks across whole frame, cheap gold glitter, glossy wet resin pour, teacup mockup, mooncake, hands, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat overhead macro of velvety misty indigo-ash Ru-ware porcelain glaze transitioning from tranquil unbroken upper-left copy space to a delicate raised antique-gold kintsugi hairline seam below.",
+        "buyer_persona": "Luxury Mid-Autumn gifting brands, specialty oolong tea purveyors, boutique Asian hospitality hotels, and cultural museum keynote designers.",
+        "buyer_use_case": "Mid-Autumn luxury mooncake-box wrap, heritage tea hero banner, cultural exhibition title slide, or editorial autumn stationery background.",
+        "copy_space": "Upper-left and central 62% tranquil unbroken misty indigo-ash Ru-ware glaze calibrated for crisp ivory or soft gold serif typography.",
+        "differentiation_reason": "Reinterprets the kintsugi ceramic surface beyond source matte ivory stoneware and prior r111001/r170501 celadon and Shino glazes into Mid-Autumn indigo-ash Ru-ware porcelain accented by a hairline gold seam.",
+        "metadata_seed_keywords": [
+          "mid autumn ceramic background",
+          "ru ware indigo kintsugi",
+          "hairline gold porcelain texture",
+          "luxury tea gifting backdrop",
+          "wabi sabi glaze copy space"
+        ],
+        "trend_signal": "Elevated 2027 Mid-Autumn luxury gifting shift toward museum-grade Song Ru-ware ceramic glazes and restrained kintsugi gold seams.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Wabi-Sabi Matte Ivory Ceramic Surface with Organic Gold Kintsugi Seam Luxury Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Palette-Knife Marigold-Saffron and Magenta Dia de los Muertos Impasto Canvas Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm parchment cream ivory, luminous cempasuchil marigold saffron, vibrant bougainvillea magenta, rich terracotta ochre, muted adobe shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 fine-art tactile impasto canvas background crafted for Dia de los Muertos cultural exhibitions, Latin-American heritage culinary campaigns, festive concert posters, and editorial mobile stories. Capture a flat top-down macro view of thick, buttery heavy-body oil and acrylic impasto paint sculpted with a wide steel palette knife onto primed archival linen canvas. Across the upper 60 percent, sweep calm, broad, low-relief strokes of warm parchment ivory and soft whisper-apricot cream creating an airy, gently textured vertical copy-safe field with mobile-safe top and side margins so crisp deep-espresso or rich magenta serif headlines read effortlessly. Transition organically across the lower 40 percent into bold, sculptural palette-knife ridges blending radiant cempasuchil marigold-saffron gold, deep bougainvillea magenta, and warm terracotta-ochre pigment crests showing tactile knife peaks and velvety matte-satin luster. Illuminate with soft low-angle raking studio daylight sculpting delicate realistic shadow relief along every ridge without wet glare or chaotic splatters. Deliver one opaque full-bleed raster background strictly free of text, skulls, signatures, picture frames, logos, or watermarks.",
+      "negative_prompt": "text, Spanish lettering, artist signature, skulls, sugar skulls, picture frame, gallery wall mockup, chaotic rainbow splatter, glossy wet resin pour, muddy brown swirls, cluttered upper half, literal marigold flowers, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Overhead gallery macro of heavy sculptural palette-knife impasto paint gliding from calm warm parchment upper copy space into rich marigold-saffron and bougainvillea magenta ridges below.",
+        "buyer_persona": "Cultural museum exhibition marketers, Mexican culinary and mezcal hospitality brands, festival poster designers, and editorial social story teams.",
+        "buyer_use_case": "Vertical 9:16 Dia de los Muertos gallery poster, heritage festival mobile story, autumn culinary menu cover, or fine-art cultural flyer.",
+        "copy_space": "Upper 60% calm low-relief warm parchment-ivory impasto canvas engineered for crisp espresso or deep magenta display headlines.",
+        "differentiation_reason": "Evolves the vertical palette-knife impasto medium beyond source Meadowland sage and prior r111001/r170501 coastal blue and buttercream pistachio into festive Dia de los Muertos marigold saffron and magenta.",
+        "metadata_seed_keywords": [
+          "dia de los muertos impasto",
+          "marigold magenta palette knife",
+          "sculptural paint vertical backdrop",
+          "cultural festival canvas copy space",
+          "tactile autumn art background"
+        ],
+        "trend_signal": "Strong 2027 Q3–Q4 Dia de los Muertos museum and hospitality design demand for elevated fine-art abstract impasto palettes in marigold and magenta.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Tactile Palette-Knife Warm Cream and Meadowland-Sage Thick Impasto Oil Paint Vertical Canvas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Hand-Embroidered Indian Phulkari Saffron, Ruby, and Indigo Diwali Silk Folk Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached warm ivory khaddar silk, luminous Diwali saffron gold, deep ruby crimson, royal peacock indigo, warm antique turmeric ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down heritage textile pattern crafted for luxury Diwali gifting wraps, artisanal festive apparel yardage, boutique home cushions, and cultural bookcloth covers. Fill the entire frame edge-to-edge with authentic slubbed unbleached warm-ivory handloom khaddar cotton-silk cloth richly hand-embroidered in traditional Punjabi Indian Phulkari geometric darning-stitch and satin-stitch pat silk floss threads. Arrange rhythmic, balanced folk motifs of faceted diamond lotus rosettes, stepped geometric floral stars, stylized marigold blossoms, and fine chevron borderlets in vibrant yet refined Diwali saffron gold, deep ruby crimson, royal peacock indigo, and warm turmeric ochre across an evenly spaced all-over repeating layout with breathable ivory handloom intervals. Showcase authentic lustrous silk-floss sheen, crisp directional stitch relief, and subtle woven ground texture, strictly avoiding flat computer vector fills, plastic sequins, harsh neon hues, or tangled threads. Illuminate evenly from overhead with soft diffused studio daylight maintaining seamless tileable edge continuity across all four borders. Deliver one opaque full-bleed raster textile strictly free of text, logos, watermarks, seams, or frames.",
+      "negative_prompt": "text, logos, watermarks, flat digital vector clip art, plastic sequins, mirrors, neon pink, wrinkled fabric folds, cushion mockup, sewing needle, embroidery hoop, stitched border frame, perspective skew, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down textile macro of authentic Punjabi Indian Phulkari silk-floss geometric darning-stitch embroidery on unbleached warm-ivory khaddar cloth in saffron, ruby, and indigo.",
+        "buyer_persona": "Festive surface-pattern buyers, boutique South Asian apparel and home-textile studios, luxury Diwali hamper packaging agencies, and artisan bookbinders.",
+        "buyer_use_case": "Seamless Diwali luxury gift-box skin, festive table-runner textile print, boutique resortwear yardage, or heritage folk wallpaper repeat.",
+        "copy_space": "Balanced seamless all-over Phulkari embroidered motif repeat with breathable unbleached warm-ivory khaddar intervals.",
+        "differentiation_reason": "Expands the hand-stitched heritage embroidery series beyond source Uzbek Suzani and prior r111001/r170501 Otomi and Kalocsa linens into luminous Indian Phulkari silk-floss Diwali needlework.",
+        "metadata_seed_keywords": [
+          "indian phulkari embroidery pattern",
+          "diwali silk folk textile",
+          "saffron ruby indigo seamless",
+          "heritage darning stitch print",
+          "festive handloom fabric repeat"
+        ],
+        "trend_signal": "Growing 2027 global heritage-craft revival spotlighting authentic Punjabi Phulkari geometric silk embroidery for Diwali luxury retail and interiors.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Embroidered Uzbek Suzani Terracotta Indigo and Ochre Folk Floral Linen Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Pressed Golden Osmanthus Blossoms and Silver Eucalyptus Mid-Autumn Vertical Greeting Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm moonlit-parchment cotton paper, golden-amber osmanthus blossom, soft honey-apricot petal, silvery-sage eucalyptus leaf, muted sepia stem",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 sentimental heirloom Mid-Autumn botanical greeting card and mobile story background painted in translucent mineral watercolor and delicate pressed-flower detail on heavy cold-press cotton paper, tailored for 2027 Mid-Autumn gifting notes, specialty tea announcements, boutique stationery suites, and autumn festival greeting templates. Wash the upper 60 percent in an airy, whisper-soft warm moonlit-parchment watercolor veil displaying natural cotton-fiber tooth and generous top and side mobile UI safe margins so refined serif greetings, tea-tasting invitations, or personal messages read effortlessly. Anchor an unhurried, gracefully arching heirloom botanical cluster across the lower 36 percent and rising lightly along the lower-right margin: delicate pressed sprays of tiny four-petal golden-amber and honey-apricot osmanthus blossoms along slender sepia twigs paired with arching oval silvery-sage eucalyptus leaves dissolving gently into luminous wet-edge watercolor pigment halos. Illuminate evenly with soft autumn studio daylight for delicate botanical translucency. Deliver one opaque full-bleed raster background strictly free of text, Chinese characters, greeting lettering, ribbons with words, frames, logos, people, or watermarks.",
+      "negative_prompt": "text, Chinese characters, hanzi, greeting lettering, calligraphy, mooncakes, cartoon rabbits, harsh neon orange, cluttered upper half, foil text, gift tag with words, photo frame mockup, human hands, logos, watermarks, white border",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom mineral watercolor and pressed-botanical study of golden-amber osmanthus blossoms and silvery eucalyptus leaves on warm moonlit-parchment cotton paper.",
+        "buyer_persona": "Mid-Autumn greeting card publishers, luxury tea and patisserie gifting brands, printable stationery creators, and East Asian lifestyle marketers.",
+        "buyer_use_case": "Vertical 9:16 Mid-Autumn mobile greeting story, artisanal tea gift enclosure card, autumn hospitality flyer, or boutique festival stationery.",
+        "copy_space": "Upper 60% whisper-soft warm moonlit-parchment cotton-paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Replaces the source gardenia-astilbe Mother's Day card and prior r111001/r170501 spring hedgerow washes with iconic Mid-Autumn golden osmanthus blossoms and silvery eucalyptus.",
+        "metadata_seed_keywords": [
+          "golden osmanthus watercolor card",
+          "mid autumn greeting background",
+          "silver eucalyptus vertical botanical",
+          "pressed flower autumn stationery",
+          "cold press cotton copy space"
+        ],
+        "trend_signal": "Peak 2027 Q3 Mid-Autumn stationery demand for poetic, fragrance-evoking golden osmanthus and silver eucalyptus pressed-botanical cards.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Pressed Ivory Gardenia and Dusty-Rose Astilbe Watercolor Wash Mothers Day Vertical Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Culinary & Hospitality",
+      "theme": "Artisanal Pressed Lotus-Paste Mooncake Slice and Oolong Cup on Slate Lower-Border Vertical Menu Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm unbleached archival rice paper, matte charcoal slate stone, golden-baked mooncake caramel, honey-amber lotus paste, luminous yolk ochre, pale celadon porcelain",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal culinary editorial illustration background crafted for Mid-Autumn teahouse menus, hotel mooncake tasting cards, patisserie stories, and autumn flyers. Paint in refined matte gouache and delicate sepia ink linework on warm unbleached archival rice-paper texture showing subtle organic fibers. Reserve the entire upper 62 percent as a serene, evenly toned, uncluttered warm cream rice-paper copy field with generous top and side margins so tasting menus, pricing columns, or headlines read cleanly. Grounded neatly across the lower 35 percent from a gently elevated overhead angle rests one matte charcoal-slate plate holding a golden-baked artisanal mooncake topped solely with an unlettered geometric lotus-petal rosette beside one cleanly cut wedge revealing honey-amber lotus paste and a luminous yolk center, paired with a petite unbranded celadon cup of amber oolong tea, two tiny golden osmanthus florets, and a slender brushed-brass fork. Illuminate evenly with soft diffused teahouse daylight. Deliver one opaque full-bleed raster background strictly free of text, Chinese characters, stamps, prices, logos, hands, or watermarks.",
+      "negative_prompt": "text, Chinese characters, hanzi, embossed kanji on mooncake, menu lettering, price numbers, red stamp, restaurant logo, cluttered upper area, cartoon kawaii food, glossy plastic 3D food, crowded table, human hands, border frame, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache and delicate sepia ink culinary illustration on textured warm rice paper anchoring a charcoal-slate plate with an unlettered lotus-paste mooncake slice and celadon oolong teacup along the lower third.",
+        "buyer_persona": "Luxury hotel patisseries, specialty Asian teahouses, Mid-Autumn dessert brands, and hospitality menu design studios.",
+        "buyer_use_case": "Vertical 9:16 Mid-Autumn teahouse menu template, boutique mooncake preorder mobile story, oolong tasting card, or autumn hospitality flyer.",
+        "copy_space": "Upper 62% serene warm unbleached rice-paper field with generous top and side margins for menu columns and vertical headlines.",
+        "differentiation_reason": "Adapts the lower-border gouache-and-sepia-ink culinary menu layout beyond source Japanese nigiri and prior r111001/r170501 clafoutis and affogato into an artisanal Mid-Autumn lotus-paste mooncake slice with oolong tea on slate.",
+        "metadata_seed_keywords": [
+          "mooncake menu vertical background",
+          "oolong tea gouache illustration",
+          "mid autumn patisserie flyer",
+          "lotus paste slate culinary art",
+          "teahouse menu copy space"
+        ],
+        "trend_signal": "Strong 2027 Q3 luxury hotel patisserie and specialty teahouse demand for editorial illustrated Mid-Autumn tasting menu backgrounds.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Omakase Salmon and Tuna Nigiri Sushi on Charcoal Slate Lower-Border Vertical Menu Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

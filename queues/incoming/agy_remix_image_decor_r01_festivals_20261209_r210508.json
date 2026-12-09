@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_DECOR_R01_20261209_r210508",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:08+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 style-locked Global Multicultural & Religious Festivals 1:1 batch_swap remix of agy_remix_image_decorative_r01_20261204_r141503.json converting all 8 slots into authentic cultural festival decorative backgrounds spanning Vesak, New Years Eve Gala, Mid-Autumn, Diwali, Dia de los Muertos, Japanese Tanabata, Andalusian-Moroccan Eid, and Venetian Carnevale, while strictly locking each slot's exact distinct illustration medium (airbrush, flat commercial, storybook gouache, botanical watercolor, vintage colored pencil, classic storybook, flat line-gouache, cut paper), aspect ratios, and 60-65% copy-space geometry.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+      "source_run_id": "TF_REMIX_DECOR_R01_20261204_r141503",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r01.json",
+        "agy_remix_image_decorative_r01_20261204_r103003.json",
+        "agy_remix_image_decorative_r01_20261204_r141503.json",
+        "agy_remix_image_decorative_r01_20261209_r111008.json",
+        "agy_remix_image_decorative_r01_20261209_r170508.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals Decorative R01 remix: preserve all 8 distinct illustration mediums, exact edge/corner anchor placements, exact aspect ratios, and 60-65% uninterrupted copy space while replacing every subject with authentic Vesak, NYE Gala, Mid-Autumn, Diwali, Dia de los Muertos, Tanabata, Moroccan Eid, and Venetian Carnevale compositions.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Luminous Vesak Floating Sky-Lantern Embers and Lotus Petals on Pale Indigo Twilight Sky",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "pale indigo twilight mist, warm saffron lantern glow, lotus blush ivory, periwinkle pearl, soft amber ember",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single decorative Vesak festival background for mindfulness newsletters, temple peace announcements, and cultural wellness editorial headers, reserving an expansive quiet area for externally added typography. In a wide 16:9 composition, anchor two luminous translucent ivory and saffron Vesak floating paper sky-lanterns with delicate slender bamboo rims rising from the extreme lower left, trailing eight to twelve tiny warm-amber drifting ember sparks and pale blush-ivory floating lotus petals drifting diagonally toward the lower middle. Render silky diffused warm light halos and delicate drifting petals with organic curvature and natural scale variation without repeating identical shapes. Let the airborne drift fade cleanly before reaching the upper-right two-thirds, which remains a calm pale indigo-mist to soft periwinkle-pearl twilight atmospheric wash. Use soft airbrush illustration with silky pastel twilight gradients, crisp delicate silhouettes, and faint paper grain. Maintain low contrast in the copy zone with no horizon or landscape scenery. No text, logos, watermarks, cluttered sky crowds, or photographic glare.",
+      "negative_prompt": "dense lanterns over copy area, landscape horizon, temple silhouettes, heavy dark vignette, harsh outlines, photorealistic photography, neon glow, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Airbrush Illustration with serene pale-indigo twilight gradients and luminous saffron Vesak sky-lantern embers and lotus petals drifting from the lower left.",
+        "buyer_persona": "Mindfulness community editor, Southeast Asian cultural institution, and wellness retreat designer.",
+        "buyer_use_case": "Vesak peace-day hero banner, meditation retreat header, and serene cultural greeting backdrop.",
+        "copy_space": "Lower-left diagonal sky-lantern ember and lotus-petal drift leaving upper-right 65% pale indigo twilight wash.",
+        "differentiation_reason": "Reimagines the R2 milkweed-floss airbrush banner (r141503) and Spring clematis/thistledown skies (r111008, r170508) as tranquil Vesak floating sky-lantern embers and lotus petals on pale indigo.",
+        "metadata_seed_keywords": [
+          "vesak sky lantern background",
+          "floating lotus petal twilight wash",
+          "airbrush buddhist festival banner",
+          "indigo mindfulness copy space"
+        ],
+        "trend_signal": "Serene Vesak and lantern-of-peace atmospheric headers address growing May corporate-diversity, hospitality, and mindfulness editorial demand across APAC and global markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Silky Milkweed Pod Floss and Floating Feather-Seeds on Pale Lavender Dawn Sky",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gold-and-Ivory Art Deco Fan Rosettes and Champagne Ribbon New Years Eve Arch with Blank Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished Art Deco gold, pale champagne silk, warm pearl ivory, soft antique bronze, charcoal accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single vertical 9:16 New Years Eve gala celebration background for luxury hotel countdown invitations, champagne brunch announcements, and formal party stories, preserving a spacious blank field for event copy. Arrange nine varied Art Deco celebration elements—alternating pleated semicircular metallic-gold and pearl-ivory Art Deco sunburst fan rosettes and sleek sculpted champagne-gold ribbon curls—curving gracefully in an asymmetrical arch entering from the upper right and descending along the right border. Accent harmoniously with slender thin gold attachment threads and a restrained scatter of tiny geometric gold diamond confetti tucked close to the arch only. Leave the central and left 60 percent an uninterrupted clean warm pearl-ivory surface with safe top and bottom mobile interface margins. Art direction: clean commercial flat illustration with crisp pleated geometric silhouettes, fine subtle shading planes, and timeless black-tie gala elegance. No room venue, people, champagne bottles, lettering, year numbers, logos, or watermarks.",
+      "negative_prompt": "helium balloons, year numbers, countdown digits, decorations across text zone, dense confetti, letters, logos, watermark, venue room photo, messy glitter, dark cluttered background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Illustration featuring pleated gold-and-ivory Art Deco fan rosettes and sleek champagne ribbon curves along a right-edge gala arch.",
+        "buyer_persona": "Luxury hotel event designer, gala invitation studio, and mobile party-template creator.",
+        "buyer_use_case": "Vertical New Years Eve gala invitation, champagne countdown story, and formal dinner flyer.",
+        "copy_space": "Upper-right and right-edge Art Deco rosette-and-ribbon arch preserving 60% clean central-left pearl ivory.",
+        "differentiation_reason": "Transforms the R2 pastel tissue pom-pom arch (r141503) and Spring pinwheel/crepe arches (r111008, r170508) into a timeless gold-and-ivory Art Deco fan-rosette and champagne-ribbon New Years Eve arch.",
+        "metadata_seed_keywords": [
+          "art deco fan rosette nye arch",
+          "champagne ribbon gala invitation",
+          "gold ivory vertical countdown story",
+          "flat art deco celebration copy space"
+        ],
+        "trend_signal": "Clean Art Deco gold-and-ivory invitation arches on luminous light grounds command premium licensing for upscale hotels, wedding New Years Eve suites, and luxury retail galas.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Pastel Tissue Pom-Pom and Paper Honeycomb Ball Celebration Arch with Blank Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Whimsical Mid-Autumn Jade Rabbits, Paper Lanterns and Osmanthus Sprigs Along a Low Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "moonlight pearl ivory, jade celadon green, warm osmanthus ochre, lantern coral saffron, soft twilight blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single wide 16:9 decorative Mid-Autumn Festival background for family community posters, school cultural invitations, and autumn storytelling newsletters. Along the bottom third, arrange five charming original Mid-Autumn motifs at naturally varied heights nestled amid low arching golden-osmanthus sprigs, smooth garden stones, and soft grass tufts: three whimsical white and pearl-cream jade moon rabbits in joyful varied poses—one sitting attentively gazing upward, one carrying a miniature round coral paper lantern on a slender bamboo stick, and one gently sniffing a tiny golden osmanthus bloom—paired with two freestanding pleated saffron and celadon-jade paper lanterns resting on low carved garden stands. Separate every silhouette cleanly with airy spacing so the low festival band never feels crowded. Above them, preserve a broad, serene warm moonlight ivory sky field occupying approximately 65 percent of the canvas for independently added headlines and notices. Render in soft storybook gouache illustration with matte velvety pigment, rounded friendly contours, and light hand-painted grain. Zero text, Chinese characters, logos, watermarks, or franchise characters.",
+      "negative_prompt": "Chinese characters, text, logos, watermark, dense dark forest, crowded tall shrubs, extra limbs, distorted rabbit anatomy, photorealistic fur, franchise cartoon characters",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Storybook Gouache Illustration with whimsical matte jade moon rabbits, pleated paper lanterns, and golden osmanthus sprigs along a low border beneath 65% open moonlight ivory.",
+        "buyer_persona": "Community cultural center marketer, international school designer, and family card publisher.",
+        "buyer_use_case": "Mid-Autumn lantern-walk banner, school festival invitation, and family newsletter header.",
+        "copy_space": "Low jade-rabbit, lantern, and osmanthus border under 35% height; upper 65% open warm moonlight ivory.",
+        "differentiation_reason": "Adapts the R2 low garden-bug storybook gouache border (r141503) and Spring insect borders (r111008, r170508) into whimsical Mid-Autumn jade rabbits, pleated paper lanterns, and osmanthus sprigs.",
+        "metadata_seed_keywords": [
+          "mid autumn jade rabbit border",
+          "paper lantern osmanthus gouache",
+          "family moon festival banner",
+          "storybook autumn copy space"
+        ],
+        "trend_signal": "Warm storybook Mid-Autumn low-border banners with generous headline space perform strongly for international schools, civic lantern festivals, and family bakery promotions.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Gentle Meadow Garden Bugs and Snails Along a Clover Leaf Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cascading Diwali Saffron Marigold Garlands and Temple Brass Bells Upper Canopy on Warm Ivory",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "Diwali saffron marigold, golden turmeric yellow, fresh mango-leaf green, antique temple brass, jasmine ivory, alabaster paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single portrait 9:16 Diwali decorative botanical background for festive family invitations, cultural dinner announcements, and refined holiday stationery suites. Compose an airy hanging canopy along the upper edge built from six gracefully draped Diwali floral garlands threading plump ruffled saffron-orange and golden-turmeric marigold blossoms, glossy emerald-sage mango leaves, delicate white jasmine bud clusters, and slender hanging miniature antique-brass temple bells suspended cleanly from the garland tips. Vary the garland lengths naturally so the longest trailing marigold-and-bell strand descends gently along the upper-right margin while the center and lower two-thirds remain an uninterrupted warm alabaster-ivory cotton-paper field for externally typeset invitations. Allow only two tiny loose saffron marigold petals near the upper edge. Use elegant commercial botanical watercolor with luminous transparent washes, softly feathered edges, subtle cold-press paper tooth, and refined stationery poise. Preserve clean mobile UI margins. One continuous artwork with no crowded center, text, logos, watermarks, or swatch panels.",
+      "negative_prompt": "dense flowers in copy space, heavy dark foliage, distorted bells, harsh black outlines, oversaturated neon orange, text, Devanagari words, logos, watermark, swatch panels, photorealistic photo",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Commercial Botanical Watercolor featuring luminous cascading saffron marigold garlands, fresh mango leaves, jasmine buds, and temple brass bells on warm ivory cotton paper.",
+        "buyer_persona": "Diwali invitation stationer, luxury Indian hospitality marketer, and boutique greeting brand.",
+        "buyer_use_case": "Vertical Diwali dinner invitation, festive card party announcement, and cultural story backdrop.",
+        "copy_space": "Top overhead marigold-and-bell canopy descending slightly at upper right; clean lower 65% warm ivory.",
+        "differentiation_reason": "Transforms the R2 cascading honeysuckle watercolor canopy (r141503) and Spring rose canopies (r111008, r170508) into cascading Diwali saffron marigold garlands and temple brass bells.",
+        "metadata_seed_keywords": [
+          "diwali marigold garland watercolor",
+          "temple brass bell vertical invitation",
+          "mango leaf jasmine overhead canopy",
+          "indian festival stationery copy space"
+        ],
+        "trend_signal": "Fine-art watercolor marigold toran canopies on clean alabaster paper dominate high-converting Diwali invitation suites and upscale festive e-cards.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cascading Cream-and-Coral Honeysuckle Trumpet Vines Canopy on Warm Ivory",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Monarch Butterflies and Cempasuchil Marigold Stems Border on Warm Dusk Ochre Wash",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "monarch burnt amber, cempasuchil marigold orange, warm dusk ochre, deep charcoal wing trim, olive stem green, pale honey ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 Dia de los Muertos botanical decorative background for cultural greeting cards, museum exhibition banners, and autumn community newsletters. Confine an arching low border of leafy green cempasuchil marigold stems bearing ruffled burnt-orange and deep-saffron marigold blossoms along the lower quarter of the canvas, incorporating a modest low dip near the center for flexible typography. Poised at staggered intervals along the flower heads and hovering immediately above the blooms are four intricately drawn Monarch butterflies displaying burnt-amber veined wings edged with crisp charcoal borders and delicate white wing-margin speckles, rendered with natural proportions and zero oversized foreground crowding. Preserve the upper two-thirds as a calm, low-contrast warm dusk-ochre to pale honey-ivory translucent watercolor wash with subtle textured paper tooth. Render in vintage colored pencil and watercolor illustration combining fine directional wing and petal pencil strokes over luminous washes. No text, logos, watermarks, skulls in copy space, landscape horizon, or exaggerated cartoon faces.",
+      "negative_prompt": "dense jungle backdrop, skulls in copy space, distorted butterfly wings, exaggerated cartoon style, photorealistic insects, heavy dark vignette, landscape horizon, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Colored Pencil and Watercolor Illustration pairing finely veined Monarch butterflies and cempasuchil marigold stems beneath a serene warm dusk-ochre atmospheric wash.",
+        "buyer_persona": "Museum exhibition marketer, botanical greeting-card publisher, and cultural newsletter designer.",
+        "buyer_use_case": "Horizontal Dia de los Muertos cultural banner, remembrance greeting card, and editorial masthead.",
+        "copy_space": "Low cempasuchil marigold and Monarch butterfly border in bottom quarter; upper 65% calm warm dusk ochre.",
+        "differentiation_reason": "Converts the R2 colored-pencil bird border (r141503) and Spring swallow/goldfinch borders (r111008, r170508) into iconic Dia de los Muertos Monarch butterflies and cempasuchil marigolds on warm dusk ochre.",
+        "metadata_seed_keywords": [
+          "monarch butterfly marigold border",
+          "cempasuchil colored pencil banner",
+          "dia de los muertos dusk ochre",
+          "botanical cultural greeting background"
+        ],
+        "trend_signal": "Monarch butterflies and cempasuchil marigolds rendered in refined natural-history colored pencil appeal strongly to museums, botanical gardens, and editorial cultural campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Winter Blue Jays and Frosted Hawthorne Berry Branches Border on Pale Snow Mist",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hanging Japanese Tanabata Bamboo Wishes and Origami Star-Ribbons Garland with Blank Lower Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh bamboo green, Tanabata indigo blue, persimmon coral, celadon jade, sunlit gold washi, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a single vertical 9:16 Japanese Tanabata Star Festival decorative background for summer cultural event flyers, boutique Japanese-goods retail stories, and festival workshop announcements. Across the top quarter, drape a gently curving slender green bamboo bough and braided silk cord suspending five crisp rectangular Japanese Tanabata tanzaku wish-paper strips tinted in indigo, persimmon coral, celadon jade, sunlit yellow, and soft plum washi—every strip kept 100 percent blank with zero kanji or writing—alternating neatly with four hand-folded origami five-point paper stars trailed by delicate pleated washi paper streamers and tiny cut-paper net ornaments. Position the outermost hangings slightly higher so the festive bamboo garland frames the top margin gracefully without intruding on the center. Preserve the lower 65 percent as a calm warm-ivory field with a whisper-light smooth tonal wash for promotional headlines or product placements. Use classic commercial storybook illustration with crisp outlines, gentle washi-and-bamboo shading, and cheerful summer clarity. Maintain safe mobile UI margins. No room interior, kanji, text, logos, or watermarks.",
+      "negative_prompt": "kanji, Japanese writing, hiragana, calligraphy, text, tangled strings, garland across copy area, cluttered room interior, photorealistic photo, dark shadows, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Storybook Illustration featuring a top-quarter Tanabata bamboo bough draped with blank colorful tanzaku wish strips and folded origami star-ribbons over warm ivory.",
+        "buyer_persona": "Japanese cultural event organizer, boutique retail marketer, and summer mobile-story creator.",
+        "buyer_use_case": "Vertical Tanabata festival story, Japanese craft market flyer, and summer workshop cover.",
+        "copy_space": "Top-quarter suspended bamboo, tanzaku, and origami-star garland; lower 65% uninterrupted warm ivory.",
+        "differentiation_reason": "Adapts the R2 top-quarter suspended garland layout (r141503) and Spring sunhat/lavender garlands (r111008, r170508) into an authentic Japanese Tanabata bamboo wish-strip and origami star-ribbon garland.",
+        "metadata_seed_keywords": [
+          "japanese tanabata bamboo garland",
+          "origami star ribbon vertical story",
+          "blank tanzaku wish festival banner",
+          "storybook summer japan copy space"
+        ],
+        "trend_signal": "Tanabata bamboo-and-origami visuals answer fast-growing July global demand for Japanese cultural retail pop-ups, tea-shop events, and international community festivals.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Christmas Vintage Ice Skates and Wool Pom-Pom Garland with Blank Lower Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Andalusian-Moroccan Pierced Brass Lattice Arch and Hanging Silk Tassel Eid Canopy on Deep Teal",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Moroccan peacock teal, matte antique brass gold, warm ivory silk, muted emerald shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one wide 16:9 Andalusian-Moroccan Eid decorative background for corporate festival headers, luxury hotel iftar announcements, and boutique celebration banners. Across the top border and upper corners, compose a refined flat-line and matte-gouache Andalusian-Moroccan pointed horseshoe-arch architectural frieze filled with crisp matte antique-brass pierced eight-point geometric latticework, suspending five slender stylized antique-gold silk tassel drops and delicate symmetrical diamond finials at gracefully staggered lengths—taller and slightly fuller toward the left and right upper corners, shorter across the top center so the canopy frames without enclosing. Keep the lower and central two-thirds as a rich, calm matte deep Moroccan peacock-teal field with velvety tonal smoothness and crisp contrast for cream or gold externally typeset headlines. Use elegant flat line and matte gouache illustration with exact thin strokes, smooth opaque brass fills, and restrained print texture—never heavy metallic glitter, glowing 3D lanterns, or swirling ribbons. Year-agnostic with zero numbers, Arabic calligraphy, text, logos, or watermarks.",
+      "negative_prompt": "Arabic calligraphy, text, letters, numbers, swirling ribbons, 3D glowing lanterns, heavy metallic glitter, cluttered central ornament, logos, watermark, photorealistic plaster",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Flat Line and Gouache Illustration combining a pierced antique-brass Andalusian-Moroccan lattice arch and staggered silk tassels over rich matte deep peacock teal.",
+        "buyer_persona": "Corporate Eid campaign designer, luxury hotel hospitality marketer, and retail web designer.",
+        "buyer_use_case": "Horizontal Eid-al-Fitr website masthead, hotel banquet announcement, and corporate greeting banner.",
+        "copy_space": "Top-edge and upper-corner pierced brass lattice arch and tassel canopy; lower-central 65% calm deep teal.",
+        "differentiation_reason": "Transforms the R2 vermilion fretwork canopy (r141503) and Spring terracotta/ochre stucco arches (r111008, r170508) into an Andalusian-Moroccan pierced brass lattice arch and tassel Eid canopy on deep teal.",
+        "metadata_seed_keywords": [
+          "moroccan pierced brass eid canopy",
+          "andalusian lattice arch deep teal",
+          "flat gouache eid greeting banner",
+          "luxury iftar header copy space"
+        ],
+        "trend_signal": "Deep Moroccan peacock teal paired with crisp flat matte-brass latticework delivers timeless corporate and five-star hospitality reusability across Eid-al-Fitr and Eid-al-Adha.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Hanging Gold Silk Tassels and Geometric Fretwork Canopy",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut-Paper Venetian Carnevale Filigree Mask, Feathers and Gold Confetti Lower-Right Corner Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "Venetian royal plum, antique matte gold, peacock teal feather, warm crimson accent, alabaster cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single wide 16:9 Venetian Carnevale decorative background for masquerade gala posters, symphony ball invitations, and European-carnival cultural newsletters. Assemble a compact layered cut-paper Carnevale cluster in the bottom-right corner: an angled sculptural ivory-and-royal-plum layered cardstock Venetian masquerade eye mask detailed with intricate scissor-cut matte-gold paper filigree scrolls and slender curled crimson tie ribbons, fanned behind it with three graceful layered cut-paper peacock-teal and burgundy plumage feathers edged with fine crisp notched barbs, plus a restrained drift of five tiny crisp cut-paper gold diamond and circle confetti pieces rising immediately beside the cluster. Keep every mask contour, feather barb, and layered cardstock rim physically crisp, cleanly cut, and clearly separated. Preserve the left and upper-central 65 percent as an uninterrupted warm-cream fibrous cardstock surface suited to gala headlines and schedules. Use handmade cut-paper illustration featuring matte fibrous colored cardstock, crisp scissor-cut edges, and shallow realistic contact shadows. No people, canal scenery, text, logos, or watermarks.",
+      "negative_prompt": "people wearing masks, Venetian canal photo, distorted mask symmetry, heavy drop shadows, glossy plastic glare, photorealistic feathers, letters, logos, watermark, cluttered left margin",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Illustration with tactile layered matte cardstock, crisp scissor edges, and shallow shadows anchoring a Venetian filigree mask, feathers, and gold confetti at lower right.",
+        "buyer_persona": "Masquerade gala organizer, symphony concert marketer, and luxury cultural event designer.",
+        "buyer_use_case": "Venetian Carnevale ball banner, charity masquerade flyer, and opera gala newsletter header.",
+        "copy_space": "Compact cut-paper Venetian mask, feather, and confetti cluster at bottom right; left and upper-central 65% warm cream.",
+        "differentiation_reason": "Reimagines the R2 cut-paper music corner (r141503) and Spring bicycle/scooter corners (r111008, r170508) as a tactile cut-paper Venetian Carnevale filigree mask, plumage feathers, and gold confetti.",
+        "metadata_seed_keywords": [
+          "cut paper venetian carnevale mask",
+          "masquerade feather confetti banner",
+          "layered cardstock gala corner",
+          "carnival ball copy space background"
+        ],
+        "trend_signal": "Tactile cut-paper Venetian masquerade imagery commands strong Q1 charity-ball, opera-gala, and European Carnevale hospitality event-marketing demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Cut-Paper Acoustic Guitar, Metronome and Floating Music Notes Lower Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_CLASSIC_20261209_r210507",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:07+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 style-locked Global Multicultural & Religious Festivals 1:1 batch_swap remix of agy_remix_image_xmas_traditional_20261204_r141502.json converting all 8 slots into high-converting mainstream retail festival assets spanning Oktoberfest, Hanukkah, Scottish Burns Night, New Years Eve Gala, Diwali, Dia de los Muertos, and Moroccan Eid, while preserving crisp commercial flat surface patterns (4 standalone seamless repeats) and catalog-ready retail clipart sheets (4 multi-object sheets) across exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+      "source_run_id": "TF_REMIX_XMAS_TRAD_20261204_r141502",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_traditional_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_traditional_20261204_r103002.json",
+        "agy_remix_image_xmas_traditional_20261204_r141502.json",
+        "agy_remix_image_classic_spring_20261209_r111007.json",
+        "agy_remix_image_classic_spring_20261209_r170507.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals classic retail remix: lock exact commercial flat pattern, storybook gouache, food gouache, and blank utility template illustration styles, exact 4 seamless_pattern + 4 clipart sheet functions, and exact aspect ratios while replacing all subjects with authentic Oktoberfest, Hanukkah, Burns Night, NYE Gala, Diwali, Dia de los Muertos, and Eid retail concepts.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Bavarian Blue-and-White Oktoberfest Lozenge Diamond and Gold Stitch Seamless Commercial Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "Bavarian sky cobalt blue, crisp alabaster white, warm wheat-gold stitch, subtle slate navy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single commercially versatile Oktoberfest seamless background for mainstream retail packaging, brewery campaign banners, Bavarian festival menus, and autumn gift bags. The entire 16:9 canvas must display one continuous repeatable surface pattern, never a swatch board. Construct a crisp classic Bavarian lozenge diamond tessellation alternating rich sky-cobalt Bavarian blue and clean alabaster-white elongated slanted diamonds, accented precisely with slender dashed antique wheat-gold tailored cross-stitch lines bisecting the diamond intersections cleanly across all four borders. Keep geometric alignment razor-sharp, evenly proportioned, and effortlessly tiled across the entire frame. Art style: polished commercial flat surface-pattern design with crisp graphic edges, subtle matte print-paper texture, and classic mass-market department-store gift-wrap polish. Ensure believable seamless edge continuity and broad retail usability across print flyers and web headers. No text, no logo, no watermark, no wavy flag folds, no draped cloth wrinkles, no mockup packaging, and no copied listing cover.",
+      "negative_prompt": "text, logo, watermark, board preview, mockup package, draped cloth photo, wavy distortion, poor repeat seam, blurry edges, neon palette, heavy grunge",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Flat Pattern combining iconic Bavarian sky-blue and alabaster lozenge diamonds with fine dashed wheat-gold overstitch geometry.",
+        "buyer_persona": "Brewery campaign designer, autumn festival event marketer, and mainstream retail packaging studio.",
+        "buyer_use_case": "Oktoberfest gift wrap, beer-garden table runners, retail sale banners, and Bavarian party flyers.",
+        "copy_space": "Full edge-to-edge crisp Bavarian lozenge repeat engineered for free cropping and center badge overlays.",
+        "differentiation_reason": "Converts the R2 heritage argyle repeat (r141502) and Spring argyle/harlequin remixes (r111007, r170507) into an iconic Bavarian blue-and-white lozenge diamond with gold overstitching.",
+        "metadata_seed_keywords": [
+          "bavarian lozenge oktoberfest pattern",
+          "blue white diamond stitch wrap",
+          "oktoberfest seamless retail background",
+          "german festival commercial print"
+        ],
+        "trend_signal": "Refined Bavarian lozenge diamonds elevated with tailored gold stitch detailing top September-October event signage, supermarket beer displays, and hospitality packaging searches.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Argyle Diamond and Gold Cross-Stitch Seamless Christmas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Hanukkah Star-of-David Medallion, Silver Olive Sprig and Navy Bow Seamless Gift Wrap Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Hanukkah royal navy, brushed sterling silver, pale olive sage, metallic ice blue, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate a single seamless Hanukkah gift-wrap background tailored to mainstream retail wrapping paper, boxed greeting cards, boutique tissue sheets, and seasonal display signage. The entire 16:9 image must present one continuous all-over repeating surface pattern rather than sample panels. Arrange a balanced multi-directional repeat of crisp commercial-style geometric six-pointed Star-of-David filigree medallions rendered in deep royal navy and brushed silver-grey, delicate arching silver-sage olive-leaf sprigs bearing tiny dusky olives, neat tied royal-navy satin ribbon bows with crisp trailing tails, and subtle tiny ice-blue and silver dot fillers across a clean warm ivory paper ground. Keep motif density lively yet tidy so the wrap reads unmistakably refined at both thumbnail and full-print scale. Art style: polished commercial flat ornamental illustration with crisp vector-like edges, restrained printed-paper tooth, and dependable mass-market appeal. Ensure multiple clear repeats and believable seamless continuity at every edge. No text, no Hebrew letters, no watermark, no brand marks, no photographic props, and no collection-board framing.",
+      "negative_prompt": "title text, Hebrew lettering, logo, badge, multiple swatches, watermark, sparse empty layout, photographic props, visible seams, messy watercolor bleed, dark heavy ground",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Ornamental Pattern showcasing crisp flat-illustrated royal-navy Star-of-David medallions, silver olive sprigs, and tidy navy ribbon bows on warm ivory.",
+        "buyer_persona": "Mainstream wrapping-paper publisher, Hanukkah stationery buyer, and department-store display designer.",
+        "buyer_use_case": "Hanukkah gift wrap, boxed holiday cards, boutique tissue paper, and seasonal retail promo banners.",
+        "copy_space": "Full-bleed steady Hanukkah ornamental repeat optimized for cropping and clean central text plaques.",
+        "differentiation_reason": "Replaces the R2 ruby amaryllis/bow repeat (r141502) and Spring hydrangea/geranium wraps (r111007, r170507) with classic Hanukkah Star-of-David medallions, silver olive sprigs, and navy bows.",
+        "metadata_seed_keywords": [
+          "hanukkah star of david pattern",
+          "silver olive sprig gift wrap",
+          "navy bow hanukkah seamless",
+          "commercial jewish holiday repeat"
+        ],
+        "trend_signal": "Elevated navy, brushed silver, and olive-botanical Hanukkah gift wraps fill a perennial mainstream retail gap for sophisticated family gifting and stationery collections.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Winter Amaryllis, Pine Sprig and Velvet Bow Seamless Gift Wrap Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Scottish Tartan Burns-Night Check and Miniature Thistle Crest Seamless Commercial Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "Highland heather navy, bottle emerald green, claret thistle purple, antique gold overcheck, warm parchment",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one seamless Scottish Burns-Night heritage background for mainstream retail packaging, gourmet hospitality menus, and bespoke gifting collections, filling the entire 16:9 composition with a single continuous repeat pattern. Build a bold classic woven Scottish tartan check intertwining deep Highland heather navy, rich bottle-emerald green, and muted claret-crimson bands crossed by slender crisp antique-gold double-overcheck pinstripes, punctuated cleanly at alternating open squares by tidy miniature circular Scottish thistle crests featuring stylized purple thistle blooms cradled by tiny gold foliage curls. Keep the woven tartan check geometry structured and dominant while the crisp little thistle medallions establish unmistakable Highland celebration character. Art style: clean commercial surface-pattern design with crisp print edges, light matte paper texture, and dependable department-store finish. Read unmistakably as one seamless flat gift-wrap background, never a swatch board or draped wool photo. No text, no motto ribbons, no seller branding, no watermark, and no copied fashion-house tartan.",
+      "negative_prompt": "grid of swatches, draped wool fabric photo, logo, text, motto banner, watermark, noisy watercolor, visible seam, fashion brand copy, blurry plaid, heavy grunge",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Plaid Pattern combining rich Highland navy-and-emerald Scottish tartan checks with tidy miniature purple-and-gold thistle crests.",
+        "buyer_persona": "Heritage gift-box designer, Scottish hospitality marketer, and specialty food-and-drink retailer.",
+        "buyer_use_case": "Burns Night dinner menus, whisky-and-shortbread gift cartons, wrapping paper, and retail banners.",
+        "copy_space": "Full edge-to-edge seamless Scottish tartan check pattern with calm structured visual rhythm.",
+        "differentiation_reason": "Transforms the R2 buffalo-check/wreath pattern (r141502) and Spring chambray/Madras plaids (r111007, r170507) into an authentic Burns-Night Scottish tartan punctuated with miniature thistle crests.",
+        "metadata_seed_keywords": [
+          "scottish tartan burns night pattern",
+          "miniature thistle crest seamless",
+          "highland plaid commercial wrap",
+          "heritage scottish gift background"
+        ],
+        "trend_signal": "Burns Night hospitality promotions, artisanal shortbread packaging, and Scottish heritage gifting sustain strong Q1 commercial licensing across the UK, Commonwealth, and North America.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Buffalo Check and Miniature Evergreen Wreath Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimal New Years Eve Champagne Flute, Starburst and Clock-Dial Seamless Vertical Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight navy, brushed champagne gold, crisp gala ivory, cool sterling silver, soft slate blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce a single vertical New Years Eve gala seamless background engineered for mobile party stories, hospitality countdown ads, and printable celebration gift sheets. The entire 9:16 image must be one continuous repeatable pattern, never a multi-panel board. Arrange a clean, compact all-over repeat of slender flat-illustrated champagne flutes brimming with pale-gold effervescence, crisp midcentury eight-point champagne-gold starbursts, minimalist circular Art Deco midnight clock dials featuring clean geometric radial tick marks and slender hands approaching twelve strictly without any numerals or numbers, and delicate scattered silver-and-gold bubble dots evenly spaced over a smooth deep midnight-navy matte ground. Keep motif scale compact, evenly distributed, and low clutter so overlaid promotional cards and mobile invitations remain effortlessly legible. Art style: crisp mainstream commercial flat illustration with tidy silhouettes, consistent stroke weight, and light matte printed grain. Show plentiful repeats with believable seamless edge continuity. No text, no year digits, no logos, no glitter overload, and no visible seams.",
+      "negative_prompt": "title text, numbers, year digits, clock numerals, logo, watermark, panel board, large single motif, visible seam, glitter overload, fireworks explosion, product mockup",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Icon Pattern pairing compact flat champagne flutes, starbursts, and number-free midnight clock dials in a refined vertical midnight-navy rhythm.",
+        "buyer_persona": "Hospitality gala marketer, mobile event-ticket designer, and nightlife social-media manager.",
+        "buyer_use_case": "Vertical New Years Eve countdown stories, gala RSVP headers, and e-gift card backgrounds.",
+        "copy_space": "Calm miniature gala icon repeat built to sit cleanly behind overlaid ivory or gold mobile copy cards.",
+        "differentiation_reason": "Shifts the R2 vertical winter icon repeat (r141502) and Spring sunhat/bicycle repeats (r111007, r170507) into sleek year-agnostic New Years Eve champagne flutes, starbursts, and clock dials.",
+        "metadata_seed_keywords": [
+          "new years eve seamless vertical",
+          "champagne flute starburst pattern",
+          "midnight clock dial gala background",
+          "minimal nye mobile story repeat"
+        ],
+        "trend_signal": "Year-agnostic New Years Eve midnight-navy and champagne-gold mobile repeats deliver high-velocity December licensing for hotels, restaurants, and gala ticketing platforms every single year.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Minimal Christmas Stocking, Snowflake and Mini Wreath Seamless Vertical Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Diwali Mithai Sweet Boxes, Silk Potli Gift Pouches and Marigold-Tied Parcels Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "saffron marigold orange, royal silk magenta, peacock emerald teal, antique zari gold, deep plum, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a Diwali gifting clipart sheet for greeting-card publishers, Indian patisserie brands, e-commerce promo designers, and retail merchandise teams. Present ten separate, unmistakably distinct Diwali mithai sweet boxes, silk potli gift pouches, and marigold-tied parcels neatly arranged on a light neutral cream background in a 16:9 composition: square magenta-and-gold brocade mithai box wrapped in crisp saffron satin ribbon, octagonal peacock-teal keepsake hamper accented with embossed gold lotus trim, pleated ruby-silk drawstring potli pouch finished with golden bead tassels, emerald velvet potli cinched with braided zari cord, flat ivory-and-gold rectangular barfi box bound with a fresh mini marigold garland tie, tidy stack of three graduating saffron and indigo sweet boxes, cylindrical hammered-brass dry-fruit tin crowned with a saffron bow, woven rattan sweet parcel wrapped in sheer gold organza and a marigold blossom, scalloped plum carton dotted in gold foil with a blank tag, and pleated saffron silk gift bag with twisted gold handles. Art style: polished commercial storybook gouache with crisp edges and generous whitespace. No text, logo, or watermark.",
+      "negative_prompt": "title, badge, text labels, watermark, brand logo, overlapping containers, identical boxes, hyperreal studio photo, cropped lids, harsh glare, dark background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Illustration sheet showcasing ten distinct Diwali mithai boxes, silk drawstring potli pouches, and marigold-tied parcels with clean catalog separation.",
+        "buyer_persona": "South Asian gifting campaign designer, mithai bakery marketer, and greeting card publisher.",
+        "buyer_use_case": "Diwali corporate gifting guides, mithai preorder promos, festive e-commerce banners, and cards.",
+        "copy_space": "Generous neutral cream whitespace isolating every one of the ten individually crop-safe Diwali gift items.",
+        "differentiation_reason": "Adapts the R2 10-parcel gift-box sheet (r141502) and Spring hatbox/patisserie-tin sheets (r111007, r170507) into ten authentic Diwali mithai boxes, silk potli pouches, and marigold-tied parcels.",
+        "metadata_seed_keywords": [
+          "diwali mithai sweet box clipart",
+          "silk potli gift pouch gouache",
+          "marigold tied parcel illustrations",
+          "indian festival gifting sheet"
+        ],
+        "trend_signal": "Corporate Diwali mithai hampers and embroidered silk potli pouches are flagship Q4 gifting products with surging e-commerce banner and greeting-card illustration demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Traditional Wrapped Christmas Gift Boxes and Ribbon Parcel Variety Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Storybook Dia de los Muertos Catrina Musicians and Festival Parade Characters Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cempasuchil marigold, Mexican rosa magenta, turquoise teal, charro midnight charcoal, fiesta gold, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a vertical Dia de los Muertos character clipart sheet for cultural parade flyers, museum family event posters, mobile stories, and joyful festival campaigns. Arrange eight completely original celebratory storybook characters neatly in a clean 2-column layout on a light warm-ivory ground within a 9:16 frame: an elegant Catrina lady in a tiered turquoise-and-magenta embroidered gown wearing a wide feathered marigold hat, a dapper Catrin mariachi guitarist in a charcoal-and-gold charro jacket strumming a painted guitar, a cheerful Catrina violinist in a saffron folk skirt lifting her bow, a joyful parade trumpeter in a crimson waistcoat and sombrero playing a brass horn, a folklorico dancer mid-twirl fanning a ruffled marigold-and-cobalt ribboned skirt, a smiling lantern-bearer holding a wooden pole strung with glowing marigold lanterns, a friendly folk-painted parade dog wearing a woven marigold flower collar, and a cheerful artisan vendor carrying a basket of fresh cempasuchil blooms and paper butterflies. Keep every figure complete, friendly, anatomically clean, and generously spaced in bright commercial storybook style. No text, logos, watermarks, or copyrighted movie characters.",
+      "negative_prompt": "text, logo, watermark, scary horror skeletons, gothic gore, overlapping figures, extra limbs, distorted hands, copyrighted animated film characters, busy crowd scene, cropped feet",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Storybook Illustration in a crisp 2-column vertical character sheet celebrating friendly Catrina musicians, folklorico dancers, and joyful parade figures.",
+        "buyer_persona": "Cultural festival organizer, museum family-program designer, and bilingual stationery publisher.",
+        "buyer_use_case": "Dia de los Muertos parade flyers, family concert programs, vertical stories, and kids' stickers.",
+        "copy_space": "Clean vertical 2-column separation whitespace around all eight isolated Dia de los Muertos characters.",
+        "differentiation_reason": "Transforms the R2 2-column winter parade character sheet (r141502) and Spring market/boardwalk sheets (r111007, r170507) into warm celebratory Catrina musicians and parade characters.",
+        "metadata_seed_keywords": [
+          "catrina musician clipart sheet",
+          "dia de los muertos parade characters",
+          "mariachi storybook vertical stickers",
+          "cultural mexican festival graphics"
+        ],
+        "trend_signal": "Family-friendly storybook Catrina musicians and folklorico parade figures drive strong autumn downloads across civic festivals, schools, libraries, and bilingual retail campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Village Parade and Toy Box Characters Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Oktoberfest Bavarian Pretzel Platter, Mustard Jars and Ceramic Steins Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted pretzel brown, golden beer amber, stoneware cobalt blue, paprika ochre, radish ivory, chive green, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a commercially versatile Oktoberfest Bavarian feast clipart sheet for beer-garden caterers, grocery flyers, and tavern menus. Present nine separate appetizing Bavarian culinary objects cleanly isolated on warm light cream in a tidy 16:9 layout: a carved wooden platter piled with golden salt-crusted Bavarian twisted soft pretzels, a pair of stoneware ceramic beer steins topped with frothy foam and hinged pewter lids, a squat glazed stoneware mustard jar with a wooden spoon strictly without label text, a scalloped porcelain bowl of paprika-dusted Obatzda cheese garnished with chives and radish slices, a crisp golden schnitzel fillet on a plate with a lemon wedge, a spiral-cut white Bavarian radish dusted with chives on a board, a small iron skillet holding two grilled sausages beside golden sauerkraut, a flaky sugar-dusted apple strudel slice beside a vanilla pitcher, and an unlettered decorated Bavarian spiced-honey heart cookie trimmed in white scalloped icing. Art style: polished commercial gouache food illustration. No text, logos, labels, watermarks, or table scene.",
+      "negative_prompt": "recipe text, jar labels, icing lettering, logo, branded packaging, watermark, messy table scene, overlapping plates, dark moody shadows, hyperreal stock photo, cropped dishes",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Food Illustration showcasing crisp Bavarian pretzel platters, pewter-lidded ceramic steins, stoneware mustard jars, and tavern specialties on warm cream.",
+        "buyer_persona": "Beer-garden menu designer, supermarket autumn flyer team, and hospitality editorial publisher.",
+        "buyer_use_case": "Oktoberfest tasting menus, craft brewery food flyers, grocery promos, and culinary graphics.",
+        "copy_space": "Clean evenly spaced light-cream margins isolating all nine appetizing Bavarian tavern culinary objects.",
+        "differentiation_reason": "Converts the R2 9-object holiday feast sheet (r141502) and Spring cheese-board/bistro brunch sheets (r111007, r170507) into classic Oktoberfest pretzels, ceramic steins, mustard jars, and Bavarian fare.",
+        "metadata_seed_keywords": [
+          "oktoberfest pretzel platter clipart",
+          "bavarian ceramic stein gouache",
+          "mustard jar beer garden food sheet",
+          "tavern menu culinary illustrations"
+        ],
+        "trend_signal": "Authentic Bavarian food-and-stein clipart sheets power high-conversion seasonal hospitality menus, brewery festival guides, and autumn specialty-grocery campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Traditional Christmas Savories, Winter Brunch and Candy Tin Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Moroccan Brass-Arch Eid Cartouches and Ornate Diwali Medallion Templates Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "antique burnished brass, emerald zellige teal, saffron marigold, royal silk magenta, deep cobalt, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a multicultural festival utility clipart sheet for Eid and Diwali invitation studios, hospitality menus, and greeting-card makers. Arrange eight distinct blank Moroccan brass-arch Eid cartouches and ornate Diwali medallion frame templates in two balanced columns on clean neutral cream in a vertical 9:16 composition: a pointed Moroccan horseshoe-arch cartouche rimmed in pierced brass lattice and emerald enamel rules, a scalloped Andalusian multifoil Eid archway accented with gilded corner tiles, an eight-pointed Moroccan zellige star cartouche outlined in cobalt and brass, a domed lantern-top Eid invitation frame edged in teal-and-gold filigree, a circular Diwali lotus-petal medallion bordered by saffron-and-gold scallops, a scalloped magenta and gold Diwali arch plaque topped with mango-leaf finials, an octagonal brass Diwali frame trimmed with symmetrical peacock-teal paisley flourishes, and a double-ruled plum-and-gold Diwali diamond medallion. Keep every interior 100 percent blank, flat, and uniform for custom typography. Art style: polished commercial craft illustration with subtle matte paper tooth. No text, calligraphy, logos, or watermarks.",
+      "negative_prompt": "readable text, Arabic calligraphy, Devanagari lettering, placeholder words, logo, watermark, hanging string holes, crowded overlap, product mockup, dark shaded interiors, distorted symmetry",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Craft Illustration utility sheet delivering four blank Moroccan brass-arch Eid cartouches and four ornate Diwali medallions in two crisp columns.",
+        "buyer_persona": "Multicultural wedding & festival stationer, hotel banquet menu designer, and social template shop.",
+        "buyer_use_case": "Customizable Eid and Diwali greeting cards, banquet menu callout boxes, and festive story plaques.",
+        "copy_space": "Large 100% blank flat interior typography zone inside every one of the eight ornate cultural templates.",
+        "differentiation_reason": "Adapts the R2 2-column blank card-frame utility sheet (r141502) and Spring botanical/coastal plaques (r111007, r170507) into blank Moroccan brass-arch Eid cartouches and ornate Diwali medallions.",
+        "metadata_seed_keywords": [
+          "blank moroccan eid cartouche clipart",
+          "ornate diwali medallion frame templates",
+          "brass arch invitation border sheet",
+          "vertical festival menu plaques"
+        ],
+        "trend_signal": "Blank drop-in Eid arches and Diwali medallion frames address a major unmet workflow need for fast multilingual greeting cards, hospitality iftar menus, and corporate celebration announcements.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Blank Christmas Greeting Card Borders and Scalloped Frame Templates Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "run_id": "TF_REMIX_FEST_BG_A_20261209_r210502",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 4 style-locked remix of agy_remix_image_bg_20261204_r101601.json preserving item 1's 16:9 matte editorial gouache right-42% flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent cold-press botanical watercolor lower-38% vessel windowsill / upper-60% copy-space layout, adapted to 2027 Diwali brass diya oil lamps with marigold petals and incense cones plus Dia de los Muertos hand-painted cempasuchil marigold stems and copal incense in terracotta vases, completely distinct from r023705, r101601, r111002, and r170502.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101601.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101601",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "agy_image_bg_20261202_r023705.json",
+        "agy_remix_image_bg_20261204_r101601.json",
+        "agy_remix_image_bg_a_20261209_r111002.json",
+        "agy_remix_image_bg_a_20261209_r170502.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Lock item 1's 16:9 matte editorial gouache right-anchor flat-lay and item 2's 9:16 cold-press watercolor lower-ledge vessel composition 1:1 while shifting subjects and palettes to Diwali brass diyas with marigold petals and incense cones plus Dia de los Muertos cempasuchil marigolds and copal in terracotta vases.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festivals & Editorial",
+      "theme": "Diwali Brass Diya Oil Lamps, Marigold Petals and Incense Cones Flat-Lay Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sandstone-ivory cotton board, burnished antique temple brass, luminous saffron marigold orange, toasted terracotta incense cone, deep mango-leaf green, raw cream silk",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board crafted for 2027 Diwali websites, festival campaigns, hospitality headers, and newsletters. The left 58 percent forms a continuous, quiet, lightly textured warm sandstone-ivory copy-safe surface completely free of clutter for crisp headlines and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded artisanal Diwali ritual objects: two sculpted hand-cast satin antique-brass leaf-shaped diya oil lamps with clear oil and neat unlit cotton wicks, scattered luminous saffron and tangerine marigold petals, three small hand-rolled terracotta sandalwood incense cones on a tiny hammered brass dish, a neatly folded raw ivory-gold silk cloth corner, and two fresh green mango leaves. Soft directional morning studio light casts gentle, realistic shadows across the matte cotton grain. Deliver one opaque full-bleed raster background strictly free of text, Devanagari script, letters, numbers, labels, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, Devanagari script, letters, numbers, brand labels, stamps, logos, trademarks, watermarks, price tags, fake UI, chaotic smoke clouds, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon colors, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning studio shadows highlighting antique brass diya oil lamps, saffron marigold petals, sandalwood incense cones, and raw silk.",
+        "buyer_persona": "South Asian luxury e-commerce brands, Diwali gifting marketplaces, boutique hotels, and cultural editorial campaign designers.",
+        "buyer_use_case": "Diwali website hero banner, festive gift-box landing header, cultural newsletter graphic, or boutique hospitality campaign backdrop.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm sandstone-ivory cotton-board field with low surface contrast for crisp headline typography.",
+        "differentiation_reason": "Transitions the right-anchor matte gouache flat-lay beyond travertine swatches, skincare spa jars, pottery tools, and beeswax chandlery into authentic Diwali brass diya oil lamps, saffron marigold petals, and sandalwood incense cones.",
+        "metadata_seed_keywords": [
+          "diwali brass diya flat lay",
+          "marigold petals gouache hero",
+          "incense cones festival banner",
+          "horizontal diwali copy space",
+          "editorial festival background"
+        ],
+        "trend_signal": "High-converting 2027 Q3–Q4 Diwali retail and lifestyle campaign shift toward editorial matte-gouache ritual flat-lays with generous typography space.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Artisanal Botanical Skincare and Linen Spa Ritual Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festivals & Floristry",
+      "theme": "Hand-Painted Cempasuchil Marigold Stems and Copal Incense in Terracotta Vases Dia de los Muertos Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit ivory cotton paper, luminous cempasuchil saffron gold, rich tangerine marigold orange, earthy unglazed terracotta clay, pale natural copal amber, muted botanical leaf sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper crafted for 2027 Dia de los Muertos stories, culinary events, museum flyers, and invitations. The upper 60 percent forms a continuous, calm, uncluttered sunlit warm-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for vertical headlines. Grounded gracefully in the lower 38 percent along a quiet cream-linen ledge is a cohesive still life of three unbranded hand-thrown matte terracotta clay vases of staggered heights holding freshly cut ruffled cempasuchil marigold stems in luminous saffron-gold and tangerine-orange with notched muted-sage leaves, accompanied beside the bases by a tiny unglazed clay incense dish cradling pale-amber copal resin tears. Soft diffused morning daylight illuminates terracotta warmth and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of readable text, letters, numbers, labels, skulls, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, Spanish lettering, letters, numbers, labels, skulls, sugar skulls, smoke clouds, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh neon orange, cartoon outlines",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and mineral-pigment granulation on cold-press cotton paper uniting staggered hand-thrown terracotta clay vases, ruffled cempasuchil marigolds, and raw copal resin.",
+        "buyer_persona": "Cultural museum social teams, Mexican culinary and hospitality venues, boutique autumn florists, and festival event invitation designers.",
+        "buyer_use_case": "Vertical 9:16 Dia de los Muertos mobile story, cultural dinner menu story, museum workshop flyer, or autumn floristry announcement.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous sunlit warm-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Reimagines the lower-ledge watercolor vessel study beyond crocus bulbs, kitchen herbs, and vintage milk bottles into hand-thrown terracotta vases brimming with cempasuchil marigolds and natural copal incense resin.",
+        "metadata_seed_keywords": [
+          "cempasuchil marigold watercolor vertical",
+          "dia de los muertos terracotta",
+          "copal incense botanical backdrop",
+          "festival mobile copy space",
+          "cold press marigold floristry"
+        ],
+        "trend_signal": "Rising 2027 Q4 cultural hospitality and museum demand for respectful, botanical-first Dia de los Muertos cempasuchil marigold watercolor backgrounds.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Fresh Culinary Herb Cuttings Rooting in Apothecary Glass Jars Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

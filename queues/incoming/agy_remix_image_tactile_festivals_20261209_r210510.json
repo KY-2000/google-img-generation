@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_TACTILE_20261209_r210510",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:10+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 5 (Plan B Global Multicultural & Religious Festivals Matrix) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r01_20261204_r141505.json introducing 8 authentic global festival tactile macro studio subjects (Diwali royal-plum embossed lotus card, raw saffron silk and gold zari border, Mid-Autumn carved mooncake crust, Moroccan eight-point star emerald board, glossy Medjool date skin, Jaipur sandstone jali relief, indigo Hanukkah parchment scroll with silver rod, and pleated midnight-navy gala fan folds) while locking all 8 macro photography disciplines, structured prompt grammar, aspect ratios, and copy space.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+      "source_run_id": "TF_REMIX_HOL_W47R01_20261204_r141505",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r01.json",
+        "agy_remix_image_holiday_w47r01_20261204_r103005.json",
+        "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+        "agy_remix_image_tactile_w47r01_20261209_r111010.json",
+        "agy_remix_image_tactile_w47r01_20261209_r170510.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Round 5 Plan B Global Multicultural Festivals Tactile Macro W47 R01 remix: preserve all 8 studio macro photography disciplines, structured prompt grammar, aspect ratios, and copy-space layouts while shifting to authentic global cultural craft materials across Diwali, Mid-Autumn, Eid/Moroccan, Jaipur, Hanukkah, and NYE.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blind-Embossed Diwali Lotus Petal Mandala and Burnished Gold Foil on Deep Royal-Plum Cotton Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep royal plum aubergine, burnished antique gold foil, velvety mulberry shadow, matte cotton plum",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Design a reusable luxury Diwali print texture for stationery art directors, suitable for wide Festival of Lights greeting headers and upscale mithai packaging sleeves with typography added later. Subject and material: Present one continuous sheet of heavyweight deep royal-plum cotton rag cardstock photographed straight on. Sparse overlapping scalloped Diwali lotus-petal mandala arc impressions are pressed via authentic shallow blind embossing into soft cotton fibers, with select curved ridges catching subtle, slightly imperfect burnished antique-gold foil transfer. Show fibrous rag grain, natural debossed bevel shadows, and realistic tiny metallic foil skips. Composition: Horizontal 16:9 full-bleed surface. Keep a broad calm matte royal-plum field across the left and center for ivory or gold headlines while blind-embossed lotus arcs cluster subtly along the far right and upper edge. Art style: Luxury Foil Letterpress Macro Photography, tactile uncoated cotton, restrained metallic gleam, true scale. Lighting: Diffused studio side light without harsh glare. Constraints: No text, Devanagari script, deities, glitter, logos, watermarks, fake alpha, or seamless claims.",
+      "negative_prompt": "harsh metallic glare, glitter dust, Devanagari lettering, deity icons, glossy laminated card, wrinkled paper corners, bright neon magenta, text, logos, watermarks, seamless-pattern claims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Luxury Foil Letterpress Macro Photography on heavyweight deep royal-plum cotton rag card with blind-embossed Diwali lotus-petal mandala arcs and burnished antique-gold foil.",
+        "buyer_persona": "Luxury Diwali gifting art director, fine jewelry marketer, and South Asian stationery studio.",
+        "buyer_use_case": "Wide Diwali corporate greeting header, luxury mithai gift sleeve, and brand lookbook backdrop.",
+        "copy_space": "Expansive calm matte royal-plum left and center field; embossed gold lotus arcs along far right.",
+        "differentiation_reason": "Distinct from burgundy scalloped silver-foil card (R2 r141505), sage botanical sunburst (V1 r111010), and pale sand ocean-wave bronze card (V2 r170510) via royal-plum cotton with Diwali lotus gold foil.",
+        "metadata_seed_keywords": [
+          "diwali royal plum letterpress",
+          "gold foil lotus mandala texture",
+          "blind emboss cotton festival card",
+          "luxury indian gifting macro"
+        ],
+        "trend_signal": "Deep aubergine royal plum paired with restrained burnished gold lotus embossing leads prestige Diwali corporate gifting, jewelry campaigns, and luxury sweets packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Blind-Embossed Scalloped Pine-Scale Arcs and Antique Silver Foil on Deep Burgundy Cotton Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Combed Raw Saffron Silk Threads and Antique Gold Zari Cord Border on Deep Indigo Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep heritage indigo, luminous raw saffron silk, antique gold zari metallic, matte midnight shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Provide a luminous tactile South Asian textile edge border for festive apparel and jewelry designers producing vertical Diwali campaign stories and heritage lookbook pages. Subject and material: Show a slender loose sweep of combed raw saffron-marigold silk filaments gently interlaced with three ultra-fine twisted antique-gold Indian zari embroidery cords lying strictly along the right edge of a dark matte deep-indigo cardstock plane. Individual natural raw-silk filaments show rich golden-saffron sheen, wispy gossamer taper, subtle raw slubs, fine metallic zari twist texture, and soft grounded contact shadows—no woven sari swatch, wooden bobbin, velvet tassel, or pins. Composition: Portrait 9:16 overhead macro photograph confining the saffron-silk and gold-zari edge exclusively to the far right quarter and lower-right corner while preserving a spacious uninterrupted matte deep-indigo left-center field for ivory or gold copy and mobile-safe margins. Art style: Studio Textile Fiber Macro Photography with raw fiber richness, matte card grain, and soft directional light. Constraints: One original raster backdrop, zero lettering, brands, watermarks, tassels, bobbins, loose glitter, or fake transparency.",
+      "negative_prompt": "wooden spools, sewing needles, woven sari cloth patches, heavy tassels, glossy plastic ribbons, loose glitter dust, wrinkled cloth, lettering, logos, watermarks, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Studio Textile Fiber Macro Photography contrasting luminous combed raw saffron silk filaments and twisted antique-gold zari cords against matte deep-indigo cardstock.",
+        "buyer_persona": "Festive couture campaign designer, Indian heritage jewelry marketer, and textile art director.",
+        "buyer_use_case": "Vertical Diwali fashion story, boutique handloom catalog cover, and festive brand promo.",
+        "copy_space": "Right-quarter raw saffron silk and gold zari edge preserving a calm deep-indigo left-center field.",
+        "differentiation_reason": "Distinct from cream merino wool (R2 r141505), raw flax (V1 r111010), and ivory mulberry silk on mist blue (V2 r170510) via vibrant combed raw saffron silk and antique-gold zari cord on deep indigo.",
+        "metadata_seed_keywords": [
+          "saffron silk gold zari macro",
+          "deep indigo diwali fiber border",
+          "indian textile story background",
+          "luxury festive apparel backdrop"
+        ],
+        "trend_signal": "Saffron silk paired with authentic antique-gold zari threads over matte indigo creates immediate editorial authority for Diwali couture, fine jewelry, and luxury hospitality stories.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Combed Cream Merino Wool Yarn Strands and Gold Lurex Thread Border on Deep Pine Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Mid-Autumn Baked Mooncake Crust Surface with Carved Floral Relief and Golden Glaze",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "golden glazed mooncake amber, warm toasted honey ochre, satin caramel crust, deep baked umber shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a photorealistic Mid-Autumn confectionery material background for luxury hotel patisseries, heritage mooncake gift-box designers, and gourmet autumn hero banners. Subject and material: Depict one continuous baked artisanal golden Mid-Autumn mooncake pastry crust surface seen closely from directly above. Show authentic thin tender golden-syrup pastry pores, warm satin egg-wash caramelized glaze sheen, subtle oven-baked micro-blisters, and crisp shallow wooden-mold carved ornamental lotus-blossom and scrolling floral relief impressions concentrated strictly along the right third—purely botanical floral relief with zero stamped Chinese characters or words. Avoid whole round mooncake silhouettes, sliced lotus-paste wedges, teacups, plates, gift tins, or tabletop scenes. Composition: Horizontal 16:9 full-bleed macro photograph keeping the left-central two-thirds smoother, evenly glazed, and calmer in warm golden-amber crust for deep espresso or crisp ivory headlines while the carved floral relief adds rich tactile contrast toward the right. Art style: Macro Artisan Bakery Surface Photography, genuine pastry glaze realism, warm autumn grading. Lighting: Soft diffuse overhead daylight with gentle low-angle relief. Constraints: Original pastry surface only, zero characters, lettering, logos, watermarks, utensils, or seamless claims.",
+      "negative_prompt": "Chinese characters, stamped words, whole round mooncakes, sliced filling, salted egg yolk, teacups, ceramic plates, metal gift tins, glossy icing, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Macro Artisan Bakery Surface Photography revealing satin-glazed golden Mid-Autumn mooncake crust with wooden-mold carved floral lotus relief concentrated along the right third.",
+        "buyer_persona": "Five-star hotel pastry marketer, Mid-Autumn gift-box designer, and Asian gourmet brand.",
+        "buyer_use_case": "Luxury Mid-Autumn mooncake campaign hero, artisanal pastry sleeve, and gourmet gift banner.",
+        "copy_space": "Calmer evenly glazed golden-amber mooncake crust across left-central two-thirds for clean headlines.",
+        "differentiation_reason": "Distinct from dark cocoa biscuit (R2 r141505), sesame cracker (V1 r111010), and almond biscotti (V2 r170510) via authentic satin-glazed golden Mid-Autumn mooncake crust with floral mold relief.",
+        "metadata_seed_keywords": [
+          "baked mooncake crust texture",
+          "mid autumn floral relief macro",
+          "golden glaze pastry background",
+          "luxury hotel mooncake backdrop"
+        ],
+        "trend_signal": "Text-free macro mooncake crust surfaces with ornamental floral mold relief serve five-star hotels and bakeries launching multilingual Q3 2027 Mid-Autumn collections.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Dark Cocoa Spiced Biscuit Surface with Pressed Lattice Relief and Powdered Sugar Dust",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Architectural Die-Cut Moroccan Eight-Point Star Lattice Tabs on Matte Emerald Museum Board",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Moroccan matte emerald, shaded forest-jade bevel, soft celadon highlight, architectural shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Build an architectural paper-engineering backdrop for luxury Eid packaging studios, structural gift-box concept presentations, and vertical Middle Eastern hospitality promotions. Subject and material: Photograph thick, unprinted dyed-through matte emerald-green architectural museum board displaying precision die-cut Moroccan geometric eight-point star interlocking lattice tabs and crisp angled score lines. Two adjacent pointed geometric star-lattice tabs sit minutely lifted along razor-sharp die-cut bevel edges, revealing authentic dense cotton museum-board thickness, fine matte paper microfibers, and restrained occlusion shadows. Keep every surface completely blank for external buyer design overlays. Composition: Portrait 9:16 frontal macro view cropping the precision die-cut Moroccan eight-point star lattice tabs across the right two-thirds while preserving a wide, smooth, uninterrupted matte emerald left vertical column for crisp ivory or gold typography and safe mobile UI margins. Art style: Minimal Paper Engineering Product Photograph, exact architectural die-cut clarity and serene geometric refinement. Lighting: Broad upper-left softbox casting subtle beveled shadow relief. Constraints: No text, Arabic script, painted tiles, metallic foil, glossy varnish, logos, watermarks, or editable template claims.",
+      "negative_prompt": "Arabic lettering, painted ceramic mosaic tiles, glossy foil lamination, corrugated cardboard, crescent stickers, digital blueprint grid, numbers, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Minimal Paper Engineering Product Photograph featuring precision die-cut Moroccan eight-point star interlocking lattice tabs on thick matte emerald museum board.",
+        "buyer_persona": "Luxury Eid gift-packaging studio, Middle Eastern fragrance art director, and hospitality designer.",
+        "buyer_use_case": "Prestige Eid packaging pitch deck, Ramadan luxury campaign story, and boutique brand promo.",
+        "copy_space": "Die-cut Moroccan star lattice tabs across right two-thirds; uninterrupted matte emerald left column.",
+        "differentiation_reason": "Distinct from midnight-navy collar folds (R2 r141505), eucalyptus petals (V1 r111010), and terracotta chevron board (V2 r170510) via architectural die-cut Moroccan eight-point star lattice on matte emerald.",
+        "metadata_seed_keywords": [
+          "moroccan star die cut board",
+          "matte emerald museum paperboard",
+          "islamic geometry paper engineering",
+          "luxury eid packaging macro"
+        ],
+        "trend_signal": "Architectural dyed-through emerald board with subtle eight-point star die cuts elevates luxury Eid fragrance, dates, and confectionery packaging across Gulf and global markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Slotted Interlocking Curved Collar Folds on Matte Midnight-Navy Board",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Glossy Medjool Date Fruit Skin with Natural Caramelized Sugar-Veil Microtexture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Medjool mahogany, glossy chestnut caramel, toasted date amber, delicate pale caramelized sugar veil",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply an authentic Middle Eastern culinary-material texture for gourmet date chocolatiers, Ramadan and Eid gifting packaging designers, and artisanal pantry e-commerce headers. Subject and material: Show a believable extreme macro photograph filling the entire frame with one continuous tactile surface of plump sun-ripened Medjool date fruit skin. Render supple, softly wrinkled deep mahogany-amber and glossy chestnut-caramel fruit skin displaying subtle natural satin sheen veiled sparingly beneath a delicate microtexture of pale caramelized natural fruit-sugar bloom settled along shallow organic drying ridges and fine longitudinal skin striations. Avoid whole fruit silhouettes, exposed date pits, stems, platters, bowls, or tabletop scenes. Composition: Horizontal 16:9 full-bleed organic material crop keeping the middle-left area calmer and smoother in rich mahogany-caramel for clean warm-ivory or gold editorial typography while allowing slightly deeper caramelized sugar-veil creases toward the lower right. Art style: Scientific Botanical Food Macro Photography, authentic natural fruit-sugar microtexture, warm opulent grading. Lighting: Soft diffuse daylight capturing delicate sheen without harsh glare. Constraints: One original raster material texture, zero text, logos, watermarks, pits, whole dates, or seamless-tile claims.",
+      "negative_prompt": "whole date fruits, exposed pits, wooden bowls, brass platters, artificial glitter sparkle, thick honey drips, plastic gloss, stems, leaves, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Scientific Botanical Food Macro Photography revealing supple glossy mahogany-amber Medjool date skin veiled with delicate natural caramelized sugar-bloom microtexture.",
+        "buyer_persona": "Luxury Middle Eastern date-brand designer, gourmet pantry marketer, and Eid gifting studio.",
+        "buyer_use_case": "Gourmet Medjool date gift-box backdrop, Ramadan culinary hero banner, and editorial food slide.",
+        "copy_space": "Calmer smooth mahogany-caramel Medjool date skin across middle-left; richer sugar-veil ridges lower right.",
+        "differentiation_reason": "Distinct from dried persimmon skin (R2 r141505), golden orchard apricot (V1 r111010), and dried crimson fig (V2 r170510) via glossy mahogany Medjool date skin with natural caramelized sugar veil.",
+        "metadata_seed_keywords": [
+          "medjool date skin macro texture",
+          "caramelized sugar veil food art",
+          "ramadan gourmet date backdrop",
+          "mahogany fruit surface packaging"
+        ],
+        "trend_signal": "Luxury Medjool date gifting surges globally during Ramadan and Eid, creating strong demand for high-resolution botanical skin macro textures.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Dried Festive Persimmon Skin with Natural White Sugar-Frost Microtexture",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Carved Stratified Jaipur Sandstone Jali Screen Architectural Relief Edge Detail",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm Jaipur rose sandstone, pale blush ochre band, sun-baked terracotta sienna, fine matte mineral shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a museum-caliber Indian heritage architectural backdrop for luxury hospitality websites, Diwali palace-gala invitations, and fine homeware packaging with independently typeset copy. Subject and material: Depict a continuous hand-honed matte warm rose-terracotta Jaipur sandstone architectural slab plane showcasing fine sedimentary mineral stone grain. Confined sparingly along the lower-right margin, three restrained shallow beveled hand-carved Jaipur jali-screen relief edge curves expose crisp alternating thin stratified bands of pale blush-ochre stone, warm Jaipur sandstone pink, and terracotta sienna revealed along smooth V-shaped chisel-honed slopes—strictly abstract faceted geometric stone relief with zero deity carvings, floral murals, pierced open holes, lettering, or glossy polish. Composition: Horizontal 16:9 flat-on macro photograph preserving a broad calm uninterrupted matte Jaipur rose-sandstone field across the center and left for dark charcoal or crisp ivory headlines. Art style: Museum Grade Architectural Relief Detail Photography, tactile mineral grain and chisel-carved edge realism. Lighting: Soft wide angled desert daylight avoiding harsh glare. Constraints: One original raster surface, zero text, glossy tile, painted motifs, logos, watermarks, or seamless claims.",
+      "negative_prompt": "glossy glazed tiles, carved human deities, painted murals, open window rooms, heavy mortar bricks, metallic cracks, shiny plastic surface, harsh glare, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Museum Grade Architectural Relief Detail Photography showcasing hand-carved stratified Jaipur rose-sandstone jali-screen relief edge curves along the lower right.",
+        "buyer_persona": "Heritage luxury hotel art director, Indian design-museum marketer, and fragrance studio.",
+        "buyer_use_case": "Palace hospitality hero banner, Diwali luxury exhibition slide, and artisan packaging surface.",
+        "copy_space": "Broad uninterrupted matte Jaipur rose-sandstone field across center and left; carved strata lower right.",
+        "differentiation_reason": "Distinct from carved vermilion lacquer (R2 r141505), terracotta plaster (V1 r111010), and coastal limewash chalk-stone (V2 r170510) via warm rose Jaipur sandstone stratified jali relief.",
+        "metadata_seed_keywords": [
+          "jaipur sandstone jali relief macro",
+          "stratified rose stone texture",
+          "indian architectural craft surface",
+          "diwali luxury hospitality backdrop"
+        ],
+        "trend_signal": "Jaipur rose sandstone and carved jali architectural textures lead 2027 South Asian luxury travel, fine fragrance, and festive cultural exhibition branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Carved Tixi Layered Vermilion-and-Ebony Lacquer Relief Edge Detail",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unrolled Gold-Flecked Indigo Hanukkah Parchment Scroll Corner with Brushed Silver Rod",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Hanukkah indigo parchment, sparse gold-leaf flecks, satin brushed sterling silver, warm matte ivory backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a refined vertical Hanukkah stationery component for heritage invitation designers, gala planners, and seasonal brand stories with generous space for buyer copy. Subject and material: Show strictly the clean partially unrolled lower-right corner of one completely blank deep royal-indigo handmade cotton parchment scroll dotted with tiny sparse authentic gold-leaf flecks, mounted along a slender turned brushed sterling-silver scroll rod featuring a modest rounded end finial and fine satin metal grain. Capture fibrous deckled parchment edges, gentle paper curl, and realistic soft daylight contact shadows over a calm warm-ivory matte paper ground—with zero Hebrew calligraphy, ruled lines, wax seals, ribbons, or envelopes. Composition: Portrait 9:16 overhead macro flat lay confining the indigo scroll corner and silver rod exclusively to the lower-right quarter while reserving the middle and upper-left two-thirds as clean uninterrupted warm-ivory copy space with mobile-safe margins. Art style: Premium Paper Stationery Macro Flat Lay, authentic parchment fiber realism and studio poise. Constraints: One original raster asset, zero text, Hebrew letters, candles, coins, logos, or watermarks.",
+      "negative_prompt": "Hebrew calligraphy, ruled script lines, ink pens, menorah candles, foil coins, wax seals, folded envelopes, shiny mirror chrome, tangled ribbons, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Paper Stationery Macro Flat Lay contrasting fibrous gold-flecked deep indigo parchment and a turned brushed sterling-silver scroll rod against calm warm ivory.",
+        "buyer_persona": "Hanukkah gala invitation designer, Jewish museum marketer, and fine stationery publisher.",
+        "buyer_use_case": "Vertical Hanukkah concert invitation, heritage gala story, and luxury festive greeting card.",
+        "copy_space": "Partially unrolled gold-flecked indigo scroll and silver rod in lower right; clean warm ivory left.",
+        "differentiation_reason": "Distinct from vermilion scroll with bamboo dowel (R2 r141505), cotton-rag scroll (V1 r111010), and kozo tissue with brass bar (V2 r170510) via gold-flecked indigo Hanukkah parchment and brushed silver rod.",
+        "metadata_seed_keywords": [
+          "indigo hanukkah parchment scroll",
+          "brushed silver rod stationery",
+          "gold flecked flat lay macro",
+          "vertical festival copy space"
+        ],
+        "trend_signal": "Deep indigo parchment paired with brushed sterling silver offers refined modern luxury for Hanukkah galas, cultural institutions, and upscale holiday stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Unprinted Gold-Flecked Vermilion Xuan Paper Scroll Corner with Bamboo Dowel",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Standing Pleated Gold-Edged Midnight-Navy Gala Fan Folds from Lower-Left Corner",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight-navy paper, burnished champagne-gold edge rim, warm porcelain ivory backing, crisp architectural slate shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Offer an original sculptural New Years Eve paper-craft background for luxury gala invitations, architectural exhibition announcements, and vertical black-tie brand stories. Subject and material: Depict an architectural partial arrangement of crisp edge-standing pleated deep midnight-navy heavy-cardstock gala fan folds rising cleanly perpendicular from an opaque warm porcelain-ivory backing plane. Five sharp radiating accordion-pleated navy paper ridges fan gracefully upward and outward from the lower-left corner toward the lower middle, showcasing exact scored crease geometry, authentic uncoated paperboard edge thickness, whisper-thin burnished champagne-gold gilt along two crisp outer pleat edges, and disciplined architectural directional cast shadows—never draped fabric, painted fireworks, confetti glitter, or floral shapes. Composition: Portrait 9:16 top-down studio macro composition anchoring the sculptural gold-edged navy fan folds strictly within the lower-left third while preserving the upper-right and central-right two-thirds as calm warm porcelain-ivory copy space with mobile-safe margins. Art style: Contemporary Paper Folding Studio Macro with museum-grade crisp architectural shadows and tactile uncoated paper grain. Constraints: Original raster asset, zero text, clock digits, champagne glasses, glossy plastic, glitter scatter, logos, or watermarks.",
+      "negative_prompt": "draped velvet cloth, painted fireworks, glitter confetti, champagne glasses, clock numbers, glossy plastic folds, tangled paper scraps, dark muddy shadows, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Paper Folding Studio Macro featuring museum-grade standing pleated gold-edged midnight-navy gala fan folds and crisp architectural shadows on warm porcelain ivory.",
+        "buyer_persona": "Luxury hotel gala designer, symphony concert marketer, and modern festive brand studio.",
+        "buyer_use_case": "Vertical New Years Eve gala story, black-tie dinner invite, and prestige brand poster.",
+        "copy_space": "Sculptural pleated gold-edged navy fan folds in lower-left third; calm porcelain-ivory upper-right.",
+        "differentiation_reason": "Distinct from crimson ribbon contours (R2 r141505), apricot-sand pleats (V1 r111010), and seafoam accordions (V2 r170510) via dramatic gold-edged midnight-navy gala fan folds on porcelain ivory.",
+        "metadata_seed_keywords": [
+          "midnight navy pleated fan macro",
+          "gold edged paper fold gala",
+          "sculptural new years eve craft",
+          "vertical black tie copy space"
+        ],
+        "trend_signal": "Architectural midnight-navy and champagne-gold sculptural paper craft delivers modern quiet-luxury impact for New Years Eve galas and flagship year-end retail campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculptural Standing Crimson Paper Ribbon Contours from Lower-Left Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

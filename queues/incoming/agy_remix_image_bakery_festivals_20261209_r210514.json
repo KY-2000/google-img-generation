@@ -1,0 +1,111 @@
+{
+  "run_id": "TF_REMIX_FEST_BAKERY_20261209_r210514",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:14+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 Global Multicultural & Religious Festivals style-locked 1:1 batch_swap remix of agy_remix_image_xmas_pilot_20261204_r141509.json strictly locking item 1's 16:9 tactile matte-gouache right-40% open confectionery box / left-55% copy space and item 2's 9:16 matte packaging lower-third closed carrier / upper-60% copy space while adapting tone and subjects to Diwali artisanal mithai preorders (pistachio barfi, saffron ladoo, and almond mithai gift box) and Eid patisserie takeaway orders (assembled deep-teal cake-slice gable carton with gold crescent seal).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+      "source_run_id": "TF_REMIX_XMAS_PILOT_20261204_r141509",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_queue_2026W46_christmas_pilot.json",
+        "agy_remix_image_xmas_pilot_20261204_r103009.json",
+        "agy_remix_image_xmas_pilot_20261204_r141509.json",
+        "agy_remix_image_bakery_pilot_20261209_r111014.json",
+        "agy_remix_image_bakery_pilot_20261209_r170514.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals batch_swap + adapt_tone remix of the bakery pilot queue strictly locking the 16:9 matte-gouache open gift box (right 40% / left 55% copy space) and 9:16 matte packaging lower-third closed carrier (upper 60% copy space) while swapping cleanly to an open Diwali pistachio barfi, saffron ladoo, and almond mithai gift box and an assembled deep-teal Eid patisserie cake-slice gable carton with minimal gold crescent seal.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Diwali Pistachio Barfi, Saffron Ladoo and Almond Mithai Gift Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory paper, matte deep-garnet and cream lined gift box, vibrant pistachio-barfi emerald, radiant saffron-ladoo gold, creamy toasted-almond ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for Diwali mithai preorder pages and artisanal confectionery campaigns, offering calm uninterrupted space for pricing, cutoff dates, and pickup windows.\nSubject and Material: Show one open unbranded matte deep-garnet and warm-ivory rectangular Diwali mithai gift box holding crisp parchment dividers arranged with two emerald pistachio barfi squares studded with shaved pistachios, three round golden saffron ladoo accented with fine crimson saffron threads, and two creamy almond mithai squares topped with blanched almond halves. Render dense fudge texture, nutty crumb, and crisp box folds.\nComposition: Horizontal 16:9 layout positioning the open mithai box cleanly inside the right 40 percent of a continuous warm-ivory paper surface. Reserve the left 55 percent as quiet evenly toned copy space with generous outer margins.\nArt Direction: Tactile matte gouache product illustration with clean paper edges, delicate cold-press tooth, and appetizing confectionery detail.\nLighting and Mood: Soft diffuse morning daylight with a compact grounded contact shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, lamps, tea cups, or table props.",
+      "negative_prompt": "cookies, shortbread, macarons, oil lamps, tea cups, cutlery, napkins, floral borders, icing text, deep shadows in copy space, cropped box, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration pairing a matte deep-garnet and warm-ivory open Diwali mithai box (pistachio barfi, saffron ladoo, almond fudge) with expansive warm-ivory copy space.",
+        "buyer_persona": "Artisanal Indian sweet-shop e-commerce designer and Diwali gifting preorder marketer.",
+        "buyer_use_case": "Diwali mithai preorder hero banner and festive sweet-box email header with price and deadline overlay.",
+        "copy_space": "Left 55% continuous calm warm-ivory paper surface; open Diwali mithai gift box cleanly anchored inside right 40%.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Western cookies/stollen/macarons (orig/R1/R2) and summer galettes/tartlets (V1/V2) to an authentic open Diwali pistachio barfi, saffron ladoo, and almond mithai gift box.",
+        "metadata_seed_keywords": [
+          "diwali mithai gift box preorder",
+          "pistachio barfi saffron ladoo gouache",
+          "indian sweet box horizontal banner",
+          "diwali bakery copy space hero"
+        ],
+        "trend_signal": "Artisanal Diwali mithai assortment boxes drive surging October-November preorder traffic for specialty South Asian sweet boutiques and diaspora patisseries.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Spiced Macaron and Cranberry Financier Gift Box with Copy Space for Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Assembled Deep-Teal Eid Patisserie Cake-Slice Gable Carton with Gold Crescent Seal for Holiday Orders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft warm oatmeal paper, matte deep-teal paperboard carton, muted antique-gold crescent seal, crisp folded cream crease edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical background for Eid patisserie holiday order reminders, mobile cake-pickup stories, and counter signage with generous room for address, hours, and pickup instructions.\nSubject and Material: Show one upright closed assembled unbranded matte deep-teal rigid paperboard patisserie cake-slice gable carton featuring cleanly folded triangular roof flaps and an integrated folded top carrying handle, sealed at its front clasp with one small circular matte antique-gold sticker bearing a minimal purely geometric unlettered crescent emblem. Show crisp scored creases, authentic layered paperboard thickness, and completely unmarked matte teal panels.\nComposition: Vertical 9:16 layout on a continuous soft warm-oatmeal paper ground. Anchor the closed deep-teal gable carton neatly inside the lower third, reserving the upper and middle 60 percent evenly toned with mobile-safe top and bottom margins.\nArt Direction: Matte editorial packaging illustration with crisp folded carton geometry, gentle grain, and restrained jewel-tone spot color.\nLighting and Mood: Soft directional side light with a compact grounded contact shadow.\nConstraints: One clean 4K artwork free of text, Arabic calligraphy, logos, watermarks, open pastries, lanterns, or scenery.",
+      "negative_prompt": "open pastry tray, square cake box, twine bow, kraft bag, Arabic calligraphy, fake label lettering, hanging lanterns, cafe counter, shadows in copy space, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration showcasing an assembled matte deep-teal Eid patisserie gable cake-slice carton with a minimal gold crescent seal over warm oatmeal.",
+        "buyer_persona": "Halal patisserie and boutique cake-studio designer managing Eid holiday collection notices and vertical mobile updates.",
+        "buyer_use_case": "Vertical mobile Eid cake-pickup story, festive patisserie preorder reminder, and portrait bakery counter signage.",
+        "copy_space": "Upper and middle 60% uninterrupted soft warm-oatmeal paper field with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from kraft/octagonal/twine boxes (orig/R1/R2) and kraft bag/blush carrier (V1/V2) to an assembled deep-teal Eid patisserie gable cake-slice carton with gold crescent seal.",
+        "metadata_seed_keywords": [
+          "eid patisserie gable cake carton",
+          "deep teal gold crescent bakery box",
+          "holiday order pickup vertical story",
+          "eid bakery mobile copy space"
+        ],
+        "trend_signal": "Deep-teal gable pastry cartons sealed with minimalist unlettered gold crescent stickers meet surging Eid patisserie preorder and pickup communication needs.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Twine-Bound Cream Square Bakery Cake Box with Blank Pine Tag for Holiday Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_DECOR_R02_20261209_r210509",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 5 (Plan B Global Multicultural & Religious Festivals Matrix) style-locked 1:1 batch_swap remix of agy_remix_image_decorative_r02_20261204_r141504.json introducing 8 authentic 2027 global festival themes (Oktoberfest, Japanese Tanabata, Art Deco New Years Eve, Mid-Autumn lunar eclipse, Diwali diyas, Oktoberfest botanical hop/barley frame, Arabic Eid dallah coffee border, and Hanukkah wooden dreidels) while locking all 8 art media, aspect ratios, content_style, and 58-65% copy-space zones.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+      "source_run_id": "TF_REMIX_DECOR_R02_20261204_r141504",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r02.json",
+        "agy_remix_image_decorative_r02_20261204_r103004.json",
+        "agy_remix_image_decorative_r02_20261204_r141504.json",
+        "agy_remix_image_decorative_r02_20261209_r111009.json",
+        "agy_remix_image_decorative_r02_20261209_r170509.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Round 5 Plan B Global Multicultural Festivals Decorative R02 remix: lock all 8 distinct commercial illustration media (classic gouache, geometric flat, refined dark-ground flat, vintage engraved line art, stationery watercolor, botanical ink-watercolor, expressive artisanal ink-gouache, and storybook tempera), aspect ratios, and copy-space geometries while shifting to authentic global multicultural festival motifs.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bavarian Timber-Framed Oktoberfest Beer-Tent Flags, Hop Vines and Barrels Horizon Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "Bavarian sky blue, crisp flag white, warm aged oak, dark wrought iron, fresh hop-cone green, pale sunlit ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 decorative illustration for an Oktoberfest beer-garden flyer, autumn Bavarian harvest festival banner, and neighborhood brewery tasting poster. Along the bottom quarter, arrange three charming low Bavarian half-timbered Oktoberfest beer-tent gable eaves strung with crisp blue-and-white lozenge-diamond pennant flags, sheltering neat coopered aged-oak wooden barrels banded in dark wrought iron and framed by trailing leafy green hop vines bearing plump papery hop cones and golden barley ears grounded along a slender sunlit cobblestone horizon edge. Keep timber framing, unbranded diamond pennants, barrel staves, and hop silhouettes crisp, cheerful, and cleanly grounded without crowding. Render in classic commercial gouache illustration with opaque matte pigment, clean silhouettes, gentle layered shading, and fine brush texture. Preserve the upper-central 65 percent as a calm, nearly uniform pale sunlit ivory-sky wash for dark headlines and event schedules; keep tent peaks safely inside crop margins. No crowds, brewery emblems, beer mugs with text, tavern signs, lettering, numbers, logos, watermarks, or divided panels.",
+      "negative_prompt": "crowds, patrons, brewery emblems, tavern signs, German lettering, photorealistic brickwork, glossy beer foam clutter, dark stormy sky, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Gouache Illustration with opaque matte brush grain, Bavarian half-timbered beer-tent flags, hop vines, and oak barrels along a low horizon beneath 65% sunlit ivory.",
+        "buyer_persona": "Oktoberfest event organizer, craft-brewery marketer, and autumn street-fair promoter.",
+        "buyer_use_case": "Oktoberfest tasting flyer, Bavarian beer-garden web header, and autumn festival poster.",
+        "copy_space": "Bottom-quarter timber beer-tent flags, hop vines, and oak barrels; upper-central 65% pale ivory sky.",
+        "differentiation_reason": "Distinct from woven picnic baskets (R2 r141504), beach umbrellas (V1 r111009), and botanical market stalls (V2 r170509) via authentic Bavarian half-timbered Oktoberfest tent flags, hop vines, and barrels.",
+        "metadata_seed_keywords": [
+          "oktoberfest beer tent gouache",
+          "bavarian hop vine barrel border",
+          "blue white diamond festival flag",
+          "autumn brewery copy space"
+        ],
+        "trend_signal": "Clean unbranded Bavarian architectural gouache horizons lead September-October 2027 craft brewery, hospitality, and civic Oktoberfest event campaigns worldwide.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Woven Picnic Baskets, Gingham Napkins and Fresh Strawberries Meadow Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Folded Japanese Tanabata Washi Cranes and Gold Starlight Arcs Diagonal Margin",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "indigo cobalt washi, soft sakura coral, celadon sage, saffron antique gold, luminous warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design one horizontal 16:9 decorative background for Japanese Tanabata star-festival invitations, cultural arts newsletter headers, and East Asian heritage exhibition banners. Position four crisp hand-folded Japanese Tanabata origami washi paper cranes with sharply faceted geometric wings and slender folded necks in indigo cobalt, soft sakura coral, celadon sage, and saffron gold sweeping in a graceful diagonal flight cluster near the upper-right edge, balanced by two smaller folded washi cranes gliding near the far upper left. Add slender dashed antique-gold starlight arc trails and tiny crisp four-point star glints curving gently behind the outer cranes along a celestial diagonal without ever crossing into the central copy area. Keep every folded paper crease physically plausible with clean angular facets and subtle matte tonal folds. Render with clean geometric commercial illustration, balanced flat shapes, and subtle uncoated paper tooth against a luminous pale ivory center. Preserve the center and lower-left 60 percent completely clear and low contrast. No kanji, written wish strips, bamboo poles crossing center, clouds, people, logos, or watermarks.",
+      "negative_prompt": "kanji characters, Japanese calligraphy, written wish slips, bamboo poles blocking center, heavy night clouds, anime figures, photorealistic sky, harsh drop shadows, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Geometric Commercial Illustration pairing faceted hand-folded Japanese Tanabata washi cranes with slender dashed gold starlight arcs and an open diagonal luminous-ivory copy zone.",
+        "buyer_persona": "Japanese cultural center designer, summer arts-festival marketer, and stationery publisher.",
+        "buyer_use_case": "Tanabata festival web header, summer museum concert banner, and cultural newsletter hero.",
+        "copy_space": "Upper-right and far upper-left diagonal washi crane clusters leaving center and lower-left 60% clear ivory.",
+        "differentiation_reason": "Distinct from folded paper airplanes (R2 r141504), origami swallows (V1 r111009), and paper pinwheels (V2 r170509) via authentic Japanese Tanabata folded washi cranes and gold starlight arc trails.",
+        "metadata_seed_keywords": [
+          "tanabata washi crane illustration",
+          "japanese star festival gold arc",
+          "origami crane geometric border",
+          "diagonal cultural copy space"
+        ],
+        "trend_signal": "Japanese Tanabata star-festival motifs with geometric origami cranes and gold arcs enjoy growing Q3 2027 licensing across museums, Japanese restaurants, and global stationery brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Folded Origami Paper Airplanes and Dotted Flight-Path Trails Diagonal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Art Deco Midnight Clocks, Brass Champagne Coupes and Sunburst Medallion New Years Eve Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight navy, burnished antique brass gold, pale champagne ivory, obsidian slate",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one polished horizontal 16:9 Art Deco New Years Eve celebration background for luxury hotel gala invitations, black-tie countdown dinner banners, and champagne reception headers. Near the lower-left corner, arrange a poised geometric cluster of one sleek stepped-brass Art Deco midnight clock dial marked exclusively with minimalist radial gold baton tick-marks and slim gilded hands nearing twelve with zero digits or Roman numerals, two elegant fluted brass-rimmed Art Deco champagne coupe glasses holding pale golden bubbles, and a crisp faceted antique-gold sunburst medallion resting neatly beside them. Balance the opposite upper-right corner with two slender arched antique-gold Art Deco chevron fan sprays and tiny crisp geometric diamond sparks, keeping wide open space between both corners. Render in classic commercial flat illustration with razor-sharp silhouettes, restrained matte shading, and an authoritative deep midnight-navy, burnished-brass, and pale champagne palette. Preserve the middle 65 percent as a smooth, uninterrupted deep midnight-navy copy field suited to crisp ivory or gold headlines. No clock numerals, year dates, bottle labels, fireworks clutter, lettering, logos, or watermarks.",
+      "negative_prompt": "clock numbers, Roman numerals, year digits, fireworks clutter, champagne bottle labels, messy glitter clouds, party crowds, photographic hands, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Flat Illustration in deep midnight navy, burnished brass, and champagne ivory uniting an Art Deco midnight clock, champagne coupes, and sunburst medallion around open center copy.",
+        "buyer_persona": "Luxury hotel gala planner, black-tie hospitality marketer, and upscale event stationer.",
+        "buyer_use_case": "New Years Eve gala web banner, champagne countdown menu header, and VIP party invitation.",
+        "copy_space": "Opposite lower-left and upper-right Art Deco celebration clusters preserving 65% deep midnight-navy center.",
+        "differentiation_reason": "Distinct from academic bound volumes (R2 r141504), field journals (V1 r111009), and linen travel atlas (V2 r170509) via an Art Deco midnight clock, champagne coupes, and faceted sunburst medallion.",
+        "metadata_seed_keywords": [
+          "art deco new years eve frame",
+          "midnight clock champagne coupe",
+          "sunburst medallion gala banner",
+          "midnight navy countdown copy space"
+        ],
+        "trend_signal": "Timeless Art Deco midnight-navy and brass countdown graphics command peak Q4 2027 demand across luxury hotels, restaurants, symphonies, and corporate gala invitations.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Academic Bound Volumes, Brass Drafting Compass and Faceted Gold Star Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Engraved Lunar Eclipse Phases, Cloud Scrolls and Mid-Autumn Lantern Arc Top Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep celestial indigo, engraved warm ivory, pale antique brass gold, silver-cream stipple",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make one vertical 9:16 decorative Mid-Autumn celestial background for harvest moon-viewing concert posters, tea-house banquet invitations, and artisanal autumn stationery covers. Across the upper quarter, compose an elegant vintage engraved top border centered on a finely detailed lunar eclipse phase sequence—one luminous crosshatched full harvest moon flanked symmetrically by crisp engraved gibbous and crescent shadow phases—poised along a thin curved orbital arc woven with classic curling East Asian engraved cloud scrolls, flanked gracefully toward the upper-left and upper-right corners by two petite finely engraved Mid-Autumn palace lanterns suspended on hairline cords with sparse tiny stippled star flecks. Confine all engraved linework cleanly inside the top 28 percent and upper outer margins without adding human figures, faces, or dense central stars. Render in vintage celestial engraved line art combining crisp warm-ivory strokes, delicate stippling, and restrained antique-gold highlights over deep celestial indigo. Preserve the lower-central 65 percent as a calm matte indigo field with safe mobile UI margins. No Chinese characters, numerals, astrology glyphs, captions, logos, or watermarks.",
+      "negative_prompt": "Chinese characters, moon faces, astrology glyphs, dense stars blocking center, cartoon lanterns, photorealistic sky, engraved captions, readable numerals, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Engraved Line Art pairing fine warm-ivory and antique-gold lunar eclipse phases, curling cloud scrolls, and engraved Mid-Autumn lantern accents over calm deep celestial indigo.",
+        "buyer_persona": "Mid-Autumn cultural concert promoter, fine tea-house designer, and boutique stationery publisher.",
+        "buyer_use_case": "Vertical Mid-Autumn gala poster, moon-viewing menu cover, and autumn gift-box story card.",
+        "copy_space": "Upper 28% engraved lunar eclipse, cloud scrolls, and lantern arc; lower-central 65% matte indigo.",
+        "differentiation_reason": "Distinct from ringed planet and comets (R2 r141504), maritime sextant (V1 r111009), and celestial armillary dial (V2 r170509) via engraved lunar eclipse phases, curling cloud scrolls, and Mid-Autumn lanterns.",
+        "metadata_seed_keywords": [
+          "engraved lunar eclipse mid autumn",
+          "cloud scroll lantern vintage art",
+          "indigo harvest moon poster",
+          "vertical celestial copy space"
+        ],
+        "trend_signal": "Heritage copperplate-style lunar phase and cloud-scroll engravings differentiate luxury Mid-Autumn hospitality, tea gifting, and museum concert promotions across global markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Vintage Engraved Ringed Planet, Streaking Comets and Meridian Star Arc Top Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Terracotta Diya Bowls, Brass Incense Burners and Marigold Garlands Diwali Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm terracotta clay, radiant saffron marigold, deep tangerine orange, antique brass gold, mango leaf green, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single wide 16:9 Diwali decorative festival background for Festival of Lights dinner invitations, Indian sweet-shop greeting headers, and autumn cultural gala flyers. Along the bottom edge, arrange four charming hand-painted warm terracotta clay diya oil lamps with pinched spouts holding gentle golden teardrop flames, paired neatly with two petite chased antique-brass incense burners releasing whisper-thin pale wisps and looping festive garlands of radiant saffron and deep tangerine marigold blossoms tucked with crisp green mango leaves along the low border. Keep the entire diya-and-marigold border cohesive, low, and comfortably inside crop boundaries rather than constructing an indoor temple or crowded altar scene. Render in traditional stationery watercolor with translucent layered pigment washes, delicate hand-painted edges, and subtle warm cotton-paper tooth. Preserve the upper-central 65 percent as a pristine bright warm-ivory copy field for separately typeset greetings and event schedules. No religious deities, Devanagari script, heavy smoke clouds, people, rangoli clutter in copy space, text, logos, watermarks, or tiled repeats.",
+      "negative_prompt": "religious deities, Devanagari script, thick dark smoke, indoor temple room, people, crowded rangoli blocking copy space, heavy black outlines, flat digital fills, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Stationery Watercolor on warm cotton paper showcasing hand-painted terracotta diya bowls, antique-brass incense burners, and saffron marigold garlands beneath open warm ivory.",
+        "buyer_persona": "Diwali hospitality stationer, South Asian retail marketer, and corporate cultural event planner.",
+        "buyer_use_case": "Diwali dinner invitation header, Festival of Lights retail banner, and greeting card backdrop.",
+        "copy_space": "Low bottom terracotta diya, brass burner, and marigold border; upper-central 65% bright warm ivory.",
+        "differentiation_reason": "Distinct from terracotta daffodil pots (R2 r141504), ceramic watering cans (V1 r111009), and enamel geranium buckets (V2 r170509) via Diwali terracotta diyas, brass incense burners, and marigold garlands.",
+        "metadata_seed_keywords": [
+          "diwali diya watercolor border",
+          "marigold garland brass burner art",
+          "festival of lights invitation",
+          "terracotta lamp copy space"
+        ],
+        "trend_signal": "Airy stationery-watercolor Diwali borders with terracotta diyas and fresh marigold garlands lead Q4 2027 corporate multicultural gifting and invitation design.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Terracotta Bulb Pots, Blooming Daffodils and Wire Cloche Spring Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Oval Bavarian Hop Cones, Golden Barley Ears and Edelweiss Botanical Oktoberfest Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh hop-cone green, golden harvest barley ochre, alpine edelweiss cream, soft olive leaf, fine charcoal ink, warm parchment ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one portrait 9:16 botanical Oktoberfest decorative background for craft-beer pairing dinner menus, Bavarian harvest banquet invitations, and brewery tasting programs. Form a graceful open elongated oval side frame along both left and right margins using four arching Bavarian botanical hop bines laden with papery layered lime-emerald hop cones and crisp lobed leaves alternating with four slender golden awned barley ears and dainty velvety cream-white alpine edelweiss star blossoms showing soft ochre centers. Curve the upper and lower botanical tips gently inward while leaving clear deliberate open breaks at both top and bottom so the vertical frame feels airy and refined. Render in elegant botanical ink and watercolor pairing crisp fine charcoal-ink stem and bract contours with luminous transparent hop-green, harvest-gold, and pale ivory washes over fine cold-press paper tooth. Keep the central 58 percent uninterrupted warm parchment ivory for vertically stacked menu typography with generous mobile safe margins. No beer steins, pretzels, plaid ribbons, brewery crests, text, logos, or watermarks.",
+      "negative_prompt": "beer steins, foam mugs, pretzels, blue gingham ribbons, brewery crests, thick wreaths blocking center, photorealistic plants, neon colors, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Botanical Ink and Watercolor uniting fine charcoal-ink linework with arching Bavarian hop cones, golden barley ears, and alpine edelweiss blossoms on warm parchment.",
+        "buyer_persona": "Craft-brewery menu designer, Bavarian restaurant art director, and autumn banquet stationer.",
+        "buyer_use_case": "Vertical Oktoberfest tasting menu, brewery harvest dinner program, and alpine wedding suite.",
+        "copy_space": "Open elongated oval hop-cone, barley, and edelweiss side frame with top/bottom breaks; central 58% warm ivory.",
+        "differentiation_reason": "Distinct from bay laurel and Italian ruscus (R2 r141504), eucalyptus and olive (V1 r111009), and maidenhair fern with myrtle (V2 r170509) via Bavarian hop cones, golden barley ears, and edelweiss.",
+        "metadata_seed_keywords": [
+          "bavarian hop cone botanical frame",
+          "golden barley edelweiss watercolor",
+          "oktoberfest tasting menu border",
+          "vertical brewery copy space"
+        ],
+        "trend_signal": "Elevated botanical hop, barley, and alpine edelweiss frames enable upscale Oktoberfest tasting menus and craft-brewery hospitality collateral without cliché tavern cartoons.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Open Oval Bay Laurel, Italian Ruscus and Sweet-Bay Greenery Botanical Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Arabic Brass Dallah Coffee Pot, Finjan Cups and Medjool Dates Eid Side Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Moroccan emerald, burnished antique brass gold, warm ivory porcelain, caramelized Medjool amber, ebony ink",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single horizontal 16:9 artisanal Eid hospitality decorative background for Ramadan iftar banquet headers, Eid-al-Fitr greeting banners, and Middle Eastern specialty-cafe flyers. Within the rightmost third of the canvas, arrange a poised traditional Arabic coffee-service ornament cluster: one shapely hand-beaten antique-brass Arabic dallah coffee pot displaying its iconic crescent-curved beak spout, spire-topped hinged lid, and arched handle, accompanied neatly at its base by two small handleless ivory-and-gold ceramic finjan coffee cups and a tidy cluster of glossy caramelized amber-brown Medjool dates resting on a shallow chased brass saucer. Add two restrained sweeping hand-brushed antique-gold arabesque arc accents tucked neatly along the right margin, avoiding crowded dining rooms or servers. Render in expressive artisanal ink and gouache with bold charcoal contours, rich matte deep-emerald pigment, hand-brushed gold accents, and subtle directional shading. Reserve the left and middle 60 percent as a smooth uncluttered deep-emerald field with crisp contrast for ivory or gold headlines. No Arabic calligraphy, people, steam clouds, lettering, logos, or watermarks.",
+      "negative_prompt": "Arabic calligraphy, script banners, waiters, human hands, rising steam clouds, crowded buffet tables, neon signage, photorealistic metal glare, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Artisanal Ink and Gouache featuring bold charcoal contours, a burnished brass Arabic dallah coffee pot, ceramic finjan cups, and Medjool dates over a deep matte emerald field.",
+        "buyer_persona": "Middle Eastern hospitality marketer, Eid corporate greeting designer, and specialty cafe brand.",
+        "buyer_use_case": "Eid-al-Fitr banquet web header, Ramadan iftar menu banner, and luxury hospitality greeting.",
+        "copy_space": "Compact brass dallah, finjan cups, and Medjool dates in rightmost third; left 60% matte emerald.",
+        "differentiation_reason": "Distinct from bamboo flute and clapper (R2 r141504), cold-brew carafe (V1 r111009), and ruby hibiscus iced-tea pitcher (V2 r170509) via an artisanal brass Arabic dallah pot, finjan cups, and Medjool dates.",
+        "metadata_seed_keywords": [
+          "arabic dallah coffee pot gouache",
+          "eid finjan medjool dates border",
+          "deep emerald ramadan iftar banner",
+          "middle eastern hospitality copy space"
+        ],
+        "trend_signal": "Authentic Arabic dallah coffee-service illustrations on deep jewel emerald command high seasonal licensing across global hotels, airlines, and corporate Eid greetings.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Bamboo Dizi Flute, Silk Tassel and Wooden Clapper Side Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Storybook Painted Wooden Hanukkah Dreidels and Stacked Gelt Coin Towers Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "royal Hanukkah sapphire, burnished gelt gold, warm painted ivory, pale sky-blue wash, antique brass trim",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate one horizontal 16:9 whimsical heirloom Hanukkah decorative background for family Festival of Lights invitations, children's gift promotions, and community celebration banners. Along the bottom quarter, arrange three charming folk-painted carved wooden spinning Hanukkah dreidels in royal sapphire blue, warm painted ivory, and burnished gold—showing turned wooden handles, crisp four-sided bodies decorated strictly with ornamental tiny stars, scalloped gold bands, and painted dots without Hebrew letters, and tapered spinning points—alternating neatly with three tidy stacked towers of foil-wrapped golden gelt coins embossed purely with decorative sunburst rims resting along a shallow warm-ivory edge. Keep every wooden dreidel and coin tower solid, compact, and grounded with generous side breathing room. Render in classic storybook tempera illustration with matte painted-wood grain, crisp friendly silhouettes, fine brushwork, and soft contact shadows. Pair a faint pale sky-blue wash behind the low border while keeping the upper-central 65 percent calm bright ivory for headlines. No Hebrew letters, numbers, menorah flames, people, text, logos, or watermarks.",
+      "negative_prompt": "Hebrew letters, script characters, currency numbers, plastic toys, people, cluttered living room, glossy 3d chrome, open candle flames blocking sky, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Storybook Tempera Illustration depicting folk-painted wooden Hanukkah dreidels with ornamental geometric trim and stacked golden gelt coin towers beneath open bright ivory.",
+        "buyer_persona": "Family holiday stationer, children's gift-shop marketer, and community center event planner.",
+        "buyer_use_case": "Hanukkah family party invite header, boutique gift-guide banner, and children's event flyer.",
+        "copy_space": "Low bottom-quarter painted wooden dreidel and gelt coin border; upper-central 65% bright ivory.",
+        "differentiation_reason": "Distinct from wooden carousel ponies (R2 r141504), coastal sailboats (V1 r111009), and painted wooden biplanes (V2 r170509) via folk-painted wooden Hanukkah dreidels and stacked golden gelt coins.",
+        "metadata_seed_keywords": [
+          "painted wooden hanukkah dreidel",
+          "gelt coin tower tempera border",
+          "storybook festival of lights art",
+          "family hanukkah copy space"
+        ],
+        "trend_signal": "Heirloom painted-wood Hanukkah dreidel and gelt borders fill a high-demand Q4 family stationery and children's retail niche with crisp zero-text usability.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Christmas Painted Wooden Carousel Ponies and Toy Drum Stack Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

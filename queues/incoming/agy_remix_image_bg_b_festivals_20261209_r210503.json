@@ -1,0 +1,112 @@
+{
+  "run_id": "TF_REMIX_FEST_BG_B_20261209_r210503",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 4 style-locked remix of agy_remix_image_bg_20261204_r101602.json preserving item 1's 16:9 matte editorial gouache right-42% craft flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent botanical watercolor ribbed glass bud vases / upper-60% copy-space layout, adapted to 2027 Hanukkah silver menorah candles, unlettered wooden dreidels, and olive oil cruet plus Mid-Autumn white lotus buds and osmanthus twigs in celadon glass vases, completely distinct from r124441, r101602, r111003, and r170503.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101602.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101602",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "remix_image_bg_20261202_r124441.json",
+        "agy_remix_image_bg_20261204_r101602.json",
+        "agy_remix_image_bg_b_20261209_r111003.json",
+        "agy_remix_image_bg_b_20261209_r170503.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Lock item 1's 16:9 matte editorial gouache right-anchor flat-lay and item 2's 9:16 cold-press watercolor ribbed glass-vase windowsill composition 1:1 while adapting subjects and palettes to Hanukkah menorah candles, unlettered wooden dreidels, and olive oil cruet plus Mid-Autumn white lotus buds and osmanthus twigs in celadon glass vases.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festivals & Stationery",
+      "theme": "Hanukkah Silver Menorah Candles, Wooden Dreidels and Olive Oil Cruet Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm pearl-ivory cotton board, classic royal cobalt candle blue, pale sky-wax mist, brushed satin sterling silver, warm turned maple wood, luminous pressed olive oil gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board crafted for 2027 Hanukkah websites, hospitality menus, event headers, and newsletters. The left 58 percent forms a continuous, quiet, lightly textured warm pearl-ivory copy-safe surface completely free of clutter for editorial headlines. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded Hanukkah objects: a fanned bundle of dipped royal-blue, pale-sky, and ivory beeswax menorah taper candles tied with silver-linen twine beside the curved edge of a minimalist brushed-silver menorah holder, two smooth turned pale-maple wooden dreidels with strictly blank unlettered geometric facets bearing zero Hebrew letters, a petite glass cruet of luminous golden olive oil, a folded indigo-chambray linen corner, and one delicate silvery olive sprig. Soft directional morning light casts gentle shadows across the cotton grain. Deliver one opaque full-bleed raster background strictly free of text, Hebrew script, letters, numbers, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, Hebrew letters, typography, numbers, monograms, carved symbols on dreidels, brand labels, logos, trademarks, watermarks, lit flames, smoke, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon blue, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with gentle morning studio shadows across royal-blue menorah candles, brushed silver, unlettered maple dreidels, and a golden olive oil cruet.",
+        "buyer_persona": "Jewish lifestyle and gifting brands, specialty gourmet food retailers, boutique stationery studios, and community celebration marketers.",
+        "buyer_use_case": "Hanukkah website hero banner, seasonal gift-guide header, gourmet hospitality dinner page, or editorial festival newsletter backdrop.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm pearl-ivory cotton-board field with low surface contrast for crisp indigo or charcoal headlines.",
+        "differentiation_reason": "Translates the right-anchor matte gouache craft flat-lay beyond beeswax seals, silk ribbons, and sketchbooks into a serene Hanukkah arrangement of dipped menorah candles, unlettered maple dreidels, and pressed olive oil.",
+        "metadata_seed_keywords": [
+          "hanukkah menorah candles flat lay",
+          "wooden dreidels olive oil gouache",
+          "jewish festival hero banner",
+          "horizontal hanukkah copy space",
+          "blue silver editorial backdrop"
+        ],
+        "trend_signal": "Growing 2027 Q4 modern Hanukkah commercial demand for artisanal blue-and-silver gouache flat-lays highlighting beeswax tapers, natural wood dreidels, and olive oil.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Handmade Spring Stationery Envelope and Beeswax Seal Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festivals & Botanical Floristry",
+      "theme": "Hand-Painted White Lotus Buds and Osmanthus Twigs in Celadon Glass Vases Mid-Autumn Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm moonlit ivory cotton paper, creamy sculpted white lotus bud, whisper blush petal tip, golden-amber osmanthus cluster, translucent pale celadon glass, muted jade foliage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper crafted for 2027 Mid-Autumn Festival greeting stories, boutique tea promotions, cultural invites, and floral campaigns. The upper 60 percent is a continuous, calm, uncluttered warm moonlit-ivory paper field with soft window-light falloff and generous top and side mobile UI safe margins. Grounded gracefully in the lower 38 percent along a pale oat-linen ledge is a cohesive seasonal still life of three unbranded ribbed translucent pale celadon-green glass bud vases of staggered heights holding sculptural creamy-white lotus flower buds tipped with whisper-blush pink, arching woody osmanthus twigs clustered with tiny golden-amber florets, and muted-jade leaves standing in luminous clear water with delicate submerged stem refractions. Soft diffused autumn morning daylight illuminates celadon glass highlights and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of text, Chinese characters, letters, numbers, labels, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, Chinese characters, hanzi, letters, numbers, florist tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh neon green, cartoon outlines, anthropomorphic elements",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and delicate mineral-pigment granulation on cold-press cotton paper highlighting ribbed pale celadon glass bud vases filled with white lotus buds and golden osmanthus twigs.",
+        "buyer_persona": "Luxury East Asian hospitality hotels, artisanal tea boutiques, Mid-Autumn floral studios, and seasonal lifestyle social media teams.",
+        "buyer_use_case": "Vertical 9:16 Mid-Autumn mobile story promotion, boutique tea-house event invite, autumn floristry ad, or festival digital greeting backdrop.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm moonlit-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Distinguishes from dried roses, peach ranunculus, peonies, and blush lisianthus by staging serene Mid-Autumn white lotus buds and golden osmanthus twigs in ribbed pale celadon glass vases.",
+        "metadata_seed_keywords": [
+          "white lotus celadon vase watercolor",
+          "osmanthus mid autumn vertical backdrop",
+          "ribbed glass botanical story",
+          "autumn festival mobile copy space",
+          "cold press oriental floral"
+        ],
+        "trend_signal": "Strong 2027 Q3 Mid-Autumn hospitality and luxury tea demand for serene celadon-glass botanical watercolor stories featuring white lotus and osmanthus.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Peach Ranunculus and White Freesia in Ribbed Glass Vases Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "run_id": "TF_REMIX_FEST_LIFESTYLE_20261209_r210513",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:13+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 Global Multicultural & Religious Festivals style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w48r01_20261204_r141508.json strictly locking all 14 distinct heritage craft flat-lay, woven textile scan, cylindrical packaging photography, handblown glass still life, hospitality menu folio flat-lay, die-cut paper lace photography, diamond-lozenge wood engraving, contemporary papercut culinary corners, ink-accented food border, high-key parchment confection photo, curved rim frame still life, carved wood object still life, rigid slipcase packaging flat-lay, and editorial ceramic still-life disciplines across Mid-Autumn, Oktoberfest, New Year's Eve Gala, Hanukkah, Eid-al-Fitr, Dia de los Muertos, Celtic St. Patrick's, and Diwali.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+      "source_run_id": "TF_REMIX_HOL_W48R01_20261204_r141508",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W48_r01.json",
+        "agy_remix_image_holiday_w48r01_20261204_r103008.json",
+        "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+        "agy_remix_image_lifestyle_w48r01_20261209_r111013.json",
+        "agy_remix_image_lifestyle_w48r01_20261209_r170513.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals batch_swap + adapt_tone remix of W48 R01 locking all 14 craft, textile, packaging, glass, hospitality, engraving, papercut, culinary, woodcraft, and ceramic media, aspect ratios, structured prompt sections, and copy-space geometries while delivering red-silk Mid-Autumn paper lanterns & jade tassels, Bavarian damask linen, midnight-blue NYE champagne tube, smoked-cobalt Hanukkah glass holders, emerald velvet Eid menu folio, die-cut papel picado marigold-and-skull border, Celtic harp & shamrock wood engraving, cut-paper mooncakes & persimmons, Bavarian pretzels, pistachio baklava on parchment, hammered brass Diwali urli rim, carved cedarwood Arabic mabkhara & cardamom, midnight-indigo Hanukkah slipcase, and celadon Mid-Autumn teacup & brass mooncake knife.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Strung Red-Silk Mid-Autumn Paper Lanterns and Jade Tassel Garland with Ivory Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep crimson red silk-paper, warm persimmon glow, celadon-jade braided tassel, antique matte gold cap, warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable Mid-Autumn Festival paper-craft component for holiday stationers, suited to vertical autumn lantern-gathering invitations and boutique event stories.\nSubject: Show three miniature hand-crafted accordion-ribbed Mid-Autumn paper lanterns wrapped in matte crimson-red and warm persimmon silk-finish paper with crisp concentric rib pleats, modest antique-gold circular end caps, and braided celadon-jade silk tassels strung along a slender natural silk cord. Every lantern fold, gold cap, and braided jade tassel appears physically consistent and completely blank without painted characters.\nComposition: Vertical 9:16 overhead flat lay. Anchor the gently curved red-silk lantern and jade-tassel garland entering from the upper-left and left boundary, leaving the middle-right two-thirds as uninterrupted warm-ivory paper with mobile-safe top and bottom margins.\nArt style: Commercial Heritage Paper Craft Flat Lay with tactile silk-paper translucency, crisp pleat ridges, fine tassel fibers, and restrained heirloom color.\nLight and finish: Soft overhead daylight casting shallow shadows with matte print brightness.\nConstraints: One flat raster component, zero electric bulbs, plastic lanterns, Chinese characters, confetti, logos, or watermarks.",
+      "negative_prompt": "electric bulbs, glowing neon, plastic lanterns, Chinese calligraphy, printed characters, confetti, glossy plastic sheen, gibberish text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Commercial Heritage Paper Craft Flat Lay showcasing hand-strung accordion-ribbed red-silk Mid-Autumn paper lanterns and braided celadon-jade tassels on ivory.",
+        "buyer_persona": "Mid-Autumn Festival stationery designer, luxury hotel mooncake campaign marketer, and cultural event publisher.",
+        "buyer_use_case": "Vertical Mid-Autumn banquet invitation, autumn lantern-festival mobile story, and artisan gift enclosure card.",
+        "copy_space": "Red-silk paper lanterns and jade tassels confined to upper-left and left margin; middle-right two-thirds smooth warm-ivory paper.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from woven paper hearts (orig), paper stars (R1), pleated rosettes (R2), linen pennants (V1), and dried citrus wheels (V2) to hand-strung red-silk Mid-Autumn lanterns and jade tassels.",
+        "metadata_seed_keywords": [
+          "mid autumn paper lantern garland",
+          "red silk jade tassel craft flat lay",
+          "autumn festival vertical ivory border",
+          "moon festival stationery copy space"
+        ],
+        "trend_signal": "Unlettered matte red-silk ribbed paper lanterns with celadon-jade tassels command peak Q3 Mid-Autumn hospitality and luxury gifting demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Accordion-Pleated Evergreen and Cream Paper Medallion Rosettes Garland with Ivory Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Deep Cobalt and Silver-Ivory Bavarian Woven Damask Linen Oktoberfest Textile Scan",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Bavarian cobalt blue, lustrous silver-ivory flax linen, cool slate-blue weave shadow, subtle natural yarn slub",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Bavarian Oktoberfest heritage textile background for craft brewery packaging designers, alpine hospitality menus, and autumn festival e-commerce headers.\nSubject: Present one continuous flat finely woven traditional Bavarian jacquard damask table linen interlacing deep Bavarian cobalt-blue warp threads with lustrous matte silver-ivory flax weft yarns to form restrained small-scale woven diamond lozenges accented by subtle tonal geometric wheat-and-hop damask motifs. Render crisp linen thread crossings, understated satin damask luster, and delicate organic flax slubs.\nComposition: Horizontal 16:9 level macro copy-stand crop naturally continuing beyond all four borders, maintaining calm woven rhythm and low glare so overlaid headlines or badges sit effortlessly over the surface.\nArt style: High-Fidelity Commercial Textile Scan with authentic tactile Bavarian damask linen threads, dignified heritage color restraint, and zero digital moire.\nLight and finish: Even diffuse copy-stand lighting revealing fine jacquard flax weave without folds, wrinkles, or heavy cast shadows.\nConstraints: One flat raster textile background, zero cartoon beer prints, garment seams, clothing tags, letters, logos, watermarks, or verified seamless-tile claims.",
+      "negative_prompt": "cartoon beer mugs, loud neon checks, tablecloth folds, wrinkles, garment seams, clothing tags, digital moire, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Fidelity Commercial Textile Scan showcasing deep Bavarian cobalt and silver-ivory woven jacquard damask table linen with refined tonal lozenges.",
+        "buyer_persona": "Craft brewery campaign designer, Bavarian restaurant art director, and autumn festival packaging studio.",
+        "buyer_use_case": "Oktoberfest tasting-menu backdrop, alpine beer-hall web hero masthead, and artisanal bottle-pack surface.",
+        "copy_space": "Full-bleed soft low-glare Bavarian cobalt-and-silver damask linen engineered for crisp external logo or headline overlays.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from winter plaid/flannel (orig/R1/R2) and coastal/summer linen (V1/V2) to deep cobalt and silver-ivory Bavarian woven damask linen for Oktoberfest.",
+        "metadata_seed_keywords": [
+          "bavarian damask linen oktoberfest",
+          "cobalt silver woven textile scan",
+          "german festival diamond fabric background",
+          "craft brewery editorial texture"
+        ],
+        "trend_signal": "Elevated woven Bavarian cobalt-and-ivory jacquard damask replaces cartoonish blue checks for modern craft breweries and alpine dining promotions.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Deep Pine and Warm Ivory Herringbone Brushed Wool-Flannel Textile Scan",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unbranded Matte Midnight-Blue Cylindrical New Years Eve Champagne Gift Tube with Gold Rim",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte midnight-blue paperboard, brushed satin champagne-gold metal rim, smooth warm-cream backdrop, soft studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original New Year's Eve champagne-gifting packaging component for luxury spirits marketers, gala hospitality art directors, and celebratory seasonal e-commerce headers.\nSubject: Show one sculptural unprinted matte midnight-blue cylindrical paperboard champagne gift tube laid horizontally at a gentle diagonal, finished with sleek brushed satin-gold rolled metal top and bottom rim bands and its cylindrical slip lid eased ajar by half an inch to reveal a neat recessed satin-gold inner collar. Render crisp rolled seams, matte board texture, and completely blank cylindrical surfaces free of labels, bottles, or tags.\nComposition: Horizontal 16:9 studio flat lay placing the midnight-blue cylindrical gift tube cleanly inside the lower-right third over a smooth warm-cream backdrop, keeping the entire left half and upper center completely empty for headlines.\nArt style: Premium Retail Packaging Product Photography with exact cylindrical geometry, matte board realism, and black-tie luxury.\nLight and finish: Broad upper-left studio softbox casting soft grounded shadows without harsh metallic glare.\nConstraints: One raster component, zero champagne bottles, flutes, glitter, fireworks, year numbers, text, logos, or watermarks.",
+      "negative_prompt": "champagne bottles, wine flutes, glitter, fireworks, confetti, ribbon bows, fake labels, year numbers, harsh glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Retail Packaging Product Photography highlighting a blank matte midnight-blue cylindrical champagne gift tube with brushed satin-gold rim bands.",
+        "buyer_persona": "Luxury champagne and spirits art director, hotel New Year's Eve gala marketer, and gifting packaging designer.",
+        "buyer_use_case": "New Year's Eve vintage-gifting hero banner, luxury spirits e-commerce header, and black-tie packaging moodboard.",
+        "copy_space": "Midnight-blue cylindrical champagne gift tube positioned neatly in lower-right third; broad uninterrupted warm-cream left half and upper center.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from winter cracker/pillow/sage tube (orig/R1/R2) and hexagonal/square herb tins (V1/V2) to a matte midnight-blue New Year's Eve champagne gift tube with brushed gold rim.",
+        "metadata_seed_keywords": [
+          "blank midnight blue champagne tube",
+          "new years eve luxury gift packaging",
+          "gold rim cylinder bottle box mockup",
+          "black tie spirits retail hero"
+        ],
+        "trend_signal": "Minimalist matte midnight-blue cylindrical gift tubes with brushed gold rims define prestige New Year's Eve champagne and spirits merchandising.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Unbranded Matte Sage Cylindrical Gift Tube with Recessed Kraft Collar",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Ribbed Smoked-Cobalt and Frosted-Silver Hanukkah Glass Candle Holders at Upper Right on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent smoked-cobalt blue glass, frosted brushed-silver mercury glass, clear fluted pearl glass, satin pewter rim, warm vanilla cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Hanukkah luxury homeware component for vertical boutique retail stories, tabletop lookbooks, and heirloom seasonal greeting e-cards.\nSubject: Display three petite architectural handblown vertically ribbed glass Hanukkah candle holders grouped cleanly in a staggered cluster near the upper-right corner on smooth vanilla cream: one translucent smoked-cobalt ribbed glass votive cup, one slender frosted-silver satin-matte ribbed taper holder with a minimal brushed pewter socket rim, and one clear-ice fluted glass holder. Capture realistic optical glass thickness, fine ribs, and refracted cobalt-and-silver reflections—completely empty without wax, wicks, or flames.\nComposition: Vertical 9:16 elevated studio still life confining all three ribbed glass candle holders strictly within the upper-right quarter while leaving the broad center, bottom, and left unobstructed smooth vanilla cream with mobile-safe UI margins.\nArt style: Classic Premium Glass Still Life with faithful glass optics and calm catalog elegance.\nLight and finish: Soft large-area upper-left daylight producing refined refracted smoked-cobalt warmth without artificial bokeh.\nConstraints: One raster component, zero lit candles, flames, melted wax, menorahs, glitter, text, logos, or watermarks.",
+      "negative_prompt": "lit candles, burning flames, melted wax, heavy metal menorah, glitter, artificial bokeh, hanging strings, plastic cups, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Glass Still Life showcasing ribbed smoked-cobalt, frosted-silver, and clear fluted Hanukkah glass candle holders clustered at upper right on vanilla cream.",
+        "buyer_persona": "Upscale home-decor social marketer, modern Judaica boutique brand, and Hanukkah greeting designer.",
+        "buyer_use_case": "Vertical luxury Hanukkah social story, boutique tabletop gift-card e-card, and seasonal homeware header.",
+        "copy_space": "Ribbed smoked-cobalt and frosted-silver glass candle holders restricted strictly to upper-right quarter; wide smooth vanilla-cream center, bottom, and left.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from hanging glass ornaments/icicles/onions (orig/R1/R2) and fishing floats/bud vases (V1/V2) to ribbed smoked-cobalt and frosted-silver Hanukkah glass candle holders.",
+        "metadata_seed_keywords": [
+          "smoked cobalt glass candle holder",
+          "frosted silver hanukkah tabletop still life",
+          "vertical cream hanukkah social story",
+          "ribbed blown glass copy space"
+        ],
+        "trend_signal": "Contemporary ribbed smoked-cobalt and frosted-silver glass candleware leads modern architectural Hanukkah tabletop and luxury gifting campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Ribbed Honey-Amber and Forest-Green Glass Onion Ornaments at Upper Right on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Deep-Emerald Pebbled Velvet Eid Banquet Menu Folio with Antique Brass Corner Clips",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep jewel-emerald pebbled velvet, antique burnished brass corner clips, crisp pale warm-ivory surface, soft studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Eid hospitality design component for luxury hotel dining rooms, banquet caterers, and upscale lounges, ideal for tasting-menu mockups and reservation heroes.\nSubject: Show one closed unprinted deep jewel-emerald micro-pebbled velvet hardcover Eid banquet menu folio featuring crisp mitered bookbinding corners, a subtle blind-debossed perimeter frame crease, and two sleek triangular antique-brass protective corner clips fitted flush along its right outer corners. Keep the entire velvet cover planar and completely blank without Arabic script, restaurant titles, plates, dates, coffee cups, or ribbons.\nComposition: Horizontal 16:9 direct overhead flat lay placing the closed deep-emerald velvet menu folio cleanly as an architectural rectangle at the far right over smooth pale warm-ivory, reserving a spacious uninterrupted left copy field for reservation headlines and schedules.\nArt style: Clean Editorial Hospitality Flat Lay highlighting tactile micro-pebbled emerald velvet, crisp brass hardware precision, and upscale dining poise.\nLight and finish: North-facing diffused soft daylight with a restrained grounded contact shadow.\nConstraints: One raster component, zero Arabic calligraphy, printed menus, lanterns, dishes, glassware, text, logos, or watermarks.",
+      "negative_prompt": "Arabic calligraphy, printed menu text, hanging lanterns, coffee cups, dates, plates, silverware, table clutter, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Editorial Hospitality Flat Lay pairing a blank deep-emerald pebbled velvet Eid banquet menu folio and antique brass corner clips with pale warm ivory.",
+        "buyer_persona": "Luxury hotel F&B art director, upscale Middle Eastern restaurant designer, and Eid banquet event marketer.",
+        "buyer_use_case": "Eid banquet reservation web hero, hotel festive tasting-menu mockup, and hospitality presentation slide.",
+        "copy_space": "Closed deep-emerald pebbled velvet menu folio anchored cleanly at far right; expansive smooth pale warm-ivory left copy field.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from cardstock/burgundy/charcoal folders (orig/R1/R2) and sand/olive binders (V1/V2) to a deep-emerald pebbled velvet Eid banquet menu folio with antique brass corner clips.",
+        "metadata_seed_keywords": [
+          "blank emerald velvet eid menu folio",
+          "antique brass corner clip hospitality mockup",
+          "luxury eid banquet flat lay",
+          "hotel dining reservation web banner"
+        ],
+        "trend_signal": "Plush deep-emerald velvet folios with antique brass corner clips define five-star hotel Eid banquet and luxury Middle Eastern dining collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Charcoal-Slate Pebbled Leatherette Holiday Menu Board with Antique Brass Screw-Posts",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Die-Cut Papel Picado Marigold and Skull Filigree Paper Lace Border on Warm Sand Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp ivory-white cotton paper, warm marigold-saffron undertone accent, matte warm sand-taupe card, soft champagne shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Dia de los Muertos fine-stationery component for cultural museum invitations, Mexican culinary events, and heirloom card publishers.\nSubject: Show one continuous interconnected strip of crisp ivory-white matte die-cut papel picado filigree paper lace shaped from repeating folk-art marigold blossoms alternating with cheerful ornate geometric sugar-skull medallions and scalloped eyelet archways. Every paper bridge, petal lobe, and cutout appears physically robust and continuously joined, showing uncoated cotton thickness and precision die-cut edges.\nComposition: Vertical 9:16 overhead studio photograph on smooth matte warm sand-taupe heavy cardstock. Confine the continuous ivory papel picado lace border strictly along the bottom margin and rising gently along the lower-right edge, reserving the upper two-thirds as calm copy space.\nArt style: Precision Die-Cut Commercial Stationery Photograph with authentic Mexican cutwork craftsmanship, subtle edge lift, and editorial neutrality.\nLight and finish: Soft directional daylight from upper right casting crisp fine shadows onto the sand card.\nConstraints: One raster component, zero neon plastic flags, detached scraps, glitter, candles, lettering, logos, or watermarks.",
+      "negative_prompt": "neon plastic banners, detached floating scraps, bright tissue clutter, glitter, candles, gothic horror skulls, real flowers, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Precision Die-Cut Commercial Stationery Photograph pairing heirloom ivory papel picado marigold-and-skull filigree paper lace against matte sand-taupe cardstock.",
+        "buyer_persona": "Cultural museum event designer, upscale Mexican restaurant stationer, and Dia de los Muertos card publisher.",
+        "buyer_use_case": "Vertical Dia de los Muertos exhibition invite, gourmet tasting-dinner menu cover, and boutique greeting card.",
+        "copy_space": "Ivory die-cut papel picado marigold and skull filigree border along bottom and lower right; smooth warm sand-taupe upper two-thirds.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from winter star/crystal lace (orig/R1/R2) and fern/olive cutwork (V1/V2) to heirloom die-cut papel picado marigold and geometric skull filigree lace on warm sand card.",
+        "metadata_seed_keywords": [
+          "die cut papel picado paper lace",
+          "dia de los muertos marigold skull border",
+          "ivory filigree stationery sand card",
+          "mexican festival invitation macro"
+        ],
+        "trend_signal": "Monochrome heirloom ivory papel picado cutwork on warm sand cardstock elevates Dia de los Muertos designs for museums and fine hospitality.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Die-Cut Scalloped Winter-Star and Swag Arch Paper Lace Border on Warm Sand Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Celtic Knotwork Harp and Shamrock Diamond Lozenge Wood Engraving on Deep Emerald",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep heritage emerald green paper, parchment ivory cream ink, muted antique gold ink accent, deep charcoal line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Celtic and St. Patrick's heritage wood-engraving editorial component for craft spirits distilleries, Irish cultural festival organizers, and stationery designers.\nSubject: Render one crisp hand-engraved vertical diamond-lozenge heritage crest depicting an authentic traditional Irish Gaelic harp with curved neck, taut finely etched strings, and sculpted pillar framed inside continuous woven Celtic knotwork border strands, accented inside the top and bottom diamond points by neat three-leaf shamrock sprigs. Render strictly in disciplined wood-engraving hatching with zero letters, numerals, or copied seals.\nComposition: Horizontal 16:9 editorial print background placing the vertical diamond-lozenge engraved Celtic crest cleanly inside the right third over a flat deep heritage-emerald paper ground, preserving the entire left and central two-thirds as calm copy space for headlines.\nArt style: Classic Commercial Heritage Wood Engraving with varied etched line weights, crisp crosshatching, parchment-ivory and gold ink contrast, and strong banner readability.\nLight and finish: Even flat archival print illumination with gentle matte paper tooth.\nConstraints: One raster component, zero leprechauns, beer pints, gold pots, rainbows, letters, numerals, logos, or watermarks.",
+      "negative_prompt": "leprechauns, beer mugs, pots of gold, cartoon rainbows, neon green, angular octagon, banner text, numerals, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Heritage Wood Engraving featuring an etched Gaelic harp, woven Celtic knotwork, and shamrocks inside a vertical diamond lozenge on deep emerald.",
+        "buyer_persona": "Irish whiskey and craft-brewery brand studio, St. Patrick's cultural festival designer, and heritage publisher.",
+        "buyer_use_case": "St. Patrick's heritage campaign website hero, artisanal spirits banner, and Celtic concert program cover.",
+        "copy_space": "Vertical diamond-lozenge engraved Celtic harp and shamrock crest in right third; expansive uninterrupted deep-emerald left-center copy field.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from animal/bird engravings (orig/R1/R2/V1/V2) to an artisanal Celtic knotwork Gaelic harp and shamrock diamond-lozenge wood engraving on deep emerald.",
+        "metadata_seed_keywords": [
+          "celtic harp shamrock wood engraving",
+          "st patricks diamond lozenge emerald banner",
+          "irish knotwork heritage print crest",
+          "artisanal emerald gold festival header"
+        ],
+        "trend_signal": "Refined archival wood-engraved Celtic harps and knotwork on deep emerald outperform cartoon cliches across whiskey, cultural, and hospitality campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "2027 Year of the Goat Diamond Lozenge Wood Engraving with Auspicious Clouds on Vermilion",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut-Paper Mid-Autumn Golden Mooncakes, Persimmons and Osmanthus Twigs Corner Motifs",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted golden-amber mooncake, ripe persimmon tangerine, muted olive-jade calyx leaf, sunlit yellow osmanthus blossom, warm cream card",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Mid-Autumn Festival culinary component for Asian patisseries, hotel mooncake campaigns, and autumn tea-room social marketers.\nSubject: Construct a cheerful corner arrangement of fluted round golden-amber baked Mid-Autumn mooncakes embossed strictly with clean unlettered geometric lotus-petal reliefs, nestled beside plump burnt-tangerine autumn persimmons topped with matte olive calyx leaves and slender brown twigs dotted with dainty sunlit yellow four-petal sweet osmanthus clusters. Render crisp overlapping matte cardstock shapes with scissor-cut edges—avoiding plates, teapots, tins, or banquet tables.\nComposition: Vertical 9:16 composition confining the layered cut-paper mooncakes, persimmons, and osmanthus twigs strictly to the upper-left and lower-right corners, preserving an expansive clean central warm-cream field and mobile-safe top and bottom margins.\nArt style: Contemporary Retail Papercut Food Illustration with crisp cardstock layers, warm autumn color planes, and delicate paper separation shadows.\nLight and finish: Soft even studio illustration lighting with physical paper-edge relief.\nConstraints: One raster component, zero Chinese characters on mooncakes, tea sets, plates, hands, confetti, text, logos, or watermarks.",
+      "negative_prompt": "Chinese characters on mooncake, lettering, teapots, wooden baskets, ceramic bowls, plates, hands, random confetti, photorealistic fruit, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Retail Papercut Food Illustration pairing layered golden unlettered mooncakes, ripe autumn persimmons, and osmanthus twigs in opposite corners.",
+        "buyer_persona": "Mid-Autumn bakery marketer, luxury hotel mooncake designer, and seasonal Asian social-story creator.",
+        "buyer_use_case": "Mid-Autumn mooncake preorder vertical story, autumn tea-tasting invite, and patisserie promo poster.",
+        "copy_space": "Upper-left and lower-right layered cut-paper mooncake, persimmon, and osmanthus corners framing a wide clear central warm-cream typography zone.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from savory/steamed dishes (orig/R1/R2) and summer stone fruits (V1/V2) to layered cut-paper Mid-Autumn golden mooncakes, persimmons, and osmanthus twigs.",
+        "metadata_seed_keywords": [
+          "mid autumn mooncake papercut corner",
+          "persimmon osmanthus autumn border",
+          "layered cardstock mooncake vertical story",
+          "moon festival bakery copy space"
+        ],
+        "trend_signal": "Clean unlettered cut-paper mooncakes paired with autumn persimmons and sweet osmanthus twigs convert strongly across global Q3 Mid-Autumn hospitality.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Steamed Longevity Peach Buns (Shoutao) and Jade Leaves Papercut Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Bavarian Twisted Soft Pretzels and Coarse Salt Grains Ink-Accented Oktoberfest Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm off-white paper, rich chestnut-mahogany pretzel glaze, warm ivory split crumb, sparkling translucent white rock salt, fine ink charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Bavarian Oktoberfest culinary border for craft-brewery taproom menus, German bakery websites, autumn catering banners, and festival food flyers.\nSubject: Illustrate three freshly baked artisanal Bavarian twisted soft pretzels showing glossy chestnut-mahogany lye-baked knots, plump split ivory dough bellies with crisp scored bloom, and sparkling translucent white coarse pretzel-salt grains scattered sparingly across the crust. Render with controlled appetizing cookbook watercolor washes anchored by crisp minimal fine-ink contour accents—without beer steins, sausages, mustard bowls, plates, or tavern tables.\nComposition: Horizontal 16:9 illustration arranging the three staggered Bavarian soft pretzels compactly along the bottom edge strictly within the lower quarter, leaving the broad upper and left three-quarters warm off-white and completely quiet for headlines and pricing.\nArt style: Clean Traditional Food Illustration with Ink Accents, classic editorial cookbook precision, warm crust shading, and refined ink line weight.\nLight and finish: Soft illustrated warm side light with subtle grounded shadows.\nConstraints: One raster component, zero beer mugs, sausages, cutting boards, mustard jars, distorted knots, text, logos, or watermarks.",
+      "negative_prompt": "beer steins, sausages, mustard bowls, cutting boards, plates, cutlery, distorted pretzel loops, messy crumbs, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Traditional Food Illustration with Ink Accents depicting chestnut-glazed Bavarian twisted soft pretzels with coarse salt crystals neatly along the bottom edge.",
+        "buyer_persona": "Craft brewery menu designer, German bakehouse marketer, and autumn Oktoberfest event caterer.",
+        "buyer_use_case": "Oktoberfest taproom menu hero header, artisanal pretzel bakery banner, and autumn festival catering card.",
+        "copy_space": "Compact bottom-quarter illustrated Bavarian soft pretzel border preserving broad clean warm off-white upper and left space.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Asian savory plates (orig/R1/R2) and Italian breads (V1/V2) to artisanal Bavarian twisted soft pretzels and coarse salt grains for Oktoberfest.",
+        "metadata_seed_keywords": [
+          "bavarian soft pretzel ink watercolor",
+          "oktoberfest bakery menu horizontal border",
+          "coarse salt pretzel food illustration",
+          "german festival banner copy space"
+        ],
+        "trend_signal": "Editorial ink-and-watercolor Bavarian soft pretzels give breweries, artisan bakeries, and autumn dining events clean, appetizing commercial imagery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Pan-Seared Golden Turnip Cake (Lo Bak Go) Squares and Scallion Flecks Ink-Accented Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Pistachio-Topped Baklava Diamond Pastries and Honey Drizzle on Folded Matte Parchment Paper",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "golden baked phyllo amber, vibrant crushed Antep pistachio emerald, luminous blossom-honey gold, crisp matte parchment white, subtle warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Eid and Middle Eastern patisserie confection background for artisanal sweet shops, specialty gifting web headers, and festive dessert box campaigns.\nSubject: Photograph three cleanly cut diamond-shaped artisanal pistachio baklava pastries resting neatly atop one softly folded sheet of unprinted matte white parchment paper. Render dozens of delicate flaky golden baked phyllo layers, dense nut centers, vibrant finely crushed emerald Antep pistachio dust crowning each diamond top, and a restrained glistening amber honey drizzle without messy pooling syrup, plates, forks, tins, or hands.\nComposition: Horizontal 16:9 high-key overhead studio photograph anchoring the three pistachio baklava diamonds and folded parchment corner cleanly within the lower-right third while keeping the entire left half calm bright matte parchment with subtle folds for headlines.\nArt style: High-Key Heritage Food Packaging Photograph with crisp phyllo flakiness, vibrant pistachio contrast, and hygienic commercial polish.\nLight and finish: Soft diffuse studio daylight revealing delicate honey sheen and grounded shadows.\nConstraints: One raster component, zero sticky puddles, plates, utensils, fake package printing, labels, text, logos, or watermarks.",
+      "negative_prompt": "messy syrup puddle, sticky drips, plates, forks, metal trays, coffee cups, fake package printing, labels, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Heritage Food Packaging Photograph contrasting golden flaky diamond pistachio baklava pastries and restrained honey sheen against crisp creased matte parchment.",
+        "buyer_persona": "Middle Eastern patisserie marketer, Eid sweet-box packaging designer, and gourmet dessert e-commerce studio.",
+        "buyer_use_case": "Eid baklava gift-box web hero, specialty confection launch banner, and artisanal dessert packaging concept.",
+        "copy_space": "Pistachio-topped baklava diamonds anchored cleanly in lower-right third; broad calm folded matte parchment across left half.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from Asian sweets/jerky (orig/R1/R2) and candied fruit/marshmallows (V1/V2) to flaky golden pistachio-topped baklava diamonds with honey sheen on folded parchment.",
+        "metadata_seed_keywords": [
+          "pistachio baklava diamond parchment photo",
+          "eid patisserie sweet flat lay",
+          "honey phyllo pastry high key hero",
+          "middle eastern dessert copy space"
+        ],
+        "trend_signal": "Crisp high-key photography of emerald-pistachio diamond baklava on clean folded parchment drives peak Ramadan, Eid, and specialty patisserie licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Translucent Golden Osmanthus Jelly Squares (Guihua Gao) on Folded Matte Parchment Paper",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Hammered Brass Diwali Urli Bowl Rim Curve as an Open Festival Invitation Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm hand-hammered burnished brass, antique bronze-gold shadow, soft warm-ivory linen card, subtle grazing shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Diwali hospitality and metalcraft framing component for luxury festival dinner invitations, cultural gala covers, and vertical lifestyle stories.\nSubject: Study strictly the graceful flared outer rim arc of a traditional hand-hammered Indian brass urli decorative bowl showing organic hand-peened dimple facets, a smooth rolled satin burnished-gold lip edge, and subtle warm antique bronze patina. Present only a poised curved crescent hammered-brass rim segment entering along the lower right and bottom edge of an unmarked warm-linen card—zero water, floating petals, candles, full bowls, or tabletops.\nComposition: Vertical 9:16 overhead studio still life preserving an expansive uninterrupted warm-linen upper and central two-thirds for invitation typography while confining the curved hammered-brass urli rim neatly to the lower-right margin.\nArt style: Traditional Heritage Metalcraft Product Detail with authentic hand-peened brass luster, crisp curved perspective, and luxury restraint.\nLight and finish: Gentle grazing daylight from the left revealing hammered metal facets and a refined shadow line.\nConstraints: One raster component, zero water, floating flowers, lamps, full bowls, text, logos, or watermarks.",
+      "negative_prompt": "floating flowers, water ripples, oil lamps, candles, full round bowl, woven basket, wooden tray, distorted ellipse, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Heritage Metalcraft Product Detail contrasting a curved hand-hammered burnished brass Diwali urli bowl rim against unmarked warm pale linen card.",
+        "buyer_persona": "Luxury Diwali event stationer, five-star Indian hospitality marketer, and artisanal home-decor brand designer.",
+        "buyer_use_case": "Vertical Diwali gala dinner invitation, festive homeware lookbook cover, and luxury hospitality story.",
+        "copy_space": "Curved hand-hammered brass Diwali urli bowl rim confined to lower right and bottom; upper and central two-thirds smooth warm linen.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from bamboo/rattan/walnut rims (orig/R1/R2) and seagrass/raffia rims (V1/V2) to a curved hand-hammered burnished brass Diwali urli vessel rim.",
+        "metadata_seed_keywords": [
+          "hammered brass urli rim frame",
+          "diwali metalcraft invitation border",
+          "indian luxury festival vertical story",
+          "minimal linen brass copy space"
+        ],
+        "trend_signal": "Sculptural hammered-brass urli rim details on quiet linen satisfy modern quiet-luxury Diwali invitations and luxury Indian hospitality campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Turned Dark-Walnut Lacquered Round Tea-Tray Rim Arc as an Open Invitation Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Carved Cedarwood Arabic Incense Mabkhara Corner and Cardamom Pods Still Life on Pale Oat Linen",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm satin carved cedarwood brown, flush antique-brass inlay, pale dried green cardamom pods, pale oat linen cloth",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Eid hospitality and Arabian woodcraft component for vertical fragrance launches, cultural invitations, and upscale culinary stories.\nSubject: Show strictly one clean architectural corner fragment of a hand-carved warm satin cedarwood Arabic incense mabkhara burner angled cleanly across the bottom and lower-right margin of finely woven pale oat-linen cloth. Render crisp mitered cedarwood bevels, flush antique-brass geometric pin inlays, and neat stepped collar molding, accompanied sparingly by four plump dried green cardamom pods—completely unlit with zero charcoal, ash, smoke, coffee pots, or clutter.\nComposition: Vertical 9:16 overhead studio still life confining the partial carved cedarwood mabkhara corner and cardamom pods to the bottom and lower right while preserving the broad upper and central pale oat-linen zone with mobile-safe margins.\nArt style: High-Key Product Still Life for Retail Graphics with tactile woodcraft, botanical clarity, and quiet luxury poise.\nLight and finish: Soft top-left diffused daylight casting silky timber highlights and subtle grounded shadows.\nConstraints: One raster component, zero smoke plumes, embers, ash, bowls, Arabic text, logos, or watermarks.",
+      "negative_prompt": "incense smoke, burning charcoal, ash, fire flames, coffee pots, bowls, cluttered spices, Arabic calligraphy, green felt, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Product Still Life for Retail Graphics framing a hand-carved cedarwood Arabic mabkhara corner with brass pin inlays and green cardamom pods on pale oat linen.",
+        "buyer_persona": "Luxury oud and fragrance brand marketer, Eid hospitality stationer, and Arabian homeware art director.",
+        "buyer_use_case": "Vertical Eid fragrance launch story, artisanal home-hospitality invite, and gourmet spice announcement.",
+        "copy_space": "Carved cedarwood mabkhara corner and whole cardamom pods confined along bottom and lower right; spacious calm pale oat-linen upper and central zone.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from gaming/counting woodcraft (orig/R1/R2) and mortar/salad servers (V1/V2) to a carved cedarwood Arabic incense mabkhara corner and whole cardamom pods.",
+        "metadata_seed_keywords": [
+          "carved cedarwood mabkhara flat lay",
+          "green cardamom pods oat linen",
+          "eid fragrance hospitality vertical story",
+          "arabian woodcraft copy space"
+        ],
+        "trend_signal": "Minimalist unlit cedarwood mabkhara craft details paired with whole green cardamom pods resonate strongly across Gulf luxury perfumery and Eid hospitality.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Carved Rosewood Abacus Corner and Smooth Wooden Beads on Pale Oat Linen",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unbranded Midnight-Indigo Textured Hardcover Hanukkah Keepsake Slipcase with Silver Silk Pull",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte midnight-indigo buckram cloth, crisp pearl-white inner case, cool brushed-silver silk pull ribbon, warm chalk-ivory backdrop",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Hanukkah luxury packaging mockup background for fine jewelry, artisanal chocolate, Judaica keepsakes, and seasonal gifting e-commerce headers.\nSubject: Feature one unprinted rigid rectangular matte midnight-indigo fine buckram-textured hardcover keepsake slipcase viewed straight from overhead, with its thick crisp pearl-white inner book-style sliding case eased gently open by one inch along the lower side via a tidy centered brushed-silver silk grosgrain pull-tab. Render sharp mitered bookbinding corners, authentic woven buckram grain, and a completely planar unmarked indigo face ready for buyer logos—zero foil icons, bows, or props.\nComposition: Horizontal 16:9 overhead studio flat lay anchoring the midnight-indigo slipcase cleanly inside the right half over smooth warm chalk-ivory while keeping the entire left half calm and unobstructed for promotional headlines.\nArt style: Modern Premium Gift Packaging Flat Lay with crisp architectural bookbinding seams, matte cloth finish, and restrained studio shadows.\nLight and finish: Broad soft overhead daylight casting crisp shallow shadows at the opened reveal.\nConstraints: One raster component, zero shopping bags, satin bows, dreidels, Hebrew text, logos, watermarks, or PSD claims.",
+      "negative_prompt": "paper shopping bag, satin ribbon bow, dreidels, menorah, Hebrew lettering, glossy foil stars, warped corners, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Modern Premium Gift Packaging Flat Lay highlighting a blank matte midnight-indigo textured hardcover Hanukkah keepsake slipcase with a brushed-silver silk pull.",
+        "buyer_persona": "Fine-jewelry Hanukkah packaging designer, luxury confection gifting studio, and seasonal e-commerce marketer.",
+        "buyer_use_case": "Hanukkah limited-edition gift-box mockup, e-commerce launch banner, and luxury seasonal campaign hero.",
+        "copy_space": "Planar blank matte midnight-indigo slipcase face on right half for logo compositing plus broad unobstructed warm chalk-ivory left half.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from crimson gift bags/boxes (orig/R1/R2) and sage/dusty-blue boxes (V1/V2) to a matte midnight-indigo hardcover Hanukkah keepsake slipcase with cool silver silk pull.",
+        "metadata_seed_keywords": [
+          "blank midnight indigo hanukkah slipcase",
+          "silver silk pull keepsake box mockup",
+          "luxury blue gift packaging flat lay",
+          "hanukkah ecommerce hero banner"
+        ],
+        "trend_signal": "Midnight-indigo cloth hardcover slipcases with brushed-silver silk ribbon pulls deliver timeless architectural prestige for Hanukkah and winter keepsake gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Blank Deep Vermilion Rigid Sliding Drawer Gift Box with Antique Gold Pull Ribbon",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Matte Celadon Porcelain Mid-Autumn Teacup and Brass Mooncake Knife on Pearl Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "silky matte pale celadon-jade porcelain, whisper toasted stoneware foot lip, brushed satin brass, luminous pearl cotton paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Mid-Autumn tea-pairing and mooncake hospitality background for luxury hotel gift campaigns, ceramic studios, and seasonal tea lookbooks.\nSubject: Arrange two poised minimalist unbranded Mid-Autumn tasting objects from a slightly elevated overhead angle on smooth pearl-ivory cotton card: one petite hand-thrown handleless matte pale-celadon porcelain tasting teacup displaying silky satin jade glaze, a whisper-thin unglazed stoneware lip foot, and an empty smooth interior resting neatly beside one slender sculpted brushed satin-brass miniature mooncake pastry knife placed cleanly parallel at its right. Capture tactile celadon poise paired with soft brushed brass warmth—zero tea liquid or crumbs.\nComposition: Horizontal 16:9 still life anchoring both craft objects cleanly at the far lower right while leaving the expansive left and upper center as calm pearl-ivory copy space.\nArt style: Elegant Editorial Ceramic Product Still Life with tactile glaze-and-metal contrast and serene seasonal luxury.\nLight and finish: Quiet diffuse morning daylight casting soft-edged contact shadows on pearl card.\nConstraints: One raster component, zero tea liquid, loose leaves, mooncake crumbs, trays, calligraphy, text, logos, or watermarks.",
+      "negative_prompt": "tea liquid, tea stains, loose tea leaves, mooncake crumbs, teapots, wooden trays, bamboo scoops, fake calligraphy, mirror glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Editorial Ceramic Product Still Life uniting a matte celadon-jade porcelain Mid-Autumn teacup and slender brushed-brass mooncake knife on smooth pearl cotton paper.",
+        "buyer_persona": "Luxury hotel Mid-Autumn gifting marketer, specialty oolong tea brand designer, and ceramics editorial art director.",
+        "buyer_use_case": "Mid-Autumn mooncake-and-tea pairing hero banner, artisanal ceramics lookbook cover, and seasonal hospitality header.",
+        "copy_space": "Celadon porcelain teacup and brass mooncake knife grouped cleanly at far lower right; broad uninterrupted pearl-ivory left and upper center.",
+        "differentiation_reason": "Plan B Round 5 multicultural shift from gongfu lids/strainers (orig/R1/R2) and coffee/honey vessels (V1/V2) to a matte celadon porcelain Mid-Autumn teacup paired with a sleek brushed-brass mooncake knife.",
+        "metadata_seed_keywords": [
+          "celadon porcelain mid autumn teacup",
+          "brass mooncake knife pearl card",
+          "moon festival tea pairing banner",
+          "minimalist ceramic still life copy space"
+        ],
+        "trend_signal": "Pale celadon porcelain teaware paired with minimalist brass mooncake knives captures five-star hotel Mid-Autumn gifting aesthetics across Asia and global markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 14,
+          "source_asset_id": "",
+          "source_theme": "Matte Ivory Porcelain Tea Strainer and Carved Bamboo Scoop Rest on Pearl Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}
