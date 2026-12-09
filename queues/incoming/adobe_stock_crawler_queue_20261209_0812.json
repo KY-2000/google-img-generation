@@ -1,0 +1,394 @@
+{
+  "run_id": "TF_category_crawler_20261209_0812",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-09T08:12:30+08:00",
+  "research": {
+    "finder": "creative_components",
+    "product_line": "commercial_background",
+    "screened_candidate_count": 39,
+    "approved_queue_count": 6,
+    "score_threshold": 85,
+    "score_model": {
+      "buyer_utility": 30,
+      "differentiation": 25,
+      "composition": 15,
+      "material_credibility": 10,
+      "technical_4k": 10,
+      "timeliness": 5,
+      "portfolio_diversity": 5
+    },
+    "crawl_status": "PARTIAL. Live homepage discovery succeeded. Direct Python HTTP request failed DNS. Public indexed pages supplied limited result evidence; no 100-card extraction, asset-ID dedupe, or preview inspection claimed.",
+    "deep_sample_categories": [
+      "Backgrounds",
+      "Icons",
+      "Artificial Intelligence",
+      "Sustainability and Environment",
+      "Plants and Flowers",
+      "Food"
+    ],
+    "asset_card_sample_count": 0,
+    "search_result_pages_indexed": 10,
+    "discovered_category_links": [
+      {
+        "name": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp"
+      },
+      {
+        "name": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp"
+      },
+      {
+        "name": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp"
+      },
+      {
+        "name": "Nature",
+        "url": "https://stock.adobe.com/my/illustrations"
+      },
+      {
+        "name": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds"
+      },
+      {
+        "name": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers"
+      },
+      {
+        "name": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons"
+      },
+      {
+        "name": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence"
+      },
+      {
+        "name": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education"
+      },
+      {
+        "name": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment"
+      },
+      {
+        "name": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology"
+      },
+      {
+        "name": "Humor",
+        "url": "https://stock.adobe.com/my/illustrations"
+      }
+    ],
+    "visual_preview_inspection": "No static preview could be retrieved. Composition judgments are original art direction and indexed-title inference.",
+    "duplicate_registry": "Google Doc unavailable through connected Drive/Docs actions. Applied the supplied fallback eleven exclusions and reviewed accessible 2026W46-W48 queues.",
+    "prior_queue_review": [
+      "creative_components_queue_2026W46_christmas_pilot.json",
+      "creative_components_queue_2026W46_fashion_pilot.json",
+      "creative_components_queue_2026W47_r01.json",
+      "creative_components_queue_2026W47_r02.json",
+      "creative_components_decorative_queue_2026W48_r01.json",
+      "creative_components_decorative_queue_2026W48_r02.json",
+      "creative_components_christmas_handmade_queue_2026W48_r01.json",
+      "creative_components_christmas_traditional_queue_2026W48_r01.json",
+      "creative_components_holiday_queue_2026W48_r01.json"
+    ],
+    "id_policy": "All asset_id fields omitted. Current main queue_ids.py supports fully unnumbered queues and local atomic ID allocation. Local allocation remains pending.",
+    "contract": "Checked current main stock_pipeline/contracts.py, schemas/topic_queue.schema.json, run_stock_pipeline.py, and stock_pipeline/queue_ids.py. All assets use commercial_background contract fields. No AST IDs guessed.",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/vector-graphics-illustrations-content-needs",
+      "https://stock.adobe.com/pages/artisthub/get-started/create-stock-content-that-sells-stock-contributor-guide-pt-1",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-distinct-content/distinct-content-submission-best-practices.html",
+      "https://www.canva.com/newsroom/news/design-trends-2026/"
+    ],
+    "generation_scope": "Research and queue publication only. No image generation, paid API calls, Adobe upload, or scheduling changes."
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Frosted Acrylic Interface Cards with Layered Edge Refraction",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "cool clear glass, pale graphite, ice blue, soft lavender, neutral charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a reusable horizontal 16:9 interface design component sheet for SaaS landing pages, product presentations, and technology campaign layouts. Arrange five separate frosted acrylic panels of varied but consistent proportions on a quiet cool graphite-to-slate studio ground: one wide dashboard card, two compact notification cards, one narrow navigation rail, and one rounded data tile. Keep the panels visually distinct with believable translucent milky material, softly blurred transmission, crisp polished edges, subtle internal reflections, and restrained refraction at the corners. Use a disciplined grid with generous gaps so each panel can be cropped or masked independently. Place the cluster slightly right of center and preserve a clean low-detail left third for a headline or product copy. Use controlled studio softboxes, realistic contact shadows, and a premium industrial product-render aesthetic rather than glowing science-fiction effects. Maintain legible silhouettes at mobile scale and safe margins on every edge. Render a clean 4K raster asset with no text, numbers, icons, logos, watermarks, device mockups, or branded interface styling.",
+      "negative_prompt": "opaque white cards, illegible fake text, random UI glyphs, neon cyberpunk glow, excessive bloom, warped panels, device mockups, brand marks, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Interface material components",
+        "material": "Frosted acrylic and translucent glass panels",
+        "designer_persona": "SaaS product designer and technology campaign art director",
+        "buyer_use_case": "Layerable interface-style surfaces for feature callouts and product storytelling",
+        "design_placement": "SaaS landing-page hero and product presentation slides; social campaign feature cards",
+        "design_function": "Crop-able translucent card surfaces for buyer-authored content",
+        "design_reuse_cases": [
+          "SaaS landing-page feature panel backgrounds",
+          "Technology presentation and social campaign callout cards"
+        ],
+        "integration_guidance": "Panels separated by clear gaps; left third quiet for copy; crop individual panels without cutting edge highlights.",
+        "reusability_rationale": "Coordinated frosted material and realistic edge refraction are harder to recreate than a generic blur while remaining flexible.",
+        "art_style": "Photorealistic Industrial Acrylic Product Rendering",
+        "style_rationale": "Accurate translucent material behavior supports convincing glass UI surfaces.",
+        "distinctiveness": "Five independently crop-able panel shapes with physical edge refraction, avoiding generic gradient blobs.",
+        "copy_space": "Low-detail left third; panels grouped right of center.",
+        "metadata_seed_keywords": [
+          "frosted glass UI",
+          "acrylic interface cards",
+          "translucent panels",
+          "SaaS design",
+          "product presentation"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/my/inspiration/backgrounds",
+          "https://stock.adobe.com/search/templates?k=glassmorphism+ui",
+          "https://stock.adobe.com/search/templates?k=ui+elements"
+        ],
+        "originality_notes": "Original arrangement; no contributor artwork used."
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Solar and Home Energy System Technical Icon Collection",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "palette": "deep forest green, muted teal, warm white, graphite, restrained solar yellow",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a cohesive horizontal 16:9 technical illustration asset for renewable-energy installers, sustainability educators, and clean-energy marketing teams. Arrange twelve original, clearly differentiated symbols in a precise four-by-three grid: rooftop photovoltaic panel, inverter, home battery, smart meter, grid connection, sun path, wind turbine, charging point, heat pump, energy-efficient home, meter reading, and bidirectional energy flow. Use consistent monoline geometry, uniform stroke weight, rounded joins, and simple internal detail that remains recognizable at small sizes. Each symbol should sit in its own generous invisible cell with equal optical weight and ample clear spacing for later cropping. Use a warm white background with forest-green and graphite linework, adding solar yellow only to selected energy-flow details. Keep the visual system neutral and instructional, suitable for a website service page, a classroom explainer, or a clean-energy proposal. Render as crisp high-resolution raster artwork with vector-like edges, no captions, labels, letters, numerals, logos, flags, certification marks, gradients, shadows, or watermarks.",
+      "negative_prompt": "brand-specific solar panel designs, tiny unreadable labels, inconsistent line weights, crowded symbols, extra icons, fake certification seals, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Technical sustainability icon system",
+        "material": "Monoline vector-like illustration as 4K raster",
+        "designer_persona": "Renewable-energy installer marketing designer and sustainability educator",
+        "buyer_use_case": "Explain residential energy systems and service offerings",
+        "design_placement": "Solar installer service pages and proposal decks; energy literacy classroom worksheets",
+        "design_function": "Modular symbol family for custom labels and process diagrams",
+        "design_reuse_cases": [
+          "Residential solar and battery service-page feature grid",
+          "Energy education worksheet and proposal diagram"
+        ],
+        "integration_guidance": "Four-by-three grid with generous cell spacing; add localized labels in layout software.",
+        "reusability_rationale": "A coherent technical vocabulary reduces the work of assembling a credible service explainer.",
+        "art_style": "Technical Monoline Editorial Vector Style",
+        "style_rationale": "Precise linework scales across web, print, and education.",
+        "distinctiveness": "Covers home energy storage and grid interaction, not a generic leaf-and-sun set.",
+        "copy_space": "Equal modular cells and generous gutters.",
+        "metadata_seed_keywords": [
+          "solar energy icons",
+          "home battery",
+          "renewable energy system",
+          "energy efficiency symbols"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+          "https://stock.adobe.com/search/templates?k=solar+energy",
+          "https://stock.adobe.com/search/templates?k=solar"
+        ],
+        "originality_notes": "Generic symbols; no branded hardware."
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Modular Data Chart Annotation and Connector Components",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "charcoal, slate blue, muted teal, warm grey, amber accent",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a reusable horizontal 16:9 component board for business analysts, editorial designers, and presentation teams who build custom charts and explainers. Show a carefully aligned collection of annotation tools only: thin connector lines with elbow and curved variants, endpoint dots, bracket markers, range bands, circular highlight rings, small pointer tabs, neutral callout containers, and three unobtrusive legend swatches. Arrange each component in a modular grid with consistent stroke thickness, corner radii, and optical spacing. Use a restrained editorial data-design language with charcoal and slate-blue lines, muted teal fills, warm-grey surfaces, and one small amber accent. Keep every component separate with ample negative space so designers can crop, recolor, resize, and layer the pieces over their own chart data. The background should be uniform warm white with no sample chart or implied numerical result. Use crisp flat vector-like rendering, sharp edges, and restrained contrast. Deliver a clean 4K raster asset without text, numbers, axes, logos, watermarks, decorative gradients, or misleading data.",
+      "negative_prompt": "fake data charts, random numbers, labels, dense grids, inconsistent strokes, glossy 3D buttons, logos, watermarks, clutter",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Data visualization utility components",
+        "material": "Flat vector-like line and shape components on warm white",
+        "designer_persona": "Business presentation designer, analyst, and editorial infographic designer",
+        "buyer_use_case": "Annotate existing charts without importing a prebuilt data narrative",
+        "design_placement": "Investor and management presentation charts; editorial data explainers and dashboards",
+        "design_function": "Modular connectors, markers, and callout containers",
+        "design_reuse_cases": [
+          "Chart annotation kit for executive presentations",
+          "Editorial data callouts and dashboard explainers"
+        ],
+        "integration_guidance": "Separate components on a grid with no baked-in chart; crop and recolor to match brand systems.",
+        "reusability_rationale": "A coordinated annotation grammar avoids rebuilding connectors and markers for every chart.",
+        "art_style": "Swiss-Inspired Flat Information Design Components",
+        "style_rationale": "Geometric rules and restrained color preserve clarity over chart content.",
+        "distinctiveness": "Utility-only annotation kit with no invented dataset or finished infographic.",
+        "copy_space": "Open gutters between modular components.",
+        "metadata_seed_keywords": [
+          "data visualization components",
+          "chart annotations",
+          "infographic connectors",
+          "callout markers"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/search/templates?k=data+visualization",
+          "https://stock.adobe.com/search/templates?k=data+visualization+icons"
+        ],
+        "originality_notes": "Original component arrangement; no chart data copied."
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Food Allergen and Dietary Choice Symbol System",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "palette": "dark cocoa, olive green, tomato red, warm cream, muted ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a clear horizontal 16:9 symbol collection for restaurant menu designers, packaged-food communication teams, and culinary educators. Arrange twelve original food-information symbols in a balanced three-by-four grid: gluten-containing grain, gluten-free grain, dairy, egg, peanut, tree nut, soy, fish, shellfish, sesame, vegetarian meal, and vegan meal. Use simple familiar object silhouettes with a consistent bold outline and a small restrained color cue, avoiding medical claims or complex scenes. Each symbol must be visually distinct, centered in its own open cell, and readable at small menu size. Use a warm cream background, dark cocoa outlines, olive green for plant-based choices, tomato red for allergen emphasis, and muted ochre for secondary details. Maintain generous gutters for cropping and leave a narrow clear margin around the full sheet. The style should feel like contemporary hospitality wayfinding, with crisp flat shapes and subtle print texture only. Output a clean 4K raster illustration without words, initials, numbers, certification seals, brand marks, or watermarks.",
+      "negative_prompt": "ambiguous food silhouettes, medical warning symbols, false certification badges, text labels, initials, numbers, cluttered plates, brand marks, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Food service information icon system",
+        "material": "Flat hospitality pictograms with restrained print texture",
+        "designer_persona": "Restaurant menu designer and packaged-food communication designer",
+        "buyer_use_case": "Distinguish dietary options and common allergen categories",
+        "design_placement": "Restaurant menu legend and ordering interface; food packaging information panel and culinary class handout",
+        "design_function": "Modular pictogram family for buyer-authored labels",
+        "design_reuse_cases": [
+          "Menu dietary legend and digital ordering filters",
+          "Food education handout and packaging information panel"
+        ],
+        "integration_guidance": "Three-by-four grid; add verified localized text and legal allergen wording separately.",
+        "reusability_rationale": "Consistent hospitality symbols accelerate menu communication while buyers retain legal wording control.",
+        "art_style": "Contemporary Hospitality Wayfinding Pictograms",
+        "style_rationale": "High-contrast pictograms support quick scanning across menu formats.",
+        "distinctiveness": "Dietary and allergen communication rather than generic food clipart.",
+        "copy_space": "Separate cells and clear gutters.",
+        "metadata_seed_keywords": [
+          "food allergen icons",
+          "dietary symbols",
+          "vegan vegetarian pictograms",
+          "restaurant menu icons"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/my/inspiration/food",
+          "https://stock.adobe.com/search/templates?k=food+illustrations"
+        ],
+        "originality_notes": "Buyer must verify local allergen terminology and regulations."
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Botanical Leaf Morphology and Vein Study Diagram Elements",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "palette": "deep botanical green, muted sage, warm ivory, graphite, soft ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal 16:9 educational illustration component sheet for biology teachers, garden publishers, and natural-skincare editorial designers. Arrange six distinct leaf studies in a calm two-row grid: ovate, lanceolate, palmate, pinnate, serrated, and entire-margin forms. Show each as an isolated specimen with accurate midrib and secondary vein branching, a small stem attachment, and restrained differences in surface thickness and edge structure. Use a clear botanical plate aesthetic with fine graphite contour lines, muted sage watercolor washes, and selected deep-green details. Keep the leaves separated by generous white space so each specimen can be cropped and placed beside buyer-authored labels or lesson notes. Use a warm ivory paper ground with subtle natural fiber texture, evenly diffused daylight, and no decorative floral border. Maintain accurate recognizable morphology without naming species or implying scientific identification. Render clean 4K raster artwork with sharp vein detail and no text, labels, numbers, logos, watermarks, shadows, or overlapping specimens.",
+      "negative_prompt": "fantasy leaves, incorrect vein branching, duplicate silhouettes, flower bouquets, decorative wreaths, labels, text, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Botanical educational diagram elements",
+        "material": "Graphite botanical linework with muted watercolor fills",
+        "designer_persona": "Science education illustrator and garden or natural-product editorial designer",
+        "buyer_use_case": "Teach leaf morphology and provide plant-related editorial visual vocabulary",
+        "design_placement": "Botany classroom worksheet and educational slide; garden guide and natural skincare editorial sidebar",
+        "design_function": "Six crop-able morphology examples with space for external labels",
+        "design_reuse_cases": [
+          "Leaf morphology teaching worksheet",
+          "Garden and natural-product editorial diagram"
+        ],
+        "integration_guidance": "Two-row specimen grid; keep each leaf isolated. Add species names only after expert verification.",
+        "reusability_rationale": "Comparative leaf forms and vein structures are more useful for teaching than a single decorative botanical image.",
+        "art_style": "Scientific Botanical Plate with Restrained Watercolor",
+        "style_rationale": "Fine contour work preserves morphology while muted watercolor suits education and editorial use.",
+        "distinctiveness": "Leaf anatomy comparison rather than shadows, wreaths, borders, or lifestyle foliage.",
+        "copy_space": "Open specimen cells for later labels.",
+        "metadata_seed_keywords": [
+          "leaf morphology",
+          "botanical diagram",
+          "leaf venation",
+          "plant anatomy illustration"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+          "https://stock.adobe.com/search/templates?k=botanical"
+        ],
+        "originality_notes": "Generalized morphology; not species-specific identification."
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Recycled Polymer Flake and Terrazzo Composite Surface Panel",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "palette": "warm recycled white, muted cobalt, terracotta, charcoal, pale mint",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal 16:9 material reference background for sustainable product packaging designers, circular-economy reports, and eco-conscious retail brands. Depict one continuous close-up panel of recycled polymer terrazzo composite, with irregular but physically embedded colored flakes suspended within a warm off-white recycled resin matrix. Vary the flake size from fine granules to a few restrained larger fragments, keeping the distribution balanced and the surface believable rather than decorative confetti. Include subtle machining marks along one narrow edge to suggest a manufactured sheet, while most of the frame remains a flat usable material field. Use muted cobalt, terracotta, charcoal, and pale mint fragments with natural variation in translucency and edge softness. Light the surface with broad raking studio light to reveal shallow relief without harsh glare. The aesthetic should be premium industrial material photography, clean and editorial. Deliver 4K with realistic composite depth, no products, labels, text, logos, watermarks, or unsupported environmental certification symbols.",
+      "negative_prompt": "loose confetti, floating fragments, natural stone marble veining, glossy plastic glare, product mockup, recycling logo, certification badges, text, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "finder": "creative_components",
+        "product_line": "commercial_background",
+        "component_category": "Recycled composite material surface",
+        "material": "Recycled polymer terrazzo sheet with embedded colored flakes",
+        "designer_persona": "Sustainable packaging designer and circular-economy report art director",
+        "buyer_use_case": "Show a contemporary recycled material option for packaging and sustainability storytelling",
+        "design_placement": "Sustainable packaging material specification page; circular-economy report or eco retail brand background",
+        "design_function": "Crop-flexible low-distraction material field",
+        "design_reuse_cases": [
+          "Packaging material specification and swatch presentation",
+          "Circular-economy report section background and retail brand collateral"
+        ],
+        "integration_guidance": "Use as a continuous surface crop; keep manufactured edge near one side or crop away for full-bleed use.",
+        "reusability_rationale": "Believable composite microstructure communicates a specific manufactured material better than generic speckling.",
+        "art_style": "Premium Industrial Material Macro Photography",
+        "style_rationale": "Embedded flakes, surface relief, and raking light communicate the composite material.",
+        "distinctiveness": "Recycled polymer composite rather than paper, textile, wood, plaster, stone, or ceramic.",
+        "copy_space": "Broad continuous material field; flexible cropping.",
+        "metadata_seed_keywords": [
+          "recycled polymer terrazzo",
+          "recycled composite material",
+          "sustainable packaging surface",
+          "circular economy material"
+        ],
+        "source_urls": [
+          "https://stock.adobe.com/my/inspiration/backgrounds",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "originality_notes": "Generic hypothetical composite, no proprietary material or certification claim."
+      }
+    }
+  ]
+}
