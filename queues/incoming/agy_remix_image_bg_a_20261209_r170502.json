@@ -1,0 +1,111 @@
+{
+  "run_id": "TF_REMIX_BG_A_20261209_r170502",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked remix of agy_remix_image_bg_20261204_r101601.json preserving item 1's 16:9 matte editorial gouache right-42% flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent cold-press botanical watercolor lower-38% glass-vessel windowsill / upper-60% copy-space layout, refreshed for 2027 natural beeswax candle-making with dried botanicals and fresh mint with flowering oregano in vintage milk bottles, completely distinct from r023705, r101601, and r111002.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101601.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101601",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "agy_image_bg_20261202_r023705.json",
+        "agy_remix_image_bg_20261204_r101601.json",
+        "agy_remix_image_bg_a_20261209_r111002.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Preserve item 1's 16:9 matte gouache right-anchor flat-lay and item 2's 9:16 cold-press watercolor windowsill glass-vessel layout 1:1 while refreshing subjects to natural apothecary beeswax candle-making with dried botanicals and fresh mint with flowering oregano cuttings in vintage milk bottles.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Artisanal Craft & Home Fragrance",
+      "theme": "Artisanal Natural Apothecary Beeswax Candle-Making and Dried Botanicals Right-Anchor Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm oat-ivory cotton board, luminous raw honey beeswax, soft amber-gold honeycomb, dried calendula ochre, muted lavender-sage bud, antique brushed brass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm oat-ivory copy-safe surface completely free of clutter for crisp brand headlines, workshop titles, and editorial typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded artisanal beeswax candle-making and apothecary craft materials: one freshly hand-poured unbranded honey-gold beeswax pillar candle showing subtle natural wax sheen, a fluted raw-amber beeswax block, a neat spool of braided unbleached cotton wick resting beside slender antique brushed-brass wick trimmers, a tiny unglazed stoneware dish holding dried golden calendula petals and muted lavender buds, and a neatly folded natural oat-linen work cloth corner. Soft directional morning studio light casts gentle, realistic shadows across the matte cotton grain. Deliver one opaque full-bleed raster background of strictly unbranded, physically grounded objects with zero readable text, letters, numbers, labels, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, letters, numbers, candle jar labels, brand stamps, logos, trademarks, watermarks, price tags, fake UI, lit flames, smoke, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon lighting, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning studio shadows highlighting honey-gold beeswax, brushed brass wick trimmers, raw stoneware, and dried apothecary botanicals.",
+        "buyer_persona": "Natural home-fragrance founders, artisanal candle-making workshop hosts, botanical apothecary brands, and slow-living editorial designers.",
+        "buyer_use_case": "Candle-making workshop landing hero banner, natural apothecary website header, artisan gift-guide backdrop, or maker-brand newsletter banner.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm oat-ivory cotton-board field with low surface contrast for effortless headline overlay.",
+        "differentiation_reason": "Transitions the right-anchor matte gouache flat-lay beyond original travertine swatches, source botanical skincare spa bottles, and prior r111002 terracotta pottery tools into tactile raw beeswax candle-making and dried apothecary botanicals.",
+        "metadata_seed_keywords": [
+          "beeswax candle making flat lay",
+          "dried botanicals apothecary gouache",
+          "artisan craft hero banner",
+          "horizontal copy space backdrop",
+          "natural wax workshop background"
+        ],
+        "trend_signal": "Sustained 2027 clean home-fragrance, non-toxic beeswax chandlery, and hands-on botanical apothecary workshop branding demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Artisanal Botanical Skincare and Linen Spa Ritual Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Kitchen Garden & Spring Botanical",
+      "theme": "Hand-Painted Fresh Mint Sprigs and Flowering Oregano Cuttings in Vintage Milk Bottles Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit warm ivory cotton paper, crisp garden mint green, soft oregano sage leaf, pale blush-lilac herb blossom, clear vintage glass mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper. The upper 60 percent forms a continuous, calm, uncluttered sunlit warm-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean vertical typography placement. Grounded gracefully in the lower 38 percent along a quiet pale oat-linen windowsill ledge is a cohesive spring kitchen-garden still life of three unbranded clear vintage glass milk bottles of staggered heights with smooth rounded shoulders and lipped rims holding lush freshly cut ribbed peppermint sprigs alongside slender flowering wild oregano stems topped with delicate clusters of pale blush-lilac herb florets standing in luminous clear water with gentle submerged stem refractions. Soft diffused spring morning daylight illuminates delicate glass highlights and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of readable text, letters, numbers, embossed bottle writing, labels, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, dairy bottle lettering, embossed dairy logos, plant tags, price labels, brand marks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh neon green, cartoon outlines",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and delicate mineral-pigment granulation on cold-press cotton paper capturing luminous vintage glass milk bottles, crisp garden mint, and blush-lilac oregano blooms.",
+        "buyer_persona": "Farm-to-table cafes, culinary herb subscription boxes, sustainable home-gardening apps, and spring botanical social media creators.",
+        "buyer_use_case": "Vertical mobile story promotion, spring kitchen-herb workshop flyer, farm-to-table seasonal menu story, or artisanal tea campaign backdrop.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous sunlit warm-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Distinguishes from original crocus bulbs, source rooting rosemary-and-basil apothecary jars, and prior r111002 chamomile-and-verbena bottles by staging lush mint sprigs and flowering blush oregano in rounded vintage glass milk bottles.",
+        "metadata_seed_keywords": [
+          "fresh mint oregano watercolor",
+          "vintage milk bottle botanical",
+          "vertical spring herb backdrop",
+          "kitchen windowsill copy space",
+          "cold press culinary floral"
+        ],
+        "trend_signal": "Strong Q2–Q3 2027 culinary kitchen-garden styling, nostalgic milk-bottle floristry, and fresh herbal lifestyle vertical story demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Fresh Culinary Herb Cuttings Rooting in Apothecary Glass Jars Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

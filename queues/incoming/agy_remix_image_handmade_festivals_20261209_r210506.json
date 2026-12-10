@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_HANDMADE_20261209_r210506",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:06+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan B Round 5 style-locked Global Multicultural & Religious Festivals 1:1 batch_swap remix of agy_remix_image_xmas_handmade_20261204_r141501.json converting all 8 slots into authentic handmade-craft festival assets spanning Diwali, Oktoberfest, Dia de los Muertos, Mid-Autumn, and Moroccan Eid completely distinct from all prior seasonal rounds, while strictly preserving translucent watercolor, colored-pencil gouache, folk gouache, and cut-paper collage aesthetics across 4 standalone seamless patterns and 4 isolated crop-safe clipart sheets with exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+      "source_run_id": "TF_REMIX_XMAS_HANDMADE_20261204_r141501",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_handmade_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_handmade_20261204_r103001.json",
+        "agy_remix_image_xmas_handmade_20261204_r141501.json",
+        "agy_remix_image_handmade_spring_20261209_r111006.json",
+        "agy_remix_image_handmade_spring_20261209_r170506.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Plan B Round 5 Global Multicultural Festivals handmade-shop remix: lock exact handmade watercolor, colored-pencil gouache, folk gouache, and cut-paper collage mediums, exact 4 seamless_pattern + 4 isolated clipart sheet functions, and exact aspect ratios while shifting every motif and palette to authentic Diwali, Oktoberfest, Dia de los Muertos, Mid-Autumn, and Moroccan Eid commercial subjects.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Watercolor Diwali Floating Lotus Blossoms, Clay Diyas and Rangoli Dots Seamless Festival Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "saffron marigold gold, sacred lotus rose, warm terracotta clay, deep peacock teal, warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single seamless Diwali festival background in a handmade-shop style for independent craft brands, artisanal holiday stationery, printable gift-wrapping sheets, and boutique packaging. The entire 16:9 image must be one continuous edge-to-edge repeat pattern, never a multi-panel board or swatch grid. Depict hand-painted watercolor floating pink-and-ivory sacred lotus blossoms nestled above round peacock-teal lily pads, traditional hand-molded terracotta clay diya oil lamps glowing with soft golden teardrop flames, and delicate symmetrical saffron-and-magenta rangoli petal-dot medallions balanced evenly across a soft warm cream-ivory cold-press cotton-paper ground. Ensure believable seamless edge continuity and multiple clearly repeated Diwali motifs across the full frame. Art style: translucent watercolor paired with light matte gouache accents, soft organic brush grain, and authentic handmade paper tooth. Keep the composition airy and commercially versatile so buyers can crop any section or overlay clean branding effortlessly. No text, no logo, no watermark, no visible seams, no harsh vector outlines, and no marketplace mockup board.",
+      "negative_prompt": "text, calligraphy, logo, watermark, preview board, swatch grid, visible seam, photorealistic photography, glossy 3D render, harsh vector outlines, neon glare, cluttered overlap, packaging mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor Surface Pattern uniting floating pink lotus blossoms, glowing terracotta clay diyas, and delicate saffron rangoli dot medallions on warm cream-ivory cold-press paper.",
+        "buyer_persona": "Independent Diwali stationery maker, South Asian boutique gift brand, and craft paper seller.",
+        "buyer_use_case": "Artisanal Diwali gift wrap, festival greeting cards, mithai packaging tissue, and cultural backdrops.",
+        "copy_space": "Balanced all-over seamless Diwali repeat with airy warm-ivory breathing room for cropping or light labels.",
+        "differentiation_reason": "Transforms the R2 winter poinsettia/magnolia watercolor repeat (r141501) and prior Spring orchard remixes (r111006, r170506) into authentic luminous Diwali lotuses, clay diyas, and rangoli dots.",
+        "metadata_seed_keywords": [
+          "watercolor diwali lotus pattern",
+          "clay diya rangoli seamless",
+          "handmade diwali wrapping paper",
+          "indian festival watercolor repeat"
+        ],
+        "trend_signal": "Artisanal watercolor Diwali stationery and boutique mithai-box tissue wraps experience strong global Q3-Q4 licensing growth across North America, the UK, and South Asian diaspora retail.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Watercolor Winter Poinsettia Buds, Magnolia Seed Pods and Gold Eucalyptus Seamless Christmas Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Drawn Oktoberfest Pretzels, Bavarian Ginger-Hearts and Barley Sheaves Seamless Tavern Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted pretzel brown, spiced honey amber, Bavarian cobalt blue, golden barley ochre, hop-cone sage, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate one seamless Oktoberfest tavern background for handmade-shop use, filling the entire 16:9 frame with a single continuous edge-to-edge repeat pattern. Feature charming hand-drawn glossy-baked twisted Bavarian soft pretzels speckled with coarse white salt crystals, decorated Bavarian spiced-honey heart cookies edged with white scalloped royal-icing piping and tiny cobalt-and-crimson floral sugar dots strictly without any icing words or letters, tied golden barley grain sheaves, plump sage-green hop cones, and delicate cobalt folk dot fillers scattered evenly across a warm cream paper ground. Keep the repeat welcoming, rustic, and artisanal, ideal for autumn beer-garden food packaging, craft bakery tissue sheets, tasting menus, and festival printables. Art style: whimsical colored-pencil and matte gouache illustration with softly imperfect hand-drawn outlines, subtle paper tooth, and cozy studio warmth. Maintain believable seamless edge continuity and balanced motif distribution. No text, no icing lettering, no logo, no watermark, no glossy 3D food, and no mockup.",
+      "negative_prompt": "text, icing words, lettering, logo, watermark, collection board, swatch grid, visible seams, harsh vector outlines, photorealistic food photo, glossy 3D render, cluttered crowding, packaging mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Drawn Colored Pencil and Gouache Pattern blending warm toasted Bavarian pretzels, unlettered iced spiced-honey heart medallions, golden barley sheaves, and hop cones on cream paper.",
+        "buyer_persona": "Craft brewery packaging designer, Bavarian bakery brand, and autumn festival printable shop.",
+        "buyer_use_case": "Oktoberfest food wrap, craft brewery tissue paper, tavern tasting menus, and festival stickers.",
+        "copy_space": "Evenly spaced seamless Bavarian culinary repeat on warm cream ground suitable for cropped sections and clean badges.",
+        "differentiation_reason": "Reimagines the R2 roasted-chestnut/pear colored-pencil repeat (r141501) and Spring fruit remixes (r111006, r170506) as authentic Oktoberfest pretzels, unlettered spiced-honey hearts, and barley sheaves.",
+        "metadata_seed_keywords": [
+          "oktoberfest pretzel seamless pattern",
+          "bavarian spiced honey heart wrap",
+          "hand drawn barley hop tavern",
+          "artisan beer garden food paper"
+        ],
+        "trend_signal": "Hand-drawn Bavarian bakery and beer-garden motifs convert reliably every August-to-October across craft breweries, Munich-themed pop-ups, and artisanal food packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Drawn Roasted Chestnuts, Frosted Sugar Plums and Spiced Pear Slices Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Folk Gouache Dia de los Muertos Painted Sugar Skulls, Marigolds and Guitars Seamless Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cempasuchil marigold orange, Mexican rosa magenta, turquoise cobalt, deep indigo ink, warm linen cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single seamless Dia de los Muertos folk background for handmade-product sellers, cultural stationery makers, and artisan festival gift packaging. Fill the entire 16:9 canvas with one continuous repeat pattern crafted from joyful Mexican folk-painted decorative sugar skulls ornamented with tiny scalloped flower petals, cobalt teardrops, and delicate swirling dot filigree, vibrant ruffled saffron-orange cempasuchil marigold blossoms paired with serrated green leaves, miniature folk-painted wooden acoustic guitars accented with tiny blossoms, and small geometric diamond stars arranged evenly over a warm linen-cream ground. Keep every skull cheerful, decorative, and celebratory rather than frightening, with evenly weighted spacing and seamless continuity across all four borders. Art style: hand-painted folk gouache with charming simplified silhouettes, lightly brushed matte pigment edges, and a tactile block-printed paper feel. Suitable for festival gift wrap, craft stationery, and boutique textiles. No text, no logos, no watermark, no multi-panel board, no dark heavy ground, and no copyrighted folk art.",
+      "negative_prompt": "title text, logo, watermark, panel board, swatch sheet, scary horror skulls, gothic gore, visible seams, glossy 3D realism, dark heavy background, neon glare, copied artwork",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Folk Gouache Pattern with matte brushed pigment texture, warm linen grain, and celebratory painted sugar skulls, ruffled marigolds, and folk guitars.",
+        "buyer_persona": "Cultural stationery studio, Latin American boutique gift brand, and seasonal textile designer.",
+        "buyer_use_case": "Dia de los Muertos gift wrap, artisan craft paper packs, tote-bag prints, and boutique packaging.",
+        "copy_space": "Full edge-to-edge seamless Mexican folk repeat with steady balanced spacing across the 16:9 canvas.",
+        "differentiation_reason": "Shifts the R2 Nordic folk gouache pattern (r141501) and Spring Nordic remixes (r111006, r170506) into celebratory Mexican folk-painted sugar skulls, marigolds, and guitars in identical matte gouache.",
+        "metadata_seed_keywords": [
+          "dia de los muertos gouache pattern",
+          "folk sugar skull marigold seamless",
+          "mexican guitar festival gift wrap",
+          "artisan calavera textile print"
+        ],
+        "trend_signal": "Cheerful folk-art Dia de los Muertos textile and wrapping patterns on light linen grounds broaden licensing beyond dark Halloween tropes into family, museum, and boutique retail.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Nordic Folk Tomte Gnomes, Straw Yule Goats and Painted Peace Doves Seamless Handmade Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut Paper Collage Papel Picado Flags, Cempasuchil Blooms and Monarchs Seamless Vertical Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "marigold saffron, vibrant papel magenta, turquoise teal, monarch charcoal, warm cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single vertical seamless Dia de los Muertos collage background in a tactile handmade paper craft style for mobile cultural stories, festival templates, and boutique wrapping sheets. Fill the full 9:16 image with one continuous repeatable pattern constructed from miniature scissor-cut Mexican papel picado rectangular flags pierced with delicate floral scallops and diamond cut-outs in magenta, turquoise, and marigold strictly without letters, layered circular cardstock cempasuchil marigold blossoms, graceful cut-paper orange-and-charcoal monarch butterflies with crisp wing perforations, and tiny punched paper dot confetti arranged smoothly over a warm cream fibrous cardstock ground. The artwork must read as one seamless edge-to-edge repeat rather than a preview board. Art style: handcrafted cut-paper collage illustration showing crisp scissor-cut cardstock edges, restrained shallow paper contact shadows, authentic matte fiber tooth, and studio-craft warmth. Keep tonal contrast calm and motif spacing even so mobile copy overlays cleanly. No text, no logo, no watermark, no messy scrapbook framing, and no heavy drop shadows.",
+      "negative_prompt": "text, letters, logo, watermark, multi-panel board, messy scrapbook page, visible seams, heavy drop shadows, glossy plastic texture, photorealistic insects, packaging mockup",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Collage Pattern uniting pierced pastel-bright papel picado flags, layered cempasuchil blooms, and monarch butterflies with crisp cardstock edges and shallow shadows.",
+        "buyer_persona": "Mobile cultural template designer, DIY printable shop, and boutique autumn greeting card maker.",
+        "buyer_use_case": "Vertical Dia de los Muertos mobile stories, printable festival wrap, card backings, and craft templates.",
+        "copy_space": "Calm all-over vertical cut-paper repeat with steady rhythm supporting overlaid mobile messaging panels.",
+        "differentiation_reason": "Translates the R2 vertical cut-paper collage repeat (r141501) and Spring coastal/garden collages (r111006, r170506) into tactile papel picado flags, cempasuchil blooms, and monarch butterflies.",
+        "metadata_seed_keywords": [
+          "papel picado cut paper pattern",
+          "cempasuchil monarch vertical seamless",
+          "dia de los muertos mobile collage",
+          "handmade mexican craft story repeat"
+        ],
+        "trend_signal": "Tactile cut-paper papel picado and monarch butterfly repeats capture high October-November engagement for bilingual cultural marketing, museum flyers, and mobile celebration stories.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cut Paper Collage Snowflakes, Scalloped Paper Swags and Tiny Velvet Bells Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Charming Mid-Autumn Moon Rabbits, Lantern Owls and Festival Songbirds Handmade Watercolor Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "moonlight pearl cream, lantern persimmon gold, soft celadon jade, twilight indigo blue, warm osmanthus amber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a handmade-shop Mid-Autumn Festival clipart sheet displaying eight separate gentle moon rabbits, lantern owls, and festival songbirds arranged on warm cream paper in a balanced 16:9 layout. Include a fluffy white jade moon rabbit holding a slender golden osmanthus twig, a seated pearl-grey rabbit using a miniature wooden mortar and pestle, a curled pale-fawn bunny resting beside a round golden floral-stamped mooncake, a tawny barn owl perched on a bamboo branch suspending a pleated silk paper lantern from its beak ribbon, a plump ivory-buff little owl seated beside a glowing saffron lantern, an indigo-and-cream festival magpie perched on a persimmon twig, an amber-gold songbird fluttering with spread wings carrying tiny blossoms, and a pale-celadon turtledove resting beside lotus buds. Keep every creature complete, anatomically accurate, generously separated with clean whitespace, and easy to crop individually. Art style: soft watercolor and colored-pencil illustration with delicate shading and warm paper grain. No text, no watermark, no logo, and no copyrighted characters.",
+      "negative_prompt": "text, Chinese characters, logo, watermark, overlapping animals, cropped limbs, extra legs, distorted anatomy, hyperreal fur, franchise cartoon characters, busy forest backdrop, harsh black outlines",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Colored-Pencil Character Illustration sheet presenting eight isolated Mid-Autumn moon rabbits, lantern owls, and festival songbirds with wide crop-safe margins.",
+        "buyer_persona": "Mid-Autumn stationery studio, Asian diaspora boutique sticker shop, and storybook card publisher.",
+        "buyer_use_case": "Mid-Autumn greeting cards, mooncake-box gift tags, nursery prints, and autumn planner stickers.",
+        "copy_space": "Generous warm cream whitespace cleanly isolating all eight individual Mid-Autumn creatures for quick cropping.",
+        "differentiation_reason": "Transforms the R2 8-creature winter farm/pet sheet (r141501) and Spring animal sheets (r111006, r170506) into charming Mid-Autumn jade rabbits, lantern owls, and auspicious songbirds.",
+        "metadata_seed_keywords": [
+          "mid autumn moon rabbit clipart",
+          "lantern owl watercolor sheet",
+          "festival songbird autumn stickers",
+          "handmade moon festival graphics"
+        ],
+        "trend_signal": "Storybook watercolor jade moon rabbits and lantern-bearing birds lead September-October Mid-Autumn greeting card, tea-brand, and gift-box sticker licensing across APAC and Western diaspora markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Festive Winter Farm and Arctic Pets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Moroccan Courtyard Riads, Brass-Domed Pavilions and Desert Lanterns Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "Marrakech terracotta rose, antique burnished brass, Fes cobalt teal, emerald zellige, warm sandstone ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a handmade-shop Moroccan Eid architectural clipart sheet presenting ten separate, unmistakably distinct miniature courtyard riads, brass-domed pavilions, and desert lanterns neatly spaced on a light warm-cream textured paper ground in a 16:9 layout. Vary all ten elements clearly: rose-terracotta Marrakech courtyard riad facade with carved keyhole doorway and potted palms, tall ivory-plastered Fes townhouse trimmed with emerald zellige roof eaves and cedar lattice balcony, octagonal open-arch garden pavilion crowned with a ribbed antique-brass dome, slender sandstone courtyard tower topped with gleaming gilded finial spheres, horseshoe-arch tiled courtyard fountain niche in cobalt and turquoise mosaic, sunlit earthen kasbah archway flanked by citrus trees, arched desert tea pavilion draped in ivory silk curtains, tall pierced hexagonal brass Moroccan floor lantern with warm amber glass panes, graceful teardrop filigree hanging brass courtyard lantern, and domed terracotta lantern-lit pergola accented with trailing blossoms. Art style: hand-painted watercolor and matte gouache with lively organic brushwork and cold-press paper tooth. Keep every motif complete and cleanly isolated. No text, no Arabic calligraphy, no logo, and no watermark.",
+      "negative_prompt": "text signage, Arabic calligraphy, words, logo, watermark, overlapping buildings, identical facades, cropped domes, photorealistic architecture, gloomy lighting, marketplace cover frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Gouache Architectural Vignette sheet showcasing ten individually distinct Moroccan courtyard riads, brass-domed pavilions, and pierced desert lanterns.",
+        "buyer_persona": "Eid invitation stationer, luxury hospitality marketer, and travel-journal illustration studio.",
+        "buyer_use_case": "Eid-al-Fitr greeting suites, Ramadan iftar dinner invitations, travel planners, and boutique stickers.",
+        "copy_space": "Clean separation whitespace isolating every one of the ten individually crop-safe Moroccan architectural motifs.",
+        "differentiation_reason": "Adapts the R2 10-dwelling village clipart sheet (r141501) and Spring cottage/villa sheets (r111006, r170506) into ten modular Moroccan riads, brass-domed pavilions, and pierced desert lanterns.",
+        "metadata_seed_keywords": [
+          "moroccan courtyard riad clipart",
+          "brass domed pavilion eid watercolor",
+          "desert lantern illustration sheet",
+          "handmade ramadan eid architecture"
+        ],
+        "trend_signal": "Sunlit Moroccan courtyard architecture and pierced brass lanterns represent one of the highest-growth global Eid-al-Fitr and Ramadan luxury invitation aesthetics.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Cozy Christmas Cottages and Alpine Chalets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Diwali Rangoli Powders, Brass Urli Bowls and Silk Toran Craft Objects Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished temple brass, saffron marigold, ruby silk magenta, peacock turquoise, terracotta clay, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a handmade-shop artisanal Diwali craft-studio clipart sheet for festival workshops, gift brands, and DIY printables. Arrange nine cleanly isolated Diwali decorating objects on warm-cream paper in a balanced 16:9 layout: three nested ceramic bowls mounded with saffron, magenta, and turquoise dry rangoli powders, a wide hammered brass urli water bowl floating pink lotuses and lit clay diyas, an embroidered crimson-and-gold silk doorway toran trimmed with brass bells and mango leaves, a conical brass rangoli funnel beside a pierced stencil sieve, a bamboo basket brimming with strung marigold garlands and jasmine buds, a hammered copper puja thali holding unlit terracotta diyas and cotton wicks, two stacked hand-painted clay lamps dotted in teal and gold, a carved brass incense holder lifting sandalwood wisps, and wooden spools of gold zari embroidery thread beside carving tools. Art style: warm matte gouache and colored pencil with tactile paper grain. Keep every piece complete and crop-safe. No text, branding, watermark, or tabletop.",
+      "negative_prompt": "text, Devanagari lettering, logo, watermark, staged tabletop scene, overlapping items, hyperreal metal glare, plastic bowls, cluttered studio backdrop, cropped handles",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cozy Gouache and Colored-Pencil Illustration celebrating tactile Diwali rangoli powders, hammered brass urli bowls, silk doorway torans, and artisan festival craft.",
+        "buyer_persona": "Cultural workshop organizer, indie Diwali gift studio, and boutique festive newsletter marketer.",
+        "buyer_use_case": "Diwali rangoli workshop flyers, festive maker newsletters, craft journal stickers, and packaging inserts.",
+        "copy_space": "Clean warm-cream whitespace cleanly separating all nine isolated artisanal Diwali craft objects.",
+        "differentiation_reason": "Converts the R2 9-object gift-wrapping studio sheet (r141501) and Spring garden/printmaking sheets (r111006, r170506) into nine authentic Diwali rangoli, brass urli, and silk toran craft objects.",
+        "metadata_seed_keywords": [
+          "diwali rangoli powder clipart",
+          "brass urli bowl gouache sheet",
+          "silk toran craft objects illustration",
+          "handmade diwali workshop stickers"
+        ],
+        "trend_signal": "Hands-on Diwali rangoli art workshops, brass urli styling, and boutique cultural kits fuel steady autumn demand for maker-style Indian festival craft illustrations.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Cozy Holiday Gift-Wrapping and Craft Studio Objects Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handmade Mid-Autumn Mooncake Tins, Porcelain Gaiwan Teaware and Paper Lanterns Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "glazed mooncake amber, celadon jade porcelain, persimmon lantern red, antique gold silk, indigo blue, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical handmade-shop Mid-Autumn Festival clipart sheet featuring eight charming mooncake tins, porcelain gaiwan teaware pieces, and silk paper lanterns neatly aligned in two clean columns on a light warm-cream textured paper ground in a 9:16 composition. Include a round embossed crimson and gold metal mooncake gift tin ornamented solely with geometric cloud reliefs and zero text, an octagonal celadon-blue lacquer mooncake box tied with a knotted gold silk cord, a delicate blue-and-white porcelain gaiwan lidded teacup resting on its matching saucer, a petite celadon-jade gongfu teapot with slender curved spout, a scalloped porcelain plate holding one whole floral-molded golden mooncake beside a sliced wedge showing smooth lotus paste and golden yolk, a pleated persimmon-silk round paper lantern finished with a jade bead and golden tassel, a bamboo-framed translucent lotus-petal festival lantern glowing warmly, and a stoneware tea caddy paired with a golden osmanthus sprig. Every object must be complete, cleanly separated, and rendered in delicate translucent watercolor, matte gouache, and fine colored pencil. No text, no Chinese characters, no logos, and no watermarks.",
+      "negative_prompt": "text, Chinese characters, branded tins, logo, watermark, heavy badge, cluttered overlap, hyperreal food photo, messy counter scene, dark moody shadows, cropped rims",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Boutique Watercolor and Gouache Object Illustration showcasing unbranded Mid-Autumn mooncake tins, refined porcelain gaiwan teaware, and pleated silk lanterns in two clean vertical columns.",
+        "buyer_persona": "Artisan tea-house marketer, Mid-Autumn bakery stationer, and vertical planner-sticker designer.",
+        "buyer_use_case": "Vertical Mid-Autumn tea-pairing menus, mooncake preorder stories, planner kits, and gift tags.",
+        "copy_space": "Clean two-column vertical whitespace isolating all eight Mid-Autumn mooncake, tea, and lantern objects.",
+        "differentiation_reason": "Reimagines the R2 vertical winter tea-time trinket sheet (r141501) and Spring citrus/tea sheets (r111006, r170506) into Mid-Autumn mooncake tins, gaiwan teaware, and lanterns in exact 2-column 9:16.",
+        "metadata_seed_keywords": [
+          "mid autumn mooncake tin clipart",
+          "porcelain gaiwan teaware watercolor",
+          "paper lantern vertical stickers",
+          "handmade tea festival sheet"
+        ],
+        "trend_signal": "Artisanal mooncake gifting paired with gongfu porcelain teaware represents a premium seasonal e-commerce category driving strong vertical story and packaging-insert graphic sales.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Handmade Winter Tea-Time and Baking Trinkets Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "run_id": "TF_REMIX_CRAWLER_20261209_r170501",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:01+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 2 style-locked 1:1 batch remix of agy_image_crawler_20261207_r115101.json (13 assets: 8x 16:9, 5x 9:16), strictly preserving every item's distinct physical craft medium—cyanotype sun-print, metallic foil engraving wrap, heirloom bobbin-lace stationery macro, handwoven wallcovering, satin-oiled timber veneer, bead-blasted anodized alloy, honed Italian marble, sunlit architectural pedestal stage, wabi-sabi stoneware glaze, palette-knife impasto canvas, hand-stitched folk linen embroidery, pressed-botanical wash, and gouache-ink culinary menu—while introducing 13 completely fresh 2027 Spring/Summer and Evergreen subjects distinct from both the original source and r111001.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_image_crawler_20261207_r115101.json",
+      "source_run_id": "TF_AGY_CRAWLER_20261207_r115101",
+      "remix_round": 2,
+      "avoided_prior_remixes": [
+        "agy_remix_image_crawler_20261209_r111001.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Lock all 13 physical craft media, lighting rigs, camera perspectives, and copy-space or seamless-repeat architectures 1:1 while replacing every subject and adapting color harmonies for 2027 Spring/Summer and Evergreen commercial licensing with zero overlap against the original source or r111001.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Botanical Ultramarine Cyanotype Sun-Print Maidenhair Frond and Seed-Pod Vertical Poster Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep botanical ultramarine blue, mineral sapphire indigo, sun-bleached chalk ivory, translucent pale periwinkle halo, raw cotton cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal botanical cyanotype sun-print background designed for gallery exhibition posters, botanical apothecary mobile stories, literary book jackets, and refined 2027 editorial announcements. Print onto a full-bleed sheet of heavy cold-press 100-percent cotton watercolor paper hand-coated in velvety deep botanical ultramarine and mineral sapphire-indigo iron-salt emulsion showing authentic hand-brushed pigment grain and crisp natural paper tooth. Anchor delicate, luminous chalk-ivory photogram silhouettes of lacy fan-shaped maidenhair fern fronds on hair-thin stems alongside sculptural translucent botanical seed pods and airy dry meadow capsules across the lower 36 percent, rising organically from the bottom edge with true sun-print feathering and pale periwinkle-blue translucent mid-tone halos. Reserve the entire upper 62 percent as a serene, continuous, richly textured ultramarine emulsion field with generous top and side mobile-safe margins so crisp white serif headlines read effortlessly. Illuminate evenly with flat gallery studio daylight for archival print fidelity. Deliver one opaque full-bleed raster background strictly free of text, letters, numbers, frames, borders, watermarks, logos, or people.",
+      "negative_prompt": "text, typography, letters, numbers, logos, watermarks, white border frame, polaroid border, cluttered upper half, neon electric cyan glow, flat digital vector silhouette, glossy plastic surface, collage grid, human hands, signatures",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Authentic iron-salt botanical cyanotype photogram on heavy cold-press cotton paper in deep mineral ultramarine with velvety hand-brushed emulsion grain and luminous chalk-ivory maidenhair fern and seed-pod silhouettes.",
+        "buyer_persona": "Botanical conservatory curators, natural skincare creative directors, literary book publishers, and editorial social campaign designers.",
+        "buyer_use_case": "Vertical 9:16 botanical exhibition poster, apothecary mobile story backdrop, minimalist book cover, or conservatory workshop announcement.",
+        "copy_space": "Upper 62% continuous deep ultramarine emulsion field with uniform tactile cotton grain and generous mobile-safe margins for white serif copy.",
+        "differentiation_reason": "Replaces both the original Queen Anne's lace meadow cyanotype and prior r111001 coastal sea-thistle and kelp photogram with delicate woodland maidenhair fronds and translucent seed pods in deep mineral ultramarine.",
+        "metadata_seed_keywords": [
+          "ultramarine cyanotype botanical",
+          "maidenhair fern sun print",
+          "seed pod vertical photogram",
+          "cotton paper poster backdrop",
+          "deep blue editorial background"
+        ],
+        "trend_signal": "Sustained 2027 fine-craft cyanotype revival and herbarium-inspired editorial packaging demand favoring rich mineral ultramarine blue grounds.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Botanical Luminous-Blue Cyanotype Sun-Print Queen Annes Lace Vertical Poster Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Deep Teal-Indigo and Brushed-Pewter Foil Artichoke Botanical Luxury Gift Wrap Pattern",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte teal-indigo, brushed architectural pewter foil, cool silver-graphite highlight, dark marine slate shadow, pale pewter mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless edge-to-edge luxury gift wrap and boutique packaging pattern printed on heavy matte deep teal-indigo uncoated cotton paper. Distribute finely detailed antique brushed-pewter metallic botanical engravings evenly across the entire surface: sculpted Mediterranean globe artichokes showing layered overlapping bracts, vertically halved artichoke heads revealing delicate fibrous hearts, deeply incised botanical leaves, curving stems, and small closed floral buds arranged in a balanced, harmonious all-over repeating rhythm with generous dark breathing space between motifs. Render crisp letterpress-style brushed-pewter foil ink catching soft, even overhead diffused studio light with refined satin metallic luster, strictly avoiding harsh chrome glare, gaudy glitter flecks, yellow gold tones, or flat digital clipping. Maintain perfectly flat top-down geometry and seamless tileable motif continuity across all four borders with zero folds, ribbons, shadows, or perspective skew. Deliver one opaque full-bleed raster pattern strictly free of text, logos, watermarks, gift boxes, or frames.",
+      "negative_prompt": "text, logos, watermarks, bright yellow gold, glitter confetti, harsh chrome mirror glare, wrapped box mockup, silk ribbon bow, creased paper folds, neon hues, cartoon vegetables, thick black outlines, perspective distortion, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-line brushed-pewter metallic letterpress engraving of sculpted Mediterranean globe artichokes printed on heavy matte deep teal-indigo uncoated cotton wrapping stock.",
+        "buyer_persona": "Luxury gourmet food and home-fragrance packaging studios, boutique stationery wrap printers, culinary editorial brands, and upscale hospitality agencies.",
+        "buyer_use_case": "Seamless luxury gift wrapping paper, rigid presentation-box skin, boutique pantry packaging liner, or upscale dining header background.",
+        "copy_space": "Full-bleed seamless all-over repeating botanical pattern with balanced deep teal-indigo negative space.",
+        "differentiation_reason": "Evolves beyond both the source obsidian pomegranate wrap and prior r111001 forest-slate champagne-foil fig pattern into a culinary-heritage globe artichoke engraving in brushed pewter on deep teal-indigo.",
+        "metadata_seed_keywords": [
+          "teal indigo gift wrap",
+          "pewter foil artichoke pattern",
+          "luxury botanical packaging",
+          "seamless dark engraving print",
+          "artisan matte wrap paper"
+        ],
+        "trend_signal": "2027 quiet-luxury packaging momentum uniting rich botanical heritage engravings with deep marine-teal substrates and cool brushed-pewter metallic foils.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Midnight Obsidian and Antique Silver-Foil Pomegranate Luxury Gift Wrap Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Cards, Invitations & Borders",
+      "theme": "Heirloom Alabaster Bruges Bobbin-Lace Floral Edge on Dusty Periwinkle Cotton Wedding Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "velvety dusty periwinkle blue, heirloom alabaster white lace, soft pale-linen thread, muted cornflower slate shadow, chalk white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 heirloom luxury stationery and wedding invitation background crafted for 2027 spring and summer bridal suites, garden vow ceremonies, and formal celebration cards. Lay a flat full-bleed sheet of heavy, velvety matte dusty periwinkle-blue cotton cardstock displaying authentic archival cotton tooth and gentle deckled softness. Frame the lower third and lightly accent the upper-left and upper-right corners with genuine, intricately worked heirloom alabaster-white Bruges bobbin-lace trim featuring flowing continuous braided tape scrolls, sculpted petal medallions, and airy hand-plaited openwork bridges resting naturally flat against the muted dusty-periwinkle paper. Reserve the entire central and upper-middle 62 percent completely clear, smooth, and uninterrupted dusty periwinkle cardstock so crisp white-ink, blind-debossed, or deep slate-navy calligraphy and ceremony details read with museum-grade grace. Illuminate with soft, even diffused overhead studio daylight casting only whisper-thin realistic thread shadows. Deliver one opaque full-bleed raster background strictly free of text, names, dates, wax seals, envelopes, rings, logos, or watermarks.",
+      "negative_prompt": "text, wedding wording, dates, monograms, names, envelopes, rings, wax seals, stiff plastic doily, harsh flash glare, cluttered center, neon purple-blue, cartoon lace vector, white picture frame, mockups, human hands, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat-lay macro photograph of authentic heirloom alabaster Bruges bobbin-lace floral scroll trim resting naturally on velvety matte dusty periwinkle cotton cardstock under even studio daylight.",
+        "buyer_persona": "Bespoke wedding stationery studios, printable bridal template creators, luxury event planners, and garden-ceremony paper-goods designers.",
+        "buyer_use_case": "Vertical 9:16 bridal invitation template, summer garden wedding mobile RSVP, anniversary keepsake card, or white-ink stationery suite.",
+        "copy_space": "Central and upper-middle 62% completely clear velvety matte dusty periwinkle cardstock calibrated for crisp white-ink or deep slate-navy typography.",
+        "differentiation_reason": "Distinguishes from both the source midnight-slate Chantilly lace and prior r111001 sage-slate Venetian needle-lace by pairing continuous alabaster Bruges bobbin-lace scrolls with romantic dusty periwinkle cotton cardstock.",
+        "metadata_seed_keywords": [
+          "bruges bobbin lace wedding",
+          "dusty periwinkle invitation backdrop",
+          "alabaster lace border card",
+          "vertical bridal stationery",
+          "cotton cardstock copy space"
+        ],
+        "trend_signal": "2027 Spring/Summer bridal stationery shift toward dusty periwinkle 'something blue' cotton papers paired with authentic European heirloom bobbin-lace textiles.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Ivory Chantilly Floral Lace Border on Deep Midnight-Slate Cotton Wedding Invitation Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Natural Handwoven Bleached Raffia Palm and Raw Silk Tropical Interior Wallpaper Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sun-bleached raffia palm ivory, luminous ecru raw silk, creamy coconut-husk sand, soft palm-straw tan, matte pearl paper backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro architectural material texture designed for tropical quiet-luxury interior presentations, resort hospitality branding, artisanal packaging wraps, and 3D architectural PBR wall rendering. Fill the entire frame edge-to-edge with authentic handwoven sun-bleached raffia palm and softly lustrous ecru raw-silk wallcovering laminated flat onto matte pearl-ivory backing paper. Showcase flat-ribbon horizontal natural raffia palm strips interwoven with delicate raw-silk weft threads in serene tonal nuances of sun-bleached ivory, creamy coconut-husk sand, pale palm-straw tan, and subtle luminous ecru bound evenly by whisper-fine vertical ecru cotton warp yarns. Capture genuine fibrous ribbon grain, gentle artisanal weave irregularity, and warm matte-satin depth without vertical panel seams, dark blotches, stains, wrinkles, or synthetic vinyl gloss. Illuminate flatly and evenly with soft low-angle studio daylight so fine tactile relief remains consistent edge-to-edge for effortless seamless tiling and clean dark typography overlay. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, visible wallpaper seam line, stained blotches, torn frayed edges, curved basket weave, open cane holes, glossy vinyl sheen, dark corner vignette, room furniture, perspective tilt, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of handwoven sun-bleached raffia palm ribbons interlaced with lustrous ecru raw silk wallcovering under even low-angle studio daylight.",
+        "buyer_persona": "Resort interior architects, 3D archviz material artists, luxury tropical hospitality branding teams, and natural fragrance and homeware packaging designers.",
+        "buyer_use_case": "Seamless 3D PBR resort wallcovering, hospitality website hero backdrop, quiet-luxury interior deck ground, or textured carton wrap.",
+        "copy_space": "Uniform low-contrast woven bleached raffia and raw silk surface across full 16:9 frame supporting effortless charcoal or deep-bronze display headlines.",
+        "differentiation_reason": "Moves beyond both the source warm oat sisal grasscloth and prior r111001 coastal abaca hemp weave by featuring wider flat-ribbon sun-bleached raffia palm interlaced with softly lustrous ecru raw silk.",
+        "metadata_seed_keywords": [
+          "bleached raffia wallpaper texture",
+          "raw silk woven wallcovering",
+          "tropical interior pbr surface",
+          "seamless natural palm backdrop",
+          "resort neutral packaging texture"
+        ],
+        "trend_signal": "2027 tropical-minimalist architectural hospitality trend elevating tactile bleached raffia palm and raw-silk wallcoverings across residential and resort interiors.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Natural Woven Warm Oat Grasscloth Luxury Interior Wallpaper Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Satin-Oiled Smoked European Ash Quarter-Sawn Architectural Timber Veneer Grain Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "smoked European ash greige, warm architectural taupe-umber, muted charcoal-brown timber pore, satin weathered smoke, pale stone medullary fleck",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro luxury wood veneer surface crafted for contemporary architectural millwork catalogs, 3D interior visualization, prestige audio and hospitality branding, and modern editorial hero backgrounds. Fill the entire frame edge-to-edge with continuous hand-oiled smoked European ash quarter-sawn timber veneer displaying sleek, straight parallel grain ribbons, authentic finely tactile open ash wood pores, and subtle shimmering medullary flecks in refined smoked taupe-umber, weathered ash-greige, and muted dark-espresso linear streaks. Render an understated hand-rubbed satin-matte natural oil finish, strictly avoiding thick mirror-gloss lacquer glare, harsh specular hotspots, plank floorboard joints, parquet seams, or synthetic plastic wood prints. Illuminate flatly and evenly with museum-grade diffused overhead studio light so smoked tonal harmony stays cohesive and seamlessly tileable across all four borders while allowing crisp ivory or pale champagne typography to read effortlessly. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, cracks, or frames.",
+      "negative_prompt": "text, logos, watermarks, shiny mirror lacquer glare, floorboard plank seams, herringbone parquet, rough bark, nails, furniture legs, heavy black vignette, bright orange stain, swirling knotty burl, synthetic vector wood, perspective skew, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of satin-oiled quarter-sawn smoked European ash veneer revealing sleek linear grain ribbons, tactile open timber pores, and muted greige-umber depth.",
+        "buyer_persona": "Contemporary architectural studios, bespoke cabinetry makers, 3D archviz material artists, and minimalist hospitality and luxury retail branding agencies.",
+        "buyer_use_case": "Seamless 3D PBR architectural wall-paneling texture, minimalist editorial hero banner, bespoke design deck ground, or luxury packaging wrap.",
+        "copy_space": "Continuous even-lit linear smoked European ash grain across full 16:9 canvas ready for crisp ivory or pale champagne headlines and seamless tiling.",
+        "differentiation_reason": "Contrasts with both the source swirling honey-walnut burl and prior r111001 blond sycamore birdseye maple by introducing disciplined linear quarter-sawn smoked European ash for contemporary architecture.",
+        "metadata_seed_keywords": [
+          "smoked ash wood veneer",
+          "quarter sawn timber seamless",
+          "architectural greige wood pbr",
+          "satin oiled linear grain",
+          "modern dark neutral wood"
+        ],
+        "trend_signal": "2027 European architectural interior preference for calm linear quarter-sawn smoked ash veneers in quiet greige-taupe millwork palettes.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Oiled Honey-Walnut Burl Wood Veneer Luxury Architectural Grain Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bead-Blasted Matte Rose-Titanium Anodized Architectural Alloy Horizontal Presentation Surface",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "bead-blasted matte rose-titanium, soft blush-pearl alloy sheen, muted dusty rose-pewter, warm architectural bronze-taupe shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sleek architectural metallic surface background crafted for flagship consumer hardware launches, beauty-tech keynote decks, luxury timepiece portfolios, and refined 2027 editorial web banners. Fill the entire frame edge-to-edge with a single seamless sheet of precision bead-blasted matte rose-titanium anodized architectural alloy displaying ultra-fine, uniform isotropic velvety metallic micro-grain across the entire span. Sculpt the surface with broad, gallery-grade diffused studio softboxes so a serene, luminous blush-pearl titanium diagonal glow glides smoothly across the center-left while the right and outer edges transition softly into understated dusty rose-pewter and warm bronze-taupe shadow, ensuring effortless legibility for crisp deep-charcoal or espresso executive headlines without linear zebra stripes, mirror chrome reflections, scratches, rust, or synthetic banding. Capture authentic matte bead-blasted metallic depth and clean full-frame flatness. Deliver one opaque edge-to-edge raster surface strictly free of text, logos, rivets, bolts, bevel frames, or watermarks.",
+      "negative_prompt": "text, logos, watermarks, bright bubble-gum pink, harsh yellow gold, chrome mirror glare, metal rivets, screws, bolts, scratched grunge sheet, rust, black-white zebra stripes, 3D beveled frame, tech HUD UI, border, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Gallery-lit horizontal macro photograph of bead-blasted matte rose-titanium anodized alloy with calm diagonal blush-pearl softbox glow and ultra-fine isotropic velvety grain.",
+        "buyer_persona": "Beauty-tech and consumer hardware launch teams, luxury watch and audio marketers, industrial design agencies, and executive presentation designers.",
+        "buyer_use_case": "Executive keynote title slide, flagship hardware hero banner, luxury product spec backdrop, or metallic cosmetic carton surface.",
+        "copy_space": "Full-frame serene matte rose-titanium surface with luminous center-left glow calibrated for crisp deep charcoal or espresso display typography.",
+        "differentiation_reason": "Expands the architectural metal lineup beyond the source cool brushed nickel-silver and prior r111001 warm champagne-pewter into an understated bead-blasted matte rose-titanium alloy.",
+        "metadata_seed_keywords": [
+          "rose titanium metal texture",
+          "bead blasted anodized alloy",
+          "matte blush metallic surface",
+          "luxury hardware slide backdrop",
+          "quiet tech presentation banner"
+        ],
+        "trend_signal": "2027 consumer electronics, wearable hardware, and beauty-tech design momentum around muted matte rose-titanium anodized alloys.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Brushed Satin Architectural Nickel-Silver Anodized Aluminum Tech Presentation Surface",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Honed Rose-Blush Breccia Capraia Pink-and-Cream Italian Marble Luxury Surface Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous warm alabaster cream, soft rose-blush breccia pink, muted salmon-terracotta mineral vein, delicate warm-taupe slate, pale petal ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless macro architectural Italian natural stone surface tailored for prestige fragrance campaigns, fine-jewelry e-commerce heroes, boutique hotel branding, and high-end 3D interior rendering. Fill the entire canvas edge-to-edge with a flat honed slab of authentic Italian Rose-Blush Breccia Capraia marble featuring luminous warm alabaster-cream and pale blush-ivory crystalline stone clasts interlaced with refined sculptural mineral veining in dusty rose-pink, muted salmon-terracotta, and delicate warm-taupe slate. Compose the natural stone flow so the upper-left and center-left fields remain calmer, lighter, and smoother for effortless deep-espresso or charcoal serif headline placement while richer rose-and-cream breccia veining sweeps organically toward the lower-right and maintains seamless continuity across all four borders. Capture genuine matte-honed natural stone luster under soft, even diffused studio daylight without harsh glossy glare, square tile grout lines, or artificial fractal noise. Deliver one opaque flat full-bleed raster slab strictly free of text, logos, watermarks, props, or frames.",
+      "negative_prompt": "text, logos, watermarks, neon hot pink, glossy mirror reflection, square tile grid grout lines, bathroom sink, jewelry props, perfume bottles, cheap liquid acrylic pour, fake glitter veins, perspective angle, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down honed macro slab of Italian Rose-Blush Breccia Capraia marble pairing serene pale cream-blush upper-left copy zones with sculptural rose-pink and warm-taupe veining.",
+        "buyer_persona": "Luxury fragrance and clean-beauty brands, fine-jewelry e-commerce teams, boutique hospitality interior studios, and 3D archviz material artists.",
+        "buyer_use_case": "Luxury website hero banner, cosmetic packaging wrap, boutique hotel menu cover, or seamless 3D vanity and countertop PBR texture.",
+        "copy_space": "Upper-left and center-left predominantly calm alabaster-cream and soft blush honed stone supporting crisp espresso or deep charcoal serif headlines.",
+        "differentiation_reason": "Distinguishes from both the source deep-burgundy Calacatta Viola and prior r111001 forest-green Verde Alpi by showcasing sun-warmed Italian Rose-Blush Breccia Capraia pink-and-cream marble.",
+        "metadata_seed_keywords": [
+          "breccia capraia rose marble",
+          "pink cream italian stone",
+          "honed blush marble seamless",
+          "luxury beauty surface texture",
+          "3d interior marble slab"
+        ],
+        "trend_signal": "2027 hospitality interiors and prestige beauty packaging spotlighting romantic honed rose-blush Italian breccia marbles.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Seamless Calacatta Viola Cream and Deep Burgundy Veined Italian Marble Luxury Surface Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Product Stage & Mockup",
+      "theme": "Minimalist Sunlit Cream Travertine Stepped Pedestal Stage with Dappled Fig-Leaf Shadow Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "sunlit warm cream travertine, pale ivory limewash plaster, soft oatmeal sedimentary pore, muted fig-leaf slate shadow, warm morning sunlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sunlit minimalist architectural product display stage crafted for clean skincare launches, Mediterranean fragrance campaigns, boutique home-wellness e-commerce heroes, and editorial cosmetic compositing mockups. Build a serene, physically credible sunlit studio scene: reserve the entire left 56 percent as a continuous, quiet pale ivory-cream hand-troweled limewash plaster wall brushed lightly near the upper edge by soft, natural dappled sunlight shadows cast from off-camera lobed Mediterranean fig leaves, providing effortless clutter-free copy space for headlines and product callouts. Anchored cleanly within the right 42 percent on a matching smooth stone ledge sits a single empty, sculptural two-tier stepped rectangular honed cream travertine pedestal showing authentic linear sedimentary mineral pores and softly eased architectural corners, bathed in warm directional morning window sunlight so designers can cleanly composite a serum bottle, perfume flacon, or ceramic vessel onto the top tier. Maintain crisp shallow depth and grounded contact shadows. Deliver one opaque full-bleed raster stage strictly empty of bottles, jars, products, props, text, logos, hands, or watermarks.",
+      "negative_prompt": "perfume bottle, skincare jar, cosmetic tube, serum dropper, candle, vase, potted plant on pedestal, plastic 3D render, neon lighting, floating geometric spheres, cluttered left side, text, logos, brand labels, watermarks, people, hands",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Architectural sunlit Mediterranean studio photography uniting pale ivory limewash plaster, soft lobed fig-leaf morning shadows, and a single empty two-tier stepped honed cream travertine pedestal.",
+        "buyer_persona": "D2C clean-beauty and skincare brands, Mediterranean fragrance studios, Shopify e-commerce art directors, and packaging mockup creators.",
+        "buyer_use_case": "E-commerce product compositing hero banner, spring-summer skincare launch ad, fragrance deck slide, or minimalist beauty landing header.",
+        "copy_space": "Left 56% uninterrupted pale ivory-cream limewash wall with gentle upper fig-leaf shadows for clean headline copy; right 42% empty stepped travertine landing stage.",
+        "differentiation_reason": "Refreshes both the source cylindrical limestone podium with olive shadows and prior r111001 terracotta sandstone plinth with palm shadows into a two-tier stepped cream travertine pedestal with lobed fig-leaf shadow play.",
+        "metadata_seed_keywords": [
+          "cream travertine stepped pedestal",
+          "empty cosmetic mockup stage",
+          "fig leaf shadow plaster",
+          "sunlit skincare display backdrop",
+          "minimalist ecommerce hero podium"
+        ],
+        "trend_signal": "High-converting 2027 Spring/Summer e-commerce demand for architectural stepped travertine compositing stages illuminated by natural Mediterranean foliage shadows.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Minimalist Sunlit Limestone Product Podium Stage with Dappled Olive Shadow Copy Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Wabi-Sabi Matte Ash-Speckled Shino Stoneware Glaze with Subtle Iron-Spot Pinholes Luxury Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "milky warm Shino ivory, muted wood-ash oatmeal, faint kiln-kissed peach blush, subtle toasted iron-spot umber, soft mineral putty",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 refined wabi-sabi architectural ceramic surface background crafted for artisanal tea and coffee roasters, serene wellness retreats, minimalist skincare packaging, and thoughtful editorial slide decks. Fill the entire frame edge-to-edge with a flat overhead macro view of hand-thrown matte ash-speckled Japanese Shino stoneware glaze displaying creamy milky-ivory feldspathic warmth, subtle wood-ash oatmeal depth, and quiet chalk-satin stillness. Keep the entire upper-left and central 62 percent serene, calm, and gently uniform in pale Shino ivory glaze free of visual clutter so crisp dark charcoal or warm espresso typography reads with museum-grade clarity. Across the lower-right third, reveal authentic wood-fired kiln artistry: delicate organic clusters of microscopic iron-spot pinholes, faint toasted russet-umber clay flecks, and whisper-soft peach-ash kiln blushing dissolving naturally into tranquil surface quietude. Illuminate evenly with soft directional gallery daylight capturing subtle glazed mineral depth without harsh glossy glare. Deliver one opaque full-bleed raster background strictly free of text, logos, watermarks, bowls, utensils, or borders.",
+      "negative_prompt": "text, logos, watermarks, shattered broken shards, wide jagged cracks, metallic glitter, wet glossy resin pour, blue swirls, tea bowl mockup, utensils, hands, dark black ground, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat overhead wabi-sabi macro of matte ash-speckled Japanese Shino stoneware transitioning from serene milky-ivory upper-left copy glaze to delicate iron-spot pinholes and peach-ash blushing below.",
+        "buyer_persona": "Specialty tea and ceramics brands, holistic wellness retreats, clean-beauty packaging studios, and editorial publication and keynote designers.",
+        "buyer_use_case": "Minimalist keynote title slide, tactile skincare carton wrap, artisanal tea brand hero banner, or serene literary book-cover backdrop.",
+        "copy_space": "Upper-left and central 62% serene unbroken matte milky-ivory Shino glaze calibrated for crisp dark charcoal or warm espresso typography.",
+        "differentiation_reason": "Evolves beyond both the source gold-seam ceramic repair and prior r111001 pale celadon crackle glaze into tactile wood-fired Japanese Shino stoneware with subtle iron-spot pinholes and faint ash blush.",
+        "metadata_seed_keywords": [
+          "shino stoneware ceramic texture",
+          "wabi sabi iron spot glaze",
+          "ash speckled pottery backdrop",
+          "matte ivory wellness background",
+          "artisan ceramic copy space"
+        ],
+        "trend_signal": "2027 tactile ceramics and organic-craft branding surge highlighting unhurried Japanese Shino glazes and subtle wood-kiln mineral imperfections.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Wabi-Sabi Matte Ivory Ceramic Surface with Organic Gold Kintsugi Seam Luxury Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Textured Palette-Knife Buttercream and Sunlit Pistachio Heavy Acrylic Vertical Canvas Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft whipped buttercream ivory, sunlit pale pistachio green, warm creamy custard, muted almond-sage shadow, raw linen highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 fine-art tactile impasto acrylic canvas background crafted for spring and summer lifestyle campaigns, boutique patisserie and botanical beauty stories, art-gallery flyers, and sunlit editorial mobile covers. Capture a flat top-down macro view of thick, buttery heavy-body acrylic paint sculpted with a wide steel palette knife onto primed linen canvas. Across the upper 60 percent, sweep calm, broad, low-relief strokes of soft whipped buttercream ivory and warm creamy almond creating an airy, gently textured vertical copy-safe field with mobile-safe top and side margins for crisp deep-olive or charcoal serif headlines. Transition organically across the lower 40 percent into expressive sculptural palette-knife ridges blending sunlit pale pistachio green, tender meadow-almond, and warm buttercream pigment crests with velvety matte-satin acrylic sheen. Illuminate with soft low-angle raking studio daylight sculpting delicate shadow relief along every knife ridge without wet glare or chaotic splatters. Deliver one opaque full-bleed raster background strictly free of text, signatures, picture frames, easels, logos, or watermarks.",
+      "negative_prompt": "text, artist signature, picture frame, gallery wall mockup, neon lime splatter, messy chaotic stripes, glossy wet resin pour, muddy brown swirls, cluttered upper half, literal leaves, flowers, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Overhead gallery macro of heavy-body palette-knife impasto acrylic gliding from serene whipped buttercream upper copy space into sculpted sunlit pistachio ridges below.",
+        "buyer_persona": "Spring-summer clean-beauty creative teams, boutique hospitality and patisserie marketers, contemporary galleries, and mobile editorial art directors.",
+        "buyer_use_case": "Vertical 9:16 seasonal story backdrop, minimalist exhibition poster, fine-art mobile wallpaper, or spring beauty launch cover.",
+        "copy_space": "Upper 60% calm low-relief soft buttercream acrylic canvas engineered for effortless deep-olive or charcoal serif readability.",
+        "differentiation_reason": "Pivots away from both the source warm cream-and-olive oil canvas and prior r111001 coastal cerulean and sand acrylic into a sunlit 2027 Spring/Summer buttercream and pale pistachio heavy-acrylic study.",
+        "metadata_seed_keywords": [
+          "buttercream pistachio impasto canvas",
+          "palette knife acrylic backdrop",
+          "vertical tactile art texture",
+          "spring pastel copy space",
+          "sculptural paint mobile background"
+        ],
+        "trend_signal": "2027 Spring/Summer color pairing of creamy butter-yellow and sunlit pistachio expressed through physical palette-knife impasto art surfaces.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Tactile Palette-Knife Warm Cream and Meadowland-Sage Thick Impasto Oil Paint Vertical Canvas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Hand-Stitched Hungarian Kalocsa Paprika, Cornflower and Sage Folk Embroidery Linen Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached warm ivory linen, muted paprika crimson, soft cornflower periwinkle blue, garden sage green, warm chamomile ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down heritage textile pattern designed for boutique spring-summer apparel fabrics, artisanal table linens and cushions, folk-inspired bookcloth covers, and elevated gift packaging. Fill the entire frame edge-to-edge with authentic slubbed unbleached natural warm-ivory linen fabric richly hand-stitched in Hungarian Kalocsa padded satin-stitch, stem-stitch, and delicate eyelet cotton embroidery threads. Arrange rhythmic, gracefully balanced Central European folk clusters of stylized meadow tulips, lacy blue cornflowers, slender curved paprika pods, tiny daisies, and curling leafy tendrils in refined muted paprika crimson, soft cornflower periwinkle blue, garden sage green, and warm chamomile ochre across an evenly spaced all-over repeating layout with generous breathable linen intervals. Showcase authentic tactile cotton thread sheen, raised directional stitch relief, and crisp woven linen weave, strictly avoiding flat digital vector fills, fluorescent neon hues, or tangled threads. Illuminate evenly from overhead with soft diffused studio daylight maintaining seamless tileable edge continuity across all four borders. Deliver one opaque full-bleed raster textile strictly free of text, logos, watermarks, seams, or frames.",
+      "negative_prompt": "text, logos, watermarks, flat digital vector clip art, neon magenta, fluorescent hues, wrinkled fabric folds, cushion mockup, sewing needle, embroidery hoop, stitched border frame, perspective skew, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down textile macro of authentic Hungarian Kalocsa padded satin-stitch cotton embroidery on slubbed warm-ivory linen in muted paprika, cornflower blue, and garden sage.",
+        "buyer_persona": "Surface pattern licensing buyers, artisanal home-linen brands, boutique spring-summer dressmakers, and heritage bookbinding and packaging studios.",
+        "buyer_use_case": "Seamless table linen and cushion print, summer dress cotton yardage, artisanal bookcloth wrap, or heritage folk wallpaper repeat.",
+        "copy_space": "Balanced seamless all-over embroidered motif repeat with breathable unbleached warm-ivory linen intervals.",
+        "differentiation_reason": "Shifts the heritage folk embroidery series from source Central Asian Suzani medallions and prior r111001 Mexican Oaxaca Otomi satin-stitch flora into Central European Hungarian Kalocsa tulip, cornflower, and paprika needlework.",
+        "metadata_seed_keywords": [
+          "hungarian kalocsa embroidery pattern",
+          "folk floral linen seamless",
+          "paprika cornflower stitch print",
+          "heritage satin stitch textile",
+          "artisanal summer fabric repeat"
+        ],
+        "trend_signal": "2027 European folk-craft textile renaissance elevating authentic Hungarian Kalocsa floral needlework in muted commercial paprika and cornflower palettes.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Embroidered Uzbek Suzani Terracotta Indigo and Ochre Folk Floral Linen Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Pressed Pale Dog-Rose and Soft Feverfew Daisy Botanical Wash Vertical Greeting Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "whisper pale pearl-blush cotton paper, delicate shell-pink dog rose, crisp white feverfew daisy, soft lemon button center, muted meadow briar green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 sentimental heirloom botanical greeting card and mobile story background painted in translucent mineral watercolor and delicate pressed-flower detail on heavy cold-press cotton paper, tailored for 2027 spring and summer stationery, boutique florists, bridal thank-you notes, and heartfelt greeting templates. Wash the upper 60 percent in an airy, whisper-soft pale pearl-blush watercolor veil revealing authentic cotton-fiber tooth and generous top and side mobile UI safe margins so refined serif greetings, event details, or personal notes read effortlessly. Anchor an unhurried, gracefully arching heirloom botanical study across the lower 36 percent and rising lightly along the lower-right margin: fragile five-petal pale shell-pink wild dog-rose blossoms with soft golden stamens, airy clusters of miniature white feverfew daisies with pale-lemon button centers, fine arching briar stems, and muted meadow-green serrated leaflets dissolving gently into soft wet-edge watercolor halos. Illuminate evenly with gentle spring studio daylight for luminous translucent clarity. Deliver one opaque full-bleed raster background strictly free of text, greeting lettering, ribbons with words, hearts, frames, logos, people, or watermarks.",
+      "negative_prompt": "text, greeting lettering, calligraphy, cartoon hearts, harsh neon pink, cluttered upper half, foil lettering, gift tag with words, photo frame mockup, human hands, logos, watermarks, white border",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom mineral watercolor and pressed-flower botanical study of pale shell-pink wild dog-roses and miniature feverfew daisies on cold-press cotton paper.",
+        "buyer_persona": "Greeting card publishers, printable stationery template designers, boutique florists, and spring-summer lifestyle retail marketers.",
+        "buyer_use_case": "Vertical 9:16 spring greeting card, florist workshop mobile flyer, bridal thank-you stationery, or seasonal lifestyle story cover.",
+        "copy_space": "Upper 60% whisper-soft pale pearl-blush watercolor cotton-paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Distinguishes from both the source ivory gardenia-and-astilbe wash and prior r111001 white cosmos and apricot sweet-briar card by featuring delicate hedgerow pale dog-roses and tiny feverfew daisies.",
+        "metadata_seed_keywords": [
+          "dog rose watercolor card",
+          "feverfew daisy botanical wash",
+          "pressed flower vertical backdrop",
+          "spring greeting copy space",
+          "cold press hedgerow floral"
+        ],
+        "trend_signal": "Continued Q2–Q3 2027 heirloom English-hedgerow pressed-flower stationery demand for personalized vertical greeting cards and bridal correspondence.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Pressed Ivory Gardenia and Dusty-Rose Astilbe Watercolor Wash Mothers Day Vertical Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Culinary & Hospitality",
+      "theme": "Chilled Affogato Espresso Coupe and Biscotti on Honed Limestone Lower-Border Vertical Cafe Menu Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream cotton-rag paper, pale honed Italian limestone, rich roasted espresso crema, creamy vanilla gelato ivory, toasted almond biscotti gold, brushed silver",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal culinary editorial illustration background crafted for Italian espresso bar menus, summer dessert cards, specialty coffee stories, and cafe flyers. Paint in refined matte gouache and delicate sepia ink linework on warm unbleached cotton-rag archival paper showing subtle organic fiber grain. Reserve the entire upper 62 percent as a serene, evenly toned, uncluttered warm cream-paper copy field with generous top and side margins so cafe menus, beverage lists, or vertical headlines read effortlessly. Grounded neatly across the lower 35 percent from a gently elevated overhead angle rests a pale honed Italian limestone tray holding a fluted vintage glass coupe filled with a creamy vanilla gelato scoop swirled in rich roasted espresso crema, paired beside two golden-toasted almond biscotti showing sliced nut grain, a slender antique silver espresso spoon, a folded ecru-linen napkin corner, and three coffee beans. Illuminate evenly with soft diffused morning cafe daylight and compact grounded shadows. Deliver one opaque full-bleed raster background strictly free of text, prices, stamps, logos, hands, or watermarks.",
+      "negative_prompt": "text, Italian menu lettering, price numbers, cafe stamp, coffee shop logo, cluttered upper area, cartoon food faces, glossy plastic 3D render, crowded table, human hands, spoon lifting bite, border frame, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache and fine sepia ink culinary illustration on textured warm cotton-rag paper with a lower-third Italian limestone tray holding an affogato espresso coupe and almond biscotti.",
+        "buyer_persona": "Specialty coffee roasters, Italian gelaterias and cafes, hospitality menu agencies, and artisanal dessert delivery marketers.",
+        "buyer_use_case": "Vertical 9:16 summer cafe menu template, specialty coffee mobile story promo, dessert tasting card, or espresso-bar event flyer.",
+        "copy_space": "Upper 62% serene warm cream cotton-rag paper field with generous top and side margins for cafe menu columns and vertical headlines.",
+        "differentiation_reason": "Reimagines the lower-border gouache-and-sepia-ink menu layout beyond both the source Japanese nigiri on dark slate and prior r111001 French peach clafoutis into an iconic Italian chilled affogato coupe with almond biscotti.",
+        "metadata_seed_keywords": [
+          "affogato espresso menu background",
+          "biscotti gouache cafe illustration",
+          "italian coffee vertical backdrop",
+          "limestone dessert flyer template",
+          "summer cafe copy space"
+        ],
+        "trend_signal": "Surging 2027 Q2–Q3 specialty coffee bar, affogato dessert menu, and illustrated Italian hospitality stationery licensing demand.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Omakase Salmon and Tuna Nigiri Sushi on Charcoal Slate Lower-Border Vertical Menu Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

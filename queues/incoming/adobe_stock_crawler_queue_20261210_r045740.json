@@ -1,0 +1,3986 @@
+{
+  "run_id": "TF_category_crawler_20261210_r045740",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-10T04:57:40+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+      "https://support.google.com/pixelphone/answer/9137565?hl=en",
+      "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+      "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+      "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks",
+      "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+      "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals",
+      "https://www.si.edu/visit/maps",
+      "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+      "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": true,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": true,
+        "research_date": "2026-12-08"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-08"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Technology",
+        "cn": "技术",
+        "base": "通用手机与平放式无线充电垫",
+        "rotation": "重访。上次看遥控器电池盖，之前看线材收纳。本轮验证日常手机充电时的位置调整。",
+        "demand": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+        "sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "supply": "宽词显示 39，常见电池、线缆和有线插头。无线用途词显示 7，并有电池素材及无关图标。guide 补查无卡，细分调整构图供给 UNKNOWN。"
+      },
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "公园在步道牵绳遛狗的礼仪图",
+        "rotation": "重访。上次是观鸟活动的报名版式，本次看步道告示对牵绳人与犬共同入画的需要。",
+        "demand": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+        "sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "supply": "宽词显示 3,025，样本含绿地、休闲公园、秋季背景。规则海报词显示 2，多与停车相关；牵绳补查显示 3。完整人、犬、牵绳和可排字场地的供给 UNKNOWN。"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "cn": "人工智能",
+        "base": "生成图来源标识与图注版式",
+        "rotation": "重访。上次研究会后任务卡，本轮验证内容发布者用图注说明来源的编辑用途。",
+        "demand": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+        "sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "supply": "宽词显示 3,702，有电路和符号。disclosure 用途词显示 1，但混排机器人及科技素材，标签词无卡。无字披露版式的供给 UNKNOWN。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "公共场馆访客领图说明",
+        "rotation": "重访。上次是衣帽寄存服务，本次看访客如何识别领图点。",
+        "demand": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+        "sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "supply": "补开的宽词显示 223，常见咨询符号和服务台；用途词显示 7，补查显示 11。能区分实际自助领地图和泛咨询功能的构图供给 UNKNOWN。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Technology",
+        "query": "phone charging illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=phone+charging+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:58:22+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 39,
+        "cards": [
+          {
+            "asset_id": "801348415",
+            "position": 1,
+            "title": "BATTERY ICONS SET LEVEL INDICATORS - PNG",
+            "detail_url": "https://stock.adobe.com/my/images/battery-icons-set-level-indicators-png/801348415",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/01/34/84/360_F_801348415_uw3ZLpqZp7p3qlRcg13RpMM5qFtdHtYo.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "824036626",
+            "position": 2,
+            "title": "Fast mobile device battery charger isolated on transparent background. 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/fast-mobile-device-battery-charger-isolated-on-transparent-background-3d-illustration/824036626",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/24/03/66/360_F_824036626_rfNMIvjDkrEE36vfYMTRYRpH86f49kMx.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "部分相关",
+            "visual_observation": "白底黑色插头和绕线朝侧边展开，线缆及两个插脚清楚，表现有线充电配件。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "294781350",
+            "position": 3,
+            "title": "3d Illustration of Swollen mobile phone battery. Expired or low quality battery",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-swollen-mobile-phone-battery-expired-or-low-quality-battery/294781350",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/94/78/13/360_F_294781350_HHmcMz90H9KjBePWGnmWPCdg4mOsTdra.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "210786428",
+            "position": 4,
+            "title": "Electric power plug and smartphone isolated on white background. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/electric-power-plug-and-smartphone-isolated-on-white-background-3d-illustration/210786428",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/10/78/64/360_F_210786428_Ksj5p5ZFD1gUUapnoksaBM1wH9GAReyc.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "310355496",
+            "position": 5,
+            "title": "Desktop of modern worker",
+            "detail_url": "https://stock.adobe.com/my/images/desktop-of-modern-worker/310355496",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/10/35/54/360_F_310355496_j3UDaqDObGmP5K3ag3oOA6b1BRiDGenq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "762553209",
+            "position": 6,
+            "title": "Smartphone battery charge level icon . Indicator battery illustration symbol",
+            "detail_url": "https://stock.adobe.com/my/images/smartphone-battery-charge-level-icon-indicator-battery-illustration-symbol/762553209",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/62/55/32/360_F_762553209_juxE0ECm75KPrSCbXIacBJDswCIGua4L.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "219234274",
+            "position": 7,
+            "title": "White 8 Pin Charger Cable for Smartphone. 3d Rendering",
+            "detail_url": "https://stock.adobe.com/my/images/white-8-pin-charger-cable-for-smartphone-3d-rendering/219234274",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/19/23/42/360_F_219234274_NiLU6Oj4nKjPTrvqYvuyYH7uxDdaRiff.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "部分相关",
+            "visual_observation": "白色线绕圆在中间，两端接头向上，主要用于说明接头与线材，不涉及手机和垫的摆位。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "265986038",
+            "position": 8,
+            "title": "Charging of a mobile phone battery concept.  Smartphone and battery charge indicator on black wooden table.",
+            "detail_url": "https://stock.adobe.com/my/images/charging-of-a-mobile-phone-battery-concept-smartphone-and-battery-charge-indicator-on-black-wooden-table/265986038",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/65/98/60/360_F_265986038_KpC2IP2zGE25ViIy7vMjmAbNY1wc2PzD.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "246773831",
+            "position": 9,
+            "title": "Black power bank isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/black-power-bank-isolated-on-white-background/246773831",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/46/77/38/360_F_246773831_a7CfpHsbRlaTtoWJuHymD7JZwf55QmYq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "400953895",
+            "position": 10,
+            "title": "スマホとタブレット端末とノートパソコン",
+            "detail_url": "https://stock.adobe.com/my/images/%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A8%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88%E7%AB%AF%E6%9C%AB%E3%81%A8%E3%83%8E%E3%83%BC%E3%83%88%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3/400953895",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/00/95/38/360_F_400953895_62qHYt56JcDeB0Z8hpudeSgWCayn6fv3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "phone charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:22+08:00",
+            "displayed_results": 39,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "39 results for phone charging illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Technology",
+        "query": "wireless charging illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=wireless+charging+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:58:30+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 7,
+        "cards": [
+          {
+            "asset_id": "243563416",
+            "position": 1,
+            "title": "3d Illustration of Smartphone charged by wireless charger on wardrobe",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-smartphone-charged-by-wireless-charger-on-wardrobe/243563416",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/43/56/34/360_F_243563416_AXpsoc6QW1DgMvHxGJrCB2ZGeczplLEl.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "265986038",
+            "position": 2,
+            "title": "Charging of a mobile phone battery concept.  Smartphone and battery charge indicator on black wooden table.",
+            "detail_url": "https://stock.adobe.com/my/images/charging-of-a-mobile-phone-battery-concept-smartphone-and-battery-charge-indicator-on-black-wooden-table/265986038",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/65/98/60/360_F_265986038_KpC2IP2zGE25ViIy7vMjmAbNY1wc2PzD.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "部分相关",
+            "visual_observation": "暗木台上的手机接着线，屏幕有发光电量动画，右边为筒形电池百分比显示。适合电量概念，非无线平垫。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "190022476",
+            "position": 3,
+            "title": "USB icon graphic on a flash drive used for information transfer and storage",
+            "detail_url": "https://stock.adobe.com/my/images/usb-icon-graphic-on-a-flash-drive-used-for-information-transfer-and-storage/190022476",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/90/02/24/360_F_190022476_oBRHhpActiZsYK0ZwvtHDNNPl05qPlQ4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "372682642",
+            "position": 4,
+            "title": "smartphone battery concept. minimal style. 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/smartphone-battery-concept-minimal-style-3d-rendering/372682642",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/72/68/26/360_F_372682642_ZfUFmqOOqUXr75hPnZxqPHpr4xN6Kyjj.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "424358979",
+            "position": 5,
+            "title": "Flash outlined icon for social media app",
+            "detail_url": "https://stock.adobe.com/my/images/flash-outlined-icon-for-social-media-app/424358979",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/24/35/89/360_F_424358979_n0C0VRyJA3zrJvYPKR21Y9Qns15BX1PB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "182171498",
+            "position": 6,
+            "title": "Portable power bank battery pack",
+            "detail_url": "https://stock.adobe.com/my/images/portable-power-bank-battery-pack/182171498",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/82/17/14/360_F_182171498_iHgqWAyOAjiJSqrIazfcgieVL6KC17Xa.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "284250350",
+            "position": 7,
+            "title": "3d Illustration of mobile phone battery isolated white",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-mobile-phone-battery-isolated-white/284250350",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/84/25/03/360_F_284250350_AVKwtlD129a598KIJ0W1onh7eOFSk61k.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "wireless charging illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:30+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "7 results for wireless charging illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Technology",
+        "query": "wireless charger guide",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=wireless+charger+guide&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:58:39+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Nature",
+        "query": "park illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=park+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:58:47+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3025,
+        "cards": [
+          {
+            "asset_id": "1262083125",
+            "position": 1,
+            "title": "An illustration of a blue sky with white clouds over a lush green garden landscape bottom border.",
+            "detail_url": "https://stock.adobe.com/my/images/an-illustration-of-a-blue-sky-with-white-clouds-over-a-lush-green-garden-landscape-bottom-border/1262083125",
+            "preview_url": "https://t4.ftcdn.net/jpg/12/62/08/31/360_F_1262083125_64ap8qHYtWlnL2wReN5DneALEnt4egOi.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "339118924",
+            "position": 2,
+            "title": "Summer city park with street lights. Beautiful recreation park with green plants. Stroll concept. Illustration can be used for topics like leisure, nature, environment",
+            "detail_url": "https://stock.adobe.com/my/images/summer-city-park-with-street-lights-beautiful-recreation-park-with-green-plants-stroll-concept-illustration-can-be-used-for-topics-like-leisure-nature-environment/339118924",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/39/11/89/360_F_339118924_AI0DV1raONDBb5A2YLe5KYnkj17ouxRv.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "直接相关",
+            "visual_observation": "景观带以浅蓝天空、连续步道、灯和长椅组织，公园情境容易辨认；画面没有使用者或礼仪动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "219668253",
+            "position": 3,
+            "title": "City park. Landscape on the background of tall houses",
+            "detail_url": "https://stock.adobe.com/my/images/city-park-landscape-on-the-background-of-tall-houses/219668253",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/19/66/82/360_F_219668253_Db3fdyx77T8ys9IBS3a0R5cHBD2T4SO7.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "309229038",
+            "position": 4,
+            "title": "Autumn park with red lonely bench, falling leaves, simple cartoon red tree and bush. Landscape in bright colors. Concept art Autumn mood in fall season. Magic 3d illustration on yellow background.",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-park-with-red-lonely-bench-falling-leaves-simple-cartoon-red-tree-and-bush-landscape-in-bright-colors-concept-art-autumn-mood-in-fall-season-magic-3d-illustration-on-yellow-background/309229038",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/09/22/90/360_F_309229038_uJSvT0dzXSIJ5FFeM1Nx2TAVtgl3xk6h.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "直接相关",
+            "visual_observation": "暖黄画面上单椅和两株秋树放在低位，留白充足，但没有实际行走或牵绳线索。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "574670202",
+            "position": 5,
+            "title": "Amusement park ride black silhouette. Carnival rollercoaster",
+            "detail_url": "https://stock.adobe.com/my/images/amusement-park-ride-black-silhouette-carnival-rollercoaster/574670202",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/74/67/02/360_F_574670202_mSFgXLvreB02PWLVAhT5tvWdhobmsa5i.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "267381170",
+            "position": 6,
+            "title": "Summer park. Public park in the city with Street Cafe, Fast Food Restaurant against high-rise buildings silhouette. Landscape with cyclist,trees, lights, wood benches. Flat cartoon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/summer-park-public-park-in-the-city-with-street-cafe-fast-food-restaurant-against-high-rise-buildings-silhouette-landscape-with-cyclist-trees-lights-wood-benches-flat-cartoon-illustration/267381170",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/67/38/11/360_F_267381170_awDOZ4PvFBiem93S1pqkPt06yP1wwQ5N.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "573507429",
+            "position": 7,
+            "title": "3d amusement park concept with tea cup ride, pilot, propeller plane, railroad tracks, tunnel, ferris wheel, ice cream showcases, landscape, castle, towers isolated. 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/3d-amusement-park-concept-with-tea-cup-ride-pilot-propeller-plane-railroad-tracks-tunnel-ferris-wheel-ice-cream-showcases-landscape-castle-towers-isolated-3d-render-illustration/573507429",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/73/50/74/360_F_573507429_uUfnX9hMlGCBETILnZlGexVMO5G0pHbQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1329068750",
+            "position": 8,
+            "title": "happy family on picnic",
+            "detail_url": "https://stock.adobe.com/my/images/happy-family-on-picnic/1329068750",
+            "preview_url": "https://t4.ftcdn.net/jpg/13/29/06/87/360_F_1329068750_n7pGNUIRhopBIEo8S2UkY236ZidTioYZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "832624763",
+            "position": 9,
+            "title": "Watercolor fountain graphic illustration of beautiful sculpture with flowers around and waterfall. Idea for cartoons, books, children’s art, stickers, icons, poster, background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-fountain-graphic-illustration-of-beautiful-sculpture-with-flowers-around-and-waterfall-idea-for-cartoons-books-childrenrs-art-stickers-icons-poster-background/832624763",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/32/62/47/360_F_832624763_IHza3MzZ0x8PEdQUoUPNxdo7bKuHHJBX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "601008367",
+            "position": 10,
+            "title": "Horizontal abstract background with copy space for text, abstract cover header with plants and leaves, bright vibrant banner, poster, graphic design template, hippie and groovy summer poster, png",
+            "detail_url": "https://stock.adobe.com/my/images/horizontal-abstract-background-with-copy-space-for-text-abstract-cover-header-with-plants-and-leaves-bright-vibrant-banner-poster-graphic-design-template-hippie-and-groovy-summer-poster-png/601008367",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/01/00/83/360_F_601008367_fOuZMzi1uvECzp7En8JDulnEeeuXquHP.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "park illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:47+08:00",
+            "displayed_results": 3025,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3,025 results for park illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "park rules poster",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=park+rules+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:58:57+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2,
+        "cards": [
+          {
+            "asset_id": "143209102",
+            "position": 1,
+            "title": "Sign- No parking fire lane",
+            "detail_url": "https://stock.adobe.com/my/images/sign-no-parking-fire-lane/143209102",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/43/20/91/360_F_143209102_BeIfcKUXzZjtzoBvmfspMgzLS5w8x2Pz.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park rules poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:57+08:00",
+            "displayed_results": 2,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "76141894",
+            "position": 2,
+            "title": "Etiqueta app lateral azul PARKING automovil",
+            "detail_url": "https://stock.adobe.com/my/images/etiqueta-app-lateral-azul-parking-automovil/76141894",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/76/14/18/360_F_76141894_smIFPtXaehxfUQUrLE1IiL2rasuS0GJj.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "park rules poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:58:57+08:00",
+            "displayed_results": 2,
+            "match_status": "误匹配",
+            "visual_observation": "蓝色图块将正面车辆与停车文字并置，适合停车场而非公园活动告示。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2 results for park rules poster in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "dog on leash in park",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=dog+on+leash+in+park&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:59:06+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3,
+        "cards": [
+          {
+            "asset_id": "541183334",
+            "position": 1,
+            "title": "The pretty girl walking her dog in the park with a leash while texting on her smartphone.",
+            "detail_url": "https://stock.adobe.com/my/images/the-pretty-girl-walking-her-dog-in-the-park-with-a-leash-while-texting-on-her-smartphone/541183334",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/41/18/33/360_F_541183334_wL8eCgygLoOkUS8gIYE9xJKs6r984KFQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "dog on leash in park",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:06+08:00",
+            "displayed_results": 3,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "245895303",
+            "position": 2,
+            "title": "Illustration of a girl playing with a dog. Girl teenager in a coat and hat, with a homeless gray dog. Flat cartoon style. My friend's logo. Illustrations for the shelter of homeless animals.",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-a-girl-playing-with-a-dog-girl-teenager-in-a-coat-and-hat-with-a-homeless-gray-dog-flat-cartoon-style-my-friend-s-logo-illustrations-for-the-shelter-of-homeless-animals/245895303",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/45/89/53/360_F_245895303_8f5gxG8TLFX9k6RQ911CYqfE85OUtass.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "dog on leash in park",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:06+08:00",
+            "displayed_results": 3,
+            "match_status": "部分相关",
+            "visual_observation": "多组冬装女孩和小狗横排演示玩耍、抱狗等情形，互动明确，但缺连续的牵绳和统一公园背景。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "16134653",
+            "position": 3,
+            "title": "dog walking",
+            "detail_url": "https://stock.adobe.com/my/images/dog-walking/16134653",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/16/13/46/360_F_16134653_K59hQF0kMNgmh5M9JsKP4R2YK4YKZB7j.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "dog on leash in park",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:06+08:00",
+            "displayed_results": 3,
+            "match_status": "直接相关",
+            "visual_observation": "白底上黑色侧面行人和小犬由一条斜线相连，绳清楚但犬在人物身后，无步道和专用说明区域。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3 results for dog on leash in park in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:59:15+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3702,
+        "cards": [
+          {
+            "asset_id": "874961762",
+            "position": 1,
+            "title": "AI symbol adorned with complex circuit layout on a white background. Surrounded by colorful, flowing elements 3D rendering.",
+            "detail_url": "https://stock.adobe.com/my/images/ai-symbol-adorned-with-complex-circuit-layout-on-a-white-background-surrounded-by-colorful-flowing-elements-3d-rendering/874961762",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/74/96/17/360_F_874961762_vX9OVmjjazdzt13C7LYMmUojgdM8lJEP.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "部分相关",
+            "visual_observation": "彩色环线围住浅色电路字形集中画面左端，余白大，能编码通用 AI 概念，没有来源或图注框。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "381443119",
+            "position": 2,
+            "title": "Conceptual illustration for AI concept. Digital human brain shaped with colorful lines",
+            "detail_url": "https://stock.adobe.com/my/images/conceptual-illustration-for-ai-concept-digital-human-brain-shaped-with-colorful-lines/381443119",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/81/44/31/360_F_381443119_URyPh34FLhextSUawLAWhBw3SJAaZK9t.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "871114903",
+            "position": 3,
+            "title": "Robot head with speech bubble in blue circle on white background. Chat Bot logo design concept. Cute robot icon with speech bubble. Support service bot. Vector illustration",
+            "detail_url": "https://stock.adobe.com/my/images/robot-head-with-speech-bubble-in-blue-circle-on-white-background-chat-bot-logo-design-concept-cute-robot-icon-with-speech-bubble-support-service-bot-vector-illustration/871114903",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/71/11/49/360_F_871114903_9ccnDWsgv2rmqMAKMgdhRj6SG25lcX6p.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "432800999",
+            "position": 4,
+            "title": "Big data and artificial intelligence concept. Machine learning and cyber mind domination concept in form of women face on dark blue technology background, 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/big-data-and-artificial-intelligence-concept-machine-learning-and-cyber-mind-domination-concept-in-form-of-women-face-on-dark-blue-technology-background-3d-illustration/432800999",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/32/80/09/360_F_432800999_Q3DJea53JaT3fWLC3OyGNB63MmMuP45f.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "450783106",
+            "position": 5,
+            "title": "Artificial Intelligence Illustration concept. Flat illustration isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/artificial-intelligence-illustration-concept-flat-illustration-isolated-on-white-background/450783106",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/50/78/31/360_F_450783106_cNfGUiPSBZ63Npgj4hlEDHE68jHq1FkG.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "432173677",
+            "position": 6,
+            "title": "Cyber big data flow. Blockchain data fields. Network line connect stream. Concept of AI technology, digital communication, science research, 3D illustration music waves",
+            "detail_url": "https://stock.adobe.com/my/images/cyber-big-data-flow-blockchain-data-fields-network-line-connect-stream-concept-of-ai-technology-digital-communication-science-research-3d-illustration-music-waves/432173677",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/32/17/36/360_F_432173677_DAac6SfrJRLlTQoN4wiZxQDwSrWH4En8.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "818624403",
+            "position": 7,
+            "title": "Ai Chat bot technology concept, people chatting with robot, asking questions and receiving answers. AI assistant support",
+            "detail_url": "https://stock.adobe.com/my/images/ai-chat-bot-technology-concept-people-chatting-with-robot-asking-questions-and-receiving-answers-ai-assistant-support/818624403",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/18/62/44/360_F_818624403_pejSzKw63jA6VQO51EU7IyyjZ52fJLPx.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "285865594",
+            "position": 8,
+            "title": "3D Rendering of Artificial Intelligence hardware concept. Glowing blue brain circuit on microchip on computer motherboard. For big data processing, ai trading, machine learning, technology background",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-artificial-intelligence-hardware-concept-glowing-blue-brain-circuit-on-microchip-on-computer-motherboard-for-big-data-processing-ai-trading-machine-learning-technology-background/285865594",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/85/86/55/360_F_285865594_6dcCWPnRGbcUxxi8pInbGAovygHb85Q4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "619141434",
+            "position": 9,
+            "title": "Watercolor of Tropical spring floral green leaves and flowers s isolated on transparent png background, bouquets greeting or wedding card decoration, with Generative Ai.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-of-tropical-spring-floral-green-leaves-and-flowers-s-isolated-on-transparent-png-background-bouquets-greeting-or-wedding-card-decoration-with-generative-ai/619141434",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/19/14/14/360_F_619141434_EfWK8djm0kRKUAAp01CzWfwVc8UW7F1i.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1063111999",
+            "position": 10,
+            "title": "Data-driven AI and analytics concept with neural networks, machine learning, and big data stream. Illustrate data flow technology and science for predictive systems, ideal for innovation and business.",
+            "detail_url": "https://stock.adobe.com/my/images/data-driven-ai-and-analytics-concept-with-neural-networks-machine-learning-and-big-data-stream-illustrate-data-flow-technology-and-science-for-predictive-systems-ideal-for-innovation-and-business/1063111999",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/63/11/19/360_F_1063111999_fearjbJ7PMcy8AJ8IZuP4HlmaQRcGKS0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:15+08:00",
+            "displayed_results": 3702,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3,702 results for AI illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI disclosure illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+disclosure+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:59:24+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "336019430",
+            "position": 1,
+            "title": "Gamer anatomy revealed / 3D illustration of detailed robot torso connected to alien machinery",
+            "detail_url": "https://stock.adobe.com/my/images/gamer-anatomy-revealed-3d-illustration-of-detailed-robot-torso-connected-to-alien-machinery/336019430",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/36/01/94/360_F_336019430_78yNKEIVmFi1JFjFOLqxWLMPdpyoChW9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "误匹配",
+            "visual_observation": "红蓝光下的机器人胸腔与机械构件占满图，偏科幻角色材质，不支持披露。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "231565489",
+            "position": 2,
+            "title": "Robot working on modification of human's brain and intelligence aspect",
+            "detail_url": "https://stock.adobe.com/my/images/robot-working-on-modification-of-human-s-brain-and-intelligence-aspect/231565489",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/31/56/54/360_F_231565489_OK3FDE6EKAep36XACvv3QCqxd0YsxUyC.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "部分相关",
+            "visual_observation": "蓝底上白色机器人伸手触一团节点组成的大脑，人物与脑图关系突出，没有图注。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "183491689",
+            "position": 3,
+            "title": "double exposure woman and polygonal space",
+            "detail_url": "https://stock.adobe.com/my/images/double-exposure-woman-and-polygonal-space/183491689",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/83/49/16/360_F_183491689_ijVlxpRP6Pssft4z5N7boNJZDH43Ijcq.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268966614",
+            "position": 4,
+            "title": "Robotic woman cyborg face representing artificial intelligence 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/robotic-woman-cyborg-face-representing-artificial-intelligence-3d-rendering/268966614",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/96/66/360_F_268966614_bXCTYLKQdGZE7Kkx1ZMxWOildhGbQwRs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "271523410",
+            "position": 5,
+            "title": "Australia Network data security cloud computing Internet of things IOT technology - Conceptual 3D render",
+            "detail_url": "https://stock.adobe.com/my/images/australia-network-data-security-cloud-computing-internet-of-things-iot-technology-conceptual-3d-render/271523410",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/71/52/34/360_F_271523410_M9HOO5NMzWhhy6SenCINzGFm2oTftpN5.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "135142358",
+            "position": 6,
+            "title": "double exposure image of virtual human 3dillustration",
+            "detail_url": "https://stock.adobe.com/my/images/double-exposure-image-of-virtual-human-3dillustration/135142358",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/35/14/23/360_F_135142358_Yktf0u06ZZDyLQVWCCcnmmsaGhnu92VY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "332071909",
+            "position": 7,
+            "title": "AI artificial intelligence digital network computer technology 3D illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/ai-artificial-intelligence-digital-network-computer-technology-3d-illustration/332071909",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/32/07/19/360_F_332071909_QuccqkWcqUI4NCmw4KaRVOLPlVO5mWO3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "部分相关",
+            "visual_observation": "深蓝的数字人头像靠右，发亮线条从左汇聚，缺具体内容对象和披露文字布局。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "321763511",
+            "position": 8,
+            "title": "Artificial intelligence (AI), machine learning and modern computer technologies concepts. Business, Technology, Internet and network concept.",
+            "detail_url": "https://stock.adobe.com/my/images/artificial-intelligence-ai-machine-learning-and-modern-computer-technologies-concepts-business-technology-internet-and-network-concept/321763511",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/21/76/35/360_F_321763511_WTlrVVbjA3FL1EuAnWdevSgbDmmIesf0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "777201697",
+            "position": 9,
+            "title": "XAI 3D rendering futuristic droid robot technology development, artificial intelligence AI, and machine learning concept. Global robotic bionic science research for future of human life.",
+            "detail_url": "https://stock.adobe.com/my/images/xai-3d-rendering-futuristic-droid-robot-technology-development-artificial-intelligence-ai-and-machine-learning-concept-global-robotic-bionic-science-research-for-future-of-human-life/777201697",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/77/20/16/360_F_777201697_9OO1lcwHCnzhFiA1xNk8dLAH9sZdZMMX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "298229043",
+            "position": 10,
+            "title": "Abstract digital human face.  Artificial intelligence concept of big data or cyber security. 3D illustration",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-digital-human-face-artificial-intelligence-concept-of-big-data-or-cyber-security-3d-illustration/298229043",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/98/22/90/360_F_298229043_wAszh0wQk1IehAAu7YZx9DsXOTyGg0mT.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "AI disclosure illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:24+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for AI disclosure illustration in images",
+          "We found few exact matches for AI disclosure illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "query": "AI generated content label",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=AI+generated+content+label&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:59:33+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Icons",
+        "query": "information desk icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=information+desk+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T05:01:59+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 223,
+        "cards": [
+          {
+            "asset_id": "612266178",
+            "position": 1,
+            "title": "Question support concept - Question and answer speech bubbles",
+            "detail_url": "https://stock.adobe.com/my/images/question-support-concept-question-and-answer-speech-bubbles/612266178",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/12/26/61/360_F_612266178_eTnYC6Bkr0XYgW0cU1BhQ4kXzuBUfWwe.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "536743792",
+            "position": 2,
+            "title": "Help desk banner web icon vector illustration concept with icon of support, troube ticket, information, advice, take notes, service and solutions",
+            "detail_url": "https://stock.adobe.com/my/images/help-desk-banner-web-icon-vector-illustration-concept-with-icon-of-support-troube-ticket-information-advice-take-notes-service-and-solutions/536743792",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/36/74/37/360_F_536743792_Epf5Ca47rm70ouo8pBI5O70AoKmaId1x.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268269484",
+            "position": 3,
+            "title": "information icon",
+            "detail_url": "https://stock.adobe.com/my/images/information-icon/268269484",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/26/94/360_F_268269484_x9o83Uhp2FNghGAzK3i76hYEo6Y0etjR.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "618443627",
+            "position": 4,
+            "title": "Helpdesk call center customer service icon chat phone contact bubble social media on isolated background. Support consultant talk concept. minimal cartoon cute smooth. 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/helpdesk-call-center-customer-service-icon-chat-phone-contact-bubble-social-media-on-isolated-background-support-consultant-talk-concept-minimal-cartoon-cute-smooth-3d-render-illustration/618443627",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/18/44/36/360_F_618443627_VNtARNvm1SyIS9gJLeTJ64EoOMpbjVRs.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "部分相关",
+            "visual_observation": "紫色耳麦与话筒单体居中贴白底，能表示远程客服，缺真实服务台与地图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "303709607",
+            "position": 5,
+            "title": "helpdesk icon",
+            "detail_url": "https://stock.adobe.com/my/images/helpdesk-icon/303709607",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/03/70/96/360_F_303709607_jej2vS2nhbipDJ5fz9yWy1a69Ehsxb6W.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "705335930",
+            "position": 6,
+            "title": "3D Isometric Flat  Conceptual Illustration of Question And Answers, Online Support Center",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-question-and-answers-online-support-center/705335930",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/05/33/59/360_F_705335930_7Jlmy45Zb61B6hbbWZg9yqF9TPPzcn8C.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "328727076",
+            "position": 7,
+            "title": "Metal telephone, envelope letter and e-mail symbols on black background, contact us symbols or banner",
+            "detail_url": "https://stock.adobe.com/my/images/metal-telephone-envelope-letter-and-e-mail-symbols-on-black-background-contact-us-symbols-or-banner/328727076",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/28/72/70/360_F_328727076_JNeejVEmVSqtwaw5ktXBzTK7raiRSk3c.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "530702998",
+            "position": 8,
+            "title": "reception , front desk, check-in counter icon / public information symbol (png)",
+            "detail_url": "https://stock.adobe.com/my/images/reception-front-desk-check-in-counter-icon-public-information-symbol-png/530702998",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/30/70/29/360_F_530702998_622LP0etoFxhNXKRr3cgOhuZGgAeGaDB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "276792877",
+            "position": 9,
+            "title": "Question mark bubble icon abstract blue background illustration design",
+            "detail_url": "https://stock.adobe.com/my/images/question-mark-bubble-icon-abstract-blue-background-illustration-design/276792877",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/76/79/28/360_F_276792877_Cbh6bDrZaHVmkglpqSbMBDSIyYR5CZ1E.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "398983780",
+            "position": 10,
+            "title": "Computer keyboard, typing icon. Line icon for programming, office work, freelance typing concept.",
+            "detail_url": "https://stock.adobe.com/my/images/computer-keyboard-typing-icon-line-icon-for-programming-office-work-freelance-typing-concept/398983780",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/98/98/37/360_F_398983780_NnnvtK7UAfwrdWejrVooq6JULtNrwAz9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "information desk icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:01:59+08:00",
+            "displayed_results": 223,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "223 results for information desk icon in images"
+        ],
+        "prior_capture_status": "请求失败",
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "visitor information sign",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=visitor+information+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T04:59:51+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 7,
+        "cards": [
+          {
+            "asset_id": "80609269",
+            "position": 1,
+            "title": "Informationsschild",
+            "detail_url": "https://stock.adobe.com/my/images/informationsschild/80609269",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/80/60/92/360_F_80609269_JaAqOKDpL8jzZP39MTgNbRJ8ji2wJHXT.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "直接相关",
+            "visual_observation": "蓝天中右侧立起蓝色方牌和白色小写 i，标识清楚，未明确可领取的地图或访客任务。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "272366118",
+            "position": 2,
+            "title": "Text sign showing First Time Here. Conceptual photo Never been in this place before special treatment for new Blank Diamond Shape Color Road Warning Signage with One Leg Stand photo",
+            "detail_url": "https://stock.adobe.com/my/images/text-sign-showing-first-time-here-conceptual-photo-never-been-in-this-place-before-special-treatment-for-new-blank-diamond-shape-color-road-warning-signage-with-one-leg-stand-photo/272366118",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/72/36/61/360_F_272366118_ceHIGYo3Y8aeGgxAahqKhWsqzwjYt2jL.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "275404920",
+            "position": 3,
+            "title": "Logo parking, Parking Icon, Parking Road Sign",
+            "detail_url": "https://stock.adobe.com/my/images/logo-parking-parking-icon-parking-road-sign/275404920",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/75/40/49/360_F_275404920_DwzATHPM8yVkHzyPPptyxvim8Pdw16J4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "482197656",
+            "position": 4,
+            "title": "Identification badge symbol icon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/identification-badge-symbol-icon-illustration/482197656",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/82/19/76/360_F_482197656_D6kNbCLhNP2vTc4Io9x5IwCjL8ivP7Eo.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "81349204",
+            "position": 5,
+            "title": "Pay per Lead",
+            "detail_url": "https://stock.adobe.com/my/images/pay-per-lead/81349204",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/34/92/360_F_81349204_9B7Jtj4RZp37LfpADRgwNv4HzczVUqDT.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "275404915",
+            "position": 6,
+            "title": "Logo parking, Parking Icon, Parking Road Sign",
+            "detail_url": "https://stock.adobe.com/my/images/logo-parking-parking-icon-parking-road-sign/275404915",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/75/40/49/360_F_275404915_m4ykhZ4feVtgkXDrOVMoQ0QnLcUBMAky.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "282893800",
+            "position": 7,
+            "title": "Conceptual hand writing showing Registration. Business photo showcasing Action or process of registering or being registered Subscribe.",
+            "detail_url": "https://stock.adobe.com/my/images/conceptual-hand-writing-showing-registration-business-photo-showcasing-action-or-process-of-registering-or-being-registered-subscribe/282893800",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/82/89/38/360_F_282893800_ar4clwJyt25jAzII48fJwHOjfrGKfQ56.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T04:59:51+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "7 results for visitor information sign in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "help desk pictogram",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=help+desk+pictogram&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-10T05:00:01+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 11,
+        "cards": [
+          {
+            "asset_id": "612266178",
+            "position": 1,
+            "title": "Question support concept - Question and answer speech bubbles",
+            "detail_url": "https://stock.adobe.com/my/images/question-support-concept-question-and-answer-speech-bubbles/612266178",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/12/26/61/360_F_612266178_eTnYC6Bkr0XYgW0cU1BhQ4kXzuBUfWwe.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "部分相关",
+            "visual_observation": "橙色问号和蓝色省略号对话泡错置，便于在线咨询，却没有实体柜台或地图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "268269484",
+            "position": 2,
+            "title": "information icon",
+            "detail_url": "https://stock.adobe.com/my/images/information-icon/268269484",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/26/94/360_F_268269484_x9o83Uhp2FNghGAzK3i76hYEo6Y0etjR.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "492019750",
+            "position": 3,
+            "title": "Receptionist vector icon illustration sign",
+            "detail_url": "https://stock.adobe.com/my/images/receptionist-vector-icon-illustration-sign/492019750",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/92/01/97/360_F_492019750_kep3Im26QZHGja5HsnyVidLstAHzMfZ6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "未取得预览（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "101376428",
+            "position": 4,
+            "title": "Black And White Customer Support Icon Set",
+            "detail_url": "https://stock.adobe.com/my/images/black-and-white-customer-support-icon-set/101376428",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/01/37/64/360_F_101376428_8zvdbRzDKwj5kDuZ9X4P1R8Kx75t6Gn4.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "104525850",
+            "position": 5,
+            "title": "Business customer care service concept flat icons set of contact us support help desk phone call and website click for infographics design web elements vector illustration",
+            "detail_url": "https://stock.adobe.com/my/images/business-customer-care-service-concept-flat-icons-set-of-contact-us-support-help-desk-phone-call-and-website-click-for-infographics-design-web-elements-vector-illustration/104525850",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/04/52/58/360_F_104525850_ch34jlnKEPq5kZzbOF6kGUA4BLMD5tGY.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "部分相关",
+            "visual_observation": "方形蓝底内戴耳机的人坐在电脑后，右上小对话泡，显示客服而非自助取纸图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "290623347",
+            "position": 6,
+            "title": "Info speech bubble symbol",
+            "detail_url": "https://stock.adobe.com/my/images/info-speech-bubble-symbol/290623347",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/90/62/33/360_F_290623347_GGfXTuO3fRaubRDCNGcRQOSHGrVCN49U.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "107822248",
+            "position": 7,
+            "title": "Hotel check-in detailed flat color icon",
+            "detail_url": "https://stock.adobe.com/my/images/hotel-check-in-detailed-flat-color-icon/107822248",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/07/82/22/360_F_107822248_CTvcdWiYLtxjaRyVIVKapqYFU1IQh7Rk.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268269508",
+            "position": 8,
+            "title": "information icon",
+            "detail_url": "https://stock.adobe.com/my/images/information-icon/268269508",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/68/26/95/360_F_268269508_nLfHElVhNclMJb9IK4oLwQa0mUrX61uk.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268269493",
+            "position": 9,
+            "title": "information icon",
+            "detail_url": "https://stock.adobe.com/my/images/information-icon/268269493",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/26/94/360_F_268269493_3f6bl7Qw0yuwVI19FQzj9Z1snHUK5lly.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "69491892",
+            "position": 10,
+            "title": "Customer Support Service",
+            "detail_url": "https://stock.adobe.com/my/images/customer-support-service/69491892",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/69/49/18/360_F_69491892_U7uRxAIKbwgcNSrRCgFKQaNMDnxOxKIH.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "help desk pictogram",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-10T05:00:01+08:00",
+            "displayed_results": 11,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "11 results for help desk pictogram in images",
+          "We found few exact matches for help desk pictogram. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "phone charging illustration",
+          "asset_ids": [
+            "801348415",
+            "824036626",
+            "762553209",
+            "219234274"
+          ],
+          "positions": [
+            1,
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "query": "wireless charging illustration",
+          "asset_ids": [
+            "243563416",
+            "265986038"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "wireless charger guide",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "park illustration",
+          "asset_ids": [
+            "1262083125",
+            "339118924",
+            "219668253",
+            "309229038"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "park rules poster",
+          "asset_ids": [
+            "143209102",
+            "76141894"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "dog on leash in park",
+          "asset_ids": [
+            "541183334",
+            "245895303",
+            "16134653"
+          ],
+          "positions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "query": "AI illustration",
+          "asset_ids": [
+            "874961762",
+            "381443119",
+            "432173677",
+            "818624403"
+          ],
+          "positions": [
+            1,
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "query": "AI disclosure illustration",
+          "asset_ids": [
+            "336019430",
+            "231565489",
+            "332071909",
+            "321763511"
+          ],
+          "positions": [
+            1,
+            2,
+            7,
+            8
+          ]
+        },
+        {
+          "query": "AI generated content label",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "information desk icon",
+          "asset_ids": [
+            "536743792",
+            "618443627",
+            "303709607"
+          ],
+          "positions": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "visitor information sign",
+          "asset_ids": [
+            "80609269",
+            "272366118"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "help desk pictogram",
+          "asset_ids": [
+            "612266178",
+            "268269484",
+            "104525850",
+            "268269508"
+          ],
+          "positions": [
+            1,
+            2,
+            5,
+            8
+          ]
+        }
+      ],
+      "additional_sampling": [
+        {
+          "query": "help desk pictogram",
+          "asset_ids": [
+            "492019750"
+          ],
+          "positions": [
+            3
+          ],
+          "reason": "补看最接近领取地图候选的实际接待员图标。"
+        }
+      ],
+      "preview_retry_rule": "无 HTTP 响应的预览可选作一次低频重试。优先重试帮助鉴别宽词近邻的条目。遇到验证、限流或封锁停止访问受阻页面。",
+      "external_scope": "外部实看五项，包括充电说明、两份公园资料、AI 披露示例及场馆领图指南，另计。",
+      "query_retry_note": "图标宽词首取超时，恢复后记录新的查询采集时间。每个查询仍只保留一份有卡快照。"
+    },
+    "statistics": {
+      "raw_cards": 79,
+      "unique_assets": 76,
+      "preview_attempted": 33,
+      "preview_completed": 16,
+      "preview_failed_or_unclear": 17,
+      "preview_not_attempted": 43,
+      "visual_coverage_percent": 21.1,
+      "per_category": {
+        "Technology": {
+          "raw_cards": 17,
+          "unique_assets": 16,
+          "preview_attempted": 6,
+          "preview_completed": 3,
+          "preview_failed_or_unclear": 3,
+          "not_attempted": 10,
+          "coverage_percent": 18.8
+        },
+        "Nature": {
+          "raw_cards": 15,
+          "unique_assets": 15,
+          "preview_attempted": 9,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 4,
+          "not_attempted": 6,
+          "coverage_percent": 33.3
+        },
+        "Artificial Intelligence": {
+          "raw_cards": 20,
+          "unique_assets": 20,
+          "preview_attempted": 8,
+          "preview_completed": 4,
+          "preview_failed_or_unclear": 4,
+          "not_attempted": 12,
+          "coverage_percent": 20.0
+        },
+        "Icons": {
+          "raw_cards": 27,
+          "unique_assets": 25,
+          "preview_attempted": 10,
+          "preview_completed": 4,
+          "preview_failed_or_unclear": 6,
+          "not_attempted": 15,
+          "coverage_percent": 16.0
+        }
+      },
+      "repeated_ids": {
+        "265986038": 2,
+        "612266178": 2,
+        "268269484": 2
+      }
+    },
+    "history": {
+      "verified_main": "34e6d1f85f4cb7dec34b62087298ac9ecd5e52ce",
+      "incoming_files": 135,
+      "incoming_assets": 1021,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 152,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "公开未登录，逐请求采集。无线充电指南和 AI 标签补查无可提取卡。图标宽词初取超时，复查获得卡片。节选预览只说明已检查的构图、留白和误匹配，透明、原图细节、销量、下载量及完整供给分布仍未知。未同步稿件和审核材料不在可核对范围。",
+    "official_hub_signal": "Adobe Artist Hub 创意组件征集涵盖网站、界面、演示和图表利用的图标，以及可复用的背景和视觉组件；本轮测试实物情境与可编辑文字区域。",
+    "category_rotation_evidence": {
+      "Technology": "2026-12-07",
+      "Nature": "2026-12-07",
+      "Artificial Intelligence": "2026-12-07",
+      "Icons": "2026-12-07"
+    },
+    "external_visual_evidence": [
+      {
+        "reference_id": "T-EXT-01",
+        "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+        "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+      },
+      {
+        "reference_id": "N-EXT-01",
+        "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+        "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+      },
+      {
+        "reference_id": "N-EXT-02",
+        "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+        "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+      },
+      {
+        "reference_id": "A-EXT-01",
+        "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+        "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+        "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+      },
+      {
+        "reference_id": "I-EXT-01",
+        "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+        "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Phone Sliding toward the Center of a Charging Pad",
+        "target_buyer": "设备配件零售与技术支持",
+        "design_reuse_cases": [
+          "无线充电使用说明",
+          "充电排查横幅"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "俯视手机与圆角矩形充电垫，从短边露出一段可辨边缘，用触碰上角的单指说明向中心微移，右栏可放说明",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "与 Adobe 243563416 的家具上无线充电标题及旧 Earbud Settling onto Two Charging Contacts 分开，画中只有平面横移且没有裸露触点",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "设备配件零售与技术支持可在无线充电使用说明、充电排查横幅使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "俯视手机与圆角矩形充电垫，从短边露出一段可辨边缘，用触碰上角的单指说明向中心微移，右栏可放说明",
+          "decision": "与 Adobe 243563416 的家具上无线充电标题及旧 Earbud Settling onto Two Charging Contacts 分开，画中只有平面横移且没有裸露触点",
+          "material_and_4K": "手机接触垫面，壳边和垫边各有清楚轮廓。右侧能放短指引。与带充电图标或电量图的案例分开。"
+        },
+        "public_similarity_sources": [
+          "https://stock.adobe.com/my/images/3d-illustration-of-smartphone-charged-by-wireless-charger-on-wardrobe/243563416"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Charging Stand with Two Placement Guides",
+        "target_buyer": "配件图文和售后",
+        "design_reuse_cases": [
+          "站式充电指引",
+          "手机支架电商横幅"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "让机身竖直靠板，露出下托口并留旁注位置",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需同真实支架外形与近邻复核，和 C01 的位置排查放在同轮可能任务重叠",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "配件图文和售后可在站式充电指引、手机支架电商横幅使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "让机身竖直靠板，露出下托口并留旁注位置",
+          "decision": "需同真实支架外形与近邻复核，和 C01 的位置排查放在同轮可能任务重叠"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Phone Case Set Beside a Pale Charging Pad",
+        "target_buyer": "售后支援与消费电子编辑",
+        "design_reuse_cases": [
+          "充电兼容性说明",
+          "配件教程头图"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "把拆开的外壳与手机分别融入盒形留白下边，形成容易辨认的三件物关系",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "壳的兼容条件因设备而异，缺独立买家画面证据",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "售后支援与消费电子编辑可在充电兼容性说明、配件教程头图使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "把拆开的外壳与手机分别融入盒形留白下边，形成容易辨认的三件物关系",
+          "decision": "壳的兼容条件因设备而异，缺独立买家画面证据"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Shared Charging Surface at a Worktable Edge",
+        "target_buyer": "办公室设备商物料团队",
+        "design_reuse_cases": [
+          "共用空间设备指南",
+          "内部门户横图"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "在桌缘给手机布置单独的落台区，水平分出说明栏",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需区分实际支持无线充电的工作台与普通家具",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "办公室设备商物料团队可在共用空间设备指南、内部门户横图使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "在桌缘给手机布置单独的落台区，水平分出说明栏",
+          "decision": "需区分实际支持无线充电的工作台与普通家具"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Thin Pad Kept Clear of Small Desk Objects",
+        "target_buyer": "生活科技编辑",
+        "design_reuse_cases": [
+          "桌边整理指南",
+          "充电设备安全提示配图"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "把散置物品压到底边，并为垫四周留可读的操作间隙",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需实际说明为什么让垫周清空，画面容易读成静物",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "生活科技编辑可在桌边整理指南、充电设备安全提示配图使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "把散置物品压到底边，并为垫四周留可读的操作间隙",
+          "decision": "需实际说明为什么让垫周清空，画面容易读成静物"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "Two Earbud Contacts under an Open Charging Case",
+        "target_buyer": "音频售后与数码门店",
+        "design_reuse_cases": [
+          "售后说明头图",
+          "耳机充电排查"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "改开盖角度并重画金属点",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Earbud Settling onto Two Charging Contacts 已覆盖",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "音频售后与数码门店可在售后说明头图、耳机充电排查使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "改开盖角度并重画金属点",
+          "decision": "旧 Earbud Settling onto Two Charging Contacts 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ]
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "A Bright Phone Battery Floating above an Empty Desk",
+        "target_buyer": "消费电子及充电配件",
+        "design_reuse_cases": [
+          "充电促销",
+          "数字电量说明"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "改变电池高亮和桌面色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 265986038 包含桌面、手机和电池关系；只改变颜色与浮起位置无法创造独立用途",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "消费电子及充电配件可在充电促销、数字电量说明使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "改变电池高亮和桌面色",
+          "decision": "Adobe 265986038 包含桌面、手机和电池关系；只改变颜色与浮起位置无法创造独立用途"
+        },
+        "public_similarity_sources": [
+          "https://stock.adobe.com/my/images/charging-of-a-mobile-phone-battery-concept-smartphone-and-battery-charge-indicator-on-black-wooden-table/265986038"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "theme": "Transparent Charging Rings for Product Overlays",
+        "target_buyer": "硬件电商与视频设计",
+        "design_reuse_cases": [
+          "产品视频覆层",
+          "网站机型叠图"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "将线圈符号拆成独立透明覆层",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖真实透明和可分离覆盖",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "硬件电商与视频设计可在产品视频覆层、网站机型叠图使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "将线圈符号拆成独立透明覆层",
+          "decision": "依赖真实透明和可分离覆盖"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Slack Leash between Walker and Dog on the Park Path",
+        "target_buyer": "公园访客中心与社区物业",
+        "design_reuse_cases": [
+          "公共步道礼仪牌",
+          "宠物友好场地说明横图"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "同向人犬留出可辨的一段松弛绳弧，与远处草地和树干分开，使文字无需解释谁牵着犬",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "与普通遛狗或狗图标的区别是绳端与低位步道同时可读；场地规定由买家另排",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "公园访客中心与社区物业可在公共步道礼仪牌、宠物友好场地说明横图使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "同向人犬留出可辨的一段松弛绳弧，与远处草地和树干分开，使文字无需解释谁牵着犬",
+          "decision": "与普通遛狗或狗图标的区别是绳端与低位步道同时可读；场地规定由买家另排",
+          "material_and_4K": "牵绳必须连在人手及犬背胸背带，绳体前后不被树干或草纹吞没。右侧保留公园自填文字。"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Dog Waiting at the Edge of a Marked Path",
+        "target_buyer": "社区物业与景区设计",
+        "design_reuse_cases": [
+          "游线提醒",
+          "公园入口规则页"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "沿步道路缘布置站定犬与主人鞋尖，表达临界线前等候",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C09 均为牵绳提醒，需要确认有必要区分止步",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "社区物业与景区设计可在游线提醒、公园入口规则页使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "沿步道路缘布置站定犬与主人鞋尖，表达临界线前等候",
+          "decision": "与 C09 均为牵绳提醒，需要确认有必要区分止步"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Dog Waste Bin Beside a Low Trail Fence",
+        "target_buyer": "公园运营和物业管理",
+        "design_reuse_cases": [
+          "设施位置图",
+          "步道维护通知"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "将装袋动作集中到低栏侧而让垃圾桶不占行进路线",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需实际设施例证明站位与廊道分隔",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "公园运营和物业管理可在设施位置图、步道维护通知使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "将装袋动作集中到低栏侧而让垃圾桶不占行进路线",
+          "decision": "需实际设施例证明站位与廊道分隔"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Gate Opening into a Dog Exercise Area",
+        "target_buyer": "公共用地管理者",
+        "design_reuse_cases": [
+          "入口使用卡",
+          "社区宠物页"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "两个围栏模块成清晰门形，仅从一处开口进场",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "实际双门和单门设计不同，需进一步核实用途",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "公共用地管理者可在入口使用卡、社区宠物页使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "两个围栏模块成清晰门形，仅从一处开口进场",
+          "decision": "实际双门和单门设计不同，需进一步核实用途"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Dog Water Bowl at a Park Rest Point",
+        "target_buyer": "市政访客信息与宠物品牌",
+        "design_reuse_cases": [
+          "饮水点说明",
+          "活动建议卡"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "将碗放在台阶低位，说明人和犬用水位置不同",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "实际公园是否有固定宠物水盆需另查",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "市政访客信息与宠物品牌可在饮水点说明、活动建议卡使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "将碗放在台阶低位，说明人和犬用水位置不同",
+          "decision": "实际公园是否有固定宠物水盆需另查"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Forked Path in Dry Meadow Grass",
+        "target_buyer": "景区排版和旅游文章",
+        "design_reuse_cases": [
+          "路线头图",
+          "公园远足海报"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "只换草色，保留分岔线",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已覆盖通用路线焦点",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "景区排版和旅游文章可在路线头图、公园远足海报使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "只换草色，保留分岔线",
+          "decision": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已覆盖通用路线焦点"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "A Woodland Lake with Binoculars on a Rail",
+        "target_buyer": "户外活动编辑",
+        "design_reuse_cases": [
+          "公园海报",
+          "社群活动帖"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "只换水面颜色和镜筒尺度",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Binoculars on a Rail Above a Quiet Birding Pond 已覆盖",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "户外活动编辑可在公园海报、社群活动帖使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "只换水面颜色和镜筒尺度",
+          "decision": "旧 Binoculars on a Rail Above a Quiet Birding Pond 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ]
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "theme": "Transparent Walking Dog and Person Sticker",
+        "target_buyer": "宠物社交频道和社区活动",
+        "design_reuse_cases": [
+          "视频叠图",
+          "可换背景卡片"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "把人、犬和绳分别做成透明层",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "真实透明及拆层是用途前提",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "宠物社交频道和社区活动可在视频叠图、可换背景卡片使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "把人、犬和绳分别做成透明层",
+          "decision": "真实透明及拆层是用途前提"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "Illustrated Scene with a Dedicated Disclosure Band",
+        "target_buyer": "出版与创作者培训团队",
+        "design_reuse_cases": [
+          "媒体素养讲义",
+          "图像来源说明页"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "把同一个虚构山谷场景的网格草稿和描绘表面以一条明确斜缝结合，同时在图框内部下缘保留独立披露栏",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字交付条件下草稿对成品也可能被读成普通美术过程；需确认 Adobe 近邻与更贴近图注的示例",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "出版与创作者培训团队可在媒体素养讲义、图像来源说明页使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "把同一个虚构山谷场景的网格草稿和描绘表面以一条明确斜缝结合，同时在图框内部下缘保留独立披露栏",
+          "decision": "无字交付条件下草稿对成品也可能被读成普通美术过程；需确认 Adobe 近邻与更贴近图注的示例"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "An Empty Caption Row Anchored under a Sample Illustration",
+        "target_buyer": "编辑流程和数字素养作者",
+        "design_reuse_cases": [
+          "出版制作讲义",
+          "内容指南截图替代图"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "在图框下方设置连续连接底线和偏左小标记，让读者知道备注所指图像",
+        "topic_score": 84,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字时缺 AI 来源指向，且与 C17 任务相近",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "编辑流程和数字素养作者可在出版制作讲义、内容指南截图替代图使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "在图框下方设置连续连接底线和偏左小标记，让读者知道备注所指图像",
+          "decision": "无字时缺 AI 来源指向，且与 C17 任务相近"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "A Caption Area Serving Two Images with Separate Origins",
+        "target_buyer": "数字培训和新闻编辑",
+        "design_reuse_cases": [
+          "来源识读课程",
+          "原创素材检查页"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "两张图下各留一块独立写字区域，提示每图分别登记",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可能与普通左右对照模板同质；不同来源需补真实呈现方式",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "数字培训和新闻编辑可在来源识读课程、原创素材检查页使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "两张图下各留一块独立写字区域，提示每图分别登记",
+          "decision": "可能与普通左右对照模板同质；不同来源需补真实呈现方式"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "A Neutral Banner for Creator Disclosure Basics",
+        "target_buyer": "内容团队和教学作者",
+        "design_reuse_cases": [
+          "制作指南头图",
+          "自媒体工作坊页眉"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "将一个虚构样片与边缘留出的上下文栏并行，给讲师排简短标题",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "有用途但没有特定动作，和 C17 部分重叠",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "内容团队和教学作者可在制作指南头图、自媒体工作坊页眉使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "将一个虚构样片与边缘留出的上下文栏并行，给讲师排简短标题",
+          "decision": "有用途但没有特定动作，和 C17 部分重叠"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "A Picture Card beside a Visible Source Note Margin",
+        "target_buyer": "编辑与媒体审校",
+        "design_reuse_cases": [
+          "编辑部 SOP",
+          "来源示范海报"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "在一张长图外放一块横向边注留白，避免盖住原图",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要明确图注还是一般注解，防止变成空白UI示意",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "编辑与媒体审校可在编辑部 SOP、来源示范海报使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "在一张长图外放一块横向边注留白，避免盖住原图",
+          "decision": "需要明确图注还是一般注解，防止变成空白UI示意"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "A Glowing AI Brain and Generic Circuit Board",
+        "target_buyer": "科技宣传编辑",
+        "design_reuse_cases": [
+          "AI 专题头图",
+          "活动推广页"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "只调整灯色与脑轮廓位置",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 332071909 与 231565489 已覆盖数字头像和节点脑形，改色不能表达披露",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "科技宣传编辑可在AI 专题头图、活动推广页使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "只调整灯色与脑轮廓位置",
+          "decision": "Adobe 332071909 与 231565489 已覆盖数字头像和节点脑形，改色不能表达披露"
+        },
+        "public_similarity_sources": [
+          "https://stock.adobe.com/my/images/ai-artificial-intelligence-digital-network-computer-technology-3d-illustration/332071909"
+        ]
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "A Task Card Lifted out of an AI Meeting Summary",
+        "target_buyer": "协作软件编辑",
+        "design_reuse_cases": [
+          "会议培训页",
+          "办公流程摘要"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "更换原版的纸张角度和阴影",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 One Action Card Lifted Out of an AI Meeting Recap 已覆盖",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "协作软件编辑可在会议培训页、办公流程摘要使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "更换原版的纸张角度和阴影",
+          "decision": "旧 One Action Card Lifted Out of an AI Meeting Recap 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Artificial Intelligence",
+        "base_topic": "生成图来源标识与图注版式",
+        "theme": "Transparent Disclosure Badges for Video Compositing",
+        "target_buyer": "后期编辑与内容培训",
+        "design_reuse_cases": [
+          "贴于视频画面",
+          "直播信息条"
+        ],
+        "reference_asset_ids": [
+          "874961762",
+          "336019430",
+          "332071909"
+        ],
+        "observed_useful_features": "低密度图像有利于说明文字；公开实例把制作信息做成有字独立栏。",
+        "observed_similarity_risk": "电路、芯片、机器人和科幻人物只能说明科技，缺字条件下很难证明是披露用途。",
+        "distinctiveness": "将披露提示拆成可叠层的胶囊条",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "核心用途依赖真实透明，与此流程不符",
+        "demand_context_sources": [
+          "https://support.google.com/youtube/answer/14328491?co=GENIE.Platform%3DDesktop&hlpl=",
+          "https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "A-EXT-01",
+            "url": "https://blog.youtube/news-and-events/disclosing-ai-generated-content/",
+            "preview_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/blog-gtm_sd_2x_1.width-500.format-webp.webp",
+            "visual": "官方示例用手机短片和浮在描述外的白色文字卡解释制作过程。下方独立文字可辨；无字的原候选可能失去区别，列观察。"
+          }
+        ],
+        "same_round_similarity_check": "C17 至 C21 均为说明来源方向，分别试查图内披露、图注、双来源、教育横幅及旁注。暂无通过硬门槛的构图。",
+        "score_reasoning": {
+          "task": "后期编辑与内容培训可在贴于视频画面、直播信息条使用。",
+          "evidence": "YouTube 帮助页说明一部分 AI 内容会有标签，Elsevier 的说明在允许使用 AI 的特定说明性图形条件下要求图注披露。两者证实具体任务，适用条件不同。",
+          "difference": "将披露提示拆成可叠层的胶囊条",
+          "decision": "核心用途依赖真实透明，与此流程不符"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "An Open Visitor Map in a Low Counter Display",
+        "target_buyer": "博物馆和旅游接待物料设计",
+        "design_reuse_cases": [
+          "访客地图领取说明",
+          "场馆访客指南插图"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "以斜放在低台上的一张摊开地图及台下折页槽交代可取用的实物，右侧留自定义文案",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 A Hanging Coat Behind a Low Cloakroom Counter 聚焦寄存；当前借展开折纹及导览色块识别地图，可避免字母图标或工作人员脸部",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "博物馆和旅游接待物料设计可在访客地图领取说明、场馆访客指南插图使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "以斜放在低台上的一张摊开地图及台下折页槽交代可取用的实物，右侧留自定义文案",
+          "decision": "旧 A Hanging Coat Behind a Low Cloakroom Counter 聚焦寄存；当前借展开折纹及导览色块识别地图，可避免字母图标或工作人员脸部",
+          "material_and_4K": "打开的折页须像地图，能看到折纹及少数色块，同时保留可取走的同类折页。右侧浅墙连续留白。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "A Single Folded Map beside a Service Bell",
+        "target_buyer": "旅游接待与展会编辑",
+        "design_reuse_cases": [
+          "接待处服务说明",
+          "游客入口指引"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "让铃与单张折页分开在低台沿两端以便加注",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "服务铃可能使图像读作旅馆办理入住，缺一致的场馆用途证据",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "旅游接待与展会编辑可在接待处服务说明、游客入口指引使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "让铃与单张折页分开在低台沿两端以便加注",
+          "decision": "服务铃可能使图像读作旅馆办理入住，缺一致的场馆用途证据"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "A Quiet Wall Rack Filled with Visitor Maps",
+        "target_buyer": "展厅管理与公共文化团队",
+        "design_reuse_cases": [
+          "墙架领图牌",
+          "亲子参观手册"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "侧看低位墙架及露出的折页，让图形独立于服务台",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需找到可核对的领取设施及版式，和 C25 同一领取目的",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "展厅管理与公共文化团队可在墙架领图牌、亲子参观手册使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "侧看低位墙架及露出的折页，让图形独立于服务台",
+          "decision": "需找到可核对的领取设施及版式，和 C25 同一领取目的"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "An Open Floor Guide next to a Blank Direction Column",
+        "target_buyer": "校园和公共场馆设计",
+        "design_reuse_cases": [
+          "路线页引导图",
+          "活动报到简章"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "地图斜放，门厅轮廓放在远处，右栏供自排步骤",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "真正的地图库与图注位置需补验证",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "校园和公共场馆设计可在路线页引导图、活动报到简章使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "地图斜放，门厅轮廓放在远处，右栏供自排步骤",
+          "decision": "真正的地图库与图注位置需补验证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "A Person Indicating a Visitor Map on a Low Counter",
+        "target_buyer": "接待服务培训和场馆无障碍编辑",
+        "design_reuse_cases": [
+          "服务人员培训插图",
+          "访客社会故事"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "只画两方手与一张地图，清楚手指指向非印刷图标",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "接近旧票据领取的双手交换物件版式，需补独立近邻",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "接待服务培训和场馆无障碍编辑可在服务人员培训插图、访客社会故事使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "只画两方手与一张地图，清楚手指指向非印刷图标",
+          "decision": "接近旧票据领取的双手交换物件版式，需补独立近邻"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "A Hanging Coat at a Museum Service Counter",
+        "target_buyer": "文化场馆运营与访客体验",
+        "design_reuse_cases": [
+          "场馆指引页",
+          "衣帽间告示"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "只改衣服色和台宽",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 A Hanging Coat Behind a Low Cloakroom Counter 已覆盖同一形状与用途",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "文化场馆运营与访客体验可在场馆指引页、衣帽间告示使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "只改衣服色和台宽",
+          "decision": "旧 A Hanging Coat Behind a Low Cloakroom Counter 已覆盖同一形状与用途"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ]
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "A Blue Information Letter in a Round Badge",
+        "target_buyer": "场馆导视与网页设计师",
+        "design_reuse_cases": [
+          "场馆信息图",
+          "导游应用按钮"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "只换圆框与单字母底色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "Adobe 80609269 已显示大型蓝底 i 牌，换底未引入新任务",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "场馆导视与网页设计师可在场馆信息图、导游应用按钮使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "只换圆框与单字母底色",
+          "decision": "Adobe 80609269 已显示大型蓝底 i 牌，换底未引入新任务"
+        },
+        "public_similarity_sources": [
+          "https://stock.adobe.com/my/images/informationsschild/80609269"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "theme": "Transparent Information Desk Overlay Symbols",
+        "target_buyer": "展会应用和室内导引设计",
+        "design_reuse_cases": [
+          "互动地图叠层",
+          "短片地点贴图"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "把方框信息提示拆成可替换图层",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "核心用途要求真透明和图层可独立放置",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "展会应用和室内导引设计可在互动地图叠层、短片地点贴图使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "把方框信息提示拆成可替换图层",
+          "decision": "核心用途要求真透明和图层可独立放置"
+        },
+        "public_similarity_sources": []
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 3,
+      "WATCHLIST": 17,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换食物、背景、幽默和圣诞插画。验证常见面包烘焙、简洁留白、家庭情境笑点和可跨年使用的节庆版式。优先排除已入队燕麦粥、双护肤质地、抢鼠标和量礼品纸的近邻。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "A Phone Sliding toward the Center of a Charging Pad",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm birch, slate blue, muted teal, ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K illustration for a wireless charging support article and a phone accessory setup card. In the left half, show a plain buttonless smartphone resting face up across a thin rounded rectangular charging pad on a pale wood desk. View both objects directly from above, with the long axes parallel and the phone slightly displaced toward the nearer end, exposing a strip of pad at the far end. One adult fingertip touches the near corner of the phone as if gently sliding it toward the middle. Preserve convincing surface contact throughout and a dark unlit display. Use crisp restrained shapes, matte polymer, subtle wood grain and diffuse morning daylight. Keep the right two fifths quiet in pale ivory for a support heading and a short instruction. Deliver a single opaque 16:9 raster without typography, arrows, status icons, trademarks or watermarks.",
+      "negative_prompt": "floating phone, exploded coil, charging spark, active display, battery graphic, screen content, dock stand, earbuds, bare contacts, many hands, cable clutter, recognizable hardware, brands, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Technology",
+        "base_topic": "通用手机与平放式无线充电垫",
+        "target_buyer": "设备配件零售与技术支持",
+        "design_reuse_cases": [
+          "无线充电使用说明",
+          "充电排查横幅"
+        ],
+        "reference_asset_ids": [
+          "824036626",
+          "219234274",
+          "265986038"
+        ],
+        "observed_useful_features": "设备外轮廓在浅底上可快速辨认；实际说明书让设备和垫的相对位置成为操作信息。",
+        "observed_similarity_risk": "有线插头、浮动电量、广告式充电光和单纯产品静物都可能丢失纠正摆放位置的用途。",
+        "distinctiveness": "俯视手机与圆角矩形充电垫，从短边露出一段可辨边缘，用触碰上角的单指说明向中心微移，右栏可放说明",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "与 Adobe 243563416 的家具上无线充电标题及旧 Earbud Settling onto Two Charging Contacts 分开，画中只有平面横移且没有裸露触点",
+        "demand_context_sources": [
+          "https://www.livingspaces.com/globalassets/productassets/assemblyinstructions/30/3034/303417-morro-bay-left-arm-facing-power-recliner-with-power-headrest-assembly-instructions_1.pdf#page=1",
+          "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "T-EXT-01",
+            "url": "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52",
+            "visual": "手册第 52 页把手机、耳机盒、表在长条垫上分为多个位置，以蓝箭头标从上方放下。新案用单设备、局部接触及平面微移，留可编辑文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 只覆盖平垫微移；C02 是站立式放置，C03 手机壳，C04 桌面公用和 C05 垫边清空保留观察。",
+        "score_reasoning": {
+          "task": "设备配件零售与技术支持可在无线充电使用说明、充电排查横幅使用。",
+          "evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+          "difference": "俯视手机与圆角矩形充电垫，从短边露出一段可辨边缘，用触碰上角的单指说明向中心微移，右栏可放说明",
+          "decision": "与 Adobe 243563416 的家具上无线充电标题及旧 Earbud Settling onto Two Charging Contacts 分开，画中只有平面横移且没有裸露触点",
+          "material_and_4K": "手机接触垫面，壳边和垫边各有清楚轮廓。右侧能放短指引。与带充电图标或电量图的案例分开。"
+        },
+        "public_similarity_sources": [
+          "https://stock.adobe.com/my/images/3d-illustration-of-smartphone-charged-by-wireless-charger-on-wardrobe/243563416"
+        ],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json"
+        ],
+        "demand_evidence": "实际配件指南示例把支持无线充电的手机放于充电垫中央。Google 的支架帮助文档也把居中作为操作描述；两种装置不同，本案仅画平放垫的说明构图。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/fast-mobile-device-battery-charger-isolated-on-transparent-background-3d-illustration/824036626",
+          "https://stock.adobe.com/my/images/white-8-pin-charger-cable-for-smartphone-3d-rendering/219234274",
+          "https://stock.adobe.com/my/images/charging-of-a-mobile-phone-battery-concept-smartphone-and-battery-charge-indicator-on-black-wooden-table/265986038",
+          "https://m.media-amazon.com/images/I/A1OOLanZ%2BlL.pdf#page=52"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261201_r045746.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 141,
+        "production_visual_checks_and_scoring": "手机接触垫面，壳边和垫边各有清楚轮廓。右侧能放短指引。与带充电图标或电量图的案例分开。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "SC-003 至 SC-005 为摄影配件、清洁和微单产品摆拍。旧耳机入盒靠针式触点，线材收纳主题为束线。Adobe 265986038 为有线手机和独立圆柱电池的电量场景。当前只画一部手机在普通平垫上有接触地滑动，无电量叠图或特定硬件。Adobe 243563416 是最近的设备题材，重试超时，只能比对标题所述家具上无线充电。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "A Slack Leash between Walker and Dog on the Park Path",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "sage green, deep teal, earthy brown, warm gray, soft straw",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K illustration for a public park etiquette notice and a pet friendly visitor guide. In the lower left half, show one adult and a medium sized mixed breed dog walking calmly in the same direction along a broad flat gravel path. Separate their silhouettes just enough to show one plain dark leash curving gently from the adult hand to the clip on the dog harness. Keep the entire leash visible against pale ground and make the dog quiet and attentive. Show a short low grass edge and two softly drawn distant trees to place the scene in a public park. Use measured editorial gouache shapes, soft afternoon light and natural proportions. Reserve the right two fifths of the frame as uninterrupted warm stone toned copy space for local instructions. Deliver one 16:9 opaque raster with no lettering, sign icons, people beyond the walker, or branding.",
+      "negative_prompt": "off leash dog, broken leash, leash pulling tight, extra leash, extra animals, lead hidden by legs, leash attached to ground, forest path fork, aggressive dog, smartphone, official sign, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Nature",
+        "base_topic": "公园在步道牵绳遛狗的礼仪图",
+        "target_buyer": "公园访客中心与社区物业",
+        "design_reuse_cases": [
+          "公共步道礼仪牌",
+          "宠物友好场地说明横图"
+        ],
+        "reference_asset_ids": [
+          "339118924",
+          "309229038",
+          "245895303",
+          "16134653"
+        ],
+        "observed_useful_features": "浅底步道可把牵绳与草树分开；已有实际告示把场地说明与犬行为建立对应。",
+        "observed_similarity_risk": "宽泛绿地、公园长椅及独立犬姿只带来氛围，需看清绳两端以区分无绳或家庭玩耍。",
+        "distinctiveness": "同向人犬留出可辨的一段松弛绳弧，与远处草地和树干分开，使文字无需解释谁牵着犬",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "与普通遛狗或狗图标的区别是绳端与低位步道同时可读；场地规定由买家另排",
+        "demand_context_sources": [
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://ottawa.ca/en/recreation-and-parks/parks-and-green-space/dog-parks"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+            "visual": "市政文件第 7 页图 1 用不同色的犬图板区分牵绳、可解绳与禁带犬，图 2 以犬和细线说明地面提示。本案画具体步道关系，不复制正式符号。"
+          },
+          {
+            "reference_id": "N-EXT-02",
+            "url": "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs",
+            "visual": "市政狗公园页面头图为两人两犬从背后行走，人物腿与绿植围住窄步道，牵绳手处于画外。拟画只保留一人一狗并让绳从头至尾可读。"
+          }
+        ],
+        "same_round_similarity_check": "C09 的重点是一人一狗明确相连。C10 等候、C11 废物处理、C12 门口、C13 饮水点是不同设施。",
+        "score_reasoning": {
+          "task": "公园访客中心与社区物业可在公共步道礼仪牌、宠物友好场地说明横图使用。",
+          "evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+          "difference": "同向人犬留出可辨的一段松弛绳弧，与远处草地和树干分开，使文字无需解释谁牵着犬",
+          "decision": "与普通遛狗或狗图标的区别是绳端与低位步道同时可读；场地规定由买家另排",
+          "material_and_4K": "牵绳必须连在人手及犬背胸背带，绳体前后不被树干或草纹吞没。右侧保留公园自填文字。"
+        },
+        "public_similarity_sources": [],
+        "demand_evidence": "North Vancouver、Ottawa 和 Tweed 的公开资料分别证实公园设施会用牵绳规定和告示。可为社区公园入口和步道使用指南排自己的场地规则。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/summer-city-park-with-street-lights-beautiful-recreation-park-with-green-plants-stroll-concept-illustration-can-be-used-for-topics-like-leisure-nature-environment/339118924",
+          "https://stock.adobe.com/my/images/autumn-park-with-red-lonely-bench-falling-leaves-simple-cartoon-red-tree-and-bush-landscape-in-bright-colors-concept-art-autumn-mood-in-fall-season-magic-3d-illustration-on-yellow-background/309229038",
+          "https://stock.adobe.com/my/images/illustration-of-a-girl-playing-with-a-dog-girl-teenager-in-a-coat-and-hat-with-a-homeless-gray-dog-flat-cartoon-style-my-friend-s-logo-illustrations-for-the-shelter-of-homeless-animals/245895303",
+          "https://stock.adobe.com/my/images/dog-walking/16134653",
+          "https://www.tweed.nsw.gov.au/files/assets/public/documents/council/council-meetings/archived/2018/20-attach-1-cnrcm-review-of-dog-areas-in-public-open-space.pdf#page=7",
+          "https://www.cnv.org/Parks-Recreation/Parks-Greenways/Planning-Rules/Dogs"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 147,
+        "production_visual_checks_and_scoring": "牵绳必须连在人手及犬背胸背带，绳体前后不被树干或草纹吞没。右侧保留公园自填文字。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 主体为岔路标，旧 Binoculars on a Rail Above a Quiet Birding Pond 以器材与池景为主体。本案聚焦同一方向的牵绳两端以及单一平直步道。Adobe 245895303 是人犬多个玩耍状态。Adobe 16134653 是白底黑剪影，狗位于行人身后。本案缩短人犬纵向距离并让松弛绳弧对比浅色步道。场地法规用买家自填，不套用官方标识。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "An Open Visitor Map in a Low Counter Display",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft oak, warm off white, sage, clay, slate blue",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a horizontal opaque 4K editorial illustration for a museum visitor map pickup guide and a tourist information desk introduction. In the left half, show the accessible front corner of a low plain oak counter from a modestly elevated angle. On the top rests one opened paper visitor map on a shallow angled display ledge. Show three restrained abstract room blocks, one meandering route line and a distinct fold crease, without depicting a real venue. A small shelf below contains a neat group of folded copies of the map with visible folded edges. Keep the opened copy as the unmistakable focal point. Use clear editorial gouache shapes, slight believable paper texture and diffuse indoor daylight. Place an uninterrupted warm pale wall across the right two fifths for a heading and directions supplied later. Deliver one 16:9 opaque raster without lettering, brand marks, emblems, people or watermarks.",
+      "negative_prompt": "coat rack, cloakroom, ticket checkout, reception worker, handing over object, standard information pictogram, realistic floor plan, readable map letters, signage symbols, messy leaflets, clutter, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Icons",
+        "base_topic": "公共场馆访客领图说明",
+        "target_buyer": "博物馆和旅游接待物料设计",
+        "design_reuse_cases": [
+          "访客地图领取说明",
+          "场馆访客指南插图"
+        ],
+        "reference_asset_ids": [
+          "618443627",
+          "80609269",
+          "612266178",
+          "104525850"
+        ],
+        "observed_useful_features": "场馆访客指南用纸地图轮廓和实际空间配合。低台加地图能提供异于一般图标的用途。",
+        "observed_similarity_risk": "信息字母、对话框、票务接待和宽泛客服容易同质。要画清展开的折页与备用份之间的领取关系。",
+        "distinctiveness": "以斜放在低台上的一张摊开地图及台下折页槽交代可取用的实物，右侧留自定义文案",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 A Hanging Coat Behind a Low Cloakroom Counter 聚焦寄存；当前借展开折纹及导览色块识别地图，可避免字母图标或工作人员脸部",
+        "demand_context_sources": [
+          "https://www.si.edu/visit/maps",
+          "https://www.ashmolean.org/files/socialguidetomuseumstgilesentranceschoolpdf-0#page=14",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "I-EXT-01",
+            "url": "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7",
+            "visual": "博物馆社会故事第 7 页为一名读者在墙上地图旁手持折页，图下独立说明可领取指南和咨询。新案让一张展开样本和台下的备用折页取代人物及实际地图。"
+          }
+        ],
+        "same_round_similarity_check": "C25 只覆盖低台领取地图。C26 其他接待设施、C27 独立墙架、C28 路线、C29 人手帮看地图需补证。",
+        "score_reasoning": {
+          "task": "博物馆和旅游接待物料设计可在访客地图领取说明、场馆访客指南插图使用。",
+          "evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+          "difference": "以斜放在低台上的一张摊开地图及台下折页槽交代可取用的实物，右侧留自定义文案",
+          "decision": "旧 A Hanging Coat Behind a Low Cloakroom Counter 聚焦寄存；当前借展开折纹及导览色块识别地图，可避免字母图标或工作人员脸部",
+          "material_and_4K": "打开的折页须像地图，能看到折纹及少数色块，同时保留可取走的同类折页。右侧浅墙连续留白。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ],
+        "demand_evidence": "Smithsonian 的参观资料说明地图指南在信息台或欢迎台提供。Ashmolean 与芝加哥艺术博物馆以实际访客指南说明取地图与咨询的情境。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/helpdesk-call-center-customer-service-icon-chat-phone-contact-bubble-social-media-on-isolated-background-support-consultant-talk-concept-minimal-cartoon-cute-smooth-3d-render-illustration/618443627",
+          "https://stock.adobe.com/my/images/informationsschild/80609269",
+          "https://stock.adobe.com/my/images/question-support-concept-question-and-answer-speech-bubbles/612266178",
+          "https://stock.adobe.com/my/images/business-customer-care-service-concept-flat-icons-set-of-contact-us-support-help-desk-phone-call-and-website-click-for-infographics-design-web-elements-vector-illustration/104525850",
+          "https://aic-web-cms-uploads.s3.us-east-2.amazonaws.com/19fe5dc5-9c27-4ddd-a817-8d7ea66b78cd/2021_08_31_brochure_gen_visit_social_story_G5.pdf#page=7"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261202_r050310.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "打开的折页须像地图，能看到折纹及少数色块，同时保留可取走的同类折页。右侧浅墙连续留白。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧衣帽寄存图以衣杆和外套说明服务，旧取餐图为双手票据对照。此案一张摊开地图加可领取副本，无人物、票据、衣物。对照实际场馆地图资料及 Adobe 80609269（蓝色 i 立牌）和 104525850（带耳麦电脑客服）。SC-007 的房门及玄关也不涉及公共领图。"
+      }
+    }
+  ]
+}

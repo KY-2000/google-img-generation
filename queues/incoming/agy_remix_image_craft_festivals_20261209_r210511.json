@@ -1,0 +1,345 @@
+{
+  "run_id": "TF_REMIX_FEST_CRAFT_20261209_r210511",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:11+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 5 (Plan B Global Multicultural & Religious Festivals Matrix) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r02_20261204_r141506.json introducing 8 authentic global festival craft subjects (Dia de los Muertos two-ink linocut, Mid-Autumn moon-willow-goose sumi-ink corner, Art Deco NYE midcentury geometric vertical band, Moroccan courtyard fountain isometric, Diwali peacock-diya three-layer screenprint, Hanukkah sufganiyot food watercolor, papel picado kinetic collage, and Mid-Autumn moon rabbit celadon bas-relief) while strictly locking all 8 non-photographic art media, aspect ratios, and copy-space zones.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+      "source_run_id": "TF_REMIX_HOL_W47R02_20261204_r141506",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r02.json",
+        "agy_remix_image_holiday_w47r02_20261204_r103006.json",
+        "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+        "agy_remix_image_craft_w47r02_20261209_r111011.json",
+        "agy_remix_image_craft_w47r02_20261209_r170511.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Round 5 Plan B Global Multicultural Festivals Craft Art Media W47 R02 remix: lock all 8 non-photographic craft mediums (two-ink linocut, monochrome ink-wash, midcentury geometric flat, fine-line isometric, three-layer screenprint, transparent food watercolor, kinetic hand-torn paper collage, and matte ceramic 3D bas-relief), aspect ratios, and copy-space zones across authentic global festival traditions.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dia de los Muertos Cempasuchil Skull, Monarch and Carved Candle Two-Ink Linocut Print Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep obsidian charcoal-plum ink, vibrant cempasuchil marigold-ochre ink, natural uncoated cream rag paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original reusable Dia de los Muertos printmaking background for cultural museum exhibition posters, Mexican culinary-festival banners, and independent stationery studios. Depict hand-carved folk-art clusters of ornamentally patterned calavera sugar skulls framed by ruffled cempasuchil marigold blossoms, bold winged monarch butterflies, and slender fluted carved altar taper candles printed from two hand-carved linoleum blocks in deep obsidian charcoal-plum and vibrant cempasuchil marigold-ochre ink over natural cream uncoated rag paper. Preserve tactile relief-print authenticity through crisp gouge chatter, subtle registration drift between the two ink layers, occasional small ink skips, and organic ink pressure texture—never a smooth digital vector tile. Compose a horizontal 16:9 full-bleed archival print scan with carved skull, marigold, monarch, and candle clusters gathering along the right and lower margins while keeping the middle-left open and quiet for independently added headlines. Art style: Hand-Carved Two-Ink Linocut with bold graphic contrast and carved negative marks. Even flat archival scan light with zero cast shadows, horror gore, Spanish captions, text, logos, or watermarks.",
+      "negative_prompt": "horror gore, scary zombie skulls, smooth digital vector, seamless repeating tile, watercolor washes, soft gradients, cast shadows, Spanish captions, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Carved Two-Ink Linocut pairing deep obsidian charcoal-plum and cempasuchil marigold-ochre block ink with authentic carving chatter and registration drift on cream rag paper.",
+        "buyer_persona": "Museum exhibition designer, Mexican culinary festival marketer, and indie print stationer.",
+        "buyer_use_case": "Dia de los Muertos gallery poster, autumn cultural banner, and artisan gift-wrap panel.",
+        "copy_space": "Carved calavera, marigold, monarch, and candle clusters along right and lower edges; open middle-left cream.",
+        "differentiation_reason": "Distinct from winter oak acorns (R2 r141506), summer fennel/honeybees (V1 r111011), and coastal seashells (V2 r170511) via Mexican woodblock-inspired Dia de los Muertos two-ink linocut craft.",
+        "metadata_seed_keywords": [
+          "dia de los muertos linocut",
+          "cempasuchil skull monarch print",
+          "two ink block festival art",
+          "mexican folk relief copy space"
+        ],
+        "trend_signal": "Authentic Mexican Posada-inspired two-ink linocut aesthetics command premium Q4 licensing across cultural museums, restaurants, breweries, and editorial publications.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Winter Oak-Acorn, Holly-Thorn and Carved Starfield Two-Ink Linocut Print Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Mid-Autumn Full Moon, Weeping Willow and Wild Goose Expressive Sumi-Ink Corner on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep sumi charcoal ink, diluted misty silver-gray wash, warm pale cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a reusable illustrated Mid-Autumn ink-wash corner component for Asian fine-dining tasting menus, autumn tea-house invitations, and cultural concert programs. Using an expressive deep sumi charcoal ink brush and diluted misty silver-gray washes, paint a poetic harvest-moon corner vignette: one graceful arching weeping willow bough trailing slender ink-brushed leaves curving beside a pale wet-wash full harvest moon disc, accompanied by a compact silhouetted wild autumn goose gliding smoothly along the outer edge. Describe every stroke through disciplined calligraphic economy, crisp dry-brush breaks, organic wet-on-dry pigment granulation, and confident ink-weight variation without imitating any historical masterwork. Anchor the sumi-ink sweep cleanly as a compact diagonal accent in the lower-right corner extending from the outer border. Compose horizontally in 16:9, leaving the broad left and upper-central two-thirds an uninterrupted pale cream paper ground for independently typeset copy. Art style: Expressive Monochrome Sumi Ink-Wash Illustration with serene brushwork poise. Even flat lighting, no red chop seals, Chinese calligraphy, colorful blooms, lettering, logos, or watermarks.",
+      "negative_prompt": "red stamp seals, Chinese calligraphy characters, colorful flowers, glowing orange lanterns, heavy ink splatters in copy space, hard digital vectors, photographic birds, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Monochrome Sumi Ink-Wash Illustration uniting confident charcoal-ink weeping willow leaves, pale full-moon wash, and a gliding wild goose in the lower-right corner on cream paper.",
+        "buyer_persona": "Asian fine-dining menu designer, luxury tea-brand marketer, and cultural concert art director.",
+        "buyer_use_case": "Mid-Autumn tasting menu card, moon-viewing tea invitation, and editorial autumn header.",
+        "copy_space": "Compact lower-right sumi-ink moon, willow, and goose vignette; broad left and upper-central pale cream.",
+        "differentiation_reason": "Distinct from indigo cedar twig (R2 r141506), green willow/meadow grass (V1 r111011), and sepia olive/rosemary (V2 r170511) via poetic Mid-Autumn full moon, weeping willow, and wild goose sumi ink.",
+        "metadata_seed_keywords": [
+          "mid autumn sumi ink corner",
+          "full moon willow wild goose art",
+          "monochrome brush menu background",
+          "japanese chinese ink wash copy space"
+        ],
+        "trend_signal": "Quiet-luxury monochrome sumi-ink autumn vignettes resonate strongly across fine-dining menus, specialty tea gifting, and international museum Mid-Autumn campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Winter Cedar Twig and Bare Berry-Stem Expressive Indigo Ink-Wash Corner on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Midcentury Geometric Art Deco Champagne Glasses, Clocks and Starbursts Vertical Gala Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight teal-navy, warm champagne brass-gold, muted gala coral-burgundy, crisp off-white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical 9:16 New Years Eve graphic background for modern hospitality designers crafting countdown social stories and Art Deco cocktail-gala flyers. Construct a celebratory yet architecturally disciplined arrangement of midcentury geometric Art Deco festive forms built strictly from clean solid triangular champagne-flute silhouettes with sleek stepped stems, cropped quarter-circle midnight clock-dial arcs bearing purely geometric radial wedge ticks with zero digits or Roman numerals, crisp angled starburst rays, and slim vertical bar accents. Apply a tight retro-editorial palette of deep midnight teal-navy, warm champagne brass-gold, muted gala coral-burgundy, and crisp off-white with zero gradients, drop shadows, or photorealistic textures. Position bold cropped shapes cleanly along the far left and upper-right edges while maintaining an uncluttered central vertical column for separately designed headlines and safe mobile interface margins. Art style: Midcentury Geometric Flat Editorial with decisive reduction, exact flat color fields, and slight vintage print warmth. No clock numbers, year dates, bottle labels, photorealistic fireworks, 3d chrome, scattered glitter, text, logos, or watermarks.",
+      "negative_prompt": "clock numbers, Roman numerals, year digits, photorealistic champagne bottles, 3d glossy chrome, soft gradients, drop shadows, glitter confetti clouds, people, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Midcentury Geometric Flat Editorial using bold solid Art Deco champagne-glass triangles, tick-marked clock arcs, and starburst wedges framing an open vertical gala copy band.",
+        "buyer_persona": "Cocktail-lounge campaign designer, hotel New Years Eve marketer, and modern event planner.",
+        "buyer_use_case": "Vertical New Years Eve story, Art Deco countdown flyer, and festive newsletter mobile card.",
+        "copy_space": "Outer left and upper-right cropped geometric champagne and starburst forms; open central vertical column.",
+        "differentiation_reason": "Distinct from midcentury gift-blocks (R2 r141506), sun-disc amphora (V1 r111011), and striped coastal parasols (V2 r170511) via Art Deco geometric champagne glasses, tick-only clocks, and starbursts.",
+        "metadata_seed_keywords": [
+          "midcentury art deco gala story",
+          "geometric champagne glass clock art",
+          "retro flat new years eve band",
+          "vertical countdown copy space"
+        ],
+        "trend_signal": "Flat midcentury Art Deco celebration graphics in midnight teal, brass gold, and burgundy perform strongly for cocktail bars, boutique hotels, and design-led countdown campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Midcentury Geometric Gift-Block Stacks, Sled Arcs and Crescent Moons Vertical Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Moroccan Courtyard Fountain and Horseshoe Archway Fine-Line Isometric Craft Illustration",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp warm slate ink, sun-warmed limestone ivory, Moroccan teal-emerald, muted terracotta ochre",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce an original heritage-architecture craft illustration for a Moroccan cultural-hospitality hero and Eid culinary-retreat brochure, inspired by traditional North African riad courtyards. Render one cleanly proportioned architectural Moroccan courtyard vignette featuring a sculpted horseshoe archway wall trimmed with subtle geometric plinth bands framing an octagonal tiled courtyard basin fountain displaying neat concentric geometric water ripples and a slender brass central spout, flanked symmetrically by two compact terracotta potted miniature citrus shrubs—zero people, tourists, bazaar stalls, hanging rugs, or impossible structural joins. Draw in crisp controlled isometric projection with fine warm-slate ink lines, sparse flat sun-warmed limestone-ivory, Moroccan teal-emerald, and muted terracotta-ochre fills, and restrained projected alignment shadows. Compose horizontally in 16:9 placing the isometric horseshoe archway and courtyard fountain cleanly inside the right third while leaving a generous uninterrupted warm-ivory field across the left two-thirds. Art style: Fine-Line Isometric Craft Illustration with airy architectural draftsmanship. No Arabic script, blueprint dimension labels, people, photographic water, text, logos, or watermarks.",
+      "negative_prompt": "Arabic lettering, blueprint numbers, crowded souk markets, tourists, hanging carpets, photographic splashing water, heavy watercolor sky, lens flare, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-Line Isometric Craft Illustration rendering an architectural Moroccan horseshoe archway and octagonal courtyard fountain in crisp warm-slate lines with teal-emerald and terracotta accents.",
+        "buyer_persona": "Boutique riad hospitality marketer, Eid cultural-event designer, and travel publisher.",
+        "buyer_use_case": "Moroccan heritage brochure hero, Eid banquet invitation header, and architecture greeting card.",
+        "copy_space": "Isometric Moroccan horseshoe archway and fountain cleanly inside right third; broad warm-ivory left field.",
+        "differentiation_reason": "Distinct from carved wooden pyramid carousel (R2 r141506), Victorian glasshouse (V1 r111011), and Mediterranean stone windmill (V2 r170511) via a Moroccan courtyard fountain and horseshoe archway.",
+        "metadata_seed_keywords": [
+          "moroccan courtyard fountain isometric",
+          "horseshoe archway fine line art",
+          "riad architecture craft graphic",
+          "eid hospitality copy space"
+        ],
+        "trend_signal": "Isometric Moroccan riad courtyards and horseshoe archways serve luxury travel, Ramadan-Eid hospitality, and architectural editorial brands with timeless geometric elegance.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "German Carved Wooden Christmas Pyramid Carousel Fine-Line Isometric Craft Illustration",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Diwali Peacock Feather and Illuminated Diya Rhythm Three-Layer Festival Screenprint",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep royal peacock-teal, radiant saffron-marigold ochre, rich festive magenta-crimson, natural uncoated cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable Diwali festival print graphic for cultural museum publishers, Festival of Lights exhibition banners, and contemporary autumn concert covers. Depict a vibrant, celebratory abstract close rhythm of stylized sweeping Indian peacock-feather eye-plumes curving seamlessly amid simplified scalloped clay diya oil-lamp silhouettes and crisp teardrop flame arcs—zero literal peacock birds, deity figures, crowds, or photographic candles. Construct the image strictly as three hand-pulled screenprint ink layers in deep royal peacock-teal, radiant saffron-marigold ochre, and rich festive magenta-crimson over natural uncoated cream paper. Keep authentic fine silkscreen ink pinholes, subtle off-register color edge shifts, and organic ink-coverage variation clearly visible while maintaining sharp graphic legibility at thumbnail scale. Compose horizontally in 16:9 with the energetic peacock-plume and illuminated-diya print bands surging from the lower right into the right border while preserving the upper-left half calm and open for independently typeset event titles. Art style: Three-Color Hand-Pulled Screenprint, crisp rhythmic flat illumination. No Devanagari text, digital gradients, airbrush glow, logos, or watermarks.",
+      "negative_prompt": "literal peacock birds, religious deities, photographic fire glow, soft digital gradients, airbrush shading, Devanagari script, people, crowded street scenes, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Three-Color Hand-Pulled Screenprint in royal peacock-teal, saffron-marigold ochre, and festive magenta-crimson on natural cream paper with tactile ink misregistration.",
+        "buyer_persona": "Museum exhibition designer, Diwali arts-festival marketer, and contemporary stationery studio.",
+        "buyer_use_case": "Diwali cultural festival web hero, concert program cover, and design-led festive mailer.",
+        "copy_space": "Dynamic screenprinted peacock-feather and diya bands surging lower right; calm upper-left cream.",
+        "differentiation_reason": "Distinct from scalloped sea-waves (R2 r141506), coastal citrus arches (V1 r111011), and meadow poppies (V2 r170511) via rhythmic Diwali peacock-feather eye-plumes and illuminated diya screenprint.",
+        "metadata_seed_keywords": [
+          "diwali peacock feather screenprint",
+          "illuminated diya three color print",
+          "festival of lights risograph art",
+          "peacock teal saffron copy space"
+        ],
+        "trend_signal": "Bold three-layer hand-pulled Diwali screenprints in peacock teal, saffron, and magenta bring contemporary gallery energy to cultural museums and modern retail campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Auspicious Wave Crest and Cloud-Arc Rhythm Three-Layer Screenprint",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Hanukkah Jelly Sufganiyot Donuts and Powdered Sugar Transparent Food Watercolor Study",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "golden brioche honey, translucent ruby raspberry jam, soft powdered-sugar white, toasted crust ochre, warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original Hanukkah patisserie illustration for artisan bakeries, kosher-cafe menu studios, and vertical seasonal recipe stories. Paint three recognizable individual artisanal Hanukkah jelly sufganiyot donuts—plump pillowy golden-fried round brioche pastries featuring pale golden proof rings around their waists, glossy translucent ruby-raspberry jam peeks crowning their centers, and soft airy white powdered sugar dusted gently across their rounded domes. Capture tender fried brioche warmth, jewel-like ruby jelly sheen, delicate painterly sugar-dust blooms, and luminous transparent layered watercolor pigment pooling with zero inked outlines, plates, forks, candles, or table scenes. Compose a vertical 9:16 airy background placing two powdered sufganiyot donuts softly near the lower right and one smaller jelly-filled sufganiyah along the outer bottom left. Preserve the entire upper half as a pristine, lightly tinted warm-ivory watercolor paper field for independently added typography and mobile UI safe margins. Art style: Transparent Layered Food Watercolor with delicate wet edges and understated editorial warmth. No plates, coffee mugs, bakery boxes, Hebrew labels, invented words, logos, or watermarks.",
+      "negative_prompt": "ceramic plates, napkins, coffee mugs, cardboard bakery boxes, heavy dark ink outlines, opaque gouache blocks, menorah candles, Hebrew lettering, printed labels, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Transparent Layered Food Watercolor without ink outlines depicting golden-fried Hanukkah jelly sufganiyot donuts crowned with ruby jam and airy powdered sugar on clean warm ivory.",
+        "buyer_persona": "Artisan bakery designer, Hanukkah specialty-food marketer, and seasonal recipe creator.",
+        "buyer_use_case": "Vertical Hanukkah bakery story, holiday recipe card, and artisan pastry packaging label.",
+        "copy_space": "Jelly sufganiyot studies arranged delicately at lower right and bottom left; upper 55% warm ivory.",
+        "differentiation_reason": "Distinct from steamed prosperity cakes (R2 r141506), lemon madeleines (V1 r111011), and apricot frangipane tartlets (V2 r170511) via authentic Hanukkah jelly sufganiyot donuts in lineless watercolor.",
+        "metadata_seed_keywords": [
+          "hanukkah sufganiyot food watercolor",
+          "jelly donut powdered sugar art",
+          "artisan holiday bakery story",
+          "festive pastry copy space"
+        ],
+        "trend_signal": "Artisanal Hanukkah jelly sufganiyot watercolors serve booming Q4 bakery preorder campaigns, editorial food features, and gourmet gift packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Steamed Golden Prosperity Cake (Fa Gao) Blooming-Crown Transparent Watercolor Study",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Marigold, Magenta and Turquoise Hand-Torn Papel Picado Strips Kinetic Festival Collage",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "vibrant cempasuchil marigold, Mexican magenta rose, lively turquoise paper, opaque warm cream backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable Mexican Dia de los Muertos handmade paper-collage background for contemporary cultural posters, gallery event announcements, and vertical festival social stories. Arrange crisp hand-torn fibrous papel picado pennant strips, scalloped pierced-edge paper ribbons, and small angled diamond cutout accents inspired by traditional folk tissue banners crafted from uncoated matte cempasuchil marigold, vibrant Mexican magenta-rose, and lively turquoise handmade paper. Sweep the layered hand-torn and scalloped strips in an uplifting diagonal kinetic arc hugging the upper-left and lower-right corners, displaying genuine deckled torn fibers, crisp paper bends, overlapping matte paper thickness, and soft overhead studio shadows against an opaque warm-cream backing ground. Preserve the central vertical band clean, calm, and uninterrupted for externally typeset festival headlines and mobile-story UI safe zones. Art style: Kinetic Handmade Paper Collage with disciplined modern asymmetry and tactile physical relief, clearly one flattened raster artwork. No literal skulls, hanging strings crossing center, glossy foil, Spanish text, checkerboard alpha grids, logos, or watermarks.",
+      "negative_prompt": "literal skulls, hanging string crossing center, glossy metallic foil, painted brush strokes, symmetrical tiled grid, checkerboard alpha grid, Spanish words, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Kinetic Handmade Paper Collage uniting fibrous marigold, Mexican magenta, and turquoise hand-torn papel picado pennant strips over an opaque warm-cream vertical copy field.",
+        "buyer_persona": "Cultural gallery poster designer, Latin-arts festival marketer, and brand social director.",
+        "buyer_use_case": "Vertical Dia de los Muertos concert poster, museum social story, and cultural showcase.",
+        "copy_space": "Perimeter kinetic hand-torn papel picado strips framing a calm central vertical warm-cream band.",
+        "differentiation_reason": "Distinct from vermilion-jade diamond tabs (R2 r141506), terracotta washi strips (V1 r111011), and coastal cerulean wave strips (V2 r170511) via marigold, magenta, and turquoise papel picado strips.",
+        "metadata_seed_keywords": [
+          "papel picado hand torn collage",
+          "marigold magenta turquoise craft",
+          "dia de los muertos kinetic poster",
+          "vertical cultural copy space"
+        ],
+        "trend_signal": "Abstract hand-torn papel picado color palettes in marigold, magenta, and turquoise bring refined contemporary art-gallery appeal to Dia de los Muertos and Hispanic Heritage campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Vermilion and Jade Hand-Torn Paper Diamond Tabs and Ribbon Strips Kinetic Collage",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bas-Relief Carved Mid-Autumn Moon Rabbit and Cloud Scroll on Matte Celadon Porcelain",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "matte pale celadon-jade porcelain, soft jade-mist shadow, warm bone-celadon highlight, tranquil kiln bisque",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a reusable quiet-luxury Mid-Autumn sculptural ceramic component for prestige tea-brand website heroes, luxury skincare gifting launches, and serene harvest-moon invitations. Sculpt one poised, gracefully stylized Mid-Autumn Moon Rabbit silhouette seated in calm profile beside three flowing carved traditional scalloped cloud scrolls in refined low bas-relief within a continuous matte pale celadon-jade porcelain ceramic plane. Render smooth softly rounded porcelain bevels, serene unglazed kiln-fired celadon bisque grain, and whisper-soft pale jade shadow pooling tucked subtly beneath the carved cloud curves and rabbit ear contours—avoiding glossy crackle glaze, blue-and-white cobalt painting, cartoon bunnies, hanging lanterns, or museum-vase scenes. Compose horizontally in 16:9 anchoring the carved moon-rabbit and cloud-scroll bas-relief cleanly inside the lower right while keeping the broad left half smooth, open, and low contrast in tranquil matte celadon porcelain for separately typeset headlines. Art style: Soft Matte Ceramic 3D Relief Illustration with diffused skylight shadows and modern architectural calm. No Chinese characters, year numbers, glossy reflections, pottery rims, room walls, logos, or watermarks.",
+      "negative_prompt": "glossy ceramic glaze, blue and white pottery, cartoon bunny, glowing lanterns, Chinese characters, red stamp seal, furnished room walls, harsh dark shadows, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Matte Ceramic 3D Relief Illustration presenting a carved Mid-Autumn Moon Rabbit and scalloped cloud scrolls in tranquil matte pale celadon-jade porcelain.",
+        "buyer_persona": "Prestige skincare art director, luxury tea-house marketer, and Mid-Autumn gifting studio.",
+        "buyer_use_case": "Luxury Mid-Autumn product launch hero, prestige tea-box slide, and serene gala header.",
+        "copy_space": "Shallow celadon moon-rabbit and cloud-scroll bas-relief in lower right; smooth celadon left half.",
+        "differentiation_reason": "Distinct from biscuit-ivory plum blossoms (R2 r141506), olive-branch archway (V1 r111011), and stoneware gliding swallows (V2 r170511) via bas-relief Mid-Autumn Moon Rabbit on matte celadon porcelain.",
+        "metadata_seed_keywords": [
+          "mid autumn moon rabbit relief",
+          "matte celadon porcelain 3d hero",
+          "carved cloud scroll ceramic art",
+          "quiet luxury harvest copy space"
+        ],
+        "trend_signal": "Matte Song-inspired celadon porcelain bas-reliefs featuring the Mid-Autumn Moon Rabbit and clouds anchor prestige Q3 beauty, fragrance, and luxury tea campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculpted Winter Plum-Blossom Bough and Moon-Gate Arch Relief on Matte Warm Cream Porcelain",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

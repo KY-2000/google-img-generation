@@ -1,0 +1,112 @@
+{
+  "run_id": "TF_REMIX_FEST_FRAME_20261209_r210505",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Plan B Round 4 style-locked remix of agy_remix_image_frame_20261204_r101604.json preserving item 1's 9:16 cold-pressed warm ivory cotton watercolor top-arch and lower-margin floral drapery (65% pristine blank center) and item 2's 16:9 cold-pressed warm alabaster asymmetrical upper-arch botanical swag with trailing raw-edge silk ribbon (65% open central/lower field), adapted to 2027 Diwali saffron marigold, jasmine buds, and gold silk ribbon vertical invitation stationery plus Hanukkah silver olive branch, blue anemone, and indigo silk ribbon horizontal cards, completely distinct from r125442, r101604, r111005, and r170505.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_frame_20261204_r101604.json",
+      "source_run_id": "TF_REMIX_FRAME_20261204_r101604",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "remix_image_frame_20261202_r125442.json",
+        "agy_remix_image_frame_20261204_r101604.json",
+        "agy_remix_image_frame_20261209_r111005.json",
+        "agy_remix_image_frame_20261209_r170505.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Preserve exact cold-pressed cotton watercolor medium, paper tooth, studio daylight, and 65% blank copy architecture while adapting item 1 to Diwali saffron marigold, jasmine buds, and gold silk ribbon vertical drapery and item 2 to Hanukkah silver olive branch, blue anemone, and indigo silk ribbon horizontal swag.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festival Stationery",
+      "theme": "Hand-Painted Diwali Saffron Marigold, Jasmine Buds and Gold Silk Ribbon Vertical Invitation Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton paper, luminous Diwali saffron marigold, rich tangerine petal accent, creamy mogra jasmine white, lush mango-leaf green, antique gold raw-edge silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom Diwali festival invitation card background crafted for 2027 Diwali dinner parties, South Asian wedding celebrations, festive cultural galas, and vertical mobile event announcements. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper displaying authentic tactile tooth and subtle natural fiber grain. Arrange airy hand-painted watercolor sprays of ruffled luminous saffron-gold and warm tangerine Diwali marigold blossoms, delicate clusters of creamy-white star jasmine buds, slender lush-green mango leaves, and a gracefully flowing raw-edge antique-gold silk ribbon draping elegantly across the top arch and anchoring the lower margin. Preserve a pristine central vertical copy column covering sixty-five percent of the canvas completely clear of flowers, ribbons, lines, or inner frames for effortless calligraphy and invitation typography. Render with luminous wet-on-dry watercolor glazes, organic petal translucency, and soft diffused morning studio daylight. Output one opaque flat full-bleed raster image strictly free of text, Devanagari script, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, Devanagari script, calligraphy, invitation lettering, dates, monograms, lorem ipsum, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector flowers, harsh neon orange, heavy geometric gold frames, inner border lines, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper preserving airy top-arch and lower-margin drapery of Diwali saffron marigolds, jasmine buds, and gold silk ribbon.",
+        "buyer_persona": "South Asian event stationers, Diwali party invitation template sellers, luxury hospitality planners, and festive paper-goods publishers.",
+        "buyer_use_case": "Printable vertical Diwali dinner invitation, festive gala menu card, cultural celebration mobile RSVP, and artisanal gift enclosure card.",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper marigold-and-jasmine arch and lower margin anchor, completely free of obstructions.",
+        "differentiation_reason": "Adapts the vertical cold-press floral border beyond blush roses, yellow mimosa, neroli blossoms, and white clematis into a festive Diwali suite of saffron marigolds, jasmine buds, and gold silk ribbon.",
+        "metadata_seed_keywords": [
+          "diwali marigold invitation border",
+          "jasmine gold silk watercolor",
+          "vertical festival stationery frame",
+          "cold pressed ivory card backdrop",
+          "diwali floral copy space"
+        ],
+        "trend_signal": "Peak 2027 Q3–Q4 Diwali invitation and South Asian celebratory stationery demand for authentic watercolor marigold-and-jasmine floral borders.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Mimosa Wattle and White Anemone Vertical Spring Invitation Border Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Multicultural Festival Stationery",
+      "theme": "Hand-Painted Hanukkah Silver Olive Branch, Blue Anemone and Indigo Ribbon Horizontal Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, silvery-green Mediterranean olive branch, crisp cobalt-sapphire blue anemone, dark velvet floral center, muted midnight-indigo raw-edge silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom Hanukkah stationery and greeting card background crafted for 2027 Hanukkah family dinner invitations, festive greeting cards, kosher catering menus, and luxury seasonal gift certificates. Compose across a full-bleed sheet of heavy cold-pressed warm alabaster cotton watercolor paper showing subtle tactile tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor silvery-green olive branches dotted with petite pale silver-green olives, crisp deep-cobalt and sapphire-blue anemone blossoms with dark velvet centers, delicate ivory unopened buds, and a flowing raw-edge muted midnight-indigo silk ribbon curving gently along the top edge and tapering softly down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for crisp editorial typography without tight geometric frames. Render in translucent botanical watercolor with subtle wet-edge pigment blooms and soft diffused morning daylight. Deliver one opaque flat full-bleed raster image strictly free of text, Hebrew calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, Hebrew calligraphy, greeting lettering, placeholder messages, dates, monograms, logos, watermarks, brand labels, mockups, people, faces, cramped geometric frame, stark pure white digital void, isolated clipart, harsh neon blue, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with subtle wet-edge blooms on cold-pressed warm alabaster cotton paper preserving the asymmetrical upper-arch swag in silver olive branches, cobalt anemones, and indigo silk ribbon.",
+        "buyer_persona": "Boutique Hanukkah card publishers, Jewish celebration stationers, festive hospitality caterers, and seasonal email newsletter designers.",
+        "buyer_use_case": "Horizontal Hanukkah greeting card, family dinner invitation, festive catering menu backdrop, and boutique seasonal gift certificate.",
+        "copy_space": "Expansive uninterrupted central and lower horizontal warm-alabaster cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper olive-and-anemone swag.",
+        "differentiation_reason": "Reinterprets the horizontal silk-ribbon botanical card beyond carnations, garden jasmine, and citrus blossoms into a refined Hanukkah pairing of silver olive branches, blue anemones, and midnight-indigo silk ribbon.",
+        "metadata_seed_keywords": [
+          "hanukkah watercolor card border",
+          "blue anemone olive branch frame",
+          "indigo silk ribbon stationery",
+          "horizontal festival copy space",
+          "alabaster cotton greeting backdrop"
+        ],
+        "trend_signal": "Rising 2027 Q4 modern Hanukkah greeting card trend favoring painterly blue anemones, symbolic silvery olive branches, and deep indigo silk ribbons.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Olive Branch, White Jasmine and Sage Silk Ribbon Horizontal Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}

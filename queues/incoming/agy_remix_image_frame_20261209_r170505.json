@@ -1,0 +1,111 @@
+{
+  "run_id": "TF_REMIX_FRAME_20261209_r170505",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Round 3 style-locked remix of agy_remix_image_frame_20261204_r101604.json preserving item 1's 9:16 cold-pressed warm ivory cotton watercolor top-arch and lower-margin floral drapery (65% pristine blank center) and item 2's 16:9 cold-pressed warm alabaster asymmetrical upper-arch botanical swag with trailing raw-edge silk ribbon (65% open central/lower field), updated to 2027 bridal white clematis vine with pale apricot hellebore and trailing lemon-blossom branch with myrtle leaf and dusty-blue silk ribbon, completely distinct from r125442, r101604, and r111005.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_frame_20261204_r101604.json",
+      "source_run_id": "TF_REMIX_FRAME_20261204_r101604",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "remix_image_frame_20261202_r125442.json",
+        "agy_remix_image_frame_20261204_r101604.json",
+        "agy_remix_image_frame_20261209_r111005.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Preserve exact cold-pressed cotton watercolor medium, paper tooth, studio daylight, and 65% open center/lower copy fields while swapping item 1 to white clematis vine and pale apricot hellebore vertical drapery and item 2 to trailing lemon-blossom branch, myrtle leaf, and dusty-blue silk ribbon.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Bridal Stationery & Spring Events",
+      "theme": "Hand-Painted White Clematis Vine and Pale Apricot Hellebore Vertical Wedding Invitation Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton paper, crisp star-white clematis petal, soft pale-apricot hellebore blush, muted creamy stamen gold, gentle woodland sage vine",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom wedding invitation card background crafted for 2027 spring and early-summer bridal suites, engagement announcements, garden ceremony programs, and vertical mobile event invites. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper displaying authentic tactile tooth and subtle natural fiber grain. Arrange airy hand-painted watercolor sprays of star-shaped crisp white clematis blossoms with delicate creamy-gold stamens on gracefully twining slender vines, softly nodding cupped pale-apricot and shell-blush hellebore blooms showing faint petal veining, pointed closed buds, and muted woodland-sage clematis foliage draping elegantly across the top arch and anchoring the lower margin. Preserve a pristine central vertical copy column covering sixty-five percent of the canvas completely clear of flowers, lines, or inner frames for effortless calligraphy and invitation typography. Render with luminous wet-on-dry watercolor glazes, organic petal translucency, and soft diffused morning studio daylight. Output one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, invitation lettering, dates, monograms, lorem ipsum, typos, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector flowers, harsh neon orange, heavy gold geometric borders, inner frame lines, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper preserving airy top-arch and lower-margin drapery of white clematis vines and pale-apricot hellebores in soft morning daylight.",
+        "buyer_persona": "Bespoke bridal stationers, printable wedding invitation template creators, luxury garden-event planners, and heirloom stationery publishers.",
+        "buyer_use_case": "Printable vertical wedding invitation card, bridal ceremony program, engagement RSVP template, and vertical mobile event announcement.",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper clematis-and-hellebore arch and lower margin anchor, completely free of lines or obstructions.",
+        "differentiation_reason": "Distinguishes from original blush roses, source yellow mimosa-and-anemone, and prior r111005 white neroli orange blossoms through romantic twining white clematis vines and softly nodding pale-apricot hellebores.",
+        "metadata_seed_keywords": [
+          "white clematis wedding border",
+          "apricot hellebore watercolor frame",
+          "bridal invitation vertical backdrop",
+          "cold pressed ivory stationery",
+          "spring floral copy space"
+        ],
+        "trend_signal": "High 2027 fine-art bridal stationery demand for organic garden-vine clematis and whispered pale-apricot hellebore watercolor suites.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Mimosa Wattle and White Anemone Vertical Spring Invitation Border Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Wedding & Garden Party Stationery",
+      "theme": "Hand-Painted Trailing Lemon-Blossom Branch, Myrtle Leaf and Dusty-Blue Silk Ribbon Horizontal Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, crisp waxy lemon-blossom white, delicate blush-pink bud tip, rich Mediterranean myrtle green, muted dusty-blue silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom botanical stationery background crafted for 2027 spring-summer Mediterranean garden weddings, save-the-date cards, culinary reception menus, and luxury boutique gift certificates. Compose across a full-bleed sheet of heavy cold-pressed warm alabaster cotton watercolor paper showing subtle tactile tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor trailing waxy ivory-white lemon-blossom branches dotted with blush-tipped unopened citrus buds and tiny forming green lemon nubs interwoven with glossy pointed Mediterranean myrtle-leaf sprigs and a flowing raw-edge muted dusty-blue silk ribbon curving gently along the top edge and tapering softly down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for crisp editorial typography without tight geometric frames. Render in translucent botanical watercolor with subtle wet-edge pigment blooms and soft diffused morning daylight. Deliver one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, calligraphy, placeholder greeting messages, dates, monograms, logos, watermarks, brand labels, mockups, people, faces, cramped geometric frame, stark pure white digital void, isolated centered clipart, bright neon blue, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with subtle wet-edge blooms on cold-pressed warm alabaster cotton paper preserving the asymmetrical upper-arch botanical swag and trailing dusty-blue raw-edge silk ribbon.",
+        "buyer_persona": "Luxury wedding stationers, Mediterranean destination-event venues, boutique gift-voucher designers, and seasonal editorial newsletter art directors.",
+        "buyer_use_case": "Horizontal destination wedding save-the-date card, al-fresco reception menu, spa gift certificate backdrop, and spring-summer retail email banner.",
+        "copy_space": "Expansive uninterrupted central and lower horizontal warm-alabaster cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper lemon-blossom swag.",
+        "differentiation_reason": "Evolves beyond original carnations, source olive-and-sage ribbon, and prior r111005 star jasmine with champagne silk into a symbolic Mediterranean lemon-blossom, bridal myrtle-leaf, and dusty-blue silk ribbon swag.",
+        "metadata_seed_keywords": [
+          "lemon blossom watercolor border",
+          "myrtle dusty blue silk ribbon",
+          "horizontal garden wedding card",
+          "alabaster cotton copy space",
+          "mediterranean bridal stationery"
+        ],
+        "trend_signal": "Peak 2027 Q2–Q3 Amalfi and Mediterranean destination-wedding stationery trend pairing symbolic bridal myrtle, citrus blossoms, and muted dusty-blue silk.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Olive Branch, White Jasmine and Sage Silk Ribbon Horizontal Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}

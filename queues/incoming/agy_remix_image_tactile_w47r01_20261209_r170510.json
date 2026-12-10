@@ -1,0 +1,344 @@
+{
+  "run_id": "TF_REMIX_TACTILE_W47R01_20261209_r170510",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:10+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 4 (V2) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r01_20261204_r141505.json introducing 8 completely fresh 2027 Spring/Summer and Evergreen tactile macro studio subjects while strictly locking all 8 high-craft macro photography disciplines (letterpress foil card, textile fiber border, artisan bakery macro, die-cut paper engineering, botanical dried-fruit skin macro, carved stratified relief edge, unrolled paper flat lay with paperweight bar, and sculptural standing folded paper craft), structured prompt grammar, aspect ratios, and copy-space zones with zero overlap against source or V1 (r111010).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+      "source_run_id": "TF_REMIX_HOL_W47R01_20261204_r141505",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r01.json",
+        "agy_remix_image_holiday_w47r01_20261204_r103005.json",
+        "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+        "agy_remix_image_tactile_w47r01_20261209_r111010.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 4 V2 2027 Spring/Summer & Evergreen Tactile Macro W47 R01 remix: preserve all 8 studio macro photography disciplines, structured prompt grammar, aspect ratios, and copy-space layouts while shifting to pale sand scalloped ocean-wave foil card, raw mulberry silk and copper thread on mist blue, golden almond biscotti surface, terracotta chevron museum board, sun-dried crimson fig skin, coastal limewash chalk-stone relief, raw kozo tissue with brass bar, and standing pale seafoam-ivory origami accordions.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blind-Embossed Scalloped Ocean-Wave Arcs and Satin Bronze Foil on Pale Sand Cotton Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "pale coastal sand cotton, warm satin bronze foil, soft driftwood shadow, matte dune oatmeal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Design a reusable coastal-luxury print texture for hospitality stationery art directors, suitable for wide destination-wedding headers and sunlit resort packaging sleeves with typography added later. Subject and material: Present one continuous sheet of thick heavyweight pale-sand cotton rag cardstock photographed straight on. Sparse overlapping scalloped ocean-wave arc impressions are formed by authentic shallow blind embossing pressed into the soft cotton fibers, with select curved wave crests catching subtle, slightly imperfect warm satin-bronze foil transfer. Show authentic fibrous rag grain, natural debossed bevel shadows, and realistic tiny metallic foil skips. Composition: Horizontal 16:9 full-bleed surface. Keep a broad calm matte pale-sand field across the left and center for dark charcoal typography while the scalloped embossed ocean-wave arcs and satin-bronze glints cluster subtly along the far right and upper edge. Art style: Luxury Foil Letterpress Macro Photography, tactile uncoated cotton, restrained metallic gleam, true physical scale. Lighting: Broad diffused studio side light producing soft relief shadows without harsh glare. Constraints: No text, numbers, seashells, printed waves, loose glitter, harsh glare, logos, watermarks, fake alpha, or seamless-tile claims.",
+      "negative_prompt": "harsh metallic glare, glitter dust, printed blue ink waves, seashells, glossy laminated card, wrinkled corners, heavy dark shadows, lettering, logos, watermarks, seamless-pattern claims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Luxury Foil Letterpress Macro Photography on heavyweight pale sand cotton rag card with blind-embossed scalloped ocean-wave arcs and subtle satin-bronze foil.",
+        "buyer_persona": "Coastal resort art director, destination-wedding stationery designer, and boutique spa marketer.",
+        "buyer_use_case": "Wide destination-wedding hero header, coastal resort gift sleeve, and luxury lookbook backdrop.",
+        "copy_space": "Expansive calm matte pale-sand left and center field; embossed bronze wave arcs at far right.",
+        "differentiation_reason": "Distinct from burgundy scalloped silver-foil card (R2 source) and pale sage botanical sunburst card (V1 r111010) via sunlit pale sand cotton with blind-embossed ocean-wave arcs and satin bronze foil.",
+        "metadata_seed_keywords": [
+          "pale sand cotton letterpress",
+          "satin bronze foil wave texture",
+          "blind emboss coastal stationery",
+          "destination wedding card macro"
+        ],
+        "trend_signal": "Sun-bleached sand cotton paired with warm satin bronze foil defines 2027 quiet-luxury coastal hospitality and destination-wedding print suites.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Blind-Embossed Scalloped Pine-Scale Arcs and Antique Silver Foil on Deep Burgundy Cotton Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Combed Raw Mulberry Silk Filaments and Matte Copper Thread Border on Soft Mist-Blue Card",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft coastal mist blue, luminous raw mulberry silk ivory, warm matte copper thread, muted slate-blue shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Provide an airy tactile natural-fiber edge border for fine-apparel and boutique textile designers producing vertical seasonal stories and silk-care lookbook pages. Subject and material: Show a slender loose sweep of combed raw ivory mulberry-silk filaments gently interlaced with three ultra-fine twisted matte-copper metallic embroidery threads lying strictly along the right edge of a matte soft mist-blue cardstock plane. Individual natural silk filaments show luminous pearlescent organic sheen, ultra-fine gossamer taper, subtle natural raw-silk slubs, and soft grounded contact shadows—no woven cloth swatch, wooden bobbin, synthetic ribbon, or sewing pins. Composition: Portrait 9:16 overhead macro photograph confining the mulberry-silk and copper-thread edge exclusively to the far right quarter and lower-right corner while preserving a spacious uninterrupted matte soft mist-blue left-center field for dark charcoal or crisp cream copy and clear top and bottom mobile UI safe zones. Art style: Studio Textile Fiber Macro Photography with luminous raw fiber honesty, matte card grain, and soft directional light. Constraints: One original raster backdrop, zero lettering, brands, watermarks, yarn skeins, shiny foil ribbons, loose glitter, or fake transparency.",
+      "negative_prompt": "wooden bobbins, sewing needles, woven silk cloth patches, tangled thick yarn, glossy metallic ribbons, glitter scatter, wrinkled fabric, lettering, logos, watermarks, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Studio Textile Fiber Macro Photography contrasting luminous combed raw mulberry silk filaments and fine matte copper threads against matte soft mist-blue cardstock.",
+        "buyer_persona": "Silk apparel campaign designer, luxury sleepwear marketer, and interior textile art director.",
+        "buyer_use_case": "Vertical spring-summer silk launch story, boutique textile catalog cover, and brand promo.",
+        "copy_space": "Right-quarter mulberry-silk and copper edge preserving a quiet mist-blue left-center copy zone.",
+        "differentiation_reason": "Distinct from cream merino wool on deep pine (R2 source) and unbleached flax on soft terracotta (V1 r111010) via lustrous raw mulberry silk filaments and matte copper thread on soft mist blue.",
+        "metadata_seed_keywords": [
+          "raw mulberry silk fiber macro",
+          "matte copper thread border",
+          "mist blue textile story background",
+          "luxury apparel fiber backdrop"
+        ],
+        "trend_signal": "Cool mist-blue matte grounds contrasted with warm matte copper and raw silk filaments resonate strongly with 2027 resortwear, silk accessories, and modern bridal campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Combed Cream Merino Wool Yarn Strands and Gold Lurex Thread Border on Deep Pine Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Golden Almond Biscotti Surface with Sliced Nut Grain and Demerara Sugar Crystals",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm golden biscotti wheat, toasted almond ivory, roasted almond skin umber, amber demerara sugar crystal, honey biscuit crust",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a photorealistic Italian-bakery food-material background for artisan patisserie brands, specialty coffee-pairing packaging designers, and culinary hero banners. Subject and material: Depict one continuous baked artisanal golden almond biscotti surface seen closely from directly above. Show authentic crisp twice-baked golden-wheat dry biscuit crumb pores, delicate toasted micro-cracks, cleanly cross-sectioned oval slices of pale roasted almonds with thin umber nut skins embedded organically along the right third, and a restrained scatter of coarse sparkling amber demerara sugar crystals catching gentle raking light across the right side. Avoid cut cookie edges, espresso cups, plates, napkins, utensils, or tabletop scenes. Composition: Horizontal 16:9 full-bleed macro photograph keeping the left-central two-thirds smoother, evenly baked, and calmer in warm golden-wheat crumb for crisp dark-espresso headlines while the sliced almonds and demerara crystals add tactile contrast toward the right. Art style: Macro Artisan Bakery Surface Photography, genuine dry-crumb realism, warm daylight grading. Lighting: Soft diffuse overhead daylight with low-angle relief. Constraints: Original food surface only, zero lettering, logos, watermarks, icing, chocolate dip, utensils, or seamless-tile claims.",
+      "negative_prompt": "chocolate coating, sweet glaze, espresso cups, ceramic plates, linen napkins, whole biscuit silhouettes, messy crumb heaps, utensils, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Macro Artisan Bakery Surface Photography revealing golden twice-baked almond biscotti crumb, cross-sectioned roasted nut grain, and coarse demerara sugar along the right third.",
+        "buyer_persona": "Italian specialty bakery designer, gourmet coffee-pairing marketer, and culinary web director.",
+        "buyer_use_case": "Artisan biscotti packaging backdrop, cafe brunch hero banner, and gourmet food web header.",
+        "copy_space": "Calmer golden-wheat biscotti surface across left-central two-thirds for crisp dark-espresso text.",
+        "differentiation_reason": "Distinct from dark cocoa spiced biscuit (R2 source) and savory toasted-sesame wafer cracker (V1 r111010) via golden Italian almond biscotti surface with sliced nut grain and demerara crystals.",
+        "metadata_seed_keywords": [
+          "almond biscotti surface texture",
+          "demerara sugar bakery macro",
+          "artisan italian pastry background",
+          "gourmet cafe packaging backdrop"
+        ],
+        "trend_signal": "Artisanal Italian coffee-house textures like golden almond biscotti offer year-round warmth for specialty roasters, bakeries, and gourmet hospitality brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Dark Cocoa Spiced Biscuit Surface with Pressed Lattice Relief and Powdered Sugar Dust",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Architectural Die-Cut Ribbon-Slot Chevron Tabs on Matte Terracotta Museum Board",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "matte terracotta clay, warm kiln sienna shadow, pale blush-clay highlight, crisp museum-board bevel edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Build an architectural paper-engineering backdrop for sustainable luxury packaging studios, structural gift-box concept presentations, and vertical spring-summer retail promotions. Subject and material: Photograph thick, unprinted matte terracotta architectural museum board displaying precision die-cut geometric ribbon-slot chevron tabs and crisp parallel angled score lines. Two adjacent angular chevron tabs sit minutely lifted along sharp die-cut bevel edges, revealing authentic dense dyed-through cotton museum-board thickness, fine matte paper microfibers, and restrained occlusion shadows. Keep every surface completely blank for external buyer design overlays. Composition: Portrait 9:16 frontal macro view cropping the precision die-cut ribbon-slot chevron tabs across the right two-thirds while preserving a wide, smooth, uninterrupted matte terracotta left vertical column for crisp ivory typography and safe mobile UI margins. Art style: Minimal Paper Engineering Product Photograph, exact architectural die-cut clarity and sculptural restraint. Lighting: Broad upper-left softbox casting crisp beveled crease relief. Constraints: No text, numbers, threaded cloth ribbons, curved cutouts, glossy coating, logos, watermarks, or editable template claims.",
+      "negative_prompt": "threaded satin ribbons, glossy lamination, corrugated cardboard, printed numbers, metal staples, curved scalloped cuts, digital blueprint grid, lettering, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Minimal Paper Engineering Product Photograph featuring precision architectural die-cut ribbon-slot chevron tabs on thick matte terracotta museum board.",
+        "buyer_persona": "Architectural packaging studio, boutique ceramics art director, and warm-minimalist brand.",
+        "buyer_use_case": "Structural packaging pitch deck, architectural retail story, and design-studio announcement.",
+        "copy_space": "Die-cut ribbon-slot chevron tabs across right two-thirds; clean matte terracotta left column.",
+        "differentiation_reason": "Distinct from dark midnight-navy curved collar folds (R2 source) and dusty-eucalyptus petal folds (V1 r111010) via angular die-cut ribbon-slot chevron tabs on dyed-through matte terracotta museum board.",
+        "metadata_seed_keywords": [
+          "terracotta museum board die cut",
+          "chevron slot paperboard macro",
+          "architectural paper engineering",
+          "minimalist structural packaging"
+        ],
+        "trend_signal": "Dyed-through mineral terracotta museum board with precision geometric die cuts leads 2027 design-led packaging, fragrance boxes, and boutique exhibition collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Slotted Interlocking Curved Collar Folds on Matte Midnight-Navy Board",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sun-Dried Crimson Fig Skin with Delicate Natural Honeyed Sugar-Crystal Microtexture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "sun-dried crimson fig, deep orchard plum-russet, delicate natural honeyed sugar crystal, warm toasted mahogany",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a lush Mediterranean culinary-material texture for artisanal preserve makers, specialty charcuterie packaging designers, and late-summer gourmet e-commerce headers. Subject and material: Show a believable extreme macro photograph filling the entire frame with one continuous tactile surface of sun-dried crimson orchard fig skin. Render supple soft-wrinkled deep crimson-plum and warm russet dried fig skin veiled beneath a delicate natural microtexture of tiny pale honeyed fruit-sugar crystals settled sparingly along shallow organic drying ridges and subtle fine fig-skin striations. Avoid whole fig silhouettes, cut seed interiors, stems, leaves, wooden boards, or tabletop scenes. Composition: Horizontal 16:9 full-bleed organic material crop keeping the middle-left area calmer and smoother in deep crimson-russet for clean warm-ivory editorial typography while allowing richer crinkled sugar-crystal ridges toward the lower right. Art style: Scientific Botanical Food Macro Photography, authentic natural crystalline microtexture, rich sun-cured Mediterranean grading. Lighting: Soft diffuse daylight capturing delicate organic surface detail without synthetic sparkle. Constraints: One original raster material texture, zero text, logos, watermarks, cut seeds, stems, bowls, or seamless-tile claims.",
+      "negative_prompt": "sliced fig seeds, whole fruit stems, fresh wet juice, wooden cheese board, ceramic dishes, artificial glitter sparkle, plastic glossy sheen, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Scientific Botanical Food Macro Photography revealing supple sun-dried crimson fig skin veiled with delicate natural honeyed sugar-crystal microtexture.",
+        "buyer_persona": "Mediterranean pantry designer, gourmet preserve brand marketer, and culinary web director.",
+        "buyer_use_case": "Artisan fig-jam packaging backdrop, late-summer culinary hero banner, and gourmet food slide.",
+        "copy_space": "Calmer smooth crimson-russet fig skin across middle-left; richer honeyed crystal creases lower right.",
+        "differentiation_reason": "Distinct from dried amber persimmon skin (R2 source) and sun-dried golden orchard apricot skin (V1 r111010) via rich sun-dried crimson fig skin with natural honeyed sugar-crystal microtexture.",
+        "metadata_seed_keywords": [
+          "dried crimson fig skin texture",
+          "botanical fruit macro background",
+          "honeyed sugar crystal microtexture",
+          "mediterranean pantry food surface"
+        ],
+        "trend_signal": "Rich sun-cured crimson fig surfaces bring jewel-toned natural elegance to 2027 gourmet pantries, botanical skincare, and late-summer dining campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Dried Festive Persimmon Skin with Natural White Sugar-Frost Microtexture",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Carved Stratified Pale Limewash and Coastal Chalk-Stone Relief Edge Detail",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "pale coastal limewash ivory, chalk-stone alabaster, soft limestone dove gray, warm oyster-shell shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a tranquil coastal architectural material backdrop for interior architecture studios, luxury spa websites, and artisan homeware packaging with independently typeset copy. Subject and material: Depict a continuous hand-brushed matte pale coastal limewash and raw chalk-stone wall plane showcasing layered mineral plaster craft depth. Confined sparingly along the lower-right margin, three restrained shallow beveled hand-carved relief curves expose crisp alternating thin stratified horizontal bands of chalk-stone alabaster, pale oyster limewash, and soft limestone dove gray neatly revealed along smooth V-shaped carved mineral slopes—strictly abstract curved architectural geometry with zero figurative motifs, seashells, botanical carvings, lettering, or shiny tiles. Composition: Horizontal 16:9 flat-on macro photograph preserving a broad calm uninterrupted matte pale limewash field across the center and left for dark-charcoal headlines and flexible crops. Art style: Museum Grade Architectural Relief Detail Photography, chalky tactile mineral depth, authentic hand-carved stratified edge realism. Lighting: Soft wide angled coastal daylight avoiding harsh glare. Constraints: One original raster surface, zero text, glossy glaze, carved symbols, metallic accents, logos, watermarks, or seamless claims.",
+      "negative_prompt": "glossy ceramic tiles, metallic cracks, carved sea motifs, masonry brick joints, dark heavy grime, shiny plastic paint, harsh spotlight glare, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Museum Grade Architectural Relief Detail Photography showcasing hand-carved stratified pale limewash and coastal chalk-stone curves along the lower right.",
+        "buyer_persona": "Coastal interior architecture studio, Nordic spa art director, and clean-beauty brand.",
+        "buyer_use_case": "Architectural portfolio hero, minimalist spa web banner, and mineral-homeware backdrop.",
+        "copy_space": "Broad uninterrupted pale coastal limewash field across center and left; carved strata lower right.",
+        "differentiation_reason": "Distinct from carved vermilion-and-ebony lacquer (R2 source) and pale terracotta lime plaster (V1 r111010) via cool chalky pale limewash and stratified coastal chalk-stone relief.",
+        "metadata_seed_keywords": [
+          "pale limewash chalk stone macro",
+          "stratified coastal plaster relief",
+          "minimalist mineral stucco texture",
+          "quiet luxury architecture backdrop"
+        ],
+        "trend_signal": "Chalky coastal limewash and hand-carved pale limestone strata lead 2027 architectural minimalism, coastal boutique hotels, and mineral wellness branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Carved Tixi Layered Vermilion-and-Ebony Lacquer Relief Edge Detail",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unrolled Raw Japanese Kozo Tissue Sheet Edge with Brushed Brass Paperweight Bar",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "raw natural kozo tissue ivory, subtle mulberry fiber cream, satin brushed brass bar, warm stone-oat matte backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a serene vertical artisanal-stationery macro component for bespoke printmaking studios, minimalist exhibition invitations, and editorial brand stories with generous space for buyer copy. Subject and material: Show strictly the clean partially unrolled lower-right corner of one completely blank translucent raw natural-ivory handmade Japanese kozo mulberry-bark tissue sheet displaying delicate organic long-fiber deckled threads, held neatly flat along its edge by a sleek slender rectangular brushed-brass paperweight bar with soft satin metal brushing and crisp chamfered corners. Capture gossamer semi-sheer handmade tissue weave, gentle natural paper curl, and realistic soft daylight contact shadows over a calm warm stone-oat matte paper surface—with zero ink calligraphy, stamps, envelopes, or tied cords. Composition: Portrait 9:16 overhead macro flat lay confining the unrolled kozo tissue edge and brushed-brass bar exclusively to the lower-right quarter while reserving the entire middle and upper-left two-thirds as clean uninterrupted warm stone-oat copy space with safe mobile margins. Art style: Premium Paper Stationery Macro Flat Lay, delicate tactile handmade tissue honesty and serene studio poise. Constraints: One original raster asset, zero text, ink brushes, wax seals, envelopes, strings, logos, or watermarks.",
+      "negative_prompt": "ink calligraphy, red stamp seals, calligraphy brushes, folded envelopes, wax seals, braided cords, shiny mirror chrome, crumpled tissue ball, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Paper Stationery Macro Flat Lay pairing delicate fibrous raw Japanese kozo tissue edge and a satin brushed-brass paperweight bar over warm stone-oat paper.",
+        "buyer_persona": "Minimalist stationery art director, gallery exhibition designer, and artisan tea brand.",
+        "buyer_use_case": "Vertical gallery invitation story, fine-paper launch graphic, and editorial studio poster.",
+        "copy_space": "Unrolled kozo tissue edge and brass bar in lower right; clean stone-oat middle and upper-left.",
+        "differentiation_reason": "Distinct from gold-flecked vermilion scroll with bamboo dowel (R2 source) and thick cotton-rag scroll with pale ash dowel (V1 r111010) via sheer raw Japanese kozo tissue and a brushed-brass bar.",
+        "metadata_seed_keywords": [
+          "japanese kozo tissue flat lay",
+          "brushed brass paperweight macro",
+          "handmade mulberry paper edge",
+          "vertical minimalist copy space"
+        ],
+        "trend_signal": "Translucent raw Japanese kozo tissue anchored with understated brushed brass hardware appeals strongly to 2027 fine stationery, fragrance, and architectural design studios.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Unprinted Gold-Flecked Vermilion Xuan Paper Scroll Corner with Bamboo Dowel",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Standing Pleated Pale Seafoam-Ivory Origami Accordions from Lower-Left Corner",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "pale seafoam celadon-ivory, crisp alabaster cream backing, soft coastal mist shadow, whisper warm parchment edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Offer an original airy sculptural paper-craft background for spring-summer botanical skincare launches, architectural exhibition posters, and vertical social stories. Subject and material: Depict an architectural partial arrangement of crisp edge-standing pleated pale seafoam-ivory heavy-cardstock origami accordions rising cleanly perpendicular from an opaque warm alabaster-cream backing plane. Five crisp alternating zig-zag folded accordion paper walls sweep gracefully upward and outward from the lower-left edge toward the lower middle, showcasing exact sharp scored crease angles, subtle uncoated paper edge thickness, delicate seafoam tonal play between sunlit and shaded facets, and disciplined directional cast shadows—never fabric cloth, metallic foil, coiled ribbons, or floral illustrations. Composition: Portrait 9:16 top-down studio macro composition anchoring the sculptural pleated origami accordions strictly within the lower-left third while preserving the upper-right and central-right two-thirds as calm warm alabaster-cream copy space with mobile-safe margins. Art style: Contemporary Paper Folding Studio Macro with museum-grade crisp architectural shadows and tactile uncoated paper grain. Constraints: Original raster asset, zero text, draped fabric, painted petals, glossy plastic shine, metallic foil, logos, or watermarks.",
+      "negative_prompt": "draped silk cloth, glossy plastic folds, painted botanical stems, metallic foil rims, tangled paper scraps, dark moody shadows, neon tints, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Paper Folding Studio Macro featuring museum-grade standing pleated pale seafoam-ivory origami accordions and crisp architectural shadows on warm alabaster cream.",
+        "buyer_persona": "Clean-skincare campaign art director, modern museum designer, and spring retail marketer.",
+        "buyer_use_case": "Vertical clean-beauty launch story, architectural exhibition poster, and editorial card.",
+        "copy_space": "Sculptural pleated seafoam-ivory accordions in lower-left third; calm alabaster upper-right.",
+        "differentiation_reason": "Distinct from crimson standing paper ribbon curves (R2 source) and warm apricot-sand radial fan pleats (V1 r111010) via cool pale seafoam-ivory zig-zag standing origami accordions on alabaster.",
+        "metadata_seed_keywords": [
+          "seafoam origami accordion macro",
+          "sculptural pleated paper relief",
+          "minimalist folded paper craft",
+          "vertical skincare copy space"
+        ],
+        "trend_signal": "Whisper-pale seafoam and alabaster sculptural origami pleats align seamlessly with Spring/Summer 2027 hydration skincare, coastal architecture, and museum branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculptural Standing Crimson Paper Ribbon Contours from Lower-Left Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

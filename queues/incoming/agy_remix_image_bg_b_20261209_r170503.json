@@ -1,0 +1,111 @@
+{
+  "run_id": "TF_REMIX_BG_B_20261209_r170503",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 3 style-locked remix of agy_remix_image_bg_20261204_r101602.json preserving item 1's 16:9 matte editorial gouache craft flat-lay / left-58% copy-space layout and item 2's 9:16 translucent botanical watercolor fluted glass vessels / upper-60% copy-space architecture, updated to a 2027 hand-bound linen sketchbook with watercolour pan tin and blush lisianthus blooms with white scabiosa in fluted crystal carafes, completely distinct from r124441, r101602, and r111003.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101602.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101602",
+      "remix_round": 3,
+      "avoided_prior_remixes": [
+        "remix_image_bg_20261202_r124441.json",
+        "agy_remix_image_bg_20261204_r101602.json",
+        "agy_remix_image_bg_b_20261209_r111003.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Maintain exact 16:9 matte editorial gouache right-anchor flat-lay and 9:16 cold-press botanical watercolor fluted-glass windowsill grammar while swapping subjects to a hand-bound linen sketchbook with watercolour pan tin and brass brush rest plus blush lisianthus and white scabiosa in fluted crystal carafes.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Fine Art Studio & Creative Education",
+      "theme": "Hand-Bound Linen Sketchbook, Watercolour Pan Tin and Brass Brush Rest Right-Anchor Hero Background",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream cotton board, raw flax-linen sketchbook oat, antique cream enamel tin, muted ochre and cerulean pigment, satin brushed brass, dark walnut wood",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board. The left 58 percent forms a continuous, quiet, lightly textured warm cream-cotton copy-safe surface completely free of clutter for editorial headlines, course titles, and fine-art brand typography. Anchored cleanly along the right 42 percent is a single cohesive overhead studio flat-lay of unbranded plein-air painting and illustration studio objects: a partially open hand-bound raw flax-linen sketchbook revealing blank deckled cotton pages, a compact vintage cream-enamel watercolour pan tin displaying neat half-pans of muted mineral ochre, sage, cerulean, and rose-sienna pigment alongside subtle mixing-well washes, two slender wooden sable round paintbrushes resting calmly across a minimalist satin-brass brush rest, and a small unglazed porcelain rinsing dish. Soft directional morning studio light casts gentle, realistic shadows across the matte paper grain. Deliver one opaque full-bleed raster background of strictly unbranded, physically grounded objects with zero readable text, letters, numbers, brand stamps, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, letters, numbers, sketchbook writing, painted sketches on pages, tin brand logos, trademarks, watermarks, price tags, fake UI, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon colors, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with gentle morning studio shadows across a raw linen sketchbook, antique enamel pan tin, wooden brushes, and satin-brass brush rest.",
+        "buyer_persona": "Online art-course educators, fine-art supply boutiques, creative retreat organizers, and editorial publishing art directors.",
+        "buyer_use_case": "Painting course landing-page hero banner, creative retreat header, fine-art stationery website banner, or studio newsletter backdrop.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm cream-cotton board field with low surface contrast for effortless typography overlay.",
+        "differentiation_reason": "Shifts the right-anchor matte gouache atelier flat-lay away from source wax-seal envelopes and prior r111003 dyed silk ribbons and shears into a plein-air hand-bound linen sketchbook, watercolour pan tin, and brass brush rest.",
+        "metadata_seed_keywords": [
+          "linen sketchbook flat lay",
+          "watercolour pan tin gouache",
+          "brass brush rest studio",
+          "art workshop hero banner",
+          "horizontal copy space backdrop"
+        ],
+        "trend_signal": "Strong 2027 creative wellness, plein-air sketching retreat, and artisanal fine-art stationery commercial licensing demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Handmade Spring Stationery Envelope and Beeswax Seal Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Floristry & Bridal Spring",
+      "theme": "Hand-Painted Blush Lisianthus Blooms and White Scabiosa in Fluted Crystal Carafes Spring Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit ivory cotton paper, delicate shell-blush lisianthus, crisp lacy white scabiosa, muted blue-green foliage, clear fluted crystal glass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral pigment wash on textured cold-press cotton paper. The upper 60 percent is a continuous, calm, uncluttered warm sunlit-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean vertical copy placement. Grounded gracefully in the lower 38 percent along a pale oat-linen windowsill ledge is a cohesive fresh-floral still life of three unbranded vertically fluted clear crystal glass carafes of staggered heights holding ruffled pale shell-blush and pearl-ivory lisianthus blossoms with gracefully curving spiral buds, airy pincushion white scabiosa blooms on slender arching stems, and soft blue-green lisianthus foliage standing in luminous water. Soft diffused spring morning daylight illuminates crisp fluted crystal refractions and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of readable text, letters, numbers, labels, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, florist tags, price labels, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated magenta, cartoon outlines, anthropomorphic elements",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and delicate mineral-pigment granulation on cold-press cotton paper highlighting vertically fluted crystal carafes filled with ruffled blush lisianthus and white scabiosa.",
+        "buyer_persona": "Luxury bridal florists, spring wedding planners, boutique stationery creators, and seasonal lifestyle social media teams.",
+        "buyer_use_case": "Vertical mobile story promotion, spring bridal florist announcement, garden brunch digital invite, or seasonal boutique retail campaign.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm sunlit-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Distinguishes from original dried roses, source peach ranunculus with white freesia, and prior r111003 Coral Charm peonies with white stock by staging ruffled blush lisianthus and lacy white scabiosa in fluted crystal carafes.",
+        "metadata_seed_keywords": [
+          "blush lisianthus watercolor floral",
+          "white scabiosa crystal carafe",
+          "fluted glass vase botanical",
+          "vertical bridal story backdrop",
+          "cold press mobile copy space"
+        ],
+        "trend_signal": "Peak 2027 Spring/Summer editorial bridal floristry demand for airy romantic lisianthus and whimsical white scabiosa stems in fluted glassware.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Peach Ranunculus and White Freesia in Ribbed Glass Vases Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

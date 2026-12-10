@@ -1,0 +1,110 @@
+{
+  "run_id": "TF_REMIX_BAKERY_PILOT_20261209_r170514",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T17:05:14+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 4 (V2) cross-season style-locked 1:1 batch_swap remix of agy_remix_image_xmas_pilot_20261204_r141509.json strictly locking item 1's 16:9 tactile matte-gouache right-40% open pastry box / left-55% copy space and item 2's 9:16 matte packaging lower-third closed carrier / upper-60% copy space while introducing fresh 2027 Summer patisserie subjects (open summer lemon tartlet & berry choux gift box; folded pale-blush bakery ribbon carrier box with scalloped handle and blank oval tag) 100% distinct from original, R1 (r103009), R2 (r141509), and V1 R3 (r111014).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+      "source_run_id": "TF_REMIX_XMAS_PILOT_20261204_r141509",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "creative_components_queue_2026W46_christmas_pilot.json",
+        "agy_remix_image_xmas_pilot_20261204_r103009.json",
+        "agy_remix_image_xmas_pilot_20261204_r141509.json",
+        "agy_remix_image_bakery_pilot_20261209_r111014.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "2027_spring_summer_evergreen",
+      "swap_instruction": "Round 4 (V2) cross-season 2027 Spring/Summer & year-round batch_swap remix of the bakery pilot queue strictly locking the 16:9 matte-gouache open pastry gift box (right 40% / left 55% copy space) and 9:16 matte packaging lower-third closed carrier (upper 60% copy space) while swapping cleanly to summer lemon tartlets with berry choux puffs and a folded pale-blush scalloped-handle ribbon carrier box with blank oval hangtag.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Summer Lemon Tartlet and Berry Choux Patisserie Gift Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory paper, soft dusty-periwinkle lined cream box, bright lemon curd gold, toasted pastry amber, glossy berry-violet and ruby glaze",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for summer patisserie preorder pages and bakery campaigns, offering calm space for pricing, cutoff dates, and pickup windows.\nSubject and Material: Show one open unbranded matte dusty-periwinkle and warm-ivory rectangular patisserie box holding two fluted golden-crust lemon-curd tartlets topped with lightly toasted pale-ivory meringue kisses beside four airy craquelin choux puffs finished in glossy berry-violet glaze with tiny fresh blackberries and red currants, nestled inside crisp folded parchment dividers showing authentic pastry texture and crisp box folds.\nComposition: Horizontal 16:9 layout anchoring the open patisserie box cleanly inside the right 40 percent of a continuous warm-ivory paper surface. Reserve the left 55 percent as quiet evenly toned copy space with generous outer margins.\nArt Direction: Tactile matte gouache product illustration with clean paper edges, delicate cold-press tooth, and appetizing pastry detail.\nLighting and Mood: Soft diffuse morning daylight and a compact grounded shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, coffee cups, cutlery, or table props.",
+      "negative_prompt": "cookies, shortbread, biscuits, coffee cups, cutlery, napkins, floral borders, icing text, deep shadows in copy space, cropped box, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration pairing a dusty-periwinkle and warm-ivory lemon tartlet and berry choux box with expansive warm-ivory copy space.",
+        "buyer_persona": "Boutique patisserie e-commerce designer and summer bakery preorder marketer.",
+        "buyer_use_case": "Summer patisserie preorder hero banner and citrus-berry gift-box email header with price overlay.",
+        "copy_space": "Left 55% continuous calm warm-ivory paper surface; open patisserie box cleanly anchored inside right 40%.",
+        "differentiation_reason": "Fresh Round 4 (V2) 2027 pastry assortment distinct from cookies (orig), mince pies/stollen (R1), spiced macarons/financiers (R2), and peach galettes/madeleines (V1 r111014) via fluted summer lemon tartlets and glazed berry choux puffs.",
+        "metadata_seed_keywords": [
+          "summer lemon tartlet gift box",
+          "berry choux patisserie banner",
+          "bakery preorder gouache hero",
+          "artisan pastry copy space"
+        ],
+        "trend_signal": "Bright lemon tartlets and glazed berry choux boxes drive peak spring-summer patisserie preorder conversion for urban bakehouses.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Spiced Macaron and Cranberry Financier Gift Box with Copy Space for Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Folded Pale-Blush Bakery Ribbon Carrier Box with Scalloped Handle and Blank Oval Tag for Pickup Notices",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "soft warm oatmeal paper, matte pale blush-rose carton, muted sage-cream grosgrain ribbon, crisp warm-ivory blank oval tag",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical background for bakery collection reminders, mobile pastry-pickup stories, and counter signage with generous room for hours and instructions.\nSubject and Material: Show one upright closed unbranded matte pale blush-rose folded artisanal patisserie carrier box featuring a die-cut scalloped top handle folded smoothly upward, tied at the handle base with a modest muted sage-cream woven grosgrain ribbon securing one completely blank unprinted warm-ivory cardstock oval hangtag with a tiny brass eyelet. Render believable scored creases, tucked side flaps, and uncoated matte paperboard grain.\nComposition: Vertical 9:16 layout on a continuous soft warm-oatmeal paper ground. Anchor the closed blush carrier box neatly inside the lower third, reserving the upper and middle 60 percent evenly toned with generous mobile-safe top and bottom margins.\nArt Direction: Matte editorial packaging illustration with crisp folded carton geometry, gentle tooth, and restrained pastel spot color.\nLighting and Mood: Soft directional morning side light with a compact grounded shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, open pastries, scenery, or extra props.",
+      "negative_prompt": "open pastry tray, heavy kraft crate, plastic clamshell, cafe counter, floral wreath, fake label lettering, shadows in copy space, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration showcasing a folded pale-blush scalloped-handle bakery ribbon carrier box with a blank oval hangtag over warm oatmeal.",
+        "buyer_persona": "Independent patisserie and cake-studio designer managing order-pickup reminders and vertical mobile store updates.",
+        "buyer_use_case": "Vertical mobile bakery pickup-notice story, weekend patisserie alert, and portrait counter collection signage.",
+        "copy_space": "Upper and middle 60% uninterrupted soft warm-oatmeal paper field with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Fresh Round 4 (V2) 2027 carrier form distinct from kraft handle box (orig), tall octagonal box (R1), twine-tied square box (R2), and folded kraft bag (V1 r111014) via a pale-blush scalloped-handle ribbon carrier box with blank oval hangtag.",
+        "metadata_seed_keywords": [
+          "pale blush bakery carrier box",
+          "scalloped handle pastry pickup story",
+          "blank oval tag ribbon box",
+          "vertical patisserie copy space"
+        ],
+        "trend_signal": "Pastel blush scalloped-handle patisserie boxes with minimal woven ribbons and blank hangtags lead 2027 boutique bakery pickup and gifting branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Twine-Bound Cream Square Bakery Cake Box with Blank Pine Tag for Holiday Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

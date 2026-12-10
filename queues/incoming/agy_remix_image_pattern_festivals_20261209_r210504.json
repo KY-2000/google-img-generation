@@ -1,0 +1,272 @@
+{
+  "run_id": "TF_REMIX_FEST_PATTERN_20261209_r210504",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:05:04+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "seamless_pattern",
+    "batch_notes": "Plan B Round 4 style-locked 6-item 1:1 seamless miniature ditsy cotton print remix of agy_remix_image_pattern_20261204_r101603.json, strictly preserving the finely woven warm antique-ivory cotton ground, graceful multi-directional couture scatter, and refined matte gouache brush-tip charm across six authentic 2027 Global Multicultural Festival themes (Diwali clay diya & lotus bud, Hanukkah unlettered blue dreidel & olive leaf, Bavarian Oktoberfest pretzel & hop cone, Dia de los Muertos marigold & monarch butterfly, Mid-Autumn jade rabbit & osmanthus sprig, and Celtic St. Patrick's shamrock & harp emblem), completely distinct from r125126, r101603, r111004, and r170504.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+      "source_run_id": "TF_REMIX_PATTERN_20261204_r101603",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "remix_image_pattern_20261202_r125126.json",
+        "agy_remix_image_pattern_20261204_r101603.json",
+        "agy_remix_image_pattern_20261209_r111004.json",
+        "agy_remix_image_pattern_20261209_r170504.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "global_multicultural_festivals_2027",
+      "swap_instruction": "Lock the warm antique-ivory finely woven cotton ground, miniature dress-scale ditsy scatter, refined matte gouache brushwork, and seamless 1:1 edge-to-edge tiling while introducing six distinct 2027 Global Multicultural Festival motifs with strict zero-text discipline and zero overlap against r125126, r101603, r111004, or r170504.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Gift Wrap",
+      "theme": "Seamless Hand-Painted Miniature Diwali Clay Diya and Lotus Bud Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, earthy terracotta clay diya, glowing saffron flame gold, soft rose-pink lotus bud, muted emerald mango leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale festive surface pattern crafted for Diwali boutique cotton apparel, artisanal mithai sweet-box gift wrap, festive table linens, and cultural stationery endpapers. Design a single continuous miniature Diwali clay diya and lotus bud repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted terracotta clay diya oil lamps topped with tiny luminous saffron-gold teardrop flames, sculpted closed rose-pink sacred lotus buds, slender muted-emerald mango leaves, and delicate pinpoint golden rangoli accent dots rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature festive motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, Devanagari script, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Devanagari script, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon orange clipart, oversized giant lamps, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Diwali ditsy scatter on finely woven warm antique-ivory cotton pairing terracotta clay diyas with rose-pink lotus buds and mango leaves under neutral daylight.",
+        "buyer_persona": "Festive South Asian apparel textile buyers, artisanal Diwali packaging designers, boutique table linen studios, and cultural stationery publishers.",
+        "buyer_use_case": "Diwali gift-wrap tissue paper, festive cotton kurta and kids wear yardage, mithai sweet-box liner, and celebratory kitchen table linen.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature diya and lotus clusters; no empty copy-space block.",
+        "differentiation_reason": "Transforms the couture miniature cotton print beyond source wild strawberries and prior orchard fruits into an artisanal Diwali clay diya and rose-pink lotus bud repeat.",
+        "metadata_seed_keywords": [
+          "diwali diya cotton pattern",
+          "miniature lotus bud ditsy",
+          "seamless festival gift wrap",
+          "gouache terracotta lamp print",
+          "indian festive fabric repeat"
+        ],
+        "trend_signal": "Surging 2027 global Diwali boutique gifting and family-apparel demand for understated, couture-scale miniature gouache cotton prints.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Wild Strawberry and Blossom Ditsy Cotton Fabric Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Gift Wrap",
+      "theme": "Seamless Hand-Painted Miniature Hanukkah Blue Dreidel and Olive Leaf Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, classic cobalt dreidel blue, soft periwinkle mist, brushed silver-slate star, muted silvery-sage olive leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale festive surface pattern crafted for Hanukkah family cotton loungewear, luxury gift-wrapping tissue, festive table napkins, and boutique stationery covers. Design a single continuous miniature Hanukkah blue dreidel and olive leaf repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted cobalt-blue and pale-periwinkle spinning dreidels with strictly blank unlettered geometric facets bearing zero Hebrew letters, tiny brushed silver-slate eight-point star accents, and slender arching silvery-sage olive-leaf sprigs with petite pale olives rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature festive motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, Hebrew script, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Hebrew letters, typography, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon blue clipart, oversized giant dreidels, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Hanukkah ditsy scatter on finely woven warm antique-ivory cotton uniting cobalt-blue unlettered dreidels, silver starbursts, and silvery-sage olive sprigs.",
+        "buyer_persona": "Boutique Hanukkah textile brands, upscale gift-wrap publishers, organic childrenswear designers, and modern Jewish home-linen studios.",
+        "buyer_use_case": "Hanukkah cotton pajama and children's wear yardage, luxury gift tissue paper, festive linen napkin print, and keepsake stationery wrap.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature blue dreidel and olive-leaf sprigs; no empty copy-space block.",
+        "differentiation_reason": "Pivots the finely woven ivory cotton print beyond source Meyer lemons and prior orchard berries into a clean, unlettered cobalt-blue Hanukkah dreidel and silvery olive-leaf ditsy repeat.",
+        "metadata_seed_keywords": [
+          "hanukkah dreidel cotton pattern",
+          "blue olive leaf ditsy print",
+          "seamless jewish gift wrap",
+          "gouache festive fabric repeat",
+          "modern hanukkah textile design"
+        ],
+        "trend_signal": "High 2027 Q4 demand for heirloom-scale Hanukkah pajamas, table linens, and boutique wrapping papers in understated cobalt, silver, and ivory palettes.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Meyer Lemon and Citrus Blossom Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Hospitality Print",
+      "theme": "Seamless Hand-Painted Miniature Bavarian Pretzel and Hop Cone Oktoberfest Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, toasted chestnut pretzel brown, crisp coarse sea-salt ivory, tender Bavarian hop-cone sage green, warm golden wheat barley",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale culinary and festival surface pattern crafted for Oktoberfest hospitality table linens, artisanal bakery and craft-brewery packaging wrap, heritage kitchen aprons, and Bavarian folk cotton apparel. Design a single continuous miniature Bavarian pretzel and hop cone repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted glossy-baked toasted-chestnut twisted Bavarian soft pretzels sprinkled with tiny ivory coarse-salt grains, plump layered tender-sage hop cones, and slender arching golden barley-ear sprigs rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature culinary motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, German lettering, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, German lettering, Prost wording, numbers, logos, watermarks, mockups, thick black cartoon outlines, beer steins with faces, harsh neon green clipart, oversized giant pretzels, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature culinary Oktoberfest ditsy scatter on finely woven warm antique-ivory cotton pairing toasted Bavarian pretzels with layered sage hop cones and golden barley.",
+        "buyer_persona": "Craft brewery merchandisers, Alpine restaurant and bakery brands, Bavarian kitchen-linen studios, and seasonal autumn packaging designers.",
+        "buyer_use_case": "Oktoberfest linen apron and tea towel fabric, artisanal pretzel bakery wrap paper, craft-beer gift tissue, and autumn festival bandana print.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature pretzel and hop-cone clusters; no empty copy-space block.",
+        "differentiation_reason": "Reimagines the heirloom cotton ditsy slot beyond source English bluebells and prior meadow blooms into an authentic Bavarian Oktoberfest pretzel, hop cone, and golden barley textile print.",
+        "metadata_seed_keywords": [
+          "bavarian pretzel cotton pattern",
+          "oktoberfest hop cone ditsy",
+          "seamless brewery wrap print",
+          "gouache culinary kitchen linen",
+          "autumn festival fabric repeat"
+        ],
+        "trend_signal": "Strong 2027 September–October Oktoberfest culinary hospitality and craft-brewery merchandise demand for tasteful editorial pretzel-and-hop textiles.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite English Bluebell and Woodland Fern Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Apparel Print",
+      "theme": "Seamless Hand-Painted Miniature Dia de los Muertos Marigold and Monarch Butterfly Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, radiant cempasuchil saffron marigold, rich tangerine monarch orange, warm espresso wing vein, deep fiesta magenta bud, muted foliage sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale festive botanical surface pattern crafted for Dia de los Muertos artisanal cotton apparel, cultural gift-wrapping tissue, Latin-heritage table linens, and boutique stationery bookcloth. Design a single continuous miniature marigold and monarch butterfly repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted ruffled saffron-orange cempasuchil marigold blossoms, graceful miniature tangerine-and-espresso monarch butterflies with delicate white-dotted wing margins in gentle varied flight angles, tiny fiesta-magenta floral buds, and notched muted-sage marigold leaves rendered in refined matte gouache with delicate brush-tip charm and subtle tonal layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature floral-and-butterfly motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, logos, watermarks, mockups, skulls, people, or borders.",
+      "negative_prompt": "text, Spanish lettering, numbers, logos, watermarks, mockups, skulls, skeletons, thick black cartoon outlines, harsh neon orange clipart, oversized giant butterflies, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Dia de los Muertos ditsy scatter on finely woven warm antique-ivory cotton pairing ruffled cempasuchil marigolds with delicate monarch butterflies.",
+        "buyer_persona": "Cultural apparel textile designers, autumn botanical gift-wrap publishers, Mexican heritage home-linen brands, and boutique paper-goods studios.",
+        "buyer_use_case": "Festive autumn cotton dress and scarf yardage, Dia de los Muertos gift wrap paper, artisanal table napkin linen, and cultural notebook endpaper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature marigold and monarch butterfly clusters; no empty copy-space block.",
+        "differentiation_reason": "Shifts the warm antique-ivory cotton ditsy beyond source blush camellias and prior blood plums into radiant Dia de los Muertos cempasuchil marigolds and graceful migrating monarch butterflies.",
+        "metadata_seed_keywords": [
+          "dia de los muertos fabric",
+          "marigold monarch butterfly pattern",
+          "cempasuchil ditsy cotton print",
+          "seamless autumn festival wrap",
+          "gouache mexican floral textile"
+        ],
+        "trend_signal": "High 2027 Q3–Q4 retail and cultural stationery demand for joyful, wearable Dia de los Muertos marigold-and-monarch heritage botanical prints.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Blush Camellia and Tea Leaf Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Nursery Print",
+      "theme": "Seamless Hand-Painted Miniature Mid-Autumn Jade Rabbit and Osmanthus Sprig Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, soft misty celadon-jade rabbit, warm ivory crescent moon, luminous golden-amber osmanthus blossom, muted willow-sage twig",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale storybook festival surface pattern crafted for Mid-Autumn children's organic cotton apparel, luxury mooncake-box lining tissue, artisanal tea pouches, and heirloom nursery textiles. Design a single continuous miniature Mid-Autumn jade rabbit and osmanthus sprig repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted graceful misty celadon-jade folk rabbits in serene leaping and resting poses accompanied by delicate arching twigs of tiny four-petal golden-amber osmanthus blossoms, slender muted-sage leaves, and whisper-fine pale-gold crescent moons rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish cartoon clipart. Maintain airy balanced negative space between miniature storybook motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, Chinese characters, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Chinese characters, hanzi, numbers, logos, watermarks, mockups, thick black cartoon outlines, kawaii anime faces, harsh neon green clipart, oversized giant rabbits, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Mid-Autumn storybook scatter on finely woven warm antique-ivory cotton uniting misty celadon-jade rabbits, golden osmanthus twigs, and slender crescent moons.",
+        "buyer_persona": "Organic children's wear and nursery brands, luxury Mid-Autumn patisserie packaging studios, specialty tea merchants, and East Asian stationery designers.",
+        "buyer_use_case": "Organic cotton baby swaddle and dress print, mooncake gift-box tissue wrap, artisanal tea sachet fabric, and autumn storybook endpaper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature jade rabbit and osmanthus clusters; no empty copy-space block.",
+        "differentiation_reason": "Replaces source sweet-pea vines and prior vinca/forget-me-not florals with a poetic Mid-Autumn storybook repeat of misty celadon-jade rabbits and golden osmanthus blossom twigs.",
+        "metadata_seed_keywords": [
+          "mid autumn jade rabbit pattern",
+          "osmanthus sprig cotton print",
+          "seamless moon festival wrap",
+          "celadon bunny nursery fabric",
+          "gouache oriental ditsy textile"
+        ],
+        "trend_signal": "Strong 2027 Q3 Mid-Autumn family apparel and boutique gifting demand for refined celadon-jade rabbit and golden osmanthus storybook prints.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Sweet Pea Vine and Tendril Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Apparel Print",
+      "theme": "Seamless Hand-Painted Miniature Celtic Shamrock and Harp Emblem St Patricks Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, lush Irish emerald shamrock green, soft meadow clover sage, burnished antique-gold Celtic harp, muted ochre string accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale heritage festival surface pattern crafted for St. Patrick's Day boutique cotton apparel, Irish heritage table linens, artisanal gift-wrapping paper, and spring cultural stationery. Design a single continuous miniature Celtic shamrock and harp emblem repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted three-leaf emerald and soft-meadow shamrock clover sprigs with curving stems paired alongside delicate miniature antique-gold bowed Celtic harps showing fine painted strings and tiny creamy-gold clover florets rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish leprechaun clipart. Maintain airy balanced negative space between miniature Celtic motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, Irish lettering, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Irish wording, Luck lettering, numbers, logos, watermarks, mockups, leprechaun hats, pots of gold coins, cartoon rainbows, thick black comic outlines, harsh neon green clipart, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Irish heritage ditsy scatter on finely woven warm antique-ivory cotton pairing emerald shamrock sprigs with antique-gold Celtic harps under neutral daylight.",
+        "buyer_persona": "Heritage spring apparel textile buyers, Irish hospitality and gift-shop brands, boutique stationery publishers, and seasonal kitchen-linen studios.",
+        "buyer_use_case": "St. Patrick's Day cotton shirt and kids wear yardage, Irish heritage tea towel linen, boutique spring gift-wrap paper, and festive scarf print.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature shamrock and Celtic harp clusters; no empty copy-space block.",
+        "differentiation_reason": "Transforms the sixth cotton print slot beyond source Nordic blueberries and prior orchard berries into an upscale, non-kitschy St. Patrick's Day emerald shamrock and antique-gold Celtic harp repeat.",
+        "metadata_seed_keywords": [
+          "celtic shamrock cotton pattern",
+          "irish harp st patricks print",
+          "seamless emerald clover ditsy",
+          "heritage gouache festival fabric",
+          "upscale march gift wrap"
+        ],
+        "trend_signal": "Rising 2027 Q1 St. Patrick's Day retail shift away from novelty cartoons toward elevated Irish heritage shamrock and antique-gold harp textiles.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Wild Blueberry and Heather Sprig Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    }
+  ]
+}
