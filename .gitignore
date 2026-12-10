@@ -1,5 +1,6 @@
 .env
 .venv
+.codex-attachments/
 __pycache__
 output/
 node_modules/

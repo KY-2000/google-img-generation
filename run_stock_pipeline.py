@@ -49,6 +49,7 @@ from stock_pipeline.registry import Registry
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run Stock Icon Pipeline V1.")
+    gflow_defaults = GFlowPacing()
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--queue", type=Path, help="Validated production Topic Queue JSON.")
     source.add_argument(
@@ -113,12 +114,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Comma-separated gflow profile names for random rotation & per-profile 403 cooldown (e.g. p1,p2,p3,p4).",
     )
     parser.add_argument(
-        "--gflow-profile-switch-min", type=int, default=2,
-        help="Minimum random cooldown in minutes between gflow profile transitions (default: 2; 0 disables).",
+        "--gflow-profile-switch-min", type=int, default=gflow_defaults.profile_switch_min_minutes,
+        help="Minimum random cooldown in minutes between gflow profile transitions (default: %(default)s; 0 disables).",
     )
     parser.add_argument(
-        "--gflow-profile-switch-max", type=int, default=5,
-        help="Maximum random cooldown in minutes between gflow profile transitions (default: 5; 0 disables).",
+        "--gflow-profile-switch-max", type=int, default=gflow_defaults.profile_switch_max_minutes,
+        help="Maximum random cooldown in minutes between gflow profile transitions (default: %(default)s; 0 disables).",
     )
     parser.add_argument(
         "--gflow-browser-visibility", choices=GFLOW_BROWSER_VISIBILITIES, default=GFLOW_VISIBILITY_AUTO,
