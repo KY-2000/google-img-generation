@@ -1,0 +1,3939 @@
+{
+  "run_id": "TF_category_crawler_20261212_r050326",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-12T05:03:26+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+      "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+      "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+      "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+      "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2",
+      "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+      "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+      "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11",
+      "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+      "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+      "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": true,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": true,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-12"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "圆形分数与一块四分之一",
+        "rotation": "重访。上次是数片左二右三，本轮从整数拆分改到面积等分。",
+        "demand": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+        "sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "supply": "分数宽词显示 22，工作纸词显示 2，分数条补查无可提取卡。宽词中有分数玩法、甜甜圈比例及其他用途内容，纸片移出细分供给 UNKNOWN。"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "cn": "可持续与环境",
+        "base": "纸箱回收前移除塑料内衬",
+        "rotation": "重访。上次看水龙头报漏，历史还有压平回收纸箱。本轮看压平前材料分离。",
+        "demand": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+        "sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "supply": "回收宽词显示 1,212，海报用途词显示 186。压平纸箱补查明确没有精确匹配，并返回相关纸箱卡。分离纸和膜的细分供给 UNKNOWN。"
+      },
+      {
+        "category": "Plants and Flowers",
+        "cn": "植物与花卉",
+        "base": "育苗盘间苗后的一格一株",
+        "rotation": "重访。上次是成熟郁金香花展，本轮转到早春育苗及全年园艺教育。",
+        "demand": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+        "sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "supply": "宽词显示 84 并混排相关。育苗指南及育苗盘补查无可提取卡。间苗后状态细分供给 UNKNOWN。"
+      },
+      {
+        "category": "Fashion illustrations",
+        "cn": "时尚",
+        "base": "牛仔裤洗前完全翻里",
+        "rotation": "重访。上次为针织衫折袖，本轮改看牛仔服装翻里准备。",
+        "demand": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+        "sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "supply": "宽词显示 20,958，衣物护理词显示 283。反穿牛仔补查显示 1，实际标题为人物探门，正文护理意图细分供给 UNKNOWN。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Education",
+        "query": "fraction illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=fraction+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:04:26+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 22,
+        "cards": [
+          {
+            "asset_id": "379963545",
+            "position": 1,
+            "title": "Fractions Domino Mathematical Puzzle. Math Game.",
+            "detail_url": "https://stock.adobe.com/my/images/fractions-domino-mathematical-puzzle-math-game/379963545",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/79/96/35/360_F_379963545_VMQ5GunLA090QngtARZSHIG8Rz2eScko.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "306932142",
+            "position": 2,
+            "title": "Multicolored transmitting nerve cells or neurons - 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/multicolored-transmitting-nerve-cells-or-neurons-3d-illustration/306932142",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/06/93/21/360_F_306932142_RmoAs5TyKenK2K6yZp4Ej4YN2glYyQ2G.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "457121244",
+            "position": 3,
+            "title": "set of donut shaped fractions Hand Drawn colorful",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-donut-shaped-fractions-hand-drawn-colorful/457121244",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/57/12/12/360_F_457121244_EUKEgaLeAOsfDPWPAhBH0qbDxTXZQz5s.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "直接相关",
+            "visual_observation": "多格紫色甜甜圈，重复整圆并以径向切口分成不同份数，左上带文字。中心孔和多重示例使它适合概览，不易单独示范一整块扇片移开。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "263650763",
+            "position": 4,
+            "title": "Hand drawn heart with scientific names",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-heart-with-scientific-names/263650763",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/63/65/07/360_F_263650763_kDABCcbGnddYhYyWv8Jhujsy2leRiQ6I.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "453040381",
+            "position": 5,
+            "title": "Temperature conversion formula comparing Celsius, Fahrenheit, Kelvin, and Réaumur scales, with a thermometer illustration on a pale yellow background.",
+            "detail_url": "https://stock.adobe.com/my/images/temperature-conversion-formula-comparing-celsius-fahrenheit-kelvin-and-reaumur-scales-with-a-thermometer-illustration-on-a-pale-yellow-background/453040381",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/53/04/03/360_F_453040381_6tmWKvQAnyul9ZKCLvr7ITiktPHwzmbX.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "414581136",
+            "position": 6,
+            "title": "all real numbers line graph, teacher resources education theme illustration",
+            "detail_url": "https://stock.adobe.com/my/images/all-real-numbers-line-graph-teacher-resources-education-theme-illustration/414581136",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/14/58/11/360_F_414581136_95gvvrUIprRGezOzLIpeucI5JQYMYqpY.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "85200254",
+            "position": 7,
+            "title": "Illustration of a nerve cell with light effects",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-a-nerve-cell-with-light-effects/85200254",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/85/20/02/360_F_85200254_LoglmMwlPqWfGUupB0Vk6mG6MiKlQXyc.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "296538973",
+            "position": 8,
+            "title": "Abstract background of flickering gold particles and light flare",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-background-of-flickering-gold-particles-and-light-flare/296538973",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/96/53/89/360_F_296538973_PRYwFAdBKXD1Q9H3eOEEEgHc9E4jvzsA.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "392021577",
+            "position": 9,
+            "title": "Elegant black chalkboard background with vintage distressed grunge monochrome texture and dark gray charcoal color paint",
+            "detail_url": "https://stock.adobe.com/my/images/elegant-black-chalkboard-background-with-vintage-distressed-grunge-monochrome-texture-and-dark-gray-charcoal-color-paint/392021577",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/92/02/15/360_F_392021577_6X6BgZscSkP3gdlnAqd9uQ1MlGhPIGfF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "251114495",
+            "position": 10,
+            "title": "Fractions of charcoal. Pieces and powder. Watercolor hand drawn illustration  isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/fractions-of-charcoal-pieces-and-powder-watercolor-hand-drawn-illustration-isolated-on-white-background/251114495",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/51/11/44/360_F_251114495_2N3mWbpoqOYRrmRLjFHPor3H6lczJxSC.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "fraction illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:26+08:00",
+            "displayed_results": 22,
+            "match_status": "误匹配",
+            "visual_observation": "白底四组深色矿石和碎屑，含块状和粉末堆。白底便于识别物料，没有分数划分或教学留白。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "22 results for fraction illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "fractions worksheet",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=fractions+worksheet&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:04:34+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2,
+        "cards": [
+          {
+            "asset_id": "379963545",
+            "position": 1,
+            "title": "Fractions Domino Mathematical Puzzle. Math Game.",
+            "detail_url": "https://stock.adobe.com/my/images/fractions-domino-mathematical-puzzle-math-game/379963545",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/79/96/35/360_F_379963545_VMQ5GunLA090QngtARZSHIG8Rz2eScko.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "fractions worksheet",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:34+08:00",
+            "displayed_results": 2,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "376422793",
+            "position": 2,
+            "title": "Mathematics educational game for school pupils. Learning multiplication, simple fractions, division, addition, subtraction, equations worksheet for school. Math game puzzle for critical thinking.",
+            "detail_url": "https://stock.adobe.com/my/images/mathematics-educational-game-for-school-pupils-learning-multiplication-simple-fractions-division-addition-subtraction-equations-worksheet-for-school-math-game-puzzle-for-critical-thinking/376422793",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/76/42/27/360_F_376422793_ssObZumjvIefwGoOD5Eb8IaoaI0foimX.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "fractions worksheet",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:34+08:00",
+            "displayed_results": 2,
+            "match_status": "误匹配",
+            "visual_observation": "浅网格上分四行排彩椒、橙和柠檬，运算符和数值占据行间，适用于图形算术谜题，画面未表示等份。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2 results for fractions worksheet in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "fraction strips",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=fraction+strips&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:04:42+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "recycling illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=recycling+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:04:54+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1212,
+        "cards": [
+          {
+            "asset_id": "549987526",
+            "position": 1,
+            "title": "Waste disposal - colorful flat design style illustration",
+            "detail_url": "https://stock.adobe.com/my/images/waste-disposal-colorful-flat-design-style-illustration/549987526",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/49/98/75/360_F_549987526_2M92nPCp4qGSpM2DdDv4n813zxYNBTxI.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "部分相关",
+            "visual_observation": "人物在带回收标记的绿色桶旁抬手，植物和剪影围住视觉中心，可作回收主题宣传，缺少纸箱和包装材料细分。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "366824703",
+            "position": 2,
+            "title": "People putting organic food into eco friendly bag with recycling sign. Shoppers with fresh fruits and plastic cup. illustration for sustainable development, zero waste, reuse concept",
+            "detail_url": "https://stock.adobe.com/my/images/people-putting-organic-food-into-eco-friendly-bag-with-recycling-sign-shoppers-with-fresh-fruits-and-plastic-cup-illustration-for-sustainable-development-zero-waste-reuse-concept/366824703",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/66/82/47/360_F_366824703_BOa8XmTQNxWqz4cjptriyFYTtGAo9tvB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "722170335",
+            "position": 3,
+            "title": "Crushed aluminum can outline drawing set. Simple black and white line art illustration, hand drawn doodle.",
+            "detail_url": "https://stock.adobe.com/my/images/crushed-aluminum-can-outline-drawing-set-simple-black-and-white-line-art-illustration-hand-drawn-doodle/722170335",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/22/17/03/360_F_722170335_zpSd7wMUeD8szSAG9MPDFKte3pjutQpO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "280319586",
+            "position": 4,
+            "title": "Watercolor recycling sign isolated on white background. Hand drawn reuse symbol for ecological design. Zero waste lifestyle.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-recycling-sign-isolated-on-white-background-hand-drawn-reuse-symbol-for-ecological-design-zero-waste-lifestyle/280319586",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/80/31/95/360_F_280319586_8ReDbtbZmqG2LqKHzha1jba8OgLSA338.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "632588864",
+            "position": 5,
+            "title": "circular economy icon circular arrow process symbol endless loop logo concept of environmentally responsible green corporate industrial business, recycling. png graphic illustration",
+            "detail_url": "https://stock.adobe.com/my/images/circular-economy-icon-circular-arrow-process-symbol-endless-loop-logo-concept-of-environmentally-responsible-green-corporate-industrial-business-recycling-png-graphic-illustration/632588864",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/32/58/88/360_F_632588864_GZDVcSoZOWVh6VpWPbLiWa01qakNr6jw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "部分相关",
+            "visual_observation": "白底深绿无穷箭头，单一居中轮廓适用于循环概念，画面没有材料或操作说明。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "140683732",
+            "position": 6,
+            "title": "Recycle logo - clipping path included",
+            "detail_url": "https://stock.adobe.com/my/images/recycle-logo-clipping-path-included/140683732",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/40/68/37/360_F_140683732_VSMMVjIgnhB1mo67dubW2u9nfsU0U09q.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "984086532",
+            "position": 7,
+            "title": "paper background",
+            "detail_url": "https://stock.adobe.com/my/images/paper-background/984086532",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/84/08/65/360_F_984086532_3ccwwdwUzfIUKlt6ymGlyIv3nkej8aKF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "240934175",
+            "position": 8,
+            "title": "please recycle symbol",
+            "detail_url": "https://stock.adobe.com/my/images/please-recycle-symbol/240934175",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/40/93/41/360_F_240934175_oiwPTkDxRMCpiKEuP7wa3PDIETrzScM6.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "117773271",
+            "position": 9,
+            "title": "gz13 GrafikZeichnung - recycling sign in green -  g4633",
+            "detail_url": "https://stock.adobe.com/my/images/gz13-grafikzeichnung-recycling-sign-in-green-g4633/117773271",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/17/77/32/360_F_117773271_dme5Q3REwbGzU5VYK5oemUlPmPPY5QhZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "221393521",
+            "position": 10,
+            "title": "CMYK cartridges in blue recycle crate on white background",
+            "detail_url": "https://stock.adobe.com/my/images/cmyk-cartridges-in-blue-recycle-crate-on-white-background/221393521",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/21/39/35/360_F_221393521_ayQ9BTgfypi2qRmBncgbh696QokD3fHU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:04:54+08:00",
+            "displayed_results": 1212,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1,212 results for recycling illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "recycling poster",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=recycling+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:02+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 186,
+        "cards": [
+          {
+            "asset_id": "412479423",
+            "position": 1,
+            "title": "Watercolor pile of plastic. Plastic pollution background. Plastic bags, plastic bottles arrangement for ecology posters, enviroment protection, save the ocean, Earth day posters, web, social media",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-pile-of-plastic-plastic-pollution-background-plastic-bags-plastic-bottles-arrangement-for-ecology-posters-enviroment-protection-save-the-ocean-earth-day-posters-web-social-media/412479423",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/12/47/94/360_F_412479423_pWIuEolp3xl4CPfxwzGFt7CDcmiIH5pw.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "直接相关",
+            "visual_observation": "蓝色压扁塑料瓶在白底下部聚成堆，四周较空，适合作塑料主题海报，未说明纸箱与内衬的处置顺序。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "671009495",
+            "position": 2,
+            "title": "Crumpled paper overlay texture. Wrinkled weathered grunge paper effect background. Great for music poster, vinyl album cover, vintage design. Realistic photo of creased torn mockup document.",
+            "detail_url": "https://stock.adobe.com/my/images/crumpled-paper-overlay-texture-wrinkled-weathered-grunge-paper-effect-background-great-for-music-poster-vinyl-album-cover-vintage-design-realistic-photo-of-creased-torn-mockup-document/671009495",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/71/00/94/360_F_671009495_kCj8ABdPsuXFMudvNGKv780fah8cy7nF.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "误匹配",
+            "visual_observation": "低对比白色皱纸铺满画面，便于叠字，画面没有回收标记、物料分类或动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1368049552",
+            "position": 3,
+            "title": "Green recycle symbol on a white background representing eco-friendly recycling",
+            "detail_url": "https://stock.adobe.com/my/images/green-recycle-symbol-on-a-white-background-representing-eco-friendly-recycling/1368049552",
+            "preview_url": "https://t4.ftcdn.net/jpg/13/68/04/95/360_F_1368049552_nExH5O0zg4cPz74iixCLsj9QgjiXYr7U.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "410065466",
+            "position": 4,
+            "title": "Save the planet poster for world environment day",
+            "detail_url": "https://stock.adobe.com/my/images/save-the-planet-poster-for-world-environment-day/410065466",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/10/06/54/360_F_410065466_RoueNEF9l3Mo0Fh0otnxFKjY69pJkkz1.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "620630423",
+            "position": 5,
+            "title": "Retro photo paper texture. Old antique sheet paper texture. Announcement board. Recycle vintage paper background. Aged and yellowed wallpaper.",
+            "detail_url": "https://stock.adobe.com/my/images/retro-photo-paper-texture-old-antique-sheet-paper-texture-announcement-board-recycle-vintage-paper-background-aged-and-yellowed-wallpaper/620630423",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/20/63/04/360_F_620630423_95DFeEaWr8l9I8LsN2iQkY14SA0rZGNU.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "589537495",
+            "position": 6,
+            "title": "Invest in our planet. Earth day 2023 concept background. Ecology concept. Design with globe map drawing and leaves isolated on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/invest-in-our-planet-earth-day-2023-concept-background-ecology-concept-design-with-globe-map-drawing-and-leaves-isolated-on-white-background/589537495",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/89/53/74/360_F_589537495_irw50olpb8kBgfjejWVBvmKJmMy0pKr0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "422995217",
+            "position": 7,
+            "title": "Environmental concept. Green tree, made of green leaves and sprout with sketches of hand holding plant.Think Green. Ecology Concept. Plant the tree. Protecting and love nature.Flat lay.Top view",
+            "detail_url": "https://stock.adobe.com/my/images/environmental-concept-green-tree-made-of-green-leaves-and-sprout-with-sketches-of-hand-holding-plant-think-green-ecology-concept-plant-the-tree-protecting-and-love-nature-flat-lay-top-view/422995217",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/22/99/52/360_F_422995217_GdyuBpG1Qc3OQX22mOs2ZyBZmZ3AhfEo.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "345693895",
+            "position": 8,
+            "title": "World oceans day ,stop ocean plastic pollution with  paper art style, sea animals  underwater,animal and environment protection concept, 3d paper cut texture",
+            "detail_url": "https://stock.adobe.com/my/images/world-oceans-day-stop-ocean-plastic-pollution-with-paper-art-style-sea-animals-underwater-animal-and-environment-protection-concept-3d-paper-cut-texture/345693895",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/45/69/38/360_F_345693895_PhSLDoVkZ2ASVgOkg8tJLVPiJIS18ZlO.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "672568161",
+            "position": 9,
+            "title": "grid paper blue lines Graph ripped message torn paper edge sheet strip page header decoration collage for  message note  page or banner cardboard blank memo",
+            "detail_url": "https://stock.adobe.com/my/images/grid-paper-blue-lines-graph-ripped-message-torn-paper-edge-sheet-strip-page-header-decoration-collage-for-message-note-page-or-banner-cardboard-blank-memo/672568161",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/72/56/81/360_F_672568161_npOuTk24HtJoBOVCpEZRzDlomTMGKKep.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "586749867",
+            "position": 10,
+            "title": "Censored grunge rubber stamp",
+            "detail_url": "https://stock.adobe.com/my/images/censored-grunge-rubber-stamp/586749867",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/86/74/98/360_F_586749867_nvdEMprkBLT6sJ6WkF3LMDZlA7MJCjk0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "recycling poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:02+08:00",
+            "displayed_results": 186,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "186 results for recycling poster in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "flatten cardboard boxes",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=flatten+cardboard+boxes&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:07+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "287793213",
+            "position": 1,
+            "title": "closed cardboard box on white backgroaund 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/closed-cardboard-box-on-white-backgroaund-3d-rendering/287793213",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/87/79/32/360_F_287793213_WXBJMddFO1COd6NXwh1QEH5QHwNKu7uG.jpg",
+            "site_match_status": "相关结果",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "牛皮色箱体正面呈大矩形，白底左下软阴影，主体可辨，无法看出箱盖开合或压平过程。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "126443177",
+            "position": 2,
+            "title": "Rendering of light beige cardboard mail box taped with duct tape from different foreshortenings isolated on a white background.",
+            "detail_url": "https://stock.adobe.com/my/images/rendering-of-light-beige-cardboard-mail-box-taped-with-duct-tape-from-different-foreshortenings-isolated-on-a-white-background/126443177",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/26/44/31/360_F_126443177_DBpcM1OyQcUfMj4jZpt6Mw9DSU306QRA.jpg",
+            "site_match_status": "相关结果",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底三个闭合箱体视图上下布置，有封口和边角小标记，可辨材质与箱形，未展示箱内衬材和取出动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "624173818",
+            "position": 3,
+            "title": "stacked cardboard boxes of various sizes png",
+            "detail_url": "https://stock.adobe.com/my/images/stacked-cardboard-boxes-of-various-sizes-png/624173818",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/24/17/38/360_F_624173818_rtWSZsr8iMVVRW4xK92vCZSN1NjqBBvt.jpg",
+            "site_match_status": "相关结果",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "部分相关",
+            "visual_observation": "白底多只胶带封箱聚在下半区，侧面小标记提高纸箱辨认度，适合物流版式，不能说明拆箱和分流。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "194169111",
+            "position": 4,
+            "title": "Brown paper packages. 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/brown-paper-packages-3d-rendering/194169111",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/94/16/91/360_F_194169111_NGJfy0O4JRDE6Mtj13eeXXUe6FW6Xgwk.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "47182136",
+            "position": 5,
+            "title": "Stream of flying cardboard boxes isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/stream-of-flying-cardboard-boxes-isolated-on-white/47182136",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/47/18/21/360_F_47182136_DKPobl6gxQuzQnPHsDsgMMvESkMzy3B1.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "623995036",
+            "position": 6,
+            "title": "mock up paper box. open and closed mockup",
+            "detail_url": "https://stock.adobe.com/my/images/mock-up-paper-box-open-and-closed-mockup/623995036",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/23/99/50/360_F_623995036_Ex7er1ulTE0ly9IdnoUTaNqvmbs2DHck.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "29171824",
+            "position": 7,
+            "title": "Cardboard boxes",
+            "detail_url": "https://stock.adobe.com/my/images/cardboard-boxes/29171824",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/29/17/18/360_F_29171824_Ykgf6w94X51ZwTUVwSXjb0iThUmhcK30.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "57471957",
+            "position": 8,
+            "title": "open and closed cardboard box",
+            "detail_url": "https://stock.adobe.com/my/images/open-and-closed-cardboard-box/57471957",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/57/47/19/360_F_57471957_ATPJpRQKAJWviaghJ4Nu11k9iFoUhrdi.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "68744679",
+            "position": 9,
+            "title": "Cardboard boxes on pallet.",
+            "detail_url": "https://stock.adobe.com/my/images/cardboard-boxes-on-pallet/68744679",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/68/74/46/360_F_68744679_YFgqg6uWTaLTLSFHlDs7eumSQJuh9WJX.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "229400645",
+            "position": 10,
+            "title": "Cartboard boxes, 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/cartboard-boxes-3d-illustration/229400645",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/29/40/06/360_F_229400645_nqa8rsGJWZbk7szIpIoC9bYlJtTNRZu5.jpg",
+            "site_match_status": "相关结果",
+            "query": "flatten cardboard boxes",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:07+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for flatten cardboard boxes. Related results are shown below."
+        ],
+        "visible_supply_status": "仅相关结果"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "seedling illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=seedling+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:15+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 84,
+        "cards": [
+          {
+            "asset_id": "387611118",
+            "position": 1,
+            "title": "A young green plant growing from the ground. Botanical illustration of a young plant painted in watercolor on a white background.",
+            "detail_url": "https://stock.adobe.com/my/images/a-young-green-plant-growing-from-the-ground-botanical-illustration-of-a-young-plant-painted-in-watercolor-on-a-white-background/387611118",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/87/61/11/360_F_387611118_vpCoEFKbtHtoDS9CLP1zWJT0dUODRPQD.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "直接相关",
+            "visual_observation": "白底中央单株两片子叶和小土堆，叶茎轮廓易辨，画面不带苗格和间苗关系。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "414444508",
+            "position": 2,
+            "title": "Stages growth of tree from seed. Watering the plants. Collection of trees from small to large. Green tree with leaf growth diagram. Business cycle development",
+            "detail_url": "https://stock.adobe.com/my/images/stages-growth-of-tree-from-seed-watering-the-plants-collection-of-trees-from-small-to-large-green-tree-with-leaf-growth-diagram-business-cycle-development/414444508",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/14/44/45/360_F_414444508_AeHy9lKW2Od31U9ymlj667AA8pEriSAj.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "部分相关",
+            "visual_observation": "左端浇水壶和右端大树串成从小苗到大树的生长序列，阶段识别清楚，没有单格苗盘或人工间苗结果。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "342118270",
+            "position": 3,
+            "title": "Female hands holding a green sprout. Garden watercolor illustration isolated on white background, hand drawn clipart. Human body fragment.",
+            "detail_url": "https://stock.adobe.com/my/images/female-hands-holding-a-green-sprout-garden-watercolor-illustration-isolated-on-white-background-hand-drawn-clipart-human-body-fragment/342118270",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/42/11/82/360_F_342118270_BlXVJNx6HpMsQyApTJlNU2ahOu3BPHfQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "115608320",
+            "position": 4,
+            "title": "Green sprout with leaves and seed. Watercolour",
+            "detail_url": "https://stock.adobe.com/my/images/green-sprout-with-leaves-and-seed-watercolour/115608320",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/15/60/83/360_F_115608320_ngkHXHsbPudDENO4EPDD5QLtwDkq1eSe.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "直接相关",
+            "visual_observation": "左侧露种粒和萌芽，右侧另列长叶枝条，双主体以白底分开，适合萌发阶段对照，缺少土格尺度。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "616168667",
+            "position": 5,
+            "title": "3D Isometric Flat  Conceptual Illustration of Stages Of Cannabis Growth",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-stages-of-cannabis-growth/616168667",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/16/16/86/360_F_616168667_NMgo6eytvPgB6fi9MGmLbZXDGtGP6HwE.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "131079589",
+            "position": 6,
+            "title": "Fresh green sapling with two green leaves growing out of pile of brown earth painted in watercolor on clean white background",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-green-sapling-with-two-green-leaves-growing-out-of-pile-of-brown-earth-painted-in-watercolor-on-clean-white-background/131079589",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/31/07/95/360_F_131079589_dqsO5RSTDWdTQdcfnJcNYPAVQd5NAvnd.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "158086913",
+            "position": 7,
+            "title": "Growth and development. Watercolor illustration",
+            "detail_url": "https://stock.adobe.com/my/images/growth-and-development-watercolor-illustration/158086913",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/58/08/69/360_F_158086913_9ozvBsEIH4qRTvjqv31Jc6kv2wCiCubC.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "399698667",
+            "position": 8,
+            "title": "Stage growth plant. Growth stages from seed to flowering and fruiting plant with ripe red tomatoes. Staged growth of tomato plants.",
+            "detail_url": "https://stock.adobe.com/my/images/stage-growth-plant-growth-stages-from-seed-to-flowering-and-fruiting-plant-with-ripe-red-tomatoes-staged-growth-of-tomato-plants/399698667",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/99/69/86/360_F_399698667_2Cxhvrl5XDVIlNWXjiVvYciqyD2OjFnc.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "部分相关",
+            "visual_observation": "白底下部从降雨和土堆串起多段成长阶段，终点为结果大树，横向可读，但与间苗后的单格状态不同。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "47154002",
+            "position": 9,
+            "title": "Watering can waters seedling",
+            "detail_url": "https://stock.adobe.com/my/images/watering-can-waters-seedling/47154002",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/47/15/40/360_F_47154002_S4GgS2veyxU4UlyznjO2HjLSBtLVtMCB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "361011194",
+            "position": 10,
+            "title": "Beans and wheat germination",
+            "detail_url": "https://stock.adobe.com/my/images/beans-and-wheat-germination/361011194",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/61/01/11/360_F_361011194_3BMHiSXCUs3wYvp3SzNp1tnXFyNm6mN0.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "seedling illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:15+08:00",
+            "displayed_results": 84,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "84 results for seedling illustration in images",
+          "We found few exact matches for seedling illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "seed planting guide",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=seed+planting+guide&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:22+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Plants and Flowers",
+        "query": "seedling tray illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=seedling+tray+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:35+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "clothing illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=clothing+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:41+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 20958,
+        "cards": [
+          {
+            "asset_id": "676318399",
+            "position": 1,
+            "title": "Baby clothes hang on the clothesline. Things are dried on clothespins after washing.",
+            "detail_url": "https://stock.adobe.com/my/images/baby-clothes-hang-on-the-clothesline-things-are-dried-on-clothespins-after-washing/676318399",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/76/31/83/360_F_676318399_4cGkNhkZuoCbDYc41r05pqeZ7y1YuR9E.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "直接相关",
+            "visual_observation": "浅色婴儿衣物与配件沿晾绳排成一带，周围白空间充足，适合服饰或育儿版式，未展示牛仔反翻结构。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1223710877",
+            "position": 2,
+            "title": "Boots illustration doodle fashion shoes design",
+            "detail_url": "https://stock.adobe.com/my/images/boots-illustration-doodle-fashion-shoes-design/1223710877",
+            "preview_url": "https://t3.ftcdn.net/jpg/12/23/71/08/360_F_1223710877_3iPZkDXgiFwhubA2TN6JEv57OC8hlPZJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "部分相关",
+            "visual_observation": "两条蓝线裤脚配蓝靴局部占画面，轮廓简明，裤腰和内袋不可见，无法担当反翻步骤图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "558008124",
+            "position": 3,
+            "title": "Safety pin pinned, template isolated. Object with shadow. Png",
+            "detail_url": "https://stock.adobe.com/my/images/safety-pin-pinned-template-isolated-object-with-shadow-png/558008124",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/58/00/81/360_F_558008124_Z1jjnsaVwv8ZOeQ0HYZwNNQx1MGR4drB.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "812993921",
+            "position": 4,
+            "title": "Fabric mannequin on a carved wooden stand. Hand drawn watercolor painting in vintage style. Textured beige and brown illustration of boho aesthetic fashion and hobby theme design.",
+            "detail_url": "https://stock.adobe.com/my/images/fabric-mannequin-on-a-carved-wooden-stand-hand-drawn-watercolor-painting-in-vintage-style-textured-beige-and-brown-illustration-of-boho-aesthetic-fashion-and-hobby-theme-design/812993921",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/12/99/39/360_F_812993921_w3B5p8EKa0pJkJ8nujJ3Nj94C8TlMytw.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "525179047",
+            "position": 5,
+            "title": "Green plant and leafs pattern. Pencil, hand drawn natural illustration. Simple organic plants design. Botany vintage graphic art. 4k wallpaper, background. Simple, minimal, clean design.",
+            "detail_url": "https://stock.adobe.com/my/images/green-plant-and-leafs-pattern-pencil-hand-drawn-natural-illustration-simple-organic-plants-design-botany-vintage-graphic-art-4k-wallpaper-background-simple-minimal-clean-design/525179047",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/25/17/90/360_F_525179047_pg8bOmLS5NxT5LtU8Zd1tEbCclI76Xtf.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "558610697",
+            "position": 6,
+            "title": "Black Isolated Hanger Silhouette Illustrations Set",
+            "detail_url": "https://stock.adobe.com/my/images/black-isolated-hanger-silhouette-illustrations-set/558610697",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/58/61/06/360_F_558610697_RIxZhBxYXrzCGSqBPFOY2Ef15SZ5eoCD.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "597966469",
+            "position": 7,
+            "title": "3D illustration pink fashion sunglasses and black lens optic isolated  on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-pink-fashion-sunglasses-and-black-lens-optic-isolated-on-transparent-background/597966469",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/97/96/64/360_F_597966469_TK51dy4EUPcs1VITbKrdUAsZ1eIXg9nV.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "936292390",
+            "position": 8,
+            "title": "french renaissance fashion vintage illustration on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/french-renaissance-fashion-vintage-illustration-on-transparent-background/936292390",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/36/29/23/360_F_936292390_FwugL34z4xlJvvo4nd6rfQZljv8IHJor.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "554106225",
+            "position": 9,
+            "title": "Motif,Fleurs, fond d'écran, jpeg, bleu, floral, tissu, print , surface, formes, pinceaux, peinture, dessin, illustration",
+            "detail_url": "https://stock.adobe.com/my/images/motif-fleurs-fond-d-ecran-jpeg-bleu-floral-tissu-print-surface-formes-pinceaux-peinture-dessin-illustration/554106225",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/54/10/62/360_F_554106225_MuAL1SjeALpBmT6k9mSMRignyEOG21x3.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "816081135",
+            "position": 10,
+            "title": "TV with an eye on the screen sketch engraving PNG illustration. T-shirt apparel print design. Scratch board imitation. Black and white hand drawn image.",
+            "detail_url": "https://stock.adobe.com/my/images/tv-with-an-eye-on-the-screen-sketch-engraving-png-illustration-t-shirt-apparel-print-design-scratch-board-imitation-black-and-white-hand-drawn-image/816081135",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/16/08/11/360_F_816081135_82RegnwpC3EsIjdWa49W8OszHjyd8B0b.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:41+08:00",
+            "displayed_results": 20958,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "20,958 results for clothing illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "clothing care illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=clothing+care+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:51+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 283,
+        "cards": [
+          {
+            "asset_id": "570680490",
+            "position": 1,
+            "title": "Watercolor baby bib illustration",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-baby-bib-illustration/570680490",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/70/68/04/360_F_570680490_8Ch5ANBGfzArDCCEBAKAZBkoXJZdbj3r.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "558090180",
+            "position": 2,
+            "title": "3d clothes donation icon",
+            "detail_url": "https://stock.adobe.com/my/images/3d-clothes-donation-icon/558090180",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/58/09/01/360_F_558090180_StBIEcSWsT1a5RdGvpOF458OIwok9uWM.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "部分相关",
+            "visual_observation": "棕色开箱上方升起爱心毛衣，箱盖左右展开，可识别衣物捐赠或包装，未表现保养动作和内侧结构。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1418923190",
+            "position": 3,
+            "title": "Illustration of a cheerful laundry basket overflowing with assorted garments, capturing the essence of domestic chores and colorful fabric in an appealing scene",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-a-cheerful-laundry-basket-overflowing-with-assorted-garments-capturing-the-essence-of-domestic-chores-and-colorful-fabric-in-an-appealing-scene/1418923190",
+            "preview_url": "https://t4.ftcdn.net/jpg/14/18/92/31/360_F_1418923190_SY7JFcvhpVgOe0xLhOJJjk8Ho7vlVx5a.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "85100206",
+            "position": 4,
+            "title": "Icon set of laundry symbols",
+            "detail_url": "https://stock.adobe.com/my/images/icon-set-of-laundry-symbols/85100206",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/85/10/02/360_F_85100206_4VExcKR820dxC5cqHFtK81FdxtdCfhaZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "291906598",
+            "position": 5,
+            "title": "Seamless dental pattern. Cute mint background with white teeth and dots for dental, oral medicine design.",
+            "detail_url": "https://stock.adobe.com/my/images/seamless-dental-pattern-cute-mint-background-with-white-teeth-and-dots-for-dental-oral-medicine-design/291906598",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/91/90/65/360_F_291906598_Z998S5NLDAFxerNiKZ7PjGZ06el3jgC9.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "88759224",
+            "position": 6,
+            "title": "washing symbols",
+            "detail_url": "https://stock.adobe.com/my/images/washing-symbols/88759224",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/88/75/92/360_F_88759224_SD0NliLPJG2wkmPmpTjV8CTVqe1UryJ9.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "直接相关",
+            "visual_observation": "白底横排黑色洗衣标签形状含洗涤温度与熨烫标志，易扫描，未显示衣物结构或动作。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "879760434",
+            "position": 7,
+            "title": "Medicine bottles with love calm rest care and awareness sketch engraving PNG illustration. Psychological drugs metaphor. Print design. Scratch board imitation. Black and white hand drawn image.",
+            "detail_url": "https://stock.adobe.com/my/images/medicine-bottles-with-love-calm-rest-care-and-awareness-sketch-engraving-png-illustration-psychological-drugs-metaphor-print-design-scratch-board-imitation-black-and-white-hand-drawn-image/879760434",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/79/76/04/360_F_879760434_zjLfDz5Dlr1Z6lTxTEmkwbgcS605zYXb.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "278640544",
+            "position": 8,
+            "title": "Hand wash symbol icon",
+            "detail_url": "https://stock.adobe.com/my/images/hand-wash-symbol-icon/278640544",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/78/64/05/360_F_278640544_W5h6UG5zcasAt461wYQZu4p4GWeKzqwL.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "684637351",
+            "position": 9,
+            "title": "Safety gloves, healthcare medical symbol 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/safety-gloves-healthcare-medical-symbol-3d-illustration/684637351",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/84/63/73/360_F_684637351_FDPfCMfw3bPOaNKUz1KfjKGAeDivOeRN.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "560294170",
+            "position": 10,
+            "title": "continuous line drawing man petting dog wearing face mask - PNG image with transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/continuous-line-drawing-man-petting-dog-wearing-face-mask-png-image-with-transparent-background/560294170",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/60/29/41/360_F_560294170_0ZjupqF3hMB0hBq3rfl5GMpy8WkHqlPh.jpg",
+            "site_match_status": "UNKNOWN",
+            "query": "clothing care illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:51+08:00",
+            "displayed_results": 283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "283 results for clothing care illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Fashion illustrations",
+        "query": "inside out jeans illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=inside+out+jeans+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-12T05:05:59+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1,
+        "cards": [
+          {
+            "asset_id": "271573248",
+            "position": 1,
+            "title": "3d character of a young cartoon guy with headphones peeking out of the open room door. Teen boy in a red sweater and blue jeans looks out of the blue door. 3d rendering isolated on a white background.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-character-of-a-young-cartoon-guy-with-headphones-peeking-out-of-the-open-room-door-teen-boy-in-a-red-sweater-and-blue-jeans-looks-out-of-the-blue-door-3d-rendering-isolated-on-a-white-background/271573248",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/71/57/32/360_F_271573248_u17rskEusRoB7BuITLy5IXgLkTPeMsb6.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "query": "inside out jeans illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-12T05:05:59+08:00",
+            "displayed_results": 1,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1 result for inside out jeans illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前2张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "fraction illustration",
+          "asset_ids": [
+            "379963545",
+            "306932142",
+            "457121244",
+            "251114495"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            10
+          ]
+        },
+        {
+          "query": "fractions worksheet",
+          "asset_ids": [
+            "376422793"
+          ],
+          "positions": [
+            2
+          ]
+        },
+        {
+          "query": "fraction strips",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "recycling illustration",
+          "asset_ids": [
+            "549987526",
+            "366824703",
+            "280319586",
+            "632588864"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "recycling poster",
+          "asset_ids": [
+            "412479423",
+            "671009495",
+            "1368049552",
+            "620630423"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "query": "flatten cardboard boxes",
+          "asset_ids": [
+            "287793213",
+            "126443177",
+            "624173818",
+            "47182136"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "query": "seedling illustration",
+          "asset_ids": [
+            "387611118",
+            "414444508",
+            "115608320",
+            "399698667"
+          ],
+          "positions": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "query": "seed planting guide",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "seedling tray illustration",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "clothing illustration",
+          "asset_ids": [
+            "676318399",
+            "1223710877"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        },
+        {
+          "query": "clothing care illustration",
+          "asset_ids": [
+            "570680490",
+            "558090180",
+            "88759224",
+            "879760434"
+          ],
+          "positions": [
+            1,
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "query": "inside out jeans illustration",
+          "asset_ids": [
+            "271573248"
+          ],
+          "positions": [
+            1
+          ]
+        }
+      ],
+      "additional_sampling": [],
+      "preview_retry_rule": "无 HTTP 响应的预览可选作一次低频重试。优先重试帮助鉴别宽词近邻的条目。遇到验证、限流或封锁停止访问受阻页面。",
+      "external_scope": "另计四项实看，包括分数工作纸、纸箱处理告示、间苗手册和牛仔面料护理版式。",
+      "query_retry_note": "三条查询无可提取卡片；对宽词和用途近邻的预览超时项择优低频复查一次。"
+    },
+    "statistics": {
+      "raw_cards": 73,
+      "unique_assets": 72,
+      "preview_attempted": 28,
+      "preview_completed": 18,
+      "preview_failed_or_unclear": 10,
+      "preview_not_attempted": 44,
+      "visual_coverage_percent": 25.0,
+      "per_category": {
+        "Education": {
+          "raw_cards": 12,
+          "unique_assets": 11,
+          "preview_attempted": 5,
+          "preview_completed": 3,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 6,
+          "coverage_percent": 27.3
+        },
+        "Sustainability and Environment": {
+          "raw_cards": 30,
+          "unique_assets": 30,
+          "preview_attempted": 12,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 5,
+          "not_attempted": 18,
+          "coverage_percent": 23.3
+        },
+        "Plants and Flowers": {
+          "raw_cards": 10,
+          "unique_assets": 10,
+          "preview_attempted": 4,
+          "preview_completed": 4,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 6,
+          "coverage_percent": 40.0
+        },
+        "Fashion illustrations": {
+          "raw_cards": 21,
+          "unique_assets": 21,
+          "preview_attempted": 7,
+          "preview_completed": 4,
+          "preview_failed_or_unclear": 3,
+          "not_attempted": 14,
+          "coverage_percent": 19.0
+        }
+      },
+      "repeated_ids": {
+        "379963545": 2
+      }
+    },
+    "history": {
+      "verified_main": "b833ee36518d0e825065a8548ba418e577133588",
+      "incoming_files": 137,
+      "incoming_assets": 1027,
+      "legacy_test_files": 8,
+      "legacy_test_entries": 40,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 176,
+      "history_gap": "可访问的队列及研究页均读取。采用主题、主体轮廓、布局及用途比对。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "分数条、育苗指南、育苗盘三条补查或用途检索无卡，纸箱压平词仅有相关结果。预览反映可见构图及误匹配，不反映销量或完整供给。真实透明和无缝拼接未知。另看四项公开应用资料。未同步稿件与未公开投稿后台审核无法核对。",
+    "official_hub_signal": "Adobe Artist Hub 的可复用图示、布局及物件需求支持做通用清楚的单任务构图；各选题需求独立验证。",
+    "category_rotation_evidence": {
+      "Education": "2026-12-09",
+      "Sustainability and Environment": "2026-12-09",
+      "Plants and Flowers": "2026-12-09",
+      "Fashion illustrations": "2026-12-09"
+    },
+    "external_visual_evidence": [
+      {
+        "reference_id": "E-EXT-01",
+        "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+        "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+      },
+      {
+        "reference_id": "S-EXT-01",
+        "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+        "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+      },
+      {
+        "reference_id": "P-EXT-01",
+        "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+        "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+      },
+      {
+        "reference_id": "F-EXT-01",
+        "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+        "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "A Quarter Shifted Out of a Paper Fraction Circle",
+        "target_buyer": "小学教材及课堂课件编辑",
+        "design_reuse_cases": [
+          "四分之一投影片",
+          "数学练习页题图"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "用纸质圆盘将一块四分之一扇片沿对角向外平移，余下三块的边界和原空位同时可见，右侧可排题目",
+        "topic_score": 92,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 使用矩形逐行比较分数，新案只说明一块如何归回单个圆的原位",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "小学教材及课堂课件编辑可在四分之一投影片、数学练习页题图使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "用纸质圆盘将一块四分之一扇片沿对角向外平移，余下三块的边界和原空位同时可见，右侧可排题目",
+          "decision": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 使用矩形逐行比较分数，新案只说明一块如何归回单个圆的原位",
+          "material_and_4K": "四片为同半径及精确四分之一扇形。位移片能无缝归回原位，三片边界在低饱和与黑白显示中均可读。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "Two Equal Paper Squares with Different Quarter Cuts",
+        "target_buyer": "教材与补习中心",
+        "design_reuse_cases": [
+          "等面积题页",
+          "课堂讨论页"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "方形分别沿直边与对角作四等分，主题是相等区域",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需分别核实等面积切法与清晰度",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "教材与补习中心可在等面积题页、课堂讨论页使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "方形分别沿直边与对角作四等分，主题是相等区域",
+          "decision": "需分别核实等面积切法与清晰度"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "A Half Circle Beside Two Joined Quarter Pieces",
+        "target_buyer": "家校辅导编辑",
+        "design_reuse_cases": [
+          "等值分数卡",
+          "家庭学习页"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "用两块拼接使弧线匹配完整半片",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C01 共享圆扇片和比例判断，需补独立应用",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "家校辅导编辑可在等值分数卡、家庭学习页使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "用两块拼接使弧线匹配完整半片",
+          "decision": "与 C01 共享圆扇片和比例判断，需补独立应用"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "Three Empty Paper Wells for Fraction Sorting",
+        "target_buyer": "教具与小学出版社",
+        "design_reuse_cases": [
+          "分数分类讲义",
+          "课堂白板页"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "将底板开三个不同大小空区域，对应后期填题",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字时三个孔未必能读作分数分组",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "教具与小学出版社可在分数分类讲义、课堂白板页使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "将底板开三个不同大小空区域，对应后期填题",
+          "decision": "无字时三个孔未必能读作分数分组"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "A Quarter Fold Opened on an Unmarked Desk",
+        "target_buyer": "数学活动设计",
+        "design_reuse_cases": [
+          "折纸课封面",
+          "家庭学习提示"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "露出折痕交点和翻开的一角",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "补看折纸近邻，避免表达普通折纸",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "数学活动设计可在折纸课封面、家庭学习提示使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "露出折痕交点和翻开的一角",
+          "decision": "补看折纸近邻，避免表达普通折纸"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "Three Fraction Strip Rows with a New Colour Legend",
+        "target_buyer": "低年级课程设计",
+        "design_reuse_cases": [
+          "等分对照页",
+          "数学海报"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "只改旧分数条的配色和标题位置",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 已覆盖",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "低年级课程设计可在等分对照页、数学海报使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "只改旧分数条的配色和标题位置",
+          "decision": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ]
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "Five Counting Discs in a Coloured Tray",
+        "target_buyer": "幼小教研美术",
+        "design_reuse_cases": [
+          "数位讲义",
+          "演示课件"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "只改圆片色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Five Counting Discs Split by a Sliding Divider 已解决同一布局",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "幼小教研美术可在数位讲义、演示课件使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "只改圆片色",
+          "decision": "旧 Five Counting Discs Split by a Sliding Divider 已解决同一布局"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "theme": "Transparent Quarter Sectors for Interactive Lessons",
+        "target_buyer": "互动课件和学习产品",
+        "design_reuse_cases": [
+          "拖动拼图",
+          "网页练习"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "拆成真透明分片",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "需要独立透明对象",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "互动课件和学习产品可在拖动拼图、网页练习使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "拆成真透明分片",
+          "decision": "需要独立透明对象"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "Bubble Wrap Lifted Clear of an Open Cardboard Box",
+        "target_buyer": "物业、回收宣导与电商包装客服",
+        "design_reuse_cases": [
+          "社区回收告示",
+          "包材分类帮助页"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "把单片气泡膜抬离保持直立的空箱，两个材质保持明确间隙，右侧供地方分流说明",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 A Shipping Carton Being Flattened for Recycling 是纸箱压平，此案是压平前把塑料内衬取出",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "物业、回收宣导与电商包装客服可在社区回收告示、包材分类帮助页使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "把单片气泡膜抬离保持直立的空箱，两个材质保持明确间隙，右侧供地方分流说明",
+          "decision": "旧 A Shipping Carton Being Flattened for Recycling 是纸箱压平，此案是压平前把塑料内衬取出",
+          "material_and_4K": "箱仍竖立外翻，箱底可见。塑料膜透明感只体现视觉材质，和纸箱接触分离，无环保符号或默认地方去向。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "A Paper Liner Separated from a Takeout Carton",
+        "target_buyer": "餐饮外带与回收图文",
+        "design_reuse_cases": [
+          "楼层指引",
+          "包装分类提示"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "用折起内衬显出两物之间间隙",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需当地材料接受规则和容器实例",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "餐饮外带与回收图文可在楼层指引、包装分类提示使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "用折起内衬显出两物之间间隙",
+          "decision": "需当地材料接受规则和容器实例"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "An Empty Shipping Box with a Separate Packing Tray",
+        "target_buyer": "物流客服与公寓通知设计",
+        "design_reuse_cases": [
+          "包材说明",
+          "搬家清单"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "硬质衬托倒转置于箱侧，以凹形说明两件物",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "不同衬材类别需核实，与 C09 同属移除内衬",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "物流客服与公寓通知设计可在包材说明、搬家清单使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "硬质衬托倒转置于箱侧，以凹形说明两件物",
+          "decision": "不同衬材类别需核实，与 C09 同属移除内衬"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "Flattened Cartons beside a Collection Schedule",
+        "target_buyer": "物业与回收设施团队",
+        "design_reuse_cases": [
+          "收运时间告示",
+          "搬家回收页"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "纸叠靠左设置文字区以区分纸与时间信息",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需调查定时收运版式，压平主题已有历史",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "物业与回收设施团队可在收运时间告示、搬家回收页使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "纸叠靠左设置文字区以区分纸与时间信息",
+          "decision": "需调查定时收运版式，压平主题已有历史"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "A Plastic Sleeve Pulled Off a Newspaper Bundle",
+        "target_buyer": "图书馆和社区宣传",
+        "design_reuse_cases": [
+          "物料投放图",
+          "分类指南"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "用斜移包装膜露出报纸印刷边缘",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需独立证据，纸塑分离与 C09 工作重叠",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "图书馆和社区宣传可在物料投放图、分类指南使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "用斜移包装膜露出报纸印刷边缘",
+          "decision": "需独立证据，纸塑分离与 C09 工作重叠"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "A Plain Shipping Carton Being Pressed Flat",
+        "target_buyer": "物业与回收宣传",
+        "design_reuse_cases": [
+          "纸箱处理海报",
+          "网页指南"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "只改箱材质和压手位置",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 A Shipping Carton Being Flattened for Recycling 已覆盖",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "物业与回收宣传可在纸箱处理海报、网页指南使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "只改箱材质和压手位置",
+          "decision": "旧 A Shipping Carton Being Flattened for Recycling 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "A Faucet with a Small Drip at the Sink",
+        "target_buyer": "公用事业宣传",
+        "design_reuse_cases": [
+          "节水提醒",
+          "报修横幅"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "只换龙头和盆色",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 A Single Faucet Drip Landing in a Quiet Basin 已覆盖",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "公用事业宣传可在节水提醒、报修横幅使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "只换龙头和盆色",
+          "decision": "旧 A Single Faucet Drip Landing in a Quiet Basin 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json"
+        ]
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "theme": "Transparent Recycling Sorting Stickers",
+        "target_buyer": "回收软件与视频作者",
+        "design_reuse_cases": [
+          "互动分类件",
+          "短片覆盖"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "各包装外形拆成可移动组件",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "真实透明和拆层是使用前提",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "回收软件与视频作者可在互动分类件、短片覆盖使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "各包装外形拆成可移动组件",
+          "decision": "真实透明和拆层是使用前提"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Selected Seedling Left Standing in a Cell Tray",
+        "target_buyer": "园艺零售与社区育苗活动编辑",
+        "design_reuse_cases": [
+          "间苗说明卡",
+          "育苗文档题图"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "将一颗留用苗和一枚已剪下的较小苗用单格土面与浅托边分开，展示剪后留根状态，右侧说明区",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 解释解剖，当前是育苗盘一格留一株的实际操作后状态",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "园艺零售与社区育苗活动编辑可在间苗说明卡、育苗文档题图使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "将一颗留用苗和一枚已剪下的较小苗用单格土面与浅托边分开，展示剪后留根状态，右侧说明区",
+          "decision": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 解释解剖，当前是育苗盘一格留一株的实际操作后状态",
+          "material_and_4K": "一株保留苗仍扎根；剪下的枝段放在浅托边，不出现拔出的根系。右栏容纳适用植物与操作提示。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "One Empty Tray Cell with a First Seed Deposit",
+        "target_buyer": "园艺课与育苗产品设计",
+        "design_reuse_cases": [
+          "播种流程卡",
+          "课堂章图"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "一粒种子刚落入有压痕的土面，引导理解种位",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "播种深度因品种而异，需补对照片",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "园艺课与育苗产品设计可在播种流程卡、课堂章图使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "一粒种子刚落入有压痕的土面，引导理解种位",
+          "decision": "播种深度因品种而异，需补对照片"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Seedling Plug Beside Its First Pot",
+        "target_buyer": "社区花园与苗圃宣传",
+        "design_reuse_cases": [
+          "换盆提醒",
+          "育苗讲义"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "完整小土团与新盆开口并排，保持移栽可识别",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需独立验证盆大小和裸露根近邻",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "社区花园与苗圃宣传可在换盆提醒、育苗讲义使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "完整小土团与新盆开口并排，保持移栽可识别",
+          "decision": "需独立验证盆大小和裸露根近邻"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Narrow Tray Row with Room for Dated Markers",
+        "target_buyer": "花园社群内容",
+        "design_reuse_cases": [
+          "育苗记录卡",
+          "温室公告"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "托盘一侧专留日期标签高度",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需标签实例且不能依赖文字才能识别",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "花园社群内容可在育苗记录卡、温室公告使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "托盘一侧专留日期标签高度",
+          "decision": "需标签实例且不能依赖文字才能识别"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Tray Corner with One Vacant Cell after Thinning",
+        "target_buyer": "种子品牌与园艺编辑",
+        "design_reuse_cases": [
+          "苗床说明",
+          "春季促销图"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "留出一格土面表现间距",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C17 同属间苗，空格也可能被看成未发芽",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "种子品牌与园艺编辑可在苗床说明、春季促销图使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "留出一格土面表现间距",
+          "decision": "与 C17 同属间苗，空格也可能被看成未发芽"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Bean Seedling with an Exposed Root on White",
+        "target_buyer": "植物教材和苗圃",
+        "design_reuse_cases": [
+          "幼苗结构卡",
+          "小课件"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "只改根弯曲和叶色",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 已覆盖解剖",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "植物教材和苗圃可在幼苗结构卡、小课件使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "只改根弯曲和叶色",
+          "decision": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 已覆盖解剖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ]
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "A Tulip Bed Framing a Blank Upper Corner",
+        "target_buyer": "花展活动设计",
+        "design_reuse_cases": [
+          "早春海报",
+          "活动预告"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "改花色并移动同一砖边",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 An L-Shaped Tulip Bed beside an Open Event Copy Field 已覆盖",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "花展活动设计可在早春海报、活动预告使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "改花色并移动同一砖边",
+          "decision": "旧 An L-Shaped Tulip Bed beside an Open Event Copy Field 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "theme": "Transparent Seedling and Pot Layer Pack",
+        "target_buyer": "园艺应用与社交设计",
+        "design_reuse_cases": [
+          "可移动教程图件",
+          "短片"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "把苗、土和盆分别抠出",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖真透明与分层",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "园艺应用与社交设计可在可移动教程图件、短片使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "把苗、土和盆分别抠出",
+          "decision": "依赖真透明与分层"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "Inside-Out Jeans with Visible Pocket Bags",
+        "target_buyer": "牛仔零售品牌与衣物保养作者",
+        "design_reuse_cases": [
+          "衣物护理卡",
+          "洗前准备文章头图"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "俯视完全翻里的牛仔裤，浅色口袋内袋与反面缝份成为识别信号，右留说明栏",
+        "topic_score": 93,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "旧 Indigo Denim Flat Felled Seam with Quiet Copy Space 为单织缝，旧 Backing Patch Under a Torn Denim Knee 为局部维修，本案说明一条裤子完整洗前翻里",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "牛仔零售品牌与衣物保养作者可在衣物护理卡、洗前准备文章头图使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "俯视完全翻里的牛仔裤，浅色口袋内袋与反面缝份成为识别信号，右留说明栏",
+          "decision": "旧 Indigo Denim Flat Felled Seam with Quiet Copy Space 为单织缝，旧 Backing Patch Under a Torn Denim Knee 为局部维修，本案说明一条裤子完整洗前翻里",
+          "material_and_4K": "浅内袋与布反面必须看来在同一条裤子的外露面，不像从正面翻出空口袋。保留双裤腿外形和明确侧栏。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ]
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "A Closed Zip on Inside-Out Denim",
+        "target_buyer": "洗衣售后作者",
+        "design_reuse_cases": [
+          "附件整理提示",
+          "动作图文"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "局部拉链边同时露出反面布",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与 C25 同属洗前准备，结构准确性待查",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "洗衣售后作者可在附件整理提示、动作图文使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "局部拉链边同时露出反面布",
+          "decision": "与 C25 同属洗前准备，结构准确性待查"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "Dark Jeans Kept Separate in One Laundry Basket",
+        "target_buyer": "服饰及家庭生活内容",
+        "design_reuse_cases": [
+          "首次洗护提示",
+          "家务清单"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "用篮边分离深色衣物，凹位留可排一句话",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无字时未必能读为分色任务",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "服饰及家庭生活内容可在首次洗护提示、家务清单使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "用篮边分离深色衣物，凹位留可排一句话",
+          "decision": "无字时未必能读为分色任务"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "A Pair of Jeans Laid Flat to Dry in Shade",
+        "target_buyer": "护理平台和服饰电商",
+        "design_reuse_cases": [
+          "晾干步骤",
+          "换季护理页"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "在网格面上露出整条牛仔裤，背景无直射光",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "有干燥用途，需比较既有毛巾整形近邻并确保不混淆",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "护理平台和服饰电商可在晾干步骤、换季护理页使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "在网格面上露出整条牛仔裤，背景无直射光",
+          "decision": "有干燥用途，需比较既有毛巾整形近邻并确保不混淆"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "A Wet Denim Hem Hanging above a Dry Towel",
+        "target_buyer": "家庭保养与洗护品牌",
+        "design_reuse_cases": [
+          "晾晒步骤卡",
+          "网页头图"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "下摆和毛巾隔空排布以示滴水位置",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "可读意图和卫生用法依据不足",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "家庭保养与洗护品牌可在晾晒步骤卡、网页头图使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "下摆和毛巾隔空排布以示滴水位置",
+          "decision": "可读意图和卫生用法依据不足"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "A Denim Knee Patch with Altered Stitch Colour",
+        "target_buyer": "衣物维修和零售",
+        "design_reuse_cases": [
+          "修补教程",
+          "保养卡"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "换面料色与针线色",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Backing Patch Under a Torn Denim Knee 已覆盖",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "衣物维修和零售可在修补教程、保养卡使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "换面料色与针线色",
+          "decision": "旧 Backing Patch Under a Torn Denim Knee 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "A Wool Sleeve Folded across the Back",
+        "target_buyer": "成衣零售与收纳指导",
+        "design_reuse_cases": [
+          "折叠卡片",
+          "商品护理图"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "改毛衣色或左右袖",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 2,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 One Knit Sleeve Aligned across a Flat Sweater 已覆盖",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "成衣零售与收纳指导可在折叠卡片、商品护理图使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "改毛衣色或左右袖",
+          "decision": "旧 One Knit Sleeve Aligned across a Flat Sweater 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "theme": "Transparent Denim Care Garment Overlays",
+        "target_buyer": "服饰视频和售后设计",
+        "design_reuse_cases": [
+          "更换背景贴图",
+          "衣物护理动画"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "拆口袋与裤腿为真透明组件",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 7,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖真透明",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "服饰视频和售后设计可在更换背景贴图、衣物护理动画使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "拆口袋与裤腿为真透明组件",
+          "decision": "依赖真透明"
+        },
+        "public_similarity_sources": []
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 4,
+      "WATCHLIST": 16,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换技术、自然、人工智能和图标。重点观察小型家用电器操作、常见户外路线、团队内容审校、公共设施服务。有相近历史时先核对充电垫、公园牵狗、AI 披露和地图领取。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "A Quarter Shifted Out of a Paper Fraction Circle",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "muted teal, soft ochre, cool graphite, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K editorial illustration for an elementary fraction lesson slide and a printable worksheet header. On the left, lay four rigid paper sectors from a single circular teaching disk on a plain ivory desk. Three equal sectors stay adjacent, making three quarters of the disk with fine straight seams separating them. The fourth sector is the same radius and exact right angle, moved diagonally outward a short distance without turning, so its clean inner point faces the matching empty quarter. Show that all four sectors would make one complete circle when brought together. Use matte teal cardstock, a muted ochre accent on the moved piece, crisp edges and soft overhead light with subtle contact shadows. Keep the right two fifths clear for a teacher supplied prompt and fraction notation. Deliver one opaque 16:9 raster without writing, arrows, brands or watermarks.",
+      "negative_prompt": "incorrect angles, five pieces, uneven radius, extra circle, floating sectors, rotated sector, food, pizza, pie chart legend, mathematical symbols, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Education",
+        "base_topic": "圆形分数与一块四分之一",
+        "target_buyer": "小学教材及课堂课件编辑",
+        "design_reuse_cases": [
+          "四分之一投影片",
+          "数学练习页题图"
+        ],
+        "reference_asset_ids": [
+          "457121244",
+          "251114495",
+          "376422793"
+        ],
+        "observed_useful_features": "可见教材用圆轮廓和分区说明同一个整体。分数教学要保留同一圆半径和清楚的切界。",
+        "observed_similarity_risk": "使用甜食比喻或大合集容易变成既有分数示意；采用一块移位与可配文字的一处教学任务。",
+        "distinctiveness": "用纸质圆盘将一块四分之一扇片沿对角向外平移，余下三块的边界和原空位同时可见，右侧可排题目",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 使用矩形逐行比较分数，新案只说明一块如何归回单个圆的原位",
+        "demand_context_sources": [
+          "https://www.mathlearningcenter.org/sites/default/files/pdfs/2025_CA_studentbooks/Bridges3_SB.pdf#page=207",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1",
+            "visual": "工作纸把三个空圆竖列，对应左栏的四等分、二等分和八等分练习。新案给一个已经移开的四分之一做实物示范。"
+          }
+        ],
+        "same_round_similarity_check": "C01 为单圆一块移位，C02 为方形面积，C03 组合半圆，C04 和 C05 为分类及折纸；仅 C01 入队。",
+        "score_reasoning": {
+          "task": "小学教材及课堂课件编辑可在四分之一投影片、数学练习页题图使用。",
+          "evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+          "difference": "用纸质圆盘将一块四分之一扇片沿对角向外平移，余下三块的边界和原空位同时可见，右侧可排题目",
+          "decision": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 使用矩形逐行比较分数，新案只说明一块如何归回单个圆的原位",
+          "material_and_4K": "四片为同半径及精确四分之一扇形。位移片能无缝归回原位，三片边界在低饱和与黑白显示中均可读。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ],
+        "demand_evidence": "小学材料把四等分圆用于分数辨认及填空。用显露空位的一枚同尺寸扇片，可在讲解后让教师添加目标分数或动作问题。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/set-of-donut-shaped-fractions-hand-drawn-colorful/457121244",
+          "https://stock.adobe.com/my/images/fractions-of-charcoal-pieces-and-powder-watercolor-hand-drawn-illustration-isolated-on-white-background/251114495",
+          "https://stock.adobe.com/my/images/mathematics-educational-game-for-school-pupils-learning-multiplication-simple-fractions-division-addition-subtraction-equations-worksheet-for-school-math-game-puzzle-for-critical-thinking/376422793",
+          "https://www.superteacherworksheets.com/fractions/fraction-circles-color_FRSSE_CA.pdf#page=1"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 141,
+        "production_visual_checks_and_scoring": "四片为同半径及精确四分之一扇形。位移片能无缝归回原位，三片边界在低饱和与黑白显示中均可读。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧 Whole Half and Quarter Fraction Strips with Annotation Space 是不同长度的矩形行，旧数片为整数。Adobe 457121244 用有孔的多个甜甜圈说明等份，公开工作纸用多个整圆和指令。在同一圆移出一枚等角扇片并保留原缺口，任务为可复原的四分之一。已知登记无此任务。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bubble Wrap Lifted Clear of an Open Cardboard Box",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "kraft brown, muted blue, soft off white, faint slate",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K illustration for an apartment recycling notice and a parcel packaging separation guide. On the left half, place one unmarked open kraft shipping box, still upright, on a pale tabletop. Use an elevated three quarter view to reveal its empty base and the spread flaps. Slightly above and to the left of the opening, show one adult hand lifting a single short flexible sheet of bubble wrap clear of the box. Preserve a narrow uninterrupted gap between the clear plastic sheet and the nearest rim. Render the evenly spaced rounded air pockets with subdued highlights, contrasting them with the fibrous matte corrugated edge of the box. Keep the right two fifths plain warm ivory so a designer can add locally appropriate sorting directions. Use soft daylight and clean editorial gouache. Deliver one opaque 16:9 raster without text, bins, arrows, marks or watermarks.",
+      "negative_prompt": "flattened box, tied gift, full carton, stacked parcels, mixed waste, arrow, recycle symbol, bin, shipping labels, text, trapped bubble wrap, opaque plastic bag, glossy glare, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C09",
+        "category": "Sustainability and Environment",
+        "base_topic": "纸箱回收前移除塑料内衬",
+        "target_buyer": "物业、回收宣导与电商包装客服",
+        "design_reuse_cases": [
+          "社区回收告示",
+          "包材分类帮助页"
+        ],
+        "reference_asset_ids": [
+          "549987526",
+          "632588864",
+          "671009495",
+          "412479423",
+          "287793213",
+          "126443177",
+          "624173818"
+        ],
+        "observed_useful_features": "粗线回收图示或纸箱开合快读。纸箱手册中编号将处理步骤拆开。",
+        "observed_similarity_risk": "整组回收标志、收运垃圾桶和成品纸箱不表达哪种内衬已移除。",
+        "distinctiveness": "把单片气泡膜抬离保持直立的空箱，两个材质保持明确间隙，右侧供地方分流说明",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 A Shipping Carton Being Flattened for Recycling 是纸箱压平，此案是压平前把塑料内衬取出",
+        "demand_context_sources": [
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+          "https://ocrra.org/how-do-i-get-rid-of/shipping-and-packing-materials/",
+          "https://recyclebc.ca/wp-content/uploads/2025/04/Recycling_Guide_2025_Vancouver_27x11_web.pdf#page=2"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "S-EXT-01",
+            "url": "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1",
+            "visual": "公开告示把取出包材与压平列为两个独立编号步骤。右侧为多箱子排列，未画气泡膜正在脱离，候选聚焦第一步。"
+          }
+        ],
+        "same_round_similarity_check": "C09 只画箱与气泡膜移除，C10 包材样式、C11 硬托、C12 收运时间及 C13 纸套尚留观察。",
+        "score_reasoning": {
+          "task": "物业、回收宣导与电商包装客服可在社区回收告示、包材分类帮助页使用。",
+          "evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+          "difference": "把单片气泡膜抬离保持直立的空箱，两个材质保持明确间隙，右侧供地方分流说明",
+          "decision": "旧 A Shipping Carton Being Flattened for Recycling 是纸箱压平，此案是压平前把塑料内衬取出",
+          "material_and_4K": "箱仍竖立外翻，箱底可见。塑料膜透明感只体现视觉材质，和纸箱接触分离，无环保符号或默认地方去向。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json"
+        ],
+        "demand_evidence": "IWMA 图文把移除气泡膜等填料列为纸箱处理第一步。OCRRA 将纸箱与气泡膜分开说明，版式可供物业自行填本地分类去向。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/waste-disposal-colorful-flat-design-style-illustration/549987526",
+          "https://stock.adobe.com/my/images/circular-economy-icon-circular-arrow-process-symbol-endless-loop-logo-concept-of-environmentally-responsible-green-corporate-industrial-business-recycling-png-graphic-illustration/632588864",
+          "https://stock.adobe.com/my/images/crumpled-paper-overlay-texture-wrinkled-weathered-grunge-paper-effect-background-great-for-music-poster-vinyl-album-cover-vintage-design-realistic-photo-of-creased-torn-mockup-document/671009495",
+          "https://stock.adobe.com/my/images/watercolor-pile-of-plastic-plastic-pollution-background-plastic-bags-plastic-bottles-arrangement-for-ecology-posters-enviroment-protection-save-the-ocean-earth-day-posters-web-social-media/412479423",
+          "https://stock.adobe.com/my/images/closed-cardboard-box-on-white-backgroaund-3d-rendering/287793213",
+          "https://stock.adobe.com/my/images/rendering-of-light-beige-cardboard-mail-box-taped-with-duct-tape-from-different-foreshortenings-isolated-on-a-white-background/126443177",
+          "https://stock.adobe.com/my/images/stacked-cardboard-boxes-of-various-sizes-png/624173818",
+          "https://www.iwma.com/files/e555ae226/Flyer%2B-%2BHow%2Bto%2BHandle%2BYour%2BCardboard%2BENG.SPA.pdf#page=1"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261128_r035507.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261208_r050132.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "箱仍竖立外翻，箱底可见。塑料膜透明感只体现视觉材质，和纸箱接触分离，无环保符号或默认地方去向。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧 A Shipping Carton Being Flattened for Recycling 已将扁平处理入队。旧礼品纸试合围绕封装；SC-009 是零废弃补充装陈列。新案把纸箱与气泡膜区分开来，适用于本地补字。Adobe 287793213 和 624173818 只见闭合箱体外观。IWMA 使用群箱与文字，新案单箱加明确分离间隙。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "A Selected Seedling Left Standing in a Cell Tray",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "small leaf green, soft compost brown, cool slate, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K editorial illustration for a seed starting workshop card and a nursery guide about thinning seedlings. Use a slightly elevated close view of one foreground cell on a simple dark fibre propagation tray at the lower left. Show one sturdy young seedling rooted upright in its centre, with several small believable leaves. Near the side of the same cell, include a tiny cut stem at soil level. Place the removed smaller shoot flat on the tray ledge beside the cell, where its clean cut end is visible. Let only two quieter adjacent cells recede in the background. Use clean matte gouache, subdued soft morning light, and fine dark compost and paper fibre textures. Reserve the right two fifths as clear warm cream for instructions. Deliver one opaque 16:9 raster without typography, exposed roots, cutting tools, labels, logos, or watermarks.",
+      "negative_prompt": "extraneous seedlings in foreground, germination stages panel, exposed roots, uprooted survivor, giant leaves, scissors, unrealistic cut, busy garden, hands, labels, text, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Plants and Flowers",
+        "base_topic": "育苗盘间苗后的一格一株",
+        "target_buyer": "园艺零售与社区育苗活动编辑",
+        "design_reuse_cases": [
+          "间苗说明卡",
+          "育苗文档题图"
+        ],
+        "reference_asset_ids": [
+          "387611118",
+          "414444508",
+          "115608320",
+          "399698667"
+        ],
+        "observed_useful_features": "以年轻叶片、土面和苗盘轮廓识别育苗，手册展示从密到疏的结果。",
+        "observed_similarity_risk": "常规成长阶段、多株无间距及放大裸根容易同质；苗盘单格里保留苗与剪下苗的对应是必要关系。",
+        "distinctiveness": "将一颗留用苗和一枚已剪下的较小苗用单格土面与浅托边分开，展示剪后留根状态，右侧说明区",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 解释解剖，当前是育苗盘一格留一株的实际操作后状态",
+        "demand_context_sources": [
+          "https://gardeningsg.nparks.gov.sg/gardening-resource-library/propagating-by-seed/",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+          "https://d2ixq7o8tltffw.cloudfront.net/wp-content/uploads/2026/01/24154657/Seed-Starting-Guide-March-2025.pdf#page=11"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "P-EXT-01",
+            "url": "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2",
+            "visual": "第 2 页为多格苗盘从选苗到一格留一苗的四张近照。新案只画结果，用浅托边上的剪下小苗与直立保留苗形成对照。"
+          }
+        ],
+        "same_round_similarity_check": "C17 表现留一株的操作结果。C18 播种、C19 换盆、C20 标签、C21 空格都需另行核实。",
+        "score_reasoning": {
+          "task": "园艺零售与社区育苗活动编辑可在间苗说明卡、育苗文档题图使用。",
+          "evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+          "difference": "将一颗留用苗和一枚已剪下的较小苗用单格土面与浅托边分开，展示剪后留根状态，右侧说明区",
+          "decision": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 解释解剖，当前是育苗盘一格留一株的实际操作后状态",
+          "material_and_4K": "一株保留苗仍扎根；剪下的枝段放在浅托边，不出现拔出的根系。右栏容纳适用植物与操作提示。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json"
+        ],
+        "demand_evidence": "NParks 与 Garden Organic 的说明都涵盖在适用植物的单格留下一个健康苗。课堂及种子店说明卡可把保留苗与移除苗分开标注。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/a-young-green-plant-growing-from-the-ground-botanical-illustration-of-a-young-plant-painted-in-watercolor-on-a-white-background/387611118",
+          "https://stock.adobe.com/my/images/stages-growth-of-tree-from-seed-watering-the-plants-collection-of-trees-from-small-to-large-green-tree-with-leaf-growth-diagram-business-cycle-development/414444508",
+          "https://stock.adobe.com/my/images/green-sprout-with-leaves-and-seed-watercolour/115608320",
+          "https://stock.adobe.com/my/images/stage-growth-plant-growth-stages-from-seed-to-flowering-and-fruiting-plant-with-ripe-red-tomatoes-staged-growth-of-tomato-plants/399698667",
+          "https://garden-organic.files.svdcdn.com/production/documents/A20-Thinning-seedlings.pdf?dm=1726651520#page=2"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r104158.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/agy_remix_image_handmade_spring_20261209_r111006.json"
+        ],
+        "priority_test": false,
+        "prompt_english_word_count": 141,
+        "production_visual_checks_and_scoring": "一株保留苗仍扎根；剪下的枝段放在浅托边，不出现拔出的根系。右栏容纳适用植物与操作提示。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧 Bean Seedling with Exposed Cotyledons and Primary Root 为裸根和植物结构，春季种植素材合集为多个物件。新案在一个苗格建立留苗与剪下苗因果，右侧留护理文字。Adobe 387611118 有单苗而无育苗格。实看手册为手部操作和多格连拍，本案无手、无重复动作。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Inside-Out Jeans with Visible Pocket Bags",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "washed indigo, pale blue twill, natural pocket cotton, warm gray",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one horizontal opaque 4K editorial illustration for a denim care leaflet and a retail garment preparation guide. In a direct top down view, lay one ordinary unbranded pair of jeans fully inside out on the left side of a smooth warm grey work surface. Show both full legs in a simple relaxed silhouette. The paler inner twill faces upwards on the legs and waistband. Near the hips, show two visible light cotton pocket bags resting against the body of the jeans and subtle distinctive seam allowances on the inside fabric. Keep closures tidy and omit decorative detail. Use soft even window light, understated matte gouache and believable diagonal twill that never competes with the silhouette. Keep the right two fifths even and empty for localised care text. Deliver one opaque 16:9 raster without washing symbols, brand cues, lettering, tags or watermarks.",
+      "negative_prompt": "right side out jeans, extra legs, mannequin, hand, laundry basket, washing machine, folded sweater, torn knee, patch, red brand tab, branded stitches, decorative buttons, visible lettering, logo, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Fashion illustrations",
+        "base_topic": "牛仔裤洗前完全翻里",
+        "target_buyer": "牛仔零售品牌与衣物保养作者",
+        "design_reuse_cases": [
+          "衣物护理卡",
+          "洗前准备文章头图"
+        ],
+        "reference_asset_ids": [
+          "676318399",
+          "1223710877",
+          "558090180",
+          "88759224"
+        ],
+        "observed_useful_features": "分辨衣物轮廓和护理背景的间隙有助于小尺寸排图；样本中的织物和说明分区可复用。",
+        "observed_similarity_risk": "重复护理符号、凝视人物或成品正面服装吊挂无法说明内外。",
+        "distinctiveness": "俯视完全翻里的牛仔裤，浅色口袋内袋与反面缝份成为识别信号，右留说明栏",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 19,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "旧 Indigo Denim Flat Felled Seam with Quiet Copy Space 为单织缝，旧 Backing Patch Under a Torn Denim Knee 为局部维修，本案说明一条裤子完整洗前翻里",
+        "demand_context_sources": [
+          "https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing",
+          "https://www.wrangler.com/about/the-wrangler-rivet-blog/denim-care-guide.html",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "F-EXT-01",
+            "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26",
+            "visual": "第 26 页以牛仔斜纹照片作为护理信息背景，白块另排面料及清洗说明。画中没有翻里整裤；候选以整裤、浅袋布、反面缝作专门图示。"
+          }
+        ],
+        "same_round_similarity_check": "C25 表现完整裤子已翻里。C26 拉链、C27 分色、C28 平晾、C29 滴水均非同一阶段。",
+        "score_reasoning": {
+          "task": "牛仔零售品牌与衣物保养作者可在衣物护理卡、洗前准备文章头图使用。",
+          "evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+          "difference": "俯视完全翻里的牛仔裤，浅色口袋内袋与反面缝份成为识别信号，右留说明栏",
+          "decision": "旧 Indigo Denim Flat Felled Seam with Quiet Copy Space 为单织缝，旧 Backing Patch Under a Torn Denim Knee 为局部维修，本案说明一条裤子完整洗前翻里",
+          "material_and_4K": "浅内袋与布反面必须看来在同一条裤子的外露面，不像从正面翻出空口袋。保留双裤腿外形和明确侧栏。"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ],
+        "demand_evidence": "两家牛仔服饰品牌公开将牛仔裤翻里纳入衣物护理流程。可用于售后护理卡和衣物保养编辑页，由买家补各自衣标要求。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/baby-clothes-hang-on-the-clothesline-things-are-dried-on-clothespins-after-washing/676318399",
+          "https://stock.adobe.com/my/images/boots-illustration-doodle-fashion-shoes-design/1223710877",
+          "https://stock.adobe.com/my/images/3d-clothes-donation-icon/558090180",
+          "https://stock.adobe.com/my/images/washing-symbols/88759224",
+          "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/loved-clothes-last.pdf#page=26"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261209_r050226.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_queue_2026W46_fashion_pilot.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 140,
+        "production_visual_checks_and_scoring": "浅内袋与布反面必须看来在同一条裤子的外露面，不像从正面翻出空口袋。保留双裤腿外形和明确侧栏。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。新设计不显示品牌、标准图标或可识别设备系列。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "known_case_crosscheck": "旧 Indigo Denim Flat Felled Seam with Quiet Copy Space 聚焦织缝，旧 Backing Patch Under a Torn Denim Knee 是维修。旧毛衣折袖也是不同的衣型和任务。Adobe 1223710877 只显示外穿裤脚，88759224 为护理标志。公开护理图文以面料近照和小字为主，此案在整裤展示两个外露内袋，避开所有品牌标签与独特车线。"
+      }
+    }
+  ]
+}
