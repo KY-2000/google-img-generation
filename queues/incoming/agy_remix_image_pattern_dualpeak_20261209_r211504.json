@@ -1,0 +1,273 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_PATTERN_20261209_r211504",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:04+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "seamless_pattern",
+    "batch_notes": "Plan E Round 5 style-locked 6-item 1:1 seamless miniature ditsy cotton print remix of agy_remix_image_pattern_20261204_r101603.json, strictly preserving the finely woven warm antique-ivory cotton ground, graceful multi-directional couture scatter, and refined matte gouache brush-tip charm across six high-converting Dual Peak-Season Q1 + Q3–Q4 motifs (Autumn heirloom white pumpkin & sage leaf, Valentine's red rosebud & blank envelope heart, whimsical Halloween black cat & crescent moon, Thanksgiving golden acorn cap & oak leaf, Back-to-School red apple & unbranded brass pencil, and Ramadan crescent lantern & starburst), completely distinct from r125126, r101603, r111004, r170504, and festivals_r210504.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+      "source_run_id": "TF_REMIX_PATTERN_20261204_r101603",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "remix_image_pattern_20261202_r125126.json",
+        "agy_remix_image_pattern_20261204_r101603.json",
+        "agy_remix_image_pattern_20261209_r111004.json",
+        "agy_remix_image_pattern_20261209_r170504.json",
+        "agy_remix_image_pattern_festivals_20261209_r210504.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Lock the warm antique-ivory finely woven cotton ground, miniature dress-scale ditsy scatter, refined matte gouache brushwork, and seamless 1:1 edge-to-edge tiling while introducing six distinct Dual Peak-Season (Autumn, Valentine's, Halloween, Thanksgiving, Back-to-School, Ramadan) motifs with strict zero-text discipline.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Seasonal Textiles & Home Linen",
+      "theme": "Seamless Hand-Painted Miniature Heirloom White Pumpkin and Sage Leaf Autumn Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, creamy ghost-white pumpkin, soft putty rib shadow, toasted taupe stem, muted silvery sage leaf, pale harvest ochre dot",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale autumn botanical surface pattern crafted for fall cottagecore cotton apparel, Thanksgiving kitchen tea towels, boutique harvest gift-wrapping paper, and nursery quilt fabrics. Design a single continuous miniature heirloom white pumpkin and sage leaf repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted creamy ghost-white and pale-putty ribbed heirloom miniature pumpkins crowned with curling toasted-taupe stems, slender muted silvery-sage leaves, fine coiled vine tendrils, and delicate pale-ochre autumn berry dots rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish orange clipart shapes. Maintain airy balanced negative space between miniature autumn clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, harsh neon orange pumpkins, jack-o-lantern faces, oversized giant gourds, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature autumn ditsy scatter on finely woven warm antique-ivory cotton pairing creamy white heirloom pumpkins with silvery-sage leaves under even overhead daylight.",
+        "buyer_persona": "Autumn home-linen brands, organic childrenswear textile buyers, aesthetic fall gift-wrap publishers, and cottagecore stationery designers.",
+        "buyer_use_case": "Autumn kitchen tea towel print, organic babywear cotton yardage, aesthetic harvest gift tissue, and Thanksgiving table napkin textile.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature white pumpkin and sage clusters; no empty copy-space block.",
+        "differentiation_reason": "Transforms the couture cotton ditsy beyond source wild strawberries and prior orchard/festival prints into neutral aesthetic autumn white heirloom pumpkins and silvery-sage foliage.",
+        "metadata_seed_keywords": [
+          "white pumpkin cotton pattern",
+          "sage leaf autumn ditsy",
+          "seamless neutral fall fabric",
+          "gouache heirloom gourd print",
+          "aesthetic harvest gift wrap"
+        ],
+        "trend_signal": "Top-selling Q3–Q4 aesthetic neutral-autumn textile trend favoring creamy white heirloom pumpkins and silvery-sage leaves over loud orange novelty prints.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Wild Strawberry and Blossom Ditsy Cotton Fabric Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Seasonal Textiles & Stationery Print",
+      "theme": "Seamless Hand-Painted Miniature Valentines Red-Rosebud and Envelope Heart Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, velvety crimson red rosebud, soft blush-ivory paper envelope, pinpoint ruby wax heart seal, tender muted-sage calyx leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale romantic surface pattern crafted for Q1 2027 Valentine's Day cotton sleepwear, boutique gift-wrapping tissue, romantic envelope liners, and heirloom stationery bookcloth. Design a single continuous miniature Valentine red-rosebud and envelope heart repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted velvety crimson-red garden rosebuds with slender muted-sage leaves paired with tiny blank uninscribed blush-ivory folded love-letter envelopes fastened by one pinpoint ruby-red wax heart seal bearing strictly zero text or addresses, alongside delicate scattered blush petal dots rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature romantic motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Love lettering, XOXO, letters, addresses, stamps, numbers, logos, watermarks, mockups, thick black cartoon outlines, neon hot pink clipart, oversized giant hearts, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Valentine ditsy scatter on finely woven warm antique-ivory cotton combining crimson garden rosebuds with tiny blank blush envelopes sealed by ruby heart seals.",
+        "buyer_persona": "Boutique sleepwear and loungewear textile designers, Valentine stationery publishers, luxury gift-wrap studios, and romantic paper-goods brands.",
+        "buyer_use_case": "Valentine cotton pajama yardage, luxury gift-wrapping tissue, romantic card envelope liner, and artisanal chocolate-box lining paper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature red rosebuds and tiny blank envelopes; no empty copy-space block.",
+        "differentiation_reason": "Pivots the finely woven ivory cotton print beyond source Meyer lemons and prior Hanukkah dreidels into romantic Q1 Valentine crimson rosebuds and blank wax-heart envelopes.",
+        "metadata_seed_keywords": [
+          "valentines rosebud cotton pattern",
+          "envelope heart ditsy print",
+          "seamless romantic gift wrap",
+          "gouache love letter textile",
+          "boutique valentines fabric repeat"
+        ],
+        "trend_signal": "Strong Q1 2027 romantic loungewear and boutique paper-goods licensing demand for dainty painted rosebuds paired with miniature unlettered wax-sealed envelopes.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Meyer Lemon and Citrus Blossom Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Seasonal Textiles & Editorial Halloween",
+      "theme": "Seamless Hand-Painted Miniature Whimsical Black Cat and Crescent Moon Halloween Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, velvety charcoal black cat, luminous amber eye dot, antique harvest-gold crescent moon, warm bronze star, muted slate twig",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale storybook seasonal surface pattern crafted for aesthetic Halloween boutique cotton pajamas, organic childrenswear, artisanal October gift-wrapping tissue, and whimsical autumn stationery endpapers. Design a single continuous miniature whimsical black cat and crescent moon repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted velvety charcoal-black storybook cats in playful arched-tail and curled sitting poses with tiny luminous amber eye dots, delicate antique-gold crescent moons, fine four-point burnished-bronze pinprick stars, and slender muted-slate autumn twigs rendered in refined matte gouache with delicate brush-tip charm and subtle tonal layering, completely free of scary gore, thick black comic outlines, or garish cartoon clipart. Maintain airy balanced negative space between miniature whimsical motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Boo lettering, Happy Halloween wording, letters, numbers, logos, watermarks, mockups, scary gore, skulls, neon green slime, bright purple cartoon witches, thick black comic outlines, oversized giant cats, rigid grid layout, visible tile seams, frame border, transparent background",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature whimsical editorial Halloween ditsy scatter on finely woven warm antique-ivory cotton pairing velvet-charcoal cats with antique-gold crescent moons and pinprick stars.",
+        "buyer_persona": "Organic children's pajama brands, boutique autumn stationery studios, editorial Halloween gift-wrap publishers, and independent quilt-fabric merchants.",
+        "buyer_use_case": "Aesthetic Halloween kids' pajama cotton yardage, October boutique gift tissue, whimsical quilting fabric, and autumnal journal endpaper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature black cat and crescent moon motifs; no empty copy-space block.",
+        "differentiation_reason": "Reimagines the heirloom ivory cotton ditsy beyond source bluebells and Bavarian pretzels into high-converting whimsical editorial Halloween black cats and golden crescent moons.",
+        "metadata_seed_keywords": [
+          "whimsical black cat pattern",
+          "crescent moon halloween fabric",
+          "aesthetic october ditsy cotton",
+          "gouache storybook cat print",
+          "seamless boutique halloween wrap"
+        ],
+        "trend_signal": "Fast-growing Q3–Q4 editorial Halloween textile trend trading garish spooky cartoons for storybook black cats and gold crescent moons on ivory cotton.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite English Bluebell and Woodland Fern Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Seasonal Textiles & Thanksgiving Decor",
+      "theme": "Seamless Hand-Painted Miniature Golden Acorn Cap and Oak Leaf Thanksgiving Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, burnished honey-gold acorn, toasted chestnut cross-hatched cap, autumn russet-sienna oak leaf, muted olive ochre, sepia twig",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale autumn woodland surface pattern crafted for Thanksgiving table napkins, heirloom harvest tea towels, organic children's autumn cotton apparel, and artisanal November gift-wrapping paper. Design a single continuous miniature golden acorn cap and oak leaf repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted burnished honey-gold and warm chestnut acorns wearing finely cross-hatched toasted-umber textured caps, lobed autumn russet-sienna and muted olive-ochre oak leaves, slender arching sepia twigs, and subtle scattered harvest seed dots rendered in refined matte gouache with delicate brush-tip charm and subtle pigment layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature woodland clusters for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, letters, numbers, logos, watermarks, mockups, cartoon turkeys, pilgrim hats, thick black comic outlines, neon orange clipart, oversized giant leaves, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Thanksgiving woodland ditsy scatter on finely woven warm antique-ivory cotton uniting burnished golden acorns with cross-hatched caps and russet oak leaves.",
+        "buyer_persona": "Thanksgiving home-linen brands, boutique kitchenware retailers, organic childrenswear designers, and autumn surface-pattern gift-wrap studios.",
+        "buyer_use_case": "Thanksgiving linen table-napkin print, autumn children's cotton dress fabric, harvest bakery wrap paper, and artisanal recipe-book endpaper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature golden acorn and oak-leaf clusters; no empty copy-space block.",
+        "differentiation_reason": "Shifts the warm antique-ivory cotton ditsy beyond source blush camellias and prior marigold prints into classic Thanksgiving golden capped acorns and russet-ochre oak leaves.",
+        "metadata_seed_keywords": [
+          "golden acorn oak leaf pattern",
+          "thanksgiving woodland cotton print",
+          "seamless autumn napkin fabric",
+          "gouache acorn ditsy repeat",
+          "harvest botanical wrap paper"
+        ],
+        "trend_signal": "Evergreen Q3–Q4 Thanksgiving table-linen and heirloom autumn apparel demand for understated golden acorn and russet oak-leaf miniature cotton prints.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Blush Camellia and Tea Leaf Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Education Textiles & Stationery Print",
+      "theme": "Seamless Hand-Painted Miniature Back-to-School Red Apple and Brass Pencil Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, heirloom orchard crimson apple, crisp apple-leaf green, warm cedar pencil wood, antique brushed brass ferrule, dusty-rose eraser",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale nostalgic surface pattern crafted for Q3 Back-to-School organic cotton apparel, teacher gift wrap, canvas book-bag linings, and notebook covers. Design a single continuous miniature Back-to-School red apple and brass pencil repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted orchard-red apples with woody stems and crisp green leaves paired with miniature sharpened cedar pencils featuring antique-brass ferrules, dusty-rose erasers, and smooth unbranded barrels bearing zero letters or numbers, accented by tiny golden star dots rendered in refined matte gouache with delicate brush-tip charm and subtle layering, completely free of thick black comic outlines or garish clipart. Maintain airy balanced negative space between miniature motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, letters, numbers, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, ABC letters, numbers, HB markings, pencil brand text, chalkboard writing, logos, watermarks, mockups, thick black cartoon outlines, neon yellow school buses, oversized giant apples, rigid grid layout, visible tile seams, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature nostalgic Back-to-School ditsy scatter on finely woven warm antique-ivory cotton pairing heirloom orchard-red apples with unbranded cedar-and-brass pencils.",
+        "buyer_persona": "Organic children's apparel brands, boutique school-supply publishers, teacher-appreciation gift wrap designers, and canvas tote-bag makers.",
+        "buyer_use_case": "Back-to-School children's cotton shirt fabric, academic notebook bookcloth, canvas book-bag lining, and teacher-appreciation gift wrap paper.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature red apple and unbranded pencil motifs; no empty copy-space block.",
+        "differentiation_reason": "Reinterprets the miniature woven cotton repeat beyond source sweet peas and Mid-Autumn rabbits into a charming heirloom Back-to-School orchard-apple and unbranded brass-pencil print.",
+        "metadata_seed_keywords": [
+          "back to school apple pattern",
+          "brass pencil cotton ditsy",
+          "seamless teacher gift wrap",
+          "gouache scholarly fabric print",
+          "nostalgic kids cotton repeat"
+        ],
+        "trend_signal": "High Q3 Back-to-School boutique children's wear and academic stationery demand for vintage heirloom apple-and-pencil gouache textiles.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Sweet Pea Vine and Tendril Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Festival Textiles & Gift Wrap",
+      "theme": "Seamless Hand-Painted Miniature Ramadan Crescent Lantern and Starburst Cotton Print Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique ivory cotton, burnished antique brass lantern, glowing warm amber pane, slender crescent gold, deep midnight-indigo starburst, soft slate mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K square 1:1 seamless dress-scale festive surface pattern crafted for Q1 2027 Ramadan and Eid boutique gift-wrapping tissue, family organic cotton sleepwear, festive iftar table linens, and artisanal date-box packaging liners. Design a single continuous miniature Ramadan crescent lantern and starburst repeat scattered evenly in a graceful multi-directional toss across a finely woven warm antique-ivory cotton ground so all four edges tile seamlessly without visible seams or directional bias. Depict petite hand-painted antique-brass traditional fanous pierced lanterns glowing softly with warm honey-amber glass panels, slender burnished-gold crescent moons, crisp deep-midnight-indigo eight-point celestial starbursts, and delicate pinprick golden star dots rendered in refined matte gouache with delicate brush-tip charm and subtle color layering, completely free of thick black comic outlines or garish clipart shapes. Maintain airy balanced negative space between miniature celestial motifs for authentic couture textile scale. Illuminate evenly with soft neutral overhead daylight. Output one opaque full-bleed flat raster tile strictly free of text, Arabic script, calligraphy, letters, logos, watermarks, mockups, people, or borders.",
+      "negative_prompt": "text, Arabic calligraphy, Ramadan Kareem wording, letters, numbers, logos, watermarks, mockups, thick black cartoon outlines, neon purple clipart, oversized giant lanterns, mosque silhouettes, rigid grid layout, visible tile seams, dark shadows, frame border, transparent background, people",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache miniature Ramadan ditsy scatter on finely woven warm antique-ivory cotton pairing antique-brass fanous lanterns with slender gold crescents and midnight-indigo starbursts.",
+        "buyer_persona": "Modern Ramadan and Eid gifting brands, organic family loungewear textile studios, Middle Eastern confectionery packagers, and festive home-linen designers.",
+        "buyer_use_case": "Ramadan luxury gift-wrapping tissue, family cotton pajama yardage, iftar table-napkin fabric, and artisanal gourmet date-box lining.",
+        "copy_space": "Full-bleed edge-to-edge balanced all-over repeat with airy negative space between miniature brass lantern and celestial starburst motifs; no empty copy-space block.",
+        "differentiation_reason": "Transforms the couture cotton ditsy beyond source wild blueberries and Celtic shamrocks into an elevated Q1 2027 Ramadan brass fanous lantern, gold crescent, and midnight-indigo starburst print.",
+        "metadata_seed_keywords": [
+          "ramadan lantern cotton pattern",
+          "crescent starburst ditsy print",
+          "seamless eid gift wrap",
+          "gouache fanous textile repeat",
+          "modern ramadan fabric design"
+        ],
+        "trend_signal": "Surging Q1 2027 Ramadan (February–March 2027) boutique gifting and family textile demand for couture-scale brass lantern and indigo starburst prints on ivory cotton.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_pattern_20261204_r101603.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Painted Petite Wild Blueberry and Heather Sprig Ditsy Cotton Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    }
+  ]
+}

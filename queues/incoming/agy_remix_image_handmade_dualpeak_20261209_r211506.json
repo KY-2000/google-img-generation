@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_HANDMADE_20261209_r211506",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:06+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 style-locked Dual Peak-Season Combo (Q1 Valentine + Q3-Q4 Autumn Harvest, Thanksgiving, Whimsical Editorial Halloween, and Back-to-School) 1:1 batch_swap remix of agy_remix_image_xmas_handmade_20261204_r141501.json converting all 8 slots into boutique handmade-shop commercial assets completely distinct from all prior seasonal and festival rounds, while strictly preserving translucent watercolor, colored-pencil gouache, folk gouache, and cut-paper collage aesthetics across 4 standalone seamless patterns and 4 isolated crop-safe clipart sheets with exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+      "source_run_id": "TF_REMIX_XMAS_HANDMADE_20261204_r141501",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_handmade_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_handmade_20261204_r103001.json",
+        "agy_remix_image_xmas_handmade_20261204_r141501.json",
+        "agy_remix_image_handmade_spring_20261209_r111006.json",
+        "agy_remix_image_handmade_spring_20261209_r170506.json",
+        "agy_remix_image_handmade_festivals_20261209_r210506.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season handmade-shop remix: lock exact handmade watercolor, colored-pencil gouache, folk gouache, and cut-paper collage mediums, exact 4 seamless_pattern + 4 isolated clipart sheet functions, and exact aspect ratios while shifting every motif and palette to high-converting Autumn Harvest, Thanksgiving, Whimsical Editorial Halloween, Valentines Day 2027, and Vintage Back-to-School themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Watercolor Autumn Heirloom Gourds, Dried Bittersweet Berries and Sage Leaves Seamless Harvest Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "heirloom sage green, buttermilk gourd ivory, bittersweet russet orange, warm ochre terracotta, soft cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single seamless autumn harvest background in a handmade-shop style for independent craft brands, artisanal Thanksgiving stationery, printable gift-wrapping sheets, and boutique home packaging. The entire 16:9 image must be one continuous edge-to-edge repeat pattern, never a multi-panel board or swatch grid. Depict hand-painted watercolor ribbed heirloom gourds tinted in muted dusty sage, pale buttermilk ivory, and warm terracotta ochre, slender curling vine sprigs loaded with bright bittersweet orange-red split-husk dried berries, velvety oval dusty-sage garden leaves, and delicate tiny amber seed-dot fillers balanced evenly across a soft warm cream-ivory cold-press cotton-paper ground. Ensure believable seamless edge continuity and multiple clearly repeated harvest motifs across the full frame. Art style: translucent watercolor paired with light matte gouache accents, soft organic brush grain, and authentic handmade paper tooth. Keep the composition airy and commercially versatile so buyers can crop any section effortlessly. No text, no logo, no watermark, no visible seams, no harsh outlines, and no packaging mockup.",
+      "negative_prompt": "text, lettering, logo, watermark, preview board, swatch grid, visible seam, photorealistic photo, glossy 3D render, harsh vector outlines, neon orange glare, cluttered overlap, packaging mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor Surface Pattern uniting dusty-sage and buttermilk heirloom gourds, dried bittersweet berry vines, and velvety sage leaves on warm cream-ivory cold-press paper.",
+        "buyer_persona": "Independent autumn stationery maker, boutique Thanksgiving paper-goods shop, and home-textile designer.",
+        "buyer_use_case": "Artisanal Thanksgiving gift wrap, autumn harvest wedding suites, bakery tissue paper, and greeting cards.",
+        "copy_space": "Balanced all-over seamless harvest repeat with airy warm-ivory breathing room for cropping or light labels.",
+        "differentiation_reason": "Transforms the R2 winter poinsettia/magnolia watercolor repeat (r141501) and prior Spring/Diwali remixes (r111006, r170506, r210506) into aesthetic sage-and-ochre heirloom gourds and bittersweet berries.",
+        "metadata_seed_keywords": [
+          "watercolor heirloom gourd pattern",
+          "bittersweet berry sage seamless",
+          "aesthetic autumn harvest gift wrap",
+          "handmade thanksgiving botanical paper"
+        ],
+        "trend_signal": "Muted heirloom gourds paired with dusty sage leaves and bittersweet berries anchor Q3-Q4 aesthetic autumn stationery and upscale Thanksgiving paper-goods sales.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Watercolor Winter Poinsettia Buds, Magnolia Seed Pods and Gold Eucalyptus Seamless Christmas Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Drawn Spiced Apple Cider Mugs, Cinnamon Quills and Pecan Slices Seamless Thanksgiving Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "spiced apple cider amber, cinnamon quill brown, roasted pecan gold, stoneware oatmeal, muted sage, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate one seamless Thanksgiving culinary background for handmade-shop use, filling the entire 16:9 frame with a single continuous edge-to-edge repeat pattern. Feature charming hand-drawn speckled stoneware ceramic mugs brimming with warm amber spiced apple cider crowned with crisp red apple-wheel garnishes and tiny curling steam wisps, slender rolled cinnamon bark quills bound with rustic twine, golden halved pecan nuts and cross-section pecan slices, dark star-anise pods, and delicate ochre spice dot fillers scattered evenly across a warm cream paper ground. Keep the repeat welcoming, rustic, and artisanal, ideal for autumn farmers-market food packaging, Thanksgiving craft bakery tissue sheets, orchard cafe menus, and harvest printables. Art style: whimsical colored-pencil and matte gouache illustration with softly imperfect hand-drawn outlines, subtle paper tooth, and cozy studio warmth. Maintain believable seamless edge continuity and balanced motif distribution across all borders. No text, no mug lettering, no logo, no watermark, no glossy 3D food, and no swatch board.",
+      "negative_prompt": "text, mug lettering, logo, watermark, collection board, swatch grid, visible seams, harsh vector outlines, photorealistic food photo, glossy 3D render, cluttered crowding, packaging mockup",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Drawn Colored Pencil and Gouache Pattern blending speckled stoneware cider mugs, twine-tied cinnamon quills, pecan slices, and star-anise pods on warm cream paper.",
+        "buyer_persona": "Orchard cafe packaging designer, artisanal autumn bakery brand, and Thanksgiving printable studio.",
+        "buyer_use_case": "Thanksgiving bakery wrap, apple-cider market tissue paper, autumn recipe cards, and menu backers.",
+        "copy_space": "Evenly spaced seamless Thanksgiving culinary repeat on warm cream ground suited to cropped sections.",
+        "differentiation_reason": "Reimagines the R2 roasted-chestnut/pear colored-pencil repeat (r141501) and prior Spring/Oktoberfest remixes (r111006, r170506, r210506) as cozy spiced apple cider mugs, cinnamon quills, and pecans.",
+        "metadata_seed_keywords": [
+          "spiced apple cider mug pattern",
+          "cinnamon quill pecan seamless",
+          "hand drawn thanksgiving food wrap",
+          "autumn orchard bakery gouache"
+        ],
+        "trend_signal": "Cozy cider-mill and spiced autumn-beverage illustrations drive strong September-through-November conversion for bakeries, specialty grocers, and seasonal printable shops.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Drawn Roasted Chestnuts, Frosted Sugar Plums and Spiced Pear Slices Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Whimsical Folk Gouache Vintage Halloween Black Cats, Velvet Toadstools and Crescent Moons Seamless Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "velvet soot black, toadstool russet crimson, antique crescent ochre, mossy olive green, warm linen cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single seamless vintage Halloween folk background for handmade-product sellers, cottagecore stationery makers, and boutique autumn gift packaging. Fill the entire 16:9 canvas with one continuous repeat pattern crafted from charming folk-painted soot-black Halloween cats in playful arching and seated silhouettes wearing petite antique-ochre neck bows, plump russet-crimson and velvet-terracotta woodland toadstool mushrooms with pale cream spots, slender antique-gold crescent moons, delicate curling fern fronds, and tiny folk diamond star sparkles arranged evenly over a warm linen-cream ground. Keep every cat and woodland motif whimsical, nostalgic, and editorial rather than frightening, with balanced spacing and seamless continuity across all four borders. Art style: hand-painted folk gouache with charming simplified silhouettes, lightly brushed matte pigment edges, and a tactile block-printed paper feel. Suitable for boutique Halloween gift wrap, autumn textiles, and indie paper goods. No text, no logos, no watermark, no scary gore, no dark heavy ground, and no swatch board.",
+      "negative_prompt": "title text, logo, watermark, panel board, swatch sheet, scary horror gore, gruesome skulls, visible seams, glossy 3D realism, dark black background, neon purple glare, copied artwork",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Folk Gouache Pattern pairing whimsical vintage black cats, velvety spotted toadstools, and antique-gold crescent moons with block-printed warmth on linen cream.",
+        "buyer_persona": "Cottagecore stationery brand, boutique Halloween textile studio, and indie craft paper seller.",
+        "buyer_use_case": "Whimsical Halloween gift wrap, autumn fabric prints, tote-bag surfaces, and seasonal stationery.",
+        "copy_space": "Full edge-to-edge seamless vintage folk Halloween repeat with calm balanced spacing across 16:9.",
+        "differentiation_reason": "Shifts the R2 Nordic folk gouache repeat (r141501) and prior Spring/Dia de los Muertos remixes (r111006, r170506, r210506) into whimsical editorial black cats, toadstools, and crescent moons.",
+        "metadata_seed_keywords": [
+          "folk gouache halloween black cat",
+          "velvet toadstool crescent moon pattern",
+          "vintage cottagecore halloween wrap",
+          "whimsical autumn textile seamless"
+        ],
+        "trend_signal": "Nostalgic storybook folk Halloween prints on warm cream linen grounds outperform harsh neon horror graphics across boutique stationery, kids apparel, and home textiles.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Nordic Folk Tomte Gnomes, Straw Yule Goats and Painted Peace Doves Seamless Handmade Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut Paper Collage Valentines Scalloped Envelopes, Rosebuds and Tiny Hearts Seamless Vertical Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "blush petal pink, deep burgundy velvet, rosebud crimson, dusty sage leaf, warm cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single vertical seamless Valentines collage background in a tactile handmade paper craft style for mobile romantic stories, greeting templates, and boutique gift-wrapping sheets. Fill the full 9:16 image with one continuous repeatable pattern constructed from miniature scissor-cut scalloped blush-pink and dusty-rose paper love-letter envelopes sealed with tiny burgundy paper heart dots strictly without any handwriting or postal stamps, layered cut-paper crimson and coral garden rosebuds paired with crisp sage paper leaves, miniature punched burgundy and petal-pink paper hearts, and fine torn-paper ribbon curls arranged smoothly over a warm cream fibrous cardstock ground. The artwork must read as one seamless edge-to-edge repeat rather than a preview board. Art style: handcrafted cut-paper collage illustration showing crisp scissor-cut cardstock edges, restrained shallow paper contact shadows, authentic matte fiber tooth, and romantic studio warmth. Keep contrast calm and spacing even so mobile copy overlays cleanly. No text, no lettering, no logo, no watermark, and no heavy drop shadows.",
+      "negative_prompt": "text, handwriting, postal stamps, letters, logo, watermark, multi-panel board, messy scrapbook page, visible seams, heavy drop shadows, glossy plastic hearts, packaging mockup",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Collage Pattern combining scalloped unlettered Valentines envelopes, layered rosebuds, and punched paper hearts with crisp cardstock edges and shallow shadows.",
+        "buyer_persona": "Romantic mobile template designer, DIY Valentines printable shop, and boutique card maker.",
+        "buyer_use_case": "Vertical Valentines Day mobile stories, printable gift wrap, envelope liners, and card backings.",
+        "copy_space": "Calm all-over vertical cut-paper Valentines repeat built to support clean overlaid story panels.",
+        "differentiation_reason": "Translates the R2 vertical cut-paper collage repeat (r141501) and prior Spring/papel picado remixes (r111006, r170506, r210506) into romantic scalloped paper envelopes, rosebuds, and tiny hearts.",
+        "metadata_seed_keywords": [
+          "cut paper valentines envelope pattern",
+          "collage rosebud heart vertical seamless",
+          "handmade valentines mobile background",
+          "romantic cardstock gift wrap repeat"
+        ],
+        "trend_signal": "Tactile cut-paper stationery motifs in blush and deep burgundy lead Q1 2027 Valentine mobile story templates, florist packaging, and artisanal card-liner licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cut Paper Collage Snowflakes, Scalloped Paper Swags and Tiny Velvet Bells Seamless Holiday Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cozy Autumn Woodland Foxes, Squirrels and Barn Owls Handmade Watercolor Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "russet fox auburn, warm hazelnut brown, barn-owl cream tawny, golden oak ochre, mossy sage, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a handmade-shop autumn woodland clipart sheet displaying eight separate gentle foxes, squirrels, and barn owls neatly arranged on warm cream paper in a balanced 16:9 layout. Include a curled russet-red woodland fox resting its fluffy ivory-tipped tail beside golden oak leaves, a playful young red fox kit trotting softly carrying a tiny amber maple twig, a seated cinnamon red squirrel clutching a plump golden acorn between its paws, a tufted-ear russet squirrel perched upright atop a small mossy oak stump, a nimble silver-taupe squirrel curled beside clustered hazelnuts, a serene heart-faced cream-and-tawny barn owl perched quietly on a slender gnarled branch, a wide-winged barn owl gliding gently with scalloped ochre-and-ivory plumage, and a sleepy speckled owlet nestled beside russet autumn leaves. Keep every animal complete, anatomically accurate, generously separated with clean whitespace, and easy to crop individually. Art style: soft watercolor and colored-pencil illustration with delicate tonal shading and warm paper grain. No text, no watermark, no logo, and no copyrighted characters.",
+      "negative_prompt": "text, logo, watermark, overlapping animals, cropped tails, extra limbs, distorted owl wings, hyperreal fur, franchise cartoon characters, busy forest backdrop, harsh black outlines",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Colored-Pencil Character Illustration sheet presenting eight isolated autumn woodland foxes, squirrels, and barn owls with wide crop-safe margins.",
+        "buyer_persona": "Autumn nursery print designer, boutique stationery studio, and storybook sticker shop.",
+        "buyer_use_case": "Autumn greeting cards, Thanksgiving place cards, woodland nursery prints, and planner stickers.",
+        "copy_space": "Generous warm cream whitespace cleanly isolating all eight individual woodland creatures for cropping.",
+        "differentiation_reason": "Transforms the R2 8-creature winter farm/pet sheet (r141501) and prior Spring/Mid-Autumn animal sheets (r111006, r170506, r210506) into high-converting autumn foxes, acorn-holding squirrels, and barn owls.",
+        "metadata_seed_keywords": [
+          "autumn woodland fox clipart sheet",
+          "watercolor squirrel barn owl stickers",
+          "cozy fall forest animals gouache",
+          "handmade nursery woodland graphics"
+        ],
+        "trend_signal": "Storybook watercolor foxes, squirrels, and barn owls rank among the highest-converting Q3-Q4 assets for autumn baby showers, nursery wall art, and seasonal greeting cards.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Festive Winter Farm and Arctic Pets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Storybook Stone English Cottages with Ivy and Autumn Chimneys Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "honey Cotswold limestone, crimson climbing ivy, terracotta chimney clay, weathered slate grey, warm amber glow, cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a handmade-shop storybook architecture clipart sheet presenting ten separate, unmistakably distinct miniature stone English cottages draped in autumn ivy and topped with rustic chimneys neatly spaced on light warm-cream textured paper in a 16:9 layout. Vary all ten dwellings clearly: a honey limestone Cotswold cottage cloaked in crimson Virginia creeper with tall terracotta chimney pots, a steeply gabled thatched stone cottage showing warm amber mullioned windows and gentle chimney smoke, a half-timbered stone village house framed by russet climbing foliage, a narrow ivy-wrapped stone gatehouse with arched oak doorway, a double-fronted slate-roofed farmhouse with wide fieldstone gable chimney, a curved corner stone village bakehouse with warm lantern doorway and zero signs, a round thatched stone orchard cottage beside tiny golden-leafed fruit trees, a stone watermill cottage with wooden wheel and bronze ivy, a tall stone rectory with triple chimney stacks, and a slate-gabled potting cottage with small glass conservatory. Art style: hand-painted watercolor and matte gouache on cold-press paper. No text, signage, logo, or watermark.",
+      "negative_prompt": "shop signage, house numbers, text, logo, watermark, overlapping cottages, identical houses, cropped chimneys, photorealistic architecture, gloomy shadows, marketplace cover frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Watercolor and Gouache Architectural Vignette sheet showcasing ten individually distinct ivy-draped stone English cottages with terracotta and fieldstone autumn chimneys.",
+        "buyer_persona": "Cottagecore greeting-card studio, bookshop stationery brand, and seasonal village printable maker.",
+        "buyer_use_case": "Autumn village card borders, cottagecore planner kits, Thanksgiving mailers, and bookshop stickers.",
+        "copy_space": "Clean separation whitespace isolating all ten individually crop-safe miniature English cottages.",
+        "differentiation_reason": "Adapts the R2 10-dwelling snowy village sheet (r141501) and prior Spring/Moroccan riad sheets (r111006, r170506, r210506) into ten Cotswold-inspired stone cottages with autumn ivy and chimneys.",
+        "metadata_seed_keywords": [
+          "storybook stone english cottage clipart",
+          "autumn ivy chimney watercolor houses",
+          "cotswold village gouache sheet",
+          "handmade cottagecore building stickers"
+        ],
+        "trend_signal": "Cotswold stone cottages cloaked in crimson autumn ivy are a signature cottagecore and dark-academia Q3-Q4 stationery bestseller across bookish and gift-paper markets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Cozy Christmas Cottages and Alpine Chalets Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Back-to-School Wooden Rulers, Fountain Pens and Stacked Books Handmade Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "varnished honey cedar, antique burnished brass, hunter scholar green, oxblood burgundy, parchment cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a handmade-shop vintage back-to-school craft clipart sheet for academic stationery brands, teacher printable shops, and dark-academia journal makers. Arrange nine cleanly isolated vintage study objects on warm-cream paper in a balanced 16:9 layout: a honey-varnished brass-edged wooden ruler marked with fine geometric tick hashes strictly without numbers, an uncapped marbled hunter-green and gold-nibbed vintage fountain pen, a tidy vertical stack of three clothbound hardcover books in burgundy, forest green, and warm ochre with purely decorative embossed spine bands and blank untitled spines, a faceted amber glass inkwell bottle with hinged brass cap and blank label, two sharpened mustard-cedar graphite pencils beside curled shavings, a hinged brass drafting compass paired with a wooden triangle, a stitched cognac leather pencil roll tied with rawhide cord, a brass-rimmed magnifying glass with walnut handle, and a twine-tied bundle of blank cream index cards tucked beside a dried autumn maple leaf. Art style: warm matte gouache and colored pencil with tactile paper grain. No text, numbers, logos, watermarks, or tabletop.",
+      "negative_prompt": "text, ruler numbers, book titles, letters, logo, watermark, staged desk scene, overlapping items, plastic school supplies, cluttered backdrop, hyperreal glare, cropped tips",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cozy Gouache and Colored-Pencil Illustration celebrating vintage brass-trimmed rulers, marbled fountain pens, untitled clothbound books, and tactile academic craft.",
+        "buyer_persona": "Academic planner designer, teacher printable seller, and dark-academia stationery studio.",
+        "buyer_use_case": "Back-to-school planner stickers, syllabus headers, bookstore promos, and autumn study journals.",
+        "copy_space": "Clean warm-cream whitespace separating all nine isolated vintage back-to-school study objects.",
+        "differentiation_reason": "Converts the R2 9-object gift-wrapping studio sheet (r141501) and prior Spring/Diwali craft sheets (r111006, r170506, r210506) into nine vintage wooden rulers, fountain pens, and stacked hardcover books.",
+        "metadata_seed_keywords": [
+          "vintage back to school clipart",
+          "wooden ruler fountain pen gouache",
+          "dark academia stacked books stickers",
+          "handmade academic journal objects"
+        ],
+        "trend_signal": "Heritage dark-academia study supplies in brass, honey wood, and clothbound book hues capture both August-September Back-to-School traffic and year-round reading-journal sales.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Cozy Holiday Gift-Wrapping and Craft Studio Objects Handmade Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Handmade Whimsical Halloween Apothecary Potion Bottles, Brass Candlesticks and Ravens Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "apothecary emerald glass, smoky amethyst violet, burnished antique brass, raven indigo black, amber wax, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical handmade-shop whimsical Halloween clipart sheet featuring eight charming apothecary potion bottles, antique brass candlesticks, and ravens neatly aligned in two clean columns on a light warm-cream textured paper ground in a 9:16 composition. Include a round cork-stoppered emerald glass potion flask holding pale amber elixir with a blank parchment neck tag, a tall fluted amethyst elixir bottle sealed in dripping plum wax with a completely blank unlettered oval label, a squat teardrop smoky-amber vial containing tiny dried botanical twigs tied in black twine, a petite ribbed cobalt apothecary jar topped with a faceted glass stopper, an ornate turned brass chamberstick holding a glowing ivory beeswax taper, a slender twin-branched antique brass candelabra with warm flames, a poised glossy midnight-indigo raven perched gracefully atop a vintage brass key, and a curious feathered raven carrying a golden autumn sprig. Every object must be complete, cleanly separated, and painted in translucent watercolor, matte gouache, and fine colored pencil. No text, no bottle words, no logos, and no watermarks.",
+      "negative_prompt": "text, bottle label words, runes, logo, watermark, scary gore, blood, heavy badge, cluttered overlap, hyperreal glass photo, messy shelf scene, dark murky backdrop",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Boutique Watercolor and Gouache Object Illustration showcasing unlettered jewel-toned apothecary bottles, antique brass candlesticks, and graceful ravens in two clean vertical columns.",
+        "buyer_persona": "Editorial Halloween invitation studio, vertical planner-sticker designer, and gothic-cozy craft shop.",
+        "buyer_use_case": "Vertical Halloween dinner menus, apothecary party invites, autumn planner kits, and gift tags.",
+        "copy_space": "Clean two-column vertical whitespace isolating all eight Halloween apothecary and raven objects.",
+        "differentiation_reason": "Reimagines the R2 vertical winter tea-trinket sheet (r141501) and prior Spring/Mid-Autumn sheets (r111006, r170506, r210506) into jewel-glass apothecary bottles, brass candlesticks, and ravens.",
+        "metadata_seed_keywords": [
+          "halloween apothecary potion bottle clipart",
+          "brass candlestick raven watercolor",
+          "whimsical editorial halloween stickers",
+          "vertical autumn gothic cozy sheet"
+        ],
+        "trend_signal": "Whimsical editorial apothecary glassware, brass tapers, and fine-art ravens on clean cream grounds drive premium October invitation and digital-planner licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_handmade_20261204_r141501.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Handmade Winter Tea-Time and Baking Trinkets Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

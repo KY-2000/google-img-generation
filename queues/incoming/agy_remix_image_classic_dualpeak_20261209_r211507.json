@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_CLASSIC_20261209_r211507",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:07+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 style-locked Dual Peak-Season Combo (Q1 Valentine + Q3-Q4 Thanksgiving, Back-to-School/Dark Academia, and Aesthetic Halloween) 1:1 batch_swap remix of agy_remix_image_xmas_traditional_20261204_r141502.json converting all 8 slots into high-converting mainstream retail assets while strictly preserving crisp commercial flat surface patterns (4 standalone seamless repeats) and catalog-ready retail clipart sheets (4 multi-object sheets) across exact aspect ratios.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+      "source_run_id": "TF_REMIX_XMAS_TRAD_20261204_r141502",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_christmas_traditional_queue_2026W48_r01.json",
+        "agy_remix_image_xmas_traditional_20261204_r103002.json",
+        "agy_remix_image_xmas_traditional_20261204_r141502.json",
+        "agy_remix_image_classic_spring_20261209_r111007.json",
+        "agy_remix_image_classic_spring_20261209_r170507.json",
+        "agy_remix_image_classic_festivals_20261209_r210507.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season classic retail remix: lock exact commercial flat pattern, storybook gouache, culinary gouache, and blank utility template illustration styles, exact 4 seamless_pattern + 4 clipart sheet functions, and exact aspect ratios while replacing all subjects with high-converting Thanksgiving, Valentines Day 2027, Back-to-School/Dark Academia, and Aesthetic Halloween retail themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Autumn Rust-and-Oatmeal Houndstooth Tartan and Gold Stitch Seamless Thanksgiving Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "autumn burnt rust, warm oatmeal cream, roasted espresso bronze, burnished antique gold stitch",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single commercially versatile Thanksgiving seamless background for mainstream autumn retail packaging, holiday table stationery, seasonal gift bags, and e-commerce campaign banners. The entire 16:9 canvas must display one continuous repeatable surface pattern, never a swatch board. Construct a crisp classic autumn houndstooth-tartan weave pairing interlocking burnt-rust terracotta and warm oatmeal-cream broken houndstooth checks layered seamlessly over broad muted espresso-bronze tartan bands, accented precisely with slender dashed burnished-gold tailoring cross-stitch lines passing cleanly through the tartan intersections across all four borders. Keep geometric alignment razor-sharp, evenly proportioned, and effortlessly tiled across the entire frame. Art style: polished commercial flat surface-pattern design with crisp graphic edges, subtle matte print-paper texture, and classic mass-market department-store gift-wrap polish. Ensure believable seamless edge continuity and broad retail usability across menus, flyers, and web headers. No text, no logo, no watermark, no draped wool folds, no mockup packaging, and no copied fashion tartan.",
+      "negative_prompt": "text, logo, watermark, board preview, mockup package, draped fabric photo, wrinkled cloth, poor repeat seam, blurry edges, neon orange palette, heavy grunge",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Flat Pattern combining crisp burnt-rust and oatmeal houndstooth-tartan checks with fine dashed antique-gold tailored overstitch lines.",
+        "buyer_persona": "Autumn retail packaging designer, Thanksgiving table-goods buyer, and department-store web marketer.",
+        "buyer_use_case": "Thanksgiving gift wrap, harvest table-runner printables, autumn sale banners, and seasonal flyers.",
+        "copy_space": "Full edge-to-edge crisp houndstooth-tartan repeat engineered for free cropping and badge overlays.",
+        "differentiation_reason": "Converts the R2 heritage argyle repeat (r141502) and prior Spring/Oktoberfest lozenge remixes (r111007, r170507, r210507) into an autumn rust-and-oatmeal houndstooth tartan with gold stitch.",
+        "metadata_seed_keywords": [
+          "autumn rust houndstooth tartan pattern",
+          "oatmeal gold stitch thanksgiving wrap",
+          "seamless fall heritage check background",
+          "retail autumn packaging print"
+        ],
+        "trend_signal": "Heritage houndstooth tartans in burnt rust and warm oatmeal dominate Q3-Q4 retail homeware, Thanksgiving host gifting, and department-store seasonal promo banners.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Argyle Diamond and Gold Cross-Stitch Seamless Christmas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Valentines Scarlet Rose-Sprig, Vintage Key and Velvet Bow Seamless Gift Wrap Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "scarlet rose red, antique skeleton-key brass, deep velvet crimson, dark olive leaf, warm blush cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Generate a single seamless Valentines gift-wrap background tailored to mainstream romantic wrapping paper, boxed greeting cards, boutique tissue sheets, and Q1 retail display signage. The entire 16:9 image must present one continuous all-over repeating surface pattern rather than sample panels. Arrange a balanced multi-directional repeat of crisp commercial-style scarlet garden rose sprigs with tidy dark-olive leaves, ornate antique-brass vintage skeleton keys topped with delicate heart-shaped bows, neat tied crimson velvet ribbon bows with crisp forked tails, and subtle tiny blush-pink and antique-gold dot fillers across a clean warm blush-cream paper ground. Keep motif density lively yet tidy so the wrap reads unmistakably elevated at both thumbnail and full-print scale. Art style: polished commercial flat ornamental illustration with crisp vector-like edges, restrained printed-paper tooth, and dependable mass-market appeal. Ensure multiple clear repeats and believable seamless continuity at every edge. No text, no logos, no watermark, no brand marks, no photographic props, and no collection-board framing.",
+      "negative_prompt": "title text, love words, logo, badge, multiple swatches, watermark, sparse empty layout, photographic props, visible seams, messy watercolor bleed, dark heavy ground",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Ornamental Pattern showcasing crisp flat-illustrated scarlet rose sprigs, antique brass skeleton keys, and tidy crimson velvet bows on warm blush cream.",
+        "buyer_persona": "Mainstream wrapping-paper publisher, Valentines stationery buyer, and retail display designer.",
+        "buyer_use_case": "Valentines Day gift wrap, luxury florist tissue paper, boxed love cards, and Q1 retail banners.",
+        "copy_space": "Full-bleed steady Valentines ornamental repeat optimized for cropping and clean central plaques.",
+        "differentiation_reason": "Replaces the R2 ruby amaryllis repeat (r141502) and prior Spring/Hanukkah wraps (r111007, r170507, r210507) with classic Valentines scarlet rose sprigs, vintage skeleton keys, and velvet bows.",
+        "metadata_seed_keywords": [
+          "valentines scarlet rose sprig pattern",
+          "vintage key velvet bow gift wrap",
+          "romantic seamless retail background",
+          "classic valentines day stationery repeat"
+        ],
+        "trend_signal": "Romantic heritage Valentines patterns pairing scarlet roses, vintage keys, and velvet bows deliver top Q1 conversion across gift wrap, chocolatier boxes, and florist tissue.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Winter Amaryllis, Pine Sprig and Velvet Bow Seamless Gift Wrap Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Back-to-School Hunter-Green Scholar Plaid and Brass Apple Medallion Seamless Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep hunter scholar green, Oxford academic navy, burnished brass gold, muted burgundy stripe, warm parchment",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one seamless Back-to-School heritage background for mainstream academic retail packaging, stationery covers, bookstore banners, and autumn campus promotions, filling the entire 16:9 composition with a single continuous repeat pattern. Build a bold classic woven scholar plaid intertwining deep hunter green, rich Oxford navy, and muted burgundy bands crossed by crisp slender parchment-cream double-overcheck pinstripes, punctuated cleanly at alternating open squares by tidy miniature circular burnished-brass apple medallions framing a crisp stylized orchard apple silhouette with twin leaves. Keep the woven scholar plaid geometry structured and dominant while the crisp little brass apple medallions establish unmistakable academic charm. Art style: clean commercial surface-pattern design with crisp print edges, light matte paper texture, and dependable department-store finish. Read unmistakably as one seamless flat stationery background, never a swatch board or draped fabric photo. No text, no crest letters, no logos, no watermark, and no copied uniform tartan.",
+      "negative_prompt": "grid of swatches, draped wool fabric photo, school crest letters, logo, text, watermark, noisy watercolor, visible seam, fashion brand copy, blurry plaid, heavy grunge",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Plaid Pattern combining structured hunter-green and Oxford-navy scholar checks with tidy miniature circular burnished-brass apple medallions.",
+        "buyer_persona": "Back-to-school stationery publisher, bookstore campaign marketer, and retail notebook designer.",
+        "buyer_use_case": "Notebook covers, academic gift wrap, campus bookstore promo banners, and teacher gift bags.",
+        "copy_space": "Full edge-to-edge seamless scholar plaid repeat with calm structured academic visual rhythm.",
+        "differentiation_reason": "Transforms the R2 buffalo-check repeat (r141502) and prior Spring/Burns-Night tartans (r111007, r170507, r210507) into hunter-green scholar plaid punctuated with miniature brass apple medallions.",
+        "metadata_seed_keywords": [
+          "hunter green scholar plaid pattern",
+          "brass apple medallion back to school",
+          "preppy academic seamless background",
+          "bookstore stationery check wrap"
+        ],
+        "trend_signal": "Preppy dark-academia hunter-green plaids paired with subtle brass apple medallions bridge August Back-to-School retail and Q4 scholarly gifting seamlessly.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Buffalo Check and Miniature Evergreen Wreath Seamless Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Minimal Aesthetic Halloween Crescent Moon, Tiny Ghost and Heirloom Pumpkin Seamless Vertical Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "muted twilight plum-charcoal, warm ghost ivory, antique moon ochre, heirloom terracotta, dusty sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce a single vertical minimal aesthetic Halloween seamless background engineered for mobile autumn promo stories, boutique October ads, and printable seasonal gift sheets. The entire 9:16 image must be one continuous repeatable pattern, never a multi-panel board. Arrange a clean, compact all-over repeat of slender antique-ochre crescent moons, adorable minimalist friendly ivory-white sheet ghosts with gentle tiny dot eyes and scalloped hems, petite flat-illustrated ribbed heirloom pumpkins in muted burnt terracotta and dusty sage, and tiny burnished-gold four-point star dots evenly spaced across a smooth muted twilight plum-charcoal matte ground. Keep motif scale compact, evenly distributed, and low clutter so overlaid ivory promotional cards and mobile headlines remain immediately legible. Art style: crisp mainstream commercial flat illustration with tidy silhouettes, consistent stroke weight, and light matte printed grain. Show plentiful repeats with believable seamless edge continuity. No text, no logos, no watermarks, no scary horror gore, no glitter overload, and no visible seams.",
+      "negative_prompt": "title text, boo lettering, logo, watermark, panel board, scary horror blood, large single motif, visible seam, neon lime glare, glitter overload, product mockup",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Icon Pattern pairing compact flat crescent moons, friendly minimal ivory ghosts, and sage-and-terracotta heirloom pumpkins on muted plum-charcoal.",
+        "buyer_persona": "Boutique Halloween e-commerce marketer, mobile social template creator, and apparel designer.",
+        "buyer_use_case": "Vertical October flash-sale stories, aesthetic Halloween phone backdrops, and printable wrap.",
+        "copy_space": "Calm miniature Halloween icon repeat built to sit cleanly behind bright ivory mobile copy cards.",
+        "differentiation_reason": "Shifts the R2 vertical winter icon repeat (r141502) and prior Spring/NYE repeats (r111007, r170507, r210507) into minimal aesthetic Halloween crescent moons, tiny ghosts, and heirloom pumpkins.",
+        "metadata_seed_keywords": [
+          "minimal aesthetic halloween vertical pattern",
+          "crescent moon tiny ghost heirloom pumpkin",
+          "cute modern halloween mobile story",
+          "flat boutique october seamless repeat"
+        ],
+        "trend_signal": "Muted aesthetic Halloween repeats featuring cute minimal ghosts, crescent moons, and heirloom pumpkins consistently lead October mobile-commerce and packaging downloads.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Minimal Christmas Stocking, Snowflake and Mini Wreath Seamless Vertical Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Valentines Heart-Shaped Hatboxes, Satin Perfume Parcels and Rose-Tied Gift Bags Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "valentines scarlet red, dusty blush pink, deep burgundy satin, champagne silk gold, pearl ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a Valentines gifting clipart sheet for greeting-card publishers, luxury fragrance marketers, e-commerce promo designers, and boutique stationery teams. Present ten separate, unmistakably distinct romantic Valentines gift parcels neatly arranged on a light neutral cream background in a 16:9 composition: a glossy scarlet heart-shaped satin hatbox crowned with a wide blush grosgrain bow, a dusty-rose and ivory striped cylindrical hatbox tied with trailing velvet cords, a square pearl pink satin perfume parcel sealed with a burgundy heart wax dot, a pleated burgundy boutique gift bag holding a fresh red rosebud tied to its silk handle, a scalloped blush heart keepsake box trimmed in gold strictly without lid text, a graduating stack of three rose-terracotta and ivory satin parcels, an octagonal velvet-mauve jewelry box belted in champagne silk, a tall fluted blush perfume gift box accented with a rose stem, a cream paper gift bag with crimson ribbon and blank tag, and a flat garnet-ribboned keepsake shirt box. Art style: polished commercial storybook gouache. No text, logo, or watermark.",
+      "negative_prompt": "title, brand perfume labels, text, watermark, logo, overlapping boxes, identical gifts, hyperreal studio photo, cropped lids, harsh glare, dark background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Illustration sheet showcasing ten distinct Valentines heart-shaped hatboxes, unbranded satin perfume parcels, and rose-tied boutique bags.",
+        "buyer_persona": "Valentines e-commerce banner designer, beauty-gifting marketer, and greeting card publisher.",
+        "buyer_use_case": "Valentines Day gift guides, fragrance promo graphics, romantic greeting cards, and stickers.",
+        "copy_space": "Generous neutral cream whitespace isolating every one of the ten individually crop-safe gift items.",
+        "differentiation_reason": "Adapts the R2 10-parcel winter gift-box sheet (r141502) and prior Spring/Diwali hamper sheets (r111007, r170507, r210507) into ten Valentines heart hatboxes, satin perfume parcels, and rose bags.",
+        "metadata_seed_keywords": [
+          "valentines heart hatbox clipart",
+          "satin perfume parcel gouache sheet",
+          "rose tied gift bag illustrations",
+          "romantic q1 retail gifting graphics"
+        ],
+        "trend_signal": "Unbranded luxury Valentines hatboxes, satin perfume wraps, and rose-tied gift bags power high-ROAS January-February beauty, confectionery, and gifting campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Traditional Wrapped Christmas Gift Boxes and Ribbon Parcel Variety Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Storybook Whimsical Halloween Trick-or-Treat Woodland Animals Vertical Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "woodland fox russet, pumpkin terracotta, plum velvet cape, warm acorn ochre, twilight navy, cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a vertical whimsical Halloween character clipart sheet for family autumn festival flyers, children's party invitations, mobile stories, and cheerful October retail campaigns. Arrange eight completely original storybook woodland animals dressed for trick-or-treating neatly in a clean 2-column layout on a light warm-ivory ground within a 9:16 frame: a cheerful russet fox cub wearing a pointed plum velvet wizard hat carrying a woven pumpkin pail, a plump brown hedgehog draped in a stitched patchwork cape holding a blank orange treat bag, a gentle fawn bunny wearing a sweet cream ghost-sheet costume with neat eyeholes lifting a brass lantern, a playful red squirrel in an autumn scarf holding a glazed caramel apple, a friendly tawny bear cub wearing a burgundy cloak and tiny paper crown holding a wicker basket, a bespectacled badger in a buckled autumn vest carrying a carved pumpkin bucket, a spotted fawn wearing a woven leaf crown holding a velvet pouch, and a tufted owl perched in a crooked hat. Bright commercial storybook style. No text, logos, watermarks, or copyrighted characters.",
+      "negative_prompt": "text, trick or treat words, logo, watermark, scary horror monsters, gore, overlapping figures, extra limbs, distorted paws, copyrighted cartoon franchises, busy forest scene",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Storybook Illustration in a crisp 2-column vertical character sheet celebrating friendly trick-or-treating woodland animals in cozy vintage autumn costumes.",
+        "buyer_persona": "Children's Halloween party stationer, school autumn-fair marketer, and family sticker publisher.",
+        "buyer_use_case": "Kids Halloween invitations, school fall-festival posters, vertical stories, and sticker sheets.",
+        "copy_space": "Clean vertical 2-column separation whitespace around all eight isolated trick-or-treat woodland animals.",
+        "differentiation_reason": "Transforms the R2 2-column winter parade character sheet (r141502) and prior Spring/Catrina sheets (r111007, r170507, r210507) into family-friendly costumed woodland animals for whimsical Halloween.",
+        "metadata_seed_keywords": [
+          "halloween woodland animals clipart",
+          "trick or treat storybook fox bunny",
+          "cute vintage halloween kids stickers",
+          "vertical autumn costume character sheet"
+        ],
+        "trend_signal": "Cozy storybook costumed woodland creatures capture peak September-October demand across children's invitations, school harvest fairs, and nostalgic boutique packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Village Parade and Toy Box Characters Vertical Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Traditional Thanksgiving Pecan Pie, Roasted Squash and Cranberry Sauce Feast Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "glazed pecan amber, caramelized squash gold, ruby cranberry sauce, sage herb green, flaky crust ochre, cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate a commercially versatile traditional Thanksgiving feast clipart sheet for grocery flyers, holiday caterers, seasonal restaurant menus, and culinary editorial studios. Present nine separate appetizing Thanksgiving dishes cleanly isolated on a warm light cream background in a tidy 16:9 layout: a whole golden fluted ceramic pecan pie crowned with concentric glossy glazed pecan halves, a neat wedge of spiced pumpkin pie topped with a swirl of whipped cream on a scalloped dessert plate, a caramelized roasted butternut squash half garnished with crisp sage leaves and amber glaze, a fluted porcelain bowl brimming with jewel-ruby whole-berry cranberry sauce and a resting brass spoon, a cast-iron skillet of herb-crusted bread stuffing, a small copper pan of scalloped sweet potato bake topped with toasted golden meringue peaks, a willow basket of warm glazed brioche dinner rolls tucked in folded linen, a porcelain gravy boat resting on its oval saucer, and a wooden board of honey-roasted heirloom carrots and Brussels sprouts. Art style: polished commercial gouache food illustration. No text, logos, labels, watermarks, or table scene.",
+      "negative_prompt": "recipe text, menu words, logo, branded packaging, watermark, messy dining table scene, overlapping plates, dark moody shadows, hyperreal stock photo, cropped dishes",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Gouache Food Illustration showcasing glossy pecan pie, roasted butternut squash, ruby cranberry sauce, and classic Thanksgiving dishes on warm cream.",
+        "buyer_persona": "Supermarket holiday flyer designer, Thanksgiving caterer marketer, and culinary editorial studio.",
+        "buyer_use_case": "Thanksgiving catering menus, grocery feast promos, recipe cards, and autumn food newsletters.",
+        "copy_space": "Clean evenly spaced light-cream margins isolating all nine appetizing Thanksgiving culinary items.",
+        "differentiation_reason": "Converts the R2 9-object holiday brunch sheet (r141502) and prior Spring/Oktoberfest food sheets (r111007, r170507, r210507) into iconic Thanksgiving pecan pie, roasted squash, and cranberry sauce.",
+        "metadata_seed_keywords": [
+          "thanksgiving pecan pie clipart sheet",
+          "roasted squash cranberry sauce gouache",
+          "traditional holiday feast food graphics",
+          "autumn catering menu culinary set"
+        ],
+        "trend_signal": "Classic Thanksgiving menu clipart—especially pecan pie, roasted squash, and cranberry bowls—sees concentrated high-volume October-November downloads by grocers and hospitality brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Traditional Christmas Savories, Winter Brunch and Candy Tin Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Vintage Dark-Academia Bookplate Labels and Autumn Harvest Wreath Frame Templates Clipart Sheet",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "aged parchment ivory, antique sepia ink, burnished brass gold, russet oak leaf, hunter scholar green, deep burgundy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vintage autumn utility clipart sheet for bookshop stationers, Thanksgiving invitation studios, dark-academia journal makers, and social marketers. Arrange eight distinct blank dark-academia bookplate label borders and autumn harvest wreath frame templates neatly in two balanced columns on clean neutral cream in a vertical 9:16 composition: a scalloped antique-brass and sepia-ink rectangular bookplate label with delicate corner filigree, an arched Gothic-library bookplate plaque trimmed in fine oak-leaf flourishes, an octagonal hunter-green and burnished-gold scholarly bookplate border, a notched burgundy-and-brass twin-ruled library cartouche with corner rosettes, a circular harvest wreath frame woven from russet oak leaves, wheat ears, and golden acorns, an oval Thanksgiving wreath braided from burnt-sienna maple leaves and cream lunaria pods, a diamond harvest border accented with petite heirloom gourds and dried barley, and an arched autumn leaf-and-ribbon crest wreath. Keep every interior 100 percent blank, flat, and uniform for custom typography. Art style: polished commercial craft illustration with subtle matte paper tooth. No text, motto lettering, logos, or watermarks.",
+      "negative_prompt": "readable text, ex libris words, motto lettering, placeholder lines, logo, watermark, hanging string holes, crowded overlap, product mockup, dark shaded interiors, distorted symmetry",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Commercial Craft Illustration utility sheet delivering four blank dark-academia bookplate label borders and four autumn harvest wreath frames in two crisp columns.",
+        "buyer_persona": "Dark-academia stationery maker, Thanksgiving invitation designer, and indie bookshop marketer.",
+        "buyer_use_case": "Customizable bookplates, Thanksgiving menu headers, autumn place cards, and story plaques.",
+        "copy_space": "Large 100% blank flat interior typography zone inside every one of the eight ornate autumn frames.",
+        "differentiation_reason": "Adapts the R2 2-column blank card-frame utility sheet (r141502) and prior Spring/Eid-Diwali sheets (r111007, r170507, r210507) into blank vintage dark-academia bookplates and autumn harvest wreaths.",
+        "metadata_seed_keywords": [
+          "blank dark academia bookplate clipart",
+          "autumn harvest wreath frame templates",
+          "vintage library label border sheet",
+          "thanksgiving invitation wreath plaques"
+        ],
+        "trend_signal": "Blank vintage bookplate borders paired with autumn harvest wreath frames capture dual demand across Back-to-School dark-academia bookish buyers and Thanksgiving invitation creators.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_traditional_20261204_r141502.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Blank Christmas Greeting Card Borders and Scalloped Frame Templates Clipart Sheet",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

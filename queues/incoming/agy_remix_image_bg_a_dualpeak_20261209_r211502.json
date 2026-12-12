@@ -1,0 +1,113 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_BG_A_20261209_r211502",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:02+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 5 style-locked remix of agy_remix_image_bg_20261204_r101601.json preserving item 1's 16:9 matte editorial gouache right-42% flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent cold-press botanical watercolor lower-38% apothecary-jar windowsill / upper-60% copy-space layout, adapted to Q3–Q4 Back-to-School / Dark Academia brass compass, fountain pen, and blank linen notebook plus autumn dried lunaria honesty pods and maple twigs in amber apothecary jars, completely distinct from r023705, r101601, r111002, r170502, and festivals_r210502.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101601.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101601",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "agy_image_bg_20261202_r023705.json",
+        "agy_remix_image_bg_20261204_r101601.json",
+        "agy_remix_image_bg_a_20261209_r111002.json",
+        "agy_remix_image_bg_a_20261209_r170502.json",
+        "agy_remix_image_bg_a_festivals_20261209_r210502.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Lock item 1's 16:9 matte editorial gouache right-anchor flat-lay and item 2's 9:16 cold-press watercolor lower-ledge apothecary-jar composition 1:1 while shifting subjects and palettes to vintage Back-to-School academic tools and autumn dried lunaria honesty pods with maple twigs in amber jars.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Education & Dark Academia",
+      "theme": "Vintage Back-to-School Brass Compass, Fountain Pen and Linen Notebook Flat-Lay Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm parchment-ivory cotton board, deep hunter-green linen bookcloth, burnished antique brass, dark walnut wood, muted russet autumn oak leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board crafted for Q3 Back-to-School websites, university headers, dark-academia book clubs, and newsletters. The left 58 percent forms a continuous, quiet, lightly textured warm parchment-ivory copy-safe surface free of clutter for crisp editorial headlines. Anchored cleanly along the right 42 percent is a cohesive overhead studio flat-lay of strictly unbranded study objects: a closed hunter-green woven linen hardcover notebook with an entirely blank unlettered cover and cream bookmark ribbon, a burnished brass drafting compass beside a minimalist brass pocket compass bearing only geometric dial ticks with zero letters or numbers, a walnut-and-brass fountain pen, a plain glass inkwell with matte cap, one unbranded sharpened cedar pencil, and a pressed russet oak leaf. Soft directional morning light casts gentle shadows across the cotton grain. Deliver one opaque full-bleed raster background strictly free of text, compass initials, letters, numbers, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, letters, N S E W compass markings, numbers, book titles, notebook labels, pencil brand stamping, logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon colors, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning studio shadows highlighting an unlettered linen notebook, uninscribed brass compasses, and a walnut fountain pen.",
+        "buyer_persona": "University admissions marketers, EdTech platforms, stationery e-commerce brands, and literary dark-academia newsletter publishers.",
+        "buyer_use_case": "Back-to-School website hero banner, autumn semester course header, artisanal stationery landing page, or dark-academia editorial newsletter.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm parchment-ivory cotton-board field with low surface contrast for crisp dark-green or espresso headlines.",
+        "differentiation_reason": "Transitions the right-anchor matte gouache flat-lay beyond botanical skincare, travertine swatches, and Diwali brass diyas into a scholarly Back-to-School dark-academia desk arrangement.",
+        "metadata_seed_keywords": [
+          "back to school flat lay",
+          "dark academia notebook gouache",
+          "vintage brass compass banner",
+          "fountain pen horizontal backdrop",
+          "academic stationery copy space"
+        ],
+        "trend_signal": "Peak Q3 2027 Back-to-School and dark-academia stationery licensing demand favoring heirloom brass instruments and unlettered linen notebooks.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Artisanal Botanical Skincare and Linen Spa Ritual Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Autumn Botanical & Home Decor",
+      "theme": "Hand-Painted Dried Lunaria Honesty Pods and Maple Twigs in Amber Apothecary Jars Autumn Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm sunlit parchment ivory, luminous honey-amber apothecary glass, pearlescent silver lunaria pod, burnt russet maple leaf, warm oat linen",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper crafted for Q3–Q4 autumn interior stories, seasonal botanical workshops, Thanksgiving announcements, and lifestyle newsletters. The upper 60 percent forms a continuous, calm, uncluttered warm sunlit parchment-ivory paper field with gentle natural window-light falloff and generous top and side mobile UI safe margins for clean vertical headlines. Grounded gracefully in the lower 38 percent along a quiet warm oat-linen windowsill ledge is a cohesive autumn still life of three unbranded staggered translucent honey-amber and smoked-topaz apothecary glass jars holding delicate papery pearlescent-ivory dried lunaria honesty seed pods, slender woody autumn maple twigs bearing crisp russet-crimson and burnt-ochre leaves, and wispy pale dried meadow stems glowing softly through the amber glass refractions. Soft diffused autumn morning daylight illuminates glass highlights and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of readable text, jar labels, letters, numbers, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, apothecary labels, plant tags, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh oversaturated orange, cartoon outlines, pumpkins, fresh green herbs",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and soft mineral-pigment granulation on cold-press cotton paper highlighting glowing amber apothecary glass jars filled with silvery lunaria pods and russet maple twigs.",
+        "buyer_persona": "Autumn home-decor brands, dried-botanical florists, seasonal lifestyle apps, and organic wellness social media marketers.",
+        "buyer_use_case": "Vertical 9:16 autumn mobile story campaign, seasonal floral-arranging workshop flyer, Thanksgiving newsletter story, or botanical greeting backdrop.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm sunlit parchment-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Pivots the windowsill apothecary-jar watercolor study beyond rooting kitchen herbs and marigold terracotta vases into autumn pearlescent lunaria pods and russet maple twigs in amber glass.",
+        "metadata_seed_keywords": [
+          "dried lunaria watercolor vertical",
+          "amber apothecary jar autumn",
+          "maple twigs botanical backdrop",
+          "fall windowsill copy space",
+          "cold press dried floral story"
+        ],
+        "trend_signal": "Strong Q3–Q4 2027 aesthetic-autumn interior trend centering on pearlescent dried lunaria honesty pods styled inside vintage honey-amber apothecary jars.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101601.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Fresh Culinary Herb Cuttings Rooting in Apothecary Glass Jars Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

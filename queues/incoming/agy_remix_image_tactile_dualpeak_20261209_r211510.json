@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_TACTILE_20261209_r211510",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:10+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 6 (Plan E Dual Peak-Season Combo: Q1 Valentine/Ramadan/NYE + Q3-Q4 Autumn/Halloween/Thanksgiving/Back-to-School) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r01_20261204_r141505.json introducing 8 high-converting tactile studio macro subjects (Valentines dusty-blush rose-arc letterpress, camel-wool mohair & copper thread on warm rust, carved spiced speculoos autumn cookie crust, Art Deco obsidian-charcoal archway fan die-cuts, heirloom Musquee pumpkin rind microtexture, stratified smoked-walnut & amber wood inlay, blank handmade cream rag Valentines scroll with rose-brass dowel, and deep-garnet origami rosette ribbing) while locking all 8 macro photography disciplines, structured prompt grammar, aspect ratios, and copy-space layouts.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+      "source_run_id": "TF_REMIX_HOL_W47R01_20261204_r141505",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r01.json",
+        "agy_remix_image_holiday_w47r01_20261204_r103005.json",
+        "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+        "agy_remix_image_tactile_w47r01_20261209_r111010.json",
+        "agy_remix_image_tactile_w47r01_20261209_r170510.json",
+        "agy_remix_image_tactile_festivals_20261209_r210510.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Round 6 Plan E Dual Peak-Season Tactile Macro W47 R01 remix: preserve all 8 studio macro photography disciplines, structured prompt grammar, aspect ratios, and copy-space layouts while shifting to Q1 + Q3/Q4 luxury craft materials across Valentines, Autumn Harvest, Back-to-School/Dark Academia, and Art Deco Gala.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blind-Embossed Valentines Interlocking Rose-Arcs and Rose-Gold Foil on Dusty-Blush Cotton Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "soft dusty-blush cotton rose, burnished rose-gold foil, warm mauve-petal shadow, matte antique blush",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Design a reusable luxury Valentines print texture for stationery art directors, suitable for wide February romance greeting headers and prestige confectionery packaging sleeves with typography added later. Subject and material: Present one continuous sheet of heavyweight matte dusty-blush cotton rag cardstock photographed straight on. Sparse overlapping interlocking stylized rose-petal arc impressions are pressed via authentic shallow blind embossing into soft cotton fibers, with select curved ridges catching subtle, slightly imperfect burnished rose-gold foil transfer. Show authentic fibrous rag grain, natural debossed bevel shadows, and realistic tiny metallic foil skips. Composition: Horizontal 16:9 full-bleed surface. Keep a broad calm matte dusty-blush field across the left and center for deep burgundy or charcoal headlines while blind-embossed interlocking rose arcs cluster subtly along the far right and upper edge. Art style: Luxury Foil Letterpress Macro Photography, tactile uncoated cotton, restrained metallic gleam, true scale. Lighting: Diffused studio side light without harsh glare. Constraints: No text, hearts, glitter, glossy film, logos, watermarks, fake alpha, or seamless claims.",
+      "negative_prompt": "harsh metallic glare, glitter scatter, neon pink hearts, glossy laminated card, wrinkled paper corners, printed cursive script, ribbon bows, text, logos, watermarks, seamless-pattern claims",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Luxury Foil Letterpress Macro Photography on heavyweight dusty-blush cotton rag card with blind-embossed interlocking Valentines rose arcs and restrained rose-gold foil.",
+        "buyer_persona": "Luxury Valentines stationery art director, fine-jewelry marketer, and boutique chocolatier.",
+        "buyer_use_case": "Wide Valentines brand hero header, luxury truffle sleeve, and February lookbook backdrop.",
+        "copy_space": "Expansive calm matte dusty-blush left and center field; embossed rose-gold arcs along far right.",
+        "differentiation_reason": "Distinct from oxblood pine-scale foil (R2 r141505), sage sunburst (V1 r111010), pale sand wave (V2 r170510), and royal-plum Diwali lotus (Plan B r210510) via dusty-blush interlocking rose-gold arcs.",
+        "metadata_seed_keywords": [
+          "valentines dusty blush letterpress",
+          "rose gold foil embossed texture",
+          "interlocking rose arc cotton card",
+          "luxury romantic stationery macro"
+        ],
+        "trend_signal": "Quiet-luxury dusty-blush cotton letterpress with subtle rose-gold blind embossing leads Q1 2027 fine jewelry, luxury floral, and artisanal chocolate gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Blind-Embossed Scalloped Pine-Scale Arcs and Antique Silver Foil on Deep Burgundy Cotton Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Combed Raw Camel-Wool Mohair Strands and Burnished Copper Thread Border on Warm Rust Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm autumn rust terracotta, combed natural camel mohair, burnished copper thread, matte baked-clay shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Provide a warm tactile autumn textile edge border for fall fashion and home-decor designers producing vertical seasonal lookbook stories and knitwear cards. Subject and material: Show a slender loose sweep of combed raw camel-wool mohair strands with downy halo fibers and natural gentle crimps, interlaced with three ultra-fine twisted burnished-copper embroidery threads lying strictly along the right edge of a rich matte warm-rust cardstock plane. Individual mohair filaments show organic tapered wisps, soft loft, realistic metallic copper twist sheen, and grounded contact shadows—no yarn skein, knitting needles, fabric swatch, tassel, or pins. Composition: Portrait 9:16 overhead macro confining the camel-mohair and copper edge exclusively to the far right quarter and lower-right corner while preserving a spacious uninterrupted matte warm-rust left-center field for cream or espresso copy and safe mobile UI margins. Art style: Studio Textile Fiber Macro Photography with raw fiber warmth, uncoated card grain, and soft directional light. Constraints: One original raster backdrop, zero lettering, brands, watermarks, spools, tassels, loose glitter, or fake transparency.",
+      "negative_prompt": "yarn skeins, knitting needles, woven fabric patches, heavy tassels, glossy ribbons, wooden spools, loose glitter dust, wrinkled cloth, lettering, logos, watermarks, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Studio Textile Fiber Macro Photography contrasting airy combed camel-wool mohair strands and twisted burnished-copper threads against rich matte warm-rust cardstock.",
+        "buyer_persona": "Autumn knitwear art director, boutique homeware marketer, and fall lookbook designer.",
+        "buyer_use_case": "Vertical autumn fashion story, cozy fall catalog cover, and seasonal knitwear campaign.",
+        "copy_space": "Right-quarter camel mohair and copper thread edge preserving calm matte warm-rust left-center.",
+        "differentiation_reason": "Distinct from cream merino on pine (R2 r141505), raw flax (V1 r111010), ivory silk on mist blue (V2 r170510), and saffron silk on indigo (Plan B r210510) via camel mohair and copper thread on warm rust.",
+        "metadata_seed_keywords": [
+          "camel mohair copper thread macro",
+          "warm rust autumn fiber border",
+          "cozy fall knitwear story backdrop",
+          "tactile textile cardstock surface"
+        ],
+        "trend_signal": "Brushed camel mohair and burnished copper over warm rust cardstock capture peak Q3-Q4 knitwear, cashmere, and artisanal interior textile campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Combed Cream Merino Wool Yarn Strands and Gold Lurex Thread Border on Deep Pine Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Spiced Speculoos Autumn Cookie Surface with Carved Windmill Relief and Cinnamon Dust",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "caramelized speculoos amber, toasted cinnamon ochre, warm brown-sugar crust, deep spiced-clove shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a photorealistic autumn bakery material background for artisanal biscuit makers, seasonal cafe packaging designers, and fall gourmet hero banners. Subject and material: Depict one continuous baked caramelized spiced autumn speculoos cookie surface seen closely from directly above. Show authentic crisp matte caramelized biscuit crumb pores, subtle oven-baked micro-fractures, and shallow wooden-mold carved ornamental windmill-sail and botanical-scroll relief impressions concentrated strictly along the right third—purely blank ornamental windmill carving with zero stamped words, initials, or lettering—paired with a delicate whisper of fine warm ground cinnamon dusted sparingly inside recessed grooves on the right. Avoid whole cookie silhouettes, icing drawings, plates, mugs, utensils, or tabletop scenes. Composition: Horizontal 16:9 full-bleed macro keeping the left-central two-thirds smoother, evenly baked, and calmer in warm amber speculoos crust for deep espresso or ivory headlines. Art style: Macro Artisan Bakery Surface Photography, genuine spiced crumb realism, warm autumn grading. Lighting: Soft diffuse overhead daylight with gentle low-angle relief. Constraints: Original pastry surface only, zero lettering, logos, watermarks, or seamless claims.",
+      "negative_prompt": "stamped bakery letters, cookie words, whole cookie edges, royal icing drawings, ceramic plates, coffee mugs, cinnamon sticks lying on top, powdered sugar piles, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Macro Artisan Bakery Surface Photography revealing caramelized spiced speculoos autumn cookie crumb with blank carved windmill-sail relief and fine cinnamon dust along the right third.",
+        "buyer_persona": "Artisanal biscuit packaging designer, autumn specialty-cafe marketer, and gourmet grocer.",
+        "buyer_use_case": "Autumn spiced-cookie tin sleeve, seasonal bakery hero banner, and gourmet gift backdrop.",
+        "copy_space": "Calmer evenly baked caramelized speculoos crust across left-central two-thirds for clean headlines.",
+        "differentiation_reason": "Distinct from dark cocoa biscuit (R2 r141505), sesame cracker (V1 r111010), almond biscotti (V2 r170510), and golden mooncake crust (Plan B r210510) via carved speculoos autumn cookie and cinnamon.",
+        "metadata_seed_keywords": [
+          "speculoos spiced cookie macro",
+          "carved windmill biscuit relief",
+          "autumn cinnamon bakery texture",
+          "caramelized cookie hero surface"
+        ],
+        "trend_signal": "Speculoos and warm spiced-cookie macro surfaces rank among the fastest-growing Q3-Q4 gourmet coffeehouse, bakery, and European artisanal food packaging assets.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Dark Cocoa Spiced Biscuit Surface with Pressed Lattice Relief and Powdered Sugar Dust",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Architectural Die-Cut Interlocking Archway Fan Tabs on Matte Obsidian-Charcoal Gala Board",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte obsidian charcoal, architectural graphite bevel, muted pewter highlight, crisp velvet-dark shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Build an architectural paper-engineering backdrop for luxury black-tie gala packaging studios, prestige fragrance gift-box presentations, and vertical Art Deco event promotions. Subject and material: Photograph thick, unprinted dyed-through matte obsidian-charcoal architectural museum board displaying precision die-cut Art Deco interlocking stepped archway fan closure tabs and crisp radiating score lines. Two adjacent curved geometric archway fan tabs sit minutely lifted along razor-sharp die-cut bevel edges, revealing authentic dense cotton paperboard thickness, fine matte dark microfibers, and restrained occlusion shadows. Keep every surface completely blank for external buyer design overlays. Composition: Portrait 9:16 frontal macro view cropping the precision die-cut Art Deco archway fan tabs across the right two-thirds while preserving a wide, smooth, uninterrupted matte obsidian-charcoal left vertical column for crisp champagne-gold or ivory typography and safe mobile UI margins. Art style: Minimal Paper Engineering Product Photograph, exact architectural die-cut clarity and sleek gala refinement. Lighting: Broad upper-left softbox casting subtle beveled relief. Constraints: No text, clock numerals, metallic foil glare, glossy lacquer, logos, watermarks, or editable template claims.",
+      "negative_prompt": "metallic gold foil glare, clock digits, year numbers, glossy laminated black plastic, glitter dust, corrugated cardboard, digital blueprint grid, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Minimal Paper Engineering Product Photograph featuring precision die-cut Art Deco interlocking archway fan tabs on thick matte obsidian-charcoal museum board.",
+        "buyer_persona": "Luxury fragrance packaging studio, black-tie gala art director, and prestige spirits brand.",
+        "buyer_use_case": "New Years Eve gala packaging pitch, luxury dark-mode campaign story, and VIP invitation.",
+        "copy_space": "Die-cut Art Deco archway fan tabs across right two-thirds; matte obsidian-charcoal left column.",
+        "differentiation_reason": "Distinct from midnight-navy collar folds (R2 r141505), eucalyptus petals (V1 r111010), terracotta chevrons (V2 r170510), and emerald Moroccan stars (Plan B r210510) via obsidian Art Deco archway fan tabs.",
+        "metadata_seed_keywords": [
+          "obsidian charcoal die cut board",
+          "art deco archway fan paperboard",
+          "luxury gala paper engineering",
+          "black tie packaging macro"
+        ],
+        "trend_signal": "Dyed-through matte obsidian architectural board with subtle Art Deco archway die-cuts powers luxury year-end gala, fragrance, watch, and spirits packaging campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Slotted Interlocking Curved Collar Folds on Matte Midnight-Navy Board",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Heirloom Velvet-Ribbed Musquee Pumpkin Rind with Natural Sage-Ochre Bloom Microtexture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "muted heirloom sage-ochre, dusty antique buff, warm bronze-olive crease, pale natural waxy bloom",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply an organic high-craft autumn botanical material texture for specialty culinary publishers, farm-to-table packaging designers, and upscale Thanksgiving e-commerce headers. Subject and material: Show a believable extreme macro photograph filling the entire frame with one continuous tactile surface of heirloom velvet-ribbed Musquee de Provence autumn pumpkin rind. Render softly undulating broad shallow ribs in muted antique sage-ochre, warm dusty-buff, and subtle bronze-olive matte rind skin veiled sparingly beneath a delicate natural pale powdery waxy botanical bloom settled authentically across shallow organic grooves and tiny mineral skin stipples. Avoid whole pumpkin silhouettes, woody stems, vines, knives, cutting boards, or tabletop scenes. Composition: Horizontal 16:9 full-bleed organic material crop keeping the middle-left area calmer and smoother in warm muted sage-ochre for crisp espresso or cream headlines while allowing slightly deeper ribbed bloom texture toward the lower right. Art style: Scientific Botanical Food Macro Photography, authentic heirloom skin realism, refined earthy autumn grading. Lighting: Soft diffuse natural daylight without synthetic sheen. Constraints: One original raster texture, zero text, logos, watermarks, stems, whole gourds, or seamless claims.",
+      "negative_prompt": "whole pumpkins, woody stems, carved jack o lantern faces, bright neon orange plastic skin, cutting boards, kitchen tables, glossy wax shine, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Scientific Botanical Food Macro Photography revealing heirloom velvet-ribbed Musquee pumpkin rind in muted sage-ochre veiled with delicate natural powdery botanical bloom.",
+        "buyer_persona": "Specialty autumn food brand designer, farm-to-table publisher, and upscale grocer marketer.",
+        "buyer_use_case": "Heirloom autumn harvest packaging, Thanksgiving culinary hero banner, and editorial food slide.",
+        "copy_space": "Calmer smooth muted sage-ochre pumpkin rind across middle-left; deeper ribbed bloom lower right.",
+        "differentiation_reason": "Distinct from dried persimmon (R2 r141505), golden orchard apricot (V1 r111010), crimson fig (V2 r170510), and Medjool date skin (Plan B r210510) via velvet-ribbed Musquee heirloom pumpkin rind.",
+        "metadata_seed_keywords": [
+          "musquee pumpkin rind macro texture",
+          "heirloom sage ochre gourd surface",
+          "autumn botanical food background",
+          "thanksgiving editorial packaging"
+        ],
+        "trend_signal": "Heirloom muted sage-ochre Musquee pumpkins define aesthetic 2027 autumn styling across luxury grocers, culinary magazines, and quiet-luxury Thanksgiving branding.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Dried Festive Persimmon Skin with Natural White Sugar-Frost Microtexture",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Carved Stratified Smoked-Walnut and Burnished-Amber Wood Inlay Relief Edge Detail",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep smoked American walnut, warm burnished-amber marquetry, toasted honey-maple line, satin espresso timber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a museum-caliber autumn craft material backdrop for prestige woodworking, spirits, and dark-academia luxury packaging designers with independently typeset copy. Subject and material: Depict a continuous hand-rubbed satin dark smoked-walnut hardwood plane showcasing fine straight open timber pores and subtle warm organic woodgrain depth. Confined sparingly along the lower-right margin, three restrained shallow beveled hand-carved relief curves expose crisp alternating thin stratified bands of warm honey burnished-amber wood inlay and deep smoked-walnut neatly revealed along smooth V-shaped chisel-honed slopes—strictly abstract curved marquetry geometry with zero carved botanical leaves, emblems, lettering, metallic leaf, or glossy urethane glare. Composition: Horizontal 16:9 flat-on macro photograph preserving a broad calm uninterrupted satin smoked-walnut field across the center and left for crisp cream or antique-brass headlines. Art style: Museum Grade Woodcraft Detail Photography, tactile hand-planed satin timber depth and authentic beveled inlay strata realism. Lighting: Soft wide angled studio illumination avoiding harsh mirror glare. Constraints: One original raster surface, zero text, knots cluttering copy, glossy epoxy, logos, watermarks, or seamless claims.",
+      "negative_prompt": "glossy epoxy resin, mirror urethane glare, carved botanical leaves, rustic splintered barnwood, metal hinges, brand stamps, bright yellow plywood, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Museum Grade Woodcraft Detail Photography showcasing hand-carved stratified smoked-walnut and burnished-amber marquetry wood inlay curves along the lower right.",
+        "buyer_persona": "Luxury whiskey-and-spirits art director, bespoke furniture marketer, and dark-academia publisher.",
+        "buyer_use_case": "Prestige autumn gift-box surface, craft spirits hero banner, and heritage lookbook slide.",
+        "copy_space": "Broad uninterrupted satin smoked-walnut field across center and left; carved amber inlay lower right.",
+        "differentiation_reason": "Distinct from carved vermilion lacquer (R2 r141505), terracotta plaster (V1 r111010), coastal chalk-stone (V2 r170510), and Jaipur sandstone (Plan B r210510) via stratified smoked-walnut wood inlay.",
+        "metadata_seed_keywords": [
+          "smoked walnut wood inlay macro",
+          "burnished amber marquetry relief",
+          "dark academia woodcraft texture",
+          "luxury autumn packaging surface"
+        ],
+        "trend_signal": "Hand-rubbed smoked walnut paired with warm amber marquetry bevels commands premium Q3-Q4 demand across craft spirits, luxury stationery, and heritage autumn retail.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Hand-Carved Tixi Layered Vermilion-and-Ebony Lacquer Relief Edge Detail",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unrolled Handmade Cream Rag Valentines Scroll Corner with Turned Rose-Brass Dowel",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "handmade cream cotton rag, satin turned rose-brass, soft dusty-blush parchment backing, warm natural paper shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a refined vertical Valentines stationery component for romantic invitation designers, fine-jewelry marketers, and February stories with generous copy space. Subject and material: Show strictly the clean partially unrolled lower-right corner of one completely blank handmade cream cotton-rag paper scroll featuring feathered deckled fiber edges and organic cotton tooth, mounted smoothly along a slender turned satin rose-brass dowel rod with a modest rounded finial and fine brushed metallic grain. Capture gentle paper curl and soft daylight contact shadows over a calm matte pale dusty-blush backing plane—zero calligraphy, love poems, wax seals, envelopes, or silk ribbons. Composition: Portrait 9:16 overhead macro flat lay confining the blank cream rag scroll corner and rose-brass dowel exclusively to the lower-right quarter while reserving the middle and upper-left two-thirds as clean uninterrupted matte dusty-blush copy space with mobile-safe margins. Art style: Premium Paper Stationery Macro Flat Lay, tactile cotton-rag realism and calm studio elegance. Constraints: One original raster asset, zero text, handwriting, rose petals, envelopes, logos, or watermarks.",
+      "negative_prompt": "handwritten love letters, cursive calligraphy, wax seals, folded envelopes, loose rose petals, tangled ribbons, glossy mirror chrome, fountain pens, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Paper Stationery Macro Flat Lay contrasting a blank handmade cream cotton-rag scroll corner and turned satin rose-brass dowel against calm matte dusty-blush paper.",
+        "buyer_persona": "Luxury Valentines invitation designer, bridal stationer, and romantic gift-brand marketer.",
+        "buyer_use_case": "Vertical Valentines dinner invitation, February jewelry story, and boutique greeting card.",
+        "copy_space": "Blank cream rag scroll corner and rose-brass dowel in lower right; clean dusty-blush left field.",
+        "differentiation_reason": "Distinct from vermilion bamboo scroll (R2 r141505), ash-wood cotton scroll (V1 r111010), kozo brass bar (V2 r170510), and indigo Hanukkah scroll (Plan B r210510) via blank cream rag and rose-brass dowel.",
+        "metadata_seed_keywords": [
+          "handmade cream rag valentines scroll",
+          "turned rose brass dowel flat lay",
+          "blank cotton deckled paper macro",
+          "romantic vertical copy space"
+        ],
+        "trend_signal": "Blank handmade cotton-rag scrolls paired with warm rose-brass hardware satisfy luxury Valentines stationery and bridal brands needing spotless, text-ready flat lays.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Unprinted Gold-Flecked Vermilion Xuan Paper Scroll Corner with Bamboo Dowel",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Architectural Accordion-Creased Deep-Garnet Velvet-Matte Origami Rosette Ribbing from Lower-Left Corner",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep velvet-matte garnet wine, warm porcelain ivory backing, subtle burnished rose-gold rim, crisp architectural shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Offer an original sculptural Valentines and black-tie gala paper-craft background for luxury fragrance launches, romantic event announcements, and vertical social stories. Subject and material: Depict an architectural partial arrangement of crisp edge-standing accordion-creased deep-garnet velvet-matte heavy-cardstock origami rosette ribbing rising cleanly perpendicular from an opaque warm porcelain-ivory backing plane. Five sharp radiating pleated garnet origami ridges fan gracefully upward and outward from the lower-left corner toward the lower middle, showcasing exact scored crease geometry, dense uncoated velvet-matte paperboard thickness, a whisper-thin burnished rose-gold edge gleam along two outer folded ribs, and disciplined architectural directional cast shadows—never fabric rose petals, painted hearts, or glitter scatter. Composition: Portrait 9:16 top-down studio macro composition anchoring the sculptural deep-garnet origami rosette ribbing strictly within the lower-left third while preserving the upper-right and central-right two-thirds as calm warm porcelain-ivory copy space with mobile-safe margins. Art style: Contemporary Paper Folding Studio Macro with museum-grade crisp architectural shadows and tactile matte paper grain. Constraints: Original raster asset, zero text, ribbons, real flowers, glossy plastic, logos, or watermarks.",
+      "negative_prompt": "fabric roses, real flower petals, printed heart shapes, glitter scatter, satin ribbon loops, glossy plastic folds, dark muddy shadows, tangled scraps, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Paper Folding Studio Macro featuring museum-grade accordion-creased deep-garnet velvet-matte origami rosette ribbing with disciplined shadows on porcelain ivory.",
+        "buyer_persona": "Luxury beauty and fragrance art director, Valentines campaign designer, and gallery marketer.",
+        "buyer_use_case": "Vertical Valentines fragrance story, winter-gala invitation, and prestige retail poster.",
+        "copy_space": "Sculptural deep-garnet origami rosette ribbing in lower-left third; calm porcelain-ivory upper-right.",
+        "differentiation_reason": "Distinct from crimson ribbon contours (R2 r141505), apricot pleats (V1 r111010), seafoam accordions (V2 r170510), and midnight-navy gala fans (Plan B r210510) via velvet-matte deep-garnet origami rosettes.",
+        "metadata_seed_keywords": [
+          "deep garnet origami rosette macro",
+          "accordion pleated paper craft",
+          "velvet matte valentines sculpture",
+          "vertical luxury romance copy space"
+        ],
+        "trend_signal": "Sculptural deep-garnet velvet-matte origami paper ribs bridge Q1 luxury Valentines launches and prestige autumn-winter gala campaigns with museum-grade restraint.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r01_20261204_r141505.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculptural Standing Crimson Paper Ribbon Contours from Lower-Left Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}
