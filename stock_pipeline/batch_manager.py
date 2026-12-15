@@ -323,7 +323,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
                 gflow_transport: str = GFLOW_TRANSPORT_AUTO,
                 gflow_reuse_project: bool = True,
-                local_gpu_lock: Lock | None = None) -> dict:
+                local_gpu_lock: Lock | None = None, prepare_only: bool = False) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -883,7 +883,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             # Build even a partial local batch, but never contact Adobe until
             # every eligible queue and artifact passes the combined gate.
             batch = None
-            if ready and upload_platform == "adobe":
+            if ready and upload_platform == "adobe" and not prepare_only:
                 log(f"Staging {len(ready)} files", "Staging", overview=overview())
                 batch = build_combined_batch(root, registry, ready, config)
                 pipeline.refresh_manifests(list(ready))
@@ -906,6 +906,11 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         status = "LIMIT_REACHED"
                 report.update(status=status, last_error=message)
                 log(report["last_error"], "Quality gate")
+                return report
+            if prepare_only:
+                report["status"] = "PREPARED" if ready else "NO_WORK"
+                if ready:
+                    log(f"{len(ready)} assets ready. Run the same Local queues to upload later.", "Prepared")
                 return report
             if upload_platform == "dreamstime" and ready:
                 def dreamstime_progress(stage, detail=""):

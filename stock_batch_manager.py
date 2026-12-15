@@ -69,7 +69,8 @@ UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
 ADOBE_REJECTIONS_MODE = "adobe_rejections"
 ADOBE_REJECTIONS_LABEL = "Adobe Rejects → Dreamstime"
 UPLOAD_PLATFORM_LABELS = {platform: label for label, platform in UPLOAD_PLATFORMS.items()}
-FINISHED_TASK_STATUSES = {"COMPLETE", "NO_WORK", "LIMIT_REACHED"}
+FINISHED_TASK_STATUSES = {"COMPLETE", "NO_WORK", "LIMIT_REACHED", "PREPARED"}
+LOCAL_PRODUCTION_LOCK = Path("output/stock_manager/local-production.lock")
 GFLOW_FALLBACK_OPTIONS = {
     "Vertex AI API": GFLOW_FALLBACK_VERTEX,
     "本地生图 4K (Q8 · Encoder Q4)": GFLOW_FALLBACK_LOCAL,
@@ -621,7 +622,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
            gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
            gflow_transport: str = GFLOW_TRANSPORT_AUTO,
            gflow_reuse_project: bool = True,
-           recovery_mode: str | None = None) -> int:
+           recovery_mode: str | None = None, prepare_only: bool = False) -> int:
     # The UI generates a fresh local directory for each Start.
     home = (ROOT / "output" / "stock_manager" / "runs").resolve()
     run_dir = run_dir.resolve()
@@ -644,14 +645,17 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
         emit({"message": message, "time": stamp, **fields})
 
     try:
+        if prepare_only and (generation_route != "local" or local_queue is not None or offline_test or recovery_mode):
+            raise ValueError("Preparation without upload is only available for Local production.")
         if local_queue is not None:
             from stock_pipeline.batch_manager import write_report
             from stock_pipeline.local_image_test import run_local_image_test
 
             log(f"Running MiniMax H3 Image {image_quant} locally", phase="Local image test", source=local_queue.name,
                 github="Not used", browser="Not used")
-            report = run_local_image_test(ROOT, local_queue, run_dir, max_images or 1, stop.exists, log,
-                                          text_encoder=text_encoder, image_quant=image_quant)
+            with manager_lock(ROOT / LOCAL_PRODUCTION_LOCK):
+                report = run_local_image_test(ROOT, local_queue, run_dir, max_images or 1, stop.exists, log,
+                                              text_encoder=text_encoder, image_quant=image_quant)
             report.update(log_path=str(run_dir / "activity.log"), elapsed_seconds=round(time.monotonic() - started, 2))
             write_report(report, run_dir)
             log(report.get("last_error") or report["status"].replace("_", " ").title(), report=report)
@@ -672,7 +676,10 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
         if recovery_mode is not None:
             if cdp:
                 cdp = validate_cdp(cdp)
-            with manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"):
+            with ExitStack() as recovery_locks:
+                recovery_locks.enter_context(manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"))
+                if recovery_mode in {"images", "all"}:
+                    recovery_locks.enter_context(manager_lock(ROOT / LOCAL_PRODUCTION_LOCK))
                 from stock_pipeline.manager_stats import RECOVERY_LABELS, run_recovery
 
                 label = RECOVERY_LABELS.get(recovery_mode, recovery_mode)
@@ -728,16 +735,30 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             outcome = "complete" if report["status"] == "TEST_PASSED" else "stopped"
             log(f"Layout test {outcome}. No generation or upload.", report=report)
             return 0
-        if cdp:
+        if prepare_only:
+            cdp = None
+        elif cdp:
             cdp = validate_cdp(cdp)
         with ExitStack() as production_lock:
-            log("Checking clean main and fetching GitHub…", phase="Git sync", github="Checking")
             changes = {}
             commit_state = {}
             waiting_for_clean = False
-            while not stop.exists():
+            if prepare_only:
+                production_lock.enter_context(manager_lock(ROOT / LOCAL_PRODUCTION_LOCK))
+                sha, commit_time = subprocess.check_output(
+                    ["git", "show", "-s", "--format=%H%n%cI", "HEAD"], cwd=ROOT, text=True,
+                    stderr=subprocess.DEVNULL, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                ).strip().splitlines()
+                verify_reviewed_checkout(ROOT, sha)
+                log("Using local main for Local preparation. Uploads stay pending.",
+                    phase="Local preparation", github="Local checkout", commit=sha)
+            else:
+                log("Checking clean main and fetching GitHub…", phase="Git sync", github="Checking")
+            while not prepare_only and not stop.exists():
                 try:
                     production_lock.enter_context(manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"))
+                    if generation_route in {"local", "both"} or gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                        production_lock.enter_context(manager_lock(ROOT / LOCAL_PRODUCTION_LOCK))
                     sha, commit_time = git_sync(ROOT, incoming_changes=changes, commit_state=commit_state)
                 except GitWorktreeDirty:
                     production_lock.close()
@@ -746,6 +767,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                             phase="Waiting for clean Git worktree", github="Waiting", waiting_for_git=True)
                         waiting_for_clean = True
                 except ManagerBusyError:
+                    production_lock.close()
                     if not waiting_for_clean:
                         raise
                 else:
@@ -759,7 +781,8 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                 return 0
             if waiting_for_clean:
                 log("Git worktree is clean. Opening a fresh queue preview.", phase="Git sync", waiting_for_git=False)
-            log(f"Git synced: {sha}", phase="Git sync", github="Connected", commit=sha, **commit_state)
+            if not prepare_only:
+                log(f"Git synced: {sha}", phase="Git sync", github="Connected", commit=sha, **commit_state)
             from stock_pipeline.manager_lanes import preview_for_platforms, run_lanes
             platform_options = {"upload_platform": upload_platform} if upload_platform != "adobe" else {}
             rows, _ = preview_for_platforms(ROOT, commit_time, changes, generation_route, **platform_options)
@@ -778,12 +801,16 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             log(f"Confirmed {counts}. Verifying the preview before starting…", phase="Verifying queues")
             verify_reviewed_checkout(ROOT, sha)
             current_rows, sources = preview_for_platforms(ROOT, commit_time, changes, generation_route, **platform_options)
+            if prepare_only:
+                selected_paths = selected["local"]
+                rows = [row for row in rows if row["source_file"] in selected_paths]
+                current_rows = [row for row in current_rows if row["source_file"] in selected_paths]
             if current_rows != rows:
                 raise RuntimeError("Queues or local progress changed since preview. Check queues again.")
             if any(selected.values()):
-                if not cdp and (selected.get("local") or upload_platform == "dreamstime"):
+                if not prepare_only and not cdp and (selected.get("local") or upload_platform == "dreamstime"):
                     cdp = "http://127.0.0.1:9222"
-                if cdp:
+                if cdp and not prepare_only:
                     connected = cdp_connected(cdp)
                     log("Edge CDP is reachable" if connected else "Edge is closed or unreachable; will try to start it for upload",
                         browser="Connected" if connected else "Disconnected")
@@ -802,21 +829,22 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
                                    gflow_browser_engine=gflow_browser_engine,
                                    gflow_transport=gflow_transport,
                                    gflow_reuse_project=gflow_reuse_project,
+                                   **({"prepare_only": True} if prepare_only else {}),
                                    **platform_options)
             else:
                 report = {"status": "NO_WORK", "git_commit": sha, "upload_platform": upload_platform,
                           "last_error": "All selected queues are already uploaded."}
             from stock_pipeline.batch_manager import write_report
             write_report({**report, "log_path": str(run_dir / "activity.log")}, run_dir)
-            if confirmed_selection:
+            if confirmed_selection and not prepare_only:
                 if report["status"] in FAILED_RUN_STATUSES:
                     save_failed_selection(ROOT, upload_platform, confirmed_selection, status=report["status"])
                 elif report["status"] in {"COMPLETE", "NO_WORK"}:
                     clear_failed_selection(ROOT)
             log(report["status"].replace("_", " ").title(), report=report)
-        return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"} else 1
+        return 0 if report["status"] in FINISHED_TASK_STATUSES | {"STOPPED"} else 1
     except Exception as exc:
-        if confirmed_selection:
+        if confirmed_selection and not prepare_only:
             save_failed_selection(ROOT, upload_platform, confirmed_selection, status="FAILED")
         error = redact(exc)
         if isinstance(exc, ModuleNotFoundError):
@@ -876,6 +904,7 @@ class Desktop:
         self.stats_tab = None
         self.offline_test = tk.BooleanVar(value=True)
         self.local_test = tk.BooleanVar(value=False)
+        self.prepare_local = tk.BooleanVar(value=False)
         self.generation_route = tk.StringVar(value="Cloud")
         self.upload_platform = tk.StringVar(value="Adobe Stock")
         self.text_encoder = tk.StringVar(value="Q4")
@@ -1073,6 +1102,10 @@ class Desktop:
         for route, label in (("Cloud", "Cloud"), ("Local", "Local (MiniMax)"), ("Both", "Both")):
             ttk.Radiobutton(production, text=label, value=route, variable=self.generation_route,
                             command=self.refresh_route).pack(side="left", padx=(0, 12))
+        self.prepare_local_check = ttk.Checkbutton(
+            production, text="Prepare only · upload later", variable=self.prepare_local,
+        )
+        self.prepare_local_check.pack(side="left", padx=(0, 12))
         self.both_local_model = ttk.Frame(production)
         ttk.Label(self.both_local_model, text="Local model").pack(side="left", padx=(0, 6))
         self.local_model_picker = ttk.Combobox(self.both_local_model, textvariable=self.local_image_quant,
@@ -1981,6 +2014,10 @@ class Desktop:
         local = self.local_test.get() or self.generation_route.get() == "Local"
         appending = self.can_append_task()
         locked = self.active and not appending
+        if getattr(self, "prepare_local_check", None) is not None:
+            can_prepare = (not locked and self.generation_route.get() == "Local"
+                           and not (self.offline_test.get() or self.local_test.get()))
+            self.prepare_local_check.state(["!disabled" if can_prepare else "disabled"])
         self.upload_label.configure(text="Next task · Upload to" if appending else "Upload to")
         self.route_label.configure(text="Next task · Production images" if self.active else "Production images")
         encoder_enabled = not locked and (local or self.generation_route.get() == "Both")
@@ -2060,6 +2097,8 @@ class Desktop:
             local = self.local_test.get()
             testing = self.offline_test.get() and not local
             live = not (testing or local)
+            prepare_only = (live and self.generation_route.get() == "Local"
+                            and getattr(self, "prepare_local", None) is not None and self.prepare_local.get())
             raw_meta_choice = self.metadata_model.get().strip()
             metadata_chain_arg = None
             if raw_meta_choice == self.metadata_auto_label or raw_meta_choice.startswith("Auto Chain:") or raw_meta_choice.casefold() == AUTO_METADATA_CHAIN_PRESET:
@@ -2113,7 +2152,7 @@ class Desktop:
                 if not local_queue:
                     return
             cdp = (validate_cdp(self.endpoint.get().strip())
-                   if live and self.endpoint.get().strip() else None)
+                   if live and not prepare_only and self.endpoint.get().strip() else None)
         except (ValueError, OSError) as exc:
             self.append(str(exc))
             self.current.set(str(exc))
@@ -2129,6 +2168,8 @@ class Desktop:
             args.append("--offline-test")
         else:
             args.extend(("--metadata-model", metadata_model))
+            if prepare_only:
+                args.append("--prepare-only")
             if metadata_chain_arg:
                 args.extend(("--metadata-chain", metadata_chain_arg))
             if self.generation_route.get() != "Local":
@@ -2834,6 +2875,9 @@ class Desktop:
 
     def _record_run_outcome(self, *, status=None, exit_code=None):
         active = getattr(self, "active_run_selection", None)
+        args = getattr(getattr(self, "run_settings", None), "args", ())
+        if "--prepare-only" in args:
+            active = None
         if status is not None:
             self.active_run_status = status
             if active:
@@ -3153,6 +3197,7 @@ def main():
 
     parser.add_argument("--local-image-model", choices=tuple(LOCAL_IMAGE_MODELS), default="Q4", help=argparse.SUPPRESS)
     parser.add_argument("--generation-route", choices=("cloud", "local", "both"), default="cloud", help=argparse.SUPPRESS)
+    parser.add_argument("--prepare-only", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--upload-platform", choices=tuple(UPLOAD_PLATFORMS.values()), default="adobe",
                         help=argparse.SUPPRESS)
     parser.add_argument("--image-model", choices=tuple(IMAGE_MODELS.values()), help=argparse.SUPPRESS)
@@ -3214,7 +3259,7 @@ def main():
                       gflow_browser_engine=args.gflow_browser_engine,
                       gflow_transport=args.gflow_transport,
                       gflow_reuse_project=not args.gflow_no_reuse_project,
-                      recovery_mode=args.recovery_mode)
+                      recovery_mode=args.recovery_mode, prepare_only=args.prepare_only)
     import tkinter as tk
     window = tk.Tk()
     icon = ROOT / "config" / "stock_manager.ico"

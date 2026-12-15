@@ -1593,6 +1593,56 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(preview["queues"][0]["source_file"], "queues/incoming/a.json")
         self.assertFalse((self.root / "data").exists())
 
+    def test_local_preparation_uses_current_checkout_while_cloud_holds_lock(self):
+        from stock_pipeline.manager_lanes import run_lanes
+        from stock_pipeline.manager_runtime import manager_lock
+
+        self.write("a.json", self.production("Coffee"))
+        run_dir = new_run_dir(self.root)
+        selection = {"local": ["queues/incoming/a.json"]}
+        manager = Mock(return_value={"status": "PREPARED"})
+
+        def run_local(*args, **kwargs):
+            with self.assertRaises(stock_batch_manager.ManagerBusyError):
+                with manager_lock(self.root / stock_batch_manager.LOCAL_PRODUCTION_LOCK):
+                    self.fail("Local production lock was not held")
+            return run_lanes(*args, **kwargs, manager=manager)
+
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "subprocess") as git,
+              patch.object(stock_batch_manager, "verify_reviewed_checkout") as verify,
+              patch.object(stock_batch_manager, "git_sync") as sync,
+              patch.object(stock_batch_manager.sys, "stdin", io.StringIO(json.dumps(selection) + "\n")),
+              patch.object(stock_batch_manager, "print", create=True),
+              patch("stock_pipeline.manager_lanes.run_lanes", side_effect=run_local),
+              manager_lock(self.root / "output/stock_manager/manager.lock")):
+            git.check_output.return_value = f"{COMMIT}\n{TIME}\n"
+            self.assertEqual(stock_batch_manager.worker(run_dir, None, None, generation_route="local",
+                                                        prepare_only=True), 0)
+        sync.assert_not_called()
+        self.assertEqual(verify.call_count, 2)
+        self.assertTrue(manager.call_args.kwargs["prepare_only"])
+        self.assertIsNone(manager.call_args.kwargs["cdp"])
+        report = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["status"], "PREPARED")
+
+    def test_preparation_keeps_production_assets_and_never_uploads(self):
+        self.write("a.json", self.production("Coffee"))
+        self.assertEqual(self.run_batch(prepare_only=True)["status"], "PREPARED")
+        self.assertEqual(len(self.calls), 1)
+        self.assertFalse(self.uploads)
+        self.assertEqual(self.run_batch()["status"], "COMPLETE")
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(len(self.uploads), 1)
+
+    def test_dreamstime_preparation_does_not_contact_upload_service(self):
+        self.write("a.json", self.production("Coffee"))
+        with patch("stock_pipeline.managed_dreamstime.upload_dreamstime") as upload:
+            report = self.run_batch(prepare_only=True, upload_platform="dreamstime")
+        self.assertEqual(report["status"], "PREPARED")
+        self.assertEqual((report["generated"], report["prepared"], report["uploaded"]), (1, 1, 0))
+        upload.assert_not_called()
+
     def test_queued_worker_reports_when_a_task_reaches_its_image_limit(self):
         from stock_pipeline.manager_lanes import run_lanes
 

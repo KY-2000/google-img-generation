@@ -204,6 +204,15 @@ Local tabs show their own totals, generation, metadata, and upload progress.
 Select **Both** before confirming queues to run the two routes together. The
 manager holds a shared production lock, so a second window cannot add a separate
 Cloud run to an active Local-only run.
+
+To generate on the local GPU while a separate cloud batch is running, select
+**Local (MiniMax)** and enable **Prepare only · upload later**. This uses the
+current clean local `main` checkout and a separate local production lock. It
+saves the images, QC, and metadata in the regular production registry. After
+the cloud batch is finished, turn off the option and select the same platform
+and queues to upload the prepared assets. The regular Local run reuses those
+images. Only one job can use the local production slot at a time.
+
 The top counters combine both routes. A failure in one route leaves the other route running. Resume
 reuses each route's saved images and uploaded-draft receipts independently.
 Local variants receive distinct AST IDs in the existing registry, so both

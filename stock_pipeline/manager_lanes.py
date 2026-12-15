@@ -140,11 +140,13 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
               gflow_browser_visibility=GFLOW_VISIBILITY_AUTO,
               gflow_browser_engine=GFLOW_ENGINE_PLAYWRIGHT,
               gflow_transport=GFLOW_TRANSPORT_AUTO,
-              gflow_reuse_project=True):
+              gflow_reuse_project=True, prepare_only=False):
     lanes = ("cloud", "local") if route == "both" else (route,)
+    if prepare_only and route != "local":
+        raise ValueError("Only the Local route supports preparation without upload.")
     plans = {lane: [source for source in sources
                     if selected_by_lane is None or source.source_file in selected_by_lane[lane]] for lane in lanes}
-    if plans.get("local") and not cdp:
+    if plans.get("local") and not cdp and not prepare_only:
         cdp = "http://127.0.0.1:9222"
     if "local" in plans:
         plans["local"] = local_sources(plans["local"])
@@ -207,6 +209,8 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                        metadata_model=metadata_model, metadata_provider=metadata_provider)
         if route == "both":
             options["upload_slot"] = upload_slot
+        if prepare_only:
+            options["prepare_only"] = True
         if upload_platform != "adobe":
             options["upload_platform"] = upload_platform
         if metadata_fallback is not None:
@@ -257,7 +261,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
         pending = {pool.submit(run, lane): lane for lane in lanes if plans[lane]}
         for future in as_completed(pending):
             reports[pending[future]] = future.result()
-    success = {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED"}
+    success = {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED", "PREPARED"}
     lane_statuses = {report["status"] for report in reports.values()}
     status = "COMPLETE"
     if lane_statuses - success:
@@ -268,6 +272,8 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
         status = "STOPPED"
     elif "LIMIT_REACHED" in lane_statuses:
         status = "LIMIT_REACHED"
+    elif prepare_only:
+        status = "PREPARED" if "PREPARED" in lane_statuses else "NO_WORK"
     from .batch_manager import COUNTERS
     calls = Counter()
     for report in reports.values():
