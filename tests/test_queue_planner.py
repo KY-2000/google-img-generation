@@ -1891,6 +1891,57 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
                 )
                 self.assertEqual(rc_img, 0)
 
+    def test_default_no_long_text_guards_and_override(self):
+        self.assertTrue(
+            any("long passages of text" in t.lower() for t in qp.DEFAULT_AVOID_TOPICS)
+        )
+        guarded = qp._ensure_no_long_text_negative_prompt("text, logos, watermark")
+        for term in qp.DEFAULT_NO_LONG_TEXT_NEGATIVES:
+            self.assertIn(term, guarded.lower())
+        # Deduplicates repeated terms cleanly
+        guarded_twice = qp._ensure_no_long_text_negative_prompt(guarded)
+        self.assertEqual(guarded, guarded_twice)
+        # Explicit opt-in respects override
+        self.assertTrue(qp._user_explicitly_requested_long_text("做一张带长段文字的复古海报"))
+        self.assertFalse(qp._user_explicitly_requested_long_text("复古薄荷绿踏板摩托车纯白底剪贴画"))
+        unmodified = qp._ensure_no_long_text_negative_prompt("blurry, low quality", allow_long_text=True)
+        self.assertEqual(unmodified, "blurry, low quality")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _copy_repo_contracts(root)
+            (root / "queues" / "incoming").mkdir(parents=True, exist_ok=True)
+            draft = {
+                "run_id": "TF_MANUAL_CLIPART_20261215_r170000",
+                "topic_finder_version": qp.PLANNER_VERSION,
+                "generated_at": "2026-12-15T17:00:00+08:00",
+                "research": {"planner": "agy", "image_type": "isolated_clipart"},
+                "assets": [
+                    {
+                        "asset_type": "commercial_background",
+                        "domain": "Clipart & Graphic Elements",
+                        "theme": "Mint Vintage City Scooter Side Profile Isolated Clipart",
+                        "source_type": "EVERGREEN_COMMERCIAL",
+                        "topic_score": 92,
+                        "topic_bucket": "APPROVED",
+                        "palette": "mint teal, cream, charcoal slate",
+                        "status": "APPROVED",
+                        "topic_finder_version": qp.PLANNER_VERSION,
+                        "prompt": "Clean flat-vector side-profile vintage scooter isolated on pure solid white background with generous margins.",
+                        "negative_prompt": "logos, watermark",
+                        "aspect_ratio": "1:1",
+                        "resolution": "4K",
+                        "remove_background": False,
+                    }
+                ],
+            }
+            saved = qp.validate_and_save_image_queue(root, draft)
+            self.assertTrue(saved.name.startswith("agy_"))
+            saved_doc = json.loads(saved.read_text(encoding="utf-8"))
+            neg = saved_doc["assets"][0]["negative_prompt"].lower()
+            for term in qp.DEFAULT_NO_LONG_TEXT_NEGATIVES:
+                self.assertIn(term, neg)
+
 
 if __name__ == "__main__":
     unittest.main()

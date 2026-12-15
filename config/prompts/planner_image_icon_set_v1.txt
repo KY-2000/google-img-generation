@@ -11,9 +11,9 @@ Hard commercial and Adobe Stock rules:
 2. Four-concept 2x2 clarity:
    - Each icon set has EXACTLY four distinct, visually concrete, non-overlapping concepts (`icon_1`, `icon_2`, `icon_3`, `icon_4`) that are immediately recognizable as minimalist 2D flat icons on a pure white background without relying on text or letters.
    - Do not repeat the same defining symbol across the four quadrants.
-3. Strict legal & commercial safety:
+3. Strict legal, no-long-text, & commercial safety:
    - Zero trademarks, brand logos, recognizable software/hardware brand marks, copyrighted characters, celebrities, or breaking-news/sports topics.
-   - Avoid text-dependent concepts (no signs, documents full of writing, equations, or UI screenshots).
+   - DEFAULT NO-LONG-TEXT RULE: Avoid text-dependent concepts entirely — never propose signs, documents/pages full of writing, paragraphs, long passages of text, printed menus, equations, quote cards, or UI screenshots with text blocks.
 4. Exact field quality:
    - `domain`: concise commercial domain (e.g., `"Renewable Energy"`, `"Food Packaging"`, `"Small Business Operations"`).
    - `theme`: concise 2-7 word English icon-set theme.

@@ -30,6 +30,6 @@ COMMERCIAL INTENT:
 
 STRICT CONSTRAINTS:
 - exactly four icon groups; no fifth icon, extra object, or duplicate icon
-- no text, title, labels, letters, numbers, code, logo, brand, trademark, or watermark
+- no text, long text, paragraphs, body copy, printed writing, title, labels, letters, numbers, code, logo, brand, trademark, or watermark
 - no fake UI, background scene, human figure, decorative filler, 3D, gradients, or floating badges
 - no arrows or connectors unless semantically essential

@@ -1,0 +1,516 @@
+{
+  "run_id": "TF_REMIX_CLIPART_MOBILITY_20261215_r173516",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-15T17:35:16+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "isolated_clipart",
+    "strategy": "agy_portfolio_remix_expansion_v1",
+    "research_date": "2026-12-15",
+    "timezone": "Asia/Kuala_Lumpur",
+    "target_platforms": [
+      "Adobe Stock",
+      "Dreamstime"
+    ],
+    "no_long_text_enforced": true,
+    "batch_notes": "12 style-locked 1:1 isolated flat-vector side-profile transport & travel clipart assets expanding the user's 100-download bicycle winner DNA across rail, road, air, alpine, and canal mobility for Adobe Stock and Dreamstime. Strictly pure #FFFFFF white background, zero text or long text, zero trademarks.",
+    "remix": {
+      "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+      "source_run_id": "TF_AGY_CLIPART_20261215_r152554",
+      "mode": "style_expand",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "风格锁定拓展（交通出行与旅行侧视扁平矢量系列）：延续作品集高下载单车（100次下载）与首轮复古摩托/露营车的「纯白底 + 利落深炭描边 + 正侧视扁平几何 + 无品牌无文字」语法，扩展至电车、蒸汽火车、观光巴士、双人单车、冰淇淋三轮车、高铁、折叠单车、复古双翼飞机、水滴露营拖车、山地缆车与威尼斯贡多拉，适配 Adobe Stock 与 Dreamstime。",
+      "pack_category": "mobility"
+    },
+    "history_check": {
+      "unique_historical_themes_checked": 1281,
+      "zero_conflict_verified": true,
+      "aspect_ratio_mix": {
+        "1:1": 12
+      }
+    },
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Heritage Yellow and Cream Historic Cable Streetcar Trolley Side-Profile Isolated Vector",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm heritage ochre yellow, ivory cream roof, rich mahogany wood window trim, charcoal slate steel bogie, antique brass bell",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp minimalist flat-vector commercial illustration of one unbranded historic European cable streetcar tram shown in straight side profile facing right, tailored for urban tourism graphics, city travel guides, transit infographics, and lifestyle stickers. Render with smooth uniform dark charcoal-slate outlines and clean matte flat color fills with minimal two-tone highlights: warm ochre-yellow lower body, ivory-cream upper window bay framed in mahogany wood, sleek curved roof with neat diamond metal pantograph assembly, round vintage brass headlamp, and simple geometric steel undercarriage wheels. Keep route signboards completely blank with zero route numbers or city names. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "route number 28, destination sign letters, Lisbon text, street tracks, overhead wires touching edge, passengers, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends 100-download flat-vector side-profile bicycles into iconic heritage urban transit clipart.",
+        "art_direction": "Straight side-profile flat-vector streetcar in ochre yellow, ivory cream, and charcoal slate on pure #FFFFFF white.",
+        "buyer_persona": "City tourism boards, travel bloggers, transit infographic designers, and vintage stationery creators.",
+        "buyer_use_case": "Travel guide spot icon, public-transit editorial graphic, city souvenir sticker, or European tour promo element.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero overlap with road scooters/bikes/vans; iconic European tram silhouette with high global licensing.",
+        "metadata_seed_keywords": [
+          "vintage streetcar clipart",
+          "yellow tram side view",
+          "retro trolley vector",
+          "european transit icon",
+          "isolated white background",
+          "flat travel illustration",
+          "historic cable car",
+          "city tourism clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Mint-Teal and Cream Vintage European City Scooter Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Terracotta-Red and Cream Retro Steam Locomotive Train Engine Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm terracotta red, creamy ivory stripe, deep charcoal iron boiler, burnished brass funnel ring, soft pale steam white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming flat-vector editorial illustration of one classic vintage steam locomotive engine shown in clean straight side profile facing right, built for children's nursery prints, heritage travel flyers, business momentum graphics, and educational worksheets. Use crisp uniform dark charcoal outlines and clean matte flat fills with subtle cel highlights: cylindrical deep-charcoal iron boiler accented with warm terracotta-red cab and wheel hubs, ivory cream trim band, gleaming brass chimney rim and front dome, sturdy spoke driving wheels connected by simple horizontal coupling rods, angled front cowcatcher, and two tidy compact stylized curly white steam puffs floating neatly above the smokestack inside the safe margin. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "train tracks, mountain scenery, railroad crossing sign, engine number digits, smoke touching top edge, driver face, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Combines the crisp side-profile vehicle geometry of the top bicycles with the warm storybook charm of the pirate ships.",
+        "art_direction": "Crisp side-profile flat-vector steam locomotive in terracotta red, charcoal iron, and brass on pure #FFFFFF white.",
+        "buyer_persona": "Children's book publishers, nursery print shops, heritage railway marketers, and educational resource sellers.",
+        "buyer_use_case": "Nursery wall-art motif, kids' birthday invite clipart, educational transport flashcard, or momentum slide icon.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit vintage steam engine clipart across 1,281 historical repo themes.",
+        "metadata_seed_keywords": [
+          "steam locomotive clipart",
+          "vintage train engine vector",
+          "red retro train side",
+          "isolated white background",
+          "nursery transport art",
+          "flat railway icon",
+          "kids storybook train",
+          "classic steam engine"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Coral-Red and Cream Vintage Camper Van with Roof Surfboard Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Mustard-Yellow and Slate Vintage Rounded Tour Shuttle Bus Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm mustard yellow, creamy ivory roof cap, deep charcoal slate tires, soft sky-tinted window panes, cool silver bumper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 clean modern flat-vector commercial illustration of one unbranded retro rounded tour shuttle bus shown in crisp straight side profile facing right, crafted for campus and education graphics, group travel flyers, city tour promos, and transport icons. Render with smooth uniform charcoal-slate outlines and clean matte flat fills: friendly rounded warm mustard-yellow body with a cream roof cap, neat row of rounded rectangular windows with subtle light-blue diagonal glass shine, clean silver bumpers and hubcaps, and a slim chrome side trim stripe. Keep the entire bus side completely blank and unbranded with zero lettering, zero stop signs, and zero passenger faces. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "SCHOOL BUS letters, stop sign arm, route numbers, bus stop shelter, highway road, children faces, brand emblem, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Mirrors the 30-download Mustard-Yellow Bicycle palette and ultra-clean flat side-profile vector grammar.",
+        "art_direction": "Flat-vector side-profile rounded mustard-yellow shuttle bus with cream roof on spotless #FFFFFF white.",
+        "buyer_persona": "Education publishers, tour operators, event shuttle organizers, and presentation infographic designers.",
+        "buyer_use_case": "Back-to-school or campus spot icon, group tour itinerary graphic, transit infographic, or sticker asset.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Unbranded universal yellow shuttle/campus bus clipart usable across education and tourism without text.",
+        "metadata_seed_keywords": [
+          "yellow bus clipart",
+          "vintage tour bus vector",
+          "side view shuttle icon",
+          "isolated white background",
+          "retro school bus flat",
+          "education transport art",
+          "mustard bus illustration",
+          "clean travel vehicle"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Mustard-Yellow and Slate Urban Electric Kick Scooter Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Coastal-Blue and Cream Retro Beach Convertible Micro-Car with Luggage Side-Profile Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh coastal sky blue, warm alabaster whitewall, saddle tan leather seats, caramel vintage suitcase, brushed silver trim",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp flat-vector commercial illustration of one unbranded vintage open-top coastal convertible micro-car shown in clean straight side profile facing right, designed for summer vacation promos, honeymoon cards, road-trip blogs, and coastal lifestyle stickers. Use smooth uniform dark charcoal-slate outlines and refined matte flat color fills: charming rounded coastal-blue body with clean sloped windshield, folded cream canvas soft-top tucked behind saddle-tan seats, silver round headlight and chrome hubcaps, clean whitewall tires, and a single neat tan leather suitcase strapped to a small rear chrome luggage rack. Strictly design an original generic vintage car silhouette with zero real-world car badges or hood ornaments. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "Fiat logo, Mini Cooper badge, Porsche shape, just married text, cans tied behind, beach palm road, driver, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Matches the crisp side-profile retro vehicle DNA of the user's top bicycles and camper van remix.",
+        "art_direction": "Flat-vector side-profile coastal-blue convertible micro-car with rear vintage suitcase on pure #FFFFFF white.",
+        "buyer_persona": "Summer travel marketers, wedding/honeymoon stationery designers, lifestyle bloggers, and coastal retail brands.",
+        "buyer_use_case": "Vacation getaway spot icon, coastal editorial graphic, travel checklist sticker, or summer promo clipart.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit retro open-top convertible car clipart on pure white with broad holiday and lifestyle reuse.",
+        "metadata_seed_keywords": [
+          "retro convertible clipart",
+          "blue vintage car vector",
+          "beach road trip car",
+          "isolated white background",
+          "side profile micro car",
+          "summer vacation icon",
+          "flat travel clipart",
+          "luggage rack car"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Coral-Red and Cream Vintage Camper Van with Roof Surfboard Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Mint-Teal and Warm Oak Two-Seater Tandem Bicycle Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh mint teal frame, warm oak brown dual saddles, charcoal slate tires, brushed silver spokes, subtle coral handlebar tape",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp minimalist flat-vector commercial illustration of one classic two-seater tandem bicycle shown in straight side profile facing right, crafted for teamwork and partnership presentations, anniversary and wedding cards, cycling clubs, and eco-lifestyle editorial graphics. Directly honor a razor-sharp minimalist flat-vector aesthetic with uniform dark charcoal-slate outlines, precise tubular geometry, and clean matte flat fills: elongated fresh mint-teal twin-seat diamond frame, two matching warm brown leather saddles, dual synchronized cranksets and handlebars with subtle coral grip accents, slender silver chain guard, and two crisp thin-spoked road wheels. Keep the silhouette balanced, airy, and completely unbranded. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "riders, couple on bike, floating hearts, love text, single-seat bike, street ground line, parked kickstand shadow, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct high-converting remix of the user's #1 best-seller Mint-Teal Bicycle (53 downloads) into the teamwork/couples tandem niche.",
+        "art_direction": "Ultra-clean flat-vector side-profile mint-teal two-seater tandem bicycle with dual saddles on pure #FFFFFF white.",
+        "buyer_persona": "Corporate teamwork/partnership slide makers, wedding & anniversary card creators, and cycling lifestyle brands.",
+        "buyer_use_case": "Partnership/collaboration business metaphor icon, romantic cycling card motif, or eco-leisure editorial graphic.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Transforms the user's proven #1 mint-teal bike DNA into a distinct dual-seat teamwork/romance silhouette.",
+        "metadata_seed_keywords": [
+          "tandem bicycle clipart",
+          "mint teal two seater bike",
+          "flat vector bicycle",
+          "teamwork partnership icon",
+          "isolated white background",
+          "couple cycling clipart",
+          "minimalist side view bike",
+          "eco lifestyle vector"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Sage-Green Retro Cargo Bicycle with Wooden Front Basket and Baguette Side-Profile Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Coral-Red and Cream Vintage Ice Cream Cart Tricycle with Striped Canopy Side-Profile Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral red, creamy vanilla ivory, pastel mint awning stripe, honey oak counter trim, charcoal slate spoke wheels",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 joyful flat-vector editorial illustration of one vintage three-wheeled ice cream vendor cart bicycle shown in clean straight side profile facing right, built for summer festival flyers, dessert cafe menus, birthday party invitations, and seasonal food stickers. Render with crisp uniform dark charcoal outlines and clean matte flat fills: charming mint-and-cream rear bicycle frame attached to a neat boxy coral-red and ivory insulated freezer cart over a front spoked wheel, topped with four slim poles supporting a classic scalloped coral-and-cream striped fabric awning canopy and a tiny decorative wooden scoop silhouette emblem on the blank front panel (strictly zero wording or price labels). Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "ICE CREAM text, menu price board, vendor person, park trees, sidewalk pavement, dripping messy puddles, children, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the user's proven bicycle geometry into the high-demand spring/summer food-cart & event clipart segment.",
+        "art_direction": "Crisp side-profile flat-vector ice cream cart tricycle with striped coral-and-cream canopy on pure #FFFFFF white.",
+        "buyer_persona": "Event planners, dessert & gelato shops, kids' summer birthday invite sellers, and food-festival marketers.",
+        "buyer_use_case": "Summer party invitation spot art, catering service icon, sweet-shop sticker, or festival guide illustration.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit vintage ice cream tricycle clipart; targets booming Q2/summer event planning ahead of peak season.",
+        "metadata_seed_keywords": [
+          "ice cream cart clipart",
+          "vintage food tricycle",
+          "striped canopy bike cart",
+          "summer dessert vector",
+          "isolated white background",
+          "flat party illustration",
+          "catering bike icon",
+          "coral cream vendor cart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Sage-Green Retro Cargo Bicycle with Wooden Front Basket and Baguette Side-Profile Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Cobalt-Blue and Silver Modern High-Speed Passenger Bullet Train Car Side-Profile Vector Clipart",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "2027 luminous cobalt blue, sleek pearl silver white, dark charcoal tinted cockpit glass, subtle coral speed stripe, cool slate bogie",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 ultra-clean modern flat-vector commercial illustration of one sleek unbranded aerodynamic high-speed passenger bullet train lead car shown in crisp straight side profile facing right, designed for green transit infographics, corporate logistics and innovation presentations, travel apps, and smart-mobility icons. Render with crisp uniform dark charcoal-slate outlines and smooth matte flat color fills: sculpted aerodynamic nose cone in pearl silver-white accented by a clean horizontal luminous-cobalt blue waist stripe and razor-thin coral detail line, streamlined tinted cockpit window, tidy row of flush passenger windows, and minimalist enclosed bogie skirts. Keep the exterior 100 percent unbranded with zero rail company logos or car numbers. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "Shinkansen text, TGV logo, Eurostar badge, speed motion blur lines, rail bridge, cityscape, tracks touching edge, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Pairs the razor-sharp flat side-profile vehicle DNA of the bicycles with 2027 Luminous Blue eco-transit corporate demand.",
+        "art_direction": "Clean geometric flat-vector side-profile aerodynamic bullet train car in silver and cobalt blue on pure #FFFFFF white.",
+        "buyer_persona": "Logistics & tech presentation designers, ESG green-travel marketers, travel booking apps, and infographic studios.",
+        "buyer_use_case": "Speed/efficiency business icon, sustainable rail infographic, travel itinerary graphic, or modern transport spot art.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit modern high-speed rail clipart; complements retro vehicles with high-demand corporate B2B utility.",
+        "metadata_seed_keywords": [
+          "bullet train clipart",
+          "high speed rail vector",
+          "modern train side view",
+          "cobalt silver locomotive",
+          "isolated white background",
+          "eco transit icon",
+          "flat corporate transport",
+          "express train illustration"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Mustard-Yellow and Slate Urban Electric Kick Scooter Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Olive-Sage and Cream Compact Folding Urban Commuter Bicycle Side-Profile Flat Vector Clipart",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "muted olive sage green, warm cream tire trim, saddle tan leather seat, brushed silver folding hinge, charcoal slate wheels",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp minimalist flat-vector commercial illustration of one modern unbranded compact folding urban commuter bicycle shown unfolded in clean straight side profile facing right, built for city-living editorial blogs, eco-commute apps, sustainable office guides, and minimalist lifestyle stickers. Match crisp uniform dark charcoal-slate outlines and clean matte flat fills: distinctive low-step single-beam olive-sage frame with a neat central silver folding hinge clasp, tall slender seatpost and handlebar stem, small agile 16-inch spoked commuter wheels with thin cream sidewall accents, compact silver rear carrier rack, and warm tan leather saddle. Keep completely unbranded with crisp minimalist geometry. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "Brompton text, Dahon logo, folded pile, commuter rider, subway train, street lane, backpack on ground, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct modern urban-commuter remix of the user's top-downloading side-profile bicycles (100 downloads) with unmistakably distinct compact small-wheel geometry.",
+        "art_direction": "Minimalist flat-vector side-profile olive-sage folding commuter bike with small wheels and hinge detail on pure #FFFFFF white.",
+        "buyer_persona": "Urban mobility startups, remote-work/commute lifestyle blogs, eco-friendly corporate wellness teams, and Canva sellers.",
+        "buyer_use_case": "Green-commute icon, compact urban living spot art, cycling guide infographic, or modern minimalist sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit folding commuter bicycle silhouette; instantly recognizable and distinct from standard large-wheel road bikes.",
+        "metadata_seed_keywords": [
+          "folding bicycle clipart",
+          "compact commuter bike",
+          "olive sage cycle vector",
+          "urban eco transport",
+          "isolated white background",
+          "flat side view bike",
+          "small wheel bicycle",
+          "city commuting icon"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Sage-Green Retro Cargo Bicycle with Wooden Front Basket and Baguette Side-Profile Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Mustard-Gold and Coastal-Teal Vintage Twin-Wing Propeller Biplane Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm mustard gold fuselage, coastal teal wings, creamy ivory wing stripe, polished silver propeller, dark brown leather cockpit rim",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming flat-vector editorial illustration of one classic vintage twin-wing propeller biplane shown in crisp straight side profile flying right, crafted for adventure travel flyers, kids' nursery prints, startup launch presentations, and retro stationery stickers. Render with crisp uniform dark charcoal-brown outlines and clean matte flat color fills: streamlined mustard-gold fuselage with a cream racing stripe, neatly stacked coastal-teal upper and lower fabric wings connected by slim vertical struts, open leather-rimmed cockpit, neat front silver radial spinner and vertical two-blade propeller, fixed spoked landing wheels, and clean rounded tail fin. Strictly omit military roundels, numbers, registration codes, or trailing text banners. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "trailing banner with words, military star insignia, tail numbers, clouds, blue sky, pilot goggles face, motion lines, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the hot-air-balloon & bicycle color harmony (mustard/teal/cream) into high-converting vintage aviation clipart.",
+        "art_direction": "Clean side-profile flat-vector vintage biplane in mustard gold and coastal teal on spotless pure #FFFFFF white.",
+        "buyer_persona": "Nursery & kids' room print sellers, travel agencies, adventure marketers, and startup launch deck creators.",
+        "buyer_use_case": "Adventure/travel spot icon, nursery wall art element, delivery/launch slide graphic, or kids' birthday clipart.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit vintage biplane clipart; strictly civilian & emblem-free for effortless Dreamstime and Adobe Stock approval.",
+        "metadata_seed_keywords": [
+          "vintage biplane clipart",
+          "retro propeller plane",
+          "mustard teal airplane",
+          "isolated white background",
+          "flat aviation vector",
+          "nursery airplane art",
+          "adventure travel icon",
+          "classic twin wing plane"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Striped Coral Teal and Mustard Hot Air Balloon with Wicker Basket Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Warm Coral and Cream Cozy Teardrop Glamping Travel Trailer Side-Profile Flat Vector Clipart",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral terracotta lower shell, creamy alabaster upper curve, brushed aluminum fender, warm oak door trim, charcoal slate tire",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp flat-vector commercial illustration of one adorable unbranded retro teardrop camping trailer shown in clean straight side profile facing right, built for glamping resorts, outdoor blogs, weekend road-trip stickers, and travel planning templates. Use smooth uniform dark charcoal-slate outlines and clean matte flat fills: aerodynamic curved cream upper teardrop shell over a warm coral-terracotta lower body, rounded entry door with a small porthole window framed in warm oak trim, polished silver wheel fender, neat whitewall tire, small front towing hitch tongue resting level, and tiny amber side marker light. Keep completely unbranded and free of decals or outdoor scenery. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "tow truck, pine forest, campfire, mountains, awning tent attached, brand sticker, license plate, dirt ground, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Companion glamping remix to the Coral-Red Vintage Camper Van in identical clean flat-vector side profile.",
+        "art_direction": "Side-profile flat-vector coral and cream teardrop camper trailer with oak porthole trim on pure #FFFFFF white.",
+        "buyer_persona": "Glamping/campsite marketers, outdoor lifestyle brands, Etsy sticker makers, and travel blog illustrators.",
+        "buyer_use_case": "Glamping resort spot icon, camping checklist sticker, weekend getaway promo, or outdoor stationery graphic.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit teardrop travel trailer clipart tapping into booming outdoor glamping and vanlife niches.",
+        "metadata_seed_keywords": [
+          "teardrop trailer clipart",
+          "glamping camper vector",
+          "coral cream caravan",
+          "camping travel icon",
+          "isolated white background",
+          "retro mini trailer flat",
+          "outdoor adventure art",
+          "vanlife sticker clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Coral-Red and Cream Vintage Camper Van with Roof Surfboard Side-Profile Flat Vector Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Teal Mustard and Coral Alpine Aerial Gondola Cable Car Cabin Isolated Flat Vector Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "coastal teal cabin lower half, creamy ivory window frame, warm mustard stripe, coral-red ski rack accent, charcoal steel hanger arm",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp flat-vector editorial illustration of one charming vintage alpine aerial gondola cable car cabin suspended from its compact curved steel hanger arm and top wheel grip in clean straight side-3/4 view, crafted for mountain tourism flyers, winter ski resort guides, eco-travel blogs, and cozy holiday cards. Render with crisp uniform dark charcoal outlines and clean matte flat fills: softly rounded retro cabin painted in coastal teal and creamy ivory with a warm mustard accent band, large clean panoramic glass windows with subtle pale-blue diagonal shine, neat coral-red exterior ski-holder pocket on the side, and a compact dark-steel overhead hanger arm terminating cleanly at the top grip clamp well inside the white margin (no long wire touching borders). Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "long cable touching edges, snowy mountain peak, ski slope, pine trees, cabin number digits, resort logo, skiers inside, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Matches the signature teal/mustard/coral flat-vector palette of the portfolio bikes and hot air balloon.",
+        "art_direction": "Crisp flat-vector alpine gondola cable car cabin in teal, cream, and mustard suspended cleanly inside pure #FFFFFF white.",
+        "buyer_persona": "Ski resorts, mountain tourism agencies, winter holiday stationery creators, and outdoor adventure magazines.",
+        "buyer_use_case": "Winter travel itinerary icon, alpine resort flyer spot art, seasonal holiday card motif, or outdoor sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit alpine gondola clipart; expands mobility vertical into high-value mountain & winter tourism.",
+        "metadata_seed_keywords": [
+          "cable car clipart",
+          "alpine gondola vector",
+          "ski lift cabin icon",
+          "mountain travel illustration",
+          "isolated white background",
+          "retro teal gondola flat",
+          "winter resort clipart",
+          "aerial tramway art"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Striped Coral Teal and Mustard Hot Air Balloon with Wicker Basket Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Deep Navy and Warm Wood Classic Venetian Gondola Boat on Stylized Blue Waves Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep midnight navy lacquered hull, warm mahogany deck wood, burnished antique gold trim, crimson velvet seat cushion, fresh coastal blue wave",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 refined storybook flat-vector illustration of one classic curved Venetian wooden gondola boat gliding cleanly in straight side profile atop a neat, compact self-contained stylized coastal-blue scalloped water wave base, designed for European travel guides, romantic wedding invitations, Italian restaurant graphics, and cultural tourism cards. Render with crisp uniform dark charcoal-brown outlines and clean matte cel-flat fills: gracefully swooping deep-navy lacquered hull accented with warm mahogany deck planking, ornamental curved silver ferro prow ornament, plush crimson-red tufted passenger seat with subtle golden cord piping, slender wooden oar resting cleanly along the oarlock, and a compact turquoise-and-cerulean wave ribbon tucked neatly beneath the keel. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "gondolier person, Venice canal buildings, bridge, full water horizon, splashing droplets, Venice lettering, blue sky, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Bridges the side-profile travel vehicle DNA with the neat self-contained coastal-blue wave base from the 37-download Pirate Ship.",
+        "art_direction": "Side-profile storybook vector Venetian gondola in deep navy, mahogany, and crimson resting on compact blue waves over pure #FFFFFF white.",
+        "buyer_persona": "Italian hospitality & restaurant marketers, European travel agencies, romantic honeymoon/wedding stationery studios.",
+        "buyer_use_case": "Italy travel guide icon, romantic stationery spot illustration, coastal/canal brochure graphic, or souvenir sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit Venetian gondola clipart on pure white; high romantic and European travel licensing appeal.",
+        "metadata_seed_keywords": [
+          "venetian gondola clipart",
+          "wooden boat on waves",
+          "italy travel vector icon",
+          "romantic canal boat",
+          "isolated white background",
+          "navy gold gondola art",
+          "european tourism clipart",
+          "storybook boat illustration"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Classic Coral-Red and Cream Harbor Tugboat on Stylized Blue Waves Isolated Illustration",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    }
+  ]
+}

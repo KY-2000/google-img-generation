@@ -1,0 +1,516 @@
+{
+  "run_id": "TF_REMIX_CLIPART_FESTIVE_20261215_r173518",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-15T17:35:16+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "isolated_clipart",
+    "strategy": "agy_portfolio_remix_expansion_v1",
+    "research_date": "2026-12-15",
+    "timezone": "Asia/Kuala_Lumpur",
+    "target_platforms": [
+      "Adobe Stock",
+      "Dreamstime"
+    ],
+    "no_long_text_enforced": true,
+    "batch_notes": "12 style-locked 1:1 isolated festive, Q1-Q2 2027 seasonal, woven-basket & symmetrical ornamental clipart assets expanding the user's mandala, diya, lantern, harvest-basket & snowman winners for Adobe Stock and Dreamstime. Strictly pure #FFFFFF white background, zero text or long text, zero trademarks.",
+    "remix": {
+      "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+      "source_run_id": "TF_AGY_CLIPART_20261215_r152554",
+      "mode": "style_expand",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "风格锁定拓展（节庆季节、对称曼陀罗与手绘编织篮系列）：延续作品集高下载曼陀罗（9次）、排灯节油灯（4次）、中式灯笼（6次）、编织丰收篮（3次）与雪人（3次）的「纯白底居中独立无字」语法，扩展至 2027 农历新年金元宝、孔雀羽兰果丽与摩洛哥几何徽章、莲叶三联油灯、圣诞星形纸灯笼、野餐/热带水果/鲜花三款编织篮、姜饼屋、围巾小红狐、金色烛台与编织篮龟背竹盆栽，全面适配 Adobe Stock 与 Dreamstime。",
+      "pack_category": "festive"
+    },
+    "history_check": {
+      "unique_historical_themes_checked": 1281,
+      "zero_conflict_verified": true,
+      "aspect_ratio_mix": {
+        "1:1": 12
+      }
+    },
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Polished Golden Lunar New Year Sycee Ingot on Red Silk Tassel Cushion with Plum Blossoms Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 95,
+      "topic_bucket": "APPROVED",
+      "palette": "gleaming imperial gold ingot, rich auspicious crimson silk, soft blush pink plum blossoms, antique gold corner tassels, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one traditional boat-shaped polished golden Lunar New Year sycee treasure ingot (yuanbao) resting centered atop a plump square crimson silk cushion accented with two delicate pink plum blossom sprigs tucked cleanly at the lower edge, viewed from an inviting 3/4 isometric angle, crafted for Lunar New Year 2027 greeting cards, prosperity promos, and festive packaging stickers. Render with crisp uniform warm dark-brown outlines and vibrant matte-plus-cel gold shading matching classic golden treasure art: smooth curving gleaming gold ingot surface completely free of embossed Chinese characters, nestled onto a quilted crimson silk pillow with braided gold piping and four neat golden corner tassels. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "Chinese characters, Fu kanji, Happy New Year text, red envelope with writing, gold coins scattered across frame, fireworks sky, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Directly bridges the user's 25-download Golden Treasure Chest + 6-download Hanging Red Lunar Lanterns for peak Feb 2027 Lunar New Year demand.",
+        "art_direction": "3/4 isometric dark-brown outlined cel-vector golden yuanbao ingot on crimson tasseled silk pillow with plum blossoms on pure #FFFFFF white.",
+        "buyer_persona": "Lunar New Year retail marketers (MY/SG/US/EU), festive greeting card designers, bakery/gift-box brands, and Canva creators.",
+        "buyer_use_case": "Lunar New Year 2027 greeting card focal art, festive sale sticker, prosperity gift-box motif, or social post drop-in icon.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Peak 7-week buying window for Feb 6, 2027 Lunar New Year; strictly zero Chinese characters for 100% crisp AI rendering and global licensing.",
+        "metadata_seed_keywords": [
+          "lunar new year ingot clipart",
+          "golden yuanbao vector",
+          "chinese new year gold",
+          "crimson silk pillow icon",
+          "isolated white background",
+          "plum blossom festive art",
+          "prosperity sycee clipart",
+          "asian holiday illustration"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Ornate Pierced Antique Brass Ramadan Fanous Lantern with Glowing Candle Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Symmetrical Crimson Saffron-Gold and Teal Peacock-Feather Floral Rangoli Medallion Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "rich festive crimson red, warm saffron marigold gold, jewel peacock teal, deep midnight indigo outlines, crisp ivory petal dots",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 ultra-crisp flat-vector ornamental illustration of one perfectly symmetrical circular Indian rangoli floral medallion inspired by stylized peacock-feather eyes and blooming marigold petals centered in straight top-down view, crafted for Diwali and Indian wedding invitations, festive textiles, wellness logos, and decorative stickers. Render with razor-sharp uniform deep indigo-brown outlines and richly saturated matte flat fills directly honoring classic ornamental medallion art: balanced eight-fold radial symmetry featuring concentric scalloped crimson lotus petals, warm saffron-gold teardrop filigree, jewel peacock-teal feather-eye motifs, and crisp ivory pearl-dot outer tips floating cleanly with flawless geometric precision. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "floor chalk powder mess, dark background, asymmetric hand sketch, Happy Diwali text, candles around border, square frame, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct high-converting refresh of the user's #7 best-seller Circular Decorative Mandala (9 downloads) with peacock-feather rangoli detailing.",
+        "art_direction": "Mathematically symmetrical flat-vector circular rangoli medallion in crimson, saffron gold, and peacock teal on pure #FFFFFF white.",
+        "buyer_persona": "Indian wedding & Diwali stationery studios, cultural event marketers, henna/wellness brands, and POD merch creators.",
+        "buyer_use_case": "Festive greeting card medallion, wedding invite centerpiece, sticker/coaster graphic, or cultural event emblem.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit peacock-feather rangoli medallion clipart; distinct from plain lotus mandalas and dark cards.",
+        "metadata_seed_keywords": [
+          "rangoli medallion clipart",
+          "peacock floral mandala",
+          "indian festive vector",
+          "crimson gold ornament",
+          "isolated white background",
+          "symmetrical diwali motif",
+          "wedding circular emblem",
+          "flat decorative mandala"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Symmetrical Peacock-Teal Gold and Coral Sacred Lotus Mandala Medallion Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Symmetrical Indigo Terracotta and Gold Moroccan Eight-Point Geometric Rosette Medallion Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Moroccan indigo blue, warm terracotta clay, antique burnished gold, soft coastal turquoise, warm ivory star highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 ultra-crisp flat-vector architectural ornament illustration of one perfectly symmetrical circular Moroccan eight-point geometric star rosette medallion centered in straight top-down view, designed for Mediterranean restaurant menus, Ramadan and Eid cards, ceramic coaster graphics, and boutique tile branding. Render with razor-sharp uniform dark navy-brown outlines and clean matte flat jewel-tone fills: interlaced geometric eight-point stars, crisp kite-shaped zellige facets, and scalloped floral petal framing harmonized in deep Moroccan indigo blue, warm terracotta clay, antique gold, soft turquoise, and crisp ivory cream with exact mathematical radial balance. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "square wall tile grid, grout mortar background, cracked distressed stone, Arabic calligraphy, shadow under medallion, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Architectural geometric sibling to the user's 9-download Mandala Medallion, extending into Mediterranean & Eid/Ramadan buyers.",
+        "art_direction": "Symmetrical flat-vector Moroccan eight-point geometric star rosette in indigo, terracotta, and gold on pure #FFFFFF white.",
+        "buyer_persona": "Mediterranean hospitality brands, Ramadan/Eid card makers, interior/ceramic retailers, and stationery template sellers.",
+        "buyer_use_case": "Menu emblem, festive card ornament, ceramic/packaging stamp motif, or architectural spot illustration.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated circular Moroccan geometric rosette clipart (distinct from full-frame square tile backgrounds).",
+        "metadata_seed_keywords": [
+          "moroccan rosette clipart",
+          "eight point star medallion",
+          "geometric islamic ornament",
+          "indigo terracotta vector",
+          "isolated white background",
+          "eid card circular motif",
+          "mediterranean tile emblem",
+          "symmetrical star clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Symmetrical Peacock-Teal Gold and Coral Sacred Lotus Mandala Medallion Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Trio of Painted Terracotta Diwali Oil Diyas on Lotus Leaf with Glowing Warm Flames Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm painted terracotta clay, marigold gold trim, jewel peacock teal glaze band, luminous amber flame, deep emerald lotus leaf",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp editorial vector-style illustration of a harmonious triangular cluster of three hand-painted terracotta clay Diwali diya oil lamps resting neatly atop one circular scalloped emerald-green lotus leaf viewed from a gentle 3/4 overhead angle, designed for Diwali and festival-of-lights cards, wellness retreat flyers, and cultural invitations. Match crisp uniform warm dark-brown outlines and clean glowing cel-editorial shading directly elevating single-diya clipart: three ornate boat-shaped clay lamps adorned with delicate marigold-gold and peacock-teal painted dot bands, each holding a tidy golden-amber teardrop flame softly illuminating the inner rim without creating muddy haze across the pure white background. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "Happy Diwali lettering, fireworks, dark night sky, rangoli floor, outer orange haze smudge, smoke streaks, hands, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Directly upgrades the user's 4-download single Terracotta Diya Oil Lamp into a richer ceremonial trio on a lotus leaf.",
+        "art_direction": "3/4 overhead cel-vector trio of painted terracotta & teal oil diyas with tidy golden flames on a green lotus leaf over pure #FFFFFF white.",
+        "buyer_persona": "Diwali greeting card publishers, cultural event planners, South Asian retail brands, and yoga/wellness studios.",
+        "buyer_use_case": "Festival-of-lights card centerpiece, celebratory invite spot art, cultural sticker, or editorial icon.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit ceremonial diya trio on lotus leaf clipart; noticeably richer and distinct from single-lamp stock.",
+        "metadata_seed_keywords": [
+          "diwali diya trio clipart",
+          "terracotta oil lamps vector",
+          "lotus leaf glowing lamps",
+          "festival of lights icon",
+          "isolated white background",
+          "painted clay diya art",
+          "indian celebration clipart",
+          "warm flame oil lamp"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Ornate Pierced Antique Brass Ramadan Fanous Lantern with Glowing Candle Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Hanging Cream Gold and Coral Star-Shaped Festive Paper Lantern with Silk Tassels Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm luminous cream paper, burnished gold star ribs, festive coral red inner facets, soft amber glow, crimson silk hanging tassels",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp editorial vector-style illustration of one ornate three-dimensional eight-point festive folded paper star lantern (Moravian / Parol style) centered cleanly in straight front view with two delicate crimson-and-gold silk tassels hanging neatly from its lower tips, crafted for winter holiday cards, New Year celebration flyers, cozy event posters, and seasonal stickers. Render with crisp uniform warm dark-brown outlines and clean cel-shaded warm paper translucency: crisp faceted cream paper star points trimmed with fine gold geometric filigree, tiny circular punched-star cutouts glowing soft warm amber from within, coral-red inner accent facets, and a short neat loop of gold cord at the top apex well inside the clean white margin. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "cord touching top edge, Merry Christmas text, night sky, pine branches, multiple scattered lanterns, outer yellow glow fog, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Expands the user's 4+2 download Hanging Festive Paper Lanterns into an iconic year-round/winter geometric paper star lantern.",
+        "art_direction": "Centered front-view cel-vector cream, gold, and coral geometric paper star lantern with short silk tassels on pure #FFFFFF white.",
+        "buyer_persona": "Holiday & New Year card makers, cultural festival organizers, boutique home-decor brands, and Canva template sellers.",
+        "buyer_use_case": "Holiday card centerpiece, celebration banner element, winter market sticker, or cozy event flyer spot art.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit folded paper star lantern clipart bridging Nordic/Moravian, Filipino Parol, and New Year markets.",
+        "metadata_seed_keywords": [
+          "paper star lantern clipart",
+          "festive moravian star",
+          "hanging holiday lantern",
+          "cream gold coral star",
+          "isolated white background",
+          "parol celebration vector",
+          "winter decor icon",
+          "silk tassel lantern"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Ornate Pierced Antique Brass Ramadan Fanous Lantern with Glowing Candle Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Woven Willow Summer Picnic Basket with Gingham Cloth Fresh Strawberries and Cherry Pie Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm honey woven willow, classic coral-red and cream gingham napkin, ripe ruby strawberries, golden lattice pie crust, fresh mint leaves",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 joyful storybook editorial vector-style illustration of one classic lidded oval woven willow picnic basket with its double hinged lid propped open revealing a cozy summer feast, crafted for spring and summer event flyers, bakery promos, outdoor festival cards, and food-blog stickers. Directly match the crisp uniform warm dark-brown outlines and clean matte cel-shaded wicker detail of classic woven-basket art: honey-tan crisscrossed willow basket draped neatly along the rim with a folded coral-red and cream gingham linen cloth, neatly packed with a small golden lattice-crust cherry pie, plump bright red strawberries with green leafy tops, and two slender crusty breadsticks tucked cleanly inside the basket silhouette. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "picnic meadow grass, ants, checkered blanket spread on ground, wine bottle with label, Summer text, scattered berries outside, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Summer/Spring lifestyle sibling to the user's 3-download Woven Harvest Basket & Easter Egg Basket in identical wicker-basket grammar.",
+        "art_direction": "Centered storybook cel-vector woven willow picnic basket with gingham liner, cherry pie, and strawberries on pure #FFFFFF white.",
+        "buyer_persona": "Outdoor event organizers, bakeries & cafes, summer recipe bloggers, and Etsy/Canva seasonal stationery sellers.",
+        "buyer_use_case": "Summer picnic invite spot art, bakery seasonal sticker, food-blog icon, or outdoor festival flyer illustration.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated open woven picnic basket clipart extending the user's proven harvest basket into Q2–Q3 peak.",
+        "metadata_seed_keywords": [
+          "woven picnic basket clipart",
+          "summer gingham basket",
+          "strawberries cherry pie",
+          "storybook food vector",
+          "isolated white background",
+          "willow wicker basket",
+          "outdoor dining icon",
+          "spring picnic clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Woven Rattan Tropical Fruit Basket Overflowing with Pineapple Mango and Hibiscus Flower Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural rattan tan, sunny golden pineapple, ripe mango coral-orange, fresh lime green, vibrant coral-pink hibiscus bloom",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 vibrant storybook editorial vector-style illustration of one sturdy round handwoven rattan basket brimming neatly with fresh tropical fruits and a single coral-pink hibiscus blossom, designed for juice bars, smoothie menus, healthy-eating infographics, resort hospitality flyers, and tropical summer stickers. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded botanical craft depth directly echoing classic woven harvest-basket clipart: crisply woven tan rattan basket with braided rim filled cleanly with one golden pineapple with tidy green crown leaves, two blushing coral-orange mangoes, curved yellow bananas, a halved green lime, and one cheerful coral-pink hibiscus flower tucked gracefully at the rim. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "beach sand, palm trees, cocktail glass, wooden counter, Fresh Juice text, juice splashes, stray fruit on floor, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Tropical health/culinary sibling to the user's 3-download Woven Harvest Basket, expanding into year-round wellness & hospitality buyers.",
+        "art_direction": "Centered storybook cel-vector woven rattan basket brimming with pineapple, mangoes, bananas, and hibiscus on pure #FFFFFF white.",
+        "buyer_persona": "Juice & smoothie cafes, tropical resort marketers, nutritionists/dietitians, and grocery/organic food designers.",
+        "buyer_use_case": "Smoothie bar menu spot art, healthy-eating infographic icon, summer resort flyer clipart, or tropical food sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit tropical fruit woven basket clipart; high year-round demand in health, culinary, and travel verticals.",
+        "metadata_seed_keywords": [
+          "tropical fruit basket clipart",
+          "pineapple mango basket",
+          "woven rattan fruit vector",
+          "healthy food illustration",
+          "isolated white background",
+          "hibiscus fruit basket",
+          "juice bar menu icon",
+          "summer tropical clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Woven Botanical Garden Basket Filled with Sunflowers Lavender Sprigs and Wild Daisies Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm natural willow weave, sunny golden sunflower petals, soft purple lavender sprigs, crisp white daisies, muted sage garden leaves",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 heartwarming storybook editorial vector-style illustration of one shallow oval woven willow garden foraging basket with a graceful arched handle overflowing neatly with freshly picked sunflowers, lavender sprigs, and white wild daisies, crafted for Mother's Day 2027 cards, florist branding, gardening blogs, and spring farmers-market flyers. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded botanical depth directly extending woven-basket winners: honey-brown woven trug basket cradling three bright golden sunflowers with warm cocoa centers, slender violet lavender stalks, cheerful white-and-yellow chamomile daisies, and fresh sage-green garden leaves arranged in a tidy self-contained bouquet silhouette. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "garden soil ground, watering can beside basket, ribbon with Happy Mothers Day text, butterflies scattered to edge, wooden fence, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Botanical florist & Mother's Day 2027 remix of the user's 3-download Woven Harvest Basket in identical storybook vector style.",
+        "art_direction": "Centered storybook cel-vector woven garden trug basket overflowing with sunflowers, lavender, and daisies on pure #FFFFFF white.",
+        "buyer_persona": "Florists, Mother's Day greeting card publishers, gardening & homesteading creators, and Etsy sticker sellers.",
+        "buyer_use_case": "Mother's Day card centerpiece, florist logo/flyer spot art, garden workshop icon, or spring stationery sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit sunflower & lavender woven garden basket clipart targeting spring & Mother's Day 2027 lead window.",
+        "metadata_seed_keywords": [
+          "floral garden basket clipart",
+          "sunflower lavender wicker",
+          "mothers day flower basket",
+          "botanical foraging trug",
+          "isolated white background",
+          "storybook florist vector",
+          "wild daisy basket art",
+          "spring garden clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Storybook Frosted Gingerbread Cottage Decorated with Icing Swirls and Candy Canes Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm spiced gingerbread brown, creamy royal white icing, festive coral-red and mint peppermint stripes, golden window glow, pastel gumdrop accents",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one cozy frosted gingerbread cookie cottage viewed from an inviting 3/4 isometric angle, crafted for winter holiday cards, bakery promotions, kids' Christmas crafts, and festive stickers. Directly match the friendly crisp uniform warm dark-brown outlines and cheerful cel-shaded winter warmth of classic snowman clipart: baked spiced-brown gingerbread walls and pitched roof scalloped with plump white royal-icing snow eaves and piping swirls, tiny arched cookie door flanked by two miniature red-and-white striped candy canes, colorful pastel gumdrop roof ridge accents, warm glowing amber sugar-glass windows, and a tidy scalloped white-icing base trim cleanly self-contained under the cottage. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "falling snow background, blue night sky, pine forest, Merry Christmas lettering, gingerbread man standing outside, baking tray, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct cozy holiday storybook sibling to the user's 3-download Classic Snowman with Top Hat & Red Scarf.",
+        "art_direction": "3/4 isometric storybook cel-vector frosted gingerbread cottage with white icing eaves and candy canes on pure #FFFFFF white.",
+        "buyer_persona": "Holiday greeting card creators, bakeries & confectioners, kids' winter activity books, and seasonal POD sticker sellers.",
+        "buyer_use_case": "Winter holiday card focal icon, bakery festive promo clipart, Christmas craft worksheet, or gift-tag sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated gingerbread cottage clipart; classic evergreen winter seller on both Dreamstime and Adobe Stock.",
+        "metadata_seed_keywords": [
+          "gingerbread house clipart",
+          "frosted holiday cottage",
+          "christmas bakery vector",
+          "icing candy cane house",
+          "isolated white background",
+          "storybook winter clipart",
+          "cute cookie cottage",
+          "festive dessert icon"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Charming Storybook Woodland Red Fox Curled in a Knitted Teal Winter Scarf Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm russet terracotta fur, creamy ivory muzzle and tail tip, cozy knitted coastal teal scarf, mustard stripe accent, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 heartwarming storybook editorial vector-style illustration of one endearing woodland red fox sitting peacefully with its fluffy white-tipped tail curled neatly around its paws while wearing a cozy knitted coastal-teal wool scarf with a subtle mustard stripe, tailored for children's nursery decor, autumn and winter greeting cards, bookshop stationery, and cute lifestyle stickers. Match the friendly crisp uniform warm dark-brown outlines and clean matte cel-shaded character simplicity of classic snowman clipart: expressive warm terracotta-russet fur, neat pointed dark-tipped ears, gentle smiling eyes, soft ivory chest tuft, and a neatly wrapped chunky knit teal scarf with tiny fringe tucked tidily against its chest. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "autumn leaves scattered around, forest trees, snowy ground patch, cozy quote text, mug in paws, realistic fur photo, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Friendly woodland-character companion to the user's 3-download Cute Classic Snowman with Scarf in identical crisp outlined style.",
+        "art_direction": "Centered storybook cel-vector sitting red fox wrapped in a knitted teal scarf with curled tail on pure #FFFFFF white.",
+        "buyer_persona": "Nursery art sellers, children's stationery & book publishers, cozy autumn/winter card makers, and sticker shops.",
+        "buyer_use_case": "Autumn/winter greeting card character, nursery wall print spot art, kids' notebook sticker, or bookshop mascot icon.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated scarf-wearing storybook fox clipart; bridges autumn, winter, and year-round nursery buyers.",
+        "metadata_seed_keywords": [
+          "cute red fox clipart",
+          "fox in teal scarf vector",
+          "storybook woodland animal",
+          "cozy winter fox icon",
+          "isolated white background",
+          "nursery animal illustration",
+          "autumn greeting clipart",
+          "knitted scarf fox"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Ornate Antique Gold Festive Candelabra with Seven Glowing Warm Ivory Taper Candles Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished antique gold brass, warm ivory wax candles, luminous golden teardrop flames, rich bronze base shadow, dark brown outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 refined editorial vector-style illustration of one symmetrical ornate antique-gold seven-branch ceremonial candelabra holding seven slender ivory taper candles with tidy glowing golden flames centered cleanly in straight front elevation, crafted for winter celebration cards, formal banquet menus, heritage stationery, and cultural holiday graphics. Render with crisp uniform warm dark-brown outlines and clean glowing cel-editorial metallic finishes directly matching festive brass-lantern and oil-lamp clipart: gracefully curving symmetrical U-shaped golden branches rising from a stepped scalloped brass pedestal base, each topped by a crisp ivory candle with a small warm golden-amber flame cleanly contained without hazy fog. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "dining table cloth, dark room wall, wax drips across floor, Happy Hanukkah text, outer yellow fog smudge, floating stars, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Glowing ceremonial-light sibling to the user's 4-download Diwali Diya Oil Lamp & Ramadan Brass Fanous Lantern.",
+        "art_direction": "Centered symmetrical cel-vector antique gold seven-branch candelabra with glowing ivory taper candles on pure #FFFFFF white.",
+        "buyer_persona": "Festive greeting card makers, fine-dining & banquet invitation designers, and multicultural holiday marketers.",
+        "buyer_use_case": "Celebration card centerpiece, formal dinner menu emblem, cultural holiday spot art, or vintage sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit antique gold ceremonial candelabra clipart completing the glowing multicultural light trio (Diya/Fanous/Candelabra).",
+        "metadata_seed_keywords": [
+          "gold candelabra clipart",
+          "seven branch candle holder",
+          "festive glowing candles",
+          "antique brass lamp vector",
+          "isolated white background",
+          "heritage celebration icon",
+          "ivory taper candelabra",
+          "storybook holiday light"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Ornate Pierced Antique Brass Ramadan Fanous Lantern with Glowing Candle Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Potted Monstera and Blooming Pink Camellia Houseplant in Woven Seagrass Belly Basket Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "lush botanical emerald monstera, fresh sage leaf highlight, soft blush pink camellia blooms, natural woven seagrass and cream dip-dyed basket",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp editorial vector-style illustration of one lush indoor houseplant pairing broad fenestrated emerald-green monstera leaves with two soft blush-pink camellia blooms nestled in a charming two-tone woven seagrass belly basket with neat braided side handles, crafted for interior decor blogs, eco-living infographics, wellness studio branding, and greeting cards. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded botanical-and-wicker detail directly honoring woven-basket art: plump woven honey-tan seagrass basket dip-dyed creamy ivory along the bottom half, crowned with balanced arching emerald monstera fronds and delicate pink camellia flowers keeping a tidy compact silhouette well inside the clean white margin. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "wooden floor, windowsill, room shelf, watering can, plant care text label, falling leaves, terracotta saucer puddle, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Blends the woven-basket craft of the user's 3-download Harvest Basket with evergreen home-decor botanical clipart.",
+        "art_direction": "Centered storybook cel-vector lush monstera and pink camellia plant in a dip-dyed woven seagrass basket on pure #FFFFFF white.",
+        "buyer_persona": "Interior design bloggers, wellness & home-decor brands, boutique stationery makers, and Canva template creators.",
+        "buyer_use_case": "Home-decor spot illustration, eco-living infographic icon, housewarming card clipart, or cozy lifestyle sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated seagrass-basket monstera & camellia clipart; massive evergreen Dreamstime & Adobe Stock decor demand.",
+        "metadata_seed_keywords": [
+          "potted monstera clipart",
+          "seagrass basket plant",
+          "boho houseplant vector",
+          "pink camellia indoor plant",
+          "isolated white background",
+          "woven planter illustration",
+          "home decor botanical icon",
+          "housewarming clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    }
+  ]
+}

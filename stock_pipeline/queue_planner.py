@@ -385,7 +385,42 @@ DEFAULT_AVOID_TOPICS: tuple[str, ...] = (
     "brand logos, trademarks, and recognizable consumer packaging",
     "copyrighted fictional characters",
     "cute anthropomorphic cartoon animals on solid backgrounds",
+    "images containing long passages of text, paragraphs, body copy, printed pages, dense written menus, quote cards, or blocks of gibberish lettering",
 )
+
+DEFAULT_NO_LONG_TEXT_NEGATIVES: tuple[str, ...] = (
+    "long text",
+    "paragraphs",
+    "body copy",
+    "printed writing",
+    "dense lettering",
+    "gibberish text",
+)
+
+_EXPLICIT_LONG_TEXT_REQUEST_RE = re.compile(
+    r"(长段文字|包含文字|带文字|加文字|文字排版|海报文案文字|英文文字|中文文字|quote\s+poster|typography\s+poster|with\s+text|include\s+text|long\s+text|body\s+copy|lettering\s+poster)",
+    re.IGNORECASE,
+)
+
+
+def _user_explicitly_requested_long_text(*texts: str) -> bool:
+    combined = " ".join(str(t or "").strip() for t in texts if str(t or "").strip())
+    return bool(combined and _EXPLICIT_LONG_TEXT_REQUEST_RE.search(combined))
+
+
+def _ensure_no_long_text_negative_prompt(negative_prompt: str, *, allow_long_text: bool = False) -> str:
+    base = str(negative_prompt or "").strip()
+    if not base:
+        base = "text, letters, numbers, logos, watermarks, brands, human faces"
+    if allow_long_text:
+        return base
+    parts = [part.strip() for part in base.split(",") if part.strip()]
+    seen = {part.lower() for part in parts}
+    for term in DEFAULT_NO_LONG_TEXT_NEGATIVES:
+        if term.lower() not in seen:
+            parts.append(term)
+            seen.add(term.lower())
+    return ", ".join(parts)
 
 _VID_ID_RE = re.compile(r"^VID(\d{6})$")
 _WORD_RE = re.compile(r"[a-z0-9]+")
@@ -1268,11 +1303,12 @@ def build_icon_set_prompt(
         f"STRICT CONSTRAINTS:\n"
         f"- exactly {n} distinct icons matching the numbered list; no missing icons, no extra icons, no duplicates\n"
         f"- pure solid white background, zero cast shadows, zero decorative frames, zero grid lines or divider rules\n"
-        f"- zero text, letters, numbers, labels, titles, logos, brands, trademarks, or watermarks\n"
+        f"- zero text, long text, paragraphs, body copy, printed writing, letters, numbers, labels, titles, logos, brands, trademarks, or watermarks\n"
         f"- no 3D rendering, no photorealism, no noisy gradients, no human faces"
     )
     negative = (
-        "text, letters, numbers, labels, captions, logos, trademarks, watermarks, grid lines, borders, "
+        "text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, "
+        "letters, numbers, labels, captions, logos, trademarks, watermarks, grid lines, borders, "
         "frames, drop shadows, colored background, 3D render, gradients, duplicate icons, extra icons, missing icons"
     )
     return prompt, negative
@@ -2254,8 +2290,14 @@ def _assemble_and_validate_image_queue(
             negative_prompt = str(raw.get("negative_prompt") or "").strip()
             if len(prompt) < 40:
                 raise PlannerValidationError(f"items[{idx - 1}] prompt is too short ({len(prompt)} chars)")
-            if not negative_prompt:
-                negative_prompt = "text, letters, numbers, logos, watermarks, brands, human faces"
+            allow_long_text = _user_explicitly_requested_long_text(
+                user_topic_idea,
+                (remix_context or {}).get("swap_instruction", ""),
+            )
+            negative_prompt = _ensure_no_long_text_negative_prompt(
+                negative_prompt,
+                allow_long_text=allow_long_text,
+            )
             asset: dict[str, Any] = {
                 "asset_type": "commercial_background",
                 "domain": domain,
@@ -2469,13 +2511,19 @@ def validate_and_save_image_queue(
             if len(prompt) < 20:
                 raise PlannerValidationError(f"Item #{idx} ({theme}): Prompt is too short ({len(prompt)} chars).")
             neg = str(asset.get("negative_prompt") or "").strip()
+            research_meta_in = cleaned.get("research") if isinstance(cleaned.get("research"), dict) else {}
+            remix_meta_in = research_meta_in.get("remix") if isinstance(research_meta_in.get("remix"), dict) else {}
+            allow_long_text = _user_explicitly_requested_long_text(
+                str(research_meta_in.get("user_topic_idea") or ""),
+                str(remix_meta_in.get("swap_instruction") or ""),
+            )
             asset.update(
                 asset_type="commercial_background",
                 aspect_ratio=aspect,
                 resolution="4K",
                 remove_background=False,
                 prompt=prompt,
-                negative_prompt=neg or "text, letters, numbers, logos, watermarks, brands, human faces",
+                negative_prompt=_ensure_no_long_text_negative_prompt(neg, allow_long_text=allow_long_text),
             )
         else:
             icons = [str(asset.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]

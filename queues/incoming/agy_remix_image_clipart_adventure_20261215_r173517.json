@@ -1,0 +1,516 @@
+{
+  "run_id": "TF_REMIX_CLIPART_ADVENTURE_20261215_r173517",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-15T17:35:16+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "isolated_clipart",
+    "strategy": "agy_portfolio_remix_expansion_v1",
+    "research_date": "2026-12-15",
+    "timezone": "Asia/Kuala_Lumpur",
+    "target_platforms": [
+      "Adobe Stock",
+      "Dreamstime"
+    ],
+    "no_long_text_enforced": true,
+    "batch_notes": "12 style-locked 1:1 isolated storybook cel-vector adventure, nautical & casual-game reward props expanding the user's 98-download pirate ship and treasure chest DNA for Adobe Stock and Dreamstime. Strictly pure #FFFFFF white background, zero text or long text, zero trademarks.",
+    "remix": {
+      "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+      "source_run_id": "TF_AGY_CLIPART_20261215_r152554",
+      "mode": "style_expand",
+      "palette_mode": "adapt_tone",
+      "swap_instruction": "风格锁定拓展（故事书寻宝、航海与游戏奖励道具系列）：延续作品集高下载海盗船（64次下载）与金银宝箱（34次下载）的「纯白底 + 均匀暖深棕描边 + 3/4轴测/故事书赛璐璐着色 + 温润木/古铜金/宝石色」语法，拓展钱袋金币、望远镜、雕花古铜钥匙、翡翠魔法药水瓶、铁箍木桶、黄铜沙漏、探险背包、童话石塔、月桂金杯、漂流瓶、北欧红白帆船与蓝宝石矿簇。",
+      "pack_category": "adventure"
+    },
+    "history_check": {
+      "unique_historical_themes_checked": 1281,
+      "zero_conflict_verified": true,
+      "aspect_ratio_mix": {
+        "1:1": 12
+      }
+    },
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Overflowing Leather Treasure Coin Pouch with Gold Coins and Emerald Gems Isometric Game Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm saddle brown leather, burnished treasure gold coins, faceted emerald green gem, crimson ruby accent, hemp drawstring cord",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook game-ready editorial illustration of one plump tied saddle-leather treasure coin pouch overflowing generously at the open neck with gleaming gold coins and two tiny faceted emerald and ruby gemstones viewed from an inviting 3/4 isometric angle, designed for mobile RPG/casual game UI, personal finance and rewards infographics, and kids' treasure-hunt stationery. Match crisp uniform warm dark-brown outlines and vibrant matte-plus-cel gold shading directly echoing classic treasure-chest game art: softly crinkled warm brown leather sack cinched mid-neck with a twisted tan hemp drawstring knot, packed rim-full with crisp stacked blank circular gold coins (zero numbers, zero dollar symbols, zero faces stamped on coins) and clean jewel facets. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "dollar sign $, euro symbol, numbers on coins, scattered stray coins far from pouch, wooden table, sparkles touching edges, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct #1 companion to the user's 25-download Open Golden Treasure Chest in identical 3/4 isometric cel-vector style.",
+        "art_direction": "3/4 isometric dark-brown outlined cel-vector leather pouch brimming with blank gold coins and gems on pure #FFFFFF white.",
+        "buyer_persona": "Casual mobile game UI designers, fintech/rewards app teams, gamified education platforms, and party invite makers.",
+        "buyer_use_case": "Game currency/loot icon, cashback/savings visual metaphor, achievement reward badge, or treasure-hunt sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit overflowing treasure pouch clipart; currency-neutral (no $/€ signs) for worldwide Dreamstime & Adobe Stock sales.",
+        "metadata_seed_keywords": [
+          "gold coin pouch clipart",
+          "leather treasure bag",
+          "isometric game loot icon",
+          "gold coins gems vector",
+          "isolated white background",
+          "storybook finance clipart",
+          "rpg reward pouch",
+          "pirate treasure sack"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Extended Antique Brass Collapsible Nautical Spyglass Telescope Diagonal Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished antique brass gold, warm cognac leather grip wrap, rich bronze shadow, cool sky-tinted glass lens, dark brown outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one classic collapsible antique brass nautical spyglass telescope fully extended at a dynamic balanced 45-degree diagonal angle, built for business vision and foresight presentations, adventure games, maritime flyers, and children's storybooks. Render with crisp uniform warm dark-brown outlines and warm cel-shaded metallic finishes matching treasure-chest and pirate-ship art: three graduated telescopic brass tubes with gleaming bevel rings, a stitched cognac-brown leather grip sleeve wrapping the main barrel, and a crisp pale coastal-blue tinted objective glass lens catching a clean diagonal reflection. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "wooden tripod stand, map underneath, human eye or hand, pirate ship background, engraved text on brass, stars, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct visual set-piece matching the antique brass & cognac palette of the user's Pirate Ships (64) and Pocket Compass.",
+        "art_direction": "Clean diagonal storybook cel-vector collapsible brass & leather spyglass telescope on pure #FFFFFF white.",
+        "buyer_persona": "Corporate strategy & vision slide makers ('looking ahead'), travel marketers, adventure game UI teams, and educators.",
+        "buyer_use_case": "Business foresight/discovery icon, nautical adventure game item, search/exploration badge, or kids' storybook prop.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit collapsible spyglass clipart; bridges high-paying corporate vision decks and nautical adventure buyers.",
+        "metadata_seed_keywords": [
+          "brass spyglass clipart",
+          "nautical telescope vector",
+          "pirate explorer icon",
+          "business vision symbol",
+          "isolated white background",
+          "antique gold telescope",
+          "storybook adventure prop",
+          "leather wrapped spyglass"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Open Antique Brass Nautical Pocket Compass with Eight-Point Wind Rose Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Ornate Antique Gold Skeleton Key with Filigree Bow and Crimson Silk Tassel Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished antique gold, warm lemon-gold metallic highlight, deep bronze bevel, rich crimson silk tassel, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one ornate vintage antique-gold skeleton key angled gracefully at a balanced 45-degree diagonal with a neat crimson silk cord tassel tied to its bow, crafted for real-estate and hospitality branding, business solution slides, escape rooms, fairy-tale invitations, and game inventory icons. Match crisp uniform warm dark-brown outlines and clean matte-plus-cel gold shading: sculpted symmetrical filigree heart-scroll bow, slender turned cylindrical shaft with decorative collar rings, classic notched bit teeth, and a compact braided crimson silk tassel hanging tidily without sprawling toward any canvas edge. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "keyhole door, padlock attached, tag with text, chain ring with many keys, wooden surface, floating sparkles, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Directly pairs with the user's 6-download Padlocked Treasure Chest in identical warm gold-and-brown storybook cel finish.",
+        "art_direction": "Balanced diagonal dark-brown outlined cel-vector antique gold skeleton key with crimson silk tassel on pure #FFFFFF white.",
+        "buyer_persona": "Real-estate agencies, SaaS 'unlock growth' slide makers, escape-room marketers, boutique hotels, and fantasy game studios.",
+        "buyer_use_case": "Unlock/solution business metaphor icon, luxury hotel emblem, fairy-tale invitation clipart, or RPG key item.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit ornate gold skeleton key clipart; one of the highest-licensing universal metaphor icons on Dreamstime.",
+        "metadata_seed_keywords": [
+          "antique gold key clipart",
+          "ornate skeleton key vector",
+          "vintage filigree key",
+          "unlock solution icon",
+          "isolated white background",
+          "crimson tassel key",
+          "storybook fantasy prop",
+          "luxury real estate key"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Faceted Emerald-Green Magic Potion Glass Vial with Cork Stopper and Hemp Cord Game Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "luminous emerald elixir green, clear pale-aqua glass highlight, warm natural cork brown, antique brass neck collar, sandy hemp cord",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 vibrant storybook game-ready editorial illustration of one plump round-bottomed faceted glass potion bottle filled three-quarters with luminous emerald-green elixir and sealed with a tapered natural cork stopper, crafted for mobile casual games, tabletop RPG apps, herbal wellness graphics, and fantasy book stickers. Render with crisp uniform warm dark-brown outlines and clean matte-plus-cel glass shading matching classic treasure-chest game art: gently curved crystal-clear bottle with crisp white specular shine, glowing emerald-green liquid holding three tiny stylized rising bubbles, rustic tapered cork stopper, slim antique-brass collar ring, and a neat wrapped hemp-cord bow around the neck. Strictly omit paper labels or written runes. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "paper label with text, skull symbol, poison lettering, magic smoke cloud touching edge, wooden shelf, multiple bottles, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the user's 25-download Treasure Chest & Game-UI cel-vector grammar into top-selling casual-game inventory items.",
+        "art_direction": "Centered storybook cel-vector emerald glass potion vial with cork stopper and hemp bow on pure #FFFFFF white.",
+        "buyer_persona": "Indie & mobile game UI designers, tabletop RPG content creators, fantasy book-cover makers, and sticker sellers.",
+        "buyer_use_case": "Game health/mana elixir icon, fantasy badge, creative alchemy presentation spot art, or playful sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit fantasy glass potion vial clipart; completely label-free and clean for Dreamstime & Adobe Stock.",
+        "metadata_seed_keywords": [
+          "magic potion bottle clipart",
+          "emerald elixir vial vector",
+          "fantasy game ui icon",
+          "corked glass flask",
+          "isolated white background",
+          "storybook alchemy bottle",
+          "green potion illustration",
+          "rpg inventory asset"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Iron-Hooped Warm Oak Wooden Barrel with Brass Tap Spigot Isometric Storybook Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm weathered oak staves, rich chestnut wood grain, matte dark slate iron hoops, polished antique brass tap spigot, espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one sturdy classic oak wooden barrel bound with dark iron hoops and fitted with a small antique brass tap spigot viewed from a clean 3/4 isometric angle, tailored for craft brewery and winery flyers, rustic hospitality menus, nautical pirate sets, and casual game art. Match the exact crisp uniform warm dark-brown outlines and clean cel-shaded oak-and-iron finish of classic wooden treasure chests: slightly bulging vertical oak planks with tidy woodgrain lines, four riveted matte-slate iron bands, and a compact gleaming antique-brass front spigot. Keep the wood staves cleanly unbranded with zero brewery stamps or burned-in text. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "wine glass next to barrel, spilled liquid puddle, cellar stone wall, stamped text, XXX letters, vintage grapes pile, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Uses the exact oak-plank + riveted dark-iron band visual grammar proven by the user's 6-download Padlocked Wooden Chest.",
+        "art_direction": "3/4 isometric dark-brown outlined cel-vector oak barrel with riveted iron hoops and brass spigot on pure #FFFFFF white.",
+        "buyer_persona": "Craft breweries, wineries, cider houses, rustic pub menu designers, and maritime/fantasy game UI studios.",
+        "buyer_use_case": "Brewery/winery spot icon, rustic dining flyer clipart, pirate/tavern game asset, or artisan craft sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated wooden oak barrel clipart across 1,281 historical repo themes.",
+        "metadata_seed_keywords": [
+          "wooden oak barrel clipart",
+          "iron hoop cask vector",
+          "isometric tavern barrel",
+          "winery brewery icon",
+          "isolated white background",
+          "brass tap wooden keg",
+          "storybook nautical prop",
+          "rustic cellar clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Carved Wooden Ships Steering Wheel Helm with Brass Hub and Coiled Rope Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Antique Brass-Mounted Sand Hourglass Timer with Flowing Golden Sand Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished antique brass frame, warm carved mahogany endcaps, crystal pale-aqua glass bulbs, luminous golden sand, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one classic standing antique brass and mahogany sand hourglass timer centered in clean straight front elevation, designed for time-management presentations, productivity apps, countdown promos, and adventure games. Render with crisp uniform warm dark-brown outlines and refined cel-shaded wood-and-brass finishes matching vintage nautical instruments: turned circular mahogany wooden top and bottom bases joined by three slender polished antique-brass pillars, clear pinched glass double-bulb with crisp white reflection highlights, and warm golden sand pouring smoothly in a fine stream into a neat conical mound in the lower bulb. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "clock dial numbers, digital timer, desk surface, tilted falling glass, cracked glass, floating dust outside frame, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Natural companion to the antique brass Pocket Compass & Spyglass in identical warm wood-and-brass cel-vector grammar.",
+        "art_direction": "Centered front-view dark-brown outlined cel-vector mahogany and brass hourglass with golden sand on pure #FFFFFF white.",
+        "buyer_persona": "Corporate productivity & consulting presenters, SaaS countdown/deadline marketers, educators, and game UI studios.",
+        "buyer_use_case": "Time-management slide icon, limited-time offer graphic, productivity app illustration, or game timer asset.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit vintage hourglass clipart; massive evergreen B2B and educational demand on Dreamstime & Adobe Stock.",
+        "metadata_seed_keywords": [
+          "antique hourglass clipart",
+          "brass sand timer vector",
+          "time management icon",
+          "golden sand glass",
+          "isolated white background",
+          "vintage productivity art",
+          "storybook timer prop",
+          "mahogany hourglass"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Open Antique Brass Nautical Pocket Compass with Eight-Point Wind Rose Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Canvas and Saddle-Leather Explorer Backpack with Rolled Wool Blanket Isometric Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm olive-khaki waxed canvas, saddle tan leather straps, burnished brass buckles, muted terracotta-and-cream rolled blanket",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one classic vintage canvas and leather explorer hiking backpack with a tidy rolled wool blanket strapped neatly beneath the top flap, viewed from an inviting 3/4 isometric angle, crafted for outdoor adventure blogs, camping guides, summer camp flyers, back-to-school kits, and travel game inventories. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded texture: sturdy olive-khaki waxed canvas main pack with twin side pockets, stitched saddle-tan leather flap straps fastened by small gleaming brass buckles, and a compact rolled terracotta-and-cream striped wool blanket buckled neatly on top. Keep completely unbranded with zero patches or text. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "national park patch text, brand logo tag, hiking boots beside bag, forest background, trekking poles touching edge, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the adventure-explorer cluster (compass, map, telescope) into evergreen hiking, camping & travel clipart.",
+        "art_direction": "3/4 isometric dark-brown outlined cel-vector khaki canvas and leather backpack with rolled striped blanket on pure #FFFFFF white.",
+        "buyer_persona": "Outdoor travel bloggers, camping & glamping brands, school/summer-camp organizers, and adventure game UI teams.",
+        "buyer_use_case": "Hiking checklist icon, travel packing infographic, summer camp flyer clipart, or RPG inventory bag graphic.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit vintage explorer backpack clipart; versatile across travel, outdoor, school, and gaming niches.",
+        "metadata_seed_keywords": [
+          "explorer backpack clipart",
+          "vintage canvas rucksack",
+          "camping hiking bag vector",
+          "isometric travel pack",
+          "isolated white background",
+          "leather strap backpack",
+          "outdoor adventure icon",
+          "rolled blanket rucksack"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Unrolled Vintage Parchment Treasure Map Scroll with Red Dotted Trail and Wax Seal Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Storybook Stone Medieval Castle Keep Turret with Fluttering Coral Pennant Flags Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm limestone cream stone, muted slate-blue conical roofs, festive coral-red pennant flags, sturdy mahogany arched gate, mossy sage tuft",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one compact fairy-tale stone medieval castle keep with twin round corner turrets and fluttering coral pennant flags viewed from an inviting 3/4 isometric angle, designed for children's books, board-game maps, kids' birthday invitations, and fantasy app UI. Render with crisp uniform warm dark-brown outlines and clean matte cel-shaded architectural detail matching classic storybook ships and chests: neatly fitted warm limestone masonry blocks, sturdy arched dark-oak iron-studded entrance gate, crenellated battlements, pointed slate-blue shingled turret spires topped with tiny billowing coral-red triangular pennants, and a minimal tidy grass-edge base curve strictly self-contained under the stone foundation. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "full green hill landscape, blue sky, clouds, moat river stretching wide, dragon, knight figures, Disney castle silhouette, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Matches the exact warm storybook dark-brown outline & cel shading of the 37-download Pirate Ship & 25-download Treasure Chest.",
+        "art_direction": "3/4 isometric storybook cel-vector stone medieval castle keep with slate-blue spire roofs on pure #FFFFFF white.",
+        "buyer_persona": "Children's publishers, board/mobile game UI studios, kids' party stationery sellers, and educational storytelling apps.",
+        "buyer_use_case": "Fairy-tale invitation centerpiece, board-game map landmark icon, nursery print element, or storybook spot art.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated fairy-tale castle clipart; original generic medieval keep silhouette avoiding copyrighted landmarks.",
+        "metadata_seed_keywords": [
+          "storybook castle clipart",
+          "medieval stone tower vector",
+          "fantasy castle keep icon",
+          "isometric fairy tale",
+          "isolated white background",
+          "turret coral flag castle",
+          "kids book illustration",
+          "board game landmark"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Red-and-White Striped Stone Coastal Lighthouse on Tiny Rocky Wave Island Isolated Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Burnished Gold Laurel Championship Trophy Cup on Polished Mahogany Base Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished championship gold, bright warm gold specular gleam, rich mahogany pedestal wood, antique bronze plaque, dark brown outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one gleaming classic two-handled golden championship trophy cup mounted on a stepped mahogany wood base in clean straight front elevation, crafted for employee recognition decks, corporate award slides, sports club flyers, gamified education badges, and achievement UI. Render with crisp uniform warm dark-brown outlines and rich matte-plus-cel gold shading directly matching royal-crown and treasure-chest game art: sculpted flaring golden chalice with graceful curved side handles, delicate embossed golden laurel-leaf accent band around the cup belly, and a tiered polished mahogany wood plinth featuring a completely blank smooth brass nameplate with zero numbers or engravings. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "number 1, Winner text, engraved letters, confetti explosion touching edges, stars background, ribbon banner text, athlete, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the golden cel-shaded game reward aesthetic of the 25-download Treasure Chest & Royal Crown into universal B2B/education awards.",
+        "art_direction": "Centered front-view dark-brown outlined cel-vector golden championship trophy cup on mahogany base over pure #FFFFFF white.",
+        "buyer_persona": "HR & corporate awards teams, ed-tech gamification designers, sports event organizers, and presentation slide creators.",
+        "buyer_use_case": "Achievement/winner slide icon, leaderboard trophy UI graphic, recognition certificate spot art, or award sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit classic golden trophy cup clipart; strictly blank nameplate for effortless international commercial reuse.",
+        "metadata_seed_keywords": [
+          "gold trophy cup clipart",
+          "championship award vector",
+          "winner achievement icon",
+          "mahogany base trophy",
+          "isolated white background",
+          "game reward cup art",
+          "corporate recognition",
+          "golden chalice clipart"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Corked Glass Message Bottle with Blank Rolled Parchment Scroll on Stylized Blue Waves Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent sea-glass aqua, warm natural cork brown, aged cream rolled scroll, crimson ribbon tie, fresh coastal blue wave",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one vintage sea-glass bottle sealed with a natural cork stopper holding a neatly rolled blank cream parchment scroll tied with a crimson ribbon, bobbing gently at a slight tilt atop a compact self-contained stylized coastal-blue scalloped water wave base, tailored for coastal wedding stationery, newsletter and contact icons, children's adventure books, and nautical cards. Match crisp uniform warm dark-brown outlines and clean matte cel shading: rounded translucent pale sea-glass bottle showing clean white glass highlights and the neatly tied blank parchment scroll inside (strictly zero writing or visible lines on the paper), cradled tightly by a small turquoise-and-cerulean wave crescent. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "handwriting on scroll, SOS text, Help letters, ocean horizon, beach sand, palm island, splashing droplets, blue sky, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Unites the exact neat self-contained blue wave base of the 37-download Pirate Ship with warm nautical storybook charm.",
+        "art_direction": "Storybook cel-vector corked sea-glass message bottle with blank ribbon-tied scroll on compact blue waves over pure #FFFFFF white.",
+        "buyer_persona": "Coastal wedding stationery studios, newsletter/contact web designers, children's publishers, and nautical sticker makers.",
+        "buyer_use_case": "Contact/newsletter visual metaphor, seaside wedding invite spot art, kids' storybook prop, or maritime clipart.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit message-in-a-bottle clipart; strictly blank scroll inside avoids any text/gibberish generation risk.",
+        "metadata_seed_keywords": [
+          "message in bottle clipart",
+          "corked glass scroll vector",
+          "nautical wave bottle",
+          "sea glass illustration",
+          "isolated white background",
+          "storybook ocean bottle",
+          "coastal stationery icon",
+          "pirate adventure bottle"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Unrolled Vintage Parchment Treasure Map Scroll with Red Dotted Trail and Wax Seal Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Carved Wooden Nordic Sailboat with Red-and-White Striped Sail and Round Shields on Blue Waves Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm carved chestnut oak hull, bold crimson and cream striped square sail, antique gold trim, teal and mustard round shields, coastal blue wave",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one stylized historical Nordic carved wooden longship sailboat gliding cleanly atop a neat, compact self-contained stylized coastal-blue scalloped water wave base, built for museum kids' worksheets, adventure board games, storybook publishing, and maritime branding. Directly match the winning uniform warm dark-brown outlines, warm oak hull shading, billowing canvas sail depth, and compact turquoise-and-cerulean wave ribbon of classic storybook ships: sweeping curved carved-oak hull with an ornamental spiral wooden prow, single plump square sail in bold crimson-red and warm cream vertical stripes, a neat row of four colorful round wooden shields in teal, mustard gold, and coral along the gunwale, and tidy oars tucked neatly along the hull. Strictly omit skull flags, weapons, or crew figures. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "pirate skull flag, warriors, vikings people, axes, swords, ocean horizon, full sky, runes lettering, dark violent storm, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct fresh historical-ship remix of the user's #2 best-seller Pirate Ship (37 downloads; 64 combined ship downloads) without duplicating pirate ships.",
+        "art_direction": "Storybook dark-brown outlined cel-vector carved Nordic wooden sailboat with red-and-cream striped sail on compact blue waves over pure #FFFFFF white.",
+        "buyer_persona": "Children's history & educational publishers, board-game creators, Scandinavian travel marketers, and casual game studios.",
+        "buyer_use_case": "Kids' history worksheet spot art, adventure board-game token, storybook nautical illustration, or sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit Nordic wooden sailboat clipart capturing the user's highest-performing ship silhouette in a fresh peaceful genre.",
+        "metadata_seed_keywords": [
+          "nordic wooden ship clipart",
+          "striped sail longship",
+          "storybook boat on waves",
+          "historical sailboat vector",
+          "isolated white background",
+          "red white sail boat",
+          "educational history ship",
+          "nautical adventure art"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Classic Coral-Red and Cream Harbor Tugboat on Stylized Blue Waves Isolated Illustration",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Glowing Faceted Sapphire-Blue Crystal Geode Cluster in Matte Slate Stone Isometric Game Clipart",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "2027 luminous sapphire blue, pale ice-cyan crystal facet highlight, deep royal indigo core, matte warm charcoal slate base, dark brown outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 vibrant storybook game-ready editorial illustration of one sculptural cluster of tall faceted sapphire-blue quartz crystals growing cleanly upward from a compact chunk of matte slate-gray stone viewed from an inviting 3/4 isometric angle, designed for casual mobile game collectibles, holistic wellness and geology infographics, and stationery stickers. Render with crisp uniform warm dark-charcoal outlines and clean matte-plus-cel crystalline shading: five hexagonal pointed crystal prisms of varying heights catching crisp pale ice-blue and luminous 2027 cobalt-sapphire facet reflections, anchored cleanly into a tidy faceted warm charcoal mineral base with zero loose pebbles or floating dust. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, long text, paragraphs, letters, numbers, signs, logos, brand badges, license plates, watermarks, people, or borders.",
+      "negative_prompt": "purple amethyst cave wall, neon outer glow halo, floating star sparkles near edges, dirt ground, hands, text, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends the user's game-ready cel-vector Treasure Chest aesthetic into top-selling RPG collectible gems & 2027 Luminous Blue wellness icons.",
+        "art_direction": "3/4 isometric cel-vector faceted luminous sapphire crystal cluster in compact slate stone on pure #FFFFFF white.",
+        "buyer_persona": "Mobile & indie game UI studios, crystal/wellness retail brands, geology educators, and sticker pack creators.",
+        "buyer_use_case": "Game collectible gem icon, wellness brand spot illustration, science/mineral flashcard, or stationery sticker.",
+        "dreamstime_fit": "Single 1:1 4K isolated commercial object on spotless #FFFFFF white with >=15% clean margin, zero text/long text, and zero trademarks—ready for both Adobe Stock and Dreamstime JPEG.",
+        "differentiation_reason": "Zero-hit isolated sapphire crystal cluster clipart aligned with WGSN 2027 Luminous Blue color trend.",
+        "metadata_seed_keywords": [
+          "sapphire crystal clipart",
+          "blue quartz cluster vector",
+          "isometric game gem icon",
+          "mineral geode illustration",
+          "isolated white background",
+          "luminous blue crystal",
+          "rpg collectible stone",
+          "wellness crystal art"
+        ],
+        "remixed_from": {
+          "source_file": "agy_image_clipart_portfolio_20261215_r152554.json",
+          "source_theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+          "mode": "style_expand"
+        },
+        "content_style": "isolated_clipart"
+      }
+    }
+  ]
+}

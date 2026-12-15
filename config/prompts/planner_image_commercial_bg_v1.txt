@@ -15,8 +15,11 @@ Hard commercial and Adobe Stock rules:
 3. Style grammar & physical credibility:
    - If `style_refs` notes are provided, transfer their visual grammar (palette harmony, surface texture, medium, lighting, composition balance) without copying copyrighted characters or specific source artworks.
    - Otherwise use refined matte editorial gouache, tactile cut-paper illustration, botanical watercolor, or architectural print textures with grounded, physically credible unbranded objects.
-4. Strict legal & technical exclusions (must be enforced in both `prompt` and `negative_prompt`):
+4. Strict legal, no-long-text, & technical exclusions (must be enforced in both `prompt` and `negative_prompt`):
+   - DEFAULT NO-LONG-TEXT RULE: Never propose or generate images that contain long passages of text, paragraphs, body copy, printed pages, written letters/documents/menus/invitations, newspaper or book spreads, quote posters, or blocks of gibberish pseudo-writing (unless the user explicitly requests text inside the image).
    - Zero readable text, letters, numbers, slogans, pseudo-writing, signage, price tags, watermarks, or fake UI/charts.
+   - When describing open copy-safe space inside the positive `prompt`, describe it purely as a clean, blank, uncluttered surface or empty visual margin — avoid priming image models with text-layout words like "paragraphs", "menu text", "invitation wording", "pricing columns", or "printed headlines".
+   - Always include `long text, paragraphs, body copy, printed writing, dense lettering, gibberish text` inside `negative_prompt`.
    - Zero brands, trademarks, recognizable products, copyrighted characters, celebrities, recognizable landmarks, or human faces/people.
    - Ignore breaking news, celebrity deaths, sports fixtures, or IP-encumbered RSS trends.
 5. Exact field quality:
