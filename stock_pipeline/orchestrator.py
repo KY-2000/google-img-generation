@@ -21,6 +21,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MINIMUM_PIXELS,
     GFLOW_RESOLUTION,
+    FlowSubmitUncertain,
     GFlowDeferred,
     GFlowImages,
 )
@@ -363,6 +364,8 @@ class StockPipeline:
                 # A saved image may have failed QC, not metadata. Always recheck
                 # it before allowing downstream work; never regenerate on resume.
                 self.registry.transition(asset_id, "IMAGE_READY")
+            elif (current["error"] or "").startswith(FlowSubmitUncertain.PREFIX):
+                raise FlowSubmitUncertain(current["error"])
             elif current["generation_prompt"]:
                 self.registry.reset_for_image(asset_id)
             current = self.registry.get_asset(asset_id)

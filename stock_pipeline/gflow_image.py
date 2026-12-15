@@ -628,6 +628,12 @@ class FlowImageModelUnavailable(RuntimeError):
     """Flow's model picker refused the explicitly selected image model."""
 
 
+class FlowSubmitUncertain(RuntimeError):
+    """The generation request may already have created an image in Flow."""
+
+    PREFIX = "Check the Flow project before retrying this asset."
+
+
 class FlowPatchrightUnavailable(RuntimeError):
     """Requested patchright browser engine is not installed in the gflow environment (exit 24)."""
 
@@ -835,10 +841,17 @@ class GFlowImages:
             result = subprocess.run([self._executable, "image", *args], **run_kwargs)
         except subprocess.TimeoutExpired as exc:
             output = self._error_output(exc.stderr, exc.stdout)
-            raise RuntimeError(f"{stage} timed out after {timeout} seconds{output}") from exc
+            message = f"{stage} timed out after {timeout} seconds{output}"
+            if stage == "gflow generation":
+                raise FlowSubmitUncertain(f"{FlowSubmitUncertain.PREFIX}\n{message}") from exc
+            raise RuntimeError(message) from exc
         if result.returncode:
             output = " ".join(f"{result.stderr} {result.stdout}".split())
             message = f"{stage} failed (exit {result.returncode}){self._error_output(result.stderr, result.stdout)}"
+            if stage == "gflow generation" and result.returncode == 9 and (
+                re.search(r'"next_action"\s*:\s*"reconcile"', output) or "of clicking submit" in output
+            ):
+                raise FlowSubmitUncertain(f"{FlowSubmitUncertain.PREFIX}\n{message}")
             if result.returncode == 24 and (
                 self._effective_browser_engine == GFLOW_ENGINE_PATCHRIGHT
                 or "patchright" in output.lower()
@@ -1285,9 +1298,9 @@ class GFlowImages:
                     on_result=on_result,
                     on_wait=on_wait,
                 )
-            except FlowImageModelUnavailable:
+            except (FlowImageModelUnavailable, FlowSubmitUncertain) as exc:
                 chosen.status = "ready"
-                chosen.last_stage = "模型不可用"
+                chosen.last_stage = "待核对 Flow 结果" if isinstance(exc, FlowSubmitUncertain) else "模型不可用"
                 self._emit_profile_status()
                 raise
             except FlowActivityRejected as exc:
@@ -1523,7 +1536,7 @@ class GFlowImages:
             except (OSError, RuntimeError, ValueError) as exc:
                 if on_result is not None and operation is not None and self._executable is not None:
                     on_result(operation, "failed")
-                if isinstance(exc, FlowImageModelUnavailable):
+                if isinstance(exc, (FlowImageModelUnavailable, FlowSubmitUncertain)):
                     raise
                 if not self.allow_fallback:
                     if self._executable is None or isinstance(exc, FlowActivityRejected):

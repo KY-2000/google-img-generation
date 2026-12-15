@@ -113,6 +113,22 @@ class GFlowProfileParsingAndDetectionTests(unittest.TestCase):
 
 
 class GFlowMultiProfileRotationTests(unittest.TestCase):
+    def test_post_submit_timeout_stops_before_retry_or_fallback(self):
+        pacing = GFlowPacing(profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        problem = '{"problem":{"charged":"maybe","next_action":"reconcile"}}'
+        for profiles in ((), ("acc1", "acc2")):
+            with (
+                self.subTest(profiles=profiles),
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 9, "", problem)) as run,
+            ):
+                client = GFlowImages("gemini-nano-banana-3", profiles=profiles, pacing=pacing)
+                with self.assertRaisesRegex(RuntimeError, "Check the Flow project"):
+                    client.generate(asset_id="AST000001", prompt="studio shot", aspect_ratio="1:1",
+                                    thinking_level=None, progress=mock.Mock())
+                run.assert_called_once()
+                self.assertTrue(all(state["status"] == "ready" for state in client.profile_snapshots()))
+
     def test_nano3_uses_native_original_with_or_without_profiles(self):
         def native_output(cmd, **_kwargs):
             self.assertEqual(cmd[2], "t2i")

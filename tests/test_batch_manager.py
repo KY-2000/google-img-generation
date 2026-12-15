@@ -637,6 +637,20 @@ class ManagerTests(unittest.TestCase):
             self.assertIn(line, activity)
         self.assertNotIn("-sensitive", activity)
 
+    def test_gflow_post_submit_timeout_is_held_on_restart(self):
+        self.write("flow.json", self.production("Flow"))
+        self.generate = Mock(side_effect=self.generate)
+        timeout = SimpleNamespace(returncode=9, stdout="", stderr='{"problem":{"next_action":"reconcile"}}')
+        with (patch("shutil.which", return_value="gflow-test.exe"),
+              patch("subprocess.run", return_value=timeout) as run):
+            first = self.run_batch(image_model="gemini-nano-banana-3", prefer_gflow=True)
+            resumed = self.run_batch(image_model="gemini-nano-banana-3", prefer_gflow=True)
+        self.assertEqual(first["failed_assets"], 1)
+        self.assertEqual(resumed["failed_assets"], 1)
+        self.assertIn("Check the Flow project", resumed["queues"][0]["last_error"])
+        run.assert_called_once()
+        self.generate.assert_not_called()
+
     def test_gflow_retries_without_thinking_level_only_when_flow_has_no_control(self):
         self.write("flow.json", self.production("Flow", two=True))
         self.generate = Mock(side_effect=self.generate)
