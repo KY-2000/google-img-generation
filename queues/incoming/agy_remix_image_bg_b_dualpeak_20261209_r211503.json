@@ -1,0 +1,113 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_BG_B_20261209_r211503",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:03+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 5 style-locked remix of agy_remix_image_bg_20261204_r101602.json preserving item 1's 16:9 matte editorial gouache right-42% stationery flat-lay / left-58% copy-space architecture and item 2's 9:16 translucent botanical watercolor fluted glass bud vases / upper-60% copy-space layout, adapted to Q1 2027 romantic Valentine's Day blank wax-sealed love letters with silk ribbon and rosebuds plus deep burgundy ranunculus and blush sweet-pea stems in fluted glass vases, completely distinct from r124441, r101602, r111003, r170503, and festivals_r210503.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_bg_20261204_r101602.json",
+      "source_run_id": "TF_REMIX_BG_20261204_r101602",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "remix_image_bg_20261202_r124441.json",
+        "agy_remix_image_bg_20261204_r101602.json",
+        "agy_remix_image_bg_b_20261209_r111003.json",
+        "agy_remix_image_bg_b_20261209_r170503.json",
+        "agy_remix_image_bg_b_festivals_20261209_r210503.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Lock item 1's 16:9 matte editorial gouache right-anchor correspondence flat-lay and item 2's 9:16 cold-press watercolor fluted glass-vase windowsill composition 1:1 while shifting subjects and palettes to romantic Q1 2027 Valentine's Day wax-sealed love letters and deep-burgundy ranunculus with blush sweet peas.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Valentines Stationery & Gifting",
+      "theme": "Romantic Valentines Wax-Sealed Love Letters, Silk Ribbon and Rosebuds Flat-Lay Right-Anchor Hero Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm blush-cream cotton board, soft dusty-rose cotton envelope, deep burgundy sealing wax, raw antique-blush silk ribbon, velvety crimson rosebud, burnished brass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Horizontal 16:9 commercial background illustration in refined matte editorial gouache and tactile print texture on fine cold-press cotton board crafted for Q1 2027 Valentine's Day websites, stationery suites, gifting headers, and newsletters. The left 58 percent forms a continuous, quiet, lightly textured warm blush-cream copy-safe surface free of clutter for crisp editorial headlines. Anchored cleanly along the right 42 percent is a cohesive overhead studio flat-lay of strictly unbranded romantic correspondence objects: two layered blank deckle-edge ivory and dusty-rose cotton envelopes with zero addresses or calligraphy, sealed cleanly by one smooth unembossed deep-burgundy wax seal bearing strictly zero letters or monograms, a loosely coiled spool of raw-edge blush silk ribbon trailing across the paper edge, a turned wooden-and-brass sealing handle, and three fresh velvety crimson and blush garden rosebuds with muted-sage leaves. Soft directional morning light casts gentle shadows across the cotton grain. Deliver one opaque full-bleed raster background strictly free of text, calligraphy, stamps, letters, monograms, logos, people, hands, watermarks, or collage panels.",
+      "negative_prompt": "readable text, calligraphy, handwriting, addresses, postage stamps, monograms, carved symbols on wax seal, brand logos, trademarks, watermarks, plastic hearts, people, hands, faces, 4-panel grid, collage, cluttered left side, harsh neon red, glossy 3D plastic render",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte editorial gouache and tactile print texture on cold-press cotton board with soft morning shadows highlighting blank deckled Valentine envelopes, an unembossed burgundy wax seal, silk ribbon, and garden rosebuds.",
+        "buyer_persona": "Boutique stationery brands, luxury Valentine gift retailers, floral delivery marketers, and romantic lifestyle editorial agencies.",
+        "buyer_use_case": "Valentine's Day website hero banner, romantic stationery suite header, boutique gifting email banner, or seasonal event landing page.",
+        "copy_space": "Left 58% reserved as a continuous, quiet warm blush-cream cotton-board field with low surface contrast for crisp burgundy or charcoal headlines.",
+        "differentiation_reason": "Updates the right-anchor correspondence flat-lay beyond source buttercream-sage spring stationery and Hanukkah menorah candles into romantic Q1 Valentine deckled envelopes, burgundy wax, and rosebuds.",
+        "metadata_seed_keywords": [
+          "valentines love letters flat lay",
+          "burgundy wax seal gouache",
+          "silk ribbon rosebuds hero",
+          "romantic stationery copy space",
+          "horizontal valentines web banner"
+        ],
+        "trend_signal": "Peak Q1 2027 quiet-luxury Valentine's Day retail demand celebrating tactile heirloom correspondence, blank wax-sealed envelopes, and silk ribbon.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Handmade Spring Stationery Envelope and Beeswax Seal Flat-Lay Right-Anchor Hero Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical Floristry & Valentines Retail",
+      "theme": "Hand-Painted Deep Burgundy Ranunculus and Blush Sweet-Pea Stems in Fluted Glass Vases Valentines Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm blush-ivory cotton paper, deep burgundy merlot ranunculus, ruffled blush-pink sweet pea, pearl cream petal, translucent clear fluted glass, muted eucalyptus sage",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Vertical 9:16 commercial background illustration in translucent hand-painted botanical watercolor and delicate mineral-pigment wash on textured cold-press cotton paper crafted for Q1 2027 Valentine's Day florist promotions, romantic mobile stories, dinner invitations, and gift-guide announcements. The upper 60 percent is a continuous, calm, uncluttered warm blush-ivory paper field with soft natural window-light falloff and generous top and side mobile UI safe margins for clean vertical copy placement. Grounded gracefully in the lower 38 percent along a pale warm-linen windowsill ledge is a cohesive romantic still life of three unbranded vertically fluted clear and subtle rose-tinted glass bud vases of staggered heights holding richly layered deep-burgundy and merlot ranunculus blossoms, airy ruffled blush-pink and pearl-ivory sweet-pea stems with delicate curling tendrils, and slender muted-sage foliage standing in luminous clear water with submerged stem refractions. Soft diffused morning daylight illuminates fluted glass highlights and organic watercolor granulation across the cotton tooth. Deliver one opaque full-bleed raster background strictly free of text, letters, numbers, florist tags, labels, hearts, logos, people, faces, watermarks, or split panels.",
+      "negative_prompt": "readable text, letters, numbers, florist tags, price labels, cartoon hearts, brand logos, trademarks, watermarks, fake UI, people, hands, faces, 4-panel grid, collage, cluttered upper half, harsh neon pink, cartoon outlines, dried brown petals",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent botanical watercolor and delicate mineral-pigment granulation on cold-press cotton paper uniting vertically fluted glass bud vases, deep-burgundy ranunculus, and blush sweet-pea stems.",
+        "buyer_persona": "Luxury floral boutiques, Valentine's Day gifting retailers, romantic hospitality marketers, and social story template designers.",
+        "buyer_use_case": "Vertical 9:16 Valentine florist mobile story, romantic bouquet preorder ad, dinner invitation backdrop, or seasonal lifestyle greeting.",
+        "copy_space": "Upper 60% maintained as a quiet, continuous warm blush-ivory watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Distinguishes from source peach ranunculus and Mid-Autumn white lotus by pairing moody deep-burgundy ranunculus and ruffled blush sweet peas in vertically fluted Valentine glass vases.",
+        "metadata_seed_keywords": [
+          "burgundy ranunculus watercolor vertical",
+          "blush sweet pea fluted vase",
+          "valentines floral story backdrop",
+          "romantic botanical copy space",
+          "cold press floristry illustration"
+        ],
+        "trend_signal": "High Q1 2027 editorial Valentine floristry demand pairing moody merlot-burgundy ranunculus with airy ruffled blush sweet-pea stems.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_bg_20261204_r101602.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Peach Ranunculus and White Freesia in Ribbed Glass Vases Spring Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_CRAWLER_20261209_r211501",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:01+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 4 style-locked 1:1 batch remix of agy_image_crawler_20261207_r115101.json (13 assets: 8x 16:9, 5x 9:16) for the Dual Peak-Season Combo (Q1 Valentine's Day 2027 + Q3–Q4 Aesthetic Autumn Harvest & Thanksgiving), locking every item's distinct physical craft medium—cyanotype sun-print, metallic foil engraving gift wrap, heirloom Chantilly needle-lace stationery, handwoven textile wallpaper, matte-brushed architectural walnut timber, brushed anodized rose-copper metal, honed Italian breccia stone, sunlit terracotta pedestal stage, wood-fired Tenmoku pottery glaze, palette-knife impasto canvas, hand-embroidered crewelwork linen, pressed-botanical watercolor wash, and gouache-ink culinary menu—with strict zero-text discipline and zero overlap against r115101, r111001, r170501, or festivals_r210501.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_image_crawler_20261207_r115101.json",
+      "source_run_id": "TF_AGY_CRAWLER_20261207_r115101",
+      "remix_round": 4,
+      "avoided_prior_remixes": [
+        "agy_remix_image_crawler_20261209_r111001.json",
+        "agy_remix_image_crawler_20261209_r170501.json",
+        "agy_remix_image_crawler_festivals_20261209_r210501.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Lock all 13 physical craft media, studio lighting rigs, camera geometry, and copy-space or seamless-repeat architectures 1:1 while shifting subjects and palettes to Dual Peak-Season Q1 Valentine's Day 2027 and Q3–Q4 Aesthetic Autumn Harvest & Thanksgiving commercial themes with strict zero-text discipline and zero overlap against prior rounds.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Autumn Botanical & Poster Design",
+      "theme": "Prussian-Blue Cyanotype Sun-Print Autumn Oak-Leaf and Acorn Branch Vertical Poster Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Prussian cyanotype blue, mineral cobalt indigo, sun-bleached chalk ivory, translucent pale-cerulean halo, raw cotton cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal botanical cyanotype sun-print autumn background crafted for gallery exhibition posters, harvest book covers, artisanal apothecary mobile stories, and Q3–Q4 editorial announcements. Print onto a full-bleed sheet of heavy cold-press 100-percent cotton watercolor paper hand-coated in velvety deep Prussian-blue and mineral cobalt-indigo iron-salt emulsion displaying authentic hand-brushed pigment grain and crisp archival paper tooth. Anchor delicate, luminous chalk-ivory photogram silhouettes rising organically across the lower 36 percent from the bottom edge: gracefully curving autumn oak branches laden with finely lobed oak leaves showing translucent venation, clustered capped acorns on gnarled twigs, and airy drifting autumn seed wisps revealing authentic sun-print edge feathering and pale-cerulean mid-tone halos. Reserve the entire upper 62 percent as a serene, continuous, richly textured Prussian-blue emulsion field with generous top and side mobile-safe margins so crisp white or pale-gold serif headlines read effortlessly. Illuminate evenly with flat gallery studio daylight. Deliver one opaque full-bleed raster background strictly free of text, letters, numbers, borders, frames, logos, watermarks, or people.",
+      "negative_prompt": "text, typography, letters, numbers, logos, watermarks, white border frame, polaroid border, cluttered upper half, neon cyan glow, flat digital vector leaves, glossy plastic surface, collage grid, human hands, signatures",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Authentic iron-salt Prussian-blue cyanotype photogram on heavy cold-press cotton paper featuring hand-brushed emulsion grain and chalk-ivory autumn oak-leaf and acorn branch silhouettes.",
+        "buyer_persona": "Autumn exhibition designers, literary publishers, artisanal skincare brands, and seasonal editorial mobile story creators.",
+        "buyer_use_case": "Vertical 9:16 autumn gallery poster, seasonal book jacket backdrop, harvest workshop flyer, or boutique mobile story cover.",
+        "copy_space": "Upper 62% continuous deep Prussian-blue emulsion field with uniform tactile cotton grain and mobile-safe margins for crisp white or gold headlines.",
+        "differentiation_reason": "Replaces the source Queen Anne's lace cyanotype and prior r111001/r170501/r210501 sun-prints with an autumn oak-leaf and capped-acorn branch photogram tailored to Q3–Q4 editorial campaigns.",
+        "metadata_seed_keywords": [
+          "autumn cyanotype oak leaf",
+          "prussian blue acorn print",
+          "botanical photogram poster",
+          "fall vertical copy space",
+          "cotton paper sun print"
+        ],
+        "trend_signal": "High Q3–Q4 2027 quiet-luxury autumn editorial demand pairing Prussian-blue archival cyanotypes with woodland oak-and-acorn iconography.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Botanical Luminous-Blue Cyanotype Sun-Print Queen Annes Lace Vertical Poster Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Deep Espresso-Plum and Antique Copper-Foil Heirloom Pumpkin Harvest Luxury Gift Wrap Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "matte deep espresso plum, brushed antique copper foil, warm burnished bronze highlight, dark aubergine shadow, muted rose-copper mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K horizontal 16:9 seamless edge-to-edge luxury autumn gift wrap and Thanksgiving boutique packaging pattern printed on heavy matte deep espresso-plum uncoated cotton wrapping paper. Distribute finely detailed antique brushed copper-foil metallic botanical engravings evenly across the entire surface: fluted heirloom pumpkins and slender harvest gourds, curling vine tendrils, graceful autumn oak and maple leaves, clustered acorns, and delicate scattered harvest seed dots arranged in a balanced, harmonious all-over repeating rhythm with generous dark espresso-plum breathing space between motifs. Render crisp letterpress-style brushed antique-copper foil ink catching soft, even overhead diffused studio light with refined satin burnished-bronze luster, strictly avoiding harsh chrome mirror glare, bright cartoon orange hues, gaudy glitter flecks, or flat digital clipping. Maintain perfectly flat top-down geometry and seamless tileable motif continuity across all four borders with zero paper folds, ribbons, shadows, or perspective skew. Deliver one opaque full-bleed raster pattern strictly free of text, letters, logos, watermarks, boxes, or frames.",
+      "negative_prompt": "text, typography, letters, numbers, logos, watermarks, bright cartoon orange, jack-o-lantern faces, glitter confetti, harsh mirror chrome glare, wrapped gift box mockup, silk ribbon bow, creased paper folds, cartoon clipart, thick black outlines, perspective distortion, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-line antique brushed copper-foil metallic letterpress engraving of fluted heirloom pumpkins, curling tendrils, and autumn leaves printed on heavy matte deep espresso-plum uncoated cotton paper.",
+        "buyer_persona": "Luxury gourmet food brands, autumn gift-wrap publishers, Thanksgiving tableware boutiques, and seasonal hospitality packaging teams.",
+        "buyer_use_case": "Seamless autumn luxury gift wrapping paper, rigid harvest hamper box wrap, Thanksgiving wine-bag print, or seasonal hero background.",
+        "copy_space": "Full-bleed seamless all-over repeating copper-foil harvest pattern with balanced deep espresso-plum breathing space.",
+        "differentiation_reason": "Replaces the source obsidian silver pomegranate wrap and prior r111001/r170501/r210501 foil wraps with warm antique copper-foil heirloom pumpkins and autumn foliage on matte deep espresso-plum.",
+        "metadata_seed_keywords": [
+          "copper foil pumpkin wrap",
+          "espresso plum harvest pattern",
+          "seamless autumn gift paper",
+          "luxury thanksgiving packaging",
+          "heirloom gourd engraving print"
+        ],
+        "trend_signal": "Strong Q3–Q4 2027 upscale Thanksgiving and autumn gifting shift toward moody espresso-plum uncoated stocks stamped with warm antique copper-foil botanicals.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Seamless Midnight Obsidian and Antique Silver-Foil Pomegranate Luxury Gift Wrap Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Cards, Invitations & Borders",
+      "theme": "Heirloom Blush-Ivory Chantilly Heart-Lace Border on Deep Burgundy-Velvet Valentines Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep burgundy velvet wine, heirloom blush-ivory lace, warm antique pearl thread, dark merlot shadow, soft dusty rose mist",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 heirloom luxury Valentine's Day stationery and romantic invitation background crafted for Q1 2027 Valentine dinner menus, love-letter suites, bridal rehearsal cards, and upscale evening campaigns. Lay a flat full-bleed sheet of heavy, velvety matte deep burgundy-velvet cotton cardstock displaying fine archival deckled cotton tooth. Frame the lower third and softly accent the upper-left and upper-right corners with genuine, gossamer-fine heirloom blush-ivory Chantilly needle-lace fabric featuring scalloped romantic heart-lace arches, delicate botanical heart-filigree floral motifs, and sheer openwork mesh netting resting naturally flat against the rich burgundy paper. Reserve the entire central and upper-middle 62 percent completely clear, smooth, and uninterrupted deep burgundy-velvet cardstock so crisp ivory-ink, blush, or rose-gold calligraphy and Valentine event titles read with museum-grade romance. Illuminate with soft, even diffused overhead studio daylight casting only whisper-thin realistic thread shadows. Deliver one opaque full-bleed raster background strictly free of text, names, dates, envelopes, plastic hearts, rings, logos, or watermarks.",
+      "negative_prompt": "text, Happy Valentines lettering, romantic wording, dates, monograms, names, envelopes, plastic hearts, stiff paper doily, harsh flash glare, cluttered center, neon pink, cartoon lace vector, white picture frame, mockups, hands, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat-lay macro photograph of gossamer-fine heirloom blush-ivory Chantilly heart-lace trim framing velvety matte deep burgundy-velvet cotton cardstock under soft gallery daylight.",
+        "buyer_persona": "Luxury Valentine stationery studios, fine-dining restaurant marketers, Etsy/Canva printable card sellers, and boutique floral gifting brands.",
+        "buyer_use_case": "Vertical 9:16 Valentine's Day dinner invitation, romantic mobile RSVP backdrop, luxury gift enclosure card, or evening prix-fixe menu cover.",
+        "copy_space": "Central and upper-middle 62% completely clear velvety matte deep burgundy-velvet cardstock calibrated for crisp ivory-ink or rose-gold calligraphy.",
+        "differentiation_reason": "Adapts the heirloom Chantilly lace flat-lay beyond source midnight-slate bridal lace and prior r111001/r170501/r210501 editions into blush-ivory Chantilly heart-lace on deep burgundy-velvet cotton.",
+        "metadata_seed_keywords": [
+          "burgundy velvet valentines card",
+          "blush ivory chantilly lace",
+          "heart lace stationery border",
+          "romantic vertical copy space",
+          "luxury valentines menu backdrop"
+        ],
+        "trend_signal": "Peak Q1 2027 quiet-luxury Valentine's Day stationery demand replacing bright novelty reds with heirloom blush-ivory lace layered over moody burgundy cotton stocks.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Ivory Chantilly Floral Lace Border on Deep Midnight-Slate Cotton Wedding Invitation Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Natural Handwoven Spiced-Cinnamon Boucle and Raw Hemp Autumn Interior Wallpaper Texture",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "spiced cinnamon rust, raw unbleached hemp oat, warm toasted nutmeg boucle, muted clove umber, matte parchment backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro architectural textile surface crafted for autumn hospitality interiors, cozy fall fashion lookbooks, organic packaging box wraps, and 3D architectural PBR wallcoverings. Fill the entire frame edge-to-edge with authentic handwoven spiced-cinnamon natural wool-cotton boucle yarns interlaced seamlessly with unbleached raw hemp bast fibers laminated flat onto warm parchment backing paper. Showcase finely textured horizontal cinnamon-rust looped boucle threads woven alongside tactile raw hemp stalks displaying warm autumn tonal nuance across spiced cinnamon, toasted nutmeg, raw oat hemp, and muted clove-umber slubs bound evenly by whisper-fine vertical ecru cotton warp threads. Capture genuine fibrous tactile softness, organic handloom weave irregularity, and comforting matte warmth without vertical panel seams, dark blotches, loose holes, wrinkles, or synthetic vinyl glare. Illuminate flatly and evenly with soft low-angle studio daylight so delicate micro-relief stays seamlessly tileable edge-to-edge and supports crisp cream or espresso typography. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, visible wallpaper seam line, stained blotches, torn frayed edges, open mesh holes, glossy vinyl sheen, dark corner vignette, room furniture, knit sweater folds, perspective tilt, border frame, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of handwoven spiced-cinnamon boucle weft yarns interlaced with unbleached raw hemp fibers under soft even low-angle studio daylight.",
+        "buyer_persona": "Autumn interior architects, 3D archviz material artists, cozy-luxury homeware brands, and seasonal packaging art directors.",
+        "buyer_use_case": "Seamless 3D PBR autumn wallcovering, fall retail website hero backdrop, artisanal packaging carton wrap, or editorial presentation background.",
+        "copy_space": "Uniform low-contrast handwoven spiced-cinnamon boucle and raw hemp surface across full 16:9 canvas ready for crisp cream or dark-espresso typography.",
+        "differentiation_reason": "Evolves the woven architectural wallcovering series beyond source oat sisal grasscloth and prior r111001/r170501/r210501 textiles into cozy autumn spiced-cinnamon boucle and raw hemp.",
+        "metadata_seed_keywords": [
+          "spiced cinnamon boucle texture",
+          "raw hemp autumn wallpaper",
+          "seamless woven wallcovering pbr",
+          "cozy fall textile backdrop",
+          "tactile interior surface scan"
+        ],
+        "trend_signal": "Surging Q3–Q4 2027 interior and e-commerce material trend pairing tactile spiced-cinnamon boucle loops with raw unbleached hemp fibers.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Seamless Natural Woven Warm Oat Grasscloth Luxury Interior Wallpaper Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Matte-Brushed Autumn American Walnut Chevron Timber Flooring Panel Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "deep autumn American walnut, roasted chestnut brown, warm smoky umber grain, muted caramel-amber undertone, matte oiled espresso seam",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down macro architectural flooring texture crafted for autumn interior visualization, luxury real-estate catalogs, bespoke furniture branding, and warm seasonal presentation decks. Fill the entire frame edge-to-edge with precision-milled 45-degree mitered chevron timber flooring panels crafted from genuine American black walnut, showing rich straight and subtle cathedral grain figure, delicate open walnut pores, and natural tonal warmth across roasted chestnut, smoky chocolate walnut, and toasted caramel-amber planks joined cleanly along whisper-thin precision micro-bevel seams. Render a refined wire-brushed matte natural-oil patina with understated tactile wood relief, strictly avoiding high-gloss polyurethane glare, harsh specular hotspots, wide dark gaps, iron nails, distressed scratches, or synthetic vinyl wood prints. Illuminate flatly and evenly with museum-grade diffused overhead studio light so the geometric chevron rhythm remains balanced, cohesive, and seamlessly tileable across all four borders while letting crisp ivory or champagne titles read cleanly. Deliver one flat opaque full-bleed raster texture strictly free of text, logos, watermarks, or frames.",
+      "negative_prompt": "text, logos, watermarks, high-gloss mirror lacquer glare, wide black gaps, rusty nails, splintered barn wood, rough tree bark, furniture legs, rugs, dark corner vignette, bright orange stain, synthetic vector wood, perspective skew, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down architectural macro of precision-milled matte-brushed American walnut chevron timber flooring panels lit evenly with museum-grade diffused overhead daylight.",
+        "buyer_persona": "3D architectural visualization artists, luxury interior designers, hospitality brand teams, and bespoke autumn homeware catalog creators.",
+        "buyer_use_case": "Seamless 3D PBR walnut chevron flooring texture, luxury real-estate presentation backdrop, autumn furniture hero banner, or architectural moodboard.",
+        "copy_space": "Continuous even-lit matte American walnut chevron timber field across full 16:9 frame supporting crisp ivory or pale-gold display titles and seamless tiling.",
+        "differentiation_reason": "Reimagines the architectural wood macro beyond source honey-walnut burl and prior r111001/r170501/r210501 veneer slabs into precision-milled matte-brushed autumn American walnut chevron flooring.",
+        "metadata_seed_keywords": [
+          "american walnut chevron flooring",
+          "matte brushed wood pbr",
+          "seamless autumn timber texture",
+          "dark walnut parquet backdrop",
+          "architectural interior wood grain"
+        ],
+        "trend_signal": "Evergreen Q3–Q4 architectural and luxury homeware demand for rich matte-oiled American walnut chevron flooring textures.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Seamless Oiled Honey-Walnut Burl Wood Veneer Luxury Architectural Grain Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Brushed Satin Rose-Copper Anodized Architectural Metal Valentines Luxury Presentation Surface",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "brushed satin rose copper, luminous pale blush-champagne glow, burnished antique rose bronze, muted dusty-copper shadow, soft pearlescent highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sleek architectural metallic surface background crafted for Q1 2027 Valentine's Day luxury jewelry campaigns, prestige fragrance launches, fine-chocolatier banners, and upscale seasonal keynote decks. Fill the entire frame edge-to-edge with a single seamless sheet of finely brushed satin rose-copper anodized architectural metal displaying ultra-crisp, even horizontal micro-hairline grain across the full span. Sculpt the warm blush-tinted alloy with broad, gallery-grade diffused studio softboxes so a serene, luminous pale blush-champagne metallic diagonal glow glides smoothly across the center-left while the right and outer edges transition softly into richer burnished rose-bronze and deep dusty-copper shadow, ensuring effortless high-contrast legibility for crisp ivory, deep burgundy, or charcoal Valentine headlines without gaudy pink glitter, floating hearts, harsh chrome reflections, vertical zebra stripes, scratches, or synthetic banding. Capture authentic bead-blasted satin metallic depth and pure full-frame flatness. Deliver one opaque edge-to-edge raster surface strictly free of text, logos, rivets, bolts, bevel frames, or watermarks.",
+      "negative_prompt": "text, typography, hearts, pink glitter, sparkles, logos, watermarks, harsh mirror chrome glare, yellow brass, metal rivets, screws, scratched grunge sheet, rust, zebra stripes, 3D beveled frame, jewelry props, border, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Gallery-lit horizontal macro of finely brushed satin rose-copper anodized architectural metal gliding from a pale blush-champagne center-left glow into deeper burnished rose-bronze edges.",
+        "buyer_persona": "Fine-jewelry e-commerce brands, luxury perfume launch agencies, artisanal chocolatier marketers, and Valentine retail presentation designers.",
+        "buyer_use_case": "Valentine's Day luxury web hero banner, fine-jewelry lookbook cover, prestige gift-box metallic skin, or executive seasonal keynote slide.",
+        "copy_space": "Full-frame refined brushed satin rose-copper metal surface with luminous center-left glow calibrated for crisp ivory, burgundy, or deep charcoal typography.",
+        "differentiation_reason": "Pivots the brushed architectural metal surface beyond source nickel-silver and prior r111001/r170501/r210501 alloys into warm brushed satin rose-copper tailored to Valentine's Day luxury.",
+        "metadata_seed_keywords": [
+          "brushed rose copper texture",
+          "valentines luxury metal backdrop",
+          "satin anodized copper surface",
+          "blush bronze presentation slide",
+          "jewelry campaign metallic hero"
+        ],
+        "trend_signal": "High-converting Q1 2027 Valentine luxury branding favoring architectural brushed rose-copper metals over glossy pink foil clichés.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Brushed Satin Architectural Nickel-Silver Anodized Aluminum Tech Presentation Surface",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Textures & Surfaces",
+      "theme": "Seamless Honed Autumn Burnt-Sienna Breccia Pernice Warm Amber Stone Luxury Surface Texture",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm creamy almond amber, autumn burnt sienna breccia, toasted terracotta rust, muted cinnamon umber vein, soft warm taupe calcite",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless macro architectural Italian natural stone surface tailored for autumn beauty campaigns, fine-wine and culinary hospitality branding, luxury leather-goods heroes, and 3D interior visualization. Fill the entire canvas edge-to-edge with a flat honed slab of authentic Italian Breccia Pernice marble stone featuring warm creamy almond-ochre and soft pale-amber mineral zones interlaced with sculptural, organic breccia veining and rounded natural stone clasts in autumn burnt sienna, toasted terracotta-rust, cinnamon-umber, and muted warm taupe mineral streaks. Compose the geological flow so the upper-left and center-left fields remain calmer, lighter, and predominantly soft amber-cream for effortless dark-espresso or deep-burgundy serif headline placement while richer burnt-sienna breccia veining sweeps organically toward the lower-right and maintains seamless continuity across all four borders. Capture genuine matte-honed limestone luster under soft, even diffused studio illumination without harsh glossy glare, grout seams, or artificial digital fractal noise. Deliver one opaque flat full-bleed raster slab strictly free of text, logos, watermarks, props, or frames.",
+      "negative_prompt": "text, logos, watermarks, bright neon orange, glossy mirror reflection, square tile grid grout lines, bathroom fixtures, jewelry props, cheap liquid acrylic pour, fake gold glitter veins, perspective angle, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down honed macro slab of Italian Breccia Pernice marble balancing quiet warm amber-cream copy zones with sculptural autumn burnt-sienna breccia veining.",
+        "buyer_persona": "Luxury skincare and autumn fragrance houses, upscale wine and dining agencies, leather-goods e-commerce teams, and 3D archviz material artists.",
+        "buyer_use_case": "Autumn luxury web hero banner, wine-tasting menu backdrop, leather-goods campaign surface, or seamless 3D hospitality countertop PBR texture.",
+        "copy_space": "Upper-left and center-left predominantly calm warm amber-cream Breccia Pernice stone calibrated for crisp espresso or deep terracotta typography.",
+        "differentiation_reason": "Evolves the Italian veined stone slab beyond source Calacatta Viola and prior r111001/r170501/r210501 stones into warm autumn burnt-sienna and amber Breccia Pernice marble.",
+        "metadata_seed_keywords": [
+          "breccia pernice marble texture",
+          "burnt sienna amber stone",
+          "seamless autumn marble slab",
+          "honed terracotta stone backdrop",
+          "luxury fall surface pbr"
+        ],
+        "trend_signal": "Strong Q3–Q4 2027 hospitality and luxury editorial demand for warm burnt-sienna Italian breccia marbles echoing autumn mineral palettes.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Seamless Calacatta Viola Cream and Deep Burgundy Veined Italian Marble Luxury Surface Texture",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Product Stage & Mockup",
+      "theme": "Minimalist Sunlit Warm Terracotta Archway Pedestal Stage with Autumn Maple-Leaf Shadow Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "sun-baked warm terracotta plaster, pale sandstone clay, toasted apricot limewash, muted umber maple-leaf shadow, golden autumn sunlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 sunlit minimalist architectural product display stage crafted for Q3–Q4 autumn fragrance launches, artisanal spiced-candle brands, seasonal clean-beauty campaigns, and warm e-commerce compositing mockups. Build a serene, physically credible sunlit terracotta studio scene: reserve the entire left 56 percent as a continuous, quiet warm sun-baked terracotta hand-troweled limewash plaster wall featuring a subtle recessed minimalist architectural archway contour softly brushed across the upper area by delicate, natural dappled sunlight shadows cast from off-camera autumn Japanese maple leaves, providing effortless clutter-free copy space for brand headlines and seasonal promotions. Anchored cleanly within the right 42 percent on a smooth matching warm sandstone-terracotta tabletop ledge sits a single empty, sculptural low honed terracotta cylindrical pedestal with softly chamfered edges, bathed in warm directional golden-hour autumn sunlight so designers can cleanly composite a perfume flacon, candle vessel, or skincare jar on top. Deliver one opaque full-bleed raster stage strictly empty of bottles, pumpkins, leaves, props, text, logos, hands, or watermarks.",
+      "negative_prompt": "perfume bottle, candle jar, skincare tube, pumpkin on podium, real maple leaves on stage, vase, plastic 3D render, neon lighting, floating geometric spheres, cluttered left side, text, logos, brand labels, watermarks, people, hands",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Sunlit architectural studio photograph uniting warm sun-baked terracotta limewash plaster, recessed archway geometry, off-camera autumn maple-leaf shadows, and one empty honed terracotta pedestal.",
+        "buyer_persona": "Autumn candle and home-fragrance D2C brands, skincare launch agencies, Shopify/Amazon e-commerce designers, and seasonal packaging mockup creators.",
+        "buyer_use_case": "Autumn product compositing hero banner, fall candle launch ad, seasonal clean-beauty landing stage, or Thanksgiving gift-guide header.",
+        "copy_space": "Left 56% serene warm terracotta limewash wall with gentle upper maple-leaf shadows for clean copy; right 42% empty sunlit pedestal compositing stage.",
+        "differentiation_reason": "Transforms the sunlit empty pedestal stage beyond source limestone-olive and prior r111001/r170501/r210501 podiums into a golden-hour warm terracotta archway stage with autumn maple-leaf shadows.",
+        "metadata_seed_keywords": [
+          "terracotta archway podium stage",
+          "autumn maple shadow mockup",
+          "empty fall product pedestal",
+          "candle fragrance compositing backdrop",
+          "sunlit clay hero banner"
+        ],
+        "trend_signal": "Top-converting Q3–Q4 e-commerce compositing trend uniting warm terracotta architectural niches with soft golden-hour maple-leaf shadow play.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Minimalist Sunlit Limestone Product Podium Stage with Dappled Olive Shadow Copy Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Wood-Fired Autumn Tenmoku Ochre-Rust Pottery Glaze with Mineral Flecks Luxury Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep iron-espresso Tenmoku glaze, burnished autumn ochre rust, persimmon-amber hare's-fur streak, toasted bronze mineral fleck, matte kiln-ash umber",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 refined wabi-sabi artisanal pottery surface background crafted for autumn specialty coffee and tea packaging, craft culinary menus, luxury fall lookbooks, and warm executive presentation decks. Fill the entire frame edge-to-edge with a flat overhead macro view of hand-thrown wood-fired stoneware glazed in authentic Japanese autumn Tenmoku iron-rich pottery glaze. Keep the entire upper-left and central 62 percent calm, velvety deep iron-espresso and smoky roasted-chestnut satin-matte ceramic glaze subtly dusted with fine toasted ochre-amber mineral flecks so crisp cream, warm ivory, or pale champagne serif typography reads with museum-grade clarity. Transition organically across the lower-right third into an authentic kiln-fired sweep of warm ochre-rust, persimmon-bronze, and delicate hare's-fur crystalline iron streaks flowing gracefully toward the right border with quiet tactile stoneware depth. Illuminate with soft directional museum daylight revealing subtle organic glaze luster without wet glossy resin shine, gaudy glitter, or chaotic cracks. Deliver one opaque full-bleed raster background strictly free of text, logos, watermarks, bowls, rims, utensils, or borders.",
+      "negative_prompt": "text, logos, watermarks, broken shards, cheap gold glitter, glossy wet resin pour, teacup rim, pottery bowl shape, coffee cup mockup, hands, neon orange swirls, cluttered upper left, border frame",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat overhead wabi-sabi macro of wood-fired Japanese Tenmoku stoneware transitioning from tranquil iron-espresso mineral-flecked upper-left copy space to warm ochre-rust kiln glaze streaks below.",
+        "buyer_persona": "Specialty autumn coffee roasters, artisanal tea purveyors, Michelin dining menu designers, and quiet-luxury homeware brand studios.",
+        "buyer_use_case": "Autumn coffee-and-tea packaging wrap, seasonal tasting-menu hero banner, editorial keynote slide, or luxury ceramics exhibition background.",
+        "copy_space": "Upper-left and central 62% serene deep iron-espresso Tenmoku glaze with delicate mineral flecks calibrated for crisp ivory or warm ochre typography.",
+        "differentiation_reason": "Evolves the artisanal ceramic glaze surface beyond source ivory kintsugi and prior r111001/r170501/r210501 glazes into wood-fired autumn Tenmoku iron-espresso and ochre-rust mineral pottery.",
+        "metadata_seed_keywords": [
+          "tenmoku pottery glaze background",
+          "ochre rust ceramic texture",
+          "wood fired stoneware copy space",
+          "autumn wabi sabi backdrop",
+          "artisanal mineral glaze surface"
+        ],
+        "trend_signal": "Strong Q3–Q4 2027 culinary and quiet-luxury craft momentum around wood-fired Japanese Tenmoku stoneware glazes with earthy iron-ochre mineral depth.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Wabi-Sabi Matte Ivory Ceramic Surface with Organic Gold Kintsugi Seam Luxury Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sculptural Palette-Knife Dusty-Rose and Warm Blush-Cream Impasto Valentines Canvas Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm blush-cream ivory, romantic dusty rose, muted antique mauve-pink, soft petal clay, velvety pale rosewood shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K vertical 9:16 fine-art tactile impasto oil-paint canvas background crafted for Q1 2027 Valentine's Day luxury beauty campaigns, boutique florist mobile stories, romantic gift guides, and contemporary exhibition announcements. Capture a flat top-down macro view of thick, buttery heavy-body oil paint sculpted with a wide steel palette knife onto primed archival linen canvas. Across the upper 60 percent, sweep calm, broad, low-relief strokes of warm blush-cream and soft pearl-ivory creating an airy, gently textured vertical copy-safe field with generous top and side mobile-safe margins so crisp deep-burgundy, espresso, or gold serif headlines read effortlessly. Transition organically across the lower 40 percent into lush, sculptural palette-knife ridges blending velvety dusty rose, muted antique mauve-pink, and soft rose-clay earth pigment with tactile knife peaks and quiet matte-satin oil sheen. Illuminate with soft low-angle raking studio daylight sculpting delicate realistic shadow relief along every ridge without harsh wet glare or messy splatters. Deliver one opaque full-bleed raster background strictly free of text, hearts, flowers, signatures, picture frames, logos, or watermarks.",
+      "negative_prompt": "text, artist signature, cartoon hearts, literal roses, picture frame, gallery wall mockup, neon hot pink splatter, glossy wet plastic acrylic pour, muddy streaks, cluttered upper half, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Overhead gallery macro of heavy sculptural palette-knife impasto oil paint transitioning from calm warm blush-cream upper copy space into velvety dusty-rose and antique-mauve ridges below.",
+        "buyer_persona": "Luxury beauty and fragrance social creative teams, Valentine campaign art directors, boutique florists, and editorial mobile story designers.",
+        "buyer_use_case": "Vertical 9:16 Valentine's Day Instagram story backdrop, romantic beauty launch poster, fine-art phone wallpaper, or boutique gifting cover.",
+        "copy_space": "Upper 60% calm low-relief warm blush-cream impasto strokes calibrated for effortless deep-burgundy or espresso serif display typography.",
+        "differentiation_reason": "Shifts the vertical palette-knife impasto medium beyond source Meadowland sage and prior r111001/r170501/r210501 canvases into romantic Valentine dusty-rose and warm blush-cream oil paint.",
+        "metadata_seed_keywords": [
+          "dusty rose impasto background",
+          "valentines palette knife canvas",
+          "blush cream oil paint texture",
+          "romantic vertical copy space",
+          "sculptural fine art backdrop"
+        ],
+        "trend_signal": "High Q1 2027 editorial Valentine social-campaign demand for tactile fine-art impasto canvases in dusty rose and blush cream rather than flat gradients.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Tactile Palette-Knife Warm Cream and Meadowland-Sage Thick Impasto Oil Paint Vertical Canvas Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Patterns & Surface Design",
+      "theme": "Seamless Hand-Embroidered Autumn Botanical Acorn, Wheat-Ear and Berry Crewelwork Linen Pattern",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "unbleached oat-cream linen, autumn rust terracotta, burnished harvest gold, toasted chestnut acorn brown, deep woodland moss green, muted plum berry",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Photograph a 4K horizontal 16:9 seamless top-down heritage textile pattern designed for autumn upholstery and table linens, Thanksgiving cushion fabrics, heirloom bookcloth covers, and luxury harvest gift packaging. Fill the entire frame edge-to-edge with authentic unbleached natural oat-cream slubbed linen fabric richly hand-embroidered in traditional autumn crewelwork wool and matte silk stem-stitch, satin-stitch, and French-knot needlework. Arrange rhythmic, balanced botanical motifs of cross-hatched toasted-chestnut acorns with textured caps, arching golden bearded wheat ears, trailing rust-terracotta and muted-plum bittersweet berry sprigs, and curling ochre-and-moss oak leaves across an evenly spaced all-over repeating layout. Showcase authentic tactile crewel wool loft, crisp hand-stitched directional relief, and subtle natural linen weave strictly avoiding flat digital vector fills, bright cartoon orange, or messy tangled stitches. Illuminate evenly from overhead with soft diffused studio daylight preserving seamless repeating edge continuity and flat geometry across all four borders. Deliver one opaque full-bleed raster textile strictly free of text, logos, watermarks, seams, hoops, or frames.",
+      "negative_prompt": "text, logos, watermarks, flat digital vector clipart, bright neon orange, wrinkled fabric folds, cushion mockup, sewing needle, embroidery hoop, stitched border frame, perspective skew, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Flat top-down heritage textile macro of authentic autumn crewelwork wool-and-silk embroidery of acorns, wheat ears, and harvest berries on unbleached oat-cream linen.",
+        "buyer_persona": "Heritage home-textile brands, Thanksgiving table-linen studios, surface pattern licensees, and artisanal autumn bookbinding and packaging teams.",
+        "buyer_use_case": "Seamless autumn upholstery and table-runner fabric, Thanksgiving gift-wrap paper, heirloom bookcloth cover, or heritage wallpaper texture.",
+        "copy_space": "Balanced seamless all-over embroidered autumn botanical repeat with breathable unbleached oat-cream linen intervals.",
+        "differentiation_reason": "Reimagines the hand-embroidered linen macro beyond source Uzbek Suzani and prior r111001/r170501/r210501 folk textiles into traditional autumn crewelwork acorns, wheat ears, and berries.",
+        "metadata_seed_keywords": [
+          "autumn crewelwork linen pattern",
+          "embroidered acorn wheat textile",
+          "seamless harvest fabric print",
+          "thanksgiving table linen embroidery",
+          "botanical berry wool stitch"
+        ],
+        "trend_signal": "Surging Q3–Q4 2027 heritage-craft homeware and Thanksgiving table-linen demand for tactile crewelwork embroidery on raw oat linen.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Seamless Hand-Embroidered Uzbek Suzani Terracotta Indigo and Ochre Folk Floral Linen Pattern",
+          "mode": "batch_swap"
+        },
+        "content_style": "seamless_pattern"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Pressed Crimson Garden-Rose and Sweet-Marjoram Botanical Wash Valentines Vertical Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm blush-parchment cotton paper, velvety deep crimson garden rose, antique garnet bud, soft dusty-rose watercolor halo, muted sage sweet-marjoram stem",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 sentimental heirloom Valentine's Day greeting card and mobile story background painted in translucent mineral watercolor and delicate pressed-botanical detail on heavy cold-press cotton paper, crafted for Q1 2027 Valentine campaigns, boutique florists, and romantic printable stationery suites. Wash the upper 60 percent in an airy, whisper-soft warm blush-parchment watercolor veil with natural cotton-fiber tooth and generous top and side mobile UI safe margins so refined serif love notes, dinner invitations, or florist announcements read effortlessly. Anchor an unhurried, gracefully arching pressed heirloom botanical cluster across the lower 36 percent and rising lightly along the lower-right margin: velvety pressed deep-crimson garden-rose blooms and tight antique-garnet buds paired with feathery aromatic sweet-marjoram sprigs, delicate blush-ivory marjoram florets, and muted sage-olive leaves dissolving gently into luminous dusty-rose wet-edge watercolor halos. Illuminate evenly with soft studio daylight for crisp botanical clarity. Deliver one opaque full-bleed raster background strictly free of text, lettering, cartoon hearts, ribbons with words, frames, logos, people, or watermarks.",
+      "negative_prompt": "text, Happy Valentines lettering, calligraphy, greeting wording, cheesy pink cartoon hearts, neon red, cluttered upper half, gold foil text, gift tag with letters, photo frame mockup, human hands, logos, watermarks, white border",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom mineral watercolor and pressed-botanical study of deep-crimson garden roses and feathery sweet-marjoram sprigs on blush-parchment cotton paper.",
+        "buyer_persona": "Valentine greeting card publishers, Etsy/Canva printable stationery sellers, boutique floral studios, and Q1 romantic retail campaign teams.",
+        "buyer_use_case": "Vertical 9:16 Valentine's Day mobile story campaign, heirloom romantic greeting card, florist delivery flyer, or gift-guide cover.",
+        "copy_space": "Upper 60% whisper-soft warm blush-parchment watercolor paper field with generous top and side mobile UI safe margins.",
+        "differentiation_reason": "Transforms the pressed-botanical vertical watercolor card beyond source Mother's Day gardenias and prior r111001/r170501/r210501 blooms into Valentine crimson garden roses and sweet marjoram.",
+        "metadata_seed_keywords": [
+          "pressed crimson rose card",
+          "valentines watercolor vertical backdrop",
+          "sweet marjoram botanical wash",
+          "romantic stationery copy space",
+          "heirloom garden rose greeting"
+        ],
+        "trend_signal": "Peak Q1 2027 Valentine stationery shift toward archival herbarium pressed-flower aesthetics uniting velvety crimson garden roses with fragrant culinary herbs.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Heirloom Pressed Ivory Gardenia and Dusty-Rose Astilbe Watercolor Wash Mothers Day Vertical Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Culinary & Hospitality",
+      "theme": "Artisanal Spiced Pumpkin Tart Slice and Brass Fork on Dark Slate Lower-Border Autumn Menu Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm unbleached cotton-cream paper, matte charcoal slate stone, burnished spiced pumpkin custard, golden flaky pastry crust, whipped ivory cream, brushed antique brass",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K vertical 9:16 artisanal culinary editorial illustration background crafted for autumn bakery menus, Thanksgiving dessert cards, café mobile stories, and seasonal flyers. Paint in refined matte gouache and delicate sepia ink linework on warm unbleached archival paper texture showing subtle cotton fibers. Reserve the entire upper 62 percent as a serene, evenly toned, uncluttered warm cream copy field with generous top and side margins so menus, pricing columns, or headlines read cleanly. Grounded neatly across the lower 35 percent from a gently elevated overhead angle sits one matte dark charcoal-slate plate holding a cleanly cut spiced pumpkin tart slice with fluted golden pastry crust, velvety pumpkin-custard filling, a neat swirl of whipped vanilla cream dusted with nutmeg, two toasted pecan halves, a rolled cinnamon quill, and a slender brushed antique-brass fork resting on a folded oat-linen napkin edge. Illuminate evenly with soft café daylight. Deliver one opaque full-bleed raster background strictly free of text, menu prices, stamps, logos, hands, or watermarks.",
+      "negative_prompt": "text, menu lettering, price numbers, bakery stamp, restaurant logo, cluttered upper area, cartoon kawaii food, glossy plastic 3D food, crowded buffet table, human hands, fork holding pie, border frame, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Refined matte gouache and delicate sepia ink culinary illustration on textured warm archival paper anchoring a dark charcoal-slate plate with an artisanal spiced pumpkin tart slice and brass fork.",
+        "buyer_persona": "Artisanal bakeries, autumn café chains, Thanksgiving hospitality menu agencies, and seasonal food story marketers.",
+        "buyer_use_case": "Vertical 9:16 Thanksgiving dessert menu template, autumn bakery preorder mobile story, café seasonal specials card, or dining flyer.",
+        "copy_space": "Upper 62% serene warm unbleached paper field with generous top and side margins for menu columns and vertical headlines.",
+        "differentiation_reason": "Adapts the lower-border gouache-and-sepia-ink culinary menu layout beyond source sushi nigiri and prior r111001/r170501/r210501 plates into a Thanksgiving spiced pumpkin tart slice with brass fork.",
+        "metadata_seed_keywords": [
+          "pumpkin tart menu background",
+          "autumn bakery vertical flyer",
+          "thanksgiving dessert gouache art",
+          "dark slate patisserie copy space",
+          "brass fork culinary illustration"
+        ],
+        "trend_signal": "High Q3–Q4 2027 patisserie and restaurant demand for editorial gouache-and-ink Thanksgiving dessert menu backgrounds with clean upper menu columns.",
+        "remixed_from": {
+          "source_file": "agy_image_crawler_20261207_r115101.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Omakase Salmon and Tuna Nigiri Sushi on Charcoal Slate Lower-Border Vertical Menu Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

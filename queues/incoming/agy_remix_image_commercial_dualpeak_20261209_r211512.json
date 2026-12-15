@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_COMMERCIAL_20261209_r211512",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:12+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 Dual Peak-Season Combo (Q1 Valentine/Ramadan/NYE + Q3-Q4 Autumn/Thanksgiving/Dark-Academia) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r03_20261204_r141507.json strictly locking all 8 classic commercial media (botanical watercolor double corner frame, flat vector-style wrap field, antique sepia intaglio engraving corner ornament, overhead blank stationery flat-lay photo, structured two-panel print stationery layout, gilded fine-line ornament border strip, colored-pencil culinary side motifs, and soft 3D retail basket layout) while delivering high-converting Thanksgiving, Valentine's Day, Dark Academia, New Year's Eve, Ramadan, and Autumn Harvest imagery.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+      "source_run_id": "TF_REMIX_HOL_W47R03_20261204_r141507",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r03.json",
+        "agy_remix_image_holiday_w47r03_20261204_r103007.json",
+        "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+        "agy_remix_image_commercial_w47r03_20261209_r111012.json",
+        "agy_remix_image_commercial_w47r03_20261209_r170512.json",
+        "agy_remix_image_commercial_festivals_20261209_r210512.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season Combo batch_swap + adapt_tone remix of W47 R03 locking all 8 classic commercial media, aspect ratios, structured prompt sections, and copy-space geometries while delivering Thanksgiving heirloom pumpkins/sage/dried wheat watercolor corners, Valentine's scalloped heart-arch & rose-dot flat wrap, sepia Dark-Academia quill/wax-seal/laurel crest, blank deckled dusty-blush cotton Valentine's envelope with burgundy wax seal & rosebud, blank midnight-and-gold arched NYE menu header & octagonal toast plaque, gilded fine-line Ramadan geometric crescent lattice & lantern pendant strip, Thanksgiving pecan tartlets & candied ginger colored-pencil motifs, and woven willow autumn harvest basket with linen liner.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sunlit Thanksgiving Heirloom Pumpkins, Sage Leaves and Dried Wheat Watercolor Double Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "smooth warm ivory, muted heirloom terracotta pumpkin, pale sage-slate gourd, velvety culinary sage leaf, sunlit harvest wheat gold",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a classic Thanksgiving botanical watercolor border for autumn greeting-card publishers, farm-to-table dinner invitations, and seasonal hospitality headers with typography inserted later.\nSubject: Paint hand-painted clusters of petite ribbed heirloom pumpkins in muted terracotta and pale sage-cream with curved woody stems, soft silvery-green culinary sage leaves showing fine pale veining, and slender golden dried-wheat stalks with crisp awned seed heads. Every gourd, leaf, and wheat ear displays organic scale, luminous transparent watercolor washes, and varied wet-on-dry edges.\nComposition: Horizontal 16:9 layout on smooth warm-ivory paper. Anchor one compact harvest cluster entering gracefully from the upper-right corner balanced by a smaller sage-and-wheat pumpkin sprig in the lower left, preserving the central and left-center expanse as calm copy space without forming a closed wreath.\nArt Style: Classic Botanical Watercolor Illustration with translucent washes, fine granulation, and crisp botanical clarity.\nLighting and mood: Even softly illuminated paper with sunlit Thanksgiving harvest warmth.\nConstraints: Original artwork only, zero closed wreaths, vases, table settings, thick ink outlines, lettering, logos, or watermarks.",
+      "negative_prompt": "closed wreath, full circle border, vases, cornucopia horn, roasted turkey, thick ink outlines, muddy washes, neon orange, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Botanical Watercolor Illustration pairing sunlit heirloom pumpkins, silvery-green sage leaves, and golden dried wheat in clean opposite corners.",
+        "buyer_persona": "Thanksgiving greeting-card publisher, autumn culinary hospitality marketer, and seasonal invitation stationer.",
+        "buyer_use_case": "Thanksgiving dinner invitation, seasonal retail email header, and autumn harvest greeting card cover.",
+        "copy_space": "Asymmetric upper-right and lower-left Thanksgiving watercolor corners preserving an expansive clean central copy field.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from winter botanicals (orig/R1/R2), spring-summer blooms (V1/V2), and Diwali marigolds (Plan B) to sunlit Thanksgiving heirloom pumpkins, sage leaves, and dried wheat.",
+        "metadata_seed_keywords": [
+          "thanksgiving pumpkin watercolor corner",
+          "sage leaf dried wheat botanical frame",
+          "autumn harvest greeting card border",
+          "heirloom gourd ivory copy space"
+        ],
+        "trend_signal": "Heirloom muted-terracotta and sage-cream pumpkin watercolor frames paired with dried wheat top Q4 Thanksgiving stationery and hospitality demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Snow-Dusted Holly Sprigs, Soft White Pine Needles and Scarlet Rosehips Watercolor Double Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Valentines Scalloped Heart-Arch and Tiny Rose-Dot Flat Wrap Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep romantic burgundy-crimson, dusty rose blush, crisp warm cream ivory, muted coral-rose dot",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Supply a crisp retail-ready Valentine's Day wrapping graphic for confectionery and gift packaging studios, Q1 e-commerce campaign tiles, and romantic gift-card backdrops.\nSubject: Build an orderly geometric field of rhythmic overlapping scalloped heart-tipped arches alternating cleanly across deep burgundy-crimson, dusty rose-blush, and warm-cream opaque fills, accented evenly inside selected warm-cream arches by tiny crisp blush-rose floral dot emblems. Keep every scalloped heart-arch curve and tiny rose dot razor-clean, uniform in scale, and graphically flat.\nComposition: Horizontal 16:9 edge-to-edge orthographic flat illustration with no horizon, 3D props, typography, or staging. Maintain low-clutter geometric rhythm so external retail badges and product cutouts layer effortlessly on top. Avoid asserting verified seamless edge tiling.\nArt Style: Clean Commercial Flat Vector-Style Illustration with solid opaque fills, consistent line weights, zero paper grain, and zero cast shadows.\nLighting and mood: Even bright print color with refined upscale Valentine's gift-wrap polish.\nConstraints: One flat raster artwork, zero cupids, glossy 3D hearts, gradients, ribbons, lettering, logos, or watermarks.",
+      "negative_prompt": "3d glossy hearts, cupids, arrows, color gradients, painted bouquets, paper grain, cast shadows, satin ribbon bows, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Vector-Style Illustration alternating burgundy-crimson, dusty-blush, and cream scalloped heart-arches with tiny rose-dot accents.",
+        "buyer_persona": "Valentine's gift-wrap designer, boutique confectionery packaging studio, and Q1 retail promo marketer.",
+        "buyer_use_case": "Valentine's Day gift-wrap surface, boutique romantic sale tile, and digital gift-card backdrop.",
+        "copy_space": "Uniform calm flat geometric surface engineered for clean promotional badge and headline overlays.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from winter stripes/scallops (orig/R1/R2), summer/spring tiles (V1/V2), and zellige stars (Plan B) to classic Valentine's scalloped heart-arches and tiny rose dots.",
+        "metadata_seed_keywords": [
+          "valentines scalloped heart arch wrap",
+          "romantic rose dot flat geometric pattern",
+          "burgundy blush cream gift wrap",
+          "q1 retail valentines campaign backdrop"
+        ],
+        "trend_signal": "Elevated geometric scalloped heart-arch prints in burgundy, dusty blush, and cream outperform generic red-heart motifs in Q1 luxury gifting.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Classic Holiday Scalloped Arch and Tiny Gold Starburst Flat Wrap Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Sepia Etched Vintage Quill Pen, Wax Seal and Laurel Crest Dark-Academia Corner Ornament",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "deep antique sepia ink, warm parchment ivory, muted raw-umber etched line",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a formal heritage engraving border for Dark Academia stationery, university convocation programs, and literary event invitations with separately typeset copy.\nSubject: Illustrate one classic sculpted vintage goose-feather quill pen with fine etched barbs and tapered nib, paired cleanly with one blank unlettered circular wax-seal disc impression and an open asymmetrical classical laurel-branch crest rendered strictly in antique sepia copperplate intaglio hatching and crosshatching. Keep every contour legible at invitation scale with zero monograms or lettering.\nComposition: Vertical 9:16 editorial page on warm parchment ivory. Anchor the narrow asymmetrical quill, blank seal, and laurel ornament across the upper-left corner, balanced by a smaller crosshatched laurel flourish at the lower right, reserving an expansive uninterrupted central field and safe top and bottom margins.\nArt Style: Traditional Copperplate Intaglio Engraving Illustration with disciplined sepia ink line weights and scholarly printmaking formality.\nLighting and mood: Flat archival print finish with timeless Dark Academia poise.\nConstraints: Original graphic only, zero initials on seal, books, inkwells, skulls, color washes, numerals, lettering, logos, or watermarks.",
+      "negative_prompt": "monogram on wax seal, initials, heraldic shields, stacked books, ink bottles, skulls, watercolor wash, color gradients, legible text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Copperplate Intaglio Engraving Illustration in deep sepia ink uniting a vintage quill pen, blank circular wax seal, and classical laurel crest.",
+        "buyer_persona": "University convocation designer, literary society stationer, and Dark Academia stationery brand art director.",
+        "buyer_use_case": "Autumn academic convocation program, literary gala invitation, and vintage bookshop newsletter cover.",
+        "copy_space": "Slim upper-left engraved quill-and-laurel crest and lower-right flourish preserving a wide uninterrupted central copy field.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from holiday toys/instruments (orig/R1/R2), butterfly/nightingale (V1/V2), and Carnevale mask (Plan B) to a scholarly Dark-Academia quill pen, blank wax seal, and laurel crest.",
+        "metadata_seed_keywords": [
+          "dark academia sepia quill engraving",
+          "vintage wax seal laurel crest border",
+          "back to school convocation invitation",
+          "copperplate parchment corner ornament"
+        ],
+        "trend_signal": "Archival sepia copperplate quill-and-laurel engravings lead Q3 Back-to-School, Dark Academia publishing, and collegiate hospitality collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Antique Coiled French Horn and Ribboned Pine Swag Copperplate Corner Cartouche",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Deckled Dusty-Blush Cotton Valentines Envelope with Burgundy Wax Seal and Rosebud",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "soft dusty-blush cotton paper, warm ivory cotton underlay, deep burgundy sealing wax, velvety crimson-blush rosebud, pale warm-stone surface",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Make an upscale Valentine's Day stationery mockup background for greeting-card studios, luxury florists, and Q1 gifting brands to composite custom titles or monograms.\nSubject: Show one crisp unprinted heavyweight dusty-blush handmade deckled-edge cotton Valentine's envelope resting angled atop an offset warm-ivory backing sheet, viewed straight from above. Seal its pointed flap cleanly with one blank unembossed round deep-burgundy sealing-wax disc showing organic melted rim thickness and matte wax luster, beside one unopened velvety crimson-blush rosebud on a slender leafy stem. Both envelope and seal remain 100 percent unmarked.\nComposition: Portrait 9:16 direct overhead studio photograph on smooth pale warm-stone. Anchor the dusty-blush envelope cleanly in the lower center with balanced margins while keeping the entire upper third uninterrupted for headlines and mobile UI safe zones.\nArt Style: Classic Premium Retail Studio Photography with tactile deckled cotton tooth, authentic wax relief, and soft grounded shadows.\nLighting and mood: Broad diffused daylight with romantic heirloom Valentine's warmth.\nConstraints: One raster mockup photo, zero ribbons, embossed initials, stamps, script, confetti, logos, or watermarks.",
+      "negative_prompt": "monogram on wax seal, embossed initials, postage stamps, ribbon bows, twine, handwritten calligraphy, scattered rose petals, glitter, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Retail Studio Photography overhead mockup showcasing a blank deckled dusty-blush cotton Valentine's envelope with an unembossed burgundy wax seal and fresh rosebud.",
+        "buyer_persona": "Valentine's stationery shop, bespoke floral studio, and luxury romantic gifting marketer.",
+        "buyer_use_case": "Vertical Valentine's greeting-card showcase, Q1 floral preorder story, and romantic suite mockup.",
+        "copy_space": "Unmarked planar dusty-blush deckled cotton envelope in lower center plus clean pale warm-stone upper third for headlines.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from gift tags/holiday cards (orig/R1/R2), flax/vellum sleeves (V1/V2), and Hanukkah card (Plan B) to a deckled dusty-blush Valentine's envelope with blank burgundy wax seal and rosebud.",
+        "metadata_seed_keywords": [
+          "blank dusty blush valentines envelope",
+          "burgundy wax seal rosebud flat lay",
+          "deckled cotton romantic stationery photo",
+          "vertical valentines invitation mockup"
+        ],
+        "trend_signal": "Heirloom deckled dusty-blush envelopes paired with blank burgundy wax seals and single rosebuds drive top Q1 Valentine's and bridal-season licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Two Blank Unprinted Cotton Greeting Cards with Smooth Crimson Wax Seal",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Midnight-and-Gold Arched New Years Eve Menu Header and Octagonal Toast Plaque Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte midnight-navy black, brushed champagne-gold hairline, crisp warm ivory cotton, subtle print edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an ultra-reusable two-panel New Year's Eve stationery layout for luxury hotels, supper clubs, and gala planners, offering blank midnight-and-gold print panels for externally typeset menus and schedules.\nSubject: Present two crisp unprinted matte midnight-navy print panels trimmed inside with delicate champagne-gold hairline double rules and Art Deco stepped corner notches: one wide horizontal gracefully arched New Year's Eve menu header panel across the upper middle, paired below with one symmetrical eight-sided notched octagonal toast plaque centered in the lower middle. Both matte midnight-navy interiors remain 100 percent empty and flat.\nComposition: Portrait 9:16 straight-on editorial graphic on calm warm-ivory cotton paper with generous ivory spacing between panels and clear mobile-story top and bottom UI safe zones. Show no glasses, clocks, or props.\nArt Style: Structured Commercial Stationery Print Design featuring matte midnight solids, sharp hairline champagne-gold geometry, and light cotton tooth.\nLighting and mood: Uniform commercial print light with dignified black-tie clarity.\nConstraints: Zero year numerals, clock faces, fireworks, champagne flutes, letters, pseudo-glyphs, logos, watermarks, or editable vector claims.",
+      "negative_prompt": "year numerals, clock faces, fireworks, champagne glasses, printed menu text, pseudo glyphs, glitter bursts, heavy drop shadows, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Structured Commercial Stationery Print Design pairing a blank arched menu header and centered octagonal toast plaque in matte midnight navy and hairline champagne gold.",
+        "buyer_persona": "Luxury hotel F&B menu designer, New Year's Eve gala event planner, and black-tie stationery publisher.",
+        "buyer_use_case": "Vertical New Year's Eve tasting-menu card, champagne-toast mobile story layout, and gala schedule template.",
+        "copy_space": "Two structured 100% blank matte midnight-navy print zones (upper arched header + lower octagonal plaque) framed by clean warm-ivory margins.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from Chinese couplets/plaque (orig/R1/R2), terracotta/sage menus (V1/V2), and Eid emerald panels (Plan B) to a blank midnight-and-gold arched New Year's Eve menu header and octagonal toast plaque.",
+        "metadata_seed_keywords": [
+          "blank new years eve menu layout",
+          "midnight gold octagonal toast plaque",
+          "art deco arched gala card template",
+          "vertical nye stationery typography frame"
+        ],
+        "trend_signal": "Structured blank two-panel midnight-navy and hairline-gold Art Deco layouts serve high-converting luxury hotel New Year's Eve dinner and toast menus.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Vermilion Horizontal Hengpi Lintel and Notched Octagonal Plaque Stationery Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Gilded Fine-Line Ramadan Geometric Crescent Lattice and Lantern Pendant Right Edge Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte twilight-indigo navy, simulated pale champagne-gold lithographic ink, muted evening-slate shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Produce a refined upscale Ramadan gilded fine-line background for luxury hotel iftar invitations, corporate greetings, and horizontal hospitality newsletters.\nSubject: Draw an original minimalist border strip uniting crisp geometric fine-line Ramadan interlocking star-and-crescent lattice fretwork paired cleanly with two slender suspended fine-line polygonal lantern pendants dangling symmetrically on delicate vertical hairlines. Maintain uniform thin graphic stroke weights in flat simulated champagne-gold lithographic linework with zero Arabic calligraphy, glowing flames, gradients, or 3D foil glare.\nComposition: Horizontal 16:9 layout on a smooth deep matte twilight-indigo field. Confine the gilded crescent lattice and lantern pendant band strictly along the far right vertical border and upper-right edge, leaving over 60 percent of the left and center calm for headlines or logos.\nArt Style: Classic Fine Gold-Line Ornamental Illustration with architectural precision, balanced flat gold ink lines, and distinguished hospitality stationery calm.\nLighting and mood: Even flat print illumination with serene twilight Ramadan poise.\nConstraints: One flattened raster artwork, zero Arabic script, mosque skylines, candles, dense wallpaper, embossed bevels, letters, logos, watermarks, or vector claims.",
+      "negative_prompt": "Arabic calligraphy, mosque skyline, glowing candle flames, light rays, dense brocade wallpaper, 3d foil glare, embossed bevel, lettering, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Fine Gold-Line Ornamental Illustration combining crisp geometric crescent latticework and slender hanging lantern pendants in flat gold ink on matte twilight indigo.",
+        "buyer_persona": "Luxury hotel iftar art director, Middle Eastern corporate communications designer, and Q1 Ramadan campaign studio.",
+        "buyer_use_case": "Horizontal Ramadan corporate greeting hero, hotel iftar invitation banner, and boutique newsletter masthead.",
+        "copy_space": "Right-edge gilded Ramadan geometric crescent lattice and lantern pendant band leaving over 60% smooth uninterrupted twilight-indigo left-center copy field.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from Chinese gold-line bands (orig/R1/R2), botanical/oat strips (V1/V2), and Art Deco NYE strip (Plan B) to a gilded fine-line Ramadan geometric crescent lattice and lantern pendant right-edge band.",
+        "metadata_seed_keywords": [
+          "ramadan gold fine line border",
+          "crescent lattice lantern pendant banner",
+          "twilight indigo iftar corporate header",
+          "gilded geometric ramadan right edge"
+        ],
+        "trend_signal": "Clean flat architectural gold-line crescent lattices and slender lantern pendants on matte indigo lead Q1 corporate and luxury hotel Ramadan campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Geometric Ice-Crackle Window Lattice and Stylized Bamboo Gold Line Ornament Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Golden Thanksgiving Pecan Tartlets and Candied Ginger Slices Colored Pencil Side Motifs",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "toasted golden-amber pecan, flaky butter-pastry ochre, caramelized maple-mahogany glaze, translucent candied-ginger amber, warm off-white paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a charming colored-pencil Thanksgiving patisserie border for artisanal pie shop preorder stories, autumn bakery inserts, and holiday dessert menus with generous typography space.\nSubject: Illustrate three miniature fluted-crust golden Thanksgiving pecan tartlets crowned with concentric glossy roasted pecan halves nestled in deep amber filling, paired beside three curled translucent golden-amber candied ginger slices dusted with fine crystalline sugar flecks. Render crisp crimped pastry edges, natural pecan shell ridges, and luminous candied ginger translucency without plates, pie servers, boxes, or table props.\nComposition: Portrait 9:16 warm off-white illustration-paper canvas. Arrange two pecan tartlets and two candied ginger slices neatly near the lower-right edge and one tartlet with a ginger slice along the bottom-left border, keeping the upper and central two-thirds clear for pricing and mobile-story safe margins.\nArt Style: Traditional Colored Pencil Food Illustration with layered dry-pigment shading, nutty amber highlights, and gentle illustration-paper grain.\nLighting and mood: Warm editorial illustration shading with inviting Thanksgiving bakehouse charm.\nConstraints: Original raster illustration only, zero plates, forks, mugs, tins, scattered crumbs, text, logos, or watermarks.",
+      "negative_prompt": "plates, pie servers, forks, coffee mugs, bakery tins, table surface, messy crumb clutter, whipped cream swirls, typography, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Colored Pencil Food Illustration detailing fluted golden Thanksgiving pecan tartlets and sugar-dusted candied ginger slices tucked neatly along clean bottom margins.",
+        "buyer_persona": "Artisanal bakery marketer, Thanksgiving pie-preorder social designer, and autumn culinary publisher.",
+        "buyer_use_case": "Vertical Thanksgiving tartlet preorder story, bakery box enclosure card, and holiday dessert menu backdrop.",
+        "copy_space": "Pecan tartlets and candied ginger slices tucked cleanly along bottom-left and lower-right borders; expansive clear warm off-white upper and central zone.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from SEA biscuits (orig/R1/R2), summer French pastries (V1/V2), and Diwali mithai (Plan B) to golden Thanksgiving pecan tartlets and candied ginger slices in colored pencil.",
+        "metadata_seed_keywords": [
+          "thanksgiving pecan tartlet colored pencil",
+          "candied ginger autumn bakery border",
+          "artisan pie preorder vertical story",
+          "fall dessert menu copy space"
+        ],
+        "trend_signal": "Hand-drawn colored-pencil pecan tartlets and candied ginger slices capture high-converting Q4 boutique bakery preorder and Thanksgiving dessert-menu demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Golden Honeycomb Kuih Loyang Rosette Cookies Colored Pencil Side Motifs",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Woven Willow Autumn Harvest Basket with Linen Liner Soft 3D Layout",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm honey-chestnut woven willow, unbleached oatmeal flax linen, soft toasted-umber weave shadow, smooth warm cream ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Deliver a polished soft-3D autumn harvest gifting visual component for gourmet farm-shop hampers, Thanksgiving gift catalogs, and Q4 e-commerce headers with generous copy space.\nSubject: Illustrate one empty oval handwoven honey-chestnut willow autumn harvest basket viewed from a clean three-quarter elevated studio angle. Render rhythmic interlocking wicker rod weaves, a sturdy braided upper rim border, twin curved side carry handles, and a neatly folded-over unbleached oatmeal-linen cloth liner draped gently across the rim with a crisp topstitched hem—completely empty and unbranded with zero produce, pumpkins, bottles, ribbons, or hang tags.\nComposition: Horizontal 16:9 advertising background positioning the complete woven willow harvest basket neatly within the right third over a smooth warm-ivory studio plane, preserving the entire left 60 percent as calm uncluttered copy space.\nArt Style: Classic Soft 3D Advertising Illustration with rounded craft geometry, tactile willow-and-linen shading, and grounded contact shadows.\nLighting and mood: Warm diffuse studio illumination with welcoming upscale harvest polish.\nConstraints: One raster illustration, zero fruits, pumpkins, bread loaves, wine bottles, ribbons, price tags, text, logos, or watermarks.",
+      "negative_prompt": "fruits, pumpkins, apples, wine bottles, bread loaves, plaid picnic cloth, ribbon bows, price tags, wooden farm table, brand logos, text, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Soft 3D Advertising Illustration spotlighting an empty handwoven honey-chestnut willow autumn harvest basket with a neatly folded oatmeal-linen liner on warm ivory.",
+        "buyer_persona": "Gourmet Thanksgiving hamper retailer, organic farm-box marketer, and autumn e-commerce banner designer.",
+        "buyer_use_case": "Autumn harvest hamper hero banner, Thanksgiving gift-catalog cover, and seasonal e-commerce ad.",
+        "copy_space": "Oval woven willow harvest basket with linen liner anchored cleanly in right third; smooth left 60% warm-ivory copy space.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from lacquered trays/chests (orig/R1/R2), summer picnic/beach totes (V1/V2), and Diwali velvet hamper (Plan B) to an artisanal woven willow autumn harvest basket with oatmeal-linen liner.",
+        "metadata_seed_keywords": [
+          "woven willow harvest basket 3d",
+          "linen liner autumn hamper banner",
+          "thanksgiving gourmet gift basket hero",
+          "soft 3d fall retail copy space"
+        ],
+        "trend_signal": "Clean empty linen-lined woven willow baskets deliver versatile Q3-Q4 harvest hamper and Thanksgiving farm-box merchandising appeal.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r03_20261204_r141507.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Traditional Crimson-and-Gold Lacquered Wooden Festive Hamper Chest Soft 3D Layout",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

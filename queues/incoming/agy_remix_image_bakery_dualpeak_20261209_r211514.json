@@ -1,0 +1,112 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_BAKERY_20261209_r211514",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:14+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 Dual Peak-Season Combo (Q1 Valentine + Q4 Thanksgiving) style-locked 1:1 batch_swap remix of agy_remix_image_xmas_pilot_20261204_r141509.json strictly locking item 1's 16:9 tactile matte-gouache right-40% open confectionery box / left-55% copy space and item 2's 9:16 matte packaging lower-third closed carrier / upper-60% copy space while adapting tone and subjects to Valentine's Day patisserie preorders (strawberry ganache truffles and rose macarons gift box) and Thanksgiving artisanal tart takeout orders (closed warm-kraft tart carton with rust twine tie).",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+      "source_run_id": "TF_REMIX_XMAS_PILOT_20261204_r141509",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_queue_2026W46_christmas_pilot.json",
+        "agy_remix_image_xmas_pilot_20261204_r103009.json",
+        "agy_remix_image_xmas_pilot_20261204_r141509.json",
+        "agy_remix_image_bakery_pilot_20261209_r111014.json",
+        "agy_remix_image_bakery_pilot_20261209_r170514.json",
+        "agy_remix_image_bakery_festivals_20261209_r210514.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season Combo batch_swap + adapt_tone remix of the bakery pilot queue strictly locking the 16:9 matte-gouache open gift box (right 40% / left 55% copy space) and 9:16 matte packaging lower-third closed carrier (upper 60% copy space) while swapping cleanly to an open Valentine's strawberry ganache truffle and rose macaron gift box and a closed warm-kraft Thanksgiving artisanal tart takeout carton tied with rust twine.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Valentines Strawberry Ganache Truffle and Rose Macaron Gift Box with Copy Space for Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory paper, matte dusty-blush and cream lined gift box, deep bittersweet chocolate truffle, ruby freeze-dried strawberry dust, pastel blush-rose macaron",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a reusable horizontal header for Valentine's Day patisserie preorder pages and confectionery email campaigns, offering calm uninterrupted space for pricing, cutoff dates, and pickup windows.\nSubject and Material: Show one open unbranded matte dusty-blush and warm-ivory lined rectangular Valentine's gift box holding crisp parchment dividers arranged with four round dark-chocolate strawberry ganache truffles dusted in ruby freeze-dried strawberry crumbs beside four blush-pink and ivory rose macarons with ruffled feet and creamy rose fillings. Render velvety truffle finish, delicate meringue shells, and crisp box folds.\nComposition: Horizontal 16:9 layout positioning the open gift box cleanly inside the right 40 percent of a continuous warm-ivory paper surface. Reserve the left 55 percent as quiet evenly toned copy space with generous outer margins.\nArt Direction: Tactile matte gouache product illustration with clean paper edges, delicate cold-press tooth, and appetizing confectionery detail.\nLighting and Mood: Soft diffuse morning daylight with a compact grounded contact shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, ribbons, cups, rose stems, or table props.",
+      "negative_prompt": "cookies, shortbread, pie slices, coffee cups, fresh rose stems, satin ribbons, cutlery, napkins, icing text, deep shadows in copy space, cropped box, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Tactile Paper and Gouache Product Illustration pairing an open matte dusty-blush Valentine's box of strawberry ganache truffles and rose macarons with expansive warm-ivory copy space.",
+        "buyer_persona": "Boutique patisserie e-commerce designer and Valentine's confectionery preorder marketer.",
+        "buyer_use_case": "Valentine's Day dessert preorder hero banner and Q1 patisserie gift-box email header with price and cutoff overlay.",
+        "copy_space": "Left 55% continuous calm warm-ivory paper surface; open Valentine's truffle and macaron gift box cleanly anchored inside right 40%.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from holiday cookies/stollen/spiced macarons (orig/R1/R2), summer fruit tarts (V1/V2), and Diwali mithai (Plan B) to a romantic Valentine's strawberry ganache truffle and rose macaron gift box.",
+        "metadata_seed_keywords": [
+          "valentines truffle macaron gift box",
+          "strawberry ganache rose patisserie gouache",
+          "romantic bakery preorder horizontal banner",
+          "q1 confectionery copy space hero"
+        ],
+        "trend_signal": "Tactile gouache Valentine's truffle-and-macaron gift boxes convert peak February patisserie preorder pages and romantic email campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Open Christmas Spiced Macaron and Cranberry Financier Gift Box with Copy Space for Preorders",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Closed Warm-Kraft Thanksgiving Artisanal Tart Takeout Carton with Rust Twine Tie for Seasonal Preorders",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "soft warm oatmeal paper, natural unbleached warm-kraft carton, burnt-rust twisted cotton twine, unmarked pale cream cardstock tag",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create a vertical background for Thanksgiving bakery preorder reminders, mobile tart-pickup stories, and counter signage with generous room for address, hours, and pickup instructions.\nSubject and Material: Show one closed low-profile square unbranded natural warm-kraft paperboard Thanksgiving artisanal tart takeout carton with crisp tucked front lock tabs and folded side flaps, tied crosswise with textured burnt-rust twisted cotton baker's twine in a neat centered bow atop the lid, accented by one blank unprinted cream cardstock tag tucked beneath the twine. Render authentic kraft pulp flecks, layered edges, and unmarked panels.\nComposition: Vertical 9:16 layout on a continuous soft warm-oatmeal paper ground. Anchor the closed warm-kraft tart carton cleanly inside the lower third, reserving the upper and middle 60 percent evenly toned with mobile-safe margins.\nArt Direction: Matte editorial packaging illustration with crisp folded carton geometry, gentle grain, and restrained autumn spot color.\nLighting and Mood: Soft directional side light with a compact grounded contact shadow.\nConstraints: One clean 4K artwork free of text, logos, watermarks, stamps, open tarts, leaves, or props.",
+      "negative_prompt": "open tart, pie slices, tall gable box, bakery stamp, fake label lettering, autumn leaves, cafe counter, ribbon handles, shadows in copy space, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Matte Paper Packaging Editorial Illustration showcasing a closed low-profile warm-kraft Thanksgiving tart takeout carton bound with burnt-rust baker's twine over soft warm oatmeal.",
+        "buyer_persona": "Independent bakehouse and pie-studio designer managing Thanksgiving preorder pickup notices and vertical mobile updates.",
+        "buyer_use_case": "Vertical mobile Thanksgiving tart-pickup story, seasonal bakery preorder reminder, and portrait counter collection signage.",
+        "copy_space": "Upper and middle 60% uninterrupted soft warm-oatmeal paper field with mobile-safe top and bottom margins.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from holiday cartons (orig/R1/R2), summer pastry bags/carriers (V1/V2), and Eid gable box (Plan B) to a closed warm-kraft Thanksgiving artisanal tart takeout carton with burnt-rust twine tie.",
+        "metadata_seed_keywords": [
+          "thanksgiving tart takeout carton",
+          "warm kraft rust twine bakery box",
+          "autumn pie pickup vertical story",
+          "seasonal patisserie mobile copy space"
+        ],
+        "trend_signal": "Unbranded warm-kraft square tart takeout cartons tied with burnt-rust twine are the flagship independent-bakery silhouette for peak November Thanksgiving preorders.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_xmas_pilot_20261204_r141509.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Twine-Bound Cream Square Bakery Cake Box with Blank Pine Tag for Holiday Pickup Notices",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

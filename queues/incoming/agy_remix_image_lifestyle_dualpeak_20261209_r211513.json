@@ -1,0 +1,580 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_LIFESTYLE_20261209_r211513",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:13+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 Dual Peak-Season Combo (Q1 Valentine + Q3-Q4 Autumn/Halloween/Thanksgiving/Back-to-School) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w48r01_20261204_r141508.json strictly locking all 14 distinct heritage craft flat-lay, woven textile scan, cylindrical packaging photography, handblown glass still life, hospitality menu folio flat-lay, die-cut paper lace photography, diamond-lozenge wood engraving, contemporary papercut culinary corners, ink-accented food border, high-key parchment confection photo, curved rim frame still life, object still life on oat linen, rigid presentation box flat-lay, and editorial ceramic still-life disciplines.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+      "source_run_id": "TF_REMIX_HOL_W48R01_20261204_r141508",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W48_r01.json",
+        "agy_remix_image_holiday_w48r01_20261204_r103008.json",
+        "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+        "agy_remix_image_lifestyle_w48r01_20261209_r111013.json",
+        "agy_remix_image_lifestyle_w48r01_20261209_r170513.json",
+        "agy_remix_image_lifestyle_festivals_20261209_r210513.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season Combo batch_swap + adapt_tone remix of W48 R01 locking all 14 craft, textile, packaging, glass, hospitality, engraving, papercut, culinary, woodcraft, and ceramic media, aspect ratios, structured prompt sections, and copy-space geometries while delivering dried oak-leaf & cinnamon-stick autumn garland, rust-ochre wool-tweed scan, matte burgundy Valentine's chocolate tube with rose-gold collar, ribbed smoked-amber & champagne votive globes, blank deep-burgundy leatherette autumn wine-tasting folio with brass spine, die-cut Valentine's lace-heart & rosebud border, vintage Halloween death-head moth wood engraving, cut-paper Thanksgiving pumpkins/cranberries/sage corners, cinnamon-sugar apple fritters & roasted pecans ink-accented border, dark-chocolate sea-salt truffles & rosebuds on parchment, turned cherry-wood harvest bowl rim, vintage brass school-bell & cedar pencils on oat linen, blank dusty-rose linen Valentine's jewellery box with grosgrain bow loop, and matte espresso stoneware autumn cider mug & cinnamon-stirring spoon.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Strung Dried Oak-Leaf and Cinnamon-Stick Autumn Garland with Ivory Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "russet-copper dried oak leaf, toasted ochre vein, warm dark-cinnamon bark quill, natural jute twine, smooth warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original reusable autumn botanical craft component for seasonal stationers, suited to vertical fall gathering invitations, Thanksgiving menus, and boutique harvest event stories.\nSubject: Show one gently curving handcrafted autumn garland strung along slender natural jute twine alternating pressed dried deeply lobed russet-copper and toasted-ochre oak leaves showing crisp fine vein ribs with neat small rolled dark-cinnamon bark quills knotted cleanly with fine twine loops. Every dried leaf curl, cinnamon quill texture, and twine knot appears physically consistent and completely natural without plastic gloss.\nComposition: Vertical 9:16 overhead flat lay. Anchor the dried oak-leaf and cinnamon-stick garland entering gracefully from the upper-left and left boundary, leaving the middle-right two-thirds as uninterrupted warm-ivory paper with mobile-safe top and bottom margins.\nArt style: Commercial Heritage Craft Flat Lay with authentic dried botanical delicacy, crisp bark fibers, and restrained heirloom autumn color.\nLight and finish: Soft overhead daylight casting delicate shallow shadows with matte print-ready brightness.\nConstraints: One flat raster component, zero acorns, pumpkins, ribbon bows, citrus slices, glitter, text, logos, or watermarks.",
+      "negative_prompt": "plastic leaves, pumpkins, citrus slices, paper lanterns, satin ribbon bows, glitter, scattered spices, confetti, lettering, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Commercial Heritage Craft Flat Lay featuring a hand-strung dried russet oak-leaf and rolled cinnamon-stick autumn garland on smooth warm ivory.",
+        "buyer_persona": "Autumn stationery designer, boutique harvest-market marketer, and Thanksgiving invitation publisher.",
+        "buyer_use_case": "Vertical autumn dinner invitation, craft-fair mobile story, and seasonal gift enclosure card.",
+        "copy_space": "Dried oak-leaf and cinnamon-stick garland confined to upper-left and left margin; middle-right two-thirds smooth warm-ivory paper.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from woven paper craft (orig/R1/R2), linen/citrus summer garlands (V1/V2), and silk lanterns (Plan B) to a tactile hand-strung dried oak-leaf and cinnamon-stick autumn garland.",
+        "metadata_seed_keywords": [
+          "dried oak leaf cinnamon garland",
+          "autumn botanical craft flat lay",
+          "fall vertical ivory invitation border",
+          "thanksgiving stationery copy space"
+        ],
+        "trend_signal": "Natural dried oak-leaf and rolled cinnamon-stick craft flat lays anchor organic Q3-Q4 autumn entertaining and botanical stationery suites.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Accordion-Pleated Evergreen and Cream Paper Medallion Rosettes Garland with Ivory Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Warm Rust-Ochre and Oatmeal Brushed Heritage Wool-Tweed Autumn Textile Scan",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm rust-ochre wool, soft oatmeal-cream heather yarn, subtle dark-espresso tweed nep, golden amber fleck",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original autumn heritage textile background for menswear lookbooks, Dark Academia editorial design, cozy homeware brands, and Q3-Q4 e-commerce headers.\nSubject: Present one continuous flat woven brushed heritage wool-tweed textile plane interlacing warm rust-ochre warp threads and soft oatmeal-cream heather weft yarns in a restrained small-scale basketweave twill punctuated sparingly by organic dark-espresso and golden-amber wool tweed neps. Render authentic soft brushed woolen nap, crisp yarn crossings, and subtle natural fiber slubs.\nComposition: Horizontal 16:9 level macro copy-stand crop naturally continuing beyond all four borders, maintaining calm medium-scale woven rhythm and low glare so overlaid headlines or badges sit effortlessly over the surface.\nArt style: High-Fidelity Commercial Textile Scan with authentic tactile brushed-tweed wool fibers, dignified autumn color restraint, and zero digital moire.\nLight and finish: Even diffuse copy-stand lighting revealing soft woolen fibers without folds, wrinkles, or heavy cast shadows.\nConstraints: One flat raster textile background, zero loud plaid grids, houndstooth checks, garment seams, clothing tags, letters, logos, watermarks, or verified seamless-tile claims.",
+      "negative_prompt": "plaid tartan grid, houndstooth check, herringbone stripe, garment folds, buttons, clothing tags, digital moire, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Fidelity Commercial Textile Scan showcasing warm rust-ochre and oatmeal brushed heritage wool-tweed with subtle dark-espresso tweed neps.",
+        "buyer_persona": "Autumn apparel lookbook designer, heritage home-textile art director, and Q4 gift-wrap publisher.",
+        "buyer_use_case": "Autumn fashion web hero masthead, cozy seasonal lookbook backdrop, and tactile fall packaging texture.",
+        "copy_space": "Full-bleed soft low-glare warm rust-ochre and oatmeal brushed wool-tweed engineered for crisp external logo or headline overlays.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from winter plaid/flannel (orig/R1/R2), summer washed fabrics (V1/V2), and Bavarian damask (Plan B) to warm rust-ochre and oatmeal brushed heritage wool-tweed.",
+        "metadata_seed_keywords": [
+          "rust ochre oatmeal wool tweed",
+          "autumn heritage textile fabric scan",
+          "brushed wool basketweave background",
+          "fall fashion editorial texture"
+        ],
+        "trend_signal": "Warm rust-ochre and oatmeal brushed heritage wool-tweed scans drive high commercial conversion across autumn fashion, collegiate, and homeware campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Deep Pine and Warm Ivory Herringbone Brushed Wool-Flannel Textile Scan",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Unbranded Matte Burgundy Cylindrical Valentines Chocolate Gift Tube with Rose-Gold Collar",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte burgundy paperboard, brushed satin rose-gold collar, smooth warm-cream backdrop, soft studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Valentine's Day confectionery packaging component for luxury chocolatiers, romantic gifting marketers, and Q1 e-commerce promotional headers.\nSubject: Show one sculptural unprinted matte deep-burgundy cylindrical paperboard Valentine's chocolate gift tube laid horizontally at a gentle diagonal, its cylindrical slip lid eased ajar by half an inch to reveal a sleek recessed brushed rose-gold metal inner neck collar and fine rose-gold rolled base rim. Render crisp rolled seams, matte board texture, and 100 percent blank surfaces free of ribbons, hearts, or truffles.\nComposition: Horizontal 16:9 studio flat lay placing the matte burgundy gift tube cleanly inside the lower-right third over a smooth warm-cream backdrop, keeping the entire left half and upper center empty for headlines.\nArt style: Premium Retail Packaging Product Photography with exact cylindrical geometry, matte board realism, and quiet luxury.\nLight and finish: Broad upper-left studio softbox casting soft grounded shadows without harsh glare.\nConstraints: One raster component, zero chocolates, rose petals, ribbon bows, heart icons, labels, text, logos, or watermarks.",
+      "negative_prompt": "loose chocolates, rose petals, satin ribbon bow, heart icons, square box, fake labels, packaging grids, harsh glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Premium Retail Packaging Product Photography highlighting a blank matte burgundy cylindrical Valentine's chocolate gift tube with a recessed brushed rose-gold collar.",
+        "buyer_persona": "Luxury chocolatier art director, Valentine's gifting campaign marketer, and boutique packaging designer.",
+        "buyer_use_case": "Valentine's chocolate launch hero banner, Q1 romantic gifting e-commerce header, and packaging moodboard.",
+        "copy_space": "Matte burgundy cylindrical chocolate tube with rose-gold collar anchored in lower-right third; broad uninterrupted warm-cream left half and upper center.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from winter cracker/sage tube (orig/R1/R2), summer herb tins (V1/V2), and NYE champagne tube (Plan B) to a matte burgundy Valentine's chocolate gift tube with rose-gold collar.",
+        "metadata_seed_keywords": [
+          "blank burgundy chocolate gift tube",
+          "rose gold collar valentines packaging",
+          "luxury confectionery cylinder mockup",
+          "q1 romantic retail hero banner"
+        ],
+        "trend_signal": "Matte deep-burgundy cylindrical paperboard tubes accented with brushed rose-gold collars define modern prestige Valentine's chocolate merchandising.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Unbranded Matte Sage Cylindrical Gift Tube with Recessed Kraft Collar",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Ribbed Smoked-Amber and Champagne Handblown Glass Votive Globes at Upper Right on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent smoked-amber glass, pale champagne-gold blown glass, soft frosted warm-pearl glass, smooth vanilla cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original autumn entertaining and gala homeware component for vertical boutique retail stories, tabletop lookbooks, and seasonal invitation e-cards.\nSubject: Display three petite architectural handblown vertically ribbed spherical-bowl glass votive globes grouped cleanly in a staggered cluster near the upper-right corner on smooth vanilla cream: one translucent smoked-amber ribbed glass globe, one pale champagne-gold ribbed glass globe with a refined fire-polished lip, and one softly frosted warm-pearl ribbed votive globe. Capture faithful optical wall thickness, crisp vertical ribs, and refracted amber-champagne reflections—completely empty without wax, wicks, or flames.\nComposition: Vertical 9:16 elevated studio still life confining all three handblown glass votive globes strictly within the upper-right quarter while leaving the broad center, bottom, and left unobstructed smooth vanilla cream with mobile-safe UI margins.\nArt style: Classic Premium Glass Still Life with crisp optical realism and calm upscale catalog elegance.\nLight and finish: Soft large-area upper-left daylight producing refined refracted amber warmth without artificial bokeh.\nConstraints: One raster component, zero lit candles, flames, tea lights, melted wax, hanging strings, glitter, text, logos, or watermarks.",
+      "negative_prompt": "lit candles, burning flames, tea lights, melted wax, hanging strings, metal caps, glitter, artificial bokeh, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Premium Glass Still Life showcasing ribbed smoked-amber, pale champagne, and frosted warm-pearl handblown glass votive globes at upper right on vanilla cream.",
+        "buyer_persona": "Upscale homeware social marketer, boutique autumn tabletop brand, and seasonal gala stationer.",
+        "buyer_use_case": "Vertical autumn tabletop social story, New Year's Eve candleware gift-card visual, and seasonal home-decor header.",
+        "copy_space": "Ribbed smoked-amber and champagne glass votive globes restricted strictly to upper-right quarter; wide smooth vanilla-cream center, bottom, and left.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from glass ornaments/icicles/onions (orig/R1/R2), sea floats/bud vases (V1/V2), and cobalt candleholders (Plan B) to ribbed smoked-amber and champagne handblown glass votive globes.",
+        "metadata_seed_keywords": [
+          "ribbed smoked amber glass votive",
+          "champagne handblown globe still life",
+          "autumn gala tabletop vertical story",
+          "blown glass cream copy space"
+        ],
+        "trend_signal": "Sculptural ribbed smoked-amber and champagne blown-glass votive globes cross-convert smoothly from autumn harvest tablescapes through New Year's Eve entertaining.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Ribbed Honey-Amber and Forest-Green Glass Onion Ornaments at Upper Right on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Deep-Burgundy Pebbled Leatherette Autumn Wine-Tasting Menu Folio with Brass Spine",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte burgundy pebbled leatherette, brushed satin-brass rigid spine bar, crisp pale warm-ivory surface, subtle stitched edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original autumn hospitality design component for vineyard tasting rooms, wine bars, and fine-dining bistros, ideal for harvest wine-list mockups and booking heroes.\nSubject: Show one closed unprinted matte deep-burgundy fine-grain pebbled leatherette hardcover autumn wine-tasting menu folio featuring clean perimeter blind topstitching and a sleek slim brushed satin-brass metal spine bar fitted flush along its left vertical binding edge. Keep the entire leatherette cover planar and 100 percent blank without embossed restaurant titles, grape crests, wine glasses, corkscrews, or silk ribbons.\nComposition: Horizontal 16:9 direct overhead flat lay placing the closed burgundy wine folio cleanly as a strong architectural rectangle at the far right over smooth pale warm-ivory, reserving a spacious uninterrupted left copy field for reservation headlines and tasting schedules.\nArt style: Clean Editorial Hospitality Flat Lay highlighting tactile matte pebbled leatherette grain, crisp brass spine precision, and upscale cellar poise.\nLight and finish: North-facing diffused soft daylight with a restrained grounded contact shadow.\nConstraints: One raster component, zero wine bottles, stemware, grapes, corks, printed menu titles, ribbons, logos, or watermarks.",
+      "negative_prompt": "wine glasses, wine bottles, grapes, corkscrews, embossed titles, printed menu text, silk bookmark ribbon, brass corner clips, plates, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Editorial Hospitality Flat Lay pairing a blank deep-burgundy pebbled leatherette autumn wine-tasting menu folio and flush brushed-brass spine against pale warm ivory.",
+        "buyer_persona": "Winery tasting-room marketer, fine-dining sommelier brand designer, and autumn hospitality F&B art director.",
+        "buyer_use_case": "Autumn wine-tasting booking web hero, harvest cellar menu mockup, and vineyard hospitality presentation slide.",
+        "copy_space": "Closed deep-burgundy pebbled leatherette wine folio with brass spine anchored cleanly at far right; expansive smooth pale warm-ivory left field.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from green/charcoal folders (orig/R1/R2), sand/olive cafe binders (V1/V2), and emerald Eid folio (Plan B) to a deep-burgundy pebbled leatherette autumn wine-tasting menu folio with flush brass spine.",
+        "metadata_seed_keywords": [
+          "blank burgundy wine menu folio",
+          "pebbled leatherette brass spine mockup",
+          "autumn vineyard tasting flat lay",
+          "fine dining reservation web banner"
+        ],
+        "trend_signal": "Deep-burgundy pebbled leatherette menu folios with architectural brushed-brass spines are prime Q3-Q4 vineyard harvest and wine-bar collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Blank Charcoal-Slate Pebbled Leatherette Holiday Menu Board with Antique Brass Screw-Posts",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Die-Cut Scalloped Valentines Lace-Heart and Rosebud Eyelet Paper Border on Blush Sand Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "crisp ivory-white cotton paper, muted warm blush-sand heavy card, soft dusty-rose shadow, delicate pearl edge",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Valentine's Day fine-stationery component for bespoke greeting-card studios, romantic dinner invitations, and heirloom Q1 stationery publishers.\nSubject: Show one sturdy continuous interconnected strip of crisp ivory-white matte die-cut paper lace shaped from repeating scalloped lace-heart medallions alternating with dainty openwork rosebud eyelets and delicate arched filigree bridges. Every paper bridge, petal cutout, and eyelet appears physically robust and continuously joined, exhibiting genuine uncoated cotton thickness and precision die-cut edges.\nComposition: Vertical 9:16 overhead studio photograph on smooth matte muted blush-sand heavy cardstock. Confine the continuous ivory Valentine's paper-lace border strictly along the bottom margin and rising gently along the lower-right edge, reserving the upper two-thirds as calm copy space.\nArt style: Precision Die-Cut Commercial Stationery Photograph with clean openwork lace craftsmanship, subtle edge lift, and romantic heirloom neutrality.\nLight and finish: Soft directional daylight from upper right casting crisp fine shadows onto the blush-sand card.\nConstraints: One raster component, zero detached paper scraps, glitter, foil stickers, ribbons, real flowers, text, logos, or watermarks.",
+      "negative_prompt": "detached paper scraps, shiny red glitter, foil stickers, satin ribbons, real roses, doily circle, printed words, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Precision Die-Cut Commercial Stationery Photograph pairing crisp ivory scalloped lace-heart and rosebud eyelet paper cutwork against matte blush-sand cardstock.",
+        "buyer_persona": "Luxury Valentine's invitation designer, romantic greeting-card publisher, and bespoke bridal-season stationer.",
+        "buyer_use_case": "Vertical Valentine's gala invitation, heirloom romantic greeting card, and boutique floral dinner menu.",
+        "copy_space": "Ivory die-cut scalloped lace-heart and rosebud eyelet border along bottom and lower right; smooth matte blush-sand upper two-thirds.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from winter star/crystal lace (orig/R1/R2), fern/olive cutwork (V1/V2), and marigold skull lace (Plan B) to scalloped Valentine's lace-heart and rosebud eyelet paper lace on blush-sand card.",
+        "metadata_seed_keywords": [
+          "die cut valentines paper lace border",
+          "scalloped lace heart rosebud eyelet",
+          "ivory cutwork blush sand stationery",
+          "romantic vertical invitation macro"
+        ],
+        "trend_signal": "Tactile monochrome ivory die-cut lace-heart and rosebud eyelet stationery on blush-sand card elevates quiet-luxury Valentine's and bridal suites.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Die-Cut Scalloped Winter-Star and Swag Arch Paper Lace Border on Warm Sand Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Vintage Halloween Death-Head Moth and Crescent Diamond Wood Engraving on Obsidian",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte obsidian-charcoal paper, parchment ivory cream ink, muted antique gold ink accent, crisp carved black shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original aesthetic Halloween wood-engraving editorial component for craft-cocktail events, indie publishing covers, apothecary brands, and October campaign headers.\nSubject: Render one crisp hand-engraved vertical diamond-lozenge heritage crest depicting an anatomically refined vintage natural-history death-head hawkmoth with symmetrically spread patterned wings and subtle natural thorax skull-markings, poised cleanly beneath a slender fine-line waning crescent moon and framed inside the top and bottom diamond points by delicate etched fern curls and tiny star dots. Maintain disciplined crosshatched wood-engraving linework with zero horror gore, cobwebs, letters, or numerals.\nComposition: Horizontal 16:9 editorial print background placing the vertical diamond-lozenge engraved moth crest cleanly inside the right third over a flat matte obsidian-charcoal paper ground, preserving the entire left and central two-thirds as calm copy space.\nArt style: Classic Commercial Heritage Wood Engraving with varied etched line weights, crisp parchment-ivory and gold ink contrast, and strong banner readability.\nLight and finish: Even flat archival print illumination with gentle matte paper tooth.\nConstraints: One raster component, zero cartoon bats, pumpkins, blood, cobwebs, letters, numerals, logos, or watermarks.",
+      "negative_prompt": "cartoon ghosts, orange pumpkins, bloody horror gore, cobwebs, neon purple, spiders, circular seal, banner text, numerals, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Heritage Wood Engraving featuring an etched natural-history death-head moth and slender crescent moon inside a vertical diamond lozenge on matte obsidian.",
+        "buyer_persona": "Artisanal spirits and apothecary art director, aesthetic Halloween event designer, and gothic-editorial book marketer.",
+        "buyer_use_case": "Aesthetic Halloween campaign website hero, October cocktail-tasting invitation, and indie apothecary banner.",
+        "copy_space": "Vertical diamond-lozenge engraved death-head moth and crescent crest in right third; expansive uninterrupted matte-obsidian left-center copy field.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from goat engravings (orig/R1/R2), honeybee/swallow (V1/V2), and harp/shamrock crest (Plan B) to an aesthetic Halloween vintage death-head moth and crescent diamond wood engraving on obsidian.",
+        "metadata_seed_keywords": [
+          "death head moth wood engraving",
+          "aesthetic halloween obsidian diamond banner",
+          "vintage crescent moth print crest",
+          "editorial gothic october header"
+        ],
+        "trend_signal": "Vintage natural-history wood-engraved death-head moths and crescents on matte obsidian lead upscale editorial Halloween, craft beverage, and apothecary design.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "2027 Year of the Goat Diamond Lozenge Wood Engraving with Auspicious Clouds on Vermilion",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut-Paper Thanksgiving Heirloom Pumpkins, Cranberries and Sage Sprigs Corner Motifs",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm burnt-terracotta pumpkin, muted ochre heirloom gourd, deep ruby Thanksgiving cranberry, silvery-green culinary sage, warm cream card",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Thanksgiving culinary and entertaining component for gourmet grocers, seasonal recipe publishers, and autumn catering social marketers.\nSubject: Construct a welcoming corner arrangement of layered matte cardstock heirloom pumpkins in warm burnt-terracotta and muted pale-ochre with curved ribbed segments and tucked kraft stems, nestled beside plump ruby-red Thanksgiving cranberries and crisp slender silvery-green sage leaf sprigs. Render clean overlapping matte cardstock shapes with sharp scissor-cut edges and delicate paper separation shadows—avoiding bowls, baskets, plates, or tabletops.\nComposition: Vertical 9:16 composition confining the layered cut-paper pumpkins, cranberries, and sage sprigs strictly to the upper-left and lower-right corners, preserving an expansive clean central warm-cream field and mobile-safe top and bottom margins.\nArt style: Contemporary Retail Papercut Food Illustration with crisp cardstock layers, warm Thanksgiving color planes, and delicate edge relief.\nLight and finish: Soft even studio illustration lighting with physical paper-edge relief.\nConstraints: One raster component, zero roasted turkey, bowls, plates, napkins, confetti, text, logos, or watermarks.",
+      "negative_prompt": "roasted turkey, pie slices, ceramic bowls, wicker baskets, plates, hands, random confetti, photorealistic fruit, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Contemporary Retail Papercut Food Illustration pairing layered matte cardstock heirloom pumpkins, ruby cranberries, and silvery sage sprigs in opposite corners.",
+        "buyer_persona": "Gourmet Thanksgiving grocer marketer, seasonal catering designer, and autumn food-story creator.",
+        "buyer_use_case": "Thanksgiving meal-preorder vertical story, harvest dinner menu invite, and autumn grocery promo poster.",
+        "copy_space": "Upper-left and lower-right layered cut-paper pumpkin, cranberry, and sage corners framing a wide clear central warm-cream typography zone.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from Asian festival dishes (orig/R1/R2), summer peaches/plums (V1/V2), and mooncakes (Plan B) to cut-paper Thanksgiving heirloom pumpkins, cranberries, and sage sprigs.",
+        "metadata_seed_keywords": [
+          "cut paper thanksgiving pumpkin corner",
+          "cranberry sage papercut autumn border",
+          "layered cardstock harvest vertical story",
+          "thanksgiving food menu copy space"
+        ],
+        "trend_signal": "Clean tactile cut-paper pumpkins, ruby cranberries, and sage sprigs on warm cream convert strongly for Q4 Thanksgiving grocery and catering stories.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Steamed Longevity Peach Buns (Shoutao) and Jade Leaves Papercut Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Warm Cinnamon-Sugar Apple Fritters and Roasted Pecans Ink-Accented Autumn Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm off-white paper, rich caramelized golden-russet fritter, warm cinnamon-sugar amber, glossy chestnut roasted pecan, fine ink charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original autumn orchard-bakery culinary border for café seasonal menus, farm-stand websites, Thanksgiving brunch banners, and fall pastry flyers.\nSubject: Illustrate three freshly baked artisanal craggy golden-russet autumn apple fritters showing knobby caramelized crust ridges dusted sparingly with fine warm cinnamon-sugar granules and tender baked apple pockets, accompanied neatly beside four whole glossy chestnut-brown roasted pecan halves. Render with controlled appetizing cookbook watercolor washes anchored by crisp minimal fine-ink contour accents—without plates, mugs, glaze puddles, or café tables.\nComposition: Horizontal 16:9 illustration arranging the three staggered apple fritters and roasted pecans compactly along the bottom edge strictly within the lower quarter, leaving the broad upper and left three-quarters warm off-white and completely quiet for headlines and pricing.\nArt style: Clean Traditional Food Illustration with Ink Accents, classic editorial cookbook precision, warm crust shading, and refined ink line weight.\nLight and finish: Soft illustrated warm side light with subtle grounded shadows.\nConstraints: One raster component, zero cider mugs, plates, napkins, cutlery, icing puddles, messy crumbs, text, logos, or watermarks.",
+      "negative_prompt": "coffee mugs, cider glasses, plates, napkins, cutlery, messy icing puddles, scattered sugar piles, cafe counter, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Traditional Food Illustration with Ink Accents depicting craggy cinnamon-sugar apple fritters and roasted pecan halves neatly along the bottom edge.",
+        "buyer_persona": "Orchard bakehouse menu designer, autumn coffee-shop marketer, and seasonal culinary publisher.",
+        "buyer_use_case": "Autumn café menu hero header, orchard bakery preorder banner, and Thanksgiving brunch card.",
+        "copy_space": "Compact bottom-quarter illustrated apple fritters and roasted pecans preserving broad clean warm off-white upper and left space.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from dim sum plates (orig/R1/R2), Italian breads (V1/V2), and Bavarian pretzels (Plan B) to artisanal cinnamon-sugar apple fritters and roasted pecans.",
+        "metadata_seed_keywords": [
+          "apple fritter roasted pecan illustration",
+          "cinnamon sugar autumn bakery border",
+          "ink watercolor fall cafe menu",
+          "orchard pastry banner copy space"
+        ],
+        "trend_signal": "Editorial ink-and-watercolor cinnamon-sugar apple fritters and roasted pecans capture high-demand Q3-Q4 orchard café and Thanksgiving bakehouse promos.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 9,
+          "source_asset_id": "",
+          "source_theme": "Pan-Seared Golden Turnip Cake (Lo Bak Go) Squares and Scallion Flecks Ink-Accented Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Dark-Chocolate Sea-Salt Truffle Squares and Dried Rosebuds on Folded Matte Parchment Paper",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "velvety bittersweet dark-chocolate espresso, flaky crystalline white sea salt, muted dried crimson-rose bud, crisp matte parchment white, subtle warm shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Valentine's Day luxury confectionery background for artisanal chocolatiers, romantic gifting web headers, and Q1 patisserie launch banners.\nSubject: Photograph three cleanly precision-cut square velvety dark-chocolate ganache truffles dusted evenly in fine matte dark cocoa and crowned sparingly with flaky translucent sea-salt crystals, resting atop one softly folded sheet of unprinted matte white parchment paper beside two petite dried deep-rose buds. Render sharp square ganache edges, sparkling salt flakes, and clean botanical contrast without cocoa scatter, plates, forks, tins, or hands.\nComposition: Horizontal 16:9 high-key overhead studio photograph anchoring the three truffle squares, rosebuds, and folded parchment corner cleanly within the lower-right third while keeping the left half calm bright matte parchment with subtle folds for headlines.\nArt style: High-Key Heritage Food Packaging Photograph with velvety chocolate realism and hygienic commercial polish.\nLight and finish: Soft diffuse studio daylight catching subtle salt-crystal glints and grounded shadows.\nConstraints: One raster component, zero melted chocolate smears, cocoa dust mess, plates, utensils, labels, text, logos, or watermarks.",
+      "negative_prompt": "melted chocolate drips, messy cocoa powder spill, plates, forks, gift boxes, wine glasses, fake package printing, labels, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Heritage Food Packaging Photograph contrasting velvety sea-salt dark-chocolate truffle squares and dried rosebuds against crisp creased matte parchment.",
+        "buyer_persona": "Artisanal bean-to-bar chocolatier marketer, Valentine's sweet-box designer, and luxury dessert e-commerce studio.",
+        "buyer_use_case": "Valentine's truffle gift-box web hero, Q1 romantic confection banner, and luxury chocolate packaging concept.",
+        "copy_space": "Dark-chocolate sea-salt truffle squares and dried rosebuds anchored cleanly in lower-right third; broad calm folded matte parchment across left half.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from Asian confections (orig/R1/R2), citrus/berry sweets (V1/V2), and pistachio baklava (Plan B) to velvety dark-chocolate sea-salt truffle squares and dried rosebuds on folded parchment.",
+        "metadata_seed_keywords": [
+          "dark chocolate sea salt truffle photo",
+          "dried rosebud valentines parchment flat lay",
+          "artisan ganache square high key hero",
+          "luxury chocolatier banner copy space"
+        ],
+        "trend_signal": "Minimalist high-key dark-chocolate sea-salt truffle squares paired with dried rosebuds on folded parchment convert strongly across Q1 Valentine's gourmet campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 10,
+          "source_asset_id": "",
+          "source_theme": "Translucent Golden Osmanthus Jelly Squares (Guihua Gao) on Folded Matte Parchment Paper",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Turned Warm Cherry-Wood Harvest Bowl Rim Curve as an Open Thanksgiving Invitation Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm hand-oiled American cherry wood, rich reddish-amber timber grain, soft warm-ivory linen card, subtle grazing shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Thanksgiving hospitality and woodcraft framing component for autumn harvest dinner invitations, farm-to-table menus, and vertical lifestyle stories.\nSubject: Study strictly the graceful curved raised outer rim arc of a hand-turned warm reddish-amber American cherry-wood harvest serving bowl featuring silky hand-oiled satin grain, a softly rounded turned rim lip, and subtle organic cathedral wood rings. Present only a poised curved crescent cherry-wood rim segment entering cleanly along the lower right and bottom edge of an unmarked warm-linen heavy card—zero food, fruit, utensils, full round bowls, or tabletops.\nComposition: Vertical 9:16 overhead studio still life preserving an expansive uninterrupted warm-linen upper and central two-thirds for invitation typography while confining the curved cherry-wood rim neatly to the lower-right margin.\nArt style: Traditional Woodcraft Product Detail with authentic hand-oiled cherry-timber luster, crisp curved perspective, and calm luxury restraint.\nLight and finish: Gentle grazing daylight from the left revealing silky wood grain and a refined shadow line.\nConstraints: One raster component, zero gourds, salad servers, full bowls, woven cane, tablecloths, text, logos, or watermarks.",
+      "negative_prompt": "full round bowl, gourds, pumpkins, salad utensils, woven wicker, metal rim, distorted ellipse, wooden table clutter, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Woodcraft Product Detail contrasting a curved hand-turned warm cherry-wood harvest bowl rim against unmarked pale warm-linen card.",
+        "buyer_persona": "Thanksgiving event stationer, farm-to-table hospitality marketer, and artisanal home-decor brand designer.",
+        "buyer_use_case": "Vertical Thanksgiving dinner invitation, autumn homeware lookbook cover, and harvest hospitality story.",
+        "copy_space": "Curved hand-turned cherry-wood harvest bowl rim confined to lower right and bottom; upper and central two-thirds smooth warm linen.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from bamboo/rattan/walnut rims (orig/R1/R2), seagrass/raffia (V1/V2), and hammered brass urli (Plan B) to a turned warm American cherry-wood harvest bowl rim curve.",
+        "metadata_seed_keywords": [
+          "turned cherry wood bowl rim frame",
+          "thanksgiving woodcraft invitation border",
+          "autumn harvest vertical hospitality story",
+          "minimal linen timber copy space"
+        ],
+        "trend_signal": "Warm reddish-amber turned cherry-wood vessel rims on quiet linen resonate with elevated quiet-luxury Thanksgiving dinner invitations and culinary publishing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 11,
+          "source_asset_id": "",
+          "source_theme": "Turned Dark-Walnut Lacquered Round Tea-Tray Rim Arc as an Open Invitation Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Brass School-Bell Corner and Sharpened Cedar Pencils Still Life on Pale Oat Linen",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished vintage satin brass, turned dark-walnut bell handle, warm natural cedarwood pencil, charcoal graphite tip, pale oat linen cloth",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Back-to-School and heritage-academia component for vertical semester announcements, independent school invitations, and boutique stationery stories.\nSubject: Show one clean partial corner silhouette of a classic unbranded vintage satin-brass hand school bell with turned dark-walnut handle resting angled near the lower-right margin of finely woven pale oat-linen cloth, paired beside two freshly sharpened unprinted hexagonal natural cedarwood pencils showing crisp shaved wood cones and fine graphite tips aligned parallel along the bottom edge. Keep every surface unmarked with zero printed brands, apples, chalkboards, or notebooks.\nComposition: Vertical 9:16 overhead studio still life confining the school-bell corner and cedar pencils to the bottom and lower right while preserving the broad upper and central pale oat-linen zone with mobile-safe margins.\nArt style: High-Key Product Still Life for Retail Graphics with authentic tactile metal and timber clarity and quiet heritage poise.\nLight and finish: Soft top-left diffused daylight casting silky brass highlights and subtle grounded shadows.\nConstraints: One raster component, zero red apples, chalkboards, notebooks, stamped pencil text, rulers, logos, or watermarks.",
+      "negative_prompt": "red apples, chalkboards, notebooks, brand lettering on pencils, yellow painted pencils, plastic rulers, backpacks, green felt, text, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "High-Key Product Still Life for Retail Graphics framing a vintage satin-brass school-bell corner and sharpened natural cedar pencils on pale oat linen.",
+        "buyer_persona": "Boutique stationery marketer, independent school communications designer, and Back-to-School editorial studio.",
+        "buyer_use_case": "Vertical Back-to-School autumn announcement story, academic convocation flyer, and heritage stationery promo.",
+        "copy_space": "Vintage brass school-bell corner and sharpened cedar pencils confined along bottom and lower right; spacious calm pale oat-linen upper and central zone.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from gaming/counting props (orig/R1/R2), olive-wood/walnut utensils (V1/V2), and cedarwood burner (Plan B) to a vintage brass school-bell corner and sharpened cedar pencils on oat linen.",
+        "metadata_seed_keywords": [
+          "vintage brass school bell flat lay",
+          "sharpened cedar pencils oat linen",
+          "back to school heritage vertical story",
+          "dark academia stationery copy space"
+        ],
+        "trend_signal": "Elevated tactile heritage Back-to-School still lifes featuring burnished brass bells and natural cedar pencils replace cartoon school supplies for modern brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 12,
+          "source_asset_id": "",
+          "source_theme": "Carved Rosewood Abacus Corner and Smooth Wooden Beads on Pale Oat Linen",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blank Dusty-Rose Linen-Wrapped Valentines Jewellery Presentation Box with Grosgrain Bow Loop",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "soft matte dusty-rose woven bookcloth linen, matching dusty-rose ribbed grosgrain ribbon, smooth warm chalk-ivory backdrop, soft studio shadow",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original Valentine's Day fine-jewellery packaging mockup background for boutique jewellers, luxury romantic gifting launches, and Q1 e-commerce web headers.\nSubject: Feature one closed unprinted square matte dusty-rose fine-woven linen-wrapped rigid Valentine's jewellery presentation box viewed from overhead, showing sharp mitered corners, tactile woven textile grain, a subtle recessed lid seam, and one tidy flat-tied matching dusty-rose grosgrain bow loop anchored gracefully along its lower edge. Keep the planar linen lid 100 percent blank ready for buyer logos—zero rings, open inserts, or foil stamps.\nComposition: Horizontal 16:9 overhead studio flat lay anchoring the jewellery box cleanly inside the right half over smooth warm chalk-ivory while keeping the entire left half calm for headlines.\nArt style: Modern Premium Gift Packaging Flat Lay with crisp box seams, tactile linen finish, and restrained studio shadows.\nLight and finish: Broad soft overhead daylight casting delicate grounded shadows around the box and bow loop.\nConstraints: One raster component, zero rings, open lids, rose petals, shopping bags, monograms, text, logos, watermarks, or PSD claims.",
+      "negative_prompt": "open jewelry box, diamond rings, velvet insert, scattered rose petals, foil monogram, shopping bag, shiny satin bow, warped corners, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Modern Premium Gift Packaging Flat Lay highlighting a blank matte dusty-rose linen-wrapped Valentine's jewellery presentation box with a matching grosgrain bow loop.",
+        "buyer_persona": "Fine-jewellery Valentine's packaging designer, luxury romantic gifting studio, and Q1 e-commerce marketer.",
+        "buyer_use_case": "Valentine's jewellery gift-box mockup, Q1 e-commerce launch banner, and luxury romantic campaign hero.",
+        "copy_space": "Planar blank matte dusty-rose linen box lid on right half for logo compositing plus broad unobstructed warm chalk-ivory left half.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from red gift boxes/sacks (orig/R1/R2), sage/dusty-blue boxes (V1/V2), and indigo slipcase (Plan B) to a dusty-rose linen-wrapped Valentine's jewellery presentation box with grosgrain bow loop.",
+        "metadata_seed_keywords": [
+          "blank dusty rose jewellery box",
+          "linen wrapped valentines gift mockup",
+          "grosgrain bow luxury packaging flat lay",
+          "q1 fine jewelry ecommerce hero"
+        ],
+        "trend_signal": "Dusty-rose linen-wrapped jewellery presentation boxes with tone-on-tone grosgrain bow loops lead high-margin Q1 Valentine's fine-jewellery campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 13,
+          "source_asset_id": "",
+          "source_theme": "Blank Deep Vermilion Rigid Sliding Drawer Gift Box with Antique Gold Pull Ribbon",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Matte Espresso Stoneware Autumn Cider Mug and Cinnamon-Stirring Spoon on Pearl Card",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "rich matte espresso-brown stoneware, subtle speckled toasted clay foot, brushed satin brass spoon, luminous pearl cotton paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Purpose: Create an original autumn beverage and cozy hospitality background for specialty orchard cideries, artisanal coffee roasters, ceramic studios, and Q3-Q4 seasonal lookbooks.\nSubject: Arrange two poised minimalist unbranded autumn ceramic objects from a slightly elevated overhead angle on smooth pearl-ivory cotton card: one sturdy hand-thrown matte dark-espresso stoneware cider mug displaying tactile subtle speckled clay tooth, a balanced rounded side handle, and a clean empty interior resting neatly beside one slender brushed satin-brass cinnamon-stirring spoon placed cleanly parallel at its right. Capture velvety matte stoneware depth paired with warm brushed brass luster—zero liquid, steam, or spices.\nComposition: Horizontal 16:9 still life anchoring both craft objects cleanly at the far lower right while leaving the expansive left and upper center as calm pearl-ivory copy space.\nArt style: Elegant Editorial Ceramic Product Still Life with tactile clay-and-metal contrast and serene autumn luxury.\nLight and finish: Quiet diffuse morning daylight casting soft-edged contact shadows on pearl card.\nConstraints: One raster component, zero apple cider liquid, steam wisps, cinnamon sticks, apple slices, coasters, saucers, text, logos, or watermarks.",
+      "negative_prompt": "cider liquid, coffee foam, rising steam, cinnamon sticks, apple slices, saucers, wooden coasters, scattered crumbs, mirror glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Editorial Ceramic Product Still Life uniting a matte espresso stoneware autumn cider mug and slender brushed-brass stirring spoon on smooth pearl cotton paper.",
+        "buyer_persona": "Artisanal orchard-cidery marketer, specialty autumn roaster designer, and ceramics editorial art director.",
+        "buyer_use_case": "Autumn spiced-cider menu hero banner, seasonal ceramic lookbook cover, and cozy hospitality header.",
+        "copy_space": "Matte espresso stoneware cider mug and brass stirring spoon grouped cleanly at far lower right; broad uninterrupted pearl-ivory left and upper center.",
+        "differentiation_reason": "Plan E Round 6 dual-peak shift from gongfu tea tools (orig/R1/R2), porcelain/honey pieces (V1/V2), and celadon teacup (Plan B) to a matte espresso stoneware autumn cider mug paired with a brushed-brass cinnamon-stirring spoon.",
+        "metadata_seed_keywords": [
+          "matte espresso stoneware cider mug",
+          "brass stirring spoon pearl card",
+          "autumn beverage hospitality banner",
+          "minimalist fall ceramic copy space"
+        ],
+        "trend_signal": "Dark matte espresso stoneware mugs paired with slim brushed-brass spoons embody cozy quiet-luxury Q3-Q4 cider, tea, and autumn café storytelling.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w48r01_20261204_r141508.json",
+          "source_index": 14,
+          "source_asset_id": "",
+          "source_theme": "Matte Ivory Porcelain Tea Strainer and Carved Bamboo Scoop Rest on Pearl Card",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

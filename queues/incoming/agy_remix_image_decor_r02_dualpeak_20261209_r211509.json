@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_DECOR_R02_20261209_r211509",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:09+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 6 (Plan E Dual Peak-Season Combo: Q1 Valentine/Ramadan/NYE + Q3-Q4 Autumn/Halloween/Thanksgiving/Back-to-School) style-locked 1:1 batch_swap remix of agy_remix_image_decorative_r02_20261204_r141504.json introducing 8 high-converting peak-season decorative motifs (autumn orchard apple crates & heirloom pumpkins, folded Valentines crimson envelope hearts, back-to-school leather textbooks & brass protractor, aesthetic Halloween engraved bat & moth moon arc, Thanksgiving terracotta pitchers & wheat sheaves, Valentines climbing rosebud oval frame, spiced autumn masala chai side border, and unlettered painted wooden schoolhouse blocks) while locking all 8 illustration media, aspect ratios, content_style, and 58-65% copy-space zones.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+      "source_run_id": "TF_REMIX_DECOR_R02_20261204_r141504",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r02.json",
+        "agy_remix_image_decorative_r02_20261204_r103004.json",
+        "agy_remix_image_decorative_r02_20261204_r141504.json",
+        "agy_remix_image_decorative_r02_20261209_r111009.json",
+        "agy_remix_image_decorative_r02_20261209_r170509.json",
+        "agy_remix_image_decor_r02_festivals_20261209_r210509.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Round 6 Plan E Dual Peak-Season Decorative R02 remix: lock all 8 distinct commercial illustration media (classic gouache, geometric flat, refined dark-ground flat, vintage engraved line art, stationery watercolor, botanical ink-watercolor, expressive artisanal ink-gouache, and storybook tempera), aspect ratios, and copy-space geometries while shifting to Q1 + Q3/Q4 peak commercial themes with strict zero-text discipline.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Autumn Orchard Apple Crates, Heirloom Pumpkins and Hay-Bale Harvest Horizon Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm aged orchard pine, heirloom crimson apple, muted sage pumpkin, burnt harvest orange, golden hay ochre, pale sunlit ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 decorative illustration for an autumn orchard festival flyer, cider-mill harvest banner, and seasonal farm-stand event poster. Along the bottom quarter, arrange three charming low slatted raw-pine wooden orchard apple crates completely blank without farm stencils, heaped with crisp crimson and russet-gold orchard apples, flanked neatly by clusters of ribbed sage-green and warm burnt-orange heirloom pumpkins plus two compact twine-bound golden hay bales tucked with russet orchard leaves along a slender sunlit autumn meadow horizon edge. Keep crate wood slats, rounded pumpkin lobes, tied hay geometry, and leaf silhouettes crisp, inviting, and cleanly grounded without crowding. Render in classic commercial gouache illustration with opaque matte pigment, clean silhouettes, gentle layered shading, and fine brush texture. Preserve the upper-central 65 percent as a calm, nearly uniform pale sunlit ivory-sky wash for dark headlines and event schedules; keep stacked crates safely inside crop margins. No crowds, barns, farm signs, price tags, stenciled letters, numbers, logos, watermarks, or divided panels.",
+      "negative_prompt": "crowds, farmworkers, wooden barn signs, stenciled crate letters, chalk price boards, photorealistic barns, dark stormy sky, tractors, lettering, numbers, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Gouache Illustration with opaque matte brush grain, unbranded wooden apple crates, heirloom pumpkins, and golden hay bales grounded beneath 65% sunlit ivory.",
+        "buyer_persona": "Orchard harvest-festival organizer, farm-to-table grocer marketer, and autumn event designer.",
+        "buyer_use_case": "Apple-picking event flyer, autumn farmers-market web header, and seasonal harvest poster.",
+        "copy_space": "Bottom-quarter apple crates, heirloom pumpkins, and hay bales; upper-central 65% pale ivory sky.",
+        "differentiation_reason": "Distinct from woven picnic baskets (R2 r141504), beach umbrellas (V1 r111009), botanical market stalls (V2 r170509), and Oktoberfest beer tents (Plan B r210509) via autumn orchard crates and pumpkins.",
+        "metadata_seed_keywords": [
+          "autumn orchard apple crate gouache",
+          "heirloom pumpkin hay bale border",
+          "fall harvest festival banner",
+          "farm stand autumn copy space"
+        ],
+        "trend_signal": "Aesthetic autumn orchard harvest borders combining heirloom sage-and-rust pumpkins with unbranded apple crates dominate Q3-Q4 retail, agritourism, and regional food-fair licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Woven Picnic Baskets, Gingham Napkins and Fresh Strawberries Meadow Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Crisp-Folded Valentines Crimson Envelope Hearts and Stitched Ribbon Loops Diagonal Margin",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep Valentines crimson, dusty rose blush, antique burgundy wine, warm champagne stitch gold, luminous warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design one horizontal 16:9 decorative Valentines background for romantic dinner invitations, boutique gift-guide headers, and February retail campaign banners. Position four crisp hand-folded geometric paper envelope hearts in deep crimson, dusty rose blush, and warm burgundy—featuring sharp triangular pocket folds and neat angular heart lobes completely blank without postage or address lines—sweeping in a graceful diagonal cluster near the upper-right edge, balanced by two smaller folded blush envelope hearts gliding near the far upper left. Add slender looping stitched ribbon curves and tiny dashed champagne-gold stitch trails curling gently behind the outer hearts along the diagonal margin without ever crossing into the central copy area. Keep every folded paper crease physically plausible with crisp angular facets and subtle matte tonal folds. Render with clean geometric commercial illustration, balanced flat shapes, and subtle uncoated paper tooth against a luminous pale ivory center. Preserve the center and lower-left 60 percent completely clear and low contrast. No love notes, postage text, cupid cartoons, clouds, logos, or watermarks.",
+      "negative_prompt": "love letters with handwriting, postage stamps, cupid cherubs, glossy 3d balloon hearts, cluttered confetti, harsh drop shadows, dark sky, readable words, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Geometric Commercial Illustration pairing faceted folded crimson-and-blush paper envelope hearts with slender stitched ribbon loops and an open diagonal luminous-ivory copy zone.",
+        "buyer_persona": "Valentines retail campaign marketer, boutique stationery studio, and hospitality designer.",
+        "buyer_use_case": "Valentines gift-guide web header, romantic supper-club banner, and February newsletter hero.",
+        "copy_space": "Upper-right and far upper-left diagonal envelope-heart clusters leaving center and lower-left 60% ivory.",
+        "differentiation_reason": "Distinct from folded paper airplanes (R2 r141504), origami swallows (V1 r111009), paper pinwheels (V2 r170509), and Tanabata cranes (Plan B r210509) via folded Valentines envelope hearts and ribbon loops.",
+        "metadata_seed_keywords": [
+          "valentines folded envelope heart",
+          "crimson geometric ribbon border",
+          "romantic stationery diagonal banner",
+          "february retail copy space"
+        ],
+        "trend_signal": "Clean geometric folded-paper Valentines motifs outperform cluttered glitter hearts for modern stationery, e-commerce headers, and editorial Q1 2027 gifting campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Folded Origami Paper Airplanes and Dotted Flight-Path Trails Diagonal Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Back-to-School Leather Textbooks, Brass Protractor and Inkwell Academic Corner Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep dark-academia hunter slate, warm saddle chestnut leather, muted burgundy cloth, burnished antique brass, crisp ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one polished horizontal 16:9 Back-to-School and Dark-Academia decorative background for university welcome banners, autumn lecture series invitations, and literary bookstore headers. Near the lower-left corner, arrange a poised academic cluster of three sleek hardcover leather textbooks in warm chestnut, muted burgundy, and cream parchment with completely unlettered spines trimmed solely with narrow antique-brass bands, one semicircular antique-brass drafting protractor marked exclusively with fine decorative radial tick lines and zero numerals or degree markings, and a compact faceted glass inkwell topped with a brushed brass cap resting neatly beside them. Balance the opposite upper-right corner with two slender arched antique-brass autumn oak-leaf sprigs and tiny crisp geometric diamond sparks, keeping wide open space between both corners. Render in classic commercial flat illustration with razor-sharp silhouettes, restrained matte shading, and an authoritative deep dark-academia hunter-slate palette. Preserve the middle 65 percent as a smooth uninterrupted dark hunter-slate copy field for crisp ivory or gold headlines. No book titles, ruler numbers, crests, lettering, logos, or watermarks.",
+      "negative_prompt": "book spine titles, ruler numbers, degree digits, chalk formulas, university crests, quill feathers blocking center, cartoon students, glossy glare, readable letters, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Flat Illustration in deep dark-academia hunter-slate, chestnut leather, and antique brass uniting unlettered textbooks, a tick-only brass protractor, and a glass inkwell.",
+        "buyer_persona": "University admissions marketer, independent bookstore designer, and ed-tech campaign studio.",
+        "buyer_use_case": "Back-to-school semester banner, dark-academia book-club flyer, and autumn lecture header.",
+        "copy_space": "Opposite lower-left and upper-right academic clusters preserving 65% smooth deep hunter-slate center.",
+        "differentiation_reason": "Distinct from midnight-navy drafting compass (R2 r141504), field journals (V1 r111009), travel atlas (V2 r170509), and NYE Art Deco clocks (Plan B r210509) via unlettered textbooks, tick-only protractor, and inkwell.",
+        "metadata_seed_keywords": [
+          "dark academia textbooks corner frame",
+          "back to school brass protractor art",
+          "university autumn inkwell banner",
+          "hunter slate academic copy space"
+        ],
+        "trend_signal": "Refined Dark-Academia flat frames with unlettered leather books and brass instruments drive high Q3 back-to-school licensing across universities, bookshops, and online courses.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Academic Bound Volumes, Brass Drafting Compass and Faceted Gold Star Corner Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Vintage Engraved Aesthetic Halloween Crescent Bat, Moth Wings and Moon-Phase Arc Top Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep nocturnal obsidian indigo, engraved warm parchment ivory, pale antique brass gold, silver-cream stipple",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make one vertical 9:16 aesthetic Halloween celestial background for boutique autumn supper-club posters, gothic literary book covers, and upscale October party invitations. Across the upper quarter, compose an elegant vintage engraved top border centered on a finely crosshatched crescent-to-gibbous moon-phase arc arching gracefully above one poised nocturnal bat drawn with delicate scalloped wing venation, flanked symmetrically toward the upper-left and upper-right corners by a pair of finely engraved nocturnal moth wings displaying ornamental eye-spots and sparse tiny stippled star flecks. Confine all engraved linework cleanly inside the top 28 percent and upper outer margins without adding scary faces, haunted mansions, or dense central stars. Render in vintage nocturnal engraved line art combining crisp warm-ivory strokes, delicate stippling, and restrained antique-gold highlights over deep nocturnal obsidian-indigo. Preserve the lower-central 65 percent as a calm matte nocturnal indigo field with safe mobile UI margins for light headlines. No spooky lettering, horror gore, cobwebs blocking center, numerals, runes, astrology glyphs, logos, or watermarks.",
+      "negative_prompt": "horror gore, scary skulls, vampire fangs, haunted houses, cobwebs blocking center, spooky fonts, witch hats, astrology glyphs, moon faces, readable text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Engraved Line Art pairing fine warm-ivory and antique-gold crescent moon phases, a veined nocturnal bat, and engraved moth wings over calm deep nocturnal obsidian-indigo.",
+        "buyer_persona": "Boutique Halloween event designer, literary press cover artist, and autumn cocktail marketer.",
+        "buyer_use_case": "Vertical editorial Halloween poster, gothic book jacket, and October supper-club story card.",
+        "copy_space": "Upper 28% engraved crescent bat, moth wings, and moon-phase arc; lower-central 65% matte indigo.",
+        "differentiation_reason": "Distinct from ringed planet (R2 r141504), maritime sextant (V1 r111009), celestial armillary (V2 r170509), and Mid-Autumn lunar clouds (Plan B r210509) via engraved aesthetic Halloween bat and moth wings.",
+        "metadata_seed_keywords": [
+          "aesthetic halloween engraved bat",
+          "vintage moth moon phase border",
+          "gothic nocturnal indigo poster",
+          "editorial october copy space"
+        ],
+        "trend_signal": "Whimsical-gothic engraved nocturnal bat, moth, and moon-phase aesthetics lead high-margin October editorial stationery, craft beverage, and boutique event campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Vintage Engraved Ringed Planet, Streaking Comets and Meridian Star Arc Top Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hand-Painted Terracotta Harvest Pitchers, Dried Wheat Sheaves and Miniature Gourds Thanksgiving Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm terracotta clay, glazed harvest cream, golden dried wheat ochre, muted sage gourd, burnt sienna leaf, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single wide 16:9 Thanksgiving harvest decorative background for holiday dinner invitations, artisanal bakery greeting headers, and autumn hospitality flyers. Along the bottom edge, arrange four charming hand-painted warm terracotta clay and cream-glazed earthenware harvest pitchers holding airy tied sheaves of golden awned dried wheat and slender russet oat stalks, nestled harmoniously among miniature ribbed heirloom gourds in muted sage green, creamy buff, and burnt sienna alongside delicate fallen autumn oak leaves. Keep the entire ceramic-pitcher and harvest gourd band cohesive, low, and comfortably inside crop boundaries rather than depicting a dining room table or crowded feast scene. Render in traditional stationery watercolor with translucent layered pigment washes, delicate hand-painted edges, and subtle warm cotton-paper tooth. Preserve the upper-central 65 percent as a pristine bright warm-ivory copy field for separately typeset dinner titles and gratitude messages. No cartoon turkeys, pilgrim hats, wine labels, people, thick black outlines, text, logos, watermarks, or tiled repeats.",
+      "negative_prompt": "cartoon turkeys, pilgrim hats, roasted meat platters, dining room furniture, heavy black outlines, flat digital fills, crowded foliage blocking sky, people, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Traditional Stationery Watercolor on warm cotton paper showcasing hand-painted terracotta harvest pitchers, golden dried wheat sheaves, and miniature heirloom gourds beneath open warm ivory.",
+        "buyer_persona": "Thanksgiving hospitality stationer, specialty grocer marketer, and boutique homeware brand.",
+        "buyer_use_case": "Thanksgiving dinner invitation header, autumn retail banner, and holiday greeting card.",
+        "copy_space": "Low bottom terracotta pitcher, wheat sheaf, and miniature gourd border; upper-central 65% ivory.",
+        "differentiation_reason": "Distinct from daffodil bulb pots (R2 r141504), ceramic watering cans (V1 r111009), enamel geranium buckets (V2 r170509), and Diwali diyas (Plan B r210509) via terracotta harvest pitchers, wheat, and gourds.",
+        "metadata_seed_keywords": [
+          "thanksgiving terracotta pitcher watercolor",
+          "dried wheat heirloom gourd border",
+          "autumn harvest dinner invitation",
+          "stationery watercolor copy space"
+        ],
+        "trend_signal": "Refined earthenware-and-wheat stationery watercolors capture modern Thanksgiving table invitations and upscale Q4 grocery campaigns without dated turkey clip art.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Terracotta Bulb Pots, Blooming Daffodils and Wire Cloche Spring Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Oval Valentines Climbing Rosebuds, Myrtle Sprigs and Blush Ribbon Botanical Frame",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "velvet crimson rosebud, dusty blush pink, deep myrtle leaf green, soft satin blush ribbon, fine charcoal ink, warm parchment ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one portrait 9:16 botanical Valentines decorative background for romantic tasting dinner menus, luxury florist invitations, and February gift-card covers. Form a graceful open elongated oval side frame along both left and right margins using four slender arched climbing garden-rose canes bearing unfurling crimson and dusty-blush rosebuds with delicate thorny stems alternating with four airy leafy myrtle sprigs and softly draped trailing loops of sheer blush silk ribbon. Curve the upper and lower botanical tips gently inward while leaving clear deliberate open breaks at both top and bottom so the vertical frame feels effortless, airy, and refined. Render in elegant botanical ink and watercolor pairing crisp fine charcoal-ink stem, calyx, and leaf contours with luminous transparent rose-blush, crimson, and myrtle-green washes over fine cold-press paper tooth. Keep the central 58 percent uninterrupted warm parchment ivory for vertically stacked menu typography with generous mobile safe margins. No cartoon hearts, cupids, gold glitter, thick wreaths blocking center, text, logos, or watermarks.",
+      "negative_prompt": "cartoon heart icons, cupid arrows, neon pink glitter, heavy closed wreath blocking center, photorealistic bouquets, thick black vector outlines, lettering, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Botanical Ink and Watercolor uniting crisp charcoal-ink linework with arching climbing rosebuds, leafy myrtle sprigs, and trailing blush silk ribbons on warm parchment ivory.",
+        "buyer_persona": "Fine-dining menu designer, luxury florist art director, and romantic stationery publisher.",
+        "buyer_use_case": "Vertical Valentines tasting menu, February wedding suite program, and boutique gift card.",
+        "copy_space": "Open elongated oval climbing rosebud, myrtle, and blush ribbon frame; central 58% warm ivory.",
+        "differentiation_reason": "Distinct from bay laurel and ruscus (R2 r141504), eucalyptus and olive (V1 r111009), maidenhair fern (V2 r170509), and Bavarian hops (Plan B r210509) via Valentines climbing rosebuds, myrtle, and blush ribbon.",
+        "metadata_seed_keywords": [
+          "valentines climbing rosebud frame",
+          "myrtle blush ribbon ink watercolor",
+          "romantic tasting menu border",
+          "botanical vertical copy space"
+        ],
+        "trend_signal": "Fine-ink climbing rosebuds paired with classic bridal myrtle and sheer blush ribbon lead Q1 2027 restaurant Valentines tasting menus and luxury floral stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Open Oval Bay Laurel, Italian Ruscus and Sweet-Bay Greenery Botanical Frame",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Spiced Autumn Masala Chai Teapot, Star Anise and Ceramic Mug Side Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep spiced-clove espresso plum, warm terracotta glaze, burnished antique brass, speckled oat stoneware, toasted star-anise amber, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single horizontal 16:9 artisanal autumn tea-service decorative background for seasonal specialty-cafe headers, spiced chai retail banners, and cozy autumn hospitality menus. Within the rightmost third of the canvas, arrange a poised spiced autumn masala chai ornament cluster: one shapely artisanal warm-terracotta glazed ceramic teapot accented with a curved antique-brass handle and short pouring spout, paired neatly at its base with one petite matte speckled-cream stoneware drinking mug and a tidy scatter of whole eight-pointed toasted amber star anise pods, curled cinnamon quills, and pale green cardamom pods. Add two restrained sweeping hand-brushed antique-gold aromatic botanical arc accents tucked neatly along the right margin, avoiding cafe interiors or human hands. Render in expressive artisanal ink and gouache with bold charcoal contours, rich matte deep spiced-clove espresso-plum pigment, hand-brushed gold accents, and subtle directional shading. Reserve the left and middle 60 percent as a smooth uncluttered deep spiced-plum field with crisp contrast for warm cream typography. No steam clouds, cafe signs, people, lettering, logos, or watermarks.",
+      "negative_prompt": "rising steam clouds, cafe chalkboard signs, human hands, baristas, paper takeout cups, brand labels, crowded coffee shop tables, photorealistic reflections, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Artisanal Ink and Gouache featuring bold charcoal contours, a terracotta-and-brass masala chai teapot, speckled stoneware mug, and whole star anise over deep spiced-clove plum.",
+        "buyer_persona": "Specialty tea-house marketer, autumn cafe menu designer, and artisanal spice-brand studio.",
+        "buyer_use_case": "Autumn spiced-chai campaign header, specialty cafe seasonal banner, and tea-tin mailer.",
+        "copy_space": "Compact masala chai teapot, ceramic mug, and star anise in rightmost third; left 60% deep plum.",
+        "differentiation_reason": "Distinct from bamboo flute (R2 r141504), cold-brew carafe (V1 r111009), hibiscus iced-tea pitcher (V2 r170509), and Arabic dallah pot (Plan B r210509) via autumn masala chai teapot, mug, and star anise.",
+        "metadata_seed_keywords": [
+          "masala chai teapot autumn gouache",
+          "star anise ceramic mug border",
+          "spiced tea cafe banner background",
+          "cozy fall beverage copy space"
+        ],
+        "trend_signal": "Artisanal spiced-chai and whole-spice gouache headers surge every September-November across specialty cafes, tea brands, and autumn hospitality menus.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Bamboo Dizi Flute, Silk Tassel and Wooden Clapper Side Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Storybook Painted Wooden Vintage Schoolhouse Blocks and Stacked Pencils Lower Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "muted heritage barn red, warm harvest ochre, vintage sage green, raw honey cedar, painted ivory, antique brass ferrule",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Illustrate one horizontal 16:9 whimsical heirloom Back-to-School decorative background for elementary welcome flyers, children's bookshop promotions, and autumn family learning banners. Along the bottom quarter, arrange three charming folk-painted carved wooden vintage schoolhouse architectural blocks in muted barn red, harvest ochre, vintage sage green, and warm painted ivory—showing crisp beveled wooden cubes and peaked gable roof blocks decorated strictly with tiny painted botanical red apples, ornamental geometric stars, and scalloped trim lines with completely unlettered blank wooden faces and zero alphabet letters or digits—alternating neatly with two tidy low horizontal stacks of sharpened unbranded painted cedar wooden pencils fitted with antique-brass ferrules resting along a shallow warm-ivory edge. Keep every wooden block and pencil stack solid, compact, and grounded with generous side breathing room. Render in classic storybook tempera illustration with matte painted-wood grain, crisp friendly silhouettes, fine brushwork, and soft contact shadows. Pair a faint pale oat-cream wash behind the low border while keeping the upper-central 65 percent calm bright ivory for headlines. No alphabet letters, numbers, school logos, children, classrooms, text, or watermarks.",
+      "negative_prompt": "alphabet letters, ABC blocks, numbers, ruler markings, printed pencil brands, cartoon children, school buses, cluttered classroom desks, plastic toys, glossy 3d shine, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Storybook Tempera Illustration depicting unlettered folk-painted wooden schoolhouse blocks and neat stacks of sharpened cedar pencils grounded beneath 65% calm bright ivory.",
+        "buyer_persona": "Children's bookstore marketer, school PTA event coordinator, and family stationery designer.",
+        "buyer_use_case": "Back-to-school welcome flyer, autumn book-fair web header, and kids' workshop invitation.",
+        "copy_space": "Low bottom-quarter unlettered wooden schoolhouse blocks and stacked pencils; upper 65% bright ivory.",
+        "differentiation_reason": "Distinct from wooden carousel ponies (R2 r141504), coastal sailboats (V1 r111009), wooden biplanes (V2 r170509), and Hanukkah dreidels (Plan B r210509) via unlettered wooden schoolhouse blocks and pencils.",
+        "metadata_seed_keywords": [
+          "painted wooden schoolhouse blocks",
+          "stacked cedar pencils tempera art",
+          "back to school storybook border",
+          "children bookshop copy space"
+        ],
+        "trend_signal": "Nostalgic storybook painted-wood schoolhouse motifs with strictly unlettered surfaces fill strong Q3 demand for bilingual schools, kids' bookstores, and Montessori retail.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r02_20261204_r141504.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Christmas Painted Wooden Carousel Ponies and Toy Drum Stack Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_DECOR_R01_20261209_r211508",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:08+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Plan E Round 6 style-locked Dual Peak-Season Combo (Q1 Valentine, Ramadan, Art Deco Gala + Q3-Q4 Autumn Harvest, Whimsical Editorial Halloween, and Back-to-School) 1:1 batch_swap remix of agy_remix_image_decorative_r01_20261204_r141503.json converting all 8 slots into high-converting seasonal decorative backgrounds while strictly locking each slot's exact distinct illustration medium (airbrush botanical, flat commercial, storybook gouache, botanical watercolor, vintage colored pencil, classic storybook, flat line-gouache, cut paper), exact aspect ratios, and 60-65% uninterrupted copy-space geometry.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+      "source_run_id": "TF_REMIX_DECOR_R01_20261204_r141503",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_decorative_queue_2026W48_r01.json",
+        "agy_remix_image_decorative_r01_20261204_r103003.json",
+        "agy_remix_image_decorative_r01_20261204_r141503.json",
+        "agy_remix_image_decorative_r01_20261209_r111008.json",
+        "agy_remix_image_decorative_r01_20261209_r170508.json",
+        "agy_remix_image_decor_r01_festivals_20261209_r210508.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Plan E Round 6 Dual Peak-Season Decorative R01 remix: preserve all 8 distinct illustration mediums, exact edge/corner anchor placements, exact aspect ratios, and 60-65% uninterrupted copy space while replacing every subject with high-converting Autumn Maple, Valentines Paper Arch, Editorial Halloween, Virginia Creeper Canopy, Migrating Geese, Ramadan Lantern Garland, Art Deco Gala Canopy, and Cut-Paper School Corner.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Drifting Crimson Japanese Maple Leaves and Golden Autumn Pollen on Pale Amber Dusk Sky",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "crimson Japanese maple red, burnished russet orange, golden autumn pollen, pale amber dusk, warm champagne ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single decorative autumn botanical background for seasonal wellness newsletters, literary journals, and autumn editorial headers, reserving an expansive quiet area for externally added typography. In a wide 16:9 composition, anchor two slender dark-umber Japanese maple branches at the extreme lower left, releasing eight to twelve finely lobed crimson, scarlet, and burnished-russet Japanese maple leaves alongside delicate luminous golden autumn pollen motes drifting diagonally toward the lower middle. Render delicate palmate leaf points and soft warm airborne specks with organic curvature and natural scale variation without repeating identical shapes. Let the drifting leaves fade cleanly before reaching the upper-right two-thirds, which remains a calm pale amber-dusk to warm champagne-ivory atmospheric wash. Use soft airbrush botanical illustration with silky warm sunset-pastel gradients, crisp delicate silhouettes, and faint paper grain. Maintain low contrast in the copy zone with no horizon or landscape scenery. No text, logos, watermarks, dense leaf piles, or heavy dark vignette.",
+      "negative_prompt": "dense leaves over copy area, landscape horizon, tree trunks in center, heavy dark vignette, harsh outlines, photorealistic photo, neon glare, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Airbrush Botanical Illustration with dreamy pale-amber dusk gradients and crisp crimson Japanese maple leaves and golden pollen drifting from the lower left.",
+        "buyer_persona": "Seasonal editorial designer, autumn hospitality marketer, and literary newsletter publisher.",
+        "buyer_use_case": "Autumn hero web banner, Thanksgiving mindfulness header, and serene seasonal greeting card.",
+        "copy_space": "Lower-left diagonal crimson maple leaf and pollen drift leaving upper-right 65% pale amber dusk wash.",
+        "differentiation_reason": "Reimagines the R2 milkweed-floss airbrush banner (r141503) and prior Spring/Vesak skies (r111008, r170508, r210508) as luminous crimson Japanese maple leaves and golden pollen on pale amber dusk.",
+        "metadata_seed_keywords": [
+          "crimson japanese maple leaf drift",
+          "autumn airbrush botanical banner",
+          "pale amber dusk copy space",
+          "editorial fall newsletter background"
+        ],
+        "trend_signal": "Airy Japanese maple leaf headers on calm pale-amber washes command premium September-November editorial, tea-brand, and wellness newsletter licensing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Silky Milkweed Pod Floss and Floating Feather-Seeds on Pale Lavender Dawn Sky",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Blush-and-Burgundy Paper Hearts and Scalloped Love-Letter Valentines Arch with Blank Copy Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "blush rose pink, deep burgundy velvet, crimson heart seal, champagne rose-gold thread, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single vertical 9:16 Valentines Day celebration background for romantic dinner invitations, boutique Q1 gift announcements, and love-note mobile stories, preserving a spacious blank field for event copy. Arrange nine varied romantic paper decorations—alternating sculpted pleated blush-pink and deep-burgundy paper hearts and crisp scalloped unlettered cream-and-rose love-letter envelopes closed with tiny crimson heart seals strictly without writing—curving gracefully in an asymmetrical arch entering from the upper right and descending along the right border. Accent harmoniously with slender rose-gold hanging threads and a restrained scatter of tiny paper heart confetti tucked close to the arch only. Leave the central and left 60 percent an uninterrupted clean warm-ivory surface with safe top and bottom mobile interface margins. Art direction: clean commercial flat illustration with crisp scalloped and pleated silhouettes, fine subtle shading planes, and elevated romantic elegance. No text, room venue, people, helium balloons, lettering, numbers, logos, or watermarks.",
+      "negative_prompt": "helium balloons, handwriting, envelope words, decorations across text zone, dense confetti, letters, numbers, logos, watermark, room photo, messy glitter, dark background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Clean Commercial Flat Illustration featuring pleated blush-and-burgundy paper hearts and blank scalloped love letters along a graceful right-edge Valentines arch.",
+        "buyer_persona": "Valentines event invitation designer, romantic hospitality marketer, and mobile template maker.",
+        "buyer_use_case": "Vertical Valentines dinner invitation, Galentines brunch story, and boutique Q1 promo flyer.",
+        "copy_space": "Upper-right and right-edge Valentines heart-and-envelope arch preserving 60% clean warm ivory.",
+        "differentiation_reason": "Transforms the R2 pastel tissue pom-pom arch (r141503) and prior Spring/Art Deco arches (r111008, r170508, r210508) into blush-and-burgundy paper hearts and scalloped love-letter envelopes.",
+        "metadata_seed_keywords": [
+          "valentines paper heart arch invite",
+          "blush burgundy love letter vertical",
+          "flat illustration valentines copy space",
+          "romantic mobile story celebration banner"
+        ],
+        "trend_signal": "Clean flat blush-and-burgundy paper-heart arches on warm ivory grounds rank among top Q1 vertical invitation and hospitality story templates for Valentines Day 2027.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Pastel Tissue Pom-Pom and Paper Honeycomb Ball Celebration Arch with Blank Copy Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Whimsical Editorial Halloween Carved Jack-o-Lanterns, Brass Lanterns and Little Owls Along a Low Border",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "heirloom terracotta pumpkin, antique brass lantern glow, owl tawny cream, russet oak leaf, pale parchment ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single wide 16:9 whimsical editorial Halloween decorative background for autumn neighborhood event posters, boutique October invitations, and seasonal family newsletters. Along the bottom third, arrange charming original Halloween motifs at naturally varied heights nestled amid low fallen russet leaves and mossy stones: two hand-carved heirloom terracotta and buttermilk jack-o-lanterns glowing with warm gentle smiles, two vintage antique-brass carriage lanterns radiating soft golden candlelight, and two adorable wide-eyed little tawny-and-cream owls—one perched atop a smooth mossy stone beside a mini pumpkin and one peering cheerfully from behind a brass lantern. Separate every silhouette cleanly with airy spacing so the low October border stays editorial and uncluttered. Above them, preserve a broad serene warm parchment-ivory sky field occupying approximately 65 percent of the canvas for independently added headlines and event schedules. Render in soft storybook gouache illustration with matte velvety pigment, rounded friendly contours, and light hand-painted grain. Zero text, scary gore, logos, watermarks, or franchise characters.",
+      "negative_prompt": "scary horror faces, gore, haunted house crowding, dense black forest, text, logos, watermark, extra owl limbs, photorealistic pumpkins, neon orange glare, franchise cartoons",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Storybook Gouache Illustration with friendly matte jack-o-lanterns, glowing antique brass lanterns, and little tawny owls along a low border beneath 65% parchment ivory.",
+        "buyer_persona": "Boutique Halloween party designer, community autumn-event organizer, and family card studio.",
+        "buyer_use_case": "Whimsical Halloween invitation banner, pumpkin-patch flyer, and October school newsletter header.",
+        "copy_space": "Low jack-o-lantern, brass lantern, and owl border under 35% height; upper 65% open parchment ivory.",
+        "differentiation_reason": "Adapts the R2 low garden-bug storybook gouache border (r141503) and prior Spring/Mid-Autumn borders (r111008, r170508, r210508) into editorial carved jack-o-lanterns, brass lanterns, and little owls.",
+        "metadata_seed_keywords": [
+          "whimsical editorial halloween border",
+          "carved jack o lantern brass owl gouache",
+          "storybook october invitation banner",
+          "autumn party copy space background"
+        ],
+        "trend_signal": "Warm storybook Halloween borders featuring friendly heirloom jack-o-lanterns, brass lanterns, and little owls dominate upscale family and boutique October marketing.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Gentle Meadow Garden Bugs and Snails Along a Clover Leaf Border",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cascading Autumn Virginia Creeper Vines and Russet Grape Clusters Upper Canopy on Warm Ivory",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "crimson Virginia creeper, russet grape burgundy, burnt sienna leaf, muted olive stem, warm alabaster paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a single portrait 9:16 autumn decorative botanical background for harvest wedding invitations, Thanksgiving vineyard dinner menus, and refined fall stationery suites. Compose an airy hanging canopy along the upper edge built from six gracefully draped trailing Virginia creeper vines bearing five-leaflet crimson, scarlet, and burnished-sienna autumn foliage intertwined with slender curling tendrils and petite hanging clusters of dusky russet-purple and amber vineyard grapes. Vary the vine lengths naturally so the longest trailing crimson-leaf and grape stem descends gently along the upper-right margin while the center and lower two-thirds remain an uninterrupted warm alabaster-ivory cotton-paper field for externally typeset invitations or dinner courses. Allow only two tiny loose scarlet leaflets near the upper edge. Use elegant commercial botanical watercolor with luminous transparent washes, softly feathered edges, subtle cold-press paper tooth, and refined stationery poise. Preserve clean mobile UI margins. One continuous artwork with no crowded center, text, logos, watermarks, or swatch panels.",
+      "negative_prompt": "dense foliage in copy space, heavy dark shadows, wisteria, spring blossoms, illegible leaf anatomy, text, logos, watermark, swatch panels, photorealistic grapes",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Commercial Botanical Watercolor featuring luminous trailing crimson Virginia creeper vines and russet grape clusters descending over warm alabaster cotton paper.",
+        "buyer_persona": "Autumn wedding stationer, winery harvest-dinner marketer, and luxury Thanksgiving menu designer.",
+        "buyer_use_case": "Vertical fall wedding invitation, vineyard tasting menu, and Thanksgiving dinner story backdrop.",
+        "copy_space": "Top overhead Virginia creeper and grape canopy descending upper right; clean lower 65% warm ivory.",
+        "differentiation_reason": "Transforms the R2 cascading honeysuckle watercolor canopy (r141503) and prior Spring/Diwali canopies (r111008, r170508, r210508) into crimson Virginia creeper vines and russet grape clusters.",
+        "metadata_seed_keywords": [
+          "autumn virginia creeper watercolor canopy",
+          "russet grape vineyard wedding invitation",
+          "fall botanical trailing vine vertical",
+          "thanksgiving menu stationery copy space"
+        ],
+        "trend_signal": "Rich crimson Virginia creeper and vineyard-grape watercolor canopies lead Q3-Q4 autumn wedding invitations, winery dinners, and luxury Thanksgiving menus.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "Cascading Cream-and-Coral Honeysuckle Trumpet Vines Canopy on Warm Ivory",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Autumn Migrating Geese and Golden Rowan Berry Branches Border on Pale Mist Sky Wash",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "golden rowan berry amber, russet foliage ochre, goose slate taupe, warm umber wing, pale autumn mist pearl",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a single horizontal 16:9 autumn wildlife decorative background for seasonal greeting cards, conservation newsletters, and harvest editorial mastheads. Confine an arching low border of slender autumn rowan branches hung with luminous golden-amber and copper-orange rowan berry clusters and russet pinnate leaflets along the lower quarter of the canvas, incorporating a modest low dip near the center for flexible typography. Gliding smoothly just above the branch tips at staggered heights along the lower third are four graceful migrating autumn wild geese in natural wingbeat flight postures displaying finely penciled slate-taupe, warm umber, and ivory feather markings with accurate wing anatomy and zero foreground crowding. Preserve the upper two-thirds as a calm, low-contrast pale autumn-mist pearl to warm ivory translucent watercolor wash with subtle textured paper tooth. Render in vintage colored pencil and watercolor illustration combining fine directional feather and leaf pencil strokes over luminous washes. No text, logos, watermarks, landscape horizon, or exaggerated cartoon faces.",
+      "negative_prompt": "landscape horizon, dense forest backdrop, distorted goose wings, anatomical errors, exaggerated cartoon birds, photorealistic photo, heavy dark vignette, text, logos, watermark",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Vintage Colored Pencil and Watercolor Illustration pairing finely penciled migrating autumn geese and golden rowan berry branches beneath a serene pale mist wash.",
+        "buyer_persona": "Seasonal greeting-card publisher, nature-conservation marketer, and literary newsletter designer.",
+        "buyer_use_case": "Horizontal Thanksgiving greeting card, autumn charity mailer, and editorial magazine masthead.",
+        "copy_space": "Low rowan berry and migrating geese border in bottom quarter; upper 65% calm pale mist sky wash.",
+        "differentiation_reason": "Converts the R2 colored-pencil bird border (r141503) and prior Spring/Monarch borders (r111008, r170508, r210508) into autumn migrating geese and golden rowan berry branches on pale mist.",
+        "metadata_seed_keywords": [
+          "autumn migrating geese border",
+          "golden rowan berry colored pencil",
+          "watercolor wildlife fall greeting card",
+          "pale mist harvest editorial background"
+        ],
+        "trend_signal": "Natural-history colored-pencil wildlife borders featuring migrating geese and golden rowan berries deliver timeless autumn and Thanksgiving licensing across cards and editorial publications.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Winter Blue Jays and Frosted Hawthorne Berry Branches Border on Pale Snow Mist",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Hanging Ramadan Brass Crescent Lanterns and Starburst Tassel Garland with Blank Lower Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished Ramadan brass gold, warm amber candlelight, emerald silk tassel, midnight teal accent, warm ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a single vertical 9:16 Ramadan decorative background for Q1 community iftar invitations, luxury hospitality stories, and boutique seasonal greeting covers. Across the top quarter, suspend a gently curving braided antique-gold silk cord holding five miniature pierced antique-brass Ramadan crescent-crested fanous lanterns radiating soft warm amber candlelight, alternating neatly with four sculpted geometric eight-point antique-brass starburst ornaments finished with lush emerald and midnight-teal silk tassels. Vary the filigree lantern silhouettes subtly while preserving consistent believable scale, positioning the outermost lanterns slightly higher so the festive bunting frames the top margin gracefully without intruding on the center. Preserve the lower 65 percent as a calm warm-ivory field with a whisper-light smooth tonal wash for promotional headlines, dinner times, or greeting copy. Use classic commercial storybook illustration with crisp outlines, gentle metallic brass and silk-tassel shading, and serene festive clarity. Maintain safe mobile UI margins. Strictly no room interior, Arabic calligraphy, text, logos, or watermarks.",
+      "negative_prompt": "Arabic calligraphy, text, words, tangled cords, garland across copy area, cluttered room interior, photorealistic photography, dark gloomy background, heavy glitter, logos, watermark",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Classic Commercial Storybook Illustration featuring a top-quarter Ramadan brass crescent-lantern and starburst-tassel garland suspended cleanly above a spacious warm ivory copy field.",
+        "buyer_persona": "Ramadan hospitality marketer, cultural community organizer, and Q1 mobile invitation designer.",
+        "buyer_use_case": "Vertical Ramadan iftar invitation, hotel suhoor story, and boutique seasonal greeting cover.",
+        "copy_space": "Top-quarter suspended brass crescent-lantern and tassel garland; lower 65% uninterrupted warm ivory.",
+        "differentiation_reason": "Adapts the R2 top-quarter suspended garland layout (r141503) and prior Spring/Tanabata garlands (r111008, r170508, r210508) into hanging Ramadan brass crescent lanterns and starburst tassels.",
+        "metadata_seed_keywords": [
+          "ramadan brass crescent lantern garland",
+          "starburst tassel vertical iftar invite",
+          "warm ivory ramadan mobile story",
+          "storybook islamic festival copy space"
+        ],
+        "trend_signal": "With Ramadan falling in Q1 2027, airy warm-ivory vertical lantern garlands fulfill surging global hospitality, retail gifting, and community iftar mobile-invitation demand.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Christmas Vintage Ice Skates and Wool Pom-Pom Garland with Blank Lower Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Art Deco Black-and-Gold Geometric Gala Arch and Hanging Champagne Tassel Canopy on Obsidian",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep matte obsidian black, champagne antique gold, pale platinum silk, subtle warm charcoal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create one wide 16:9 Art Deco gala decorative background for luxury hotel New Years Eve headers, black-tie charity banquet announcements, and upscale Q1 celebration banners. Across the top border and upper corners, compose a refined flat-line and matte-gouache 1920s Art Deco stepped geometric gala archway frieze built from crisp matte champagne-gold sunburst chevrons and slender symmetrical fan arcs, suspending five slender stylized champagne-gold silk tassel drops and crisp geometric diamond finials at gracefully staggered lengths—taller and slightly fuller toward the left and right upper corners, shorter across the top center so the canopy frames without enclosing. Keep the lower and central two-thirds as a rich, calm matte deep obsidian-black field with velvety tonal smoothness and crisp high contrast for ivory or gold externally typeset headlines. Use elegant flat line and matte gouache illustration with exact thin strokes, smooth opaque champagne-gold fills, and restrained print texture—never heavy glitter or glowing 3D lights. Year-agnostic with zero numbers, text, logos, or watermarks.",
+      "negative_prompt": "year numbers, countdown digits, text, letters, swirling ribbons, 3D glowing fireworks, heavy sparkling glitter, cluttered central ornament, logos, watermark, photorealistic venue",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Elegant Flat Line and Gouache Illustration combining a stepped champagne-gold Art Deco geometric gala arch and staggered silk tassels over velvety matte obsidian black.",
+        "buyer_persona": "Luxury hotel gala marketer, black-tie charity event designer, and corporate awards web designer.",
+        "buyer_use_case": "Horizontal New Years Eve gala masthead, awards banquet header, and luxury hospitality banner.",
+        "copy_space": "Top-edge and upper-corner Art Deco gold arch and tassel canopy; lower-central 65% calm matte obsidian.",
+        "differentiation_reason": "Transforms the R2 vermilion fretwork canopy (r141503) and prior Spring/Moroccan canopies (r111008, r170508, r210508) into a timeless black-and-gold Art Deco geometric gala arch and tassel canopy.",
+        "metadata_seed_keywords": [
+          "art deco black gold gala canopy",
+          "geometric arch champagne tassel obsidian",
+          "flat gouache black tie banquet banner",
+          "year agnostic nye header copy space"
+        ],
+        "trend_signal": "Year-agnostic matte obsidian and champagne-gold Art Deco headers convert at peak velocity across Q4-Q1 New Years Eve galas, charity balls, and corporate awards nights.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Hanging Gold Silk Tassels and Geometric Fretwork Canopy",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Cut-Paper Vintage Leather Satchel, Brass Globe and Autumn Leaves Back-to-School Corner Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "cognac satchel leather brown, antique brass ochre, muted scholar teal, russet maple red, warm cream cardstock",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a single wide 16:9 Back-to-School decorative background for university open-house banners, bookstore autumn promotions, and academic curriculum newsletters. Assemble a compact layered cut-paper scholarly cluster in the bottom-right corner: an angled cognac-brown cardstock vintage leather satchel detailed with crisp scissor-cut antique-brass buckle straps and neat folded flap, a miniature tabletop cut-paper antique-brass and muted scholar-teal terrestrial globe showing simplified parchment continent silhouettes strictly without map text or labels, and a tidy layered spray of five crisp cut-paper russet-red and golden-ochre autumn maple and oak leaves fanning softly behind and beside the satchel. Keep every buckle, brass meridian arc, and layered leaf edge physically crisp, cleanly cut, and clearly separated. Preserve the left and upper-central 65 percent as an uninterrupted warm-cream fibrous cardstock surface suited to academic headlines and autumn schedules. Use handmade cut-paper illustration featuring matte fibrous colored cardstock, crisp scissor-cut edges, and shallow realistic contact shadows. No people, classroom scenery, map words, text, logos, or watermarks.",
+      "negative_prompt": "map lettering, country names, people, classroom photo, distorted globe stand, heavy drop shadows, glossy plastic glare, photorealistic leather, text, letters, logos, watermark, cluttered left margin",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Handmade Cut Paper Illustration with tactile layered matte cardstock, crisp scissor edges, and shallow shadows anchoring a vintage satchel, brass globe, and autumn leaves at lower right.",
+        "buyer_persona": "University communications designer, bookstore autumn marketer, and K-12 curriculum publisher.",
+        "buyer_use_case": "Back-to-school promo banner, autumn open-house flyer, and academic newsletter header.",
+        "copy_space": "Compact cut-paper satchel, globe, and autumn-leaf cluster at bottom right; left/upper 65% warm cream.",
+        "differentiation_reason": "Reimagines the R2 cut-paper music corner (r141503) and prior Spring/Carnevale corners (r111008, r170508, r210508) as a tactile cut-paper vintage leather satchel, brass globe, and autumn leaves.",
+        "metadata_seed_keywords": [
+          "cut paper back to school banner",
+          "vintage leather satchel brass globe",
+          "autumn leaves layered cardstock corner",
+          "academic newsletter copy space background"
+        ],
+        "trend_signal": "Elevated heritage Back-to-School visuals featuring cognac satchels, brass globes, and autumn leaves outperform primary-color cartoons for universities, publishers, and retail stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_decorative_r01_20261204_r141503.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Cut-Paper Acoustic Guitar, Metronome and Floating Music Notes Lower Corner",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

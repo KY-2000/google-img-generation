@@ -1,0 +1,346 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_CRAFT_20261209_r211511",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:11+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "commercial_background",
+    "batch_notes": "Round 6 (Plan E Dual Peak-Season Combo: Q1 Valentine/Ramadan/NYE + Q3-Q4 Autumn/Halloween/Thanksgiving/Back-to-School) style-locked 1:1 batch_swap remix of agy_remix_image_holiday_w47r02_20261204_r141506.json introducing 8 high-converting peak-season craft art-media subjects (aesthetic Halloween barn owl & moth two-ink linocut, autumn bare persimmon branch charcoal-ink corner, midcentury geometric autumn gourds & pitchers vertical band, ivy-covered red-brick university library isometric, Ramadan desert dunes & lantern three-layer screenprint, Valentines raspberry heart macarons food watercolor, russet-ochre-plum hand-torn autumn leaf strips kinetic collage, and Thanksgiving wheat-sheaf & acorn biscuit porcelain bas-relief) while strictly locking all 8 non-photographic craft media, aspect ratios, and copy-space zones.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+      "source_run_id": "TF_REMIX_HOL_W47R02_20261204_r141506",
+      "remix_round": 6,
+      "avoided_prior_remixes": [
+        "creative_components_holiday_queue_2026W47_r02.json",
+        "agy_remix_image_holiday_w47r02_20261204_r103006.json",
+        "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+        "agy_remix_image_craft_w47r02_20261209_r111011.json",
+        "agy_remix_image_craft_w47r02_20261209_r170511.json",
+        "agy_remix_image_craft_festivals_20261209_r210511.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Round 6 Plan E Dual Peak-Season Craft Art Media W47 R02 remix: lock all 8 non-photographic craft mediums (two-ink linocut, monochrome ink-wash, midcentury geometric flat, fine-line isometric, three-layer screenprint, transparent food watercolor, kinetic hand-torn paper collage, and matte ceramic 3D bas-relief), aspect ratios, and copy-space zones across high-converting Q1 + Q3/Q4 seasonal commercial themes.",
+      "source_item_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Aesthetic Halloween Barn Owl, Crescent Moon and Carved Moth Two-Ink Linocut Print Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep nocturnal obsidian-charcoal ink, muted harvest burnt-ochre ink, natural uncoated cream rag paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original reusable aesthetic Halloween printmaking background for independent bookshop autumn mailers, craft-brewery October posters, and artisanal stationery studios. Depict hand-carved nocturnal folk-art clusters of one poised perched barn owl showing a boldly gouged heart-shaped facial disc and graphic scalloped feather bars, a carved waning crescent moon, and a symmetrically patterned nocturnal moth framed by tiny carved star notches printed from two hand-carved linoleum blocks in deep nocturnal obsidian-charcoal and muted harvest burnt-ochre ink over natural cream uncoated rag paper. Preserve tactile relief-print authenticity through crisp gouge chatter, subtle registration drift between the two ink layers, occasional small ink skips, and organic ink pressure texture—never a smooth digital vector tile. Compose a horizontal 16:9 full-bleed archival print scan with carved owl, crescent, and moth clusters gathering along the right and lower margins while keeping the middle-left open and quiet for independently added headlines. Art style: Hand-Carved Two-Ink Linocut with bold graphic contrast and carved negative marks. Even flat archival scan light with zero cast shadows, horror gore, text, logos, or watermarks.",
+      "negative_prompt": "horror gore, scary grinning pumpkins, cartoon witches, smooth digital vector, seamless repeating tile, soft airbrush gradients, cast shadows, spooky lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Hand-Carved Two-Ink Linocut pairing deep obsidian-charcoal and muted harvest burnt-ochre block ink with authentic gouge chatter and registration drift on natural cream rag paper.",
+        "buyer_persona": "Independent bookshop marketer, craft-cider label designer, and boutique stationery studio.",
+        "buyer_use_case": "Aesthetic Halloween event poster, October bookshop mailer, and autumn gift-wrap panel.",
+        "copy_space": "Carved barn owl, crescent moon, and moth clusters along right and lower edges; open middle-left cream.",
+        "differentiation_reason": "Distinct from winter oak acorns (R2 r141506), summer fennel/honeybees (V1 r111011), coastal seashells (V2 r170511), and Dia de los Muertos skulls (Plan B r210511) via nocturnal barn owl and moth linocut.",
+        "metadata_seed_keywords": [
+          "halloween barn owl linocut print",
+          "crescent moon moth block print",
+          "two ink autumn relief art",
+          "bookshop october copy space"
+        ],
+        "trend_signal": "Whimsical-editorial nocturnal barn owl and moth linocut prints capture strong Q3-Q4 demand across bookshops, craft cideries, and modern Halloween stationery.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Winter Oak-Acorn, Holly-Thorn and Carved Starfield Two-Ink Linocut Print Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Autumn Bare Persimmon Branch and Single Falling Leaf Expressive Charcoal-Ink Corner on Cream Field",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "deep velvety charcoal ink, diluted warm slate-gray wash, warm pale cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Make a reusable illustrated autumn ink-wash corner component for upscale seasonal tasting menus, harvest wine-dinner invitations, and editorial newsletters. Using an expressive deep charcoal ink brush and diluted warm pale slate-gray washes, paint a serene autumn orchard corner vignette: one graceful arching bare autumn persimmon branch holding two small round tethered ink-washed persimmon fruits with crisp four-lobed calyx caps, accompanied by a single slender ink-brushed autumn leaf drifting delicately free beside the outer twig tip. Describe every botanical curve through disciplined calligraphic economy, crisp dry-brush breaks, organic wet-on-dry pigment granulation, and confident ink-weight variation without imitating any historical masterwork. Anchor the charcoal-ink sweep cleanly as a compact diagonal accent in the lower-right corner extending from the outer border. Compose horizontally in 16:9, leaving the broad left and upper-central two-thirds an uninterrupted pale cream paper ground for independently typeset menu copy. Art style: Expressive Monochrome Charcoal-Ink Illustration with serene contemporary brushwork poise. Even flat lighting, no red chop seals, bright orange fills, calligraphy, lettering, logos, or watermarks.",
+      "negative_prompt": "bright orange watercolor fruit, red chop stamp seals, East Asian calligraphy characters, dense foliage crowding copy space, hard vector outlines, paint splatters in center, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Expressive Monochrome Charcoal-Ink Illustration uniting confident charcoal-ink bare persimmon branch brushwork and a single falling leaf in the lower-right corner on pale cream paper.",
+        "buyer_persona": "Fine-dining menu designer, autumn wine-bar marketer, and seasonal editorial art director.",
+        "buyer_use_case": "Autumn tasting menu card, harvest supper invitation header, and quiet-luxury fall banner.",
+        "copy_space": "Compact lower-right charcoal-ink persimmon branch and single leaf; broad left pale cream field.",
+        "differentiation_reason": "Distinct from indigo cedar twig (R2 r141506), green willow (V1 r111011), sepia olive/rosemary (V2 r170511), and Mid-Autumn willow-goose (Plan B r210511) via bare autumn persimmon branch and falling leaf.",
+        "metadata_seed_keywords": [
+          "autumn persimmon charcoal ink",
+          "falling leaf monochrome corner",
+          "minimalist fall menu brush art",
+          "editorial autumn copy space"
+        ],
+        "trend_signal": "Quiet-luxury monochrome charcoal-ink autumn persimmon branches appeal strongly to fine-dining menus, boutique hospitality, and refined fall print collateral.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Winter Cedar Twig and Bare Berry-Stem Expressive Indigo Ink-Wash Corner on Cream Field",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Midcentury Geometric Autumn Gourds, Harvest Pitchers and Sun-Arcs Vertical Editorial Band",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnt terracotta rust, warm harvest mustard-ochre, deep sage-olive green, crisp off-white",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a vertical 9:16 autumn graphic background for modern retail campaign designers crafting fall social stories, harvest market flyers, and Thanksgiving email cards. Construct a playful yet architecturally disciplined arrangement of midcentury geometric autumn forms built strictly from clean solid silhouettes—stylized ribbed heirloom gourd shapes, sleek handle-looped harvest pitcher profiles, cropped quarter-circle autumn sun-arcs, and crisp semicircular horizon wedges. Apply a tight retro-editorial palette of burnt terracotta rust, warm harvest mustard-ochre, deep sage-olive green, and crisp off-white with zero gradients, drop shadows, or photorealistic textures. Position bold cropped shapes cleanly along the far left and upper-right edges while maintaining an uncluttered central vertical column for separately designed headlines and safe mobile interface margins. Art style: Midcentury Geometric Flat Editorial with decisive reduction, exact flat color fields, and slight vintage print warmth. No jack-o-lantern faces, hanging banners, photorealistic vegetables, 3d shading, text, numbers, logos, or watermarks.",
+      "negative_prompt": "jack o lantern faces, photorealistic pumpkins, 3d glossy clay, soft gradients, drop shadows, autumn leaf confetti clutter, cursive banners, text, numbers, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Midcentury Geometric Flat Editorial using bold solid autumn gourd silhouettes, minimalist harvest pitchers, and cropped sun-arcs framing an open vertical autumn copy band.",
+        "buyer_persona": "Design-led retail campaign creator, modern homeware marketer, and fall market designer.",
+        "buyer_use_case": "Vertical autumn sale story, Thanksgiving design-market flyer, and fall newsletter card.",
+        "copy_space": "Outer left and upper-right cropped midcentury gourd and sun-arc shapes; open central vertical column.",
+        "differentiation_reason": "Distinct from midcentury gift-blocks (R2 r141506), sun-disc amphora (V1 r111011), striped parasols (V2 r170511), and NYE champagne flutes (Plan B r210511) via geometric autumn gourds, pitchers, and sun-arcs.",
+        "metadata_seed_keywords": [
+          "midcentury geometric autumn story",
+          "harvest gourd pitcher flat art",
+          "retro editorial fall sun arc",
+          "vertical thanksgiving copy space"
+        ],
+        "trend_signal": "Midcentury flat harvest graphics in terracotta rust, mustard ochre, and sage olive lead modern Q3-Q4 retail, furniture, and museum-shop seasonal stories.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 3,
+          "source_asset_id": "",
+          "source_theme": "Midcentury Geometric Gift-Block Stacks, Sled Arcs and Crescent Moons Vertical Band",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Classic Red-Brick Ivy-Covered University Library Fine-Line Isometric Back-to-School Illustration",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "muted heritage brick-red, warm limestone ivory, climbing autumn ivy-sage, crisp slate ink, oxidized patina copper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Produce an original Back-to-School architectural illustration for a university autumn-term hero, campus orientation brochure, and literary bookstore header, inspired by classic Georgian collegiate libraries. Render one cleanly proportioned red-brick university library vignette featuring an arched completely uninscribed limestone entrance portico, neat multipane mullioned library windows, a slender patina-copper cupola dome, low stone entry steps, and trailing clusters of deep ivy vines climbing gracefully along one brick corner facade—zero students, pedestrians, bicycles, carved Latin mottoes, or impossible joins. Draw in crisp controlled isometric projection with fine warm-slate ink lines, sparse flat heritage brick-red, warm limestone-ivory, and ivy-sage fills, and restrained projected alignment shadows. Compose horizontally in 16:9 placing the isometric ivy-covered brick university library cleanly inside the right third while leaving a generous uninterrupted warm-ivory field across the left two-thirds. Art style: Fine-Line Isometric Craft Illustration with airy architectural draftsmanship. No campus signage, carved dates, blueprint labels, people, text, logos, or watermarks.",
+      "negative_prompt": "carved Latin mottoes, campus signage, college flags, students walking, parked bicycles, blueprint dimension numbers, photographic clouds, heavy watercolor sky, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Fine-Line Isometric Craft Illustration rendering an ivy-covered red-brick university library with uninscribed limestone portico in crisp slate lines and muted heritage architectural fills.",
+        "buyer_persona": "University communications designer, ed-tech campaign marketer, and academic publisher.",
+        "buyer_use_case": "Back-to-school semester hero banner, alumni magazine cover, and library orientation card.",
+        "copy_space": "Isometric ivy-covered red-brick library cleanly inside right third; broad warm-ivory left field.",
+        "differentiation_reason": "Distinct from carved wooden pyramid (R2 r141506), Victorian glasshouse (V1 r111011), Mediterranean windmill (V2 r170511), and Moroccan courtyard (Plan B r210511) via ivy-covered red-brick university library.",
+        "metadata_seed_keywords": [
+          "university library isometric art",
+          "ivy red brick back to school",
+          "dark academia architectural line",
+          "campus autumn banner copy space"
+        ],
+        "trend_signal": "Clean isometric ivy-covered red-brick collegiate architecture meets peak Q3 demand from universities, academic publishers, tutoring platforms, and literary brands.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 4,
+          "source_asset_id": "",
+          "source_theme": "German Carved Wooden Christmas Pyramid Carousel Fine-Line Isometric Craft Illustration",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Ramadan Desert Dunes, Crescent Moon and Lantern Rhythm Three-Layer Editorial Screenprint",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "deep nocturnal cobalt-indigo, warm desert-amber ochre-gold, muted sandstone terracotta, natural uncoated cream paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable Ramadan cultural print graphic for museum publishers, Ramadan night-market exhibition banners, and contemporary Q1 hospitality program covers. Depict a serene, celebratory abstract close rhythm of sweeping sculpted layered desert dune curves rolling seamlessly beneath a poised geometric crescent moon arc and simplified scalloped brass lantern silhouettes—zero literal camels, people, crowds, detailed mosques, or photographic night skies. Construct the image strictly as three hand-pulled screenprint ink layers in deep nocturnal cobalt-indigo, warm desert-amber ochre-gold, and muted sandstone terracotta over natural uncoated cream paper. Keep authentic fine silkscreen ink pinholes, subtle off-register color edge shifts, and organic ink-coverage variation clearly visible while maintaining sharp graphic legibility at thumbnail scale. Compose horizontally in 16:9 with the energetic screenprinted desert-dune, crescent, and lantern rhythm bands surging from the lower right into the right border while preserving the upper-left half calm and open for independently typeset event titles. Art style: Three-Color Hand-Pulled Screenprint, crisp rhythmic flat illumination. No Arabic calligraphy, faux script, digital gradients, logos, or watermarks.",
+      "negative_prompt": "Arabic calligraphy, faux script text, camels, human silhouettes, detailed mosque domes, photographic stars, airbrush glow, soft gradients, glitter dust, lettering, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Three-Color Hand-Pulled Screenprint in nocturnal cobalt-indigo, desert-amber ochre, and sandstone terracotta on uncoated cream paper with tactile ink misregistration.",
+        "buyer_persona": "Museum exhibition designer, Ramadan hospitality marketer, and contemporary cultural publisher.",
+        "buyer_use_case": "Ramadan cultural program web hero, iftar exhibition banner, and editorial greeting mailer.",
+        "copy_space": "Screenprinted desert dune, crescent, and lantern bands surging lower right; open upper-left cream.",
+        "differentiation_reason": "Distinct from scalloped sea-waves (R2 r141506), coastal citrus (V1 r111011), meadow poppies (V2 r170511), and Diwali peacock plumes (Plan B r210511) via Ramadan desert dunes, crescent, and lanterns.",
+        "metadata_seed_keywords": [
+          "ramadan desert dunes screenprint",
+          "crescent moon lantern three color",
+          "editorial cultural risograph art",
+          "cobalt amber ramadan copy space"
+        ],
+        "trend_signal": "Contemporary three-layer screenprint Ramadan graphics in cobalt indigo, desert ochre, and sandstone elevate Q1 2027 museum, airline, and global corporate greeting campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 5,
+          "source_asset_id": "",
+          "source_theme": "Lunar New Year Auspicious Wave Crest and Cloud-Arc Rhythm Three-Layer Screenprint",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Artisanal Valentines Raspberry Heart Macarons and Rose Petals Transparent Food Watercolor Study",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "translucent ruby raspberry, soft blush macaron rose, creamy berry ganache pink, crimson petal tint, warm ivory paper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create an original Valentines patisserie illustration for artisan bakeries, French pastry menu studios, and vertical February recipe stories. Paint three recognizable individual artisanal Valentines heart-shaped raspberry macarons—two rendered with delicate matte blush-rose and deep berry almond-meringue shells showing fine ruffled pied feet and plump glossy ruby-raspberry ganache fillings, paired with one slightly smaller pale-blush heart macaron and four airy scattered translucent garden-rose petals drifting gently beside them. Capture crisp fragile meringue shells, luscious berry filling luminosity, tender petal veining, and luminous transparent layered watercolor pigment pooling with zero inked outlines, ceramic plates, forks, gift boxes, or table scenes. Compose a vertical 9:16 airy background placing two heart macarons and rose petals softly near the lower right and the smaller blush heart macaron along the outer bottom left. Preserve the entire upper half as a pristine, lightly tinted warm-ivory watercolor paper field for independently added typography and mobile UI safe margins. Art style: Transparent Layered Food Watercolor with delicate wet edges. No boxes, ribbons, labels, words, logos, or watermarks.",
+      "negative_prompt": "ceramic plates, pastry forks, gift boxes, satin ribbons, coffee cups, heavy black ink outlines, opaque gouache blocks, printed labels, frosting script, text, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Transparent Layered Food Watercolor without ink outlines depicting heart-shaped raspberry Valentines macarons and airy loose rose petals on clean warm-ivory paper.",
+        "buyer_persona": "Artisan patisserie designer, Valentines bakery marketer, and culinary social creator.",
+        "buyer_use_case": "Vertical Valentines bakery story, February dessert menu card, and gourmet gift packaging.",
+        "copy_space": "Heart macarons and loose rose petals delicately at lower right and bottom left; upper 55% ivory.",
+        "differentiation_reason": "Distinct from steamed prosperity cakes (R2 r141506), lemon madeleines (V1 r111011), apricot tartlets (V2 r170511), and Hanukkah jelly donuts (Plan B r210511) via Valentines heart raspberry macarons.",
+        "metadata_seed_keywords": [
+          "valentines heart macaron watercolor",
+          "raspberry patisserie rose petal art",
+          "artisan february bakery story",
+          "transparent food copy space"
+        ],
+        "trend_signal": "Lineless transparent watercolor raspberry heart macarons power high-converting Q1 2027 bakery preorder stories, tea-salon menus, and romantic confectionery packaging.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 6,
+          "source_asset_id": "",
+          "source_theme": "Steamed Golden Prosperity Cake (Fa Gao) Blooming-Crown Transparent Watercolor Study",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Russet, Ochre and Deep-Plum Hand-Torn Cotton Paper Autumn Leaf Strips Kinetic Collage",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "matte burnt autumn russet, warm harvest ochre, deep mulberry plum cotton paper, opaque warm cream backing",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a reusable autumn handmade paper-collage background for contemporary fall festival posters, boutique gallery announcements, and vertical seasonal social stories. Arrange crisp hand-torn fibrous autumn leaf-shaped paper strips, slim tapering botanical spear ribbons, and small angled notched paper fragments torn from heavy uncoated matte burnt-russet, warm harvest-ochre, and deep autumn-plum cotton cardstock. Sweep the layered torn paper leaf strips in an uplifting diagonal kinetic arc hugging the upper-left and lower-right corners, displaying genuine feathered deckled cotton fibers, crisp gentle paper bends, overlapping material thickness, and soft overhead studio shadows against an opaque warm-cream backing ground. Preserve the central vertical band clean, calm, and uninterrupted for externally typeset autumn headlines and mobile-story UI safe zones. Art style: Kinetic Handmade Paper Collage with disciplined modern asymmetry and tactile physical relief, clearly one flattened raster artwork. No photographic fallen leaves, painted watercolor veins, hanging strings crossing center, glossy foil, checkerboard alpha grids, text, logos, or watermarks.",
+      "negative_prompt": "photographic real leaves, painted leaf veins, glossy metallic foil, symmetrical wallpaper grid, hanging twine crossing center, checkerboard alpha grid, cursive words, logos, watermarks",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Kinetic Handmade Paper Collage uniting fibrous burnt-russet, harvest-ochre, and deep-plum hand-torn cotton paper autumn leaf strips over an opaque warm-cream vertical copy field.",
+        "buyer_persona": "Contemporary cultural poster designer, autumn arts-festival marketer, and brand social director.",
+        "buyer_use_case": "Vertical autumn gallery poster, fall brand social story, and harvest season announcement.",
+        "copy_space": "Perimeter kinetic hand-torn russet-ochre-plum leaf strips framing an open central warm-cream column.",
+        "differentiation_reason": "Distinct from vermilion-jade diamonds (R2 r141506), terracotta washi (V1 r111011), coastal cerulean strips (V2 r170511), and marigold-magenta banners (Plan B r210511) via russet, ochre, and plum leaf strips.",
+        "metadata_seed_keywords": [
+          "hand torn autumn paper collage",
+          "russet ochre plum cotton craft",
+          "kinetic leaf strips fall poster",
+          "vertical autumn story copy space"
+        ],
+        "trend_signal": "Editorial hand-torn cotton paper collages in russet, ochre, and deep plum offer contemporary design agencies a tactile, non-cliché alternative to literal fall-foliage stock.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 7,
+          "source_asset_id": "",
+          "source_theme": "Vermilion and Jade Hand-Torn Paper Diamond Tabs and Ribbon Strips Kinetic Collage",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Bas-Relief Carved Thanksgiving Wheat Sheaf and Acorn Arch on Matte Biscuit Porcelain",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm matte biscuit porcelain ivory, pale unglazed bone cream, whisper toasted-oat bevel shadow, tranquil kiln bisque",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Design a reusable quiet-luxury Thanksgiving sculptural ceramic component for prestige hospitality website heroes, artisanal tableware launches, and serene harvest-dinner invitations. Sculpt one poised, gracefully curved Thanksgiving harvest bas-relief combining a tied arching sheaf of slender bearded wheat stalks with three nestled dimpled-cap acorns and two refined lobed oak leaves framed smoothly along a partial shallow circular architectural arch rim within a continuous matte warm biscuit-ivory porcelain ceramic plane. Render smooth softly rounded porcelain clay bevels, serene unglazed kiln-fired bisque ceramic grain, and whisper-light toasted-oat shadow pooling tucked subtly beneath the carved wheat grains and acorn caps—avoiding glossy glaze, painted color fills, cartoon pumpkins, hanging wreaths, or tabletop scenes. Compose horizontally in 16:9 anchoring the carved wheat-sheaf and acorn-arch bas-relief cleanly inside the lower right while keeping the broad left half smooth, open, and low contrast in tranquil matte biscuit porcelain for separately typeset headlines. Art style: Soft Matte Ceramic 3D Relief Illustration with diffused skylight shadows and modern architectural calm. No text, year numbers, glossy reflections, room walls, logos, or watermarks.",
+      "negative_prompt": "glossy ceramic glaze, painted colors, cartoon pumpkins, turkeys, metallic gold paint, furnished dining room walls, harsh dark shadows, pottery rims, text, logos, watermarks",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Soft Matte Ceramic 3D Relief Illustration presenting a carved Thanksgiving wheat sheaf, dimpled acorns, and partial architectural arch in tranquil matte warm biscuit porcelain.",
+        "buyer_persona": "Luxury tableware art director, five-star Thanksgiving hospitality marketer, and fine stationer.",
+        "buyer_use_case": "Luxury Thanksgiving hero banner, artisanal homeware slide, and quiet-luxury harvest invite.",
+        "copy_space": "Shallow porcelain wheat-sheaf and acorn-arch bas-relief in lower right; smooth biscuit left half.",
+        "differentiation_reason": "Distinct from plum blossoms (R2 r141506), olive-branch arch (V1 r111011), stoneware swallows (V2 r170511), and celadon moon rabbit (Plan B r210511) via Thanksgiving wheat sheaf and acorn porcelain relief.",
+        "metadata_seed_keywords": [
+          "thanksgiving wheat porcelain relief",
+          "carved acorn arch biscuit 3d",
+          "quiet luxury harvest hero backdrop",
+          "matte ceramic autumn copy space"
+        ],
+        "trend_signal": "Architectural unglazed biscuit-porcelain bas-reliefs featuring wheat sheaves and acorns anchor quiet-luxury Q4 tableware, hospitality, and editorial Thanksgiving campaigns.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_holiday_w47r02_20261204_r141506.json",
+          "source_index": 8,
+          "source_asset_id": "",
+          "source_theme": "Sculpted Winter Plum-Blossom Bough and Moon-Gate Arch Relief on Matte Warm Cream Porcelain",
+          "mode": "batch_swap"
+        },
+        "content_style": "commercial_background"
+      }
+    }
+  ]
+}

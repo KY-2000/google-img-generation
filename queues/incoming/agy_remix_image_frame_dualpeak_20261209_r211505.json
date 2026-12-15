@@ -1,0 +1,113 @@
+{
+  "run_id": "TF_REMIX_DUALPEAK_FRAME_20261209_r211505",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-09T21:15:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "card_frame_border",
+    "batch_notes": "Plan E Round 5 style-locked remix of agy_remix_image_frame_20261204_r101604.json preserving item 1's 9:16 cold-pressed warm ivory cotton watercolor top-arch and lower-margin floral drapery (65% pristine blank center) and item 2's 16:9 cold-pressed warm alabaster asymmetrical upper-arch botanical swag with trailing raw-edge silk ribbon (65% open central/lower field), adapted to Q1 2027 Valentine's Day blush garden-rose, wax-flower, and silk ribbon vertical invitations plus Q4 Thanksgiving rust chrysanthemum, wheat sheaf, and ochre ribbon horizontal cards, completely distinct from r125442, r101604, r111005, r170505, and festivals_r210505.",
+    "trends_files": [],
+    "human_review_required": true,
+    "remix": {
+      "source_file": "agy_remix_image_frame_20261204_r101604.json",
+      "source_run_id": "TF_REMIX_FRAME_20261204_r101604",
+      "remix_round": 5,
+      "avoided_prior_remixes": [
+        "remix_image_frame_20261202_r125442.json",
+        "agy_remix_image_frame_20261204_r101604.json",
+        "agy_remix_image_frame_20261209_r111005.json",
+        "agy_remix_image_frame_20261209_r170505.json",
+        "agy_remix_image_frame_festivals_20261209_r210505.json"
+      ],
+      "mode": "batch_swap",
+      "palette_mode": "adapt_tone",
+      "seasonal_shift": "dual_peak_q1_q3q4_2027",
+      "swap_instruction": "Preserve exact cold-pressed cotton watercolor medium, paper tooth, studio daylight, and 65% blank copy architecture while adapting item 1 to Valentine's blush garden-rose, wax-flower, and silk ribbon vertical drapery and item 2 to Thanksgiving rust chrysanthemum, wheat sheaf, and ochre ribbon horizontal swag.",
+      "source_item_indices": [
+        1,
+        2
+      ]
+    },
+    "web_research_enabled": false
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Valentines & Romantic Stationery",
+      "theme": "Hand-Painted Valentines Blush Garden-Rose, Wax-Flower and Silk Ribbon Vertical Invitation Border Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory cotton paper, ruffled blush-pink garden rose, soft pearl-rose petal, delicate dusty-pink wax-flower cluster, muted eucalyptus sage, antique-rose raw-edge silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K vertical 9:16 heirloom Valentine's Day botanical invitation card background crafted for Q1 2027 romantic dinner invitations, Galentine's Day brunch cards, florist gift enclosures, and vertical mobile event announcements. Set the full-bleed artwork on heavy cold-pressed warm ivory cotton watercolor paper displaying authentic tactile tooth and subtle natural fiber grain. Arrange airy hand-painted watercolor sprays of lush ruffled blush-pink and pearl-cream heirloom garden roses, delicate arching sprigs of tiny five-petal dusty-pink and ivory wax-flower blossoms, slender muted eucalyptus-sage leaves, and a gracefully flowing raw-edge antique-rose silk ribbon draping elegantly across the top arch and anchoring the lower margin. Preserve a pristine central vertical copy column covering sixty-five percent of the canvas completely clear of flowers, ribbons, lines, or inner frames for effortless calligraphy and invitation typography. Render with luminous wet-on-dry watercolor glazes, organic petal translucency, and soft diffused morning studio daylight. Output one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, cartoon hearts, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, Happy Valentines lettering, calligraphy, invitation wording, dates, monograms, lorem ipsum, cartoon hearts, logos, watermarks, brand packaging, mockups, people, hands, faces, cartoon flat vector flowers, harsh neon pink, heavy geometric gold borders, inner border lines, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent wet-on-dry botanical watercolor on heavy cold-pressed warm ivory cotton paper preserving airy top-arch and lower-margin drapery of blush garden roses, wax-flower sprigs, and antique-rose silk ribbon.",
+        "buyer_persona": "Valentine stationery studios, Etsy/Canva printable invitation template sellers, romantic hospitality planners, and boutique floral card publishers.",
+        "buyer_use_case": "Printable vertical Valentine's Day dinner invitation, Galentine's brunch menu card, romantic mobile RSVP backdrop, and luxury florist gift card.",
+        "copy_space": "Continuous pristine central vertical copy column covering 65% of the canvas between the upper garden-rose arch and lower margin anchor, completely free of obstructions.",
+        "differentiation_reason": "Refines the vertical cold-press floral border beyond source yellow mimosa and Diwali marigolds into a romantic Q1 Valentine pairing of blush garden roses, starry wax-flower sprigs, and rose silk ribbon.",
+        "metadata_seed_keywords": [
+          "valentines garden rose border",
+          "wax flower silk ribbon card",
+          "blush watercolor invitation frame",
+          "vertical romantic copy space",
+          "cold pressed valentines stationery"
+        ],
+        "trend_signal": "Peak Q1 2027 Valentine and Galentine stationery demand for fine-art watercolor garden roses accented with dainty wax-flower stems and raw-edge silk ribbon.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 1,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Mimosa Wattle and White Anemone Vertical Spring Invitation Border Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Thanksgiving & Autumn Stationery",
+      "theme": "Hand-Painted Thanksgiving Rust Chrysanthemum, Wheat Sheaf and Ochre Ribbon Horizontal Card Background",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm alabaster cotton paper, layered rust-terracotta chrysanthemum, burnished cinnamon petal, golden harvest wheat sheaf, russet autumn oak leaf, antique ochre raw-edge silk ribbon",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Paint a 4K horizontal 16:9 heirloom Thanksgiving stationery and autumn greeting card background crafted for Q4 2027 Thanksgiving dinner invitations, harvest tasting menus, gratitude greeting cards, and seasonal hospitality gift certificates. Compose across a full-bleed sheet of heavy cold-pressed warm alabaster cotton watercolor paper showing subtle tactile tooth and natural fiber softness. Sweep a lush, asymmetrical upper arch of hand-painted watercolor layered rust-terracotta and burnished-cinnamon heirloom chrysanthemum blossoms, slender arching golden bearded harvest wheat sheaves, delicate russet oak-leaf twigs with warm autumn berry buds, and a trailing raw-edge antique-ochre silk ribbon curving gently along the top edge and tapering softly down the upper corners. Preserve sixty-five percent of the open central and lower canvas as uninterrupted creamy cotton copy space for crisp editorial typography without tight geometric frames. Render in translucent botanical watercolor with subtle wet-edge pigment blooms and soft morning daylight. Deliver one opaque flat full-bleed raster image strictly free of text, calligraphy, dates, monograms, logos, watermarks, people, or mockups.",
+      "negative_prompt": "text, Happy Thanksgiving lettering, calligraphy, placeholder messages, dates, monograms, cartoon turkeys, pilgrim hats, logos, watermarks, brand labels, mockups, people, faces, cramped geometric frame, stark pure white digital void, isolated clipart, harsh neon orange, heavy dark shadows, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "art_direction": "Translucent heirloom botanical watercolor with subtle wet-edge pigment blooms on cold-pressed warm alabaster cotton paper preserving the asymmetrical upper-arch swag in rust chrysanthemums, wheat sheaves, and ochre silk ribbon.",
+        "buyer_persona": "Thanksgiving card publishers, autumn wedding and dinner-party stationers, farm-to-table hospitality venues, and seasonal email campaign designers.",
+        "buyer_use_case": "Horizontal Thanksgiving dinner invitation, autumn harvest reception menu, gratitude greeting card, and seasonal retail email hero banner.",
+        "copy_space": "Expansive uninterrupted central and lower horizontal warm-alabaster cotton paper copy field covering 65% of the canvas beneath the asymmetrical upper harvest floral swag.",
+        "differentiation_reason": "Reinterprets the horizontal silk-ribbon botanical card beyond source olive-jasmine and Hanukkah blue anemones into a rich Thanksgiving suite of rust chrysanthemums, golden wheat, and ochre ribbon.",
+        "metadata_seed_keywords": [
+          "thanksgiving chrysanthemum card border",
+          "wheat sheaf ochre ribbon frame",
+          "autumn watercolor stationery backdrop",
+          "horizontal harvest copy space",
+          "alabaster cotton dinner menu"
+        ],
+        "trend_signal": "High Q3–Q4 2027 Thanksgiving stationery and hospitality demand favoring painterly heirloom rust chrysanthemums, golden wheat sheaves, and ochre silk ribbons.",
+        "remixed_from": {
+          "source_file": "agy_remix_image_frame_20261204_r101604.json",
+          "source_index": 2,
+          "source_asset_id": "",
+          "source_theme": "Hand-Painted Olive Branch, White Jasmine and Sage Silk Ribbon Horizontal Card Background",
+          "mode": "batch_swap"
+        },
+        "content_style": "card_frame_border"
+      }
+    }
+  ]
+}
