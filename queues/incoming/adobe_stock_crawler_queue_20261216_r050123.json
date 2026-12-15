@@ -1,0 +1,4397 @@
+{
+  "run_id": "TF_category_crawler_20261216_r050123",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-16T05:01:23+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+      "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+      "https://www.canva.com/templates/s/forest/",
+      "https://www.canva.com/brochures/templates/nature/",
+      "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+      "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://www.sweetgreen.com/menu/",
+      "https://www.canva.com/templates/s/salad/",
+      "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+      "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+      "https://www.canva.com/posters/templates/reading/",
+      "https://www.canva.com/collection/book-club/"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": true,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-16"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "通用森林插画和留白背景",
+        "rotation": "上轮为山脊雾盆，今轮转向近地面、可容纳文案的林地。",
+        "demand": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+        "sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "supply": "森林宽词、背景、旅行横幅显示 17,985、20,361 和 195。标题与画面涵盖树林、幻想、旅行与其他题材，具体可排版供给未知。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "公共服务信息台和导向图示",
+        "rotation": "上轮是定位图钉和虚构地图。今轮比较场馆实际问询台与可复用的无字通用服务图。",
+        "demand": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+        "sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "supply": "图标、游客信息标志与服务台分别显示 6,283、7 和 410。可见符号、指示牌与通用顾客支持题材，适用于真实公共服务的供给需进一步复核。"
+      },
+      {
+        "category": "Food illustrations",
+        "cn": "餐饮",
+        "base": "蔬菜插画和轻食菜单版式",
+        "rotation": "上次为面包浅盘，本轮验证沙拉和蔬菜版式，重点比对旧边框与菜单。",
+        "demand": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+        "sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "supply": "蔬菜、沙拉菜单与蔬菜沙拉页面显示 3,758、116 和 584。蔬菜宽词排序状态未知，其他可以读取。食品图案、菜单边框和单品合集同时出现。"
+      },
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "通用阅读活动插画",
+        "rotation": "上次是跨学科横幅，本轮看图书馆、学校和书店共用的阅读邀请。",
+        "demand": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+        "sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "supply": "阅读插画与图书馆横幅分别显示 2,198 和 7。阅读计划海报暂无可提取卡，供给未知。实际活动横幅补充版式证据。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Nature",
+        "query": "forest illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=forest+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:10+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 17985,
+        "cards": [
+          {
+            "asset_id": "430311069",
+            "position": 1,
+            "title": "boy rowing a boat in a river through the forest, digital art style, illustration painting",
+            "detail_url": "https://stock.adobe.com/my/images/boy-rowing-a-boat-in-a-river-through-the-forest-digital-art-style-illustration-painting/430311069",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/30/31/10/360_F_430311069_TXt3YnvfsGSLtqAT2tkZKPWKm42hSItl.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "383536385",
+            "position": 2,
+            "title": "Watercolor illustration of a forest landscape at sunset",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-illustration-of-a-forest-landscape-at-sunset/383536385",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/83/53/63/360_F_383536385_ZeAsQ9Aqs5h1t183irua10fW2q7U7YBX.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "直接相关",
+            "visual_observation": "深色针叶树形成底部参差带，有鸟和暖色天际，蓝天占上方多数区域；标题区主要在上方。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "270217079",
+            "position": 3,
+            "title": "Cartoon background for game and animation. Green forest with blue sky and clouds. Landscape.",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-background-for-game-and-animation-green-forest-with-blue-sky-and-clouds-landscape/270217079",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/70/21/70/360_F_270217079_JhxcnAedqOXr8sHNpbAk7zTAryQitbL2.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "826094022",
+            "position": 4,
+            "title": "Paint illustrations in the wild and natural.",
+            "detail_url": "https://stock.adobe.com/my/images/paint-illustrations-in-the-wild-and-natural/826094022",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/26/09/40/360_F_826094022_O2lFO95G0VFrWOn9d74RN6E1QfpUlfAR.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "325786177",
+            "position": 5,
+            "title": "Light and forest - Day , Anime background , Illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/light-and-forest-day-anime-background-illustration/325786177",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/25/78/61/360_F_325786177_NrmpejI9DUyRkIejQetD7UIOOGbYgBbu.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "直接相关",
+            "visual_observation": "近景树干从左右两端上入，暗冠和地被包围一小块中央亮草地。两侧树干都很重，草地没有完整延至右边。需要与林地候选对照。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "292374575",
+            "position": 6,
+            "title": "cartoon summer scene with meadow in the forest illustration for children",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-summer-scene-with-meadow-in-the-forest-illustration-for-children/292374575",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/92/37/45/360_F_292374575_dShXldZVN1vE55jh8kcjLvbtgNUzTNbx.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "422999447",
+            "position": 7,
+            "title": "Watercolor Forest tree illustration. Mountain landscape. Woodland pine trees. Green Forest.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-forest-tree-illustration-mountain-landscape-woodland-pine-trees-green-forest/422999447",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/22/99/94/360_F_422999447_zkICOgTy8xoJwVy15gQ3M1KjebmO3mSs.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "807003211",
+            "position": 8,
+            "title": "Nature and landscape. illustration of trees, forest, mountains, flowers, bee, plants.",
+            "detail_url": "https://stock.adobe.com/my/images/nature-and-landscape-illustration-of-trees-forest-mountains-flowers-bee-plants/807003211",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/07/00/32/360_F_807003211_k0R9A7qLetDiLdYWiyEYGXkkBxN8jsnR.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "232715182",
+            "position": 9,
+            "title": "Forest illustration of cloudy dull day in the forest with birds flying in the sky",
+            "detail_url": "https://stock.adobe.com/my/images/forest-illustration-of-cloudy-dull-day-in-the-forest-with-birds-flying-in-the-sky/232715182",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/32/71/51/360_F_232715182_8wEUb4TC0114cKwytAg3O0wHtHfEQMYO.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "348414344",
+            "position": 10,
+            "title": "Pine forest illustration background in green Mountains，Forest illustration",
+            "detail_url": "https://stock.adobe.com/my/images/pine-forest-illustration-background-in-green-mountains-forest-illustration/348414344",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/48/41/43/360_F_348414344_VqlIPSiWSe4aQ7YOAGqpZhOxT4ssCGBX.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:10+08:00",
+            "displayed_results": 17985,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "17,985 results for forest illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "forest background",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=forest+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:19+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 20361,
+        "cards": [
+          {
+            "asset_id": "300798778",
+            "position": 1,
+            "title": "abstract painting background texture with dark olive green, moderate green and very dark green colors and space for text or image. can be used as header or banner",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-painting-background-texture-with-dark-olive-green-moderate-green-and-very-dark-green-colors-and-space-for-text-or-image-can-be-used-as-header-or-banner/300798778",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/00/79/87/360_F_300798778_xHjP92J6J3601ZOvdHW1Lfzg1oGYuy0i.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "325786177",
+            "position": 2,
+            "title": "Light and forest - Day , Anime background , Illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/light-and-forest-day-anime-background-illustration/325786177",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/25/78/61/360_F_325786177_NrmpejI9DUyRkIejQetD7UIOOGbYgBbu.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "583694865",
+            "position": 3,
+            "title": "small grove, trees and flowers in a forest, isolated on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/small-grove-trees-and-flowers-in-a-forest-isolated-on-transparent-background/583694865",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/83/69/48/360_F_583694865_XsMWpANxiydjmcOt7KsxDnj7Xsvrkmui.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "305906926",
+            "position": 4,
+            "title": "Path through enchanting fairytale deep forest view with beautiful heavenly sunset",
+            "detail_url": "https://stock.adobe.com/my/images/path-through-enchanting-fairytale-deep-forest-view-with-beautiful-heavenly-sunset/305906926",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/05/90/69/360_F_305906926_bHVudQ87BoplKhcGtigbFqk7hAxmdzM4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "直接相关",
+            "visual_observation": "深棕绿林木在上下围出近对称的缝，中央路面延伸到很亮的林口，纵图适合故事封面。高光和中央透视会与长标题争抢位置。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "591465691",
+            "position": 5,
+            "title": "full moon in dark woods at night, fantasy forest panorama",
+            "detail_url": "https://stock.adobe.com/my/images/full-moon-in-dark-woods-at-night-fantasy-forest-panorama/591465691",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/91/46/56/360_F_591465691_eQkL75FnxFwEPKtLoJhzFWJa4fzMmryq.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "270217079",
+            "position": 6,
+            "title": "Cartoon background for game and animation. Green forest with blue sky and clouds. Landscape.",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-background-for-game-and-animation-green-forest-with-blue-sky-and-clouds-landscape/270217079",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/70/21/70/360_F_270217079_JhxcnAedqOXr8sHNpbAk7zTAryQitbL2.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "101139535",
+            "position": 7,
+            "title": "forest background painting",
+            "detail_url": "https://stock.adobe.com/my/images/forest-background-painting/101139535",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/01/13/95/360_F_101139535_aq5mO6DWX3QAybOZay7HnIPJlloKgFF7.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "348414344",
+            "position": 8,
+            "title": "Pine forest illustration background in green Mountains，Forest illustration",
+            "detail_url": "https://stock.adobe.com/my/images/pine-forest-illustration-background-in-green-mountains-forest-illustration/348414344",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/48/41/43/360_F_348414344_VqlIPSiWSe4aQ7YOAGqpZhOxT4ssCGBX.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "186563571",
+            "position": 9,
+            "title": "watercolor landscape with trees",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-landscape-with-trees/186563571",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/86/56/35/360_F_186563571_Lt3wYNvAXOUXPuAX8nl9fwgUoy1muyr5.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "214368333",
+            "position": 10,
+            "title": "forest painting background",
+            "detail_url": "https://stock.adobe.com/my/images/forest-painting-background/214368333",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/14/36/83/360_F_214368333_aPi1JIweUZEZCpUprqj5ve1Hki4An7RE.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:19+08:00",
+            "displayed_results": 20361,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "20,361 results for forest background in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "forest travel banner",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=forest+travel+banner&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:27+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 195,
+        "cards": [
+          {
+            "asset_id": "1002352112",
+            "position": 1,
+            "title": "Scenery landscape coniferous forest fir spruce trees, mountains fields hills pasture land alpine vista, hand drawn in watercolor. Seamless banner. Tourism, resort ads, hiking camping sites, vacation.",
+            "detail_url": "https://stock.adobe.com/my/images/scenery-landscape-coniferous-forest-fir-spruce-trees-mountains-fields-hills-pasture-land-alpine-vista-hand-drawn-in-watercolor-seamless-banner-tourism-resort-ads-hiking-camping-sites-vacation/1002352112",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/02/35/21/360_F_1002352112_89mTMwCeFOMWIBZfGuvOLHMw4UzAKbQu.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "直接相关",
+            "visual_observation": "双侧水彩山体和低处针叶林共同形成横带，白色上方余量大，适合标题，森林在画面只占下沿。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "419545559",
+            "position": 2,
+            "title": "Travel in a hot air balloon over the lake, fields, forests and mountains. Cute landscape with a lake, trees and mountains. Repeating watercolor pattern. Horizontal banner.",
+            "detail_url": "https://stock.adobe.com/my/images/travel-in-a-hot-air-balloon-over-the-lake-fields-forests-and-mountains-cute-landscape-with-a-lake-trees-and-mountains-repeating-watercolor-pattern-horizontal-banner/419545559",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/19/54/55/360_F_419545559_EtBPZSccYsUdLT6VEHZHvWhWVzuUzTz4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "577503049",
+            "position": 3,
+            "title": "Green jungle landscape background banner illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/green-jungle-landscape-background-banner-illustration/577503049",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/77/50/30/360_F_577503049_gtsaUiTh7IYZ1VyAnELLKOhzB22UMpBD.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "直接相关",
+            "visual_observation": "热带宽叶与藤条从四周围成中央亮口，底部有路面；适合作氛围封面，中央窄亮区不便放长款活动文案。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "269162749",
+            "position": 4,
+            "title": "illustration landscape of  journey travel adventure in night sky",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-landscape-of-journey-travel-adventure-in-night-sky/269162749",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/69/16/27/360_F_269162749_6xgH2ttVK0VFbTJFyQNyXV7HDBvu2Izy.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "568544951",
+            "position": 5,
+            "title": "Nature and tropical forest concept. Green coconut leaf isolated on transparent background. 3d rendering . PNG format",
+            "detail_url": "https://stock.adobe.com/my/images/nature-and-tropical-forest-concept-green-coconut-leaf-isolated-on-transparent-background-3d-rendering-png-format/568544951",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/68/54/49/360_F_568544951_Wl9fBv4Dqwgr5xaOnkzudDuPYDeTr75x.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "593810936",
+            "position": 6,
+            "title": "3d illustrations natural beautiful landscape",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustrations-natural-beautiful-landscape/593810936",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/93/81/09/360_F_593810936_JAAgOaGXj8Rk9HgDckepw3ETVMw83HQg.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "957339715",
+            "position": 7,
+            "title": "Wooden arrow plaque with cracks and nails for text box. Cartoon 3d render illustration of signboard with brown wood texture. Vintage rustic timber plank, nameplate or board frame with fracture.",
+            "detail_url": "https://stock.adobe.com/my/images/wooden-arrow-plaque-with-cracks-and-nails-for-text-box-cartoon-3d-render-illustration-of-signboard-with-brown-wood-texture-vintage-rustic-timber-plank-nameplate-or-board-frame-with-fracture/957339715",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/57/33/97/360_F_957339715_7lEyqq79n0MdD7Ez0wEi32WL70Vsip8y.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "383297076",
+            "position": 8,
+            "title": "Autumn trip. Landscape with a cute van on the road. illustration in flat style",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-trip-landscape-with-a-cute-van-on-the-road-illustration-in-flat-style/383297076",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/83/29/70/360_F_383297076_L7gW1zZPeqPDukq63pyLTcUlzduNvLp7.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "316784412",
+            "position": 9,
+            "title": "Poster template with wild mountains landscape.",
+            "detail_url": "https://stock.adobe.com/my/images/poster-template-with-wild-mountains-landscape/316784412",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/16/78/44/360_F_316784412_8N0qDqNXREi3sDf5JxwYBKsKjhrZYO3X.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "322612142",
+            "position": 10,
+            "title": "Compass instrument against wooden background. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/compass-instrument-against-wooden-background-3d-illustration/322612142",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/22/61/21/360_F_322612142_RpV3Fmf1oFD0dTh2YHW6URCsFZFmtkxB.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "forest travel banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:27+08:00",
+            "displayed_results": 195,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "195 results for forest travel banner in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "information icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=information+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:39+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 6283,
+        "cards": [
+          {
+            "asset_id": "586311124",
+            "position": 1,
+            "title": "3d minimal exclamation mark. warning icon. beware, watch out, be careful. 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-minimal-exclamation-mark-warning-icon-beware-watch-out-be-careful-3d-illustration/586311124",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/86/31/11/360_F_586311124_4oWWXClxu243Q4987LdHPty2b3EcaTTF.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "误匹配",
+            "visual_observation": "黄色圆钮和白色感叹号居中，立体渐变简洁，读作告警，没有访客咨询任务。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "570906587",
+            "position": 2,
+            "title": "Sign. Exclamation point on a yellow triangle. Caution and warning. Road sign. Caution danger sign.",
+            "detail_url": "https://stock.adobe.com/my/images/sign-exclamation-point-on-a-yellow-triangle-caution-and-warning-road-sign-caution-danger-sign/570906587",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/70/90/65/360_F_570906587_RDGRoHsdKJ36xeHywDyfLUppD5II1ikm.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268269484",
+            "position": 3,
+            "title": "information icon",
+            "detail_url": "https://stock.adobe.com/my/images/information-icon/268269484",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/68/26/94/360_F_268269484_x9o83Uhp2FNghGAzK3i76hYEo6Y0etjR.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "直接相关",
+            "visual_observation": "黑色圆形话泡和单个小写 i 居中，高对比易缩小；已占中心，主要适合作为标识本身。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "693625008",
+            "position": 4,
+            "title": "Warning, attention or danger sign in a triangle",
+            "detail_url": "https://stock.adobe.com/my/images/warning-attention-or-danger-sign-in-a-triangle/693625008",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/93/62/50/360_F_693625008_WjtIVnciTv7z0bpJnQsOsOvcvkgI2IwJ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "819967845",
+            "position": 5,
+            "title": "Red question mark 3d icon",
+            "detail_url": "https://stock.adobe.com/my/images/red-question-mark-3d-icon/819967845",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/19/96/78/360_F_819967845_MGEK2sS9GRC40zvIXYYeL8SR2miv8MZF.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "547164266",
+            "position": 6,
+            "title": "Blue folder isolated on transparent background. 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blue-folder-isolated-on-transparent-background-3d-rendering/547164266",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/47/16/42/360_F_547164266_NrA3fDI2c9aEPSMRCpESeKerNIMKNBVW.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "703095606",
+            "position": 7,
+            "title": "3d mail envelope icon with notification new message sign icon. Minimal 3d email letter with notification red bubble unread icon. message mailbox concept 3d icon. isolated blue background 3d rendering.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-mail-envelope-icon-with-notification-new-message-sign-icon-minimal-3d-email-letter-with-notification-red-bubble-unread-icon-message-mailbox-concept-3d-icon-isolated-blue-background-3d-rendering/703095606",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/03/09/56/360_F_703095606_npIyLraSRgYSi3aQsUFB7y3GCGksWq0g.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "558285299",
+            "position": 8,
+            "title": "Bell notice alert new event information sign or symbol website icon 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/bell-notice-alert-new-event-information-sign-or-symbol-website-icon-3d-illustration/558285299",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/58/28/52/360_F_558285299_UbEpRGQGe5I7kdOFl9llKkYufbXyOQaX.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "969825247",
+            "position": 9,
+            "title": "Note paper with exclamation mark on transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/note-paper-with-exclamation-mark-on-transparent-background/969825247",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/69/82/52/360_F_969825247_EUxtN33UsFMXSaHRYbzw7rILVqplP86z.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1238521807",
+            "position": 10,
+            "title": "Neon symbol circle info icon cyan color glow with transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/neon-symbol-circle-info-icon-cyan-color-glow-with-transparent-background/1238521807",
+            "preview_url": "https://t3.ftcdn.net/jpg/12/38/52/18/360_F_1238521807_jiSTSp8WDppDaOunT3mflBPtiA1MRPtu.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:39+08:00",
+            "displayed_results": 6283,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "6,283 results for information icon in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "visitor information sign",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=visitor+information+sign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:47+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 7,
+        "cards": [
+          {
+            "asset_id": "80609269",
+            "position": 1,
+            "title": "Informationsschild",
+            "detail_url": "https://stock.adobe.com/my/images/informationsschild/80609269",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/80/60/92/360_F_80609269_JaAqOKDpL8jzZP39MTgNbRJ8ji2wJHXT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "直接相关",
+            "visual_observation": "蓝色实体 i 招牌在右半部，左有蓝天和太阳；能解释导览位置，标识颜色结构和背景较固定。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "272366118",
+            "position": 2,
+            "title": "Text sign showing First Time Here. Conceptual photo Never been in this place before special treatment for new Blank Diamond Shape Color Road Warning Signage with One Leg Stand photo",
+            "detail_url": "https://stock.adobe.com/my/images/text-sign-showing-first-time-here-conceptual-photo-never-been-in-this-place-before-special-treatment-for-new-blank-diamond-shape-color-road-warning-signage-with-one-leg-stand-photo/272366118",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/72/36/61/360_F_272366118_ceHIGYo3Y8aeGgxAahqKhWsqzwjYt2jL.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "275404920",
+            "position": 3,
+            "title": "Logo parking, Parking Icon, Parking Road Sign",
+            "detail_url": "https://stock.adobe.com/my/images/logo-parking-parking-icon-parking-road-sign/275404920",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/75/40/49/360_F_275404920_DwzATHPM8yVkHzyPPptyxvim8Pdw16J4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "误匹配",
+            "visual_observation": "蓝色停车 P 牌与汽车重叠，外围白底充足，但用途属于停车指引。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "482197656",
+            "position": 4,
+            "title": "Identification badge symbol icon illustration",
+            "detail_url": "https://stock.adobe.com/my/images/identification-badge-symbol-icon-illustration/482197656",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/82/19/76/360_F_482197656_D6kNbCLhNP2vTc4Io9x5IwCjL8ivP7Eo.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "81349204",
+            "position": 5,
+            "title": "Pay per Lead",
+            "detail_url": "https://stock.adobe.com/my/images/pay-per-lead/81349204",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/34/92/360_F_81349204_9B7Jtj4RZp37LfpADRgwNv4HzczVUqDT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "275404915",
+            "position": 6,
+            "title": "Logo parking, Parking Icon, Parking Road Sign",
+            "detail_url": "https://stock.adobe.com/my/images/logo-parking-parking-icon-parking-road-sign/275404915",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/75/40/49/360_F_275404915_m4ykhZ4feVtgkXDrOVMoQ0QnLcUBMAky.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "282893800",
+            "position": 7,
+            "title": "Conceptual hand writing showing Registration. Business photo showcasing Action or process of registering or being registered Subscribe.",
+            "detail_url": "https://stock.adobe.com/my/images/conceptual-hand-writing-showing-registration-business-photo-showcasing-action-or-process-of-registering-or-being-registered-subscribe/282893800",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/82/89/38/360_F_282893800_ar4clwJyt25jAzII48fJwHOjfrGKfQ56.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "visitor information sign",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:47+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "7 results for visitor information sign in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "information desk illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=information+desk+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:02:58+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 410,
+        "cards": [
+          {
+            "asset_id": "612266178",
+            "position": 1,
+            "title": "Question support concept - Question and answer speech bubbles",
+            "detail_url": "https://stock.adobe.com/my/images/question-support-concept-question-and-answer-speech-bubbles/612266178",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/12/26/61/360_F_612266178_eTnYC6Bkr0XYgW0cU1BhQ4kXzuBUfWwe.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "536743792",
+            "position": 2,
+            "title": "Help desk banner web icon vector illustration concept with icon of support, troube ticket, information, advice, take notes, service and solutions",
+            "detail_url": "https://stock.adobe.com/my/images/help-desk-banner-web-icon-vector-illustration-concept-with-icon-of-support-troube-ticket-information-advice-take-notes-service-and-solutions/536743792",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/36/74/37/360_F_536743792_Epf5Ca47rm70ouo8pBI5O70AoKmaId1x.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "部分相关",
+            "visual_observation": "七类服务图标沿一条横轴排布，适合网页流程导航；图标上方有现成英文标题，面向线上客服。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "618443627",
+            "position": 3,
+            "title": "Helpdesk call center customer service icon chat phone contact bubble social media on isolated background. Support consultant talk concept. minimal cartoon cute smooth. 3d render illustration",
+            "detail_url": "https://stock.adobe.com/my/images/helpdesk-call-center-customer-service-icon-chat-phone-contact-bubble-social-media-on-isolated-background-support-consultant-talk-concept-minimal-cartoon-cute-smooth-3d-render-illustration/618443627",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/18/44/36/360_F_618443627_VNtARNvm1SyIS9gJLeTJ64EoOMpbjVRs.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "331516776",
+            "position": 4,
+            "title": "Modern library with bookshelf illustration. Librarians desk with desktop computer. Interior illustration",
+            "detail_url": "https://stock.adobe.com/my/images/modern-library-with-bookshelf-illustration-librarians-desk-with-desktop-computer-interior-illustration/331516776",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/31/51/67/360_F_331516776_8kYRS4HVqTUeu3uErqQmflrHEve1s1gq.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "330798002",
+            "position": 5,
+            "title": "3d render of office front desk and information desk",
+            "detail_url": "https://stock.adobe.com/my/images/3d-render-of-office-front-desk-and-information-desk/330798002",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/30/79/80/360_F_330798002_tbZQgIF8JsWsRj8MFJq81MwROxC5x9kg.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "部分相关",
+            "visual_observation": "深色长前台居中对称，木纹背景和空间透视明确；适合酒店场景，左右都有家具而缺少整块排版区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "377099502",
+            "position": 6,
+            "title": "The Patient in the Doctor s Office Doctor Visit Consultation Modern Clinic Diagnostics Vector Illustration Flat Cartoon Doctor's Appointment",
+            "detail_url": "https://stock.adobe.com/my/images/the-patient-in-the-doctor-s-office-doctor-visit-consultation-modern-clinic-diagnostics-vector-illustration-flat-cartoon-doctor-s-appointment/377099502",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/77/09/95/360_F_377099502_Y8MRy1HFEiK0VOzSn3iapHcObvTloGbC.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "705335930",
+            "position": 7,
+            "title": "3D Isometric Flat  Conceptual Illustration of Question And Answers, Online Support Center",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-question-and-answers-online-support-center/705335930",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/05/33/59/360_F_705335930_7Jlmy45Zb61B6hbbWZg9yqF9TPPzcn8C.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1444702197",
+            "position": 8,
+            "title": "Isolated Cartoon Hotel Reception Desk with Clock and Staff",
+            "detail_url": "https://stock.adobe.com/my/images/isolated-cartoon-hotel-reception-desk-with-clock-and-staff/1444702197",
+            "preview_url": "https://t4.ftcdn.net/jpg/14/44/70/21/360_F_1444702197_J5XOuMPESjXuae1731PCQ4IhyAVP3bVq.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "177743960",
+            "position": 9,
+            "title": "Blank table card, sign template. 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/blank-table-card-sign-template-3d-rendering/177743960",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/77/74/39/360_F_177743960_yaomtR9fsSVqI84wPsbx3Y5Avb6WF6k4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "415619903",
+            "position": 10,
+            "title": "Filing archives cabinet on a laptop screen, office desk background. 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/filing-archives-cabinet-on-a-laptop-screen-office-desk-background-3d-illustration/415619903",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/15/61/99/360_F_415619903_LFfGohQz03TCzcP0b2GhUhNRtG5LyM9A.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "information desk illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:02:58+08:00",
+            "displayed_results": 410,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "410 results for information desk illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "vegetable illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=vegetable+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:03:09+08:00",
+        "media_filter": "Illustrations",
+        "sort": "UNKNOWN",
+        "displayed_results": 3758,
+        "cards": [
+          {
+            "asset_id": "443592203",
+            "position": 1,
+            "title": "Hand drawn vegetables and fruits patterned background illustration",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-vegetables-and-fruits-patterned-background-illustration/443592203",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/43/59/22/360_F_443592203_5D72IDD5K5Bhgh9bm6V7IlENcD8to8Gz.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "165667839",
+            "position": 2,
+            "title": "Set of hand drawn tomatoes on the white background. Stylized food illustration",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-hand-drawn-tomatoes-on-the-white-background-stylized-food-illustration/165667839",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/65/66/78/360_F_165667839_kjajkVph9jkquPrTINouDYShNC0HkTCL.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "直接相关",
+            "visual_observation": "红橙色番茄各自分开、均匀错落，单品易识别；元素分布于中心，不直接提供成组菜单区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "263792638",
+            "position": 3,
+            "title": "Watercolor painted collection of vegetables. Fresh colorful veggies background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-painted-collection-of-vegetables-fresh-colorful-veggies-background/263792638",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/63/79/26/360_F_263792638_29LPbR1TtDmpUJYu3i4hYRYft2FKLz2E.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "545911116",
+            "position": 4,
+            "title": "Vegetables Fruit Produce Food Illustration Woodcut",
+            "detail_url": "https://stock.adobe.com/my/images/vegetables-fruit-produce-food-illustration-woodcut/545911116",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/45/91/11/360_F_545911116_pjgjf249gBL7et7VkaNJhPChRLdOJvwt.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "直接相关",
+            "visual_observation": "黑白雕版线描蔬果堆叠成单个横向静物，高对比适合单色印刷，主体内部密集无法排字。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "125913839",
+            "position": 5,
+            "title": "drawing, etching, engraved, vegetable illustration",
+            "detail_url": "https://stock.adobe.com/my/images/drawing-etching-engraved-vegetable-illustration/125913839",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/25/91/38/360_F_125913839_Rv5oorXoSNXlHo6d9J3lLGqTd5zeof66.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "574857066",
+            "position": 6,
+            "title": "Shallots hand drawn watercolor painting isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/shallots-hand-drawn-watercolor-painting-isolated-on-white-background/574857066",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/74/85/70/360_F_574857066_ckEm9UTuB2BndOXBU8EkTEXbVHJvufab.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "637875960",
+            "position": 7,
+            "title": "A watercolor illustration of pastel-colored pumpkins, isolated on white background. Set of three fall plants. Botanical painting. PNG clipart.",
+            "detail_url": "https://stock.adobe.com/my/images/a-watercolor-illustration-of-pastel-colored-pumpkins-isolated-on-white-background-set-of-three-fall-plants-botanical-painting-png-clipart/637875960",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/37/87/59/360_F_637875960_3MV2em6IObOknRrA9pKWmikDD7EmJrAR.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "607274905",
+            "position": 8,
+            "title": "autumn leaves and pumpkins illustration",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-leaves-and-pumpkins-illustration/607274905",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/07/27/49/360_F_607274905_BNb5GsRiahgjyP0aYgvSSsGny9N535ru.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "611319472",
+            "position": 9,
+            "title": "Pumpkin and zucchini beds, garden, vegetable garden watercolor illustration isolated on white background. Hand drawn illustration for cards, banners, decoupage and scrapbooking",
+            "detail_url": "https://stock.adobe.com/my/images/pumpkin-and-zucchini-beds-garden-vegetable-garden-watercolor-illustration-isolated-on-white-background-hand-drawn-illustration-for-cards-banners-decoupage-and-scrapbooking/611319472",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/11/31/94/360_F_611319472_nLUWIqZeDcxgmpyUu8SXSjHdXET6Nz4X.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "618480680",
+            "position": 10,
+            "title": "Cooking pot with fresh vegetable ingredients isolated. Organic healthy food and casserole. Sketch illustration",
+            "detail_url": "https://stock.adobe.com/my/images/cooking-pot-with-fresh-vegetable-ingredients-isolated-organic-healthy-food-and-casserole-sketch-illustration/618480680",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/18/48/06/360_F_618480680_0drHicHp9ptsyiiQrX61a8XjvO6JpD6q.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-16T05:03:09+08:00",
+            "displayed_results": 3758,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3,758 results for vegetable illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "salad menu background",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=salad+menu+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:03:22+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 116,
+        "cards": [
+          {
+            "asset_id": "648008417",
+            "position": 1,
+            "title": "background with food icons, cooking, food icon background",
+            "detail_url": "https://stock.adobe.com/my/images/background-with-food-icons-cooking-food-icon-background/648008417",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/48/00/84/360_F_648008417_1yYKLeHCBngPbm09kZoWdxqF6tfcwNKQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "197524881",
+            "position": 2,
+            "title": "Bowl with Greek salad with fresh vegetables and feta cheese. Watercolor hand drawn horizontal illustration, isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/bowl-with-greek-salad-with-fresh-vegetables-and-feta-cheese-watercolor-hand-drawn-horizontal-illustration-isolated-on-white-background/197524881",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/97/52/48/360_F_197524881_H7Yh586WsDvBeZ6z9vaeHubN2R3NxR05.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "直接相关",
+            "visual_observation": "碗在左下、菜料向右上弧线飞散，白底可排版；飞散节奏会穿过右上文字区域。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "616959429",
+            "position": 3,
+            "title": "Set of Top view healthy food in plate, Grilled chicken meat and fresh vegetables lettuce tomato avocado salad, Salmon steak, Beef steak, isolated on white transparent background, ai generate",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-top-view-healthy-food-in-plate-grilled-chicken-meat-and-fresh-vegetables-lettuce-tomato-avocado-salad-salmon-steak-beef-steak-isolated-on-white-transparent-background-ai-generate/616959429",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/16/95/94/360_F_616959429_Vmft9eB9QE5g5tnf0TxPQpnYaYUFU4hR.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "216701672",
+            "position": 4,
+            "title": "Fresh Salad. Watercolor Illustrations.",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-salad-watercolor-illustrations/216701672",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/16/70/16/360_F_216701672_A62bgWdln5GaF5SiZ9pII6KYvOeSO9bO.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "直接相关",
+            "visual_observation": "浅木板的上半部空出空间，沙拉及食材分布在底部。纵向可排菜单标题；木纹降低正文对比。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "685157625",
+            "position": 5,
+            "title": "Colorful circle frame of fresh microgreens, watercolor illustration delicate plants for label, emblem or your design menu healthy food. Isolated hand drawn print with micro greens.",
+            "detail_url": "https://stock.adobe.com/my/images/colorful-circle-frame-of-fresh-microgreens-watercolor-illustration-delicate-plants-for-label-emblem-or-your-design-menu-healthy-food-isolated-hand-drawn-print-with-micro-greens/685157625",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/85/15/76/360_F_685157625_kiDuUJ54KkOGfLLTPsdxjsTWbAFqVFWk.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "81869687",
+            "position": 6,
+            "title": "variety egg menu hand drawing illustration",
+            "detail_url": "https://stock.adobe.com/my/images/variety-egg-menu-hand-drawing-illustration/81869687",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/81/86/96/360_F_81869687_5W8zlRWCU4vhcqhlQPE6wCKEow6HUrbQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "62661820",
+            "position": 7,
+            "title": "Fast food chalkboard design set",
+            "detail_url": "https://stock.adobe.com/my/images/fast-food-chalkboard-design-set/62661820",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/62/66/18/360_F_62661820_cFoYYMuXMNNaoGM3mRM2WZrrnYUbWfmy.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "574625938",
+            "position": 8,
+            "title": "Beetroot hand drawn watercolor painting isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/beetroot-hand-drawn-watercolor-painting-isolated-on-white-background/574625938",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/74/62/59/360_F_574625938_xymkrVw9a7tNY4NYcBGpl2g6f34OvTTn.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "49227698",
+            "position": 9,
+            "title": "Fresh vegetarian vegetable salad on a white background",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-vegetarian-vegetable-salad-on-a-white-background/49227698",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/49/22/76/360_F_49227698_LwNGmMxXKZVg76qlk86hkvyW2ZmhI6zT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "305983209",
+            "position": 10,
+            "title": "border design of fresh vegetables, isolated on white",
+            "detail_url": "https://stock.adobe.com/my/images/border-design-of-fresh-vegetables-isolated-on-white/305983209",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/05/98/32/360_F_305983209_zpgYTcXr1kH00kyaBiHPxspz1SgaMXKC.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "salad menu background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:22+08:00",
+            "displayed_results": 116,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "116 results for salad menu background in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Food illustrations",
+        "query": "vegetable salad illustration",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=vegetable+salad+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:03:35+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 584,
+        "cards": [
+          {
+            "asset_id": "165667839",
+            "position": 1,
+            "title": "Set of hand drawn tomatoes on the white background. Stylized food illustration",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-hand-drawn-tomatoes-on-the-white-background-stylized-food-illustration/165667839",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/65/66/78/360_F_165667839_kjajkVph9jkquPrTINouDYShNC0HkTCL.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "545911116",
+            "position": 2,
+            "title": "Vegetables Fruit Produce Food Illustration Woodcut",
+            "detail_url": "https://stock.adobe.com/my/images/vegetables-fruit-produce-food-illustration-woodcut/545911116",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/45/91/11/360_F_545911116_pjgjf249gBL7et7VkaNJhPChRLdOJvwt.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "263792638",
+            "position": 3,
+            "title": "Watercolor painted collection of vegetables. Fresh colorful veggies background",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-painted-collection-of-vegetables-fresh-colorful-veggies-background/263792638",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/63/79/26/360_F_263792638_29LPbR1TtDmpUJYu3i4hYRYft2FKLz2E.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "281349129",
+            "position": 4,
+            "title": "Fresh Salad, flying ingredients. Watercolor Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-salad-flying-ingredients-watercolor-illustration/281349129",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/81/34/91/360_F_281349129_GxINoeSI3tjaKp6QjGcLKlethhTcPyrV.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "332576899",
+            "position": 5,
+            "title": "Watercolor image of carrot. Hand-drawn illustration on white background. Bright vegetable isolated.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-image-of-carrot-hand-drawn-illustration-on-white-background-bright-vegetable-isolated/332576899",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/32/57/68/360_F_332576899_yLpmBKmX9zgjDOONBzs5q4t9kWoWSzDG.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "部分相关",
+            "visual_observation": "独立带叶胡萝卜从左下指向右上，易作配料示意；没有组合沙拉或菜单结构。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "574857066",
+            "position": 6,
+            "title": "Shallots hand drawn watercolor painting isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/shallots-hand-drawn-watercolor-painting-isolated-on-white-background/574857066",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/74/85/70/360_F_574857066_ckEm9UTuB2BndOXBU8EkTEXbVHJvufab.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "393424391",
+            "position": 7,
+            "title": "Fresh organic vegetables, Hand drawn watercolor illustration isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-organic-vegetables-hand-drawn-watercolor-illustration-isolated-on-white-background/393424391",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/93/42/43/360_F_393424391_Zq1rUaRoRZWFUoylZXEBOxrxcWN433ZT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1387148807",
+            "position": 8,
+            "title": "Fresh Green Salad with Tomatoes Green Beans Olives and Lettuce Healthy Food Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/fresh-green-salad-with-tomatoes-green-beans-olives-and-lettuce-healthy-food-illustration/1387148807",
+            "preview_url": "https://t3.ftcdn.net/jpg/13/87/14/88/360_F_1387148807_NSiEbFhxwZye9K4Miiw3ta0ryrD0hWJK.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "140914714",
+            "position": 9,
+            "title": "Spinach, hand dwawn watercolor illustration for menu, recipe, market poster design, isolated",
+            "detail_url": "https://stock.adobe.com/my/images/spinach-hand-dwawn-watercolor-illustration-for-menu-recipe-market-poster-design-isolated/140914714",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/40/91/47/360_F_140914714_Z5JFpkyjJefVWY3rwQVRW4UCsQOWi0E8.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "346857891",
+            "position": 10,
+            "title": "Watercolor vegetable set. Juicy vegetablesб green seasonings and salad ingredients, summer mood will give your product these watercolor elements from the farm garden.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-vegetable-set-juicy-vegetables-green-seasonings-and-salad-ingredients-summer-mood-will-give-your-product-these-watercolor-elements-from-the-farm-garden/346857891",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/46/85/78/360_F_346857891_f25QxJBiDfEmAw9p1vbONrs8ietzzIrU.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Food illustrations",
+            "query": "vegetable salad illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:35+08:00",
+            "displayed_results": 584,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "584 results for vegetable salad illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "reading illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=reading+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:03:45+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2198,
+        "cards": [
+          {
+            "asset_id": "451644184",
+            "position": 1,
+            "title": "Woman reading a book. Concept on education, self-directed learning. Colorful, flat vector illustration on yellow background. Character design, vertical layout",
+            "detail_url": "https://stock.adobe.com/my/images/woman-reading-a-book-concept-on-education-self-directed-learning-colorful-flat-vector-illustration-on-yellow-background-character-design-vertical-layout/451644184",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/51/64/41/360_F_451644184_eJktCT8CMAZd4NWTtjtP6zFBVbyHYcJI.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "直接相关",
+            "visual_observation": "扁平人物和蓝色开本集中于纵图下半，橙色顶部可以排字；海报锚点是人物手持的一本书。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "619106612",
+            "position": 2,
+            "title": "Giant book with tiny woman in paper boat flat illustration",
+            "detail_url": "https://stock.adobe.com/my/images/giant-book-with-tiny-woman-in-paper-boat-flat-illustration/619106612",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/19/10/66/360_F_619106612_5rZyJxq95LAHBrbugnKD2qZagwhlLh1y.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "772739821",
+            "position": 3,
+            "title": "Happy cute child flying on the book on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/happy-cute-child-flying-on-the-book-on-white-background/772739821",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/72/73/98/360_F_772739821_eXB5GOJoN5xHSeiQieUOLouOkzHWhKR8.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "353593494",
+            "position": 4,
+            "title": "Girl lying down reading a book",
+            "detail_url": "https://stock.adobe.com/my/images/girl-lying-down-reading-a-book/353593494",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/53/59/34/360_F_353593494_q04UMCdsQHwZBOoUzJUFUzlHakqpn1DT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "直接相关",
+            "visual_observation": "俯瞰读者和单开本挤在横幅左边，右侧大面积水蓝背景可排字；读者为整个画面的主要叙事锚点。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "848010097",
+            "position": 5,
+            "title": "3D illustration of an open book with two colorful closed books, symbolizing education, reading, and literature.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-illustration-of-an-open-book-with-two-colorful-closed-books-symbolizing-education-reading-and-literature/848010097",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/48/01/00/360_F_848010097_ljhPExM9NXXNUtayRsJ7U8dbo9mT0Mhl.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "358791245",
+            "position": 6,
+            "title": "Teenage girl writing diary or journal. Happy young woman reading book and taking notes with pencil. illustration for journal, author, student, teenager in love concept",
+            "detail_url": "https://stock.adobe.com/my/images/teenage-girl-writing-diary-or-journal-happy-young-woman-reading-book-and-taking-notes-with-pencil-illustration-for-journal-author-student-teenager-in-love-concept/358791245",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/58/79/12/360_F_358791245_klt2s11Qe2jxjwS5seU7fdmaZUwByffY.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "560917227",
+            "position": 7,
+            "title": "continuous line drawing boy reading book - PNG image with transparent background",
+            "detail_url": "https://stock.adobe.com/my/images/continuous-line-drawing-boy-reading-book-png-image-with-transparent-background/560917227",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/60/91/72/360_F_560917227_nDvIGqIHGIozxLcLSwWmcIPW6YfP3iDi.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "576813449",
+            "position": 8,
+            "title": "Isometric Flat  Concept of Literature Reading, Language Learning.",
+            "detail_url": "https://stock.adobe.com/my/images/isometric-flat-concept-of-literature-reading-language-learning/576813449",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/76/81/34/360_F_576813449_mkCgmBkp9qkl12XbHDwQBrobr0STrOOO.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "578496848",
+            "position": 9,
+            "title": "Young happy girl student sits on floor reading books and preparing for difficult exam",
+            "detail_url": "https://stock.adobe.com/my/images/young-happy-girl-student-sits-on-floor-reading-books-and-preparing-for-difficult-exam/578496848",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/78/49/68/360_F_578496848_4uSTyhEWdVe8YNzG9LrJBmnbQG7g2B8R.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "679311014",
+            "position": 10,
+            "title": "Woman with book in armchair. Rest in cozy sofa apartament, women hobby study read books, comfort home relax, png illustration",
+            "detail_url": "https://stock.adobe.com/my/images/woman-with-book-in-armchair-rest-in-cozy-sofa-apartament-women-hobby-study-read-books-comfort-home-relax-png-illustration/679311014",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/79/31/10/360_F_679311014_DMEzk9kzXLYwQKyUDHSLLnUA37Ch6OlT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "reading illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:45+08:00",
+            "displayed_results": 2198,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2,198 results for reading illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "library event banner",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=library+event+banner&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:03:57+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 7,
+        "cards": [
+          {
+            "asset_id": "832399543",
+            "position": 1,
+            "title": "Books and Reading Concept Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/books-and-reading-concept-illustration/832399543",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/32/39/95/360_F_832399543_cxtaEBWU98pFKJUQbKTV2bPEAaeqLLkq.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "直接相关",
+            "visual_observation": "书、双手、云朵和读者聚成高饱和横带，最大书在左侧，右端有一摞书；适合主题插图，内部难留大面积活动文字区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "414946168",
+            "position": 2,
+            "title": "Education concept. 3d of books and key on orange background. Modern flat design isometric concept of Education. Back to school.",
+            "detail_url": "https://stock.adobe.com/my/images/education-concept-3d-of-books-and-key-on-orange-background-modern-flat-design-isometric-concept-of-education-back-to-school/414946168",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/14/94/61/360_F_414946168_1Ws64ZLnCMXSbUheHPRg02NxiX41XIxO.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "部分相关",
+            "visual_observation": "钥匙、立书与横卧书堆都在左端，暖黄右区可排版；钥匙加书主要表达抽象的学习概念。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "832399638",
+            "position": 3,
+            "title": "Round Books Frame",
+            "detail_url": "https://stock.adobe.com/my/images/round-books-frame/832399638",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/32/39/96/360_F_832399638_CtxJojTmOcRFwbZpoaRxNaI2OUnTaQSQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "832399628",
+            "position": 4,
+            "title": "Books and Reading Concept Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/books-and-reading-concept-illustration/832399628",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/32/39/96/360_F_832399628_hSUD7PxG3YsojyhMCvdI5uBqLLfsKDgp.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "直接相关",
+            "visual_observation": "多个开本、书脊和彩色拱形沿下沿铺满，主题容易认出；右端大开本和日光使大标题只能移到画外或覆盖装饰。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "832399581",
+            "position": 5,
+            "title": "Round Books Frame",
+            "detail_url": "https://stock.adobe.com/my/images/round-books-frame/832399581",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/32/39/95/360_F_832399581_xGQagFpYTxUdIdb9DOdWaP5ge4gtUXIe.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "431997033",
+            "position": 6,
+            "title": "Education concept. 3d of book and kid on blue background. Modern flat design isometric concept of Education. Back to school.",
+            "detail_url": "https://stock.adobe.com/my/images/education-concept-3d-of-book-and-kid-on-blue-background-modern-flat-design-isometric-concept-of-education-back-to-school/431997033",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/31/99/70/360_F_431997033_JiMzhYBCEWu5LU5ECFfxQHGg5hwGwN85.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "426809025",
+            "position": 7,
+            "title": "Education concept. 3d of book and pencil on blue tone background. Modern flat design isometric concept of Education. Back to school.",
+            "detail_url": "https://stock.adobe.com/my/images/education-concept-3d-of-book-and-pencil-on-blue-tone-background-modern-flat-design-isometric-concept-of-education-back-to-school/426809025",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/26/80/90/360_F_426809025_oQ0pi6Ph09NiuFTF1nrMSKuxkMlZBD7q.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "library event banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-16T05:03:57+08:00",
+            "displayed_results": 7,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "7 results for library event banner in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "reading program poster",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=reading+program+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-16T05:04:05+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前3张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "forest illustration",
+          "asset_ids": [
+            "430311069",
+            "383536385",
+            "270217079",
+            "325786177",
+            "292374575"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "query": "forest background",
+          "asset_ids": [
+            "300798778",
+            "583694865",
+            "305906926",
+            "591465691",
+            "101139535"
+          ],
+          "positions": [
+            1,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "query": "forest travel banner",
+          "asset_ids": [
+            "1002352112",
+            "419545559",
+            "577503049",
+            "568544951"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "query": "information icon",
+          "asset_ids": [
+            "586311124",
+            "570906587",
+            "268269484",
+            "558285299"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "query": "visitor information sign",
+          "asset_ids": [
+            "80609269",
+            "272366118",
+            "275404920"
+          ],
+          "positions": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "query": "information desk illustration",
+          "asset_ids": [
+            "612266178",
+            "536743792",
+            "618443627",
+            "331516776",
+            "330798002"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "vegetable illustration",
+          "asset_ids": [
+            "443592203",
+            "165667839",
+            "263792638",
+            "545911116",
+            "125913839"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "salad menu background",
+          "asset_ids": [
+            "648008417",
+            "197524881",
+            "616959429",
+            "216701672",
+            "685157625"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "vegetable salad illustration",
+          "asset_ids": [
+            "281349129",
+            "332576899",
+            "574857066",
+            "393424391",
+            "1387148807"
+          ],
+          "positions": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "query": "reading illustration",
+          "asset_ids": [
+            "451644184",
+            "619106612",
+            "772739821",
+            "353593494",
+            "848010097"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "library event banner",
+          "asset_ids": [
+            "832399543",
+            "414946168",
+            "832399638",
+            "832399628",
+            "832399581"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "reading program poster",
+          "asset_ids": [],
+          "positions": []
+        }
+      ],
+      "additional_sampling": [],
+      "preview_retry_rule": "无 HTTP 响应的预览可选作一次低频重试。优先重试帮助鉴别宽词近邻的条目。遇到验证、限流或封锁停止访问受阻页面。",
+      "external_scope": "另计两项实看。森林活动手册和图书馆实际社媒横幅，计数不并入 Adobe。",
+      "query_retry_note": "阅读计划海报无可提取卡。以预定样本为主，对支持或排除候选最关键的超时项复查一次，保留同一素材的跨词记录。"
+    },
+    "statistics": {
+      "raw_cards": 104,
+      "unique_assets": 97,
+      "preview_attempted": 51,
+      "preview_completed": 21,
+      "preview_failed_or_unclear": 30,
+      "preview_not_attempted": 46,
+      "visual_coverage_percent": 21.6,
+      "per_category": {
+        "Nature": {
+          "raw_cards": 30,
+          "unique_assets": 27,
+          "preview_attempted": 14,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 9,
+          "not_attempted": 13,
+          "coverage_percent": 18.5
+        },
+        "Icons": {
+          "raw_cards": 27,
+          "unique_assets": 27,
+          "preview_attempted": 12,
+          "preview_completed": 6,
+          "preview_failed_or_unclear": 6,
+          "not_attempted": 15,
+          "coverage_percent": 22.2
+        },
+        "Food illustrations": {
+          "raw_cards": 30,
+          "unique_assets": 26,
+          "preview_attempted": 15,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 10,
+          "not_attempted": 11,
+          "coverage_percent": 19.2
+        },
+        "Education": {
+          "raw_cards": 17,
+          "unique_assets": 17,
+          "preview_attempted": 10,
+          "preview_completed": 5,
+          "preview_failed_or_unclear": 5,
+          "not_attempted": 7,
+          "coverage_percent": 29.4
+        }
+      },
+      "repeated_ids": {
+        "270217079": 2,
+        "325786177": 2,
+        "348414344": 2,
+        "165667839": 2,
+        "263792638": 2,
+        "545911116": 2,
+        "574857066": 2
+      }
+    },
+    "history": {
+      "verified_main": "837ce5f4cea6c852ea2762ddc2353ad5cbdcb95f",
+      "incoming_files": 155,
+      "incoming_assets": 1135,
+      "legacy_test_files": 8,
+      "legacy_test_entries": 40,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 224,
+      "history_gap": "可访问的队列及研究页均读取。按历史队列、研究页档案和已知 11 项拒绝案例复核主题、主体轮廓、布局及用途。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "阅读计划海报未提取素材卡。图标用途词样本少，蔬菜宽词排序状态未知。图片预览、外部用途和结果数不能反推销量、真实透明、无缝或原图细节。历史范围不包括未同步稿件和未公开审核。",
+    "official_hub_signal": "Adobe Artist Hub 的可复用图示、布局及物件需求支持做通用清楚的单任务构图；各选题需求独立验证。",
+    "category_rotation_evidence": {
+      "Nature": "2026-12-13",
+      "Icons": "2026-12-13",
+      "Food illustrations": "2026-12-14",
+      "Education": "2026-12-14"
+    },
+    "external_visual_evidence": [
+      {
+        "reference_id": "N-EXT-01",
+        "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+        "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+      },
+      {
+        "reference_id": "E-EXT-01",
+        "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+        "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+      }
+    ],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Low Woodland Clearing Beneath an Open Canopy",
+        "target_buyer": "公园、户外品牌与环境教育设计师",
+        "design_reuse_cases": [
+          "森林活动页首",
+          "步行宣传横幅",
+          "自然报告封面"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "用左侧深浅树干和右上偏侧枝冠组成不对称框景，低草地贯通，右中空处接文字",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "森林访客指南和户外宣传有公开版式，局部框景与既有山脊雾盆和岔路同用例部分重合但主体结构独立",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "公园、户外品牌与环境教育设计师可在森林活动页首、步行宣传横幅、自然报告封面使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "用左侧深浅树干和右上偏侧枝冠组成不对称框景，低草地贯通，右中空处接文字",
+          "decision": "森林访客指南和户外宣传有公开版式，局部框景与既有山脊雾盆和岔路同用例部分重合但主体结构独立",
+          "material_and_4K": "缩略图核对右中亮地的字色对比和无路径。4K 检查树干尺度、枝叶实虚层次及地面影方向。"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Layered Forest Edge with a Quiet Lower Margin",
+        "target_buyer": "自然出版与文旅设计方",
+        "design_reuse_cases": [
+          "保育报告",
+          "摄影活动广告"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "采用上方连续林带低处留信息带",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "同轮 C01 和已有自然风景的文字舒适度需进一步比较",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "自然出版与文旅设计方可在保育报告、摄影活动广告使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "采用上方连续林带低处留信息带",
+          "decision": "同轮 C01 和已有自然风景的文字舒适度需进一步比较"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Tall Woodland Trunks around a Light Column",
+        "target_buyer": "活动、图书和海报设计方",
+        "design_reuse_cases": [
+          "纵向生态宣传",
+          "讲座海报"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "交错树干围出窄直文案区，上部枝条舒展",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "窄字柱适用场景需要验证，森林语言与 C01 近邻",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "活动、图书和海报设计方可在纵向生态宣传、讲座海报使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "交错树干围出窄直文案区，上部枝条舒展",
+          "decision": "窄字柱适用场景需要验证，森林语言与 C01 近邻"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Forest Reflection across an Open Title Band",
+        "target_buyer": "旅游运营和环境编辑",
+        "design_reuse_cases": [
+          "水景广告",
+          "户外报告"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "让倒影上方枝冠形成上下两种层级",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "倒影会压文字，湖岸历史近邻需复核",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "旅游运营和环境编辑可在水景广告、户外报告使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "让倒影上方枝冠形成上下两种层级",
+          "decision": "倒影会压文字，湖岸历史近邻需复核"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Autumn Woodland Margin beside a Plain Ground",
+        "target_buyer": "文旅与地方活动编辑",
+        "design_reuse_cases": [
+          "秋季活动日历",
+          "社媒宣传"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "把林外剪影压向画幅边并疏放叶片",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 4,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "缺少反复使用的秋季渠道证据，亦与旧植被角落近似",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "文旅与地方活动编辑可在秋季活动日历、社媒宣传使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "把林外剪影压向画幅边并疏放叶片",
+          "decision": "缺少反复使用的秋季渠道证据，亦与旧植被角落近似"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "A Trail Marker at a Forest Fork",
+        "target_buyer": "步道编辑与设计方",
+        "design_reuse_cases": [
+          "户外路线讲解",
+          "步道指示说明"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "岔路前后重排，用单块标牌提示方向",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已涵盖标志及岔路",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "步道编辑与设计方可在户外路线讲解、步道指示说明使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "岔路前后重排，用单块标牌提示方向",
+          "decision": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已涵盖标志及岔路"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ]
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Misty Mountain Ridges with a Large Text Zone",
+        "target_buyer": "旅游及环境出版",
+        "design_reuse_cases": [
+          "户外广告",
+          "度假页面"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "将雾盆和山脊往画面边缘移",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Mountain Ridges Above an Open Mist Basin 已覆盖山地雾盆布局",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "旅游及环境出版可在户外广告、度假页面使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "将雾盆和山脊往画面边缘移",
+          "decision": "旧 Mountain Ridges Above an Open Mist Basin 已覆盖山地雾盆布局"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261213_r050125.json"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "theme": "Detachable Forest Trunk Layer Pack",
+        "target_buyer": "插画剪辑与社媒编辑",
+        "design_reuse_cases": [
+          "视频叠图",
+          "独立树木拼贴"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "按景深和轮廓拆成多株树木",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 10,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "分别叠放依赖真实透明",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "插画剪辑与社媒编辑可在视频叠图、独立树木拼贴使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "按景深和轮廓拆成多株树木",
+          "decision": "分别叠放依赖真实透明"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Simple Information Counter with an Open Service Field",
+        "target_buyer": "场馆和商业运营设计方",
+        "design_reuse_cases": [
+          "服务公告页首",
+          "访客须知封面"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "以短柜台轮廓和无字桌牌形成侧端组合，配大正文区",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "真实柜台例支持用途，和旧 An Open Visitor Map in a Low Counter Display 存在显著轮廓交叉",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "场馆和商业运营设计方可在服务公告页首、访客须知封面使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "以短柜台轮廓和无字桌牌形成侧端组合，配大正文区",
+          "decision": "真实柜台例支持用途，和旧 An Open Visitor Map in a Low Counter Display 存在显著轮廓交叉"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261210_r045740.json"
+        ]
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Information Symbol beside a Wide Directions Field",
+        "target_buyer": "展览和商场导向设计师",
+        "design_reuse_cases": [
+          "服务指示页",
+          "导览册"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "图示和正文按侧面两个重量组织",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "涉及标准图形准确性，整幅不透明与目录里的独立符号用途需进一步核对",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "展览和商场导向设计师可在服务指示页、导览册使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "图示和正文按侧面两个重量组织",
+          "decision": "涉及标准图形准确性，整幅不透明与目录里的独立符号用途需进一步核对"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Information Help Sign at the Side of a Lobby",
+        "target_buyer": "访客场馆与旅宿营销",
+        "design_reuse_cases": [
+          "接待指南",
+          "现场服务安排"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "将标牌、低地台和简单墙面构成序列",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需与通用场馆背景和真实牌面的可用性比较",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "访客场馆与旅宿营销可在接待指南、现场服务安排使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "将标牌、低地台和简单墙面构成序列",
+          "decision": "需与通用场馆背景和真实牌面的可用性比较"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Visitor Services Graphic on One Quiet Base",
+        "target_buyer": "公共空间和平面设计方",
+        "design_reuse_cases": [
+          "到馆通知",
+          "服务页面标题"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "把三个功能轮廓并排压在下端形成统一底线",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "标志真实含义及跨机构复用待验证",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "公共空间和平面设计方可在到馆通知、服务页面标题使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "把三个功能轮廓并排压在下端形成统一底线",
+          "decision": "标志真实含义及跨机构复用待验证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Reception Desk and Queue Divider",
+        "target_buyer": "会务和服务运营",
+        "design_reuse_cases": [
+          "报名指南",
+          "客户服务说明"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "用一小段引导栏建立入口方向",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "画面用途偏现场运营，需求实例还不足",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "会务和服务运营可在报名指南、客户服务说明使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "用一小段引导栏建立入口方向",
+          "decision": "画面用途偏现场运营，需求实例还不足"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Open Map Lying on a Visitor Desk",
+        "target_buyer": "场馆指引和平面设计",
+        "design_reuse_cases": [
+          "领图通知",
+          "现场服务图"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "把活动地图降低到台面靠边",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 An Open Visitor Map in a Low Counter Display 已覆盖领取和台面",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "场馆指引和平面设计可在领图通知、现场服务图使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "把活动地图降低到台面靠边",
+          "decision": "旧 An Open Visitor Map in a Low Counter Display 已覆盖领取和台面"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261210_r045740.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Coat Hanger behind the Service Desk",
+        "target_buyer": "场馆与服务台编辑",
+        "design_reuse_cases": [
+          "寄存说明",
+          "馆内导航"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "在柜台上方保留一件悬挂衣物",
+        "topic_score": 69,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 14,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 A Hanging Coat Behind a Low Cloakroom Counter 已覆盖核心主体",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "场馆与服务台编辑可在寄存说明、馆内导航使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "在柜台上方保留一件悬挂衣物",
+          "decision": "旧 A Hanging Coat Behind a Low Cloakroom Counter 已覆盖核心主体"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261207_r045814.json"
+        ]
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Icons",
+        "base_topic": "公共服务信息台和导向图示",
+        "theme": "Detached Information and Service Icons",
+        "target_buyer": "视频剪辑与网页设计",
+        "design_reuse_cases": [
+          "界面组件",
+          "导览叠图"
+        ],
+        "reference_asset_ids": [
+          "586311124",
+          "268269484",
+          "80609269",
+          "275404920",
+          "536743792",
+          "330798002"
+        ],
+        "observed_useful_features": "外轮廓、邻接空区和标志比例会影响指示和排字。",
+        "observed_similarity_risk": "单一符号容易同质，成品指示用途也可能依赖真实地点、现场合规格式或可编辑局部。",
+        "distinctiveness": "图形分级并各自交付便于自由组合",
+        "topic_score": 71,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 14,
+          "差异化": 6,
+          "构图可用性": 10,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖透明和可独立缩放组件",
+        "demand_context_sources": [
+          "https://www.matic.gov.my/en/facilities/facilities/tourist-information-counter",
+          "https://sfc.sarawakforestry.com/web/subpage/webpage_view/5",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 分别用带桌牌柜台、单符号、落地牌、同栏图标及排队设施。现有资料证实功能场景，整幅栅格的独立用途待证。",
+        "score_reasoning": {
+          "task": "视频剪辑与网页设计可在界面组件、导览叠图使用。",
+          "evidence": "马来西亚旅游中心与砂拉越林业机构提供实体问询服务及时间信息。无字图是否能代替可编辑指示系统仍需另验证。",
+          "difference": "图形分级并各自交付便于自由组合",
+          "decision": "依赖透明和可独立缩放组件"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Bright Salad Bowl on a Half-Moon Place Setting",
+        "target_buyer": "轻食连锁、社区餐馆和设计方",
+        "design_reuse_cases": [
+          "午餐促销图",
+          "自助餐日菜单"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "让靠下的半圆餐垫与圆碗区分可排文字和食物的视觉层，主菜完整",
+        "topic_score": 84,
+        "score_breakdown": {
+          "买家效用": 22,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "和旧 Hand-Painted Garden Salad Greens, Avocado, and Basil Right-Border Menu Background 构图对照后，买家任务独立性尚不清楚",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "轻食连锁、社区餐馆和设计方可在午餐促销图、自助餐日菜单使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "让靠下的半圆餐垫与圆碗区分可排文字和食物的视觉层，主菜完整",
+          "decision": "和旧 Hand-Painted Garden Salad Greens, Avocado, and Basil Right-Border Menu Background 构图对照后，买家任务独立性尚不清楚"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r143358.json"
+        ]
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Fresh Vegetables along a Low Curved Plate Edge",
+        "target_buyer": "产品推广与食品教育编辑",
+        "design_reuse_cases": [
+          "当季蔬菜促销",
+          "食谱封面"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "走低弧边以保留上方正文，色彩轮廓交替",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "已有环形蔬菜丝与全宽底托的做法，需查不同采购任务",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "产品推广与食品教育编辑可在当季蔬菜促销、食谱封面使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "走低弧边以保留上方正文，色彩轮廓交替",
+          "decision": "已有环形蔬菜丝与全宽底托的做法，需查不同采购任务"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Angled Produce Board with Two Type Zones",
+        "target_buyer": "农贸、食谱与餐馆设计师",
+        "design_reuse_cases": [
+          "周菜市场目录",
+          "轻食上新图"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "让木板形成两个高度，蔬菜沿短边排成一组",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "对食谱、促销两种用途均可想象，具体版式案例不足",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "农贸、食谱与餐馆设计师可在周菜市场目录、轻食上新图使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "让木板形成两个高度，蔬菜沿短边排成一组",
+          "decision": "对食谱、促销两种用途均可想象，具体版式案例不足"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Three Salad Bowls at a Shared Counter",
+        "target_buyer": "企业食堂和活动餐饮方",
+        "design_reuse_cases": [
+          "菜单卡",
+          "餐饮活动贴图"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "让三碗沿用餐台分层，左侧留三行",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "已有多碗陈列，视觉区不易兼容多价目",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "企业食堂和活动餐饮方可在菜单卡、餐饮活动贴图使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "让三碗沿用餐台分层，左侧留三行",
+          "decision": "已有多碗陈列，视觉区不易兼容多价目"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Vertical Vegetable Leaves around a Price Area",
+        "target_buyer": "健康餐饮和零售",
+        "design_reuse_cases": [
+          "橱窗特惠",
+          "外带菜单封面"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "沿窄边安排大小叶形并留价格方区",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与旧沙拉右边框近，空区改变的买家收益需核实",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "健康餐饮和零售可在橱窗特惠、外带菜单封面使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "沿窄边安排大小叶形并留价格方区",
+          "decision": "与旧沙拉右边框近，空区改变的买家收益需核实"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Garden Greens and Avocado as a Side Border",
+        "target_buyer": "餐企和平面设计方",
+        "design_reuse_cases": [
+          "健康菜单",
+          "轻食宣传"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "重排沙拉叶与牛油果的细节",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Hand-Painted Garden Salad Greens, Avocado, and Basil Right-Border Menu Background 已覆盖",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "餐企和平面设计方可在健康菜单、轻食宣传使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "重排沙拉叶与牛油果的细节",
+          "decision": "旧 Hand-Painted Garden Salad Greens, Avocado, and Basil Right-Border Menu Background 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261127_r143358.json"
+        ]
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Shredded Salad with a Quiet Circle",
+        "target_buyer": "庆典和饮食设计方",
+        "design_reuse_cases": [
+          "庆典菜单",
+          "社媒封面"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "在中心留文字圆形，食材沿外围",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 4,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center 已覆盖",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "庆典和饮食设计方可在庆典菜单、社媒封面使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "在中心留文字圆形，食材沿外围",
+          "decision": "旧 Yu Sheng Shredded Vegetable Ribbons Around a Quiet Card Center 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/creative_components_holiday_queue_2026W48_r01.json"
+        ]
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Food illustrations",
+        "base_topic": "蔬菜插画和轻食菜单版式",
+        "theme": "Individual Vegetable Cutouts for Recipe Pages",
+        "target_buyer": "餐饮编辑与宣传团队",
+        "design_reuse_cases": [
+          "可拆食谱图层",
+          "促销贴图"
+        ],
+        "reference_asset_ids": [
+          "165667839",
+          "545911116",
+          "197524881",
+          "216701672",
+          "332576899"
+        ],
+        "observed_useful_features": "菜品轮廓与留白可同时传达菜单主体和排价格的空间。",
+        "observed_similarity_risk": "四周排蔬菜以及完整单碗或满版合集与旧菜单设计近。",
+        "distinctiveness": "将不同菜切形按形态拆开组合",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 10,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "用途要求可单独叠放且真实透明",
+        "demand_context_sources": [
+          "https://www.sweetgreen.com/menu/",
+          "https://www.canva.com/templates/s/salad/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 主角为半圆餐垫和碗，C18 低边弧、C19 切板、C20 三碗、C21 长叶形。与已生产菜单用途重叠。",
+        "score_reasoning": {
+          "task": "餐饮编辑与宣传团队可在可拆食谱图层、促销贴图使用。",
+          "evidence": "Sweetgreen 菜单有常见沙拉及限定菜品。设计平台有沙拉菜单、促销图和饮食教育模板，同一轻食主题可跨印刷和社媒。",
+          "difference": "将不同菜切形按形态拆开组合",
+          "decision": "用途要求可单独叠放且真实透明"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Two Open Books on a Shared Reading Bench",
+        "target_buyer": "公共图书馆、校园及书店营销",
+        "design_reuse_cases": [
+          "阅读季报名横幅",
+          "书店共读活动",
+          "学校阅读通讯"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "两个开本在同一阅读台一高一低，主体向右聚成双人共读意象，左侧留标题和报名层级",
+        "topic_score": 90,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "实际阅读活动提供宣传资料，开放的横向报名布局与旧单书内页、室内阅读角各有不同",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "公共图书馆、校园及书店营销可在阅读季报名横幅、书店共读活动、学校阅读通讯使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "两个开本在同一阅读台一高一低，主体向右聚成双人共读意象，左侧留标题和报名层级",
+          "decision": "实际阅读活动提供宣传资料，开放的横向报名布局与旧单书内页、室内阅读角各有不同",
+          "material_and_4K": "核对两个开本页脊中向以及远近透视。左方留白保持稳定，可排日期和报名链接。书面不得出现可识别文字。"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Library Book Row with a Quiet Event Margin",
+        "target_buyer": "校园、图书馆和课外活动设计",
+        "design_reuse_cases": [
+          "季度读书会邮件",
+          "讲座海报"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "用三层书脊做靠右的紧凑群",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "阅读活动用途明确，但与 C25 及旧叠书方案同主体过多",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "校园、图书馆和课外活动设计可在季度读书会邮件、讲座海报使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "用三层书脊做靠右的紧凑群",
+          "decision": "阅读活动用途明确，但与 C25 及旧叠书方案同主体过多"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Reading Chair with a Book and an Open Center",
+        "target_buyer": "出版和社区文化团队",
+        "design_reuse_cases": [
+          "阅读课预告",
+          "推荐书单横幅"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "把单椅和书降到角落，给编辑海报留完整正文",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "旧 Reading Nook with Knit Throw and Lamp Glow 使用相近场景，需复核用途差异",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "出版和社区文化团队可在阅读课预告、推荐书单横幅使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "把单椅和书降到角落，给编辑海报留完整正文",
+          "decision": "旧 Reading Nook with Knit Throw and Lamp Glow 使用相近场景，需复核用途差异"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ]
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Stacked Books under an Open Workshop Heading",
+        "target_buyer": "成人教育和书店编辑",
+        "design_reuse_cases": [
+          "学习工作坊",
+          "短期课程广告"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "按可阅读的书脊高度分组",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "叠书主体已出现；与成人培训复用相符的证据有待补充",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "成人教育和书店编辑可在学习工作坊、短期课程广告使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "按可阅读的书脊高度分组",
+          "decision": "叠书主体已出现；与成人培训复用相符的证据有待补充"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Book Exchange Table with Empty Notice Fields",
+        "target_buyer": "社区教育运营和校园倡议者",
+        "design_reuse_cases": [
+          "换书日公告",
+          "读书会邀请"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "让旧书和一个空栏位置相邻，正文分两段",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "换书活动的具体版式证据仍不足",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "社区教育运营和校园倡议者可在换书日公告、读书会邀请使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "让旧书和一个空栏位置相邻，正文分两段",
+          "decision": "换书活动的具体版式证据仍不足"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Open Book with a Blank Right Page",
+        "target_buyer": "教育编辑和写作团队",
+        "design_reuse_cases": [
+          "写作工作纸",
+          "阅读摘录页"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "书脊投影与单一空白页组成背景",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Open Book Gutter Shadow with a Quiet Right Page 已覆盖",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "教育编辑和写作团队可在写作工作纸、阅读摘录页使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "书脊投影与单一空白页组成背景",
+          "decision": "旧 Open Book Gutter Shadow with a Quiet Right Page 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json"
+        ]
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Stacked Cloth-Bound Notebooks",
+        "target_buyer": "课程编辑和文具店",
+        "design_reuse_cases": [
+          "入学封面",
+          "学习用具宣传"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "调整叠放和裸露布书脊",
+        "topic_score": 70,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Stack of Hardcover Notebooks with Cloth Spines 已覆盖",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "课程编辑和文具店可在入学封面、学习用具宣传使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "调整叠放和裸露布书脊",
+          "decision": "旧 Stack of Hardcover Notebooks with Cloth Spines 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ]
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "theme": "Separately Layered Reading Activity Icons",
+        "target_buyer": "课程编辑与活动设计",
+        "design_reuse_cases": [
+          "电子课件图层",
+          "短视频贴纸"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "将开本和书签拆成独立元素",
+        "topic_score": 72,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 10,
+          "材质可信度": 8,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "依赖真透明和独立控件",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "课程编辑与活动设计可在电子课件图层、短视频贴纸使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "将开本和书签拆成独立元素",
+          "decision": "依赖真透明和独立控件"
+        },
+        "public_similarity_sources": []
+      }
+    ],
+    "candidate_counts": {
+      "APPROVED": 2,
+      "WATCHLIST": 18,
+      "EXCLUDED": 12
+    },
+    "next_round": "轮换技术、背景、植物与花卉和人工智能。优先验证通用桌面办公、可跨渠道排版的背景、常见花卉版式及非品牌的技术抽象图。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Low Woodland Clearing Beneath an Open Canopy",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "fern green, warm cream, gray olive, soft sunlight, deep bark",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create one 4K horizontal woodland illustration for an outdoor event, a visitor guide header, or a conservation presentation. View a small clearing from the edge of a fictional temperate forest. Confine three dark trunks of uneven widths and any visible brush to the left third. Let one broken canopy edge briefly enter along the top. Carry a broad field of pale sunlit grass through the middle and out to the right edge, with distant soft greenery above it. Keep the middle right clear for a headline, two short lines, and a button. Connect foreground and clearing through a low uneven grass edge rather than a defined path. Paint restrained gouache textures, credible bark, and soft shadows from one morning light direction. Keep right and lower margins calm for cropping. Deliver one opaque 16:9 raster illustration without wording, recognizable landmarks, or decorative framing.",
+      "negative_prompt": "text, logos, watermark, identifiable landmark, mountains, lake reflections, central path, tunnel of trees, hikers, dense twig detail in the copy area, artificial spotlight, bands of fog, arrows, transparency",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "通用森林插画和留白背景",
+        "target_buyer": "公园、户外品牌与环境教育设计师",
+        "design_reuse_cases": [
+          "森林活动页首",
+          "步行宣传横幅",
+          "自然报告封面"
+        ],
+        "reference_asset_ids": [
+          "383536385",
+          "325786177",
+          "305906926",
+          "1002352112",
+          "577503049"
+        ],
+        "observed_useful_features": "空天或亮处便于布置标题，浓密枝干可作为可辨的边界。",
+        "observed_similarity_risk": "双边树林、居中隧道和反差高的空场较常见。要区别已有山地、道路和林边留白。",
+        "distinctiveness": "用左侧深浅树干和右上偏侧枝冠组成不对称框景，低草地贯通，右中空处接文字",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 9,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "森林访客指南和户外宣传有公开版式，局部框景与既有山脊雾盆和岔路同用例部分重合但主体结构独立",
+        "demand_context_sources": [
+          "https://www.forestryengland.uk/blog/the-new-visitors-guide-forest-adventures",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+          "https://www.canva.com/templates/s/forest/",
+          "https://www.canva.com/brochures/templates/nature/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "N-EXT-01",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4",
+            "visual": "手册左栏排标题与说明，右栏是左右树木汇入中央的林间隧道，带整体轮廓与路面消失点。新案去掉正中道路，用右侧亮草地给长文案。"
+          }
+        ],
+        "same_round_similarity_check": "C01 用不对称近景围出低草地区。C02 低边条、C03 直列树干、C04 倒影、C05 秋林斜重；后四项各缺独立任务和样本。",
+        "score_reasoning": {
+          "task": "公园、户外品牌与环境教育设计师可在森林活动页首、步行宣传横幅、自然报告封面使用。",
+          "evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+          "difference": "用左侧深浅树干和右上偏侧枝冠组成不对称框景，低草地贯通，右中空处接文字",
+          "decision": "森林访客指南和户外宣传有公开版式，局部框景与既有山脊雾盆和岔路同用例部分重合但主体结构独立",
+          "material_and_4K": "缩略图核对右中亮地的字色对比和无路径。4K 检查树干尺度、枝叶实虚层次及地面影方向。"
+        },
+        "public_similarity_sources": [],
+        "demand_evidence": "林业机构用森林图像介绍访客活动并发行自然活动手册。设计平台列出保育、探险邀约和演示文稿的森林版式。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/watercolor-illustration-of-a-forest-landscape-at-sunset/383536385",
+          "https://stock.adobe.com/my/images/light-and-forest-day-anime-background-illustration/325786177",
+          "https://stock.adobe.com/my/images/path-through-enchanting-fairytale-deep-forest-view-with-beautiful-heavenly-sunset/305906926",
+          "https://stock.adobe.com/my/images/scenery-landscape-coniferous-forest-fir-spruce-trees-mountains-fields-hills-pasture-land-alpine-vista-hand-drawn-in-watercolor-seamless-banner-tourism-resort-ads-hiking-camping-sites-vacation/1002352112",
+          "https://stock.adobe.com/my/images/green-jungle-landscape-background-banner-illustration/577503049",
+          "https://www.forestryengland.uk/sites/default/files/documents/Forest%20wellbeing%20journal.pdf#page=4"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/nature_botanical_background_2026W44.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261213_r050125.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 140,
+        "production_visual_checks_and_scoring": "缩略图核对右中亮地的字色对比和无路径。4K 检查树干尺度、枝叶实虚层次及地面影方向。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。使用虚构林地或无品牌纸本读物，不含书名与商标。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "rating_notes": [
+          "环保文案、户外活动和公共出版复用同一森林画面",
+          "林业官方案例和设计模板分别支持活动与报告用途",
+          "左重树林和右中连贯草地从构图上区别隧道、雾盆和岔路",
+          "中右阅读区足够连续，边缘可裁",
+          "光照、枝叶和地面关系自然，须控制远景复杂度",
+          "以受控树干和少量枝叶完成4K",
+          "森林常青营销和教育适用",
+          "与同轮服务图、蔬菜和阅读版式区分"
+        ],
+        "known_case_crosscheck": "最接近的 Adobe 325786177 同样有低处亮草地，但两侧近景树干和上方密冠把亮区夹在中央。新案锁定左三分之一作为树群边界，亮草地从中部一直贯通至右裁切线。Adobe 305906926 为纵向森林隧道，消失点居中，1002352112 是双山与低处针叶林，文字放上方纯白。Forestry England 的手册右栏同样为林间隧道。新案采用不对称左侧近树群与右上低密枝冠，宽阔草地从画面右侧伸至中央，不出现可误读为既有步道岔口的路径。旧 Mountain Ridges Above an Open Mist Basin 是俯视岩脊与低雾；历史海岸案例依赖水面与地貌。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Two Open Books on a Shared Reading Bench",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm ivory, pale wood, blue linen, ochre, muted coral",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K horizontal editorial background for a library reading program, a bookstore book club announcement, or a school newsletter. Place two opened hardback books at different heights on a shared pale wood reading bench in the right third of the scene. Raise the farther book on a low plain bench step and let its spine angle gently toward the nearer book. Keep both openings legible as separate places to read. Use restrained paper tones and let their outer cover edges suggest two distinct books without legible page content or identifiable titles. Crop the lower bench softly along the bottom and preserve an uninterrupted warm ivory field on the left and center for a heading, date, and registration line. Render soft matte gouache, natural paper curvature, and coherent contact shadows under diffuse daylight. Deliver a single opaque 16:9 raster illustration without characters, logos, or printed text.",
+      "negative_prompt": "type, numbers, watermarks, logos, book cover design, legible text, people, hands, famous titles, stacked closed books, page diagrams, bookmarks across the copy field, floating objects, dense shelves, transparent background",
+      "aspect_ratio": "16:9",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Education",
+        "base_topic": "通用阅读活动插画",
+        "target_buyer": "公共图书馆、校园及书店营销",
+        "design_reuse_cases": [
+          "阅读季报名横幅",
+          "书店共读活动",
+          "学校阅读通讯"
+        ],
+        "reference_asset_ids": [
+          "451644184",
+          "353593494",
+          "832399543",
+          "414946168",
+          "832399628"
+        ],
+        "observed_useful_features": "开本和安静文字区都能帮助快速识别阅读活动主题。",
+        "observed_similarity_risk": "居中人物看书、书堆和单本空页近似多，视线关系和排报名信息的空间应可辨。",
+        "distinctiveness": "两个开本在同一阅读台一高一低，主体向右聚成双人共读意象，左侧留标题和报名层级",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "实际阅读活动提供宣传资料，开放的横向报名布局与旧单书内页、室内阅读角各有不同",
+        "demand_context_sources": [
+          "https://www.librariesni.org.uk/big-summer-read-2026/big-summer-read-toolkit/",
+          "https://nysl.nysed.gov/libdev/summer/promoteyoursrp",
+          "https://www.canva.com/posters/templates/reading/",
+          "https://www.canva.com/collection/book-club/"
+        ],
+        "external_visual_references": [
+          {
+            "reference_id": "E-EXT-01",
+            "url": "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp",
+            "visual": "官方社媒横幅使用左右角色和树枝框住中央标题日期。可读性来自独立标题区，新案采用一侧同台双开本组织图像，左侧留标题和活动详情。"
+          }
+        ],
+        "same_round_similarity_check": "C25 同台双开本。C26 书脊、C27 单椅、C28 叠书、C29 换书，先保留证据不足的构思。",
+        "score_reasoning": {
+          "task": "公共图书馆、校园及书店营销可在阅读季报名横幅、书店共读活动、学校阅读通讯使用。",
+          "evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+          "difference": "两个开本在同一阅读台一高一低，主体向右聚成双人共读意象，左侧留标题和报名层级",
+          "decision": "实际阅读活动提供宣传资料，开放的横向报名布局与旧单书内页、室内阅读角各有不同",
+          "material_and_4K": "核对两个开本页脊中向以及远近透视。左方留白保持稳定，可排日期和报名链接。书面不得出现可识别文字。"
+        },
+        "public_similarity_sources": [],
+        "demand_evidence": "Libraries NI 与纽约州图书馆提供可复用于社媒、学校和活动现场的阅读宣传资源。读书会模板另支持全年邀约。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/woman-reading-a-book-concept-on-education-self-directed-learning-colorful-flat-vector-illustration-on-yellow-background-character-design-vertical-layout/451644184",
+          "https://stock.adobe.com/my/images/girl-lying-down-reading-a-book/353593494",
+          "https://stock.adobe.com/my/images/books-and-reading-concept-illustration/832399543",
+          "https://stock.adobe.com/my/images/education-concept-3d-of-books-and-key-on-orange-background-modern-flat-design-isometric-concept-of-education-back-to-school/414946168",
+          "https://stock.adobe.com/my/images/books-and-reading-concept-illustration/832399628",
+          "https://www.librariesni.org.uk/media/y1cpig2e/bsr_the-story-tree_-header.webp"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261119_r105928.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "核对两个开本页脊中向以及远近透视。左方留白保持稳定，可排日期和报名链接。书面不得出现可识别文字。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。使用虚构林地或无品牌纸本读物，不含书名与商标。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "rating_notes": [
+          "常青阅读活动有公共馆、书店、学校三种入口",
+          "实际宣传材料与读书会模板均存在，Adobe 具体供给不足",
+          "以共享阅读台和两个不同高度书位表现共读",
+          "左侧可排日期报名，底部窄层可裁",
+          "书页卷曲须按真实书脊向两边弯",
+          "两本书细节适于4K且可减少伪文字",
+          "全年读书会兼具夏季阅读提前量",
+          "与历史叠书、单书墨页与座椅题区分"
+        ],
+        "known_case_crosscheck": "Adobe 353593494 将单一读者与单开本集中在左，右侧留白；832399628 沿底部铺满开本、书脊和彩色拱形。Libraries NI 官方横幅的树枝、读书角色与中央标题属于完整已刊活动图。旧 Open Book Gutter Shadow with a Quiet Right Page 用单书页本身排字，Reading Nook with Knit Throw and Lamp Glow 依赖室内情境。新案将两个开本分置于同台高低两个位置，环境采用简洁墙面，使左侧独立排活动详情。"
+      }
+    }
+  ]
+}
