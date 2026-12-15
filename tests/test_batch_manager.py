@@ -1438,7 +1438,27 @@ class ManagerTests(unittest.TestCase):
 
         controls = dict(buttons(desktop.preview_window))
         self.assertIn("Select All Ready to Upload", controls)
+        toolbar = controls["未生成"].master
+        picker = next(child for child in toolbar.winfo_children() if child.winfo_class() == "TCombobox")
+        table_box = next(widget for widget in toolbar.master.winfo_children()
+                         if any(child.winfo_class() == "Treeview" for child in widget.winfo_children()))
+        table = next(child for child in table_box.winfo_children() if child.winfo_class() == "Treeview")
+        window.update()
+        picker.set("Uploaded draft")
+        picker.event_generate("<<ComboboxSelected>>")
+        self.assertEqual({table.set(item, "file") for item in table.get_children()}, {"uploaded.json"})
+        controls["未生成"].invoke()
+        visible = {table.set(item, "file") for item in table.get_children()}
+        self.assertIn("not-started.json", visible)
+        controls["全选筛选结果"].invoke()
+        cloud_status = {table.set(item, "file"): table.set(item, "cloud") for item in table.get_children()}
+        local_status = {table.set(item, "file"): table.set(item, "local") for item in table.get_children()}
+        self.assertFalse(cloud_status["cloud-ready.json"].startswith("☑"))
+        self.assertTrue(local_status["cloud-ready.json"].startswith("☑"))
+        self.assertFalse(local_status["local-ready.json"].startswith("☑"))
         controls["Select All Ready to Upload"].invoke()
+        self.assertEqual({table.set(item, "file") for item in table.get_children()},
+                         {"cloud-ready.json", "local-ready.json"})
         desktop.send_worker_selection.assert_not_called()
         controls["Start Selected"].invoke()
         desktop.send_worker_selection.assert_called_once_with({

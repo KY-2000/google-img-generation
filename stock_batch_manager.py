@@ -2587,11 +2587,9 @@ class Desktop:
         lanes = preview["lanes"]
         pending = [row for row in rows if row["selectable"]]
         eligible = {lane: {row["source_file"] for row in pending if row["lanes"][lane]["selectable"]} for lane in lanes}
-        ready = {
-            lane: {row["source_file"] for row in pending
-                   if row["source_file"] in eligible[lane] and row["lanes"][lane]["status"] == "Ready to upload"}
-            for lane in lanes
-        }
+        statuses = {row["lanes"][lane]["status"] for row in rows for lane in lanes}
+        ready_status = "Ready to upload"
+        all_statuses, ungenerated = "全部状态", "未生成"
         selected = {lane: set() for lane in lanes}
         upload_platform = preview.get("upload_platform", "adobe")
         preselect = getattr(self, "pending_preselect_queue", None)
@@ -2640,6 +2638,15 @@ class Desktop:
         route_label = " + ".join(lane.title() for lane in lanes)
         legend = f"平台进度说明（{route_label}）：生a/b = 已生图 a 张（共 b 张） · 传c/b = 已上传 c 张 · ✓ = 全部已传 · — = 不适用"
         ttk.Label(panel, text=legend).pack(anchor="w", pady=(0, 10))
+        filters = ttk.Frame(panel)
+        filters.pack(fill="x", pady=(0, 6))
+        ttk.Label(filters, text="状态").pack(side="left", padx=(0, 6))
+        status_filter = self.tk.StringVar(master=dialog, value=all_statuses)
+        status_picker = ttk.Combobox(
+            filters, textvariable=status_filter, state="readonly", width=20,
+            values=(all_statuses, ungenerated, *sorted(statuses)),
+        )
+        status_picker.pack(side="left", padx=(0, 8))
         table_box = ttk.Frame(panel)
         table_box.pack(fill="both", expand=True)
         platforms = ("adobe", "dreamstime")
@@ -2666,9 +2673,8 @@ class Desktop:
                          anchor="center" if key in platforms else "w")
         table.tag_configure("planned", background="#dcecf3")
 
-        visible = rows
         queue_times = {}
-        for index, row in enumerate(visible):
+        for index, row in enumerate(rows):
             item = str(index)
             queue_time = datetime.fromisoformat(row["queue_time"].replace("Z", "+00:00")).astimezone()
             queue_times[item] = queue_time.timestamp()
@@ -2679,8 +2685,12 @@ class Desktop:
                 *(format_platform_progress(row["platform_progress"][key].values()) for key in platforms),
             ))
 
-        def sort_by_date(newest_first):
-            for position, item in enumerate(sorted(queue_times, key=queue_times.__getitem__, reverse=newest_first)):
+        newest_first = True
+
+        def sort_by_date(descending):
+            nonlocal newest_first
+            newest_first = descending
+            for position, item in enumerate(sorted(table.get_children(), key=queue_times.__getitem__, reverse=newest_first)):
                 table.move(item, "", position)
             arrow = "↓" if newest_first else "↑"
             table.heading("date", text=f"Queue date (local) {arrow}", command=lambda: sort_by_date(not newest_first))
@@ -2699,7 +2709,7 @@ class Desktop:
             detail.configure(state="normal")
             detail.delete("1.0", "end")
             if selection:
-                row = visible[int(selection[0])]
+                row = rows[int(selection[0])]
                 lines = [row["source_file"]]
                 for key in platforms:
                     for lane, data in row["platform_progress"][key].items():
@@ -2762,10 +2772,20 @@ class Desktop:
         add_task.pack(side="right", padx=(0, 8) if task_draft else 0)
         buttons.append(add_task)
 
+        def matches_status(data):
+            status = status_filter.get()
+            if status == ungenerated:
+                return data["selectable"] and data["generated"] == 0
+            return status == all_statuses or data["status"] == status
+
+        def matching_files(lane):
+            return {row["source_file"] for row in pending
+                    if row["source_file"] in eligible[lane] and matches_status(row["lanes"][lane])}
+
         def update_selection():
             for button in buttons:
                 button.state(["!disabled" if any(selected.values()) else "disabled"])
-            for index, row in enumerate(visible):
+            for index, row in enumerate(rows):
                 path = row["source_file"]
                 for lane in lanes:
                     status = row["lanes"][lane]["status"]
@@ -2775,30 +2795,59 @@ class Desktop:
                     table.set(str(index), lane, status)
                 table.item(str(index), tags=("planned",) if any(path in paths for paths in selected.values()) else ())
             totals = []
+            outside_filter = 0
             for lane in lanes:
                 chosen = [row["lanes"][lane] for row in pending if row["source_file"] in selected[lane]]
+                outside_filter += sum(not matches_status(data) for data in chosen)
                 new_images = sum(data["new_images"] for data in chosen)
                 limit = preview["max_images"]
                 if limit is not None:
                     new_images = min(new_images, limit)
                 totals.append(f"{lane.title()}  {len(chosen)} JSON / {sum(data['total'] for data in chosen)} images ({new_images} new)")
+            if outside_filter:
+                totals.append(f"{outside_filter} 个勾选项在筛选范围外")
             summary.configure(text="  •  ".join(totals))
 
-        def select_ready():
-            for lane in lanes:
-                selected[lane] = ready[lane].copy()
+        def apply_filter(status=None):
+            if status is not None:
+                status_filter.set(status)
+            shown = [str(index) for index, row in enumerate(rows)
+                     if any(matches_status(row["lanes"][lane]) for lane in lanes)]
+            shown_set = set(shown)
+            for item in set(table.get_children()) - shown_set:
+                table.detach(item)
+            for item in shown:
+                table.reattach(item, "", "end")
+            sort_by_date(newest_first)
+            table.selection_remove(*set(table.selection()).difference(shown_set))
+            show_details()
             update_selection()
 
-        ttk.Button(selection_summary, text="Select All Ready to Upload", command=select_ready,
-                   state="normal" if any(ready.values()) else "disabled").pack(side="right")
+        def select_filtered(status=None):
+            if status is not None:
+                apply_filter(status)
+            for lane in lanes:
+                selected[lane] = matching_files(lane)
+            update_selection()
+
+        status_picker.bind("<<ComboboxSelected>>", lambda _event: apply_filter())
+        for label, status in ((ungenerated, ungenerated), (ready_status, ready_status), ("全部", all_statuses)):
+            ttk.Button(filters, text=label, command=lambda status=status: apply_filter(status)).pack(side="left", padx=(0, 4))
+        ttk.Button(filters, text="全选筛选结果", command=select_filtered).pack(side="left", padx=(8, 0))
+        ttk.Button(filters, text="全选未生成", command=lambda: select_filtered(ungenerated)).pack(side="left", padx=(4, 0))
+        ttk.Button(selection_summary, text="Select All Ready to Upload", command=lambda: select_filtered(ready_status),
+                   state="normal" if any(row["lanes"][lane]["selectable"] and row["lanes"][lane]["status"] == ready_status
+                                         for row in pending for lane in lanes)
+                   else "disabled").pack(side="right")
         summary.pack(side="left")
 
         def select_lane(lane, all_files):
-            selected[lane] = eligible[lane].copy() if all_files else set()
+            selected[lane] = matching_files(lane) if all_files else set()
             update_selection()
 
         def toggle(lane, row_id):
-            path = visible[int(row_id)]["source_file"]
+            row = rows[int(row_id)]
+            path = row["source_file"]
             if path in eligible[lane]:
                 selected[lane].symmetric_difference_update({path})
                 update_selection()
@@ -2820,7 +2869,7 @@ class Desktop:
                        lambda _event, lane=lane: toggle(lane, table.focus()) if table.focus() else None)
         if restored_files:
             for item_id in table.get_children():
-                if visible[int(item_id)]["source_file"] in restored_files:
+                if rows[int(item_id)]["source_file"] in restored_files:
                     table.selection_set(item_id)
                     table.focus(item_id)
                     table.see(item_id)
