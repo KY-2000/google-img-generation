@@ -1,0 +1,550 @@
+{
+  "run_id": "TF_AGY_CLIPART_20261215_r152554",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-15T15:25:54+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "isolated_clipart",
+    "strategy": "agy_portfolio_winner_expansion_v1",
+    "research_date": "2026-12-15",
+    "timezone": "Asia/Kuala_Lumpur",
+    "target_platforms": [
+      "Adobe Stock",
+      "Dreamstime"
+    ],
+    "portfolio_reference_analysis": {
+      "source_screenshot": "User portfolio top-downloaded works (2,479 assets sorted by downloads)",
+      "top_performing_patterns": [
+        "Clean side-profile flat-vector mobility icons on pure #FFFFFF white (Mint/Yellow/Red/Teal Bicycles: 53, 30, 9, 8 = 100 downloads)",
+        "Storybook dark-brown outlined cel-shaded nautical & treasure game objects on pure #FFFFFF white (Pirate Ships & Treasure Chests: 37, 25, 13, 11, 6, 3, 3 = 98 downloads)",
+        "Centered cultural, festive & ornamental isolated motifs on pure #FFFFFF white (Mandala 9, Diya 4, Hanging Lanterns 4+2, Harvest Basket 3, Snowman 3 = 25 downloads)"
+      ],
+      "dreamstime_optimization": "All 15 assets are 1:1 4K single isolated commercial illustrations centered with >=15% clean margin on spotless pure solid white (#FFFFFF) with zero background shadows, zero text/letters, and zero brand trademarks—ideal for both Adobe Stock PNG/Illustrator workflows and Dreamstime high-res JPEG FTP staging."
+    },
+    "batch_notes": "15 portfolio-inspired 1:1 isolated vector-editorial clipart assets engineered for dual Adobe Stock + Dreamstime upload: 5 crisp side-profile mobility/travel vectors (extending 100-download bicycle winners), 7 storybook nautical/adventure/game objects (extending 98-download pirate ship & treasure chest winners), and 3 seasonal Q1-Q2 2027 & ornamental isolated motifs (Ramadan 2027 fanous lantern, Easter 2027 spring basket, peacock-teal lotus mandala). Zero overlap with 1,266 historical repo themes.",
+    "trends_files": [
+      "google_trends_20261207_r114204.json",
+      "google_trends_20261207_r114533.json"
+    ],
+    "history_check": {
+      "unique_historical_themes_checked": 1266,
+      "zero_conflict_verified": true,
+      "aspect_ratio_mix": {
+        "1:1": 15
+      }
+    },
+    "human_review_required": true
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Mint-Teal and Cream Vintage European City Scooter Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "fresh mint teal, warm cream body panel, dark charcoal slate tire, saddle tan leather seat, soft silver chrome trim",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 clean modern flat-vector commercial illustration of one unbranded vintage European city motor scooter shown in crisp straight side profile facing right, tailored for travel posters, urban mobility infographics, cafe delivery branding, presentation slides, and editorial stickers. Match a crisp minimalist vector aesthetic with smooth uniform dark charcoal-slate outlines, balanced geometric proportions, and clean matte flat color fills with subtle minimal two-tone highlights: curved fresh mint-teal front apron and rear fender, warm cream leg-shield accent, saddle-tan stitched leather seat, round vintage silver headlamp, neat rear wire luggage rack, and clean whitewall tires with simple geometric spokes. Keep the chassis completely unbranded with no emblems or decals. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "Vespa logo, Piaggio emblem, Italian flag sticker, street road, rider, helmet on ground, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Directly extends user's #1 best-seller silhouette: Mint-Teal Minimalist Side-Profile Bicycle (53 downloads) and Yellow/Red/Teal Bicycles (100 combined downloads).",
+        "art_direction": "Crisp minimalist flat-vector side-profile illustration with smooth dark charcoal outlines and clean matte mint-teal and cream fills on pure #FFFFFF white.",
+        "buyer_persona": "Presentation designers, travel agencies, food/delivery startups, Etsy/Canva template sellers, and Dreamstime editorial illustrators.",
+        "buyer_use_case": "Drop-in vector-style urban transport clipart for web icons, travel flyers, lifestyle infographics, and packaging stickers.",
+        "dreamstime_fit": "High-demand evergreen single isolated object on pure #FFFFFF white; converts cleanly to 4K JPEG with one-click white knockout.",
+        "differentiation_reason": "Zero-overlap side-profile scooter clipart (distinct from plain road bicycles and full-scene backgrounds).",
+        "metadata_seed_keywords": [
+          "vintage scooter clipart",
+          "mint teal moped vector",
+          "side view retro scooter",
+          "isolated white background",
+          "flat vector transport icon",
+          "urban mobility illustration",
+          "european travel clipart",
+          "minimalist city vehicle"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Mustard-Yellow and Slate Urban Electric Kick Scooter Side-Profile Flat Vector Clipart",
+      "source_type": "TREND_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm mustard yellow, matte charcoal slate, soft cool silver alloy, subtle coral taillight accent, clean ivory highlight",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 clean modern flat-vector commercial illustration of one sleek unbranded urban electric commuter kick scooter shown in crisp straight side profile facing right, built for smart-city infographics, eco-commute apps, corporate ESG sustainability decks, and modern web design. Use ultra-clean geometric vector styling with crisp uniform charcoal-slate contours, razor-sharp matte flat fills, and restrained two-tone shading: warm mustard-yellow vertical steering stem and streamlined deck edge, matte charcoal-slate footboard and compact solid wheels, small round silver front headlight, neat handbrake lever, and tiny coral-red rear reflector dot. Keep every tube and frame bar completely unbranded without rental logos or QR decals. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "Lime logo, Bird logo, Xiaomi branding, QR code sticker, battery percent digits, rider, pavement street, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Mirrors user's #3 top-selling Mustard-Yellow Side-Profile Bicycle (30 downloads) in palette, clean geometry, and instant side-view icon readability.",
+        "art_direction": "Ultra-clean flat-vector geometric side-profile illustration in warm mustard yellow and charcoal slate on pure #FFFFFF white.",
+        "buyer_persona": "Mobility tech startups, corporate sustainability report designers, UI/UX infographic creators, and city-guide publishers.",
+        "buyer_use_case": "Smart-city transport icon, green-commute infographic element, app onboarding illustration, or web landing-page spot art.",
+        "dreamstime_fit": "Zero-hit modern eco-mobility clipart on pure #FFFFFF white with high commercial corporate and editorial licensing demand.",
+        "differentiation_reason": "Zero-hit subject across 1,266 repo themes; captures booming electric micro-mobility demand adjacent to bicycles.",
+        "metadata_seed_keywords": [
+          "electric scooter clipart",
+          "yellow kick scooter vector",
+          "side view e-scooter",
+          "urban eco mobility icon",
+          "isolated white background",
+          "minimalist commuter illustration",
+          "smart city transport",
+          "flat vector vehicle"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Sage-Green Retro Cargo Bicycle with Wooden Front Basket and Baguette Side-Profile Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "soft sage green, warm honey oak crate, golden crusty baguette tan, crisp terracotta tulip, dark charcoal slate tires",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming flat-vector editorial illustration of one unbranded European retro city step-through cargo bicycle shown in clean straight side profile facing right, designed for artisanal bakery flyers, farmers market posters, slow-living blogs, and lifestyle stickers. Render with crisp uniform dark charcoal-slate outlines and clean matte flat color fills with gentle minimal highlights: curved soft sage-green metal step-through frame, warm brown leather saddle and handlebar grips, silver spoke wheels, and a tidy slatted honey-oak wooden crate mounted over the front wheel neatly holding two golden-brown crusty baguettes and a small bunch of terracotta-coral and cream tulips wrapped in plain kraft paper. Keep the silhouette crisp, uncrowded, and unmistakably readable even at small icon sizes. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "bakery sign text, French words, shopfront background, cobblestone road, rider, cat in basket, messy petals, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Upgrades the user's highest-converting Bicycle category (100 combined downloads) into the high-value European lifestyle cargo-bike niche.",
+        "art_direction": "Clean side-profile flat-vector editorial illustration pairing a sage-green step-through bike with a honey-oak baguette and tulip front crate.",
+        "buyer_persona": "Independent bakeries, farmers markets, lifestyle greeting-card makers, food-delivery brands, and Canva template designers.",
+        "buyer_use_case": "Bakery/cafe spot illustration, eco-delivery badge, spring market flyer clipart, or lifestyle sticker design.",
+        "dreamstime_fit": "Zero-hit commercial lifestyle clipart centered on pure #FFFFFF white with crisp edges for effortless compositing.",
+        "differentiation_reason": "Zero hits across 1,266 historical themes; clearly distinct from the user's bare road bikes via step-through geometry and front wooden crate.",
+        "metadata_seed_keywords": [
+          "cargo bicycle clipart",
+          "vintage bike with basket",
+          "sage green cycle vector",
+          "bakery delivery bike",
+          "french baguette bicycle",
+          "isolated white background",
+          "flat lifestyle illustration",
+          "farmers market clipart"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Coral-Red and Cream Vintage Camper Van with Roof Surfboard Side-Profile Flat Vector Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral red, creamy alabaster upper body, soft coastal teal surfboard, charcoal slate tires, brushed silver bumper",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp flat-vector commercial illustration of one unbranded boxy retro two-tone camper van shown in clean straight side profile facing right, crafted for road-trip posters, summer camp invitations, travel blogs, outdoor apparel stickers, and lifestyle decks. Use smooth uniform dark charcoal-slate outlines and clean matte flat fills with neat geometric windows: warm coral-red lower body, creamy alabaster upper cabin with rounded side windows showing tiny tucked mustard curtains, silver rounded bumpers and hubcaps, and a neat metal roof rack strapped with one coastal teal-and-ivory striped surfboard and a compact tan vintage suitcase. Strictly design an original generic retro minibus silhouette with zero trademarked front badges, zero V-shaped hood trim, and zero bumper stickers. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "VW logo, Volkswagen emblem, peace sign text, highway road, beach palm trees, sunset sky, license plate numbers, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Extends user's crisp flat-vector side-profile vehicle winners (coral-red & teal palette) into the evergreen road-trip & travel clipart vertical.",
+        "art_direction": "Clean geometric flat-vector side-profile camper van in coral-red, warm cream, and coastal teal on spotless pure #FFFFFF white.",
+        "buyer_persona": "Travel bloggers, summer camp organizers, outdoor lifestyle brands, sticker/tote sellers, and editorial infographic designers.",
+        "buyer_use_case": "Road-trip flyer centerpiece, travel app spot icon, adventure stationery sticker, or summer promo graphic.",
+        "dreamstime_fit": "Top perennial Dreamstime & Adobe Stock travel clipart theme, strictly unbranded for smooth legal review.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (camper van=0); high commercial reuse across travel, outdoor, and kids categories.",
+        "metadata_seed_keywords": [
+          "vintage camper van clipart",
+          "retro travel bus vector",
+          "coral red van surfboard",
+          "road trip illustration",
+          "isolated white background",
+          "side view camper flat",
+          "summer adventure icon",
+          "unbranded retro van"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Striped Coral Teal and Mustard Hot Air Balloon with Wicker Basket Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral red, coastal teal blue, rich mustard gold, soft ivory cream stripe, warm woven wicker brown",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp editorial vector-style illustration of one classic striped hot air balloon floating upright in clean centered front elevation, crafted for business-growth presentation slides, nursery wall art, baby shower cards, travel campaigns, and educational books. Render with crisp uniform warm dark-brown outlines and clean matte flat-plus-cel shading matching modern storybook vector illustration: plump teardrop envelope with graceful vertical gores alternating in warm coral red, coastal teal, rich mustard gold, and soft ivory cream with a subtle scalloped decorative pennant band around the equator, neat burner glow above the mouth, taut slender rigging ropes, and a compact cross-woven honey-brown wicker basket tucked underneath with tiny sandbags. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "blue sky, fluffy clouds, mountains, flock of birds, people inside basket, multiple balloons, banners with words, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Unites the exact coral/teal/mustard flat-vector palette of the user's top bicycles with the crisp dark-brown outlined storybook charm of their pirate ships.",
+        "art_direction": "Centered crisp editorial vector-cel illustration of a striped coral, teal, and mustard hot air balloon with woven wicker gondola on pure #FFFFFF white.",
+        "buyer_persona": "Corporate presentation designers, kids' party & baby shower invite makers, travel marketers, and children's book illustrators.",
+        "buyer_use_case": "Business launch/growth metaphor icon, nursery print element, travel flyer spot art, or festive invitation motif.",
+        "dreamstime_fit": "Top-performing evergreen clipart category on Dreamstime & Adobe Stock with universal multi-vertical appeal.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (hot air balloon=0); versatile across both corporate and family/kids buyers.",
+        "metadata_seed_keywords": [
+          "hot air balloon clipart",
+          "striped balloon vector",
+          "wicker basket illustration",
+          "isolated white background",
+          "travel adventure icon",
+          "nursery decor clipart",
+          "coral teal mustard balloon",
+          "storybook vector art"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Classic Coral-Red and Cream Harbor Tugboat on Stylized Blue Waves Isolated Illustration",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "warm coral red hull, creamy ivory wheelhouse, golden brass porthole, dark chocolate wood outline, fresh coastal blue wave",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one sturdy vintage harbor tugboat bobbing cheerfully atop a neat, compact self-contained stylized coastal-blue scalloped water wave base, crafted for children's books, maritime logistics graphics, nursery stickers, and coastal cafe branding. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded illustration depth: plump coral-red and deep navy hull lined with round black rubber tire fenders, cozy cream wooden wheelhouse with golden brass porthole windows and small red-and-white life ring, stout striped coral-and-mustard smokestack emitting two tidy stylized curly white steam puffs, and a compact turquoise-and-cerulean wave ribbon neatly tucked strictly under the hull with no splashing droplets outside the base. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "pirate skull flag, ocean horizon, full blue sky, seagulls, harbor dock, captain person, ship name letters, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Replicates the exact winning storybook dark-brown outline + neat self-contained blue wave base of the user's #2 best-seller Pirate Ship (37 downloads; 64 combined ship downloads).",
+        "art_direction": "Warm storybook vector-cel illustration of a coral-red and cream tugboat resting on a compact stylized coastal-blue wave crescent over pure #FFFFFF white.",
+        "buyer_persona": "Children's educational publishers, maritime/shipping branding teams, nursery decor print shops, and mobile casual-game UI designers.",
+        "buyer_use_case": "Kids' storybook spot illustration, maritime service icon, nursery wall sticker, or coastal event graphic.",
+        "dreamstime_fit": "Self-contained neat silhouette on spotless #FFFFFF white; expands the user's proven maritime category without repeating pirate ships.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (tugboat=0); captures peaceful harbor/kids/logistics buyers beyond pirate themes.",
+        "metadata_seed_keywords": [
+          "harbor tugboat clipart",
+          "red boat on waves",
+          "nautical storybook vector",
+          "isolated white background",
+          "cute ship illustration",
+          "maritime transport icon",
+          "nursery boat art",
+          "vintage steam tugboat"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Open Antique Brass Nautical Pocket Compass with Eight-Point Wind Rose Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished antique brass gold, warm bronze hinge shadow, deep nautical navy, aged ivory dial, crimson pointer tip",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook game-ready editorial illustration of one open vintage brass maritime pocket compass viewed from an inviting 3/4 isometric angle, designed for adventure games, business strategy and navigation slides, travel guides, and pirate-party stationery. Render with crisp uniform warm dark-brown outlines, clean matte cel-shaded metallic luster, and rich burnished antique-gold and bronze tonal highlights matching classic treasure-chest game art: hinged domed brass lid propped open at an angle, circular hanging ring at the top, warm aged-ivory circular dial adorned strictly with a clean geometric eight-point nautical wind-rose star in deep navy and antique gold, and a sharp metallic compass needle with a crimson-red tip. Strictly omit all cardinal letters (no N, S, E, W) and degree numbers on the dial, using pure geometric tick marks and ornamental star points only. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "letters N S E W, degree numbers, compass text, map underneath, wooden table, human hand holding compass, glass glare obscuring dial, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct companion to the user's 37-download Pirate Ships and 25-download Golden Treasure Chests, matching their exact 3/4 isometric view and warm gold/brown outline art style.",
+        "art_direction": "3/4 isometric storybook vector-cel illustration of an open antique brass pocket compass with geometric wind-rose dial (zero letters) on pure #FFFFFF white.",
+        "buyer_persona": "Corporate consulting & strategy deck designers, travel agencies, casual adventure game UI teams, and educational worksheet creators.",
+        "buyer_use_case": "Guidance/direction business slide icon, adventure game inventory item, travel blog badge, or nautical party invitation clipart.",
+        "dreamstime_fit": "One of the highest-licensing evergreen business + adventure metaphor icons on Dreamstime and Adobe Stock, 100% text-free.",
+        "differentiation_reason": "Zero-overlap isolated game/vector compass object (distinct from flat-lay school stationery backgrounds).",
+        "metadata_seed_keywords": [
+          "antique brass compass clipart",
+          "nautical pocket compass",
+          "isometric navigation icon",
+          "isolated white background",
+          "adventure game asset",
+          "gold wind rose compass",
+          "business guidance symbol",
+          "storybook maritime clipart"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Unrolled Vintage Parchment Treasure Map Scroll with Red Dotted Trail and Wax Seal Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm aged parchment cream, toasted sepia curled edge, coastal muted teal sea, crimson dotted path, antique ruby wax seal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one unrolled vintage parchment treasure map scroll with softly curled top and bottom edges viewed from a neat slightly angled front-top view, crafted for kids' treasure-hunt invitations, gamified e-learning courses, escape-room flyers, and mobile adventure games. Render with crisp uniform warm dark-brown outlines and clean matte cel-shaded texture: warm aged cream parchment with gently worn scalloped edges depicting a tiny simplified green tropical island surrounded by muted coastal-teal waves, miniature palm trees, tiny mountain triangles, a curving crimson dotted adventure trail winding cleanly across the island to a bright painted red-and-gold five-point star gem marker (strictly avoid any letter X or readable words), a tiny decorative geometric compass star in the corner, and a round blank crimson wax seal tucked near the lower curl. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "letter X, written words, map labels, Treasure text, numbers, skull drawing, wooden table, magnifying glass prop, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Natural #1 cross-sell bundle item alongside the user's top-performing Pirate Ships (64 downloads) and Treasure Chests (34 downloads) in the exact same storybook vector-cel grammar.",
+        "art_direction": "Storybook dark-brown outlined cel-shaded parchment island scroll with crimson dotted path and blank wax seal on pure #FFFFFF white.",
+        "buyer_persona": "Kids' birthday invite sellers, gamified ed-tech course creators, board game & escape room designers, and casual mobile game studios.",
+        "buyer_use_case": "Gamified roadmap/journey icon, pirate-party invitation element, adventure quest UI graphic, or classroom reward badge.",
+        "dreamstime_fit": "Zero-text, cleanly isolated scroll silhouette tailored to Dreamstime & Adobe Stock's huge adventure/education clipart market.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (treasure map=0); replaces text/X with a text-free crimson star marker for 100% QC safety.",
+        "metadata_seed_keywords": [
+          "treasure map scroll clipart",
+          "vintage parchment map",
+          "adventure quest vector",
+          "isolated white background",
+          "pirate island illustration",
+          "storybook game ui map",
+          "dotted path scroll icon",
+          "kids party adventure art"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Carved Wooden Ships Steering Wheel Helm with Brass Hub and Coiled Rope Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "rich varnished mahogany wood, warm caramel oak highlight, polished antique brass hub, sandy hemp rope, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one classic wooden ship's steering wheel (nautical helm) shown in clean centered straight front view, designed for leadership and strategy presentations, cruise and seafood restaurant logos/flyers, nautical invitations, and adventure game UI. Render with crisp uniform dark warm-brown outlines and refined cel-shaded wood-and-brass finishes matching classic maritime storybook art: eight symmetrically turned mahogany-and-oak wooden spokes radiating cleanly through a sturdy circular wooden rim reinforced with polished antique brass bands and a gleaming round brass center hub with tiny brass rivets, plus one neat compact loop of sandy twisted hemp rope gracefully knotted around the lower-right spoke without cluttering the crisp wheel silhouette. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "pirate ship deck, ocean background, hands steering wheel, banner ribbon with text, anchor behind wheel, blurry wood grain, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Matches the warm carved mahogany wood + antique brass trim of the user's 37-download Pirate Ships and 25-download Treasure Chests.",
+        "art_direction": "Symmetrical centered vector-cel illustration of a carved mahogany ship's helm with brass hub and neat hemp rope loop on pure #FFFFFF white.",
+        "buyer_persona": "Corporate leadership/consulting presenters ('at the helm'), seafood & coastal hospitality marketers, cruise promos, and nautical stationery designers.",
+        "buyer_use_case": "Leadership/control slide icon, coastal restaurant graphic, nautical wedding/party element, or maritime game UI button.",
+        "dreamstime_fit": "Crisp symmetrical circular icon centered on pure #FFFFFF white with high dual-use appeal (corporate metaphor + maritime).",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (steering wheel=0); strong evergreen licensing on both Adobe Stock and Dreamstime.",
+        "metadata_seed_keywords": [
+          "ship steering wheel clipart",
+          "wooden nautical helm vector",
+          "maritime wheel brass hub",
+          "isolated white background",
+          "leadership navigation icon",
+          "storybook sailing clipart",
+          "boat wheel with rope",
+          "coastal decor illustration"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Red-and-White Striped Stone Coastal Lighthouse on Tiny Rocky Wave Island Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "classic beacon crimson red, warm chalk white stone, golden glowing lantern glass, coastal slate rock, fresh turquoise wave",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 charming storybook editorial vector-style illustration of one classic coastal stone lighthouse standing proudly atop a tiny rocky islet cradled by a compact self-contained stylized coastal-blue scalloped water wave base, crafted for financial guidance and safety presentations, coastal tourism flyers, children's rooms, and greeting cards. Render with crisp uniform warm dark-brown outlines and clean matte cel-shaded illustration depth matching storybook nautical ships: tapered whitewashed stone tower with bold horizontal crimson-red stripes, tiny arched dark-wood door and vertical slit windows, wraparound charcoal-iron balcony railing, domed red lantern roof housing a soft golden-yellow glowing glass beacon, and a neat little slate-gray cliff base ringed tightly by a compact stylized turquoise-and-cerulean wave ribbon. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "full blue sky, clouds, long diagonal light beam touching edge, ocean horizon, seagulls, boats, cottage next to lighthouse, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Uses the exact charming storybook dark-brown outline + neat compact blue wave crescent base proven by the user's 37-download Pirate Ship.",
+        "art_direction": "Centered storybook vector-cel illustration of a red-and-white striped stone lighthouse on a tiny rocky wave islet over pure #FFFFFF white.",
+        "buyer_persona": "Financial advisors & consulting brands (guidance/safety metaphor), coastal tourism boards, children's book designers, and stationery makers.",
+        "buyer_use_case": "Corporate vision/guidance slide spot art, seaside travel brochure clipart, nursery print, or nautical sticker.",
+        "dreamstime_fit": "Perennial high-download Dreamstime & Adobe Stock icon bridging both B2B metaphor and coastal/kids illustration buyers.",
+        "differentiation_reason": "Zero-overlap isolated single lighthouse clipart (distinct from multi-building watercolor sheets and toy borders).",
+        "metadata_seed_keywords": [
+          "coastal lighthouse clipart",
+          "red white striped lighthouse",
+          "nautical beacon illustration",
+          "isolated white background",
+          "storybook island lighthouse",
+          "business guidance icon",
+          "maritime wave clipart",
+          "seaside tower vector"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Cast-Iron and Brass Maritime Anchor Wrapped in Twisted Hemp Rope Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "matte deep slate iron, cool gunmetal steel highlight, warm antique brass collar, golden-tan twisted hemp rope, dark brown outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook editorial vector-style illustration of one classic heavy maritime anchor cleanly wrapped in a single graceful S-curve of twisted hemp rope, crafted for nautical apparel stickers, stability and trust corporate slides, summer camp badges, and maritime branding. Render with crisp uniform warm dark-charcoal outlines and clean matte cel-shaded metallic depth matching classic nautical game-icon art: sturdy symmetrical dark slate-iron shank and curved twin flukes with crisp beveled steel highlights, polished antique-brass top shackle ring and crossbar stock caps, and a thick golden-tan three-strand twisted hemp rope looped tidily through the top ring and coiled once smoothly around the iron shaft with neatly whipped rope ends. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "ocean water, seabed sand, seaweed, banner scroll with text, ship behind anchor, rust grime, chains scattered across frame, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Pairs directly with the user's dark iron-banded Treasure Chest (6 downloads) and nautical Pirate Ships (64 downloads) in identical crisp cel-vector finish.",
+        "art_direction": "Symmetrical dark slate-iron and antique-brass maritime anchor wrapped neatly with twisted golden-tan hemp rope on pure #FFFFFF white.",
+        "buyer_persona": "Marine & cruise marketers, stability/trust corporate presentation creators, summer/coastal apparel brands, and Canva sticker users.",
+        "buyer_use_case": "Nautical badge element, corporate stability slide icon, coastal party invitation motif, or maritime game UI asset.",
+        "dreamstime_fit": "Top evergreen nautical symbol on Dreamstime & Adobe Stock with ultra-clean isolated silhouette.",
+        "differentiation_reason": "Zero historical isolated maritime anchor assets in repo (prior hits only matched layout verb 'anchor').",
+        "metadata_seed_keywords": [
+          "nautical anchor clipart",
+          "iron maritime anchor rope",
+          "navy anchor vector icon",
+          "isolated white background",
+          "hemp rope anchor art",
+          "storybook sailing symbol",
+          "coastal badge illustration",
+          "brass iron ship anchor"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Jeweled Golden Royal Crown on Crimson Velvet Cushion with Tassels Isolated Game Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "burnished royal gold, luminous lemon-gold highlight, deep crimson velvet pillow, ruby red and coastal teal gems, antique brass tassel",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 crisp storybook game-ready editorial illustration of one gleaming golden royal crown resting centered atop a plump square crimson velvet cushion viewed from an inviting 3/4 isometric angle, designed for mobile game reward screens, VIP loyalty badges, kids' prince/princess party invitations, and achievement award slides. Match the exact crisp uniform warm dark-brown outlines and vibrant matte-plus-cel gold shading of classic treasure-chest game art: sculpted burnished-gold five-point crown inlaid with faceted crimson-ruby and coastal-teal cabochon gemstones and tiny pearl finials, nestled squarely onto a soft tufted deep-crimson velvet pillow bordered with braided antique-gold cord piping and four neat golden corner tassels. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "scepter, throne chair, castle interior, floating sparkles scattered near edges, text VIP or King, harsh 3D metallic glare, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct visual sibling to the user's #4 best-seller Open Golden Treasure Chest (25 downloads; 34 combined chest downloads) in exact 3/4 isometric game-icon style.",
+        "art_direction": "3/4 isometric storybook vector-cel illustration of a jeweled golden crown resting on a crimson velvet tasseled cushion on pure #FFFFFF white.",
+        "buyer_persona": "Mobile game UI studios, loyalty/VIP SaaS marketers, kids' birthday invitation designers, and award-ceremony deck creators.",
+        "buyer_use_case": "Game reward/rank icon, VIP membership badge, kids' party stationery motif, or #1 award presentation spot art.",
+        "dreamstime_fit": "Massive evergreen Dreamstime & Adobe Stock achievement/VIP clipart category with ultra-clean isolated geometry.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (royal crown=0); captures high-converting game-UI and corporate VIP demand.",
+        "metadata_seed_keywords": [
+          "golden royal crown clipart",
+          "crown on velvet cushion",
+          "isometric game reward icon",
+          "isolated white background",
+          "vip achievement badge art",
+          "jeweled gold crown vector",
+          "storybook king princess",
+          "crimson pillow crown"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Ornate Pierced Antique Brass Ramadan Fanous Lantern with Glowing Candle Isolated Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "palette": "warm antique brass gold, rich burnished bronze, luminous amber candle glow, translucent stained teal glass accent, dark espresso outline",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 refined editorial vector-style illustration of one ornate traditional pierced antique-brass Ramadan fanous lantern standing upright in clean centered front elevation, crafted for Ramadan and Eid 2027 greeting cards, iftar dinner invitations, boutique festive banners, and seasonal packaging stickers. Render with crisp uniform warm dark-brown outlines and warm glowing cel-editorial depth matching festive cultural clipart: hexagonal architectural brass lantern body crowned with a gracefully scalloped pierced dome, tiny crescent-shaped metal finial ring at the top, intricate geometric lattice cutouts framing luminous amber-and-honey glass panels with subtle coastal-teal corner jewel accents, and a cozy warm-glowing ivory pillar candle flame softly radiating strictly within the glass panes without washing out the clean crisp outer silhouette. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "night sky background, mosque skyline, hanging chain touching top edge, Arabic calligraphy text, Ramadan Kareem lettering, outer yellow halo smudge, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct seasonal counterpart to the user's top-downloading glowing Diwali Diya Oil Lamp (4 downloads) and Hanging Festive Lanterns (4+2 downloads) on pure white.",
+        "art_direction": "Centered crisp dark-brown outlined cel-editorial illustration of a pierced antique-brass Moroccan/Ramadan fanous lantern with warm internal candle glow on pure #FFFFFF white.",
+        "buyer_persona": "Middle East, Southeast Asia (MY/ID), UK/EU & US festive marketers, Ramadan/Eid card makers, halal food & retail brands, and Canva template creators.",
+        "buyer_use_case": "Ramadan & Eid 2027 greeting card centerpiece, iftar menu spot icon, festive retail promo sticker, or social post drop-in element.",
+        "dreamstime_fit": "Peak seasonal buying window RIGHT NOW (Ramadan 2027 starts ~Feb 8, 2027 — 8 weeks ahead; Eid al-Fitr ~Mar 10, 2027) on both Adobe Stock and Dreamstime.",
+        "differentiation_reason": "Zero isolated single-lantern white-background clipart in repo (prior entries were full dark banners or seamless patterns).",
+        "metadata_seed_keywords": [
+          "ramadan lantern clipart",
+          "brass fanous lamp vector",
+          "eid mubarak isolated icon",
+          "glowing arabic lantern",
+          "isolated white background",
+          "islamic holiday illustration",
+          "antique gold candle lamp",
+          "festive moroccan lantern"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Botanical & Seasonal Retail",
+      "theme": "Woven Willow Spring Basket Overflowing with Painted Easter Eggs and Daffodils Clipart",
+      "source_type": "SEASONAL_COMMERCIAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "palette": "warm woven honey willow, soft pastel mint egg, blush coral floral egg, sunny buttercup daffodil yellow, fresh spring leaf green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 joyful storybook editorial vector-style illustration of one round woven willow wicker basket with a sturdy arched overhead handle overflowing neatly with hand-painted spring Easter eggs and fresh daffodils, crafted for Easter 2027 greeting cards, spring bakery flyers, egg-hunt invitations, and seasonal packaging stickers. Match crisp uniform warm dark-brown outlines and clean matte cel-shaded botanical craft depth directly echoing classic woven harvest-basket clipart: crisply crisscrossed honey-brown wicker basket nestled with soft sage meadow greenery, five decorative speckled and botanical-banded Easter eggs in pastel mint-teal, blush coral, buttercup yellow, and soft lavender, framed symmetrically by cheerful golden daffodils and tiny white daisy blossoms tucked cleanly into the rim. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "Happy Easter text, bunny rabbit character, grass ground patch, picnic blanket, pastel sky, ribbon with lettering, scattered stray petals, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Direct Spring 2027 seasonal sibling to the user's top-selling Woven Harvest Basket with Pumpkin & Corn (3 downloads) in identical woven-wicker editorial vector style.",
+        "art_direction": "Centered crisp dark-brown outlined storybook cel-editorial illustration of a woven willow wicker basket brimming with botanical Easter eggs and daffodils on pure #FFFFFF white.",
+        "buyer_persona": "Seasonal greeting-card publishers, bakeries & chocolatiers, school/community event organizers, and Etsy/Canva spring template sellers.",
+        "buyer_use_case": "Easter 2027 card focal graphic, spring brunch menu spot art, egg-hunt poster clipart, or seasonal gift-tag sticker.",
+        "dreamstime_fit": "Ideal 14-week lead window for Easter 2027 (March 28, 2027); clean single isolated object with effortless white-background compositing.",
+        "differentiation_reason": "Zero hits across 1,266 repo themes (easter egg basket=0); directly leverages user's proven woven-basket visual formula for Q1–Q2 2027.",
+        "metadata_seed_keywords": [
+          "easter basket clipart",
+          "painted easter eggs vector",
+          "woven wicker spring basket",
+          "daffodils floral basket",
+          "isolated white background",
+          "storybook easter illustration",
+          "pastel holiday clipart",
+          "spring seasonal icon"
+        ]
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Clipart & Graphic Elements",
+      "theme": "Symmetrical Peacock-Teal Gold and Coral Sacred Lotus Mandala Medallion Isolated Clipart",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "palette": "rich peacock teal, warm burnished marigold gold, terracotta coral rose, deep midnight indigo linework, soft ivory petal accent",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "prompt": "Create a 4K square 1:1 ultra-crisp ornamental flat-vector illustration of one perfectly symmetrical circular sacred lotus mandala medallion centered cleanly in straight top-down view, designed for yoga and wellness studio branding, meditation apps, artisanal tea and incense packaging, greeting cards, and tote-bag print graphics. Render with razor-sharp uniform deep midnight-indigo outlines and richly balanced matte flat jewel-tone fills directly honoring classic ornamental medallion art: concentric geometric layers of blooming scalloped lotus petals, delicate teardrop paisley filigree, miniature dot-bead accents, and radial star geometry harmonized in rich peacock teal, warm burnished marigold gold, terracotta coral rose, and crisp ivory cream highlights. Maintain flawless mathematical radial symmetry and crisp clean outer petal contours floating effortlessly on pure white. Strictly center and isolate the entire single subject on a completely flat, uniform pure solid white (#FFFFFF) background with generous clean white margin (at least 15 percent empty white space on all four sides) so nothing clips or touches any edge. Keep the white background 100 percent spotless with zero floor shadow, zero gray vignette, zero studio gradient, zero horizon line, zero checkerboard pattern, and zero extra props. Deliver one crisp 4K raster illustration strictly free of text, letters, numbers, logos, brand badges, license plates, watermarks, human figures, or borders.",
+      "negative_prompt": "black background, neon glow, blurry watercolor wash, asymmetric wobble, Om symbol text, chakra words, square decorative border frame, gray background, off-white background, gradient backdrop, floor cast shadow, vignette, checkerboard transparency, scenery, room interior, text, letters, numbers, brand logo, trademark badge, license plate text, watermark, signature, cropped edges, multiple objects grid, collage, 3D glossy plastic render, photorealistic clutter, people, hands",
+      "aspect_ratio": "1:1",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "portfolio_anchor": "Directly builds on the user's #7 best-seller Circular Decorative Mandala Medallion (9 downloads), introducing a fresh commercial peacock-teal, marigold-gold, and coral wellness palette.",
+        "art_direction": "Mathematically symmetrical flat-vector circular lotus mandala with crisp midnight-indigo outlines and peacock-teal/gold/coral fills on pure #FFFFFF white.",
+        "buyer_persona": "Yoga/pilates & wellness studios, meditation app designers, boutique tea/essential-oil packaging brands, and POD sticker/tote sellers.",
+        "buyer_use_case": "Wellness brand centerpiece, meditation poster emblem, artisanal tea label ornament, or print-on-demand medallion graphic.",
+        "dreamstime_fit": "Top perennial Dreamstime & Adobe Stock ornamental clipart category with crystal-clear isolated circular silhouette.",
+        "differentiation_reason": "Zero isolated pure-white peacock-teal mandala clipart in repo (prior entries were cyanotype posters and dark embossed cards); distinct from user's crimson/maroon portfolio mandala.",
+        "metadata_seed_keywords": [
+          "lotus mandala clipart",
+          "peacock teal gold medallion",
+          "symmetrical floral mandala",
+          "isolated white background",
+          "yoga wellness vector icon",
+          "ornamental circular motif",
+          "sacred geometric flower",
+          "boho decorative emblem"
+        ]
+      }
+    }
+  ]
+}
