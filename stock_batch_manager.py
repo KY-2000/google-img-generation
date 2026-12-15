@@ -66,6 +66,8 @@ IMAGE_MODELS = {
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
+ADOBE_REJECTIONS_MODE = "adobe_rejections"
+ADOBE_REJECTIONS_LABEL = "Adobe Rejects → Dreamstime"
 UPLOAD_PLATFORM_LABELS = {platform: label for label, platform in UPLOAD_PLATFORMS.items()}
 FINISHED_TASK_STATUSES = {"COMPLETE", "NO_WORK", "LIMIT_REACHED"}
 GFLOW_FALLBACK_OPTIONS = {
@@ -654,6 +656,19 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             write_report(report, run_dir)
             log(report.get("last_error") or report["status"].replace("_", " ").title(), report=report)
             return int(report["status"] == "LOCAL_TEST_FAILED")
+        if recovery_mode == ADOBE_REJECTIONS_MODE:
+            from stock_pipeline.batch_manager import write_report
+            from stock_pipeline.managed_rejections import run_adobe_rejections
+
+            with manager_lock(ROOT / "output" / "stock_manager" / "manager.lock"):
+                log(f"Starting {ADOBE_REJECTIONS_LABEL}", phase=ADOBE_REJECTIONS_LABEL, github="Not used")
+                report = run_adobe_rejections(ROOT, run_dir, cdp=validate_cdp(cdp) if cdp else None,
+                                              profile=profile, should_stop=stop.exists, log=log)
+            report.update(log_path=str(run_dir / "activity.log"), elapsed_seconds=round(time.monotonic() - started, 2))
+            write_report(report, run_dir)
+            log(f"{report['status']} · {report['uploaded']} imported, {report['already_uploaded']} already imported, "
+                f"{report['failed_assets']} unresolved", report=report)
+            return 0 if report["status"] in {"COMPLETE", "NO_WORK", "STOPPED"} else 1
         if recovery_mode is not None:
             if cdp:
                 cdp = validate_cdp(cdp)
@@ -1045,6 +1060,11 @@ class Desktop:
         self.upload_picker.pack(side="left")
         self.task_queue_button = ttk.Button(settings, text="任务队列 (0)", command=self.show_task_queue)
         self.task_queue_button.pack(side="right")
+        self.adobe_rejections_button = ttk.Button(
+            settings, text=ADOBE_REJECTIONS_LABEL,
+            command=lambda: self.start_recovery(ADOBE_REJECTIONS_MODE),
+        )
+        self.adobe_rejections_button.pack(side="right", padx=(8, 8))
 
         production = ttk.Frame(container)
         production.pack(fill="x", pady=(0, 5))
@@ -1419,6 +1439,8 @@ class Desktop:
             text = "追加任务"
         enabled = (not (self.pushing or self.closing or self.task_draft) and (appending or not self.active))
         self.start_button.configure(text=text, state="normal" if enabled else "disabled")
+        if button := getattr(self, "adobe_rejections_button", None):
+            button.configure(state="normal" if enabled and not self.active else "disabled")
         self.image_limit_hint.configure(text="Blank = 1 in local test" if self.local_test.get() else "Blank = unlimited")
         if self.running_task or self.follow_manual_run:
             stop_text = "Pause Run Queue"
@@ -2191,13 +2213,14 @@ class Desktop:
             return
         from stock_pipeline.manager_stats import RECOVERY_LABELS, RECOVERY_MODES
 
-        if mode not in RECOVERY_MODES:
+        transfer_rejections = mode == ADOBE_REJECTIONS_MODE
+        if mode not in RECOVERY_MODES and not transfer_rejections:
             return
         try:
-            platform = UPLOAD_PLATFORMS[self.upload_platform.get()]
+            platform = "dreamstime" if transfer_rejections else UPLOAD_PLATFORMS[self.upload_platform.get()]
             needs_images = mode in {"images", "all"}
             needs_metadata = mode in {"metadata", "all"}
-            needs_uploads = mode in {"uploads", "all"}
+            needs_uploads = transfer_rejections or mode in {"uploads", "all"}
             raw_meta_choice = self.metadata_model.get().strip()
             metadata_chain_arg = None
             if (
@@ -2253,7 +2276,7 @@ class Desktop:
             self.main_tabs.select(self.batch_frame)
             return
 
-        label = RECOVERY_LABELS[mode]
+        label = ADOBE_REJECTIONS_LABEL if transfer_rejections else RECOVERY_LABELS[mode]
         worker_flags = [
             "--recovery-mode", mode,
             "--max-workers", self.max_workers.get(),
@@ -2261,9 +2284,9 @@ class Desktop:
             "--local-text-encoder", self.text_encoder.get(),
             "--local-image-model", self.local_image_quant.get(),
         ]
-        if metadata_model:
+        if metadata_model and not transfer_rejections:
             worker_flags.extend(("--metadata-model", metadata_model))
-        if metadata_chain_arg:
+        if metadata_chain_arg and not transfer_rejections:
             worker_flags.extend(("--metadata-chain", metadata_chain_arg))
         if needs_images:
             worker_flags.extend(("--image-model", IMAGE_MODELS[self.cloud_image_model]))
@@ -2311,7 +2334,7 @@ class Desktop:
         for metric in self.metrics.values():
             metric.set("—")
         self.stage.set(label)
-        self.current.set(f"{label} ({self.upload_platform.get()})")
+        self.current.set(label if transfer_rejections else f"{label} ({self.upload_platform.get()})")
         self.count.set("0 / 0 assets prepared")
         self.bar.configure(value=0)
         self.git_status.set("Not used")
@@ -2999,7 +3022,10 @@ class Desktop:
                 self._update_gflow_pool_summary(time.time())
                 self.refresh_generation_entries()
                 self.push_button.state(["disabled" if self.task_draft else "!disabled"])
-                self.retry_button.state(["!disabled"] if exit_code and not self.running_task else ["disabled"])
+                transfer_rejections = ADOBE_REJECTIONS_MODE in getattr(settings, "args", ())
+                self.retry_button.state(
+                    ["!disabled"] if exit_code and not self.running_task and not transfer_rejections else ["disabled"]
+                )
                 self.stop_button.state(["disabled"])
                 self.test_check.state(["!disabled"])
                 self.local_check.state(["!disabled"])
@@ -3152,7 +3178,8 @@ def main():
     parser.add_argument("--gflow-transport", choices=GFLOW_TRANSPORTS,
                         default=GFLOW_TRANSPORT_AUTO, help=argparse.SUPPRESS)
     parser.add_argument("--gflow-no-reuse-project", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--recovery-mode", choices=("images", "metadata", "uploads", "all"), help=argparse.SUPPRESS)
+    parser.add_argument("--recovery-mode", choices=("images", "metadata", "uploads", "all", ADOBE_REJECTIONS_MODE),
+                        help=argparse.SUPPRESS)
     parser.add_argument("--snapshot-baseline", action="store_true",
                         help="Skip the current incoming JSON snapshot in live runs, excluding the r02 test queue.")
     args = parser.parse_args()

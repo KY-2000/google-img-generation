@@ -12,6 +12,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i];
     if (key === "--submit-commercial") out.submitCommercial = true;
+    else if (key === "--ast-images") out.astImages = true;
     else if (["--cdp", "--scan-output", "--manifest", "--run-dir", "--days", "--timeout", "--since"].includes(key)) {
       const value = argv[++i];
       if (!value) throw new Error(`${key} requires a value`);
@@ -70,7 +71,14 @@ async function screenshot(page, runDir, name) {
   return target;
 }
 
-async function scanAdobe(page, options, runDir) {
+export function readAstRejection(detail) {
+  const originalName = /Original name:[ \t]*([^\r\n]+)/i.exec(detail)?.[1].trim();
+  if (!originalName || !/^AST\d{6}(?:[ _-][^\\/:]*)?\.(?:png|jpe?g)$/i.test(originalName)) return null;
+  const reason = /MISSING GENERATIVE AI FLAG|QUALITY ISSUES|SIMILAR CONTENT|INTELLECTUAL PROPERTY|NON COMPLIANT IMAGE/i.exec(detail)?.[0] || "NOT_ACCEPTED";
+  return { original_name: originalName, reason };
+}
+
+export async function scanAdobe(page, options, runDir) {
   await page.goto("https://contributor.stock.adobe.com/en/uploads/rejected", { waitUntil: "domcontentloaded", timeout: options.timeout });
   await page.waitForTimeout(3000);
   if (/sign in|log in|continue with adobe/i.test(await page.locator("body").innerText())) throw new Error("Adobe login required");
@@ -82,15 +90,38 @@ async function scanAdobe(page, options, runDir) {
     const images = page.locator('img[alt="thumbnail"]');
     const count = await images.count();
     console.log(`[adobe] scan page=${pageNumber} thumbnails=${count}`);
-    if (!count) throw new Error("Adobe rejected thumbnails were not found");
+    if (!count) {
+      const body = await page.locator("body").innerText();
+      if (options.astImages && pageNumber === 1 && /not accepted/i.test(body)
+          && /no (?:rejected|unaccepted|not accepted) (?:files|assets|images)|(?:you )?(?:have|currently have) no (?:files|assets|images)/i.test(body)) break;
+      throw new Error("Adobe rejected thumbnails were not found");
+    }
     const signature = await images.first().getAttribute("src") || `page-${pageNumber}`;
-    if (pageSignatures.has(signature)) break;
+    if (pageSignatures.has(signature)) {
+      if (options.astImages) throw new Error("Adobe rejected pagination did not advance");
+      break;
+    }
     pageSignatures.add(signature);
     for (let index = 0; index < count; index += 1) {
       const image = images.nth(index);
       const source = await image.getAttribute("src") || "";
-      const expectedFileId = /220_F_(\d+)_/.exec(source)?.[1];
+      const expectedFileId = /\d+_F_(\d+)_/.exec(source)?.[1];
+      const panel = page.locator(".content-tagger__form--content").first();
+      const previous = options.astImages && !expectedFileId ? await panel.innerText({ timeout: 1000 }).catch(() => "") : "";
       await image.evaluate((node) => (node.parentElement || node).click());
+      if (options.astImages) {
+        await page.waitForFunction(({ expectedFileId, previous }) => {
+          const text = document.querySelector(".content-tagger__form--content")?.innerText || "";
+          const fileId = /File ID:\s*(\d+)/i.exec(text)?.[1];
+          return /Original name:/i.test(text) && (expectedFileId ? fileId === expectedFileId : text !== previous);
+        }, { expectedFileId, previous }, { timeout: Math.min(5000, options.timeout) });
+        const item = readAstRejection(await panel.innerText());
+        if (item) records.set(item.original_name.toLowerCase(), item);
+        if ((index + 1) % 10 === 0 || index + 1 === count) {
+          console.log(`[adobe] page=${pageNumber} inspected=${index + 1}/${count} eligible=${records.size}`);
+        }
+        continue;
+      }
       if (expectedFileId) {
         await page.waitForFunction(
           (fileId) => document.querySelector(".content-tagger__form--content")?.innerText.includes(`File ID: ${fileId}`),
@@ -98,7 +129,6 @@ async function scanAdobe(page, options, runDir) {
           { timeout: 3000 },
         ).catch(() => {});
       }
-      const panel = page.locator(".content-tagger__form--content").first();
       const detail = await panel.innerText().catch(() => "");
       const original = /Original name:\s*([^\s]+)/i.exec(detail)?.[1];
       const submittedText = /Submitted\s+([^\n]+)/i.exec(detail)?.[0];
@@ -111,15 +141,23 @@ async function scanAdobe(page, options, runDir) {
       if ((index + 1) % 10 === 0 || index + 1 === count) console.log(`[adobe] page=${pageNumber} inspected=${index + 1}/${count} eligible=${records.size}`);
     }
     const next = page.getByText(/^Next$/i).last();
-    if (!await next.count() || !await next.isEnabled().catch(() => false)) break;
+    if (!await next.count() || !await next.isEnabled().catch(() => false)
+        || (options.astImages && await next.evaluate((node) => Boolean(node.closest('[aria-disabled="true"], [disabled], .disabled'))))) break;
+    if (options.astImages && pageNumber === 100) throw new Error("Adobe rejection scan exceeded 100 pages");
     await next.click();
-    await page.waitForTimeout(1500);
+    if (options.astImages) {
+      await page.waitForFunction((src) => {
+        const current = document.querySelector('img[alt="thumbnail"]')?.getAttribute("src");
+        return current && current !== src;
+      }, signature, { timeout: options.timeout });
+    } else await page.waitForTimeout(1500);
     pageNumber += 1;
   }
-  const values = [...records.values()].sort((a, b) => b.submitted_at.localeCompare(a.submitted_at));
+  const values = [...records.values()];
+  if (!options.astImages) values.sort((a, b) => b.submitted_at.localeCompare(a.submitted_at));
   fs.mkdirSync(path.dirname(path.resolve(options.scanOutput)), { recursive: true });
   fs.writeFileSync(options.scanOutput, JSON.stringify(values, null, 2) + "\n");
-  await screenshot(page, runDir, "adobe_rejected_scan_complete");
+  if (!options.astImages) await screenshot(page, runDir, "adobe_rejected_scan_complete");
   console.log(`[adobe] eligible rejected files=${values.length} output=${options.scanOutput}`);
 }
 
@@ -241,7 +279,9 @@ async function main() {
   const { chromium } = await loadPlaywright();
   const browser = await chromium.connectOverCDP(options.cdp);
   const context = browser.contexts()[0];
-  const page = context.pages()[0] || await context.newPage();
+  const page = options.astImages
+    ? context.pages().find((tab) => tab.url().startsWith("https://contributor.stock.adobe.com/en/uploads/rejected")) || await context.newPage()
+    : context.pages()[0] || await context.newPage();
   if (options.scanOutput) await scanAdobe(page, options, runDir);
   if (options.manifest) await prepareDreamstime(page, options, runDir);
   console.log(`[run] artifacts=${runDir}`);

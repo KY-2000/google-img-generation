@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 
 import {
@@ -6,7 +9,50 @@ import {
   parseSubmittedAt,
   isEligible,
   chunkFilesBySize,
+  readAstRejection,
+  scanAdobe,
 } from "../tools/adobe_rejected_dreamstime_playwright.mjs";
+
+test("AST-only scan accepts image filenames even when Adobe has no submission date", () => {
+  assert.equal(parseArgs(["--scan-output", "scan.json", "--ast-images"]).astImages, true);
+  const detail = "Asset title\nFile ID: 1234\nOriginal name: AST991234_alt.JPG\nQUALITY ISSUES";
+  assert.deepEqual(readAstRejection(detail), {
+    original_name: "AST991234_alt.JPG", reason: "QUALITY ISSUES",
+  });
+  assert.equal(readAstRejection(detail.replace("AST991234_alt.JPG", "sample.jpg")), null);
+  assert.equal(readAstRejection(detail.replace("AST991234_alt.JPG", "AST991234.mp4")), null);
+});
+
+test("Adobe rejection scan reads the selected file on page two", async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "adobe-rejections-"));
+  try {
+    const scanOutput = path.join(directory, "scan.json");
+    let pageNumber = 1;
+    let selected = 0;
+    const thumbnail = () => `https://example.invalid/220_F_${pageNumber}_thumbnail.jpg`;
+    const detail = () => `File ID: ${selected}\nOriginal name: AST00000${selected}.png\nQUALITY ISSUES`;
+    const panel = { first: () => ({ innerText: async () => detail() }) };
+    const image = { getAttribute: async () => thumbnail(), evaluate: async () => { selected = pageNumber; } };
+    const images = { count: async () => 1, first: () => image, nth: () => image };
+    const next = { last: () => next, count: async () => 1, isEnabled: async () => pageNumber < 2,
+                   evaluate: async () => false, click: async () => { pageNumber += 1; } };
+    const page = {
+      goto: async () => {}, waitForTimeout: async () => {},
+      locator: (selector) => ({ body: { innerText: async () => "Not accepted" },
+        'img[alt="thumbnail"]': images, ".content-tagger__form--content": panel })[selector],
+      getByText: () => next,
+      waitForFunction: async (_predicate, expected) => {
+        if (typeof expected === "object") assert.equal(expected.expectedFileId, String(selected));
+        else assert.notEqual(expected, thumbnail());
+      },
+    };
+    await scanAdobe(page, { astImages: true, days: 14, timeout: 1000, scanOutput }, directory);
+    assert.deepEqual(JSON.parse(fs.readFileSync(scanOutput, "utf8")).map(item => item.original_name),
+                     ["AST000001.png", "AST000002.png"]);
+  } finally {
+    fs.rmSync(directory, { recursive: true });
+  }
+});
 import { openHistory, readPage } from "../tools/dreamstime_upload_history.mjs";
 
 test("Dreamstime pagination waits for the rendered page and its populated rows", async () => {

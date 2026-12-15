@@ -57,6 +57,15 @@ separate asset IDs and resumes from those assets. Review the destination drafts
 before submitting. In the Dreamstime preview, select an older queue with
 confirmed Adobe uploads to generate new images for its Adobe-uploaded topics.
 
+Click **Adobe Rejects → Dreamstime** to scan all pages of Adobe Stock's
+**Not accepted** list in the signed-in Edge session. The button matches rejected
+AST PNG or JPEG filenames to local images, skips assets with a verified
+Dreamstime import, and prepares any missing Dreamstime metadata using the
+configured Auto Chain. It uploads the matched JPEGs and metadata CSV using the
+same Dreamstime FTP and history verification as a normal run. Final submission
+is manual. **Open Logs** shows unresolved filenames and the scan and upload
+results. Click the same button again to continue after resolving an error.
+
 Choose **Nano Banana Pro** (default) or **Nano Banana 2.1** in the
 **Image model** dropdown. The choice overrides `IMAGE_MODEL` for that run
 and applies only to new generation. Both cloud models try the installed, signed-in

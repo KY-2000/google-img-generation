@@ -8,6 +8,8 @@ from unittest.mock import Mock, call, patch
 from datetime import datetime, timezone
 from pathlib import Path
 
+from PIL import Image
+from stock_pipeline.registry import Registry
 from stock_pipeline.dreamstime_rejections import (
     build_dreamstime_row,
     parse_adobe_rejections,
@@ -19,6 +21,65 @@ from tools.prepare_dreamstime_csv import make_row, prepare_rows
 
 
 class DreamstimeRejectionTests(unittest.TestCase):
+    def test_manual_transfer_keeps_adobe_record_and_uploads_only_unseen_ast_images(self):
+        from stock_pipeline import managed_rejections as transfer
+
+        repo = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run_dir = root / "run"
+            run_dir.mkdir()
+            (root / "config").mkdir()
+            (root / "config/stock_icon_pipeline.json").write_text("{}", encoding="utf-8")
+            queue = json.loads((repo / "queues/incoming/topic_queue.example.json").read_text(encoding="utf-8"))
+            queue["assets"][0]["theme"] = "Stoneware cup"
+            asset_id = queue["assets"][0]["asset_id"]
+            asset_dir = root / "output/assets" / asset_id
+            asset_dir.mkdir(parents=True)
+            image = asset_dir / "original.png"
+            Image.new("RGB", (32, 32)).save(image)
+            database = root / "data/stock_pipeline.sqlite"
+            with Registry(database) as registry:
+                registry.register_queue(queue)
+                registry.set_status_for_test(asset_id, "UPLOADED_DRAFT")
+                registry.update_asset(asset_id, image_path=str(image), title="Adobe title")
+                initial = registry.get_asset(asset_id)
+            entries = [
+                {"original_name": asset_id.lower() + "_alt.JPG"},
+                {"original_name": asset_id + ".png"},
+                {"original_name": "other.png"},
+                {"original_name": "AST000002.mp4"},
+                {"original_name": "AST000003.jpg"},
+                {"original_name": "AST000004.jpg"},
+            ]
+            uploaded = {"AST000003"}
+            metadata = json.dumps({
+                "title": "Stoneware coffee cup", "description": "A stoneware cup on a tabletop.",
+                "keywords": ["cup", "stoneware", "table"], "subject_category_codes": [163, 166],
+            })
+
+            def upload(_root, _directory, assets, **kwargs):
+                self.assertEqual(set(assets), {asset_id})
+                self.assertEqual(Path(assets[asset_id]["image_path"]), image)
+                self.assertTrue((asset_dir / "dreamstime_metadata.json").is_file())
+                uploaded.update(assets)
+
+            with patch.object(transfer, "scan_rejected_images", return_value=entries), \
+                 patch.object(transfer, "uploaded_assets", side_effect=lambda _root: set(uploaded)), \
+                 patch.object(transfer, "upload_dreamstime", side_effect=upload) as send, \
+                 patch.object(transfer.StockPipeline, "_get_metadata_client", return_value=None), \
+                 patch("stock_pipeline.orchestrator.generate_metadata_for_asset", return_value=metadata) as generate:
+                report = transfer.run_adobe_rejections(root, run_dir, cdp=None, profile=None,
+                                                       should_stop=lambda: False, log=Mock())
+                self.assertEqual(report["uploaded"], 1)
+                self.assertEqual(report["already_uploaded"], 1)
+                self.assertEqual(report["failed_assets"], 1)
+                send.assert_called_once()
+                generate.assert_called_once()
+            with Registry(database, read_only=True) as registry:
+                self.assertEqual(registry.get_asset(asset_id), initial)
+            self.assertFalse((asset_dir / "manifest.json").exists())
+
     def test_dreamstime_title_limit_preserves_whole_words(self):
         prefix = "Hand-drawn Christmas clipart " + "decoration " * 8 + "cocoa"
         title = f"{prefix} ornaments"
