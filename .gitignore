@@ -3,6 +3,8 @@
 .codex-attachments/
 __pycache__
 output/
+/output-before-stock-migration/
+/.stock-output-link-*/
 node_modules/
 final_runs/
 .pw-edge-adobe-profile/

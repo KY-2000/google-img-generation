@@ -216,6 +216,30 @@ endpoint also uses **9222**. Each run's `cloud` and `local` folders contain its 
 and logs. The parent report contains both outcomes. Production images remain
 under `output/assets/<AST ID>`.
 
+### Move stock output to an H drive
+
+Close Batch Manager and stop any scripts writing to `output`. In PowerShell at
+the repository root, run `powershell -NoProfile -ExecutionPolicy Bypass -File
+.\tools\move_stock_output.ps1` to preview the copy. Run the same command with
+`-Apply` to copy and verify the files, then switch `output` to a Windows directory
+junction pointing at `H:\StockAssets\google-img-generation\output`.
+Use `-Destination` for a different dedicated, empty folder.
+
+New files written through `output` then land on H. The existing registry paths
+still work, and existing junctions to archived assets remain in place. The C
+drive copy is retained as `output-before-stock-migration`. Open the Gallery and
+check the existing Adobe and Dreamstime batches before removing that backup.
+The registry under `data` stays in the repository.
+
+For a manual copy, use `robocopy` with `/E /SJ /SL /COPY:DAT /DCOPY:DAT /R:0 /W:0`
+to preserve existing links. Run it again with `/L` and check for exit code 0
+before renaming `output` to `output-before-stock-migration` and creating the
+junction with `New-Item -ItemType Junction -Path .\output -Target <destination>`.
+If a previous local generator left an inaccessible scratch folder, verify the
+asset's saved `original.png` first. The script accepts
+`-SkipGeneratorScratch assets\AST123456\local-example` for that specific
+scratch folder, which remains in the backup.
+
 **Offline test** simulates the selected routes without API calls or uploads.
 **Local Image Test** remains a preview-only mode with a default of one image.
 
