@@ -7,7 +7,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 
 NANO_BANANA_3_MODEL = "gemini-nano-banana-3"
@@ -53,9 +53,16 @@ def generate_original_image(
 def save_original_image(image_bytes: bytes, output_path: Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(io.BytesIO(image_bytes)) as image:
-        image.verify()
-        if (image.format or "").upper() != "PNG":
-            raise ValueError(f"generated original must be PNG, got {image.format}")
+        if image.format == "PNG":
+            image.verify()
+        elif image.format == "JPEG":
+            # Downstream metadata and staging expect actual PNG data at original.png.
+            png = io.BytesIO()
+            rgb_profile = image.info.get("icc_profile") if image.mode == "RGB" else None
+            ImageOps.exif_transpose(image).convert("RGB").save(png, format="PNG", icc_profile=rgb_profile)
+            image_bytes = png.getvalue()
+        else:
+            raise ValueError(f"generated original must be PNG or JPEG, got {image.format}")
     fd, temporary = tempfile.mkstemp(prefix=f".{output_path.name}.", suffix=".tmp", dir=output_path.parent)
     try:
         with os.fdopen(fd, "wb") as handle:

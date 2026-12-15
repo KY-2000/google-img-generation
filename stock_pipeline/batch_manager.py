@@ -48,6 +48,7 @@ from .gflow_image import (
     GFlowPacing,
     parse_gflow_profiles,
 )
+from .image_generator import NANO_BANANA_3_MODEL
 from . import local_image_test
 from .local_image_test import (
     LOCAL_GPU_LOCK,
@@ -643,6 +644,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 pipeline_options["cli_metadata_options"] = cli_metadata_options
             if prefer_gflow and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
+                native_2k = gflow_model == NANO_BANANA_3_MODEL
+                flow_source = "gflow native 2K" if native_2k else "gflow with 2K upscale"
                 gflow_client = GFlowImages(
                     gflow_model, redact=redact, pacing=pacing,
                     should_stop=stop_generation,
@@ -716,7 +719,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     pipeline_options["local_fallback_resolution"] = fallback_resolution
                     report["gflow_fallback"] = gflow_fallback
                     log(
-                        f"Cloud image source: gflow with 2K upscale; fallback: Local MiniMax H3 "
+                        f"Cloud image source: {flow_source}; fallback: Local MiniMax H3 "
                         f"{fallback_quant} (Encoder {fallback_encoder}, {fallback_resolution})",
                         "Generation",
                     )
@@ -729,8 +732,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                             "Generation",
                         )
                 else:
-                    log("Cloud image source: gflow with 2K upscale; fallback: Vertex AI API", "Generation")
-                log(f"gflow pacing: {pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; "
+                    log(f"Cloud image source: {flow_source}; fallback: Vertex AI API", "Generation")
+                upscale_pacing = ("" if native_2k else
+                                  f"{pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; ")
+                log(f"gflow pacing: {upscale_pacing}"
                     + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
                        f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
                        else "batch pauses disabled"), "Generation")

@@ -113,6 +113,43 @@ class GFlowProfileParsingAndDetectionTests(unittest.TestCase):
 
 
 class GFlowMultiProfileRotationTests(unittest.TestCase):
+    def test_nano3_uses_native_original_with_or_without_profiles(self):
+        def native_output(cmd, **_kwargs):
+            self.assertEqual(cmd[2], "t2i")
+            self.assertEqual(_arg_value(cmd, "--model"), "nano3")
+            Path(_arg_value(cmd, "--out-file")).write_bytes(_make_2k_png_bytes())
+            return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+
+        for profiles in ((), ("acc1", "acc2")):
+            with (
+                self.subTest(profiles=profiles),
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch("subprocess.run", side_effect=native_output) as run,
+            ):
+                result = mock.Mock()
+                image = GFlowImages("gemini-nano-banana-3", profiles=profiles).generate(
+                    asset_id="AST000001", prompt="studio shot", aspect_ratio="1:1",
+                    thinking_level=None, progress=mock.Mock(), on_result=result,
+                )
+                self.assertTrue(image.startswith(b"\x89PNG"))
+                run.assert_called_once()
+                result.assert_called_once_with("image_generation", "succeeded")
+
+    def test_unavailable_model_does_not_rotate_or_cool_down_profiles(self):
+        pacing = GFlowPacing(profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        error = "Configuration error: image model 'GEM_PIX_2' matched 0 entries on the migrated host; offered: Nano Banana 3"
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 11, "", error)) as run,
+        ):
+            client = GFlowImages("gemini-3-pro-image", profiles=("acc1", "acc2"), pacing=pacing)
+            for asset_id in ("AST000001", "AST000002"):
+                with self.assertRaisesRegex(RuntimeError, "matched 0 entries"):
+                    client.generate(asset_id=asset_id, prompt="studio shot", aspect_ratio="1:1",
+                                    thinking_level=None, progress=mock.Mock())
+            run.assert_called_once()
+            self.assertTrue(all(state["status"] == "ready" for state in client.profile_snapshots()))
+
     def test_each_image_uses_same_randomly_picked_profile_for_t2i_and_2k_upscale(self):
         calls: list[tuple[str, str | None, str | None]] = []
         picked_order = iter(["acc3", "acc1", "acc4", "acc2"])

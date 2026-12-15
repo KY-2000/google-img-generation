@@ -880,7 +880,7 @@ class Desktop:
         self.upload_platform = tk.StringVar(value="Adobe Stock")
         self.text_encoder = tk.StringVar(value="Q4")
         self.local_image_quant = tk.StringVar(value="Q4")
-        self.image_model = tk.StringVar(value="Nano Banana Pro")
+        self.image_model = tk.StringVar(value="Nano Banana 3")
         self.cloud_image_model = self.image_model.get()
         self.image_thinking_level = tk.StringVar(value="Default")
         initial_profiles = load_gflow_profiles_pref(ROOT)

@@ -218,14 +218,16 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.metadata.assert_called_once()
 
-    def test_selected_image_model_overrides_config_and_reaches_generator(self):
+    def test_selected_image_model_overrides_config_and_saves_api_jpeg(self):
         self.write("model.json", self.production("Model"))
         (self.root / ".env").write_text("IMAGE_MODEL=gemini-3-pro-image\n")
-        generate = Mock(side_effect=self.generate)
+        jpeg = io.BytesIO()
+        Image.new("RGB", (32, 32)).save(jpeg, format="JPEG")
+        generate = Mock(return_value=jpeg.getvalue())
         self.generate = generate
         model = stock_batch_manager.IMAGE_MODELS["Nano Banana 3"]
         with patch("stock_pipeline.batch_manager.GFlowImages") as gflow:
-            report = self.run_batch(image_model=model, image_thinking_level="MINIMAL", prefer_gflow=True)
+            report = self.run_batch(image_model=model, image_thinking_level="MINIMAL", prefer_gflow=False)
         gflow.assert_not_called()
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(generate.call_args.kwargs["model"], "gemini-nano-banana-3")
@@ -234,6 +236,8 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["image_thinking_level"], "MINIMAL")
         self.assertIsNone(report["temperature"])
         self.assertIsNone(report["top_p"])
+        with Image.open(self.root / "output/assets/AST000001/original.png") as original:
+            self.assertEqual((original.format, original.size), ("PNG", (32, 32)))
 
     def test_metadata_model_selection_reaches_vertex_and_records_actual_model(self):
         self.write("metadata.json", self.production("Metadata"))

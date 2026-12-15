@@ -21,9 +21,10 @@ from uuid import UUID, uuid4
 from PIL import Image
 
 from .image_qc import inspect_image
+from .image_generator import NANO_BANANA_3_MODEL
 
 
-GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2"}
+GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2", NANO_BANANA_3_MODEL: "nano3"}
 GFLOW_RESOLUTION = "2K"
 GFLOW_MINIMUM_PIXELS = 4_000_000
 GFLOW_RETRY_MINUTES = 5
@@ -623,6 +624,10 @@ class FlowThinkingControlUnavailable(RuntimeError):
     """Flow could not apply the requested thinking level before submission."""
 
 
+class FlowImageModelUnavailable(RuntimeError):
+    """Flow's model picker refused the explicitly selected image model."""
+
+
 class FlowPatchrightUnavailable(RuntimeError):
     """Requested patchright browser engine is not installed in the gflow environment (exit 24)."""
 
@@ -647,6 +652,7 @@ class GFlowImages:
         if transport not in GFLOW_TRANSPORTS:
             raise ValueError(f"Unsupported gflow transport: {transport!r}")
         self.model = GFLOW_MODELS[model]
+        self._model_error: FlowImageModelUnavailable | None = None
         self.redact = redact
         self.pacing = pacing
         self.should_stop = should_stop
@@ -815,12 +821,13 @@ class GFlowImages:
     def _run(self, stage: str, *args: str, profile: str | None = None) -> str:
         if self._executable is None:
             raise RuntimeError("gflow executable was not found")
+        timeout = 300 if self.model == "nano3" and stage == "gflow generation" else 180
         run_kwargs: dict = dict(
             stdin=subprocess.DEVNULL,
             capture_output=True,
             encoding="utf-8",
             errors="replace",
-            timeout=180,
+            timeout=timeout,
             env=self._build_env(profile),
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
@@ -828,7 +835,7 @@ class GFlowImages:
             result = subprocess.run([self._executable, "image", *args], **run_kwargs)
         except subprocess.TimeoutExpired as exc:
             output = self._error_output(exc.stderr, exc.stdout)
-            raise RuntimeError(f"{stage} timed out after 180 seconds{output}") from exc
+            raise RuntimeError(f"{stage} timed out after {timeout} seconds{output}") from exc
         if result.returncode:
             output = " ".join(f"{result.stderr} {result.stdout}".split())
             message = f"{stage} failed (exit {result.returncode}){self._error_output(result.stderr, result.stdout)}"
@@ -841,6 +848,10 @@ class GFlowImages:
                 raise FlowActivityRejected(message)
             if result.returncode == 11 and "renders no thinking-level control for image model" in output:
                 raise FlowThinkingControlUnavailable(message)
+            if (stage == "gflow generation" and result.returncode == 11
+                    and re.search(r"image model ['\"].+?['\"] matched 0 entries on the migrated host", output)):
+                self._model_error = FlowImageModelUnavailable(message)
+                raise self._model_error
             raise RuntimeError(message)
         return result.stdout
 
@@ -995,6 +1006,24 @@ class GFlowImages:
                 return self._run_with_engine_fallback("gflow 2K upscale", *retry_args, profile=profile, progress=progress)
             raise
 
+    def _generation_output_args(self, folder: str) -> list[str]:
+        if self.model == "nano3":
+            return ["--out-file", str(Path(folder) / "original.png")]
+        return ["--out", folder]
+
+    @staticmethod
+    def _read_2k_image(asset_id: str, aspect_ratio: str, files: list[Path], source: str) -> bytes:
+        if len(files) != 1:
+            raise RuntimeError(f"gflow {source} did not save one image")
+        qc = inspect_image(asset_id, files[0], aspect_ratio=aspect_ratio, minimum_pixels=GFLOW_MINIMUM_PIXELS)
+        if not all(qc.get(key) for key in ("image_valid", "aspect_ratio_valid", "format_valid", "resolution_valid")):
+            dimensions = f"{qc.get('width', '?')}x{qc.get('height', '?')}"
+            raise ValueError(f"gflow {source} {dimensions} did not pass {aspect_ratio} and 4 MP checks")
+        buffer = io.BytesIO()
+        with Image.open(files[0]) as image:
+            image.convert("RGB").save(buffer, format="PNG")
+        return buffer.getvalue()
+
     def _generate_with_profile(
         self,
         state: GFlowProfileState,
@@ -1029,7 +1058,7 @@ class GFlowImages:
                 def _build_t2i_args(use_project: str | None, use_thinking: list[str], use_project_name: bool) -> list[str]:
                     cmd = [
                         "t2i", "--model", self.model, "--aspect", aspect_ratio,
-                        "--count", "1", "--output", "id", "--out", folder,
+                        "--count", "1", "--output", "id", *self._generation_output_args(folder),
                         "--profile", profile,
                     ]
                     if use_project and not self._project_flag_unsupported:
@@ -1103,6 +1132,9 @@ class GFlowImages:
                 if self.project_store_path is not None and not project_id:
                     project_id = self._capture_profile_project(state, progress=progress)
 
+                if self.model == "nano3":
+                    return self._read_2k_image(asset_id, aspect_ratio, list(Path(folder).glob("original.*")), "2K original")
+
                 delay = randint(self.pacing.upscale_min_seconds, self.pacing.upscale_max_seconds)
                 progress(f"image source=gflow [profile={profile}]: waiting {delay} seconds before 2K upscale")
                 if delay:
@@ -1122,16 +1154,7 @@ class GFlowImages:
                     media_id, scale, folder, profile, project_id=project_id, progress=progress
                 )
                 files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
-                if len(files) != 1:
-                    raise RuntimeError("gflow 2K upscale did not save one image")
-                qc = inspect_image(asset_id, files[0], aspect_ratio=aspect_ratio, minimum_pixels=GFLOW_MINIMUM_PIXELS)
-                if not all(qc.get(key) for key in ("image_valid", "aspect_ratio_valid", "format_valid", "resolution_valid")):
-                    dimensions = f"{qc.get('width', '?')}x{qc.get('height', '?')}"
-                    raise ValueError(f"gflow 2K result {dimensions} did not pass {aspect_ratio} and 4 MP checks")
-                buffer = io.BytesIO()
-                with Image.open(files[0]) as image:
-                    image.convert("RGB").save(buffer, format="PNG")
-                image_bytes = buffer.getvalue()
+                image_bytes = self._read_2k_image(asset_id, aspect_ratio, files, "2K upscale")
         except GFlowDeferred:
             state.status = "ready"
             state.last_stage = "已停止"
@@ -1262,6 +1285,11 @@ class GFlowImages:
                     on_result=on_result,
                     on_wait=on_wait,
                 )
+            except FlowImageModelUnavailable:
+                chosen.status = "ready"
+                chosen.last_stage = "模型不可用"
+                self._emit_profile_status()
+                raise
             except FlowActivityRejected as exc:
                 last_exc = exc
                 now = monotonic()
@@ -1409,6 +1437,8 @@ class GFlowImages:
         # Serialize CLI operations across worker threads so profile selection,
         # cooldown transitions, and local gflow catalog writes never race.
         with self._lock:
+            if self._model_error is not None:
+                raise FlowImageModelUnavailable(str(self._model_error))
             if self._profile_states:
                 return self._generate_multi_profile(
                     asset_id=asset_id,
@@ -1444,7 +1474,7 @@ class GFlowImages:
                     operation = "image_generation"
                     generation_args = (
                         operation, "gflow generation", "t2i", "--model", self.model, "--aspect", aspect_ratio,
-                        "--count", "1", "--output", "id", "--out", folder,
+                        "--count", "1", "--output", "id", *self._generation_output_args(folder),
                     )
                     try:
                         result = self._run_with_activity_retry(
@@ -1470,35 +1500,31 @@ class GFlowImages:
                     if on_result is not None:
                         on_result(operation, "succeeded")
                     operation = None
-                    delay = randint(self.pacing.upscale_min_seconds, self.pacing.upscale_max_seconds)
-                    progress(f"image source=gflow: waiting {delay} seconds before 2K upscale")
-                    if delay:
-                        on_wait("upscale", "gflow · waiting before 2K upscale", monotonic() + delay)
-                        try:
-                            sleep(delay)
-                        finally:
-                            on_wait("upscale", "", None)
-                    progress("image source=gflow: downloading the 2K upscale")
-                    scale = GFLOW_RESOLUTION.lower()
-                    operation = "image_upscale"
-                    self._run_with_activity_retry(
-                        operation, "gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,
-                        progress=progress, on_result=on_result, on_wait=on_wait,
-                    )
-                    files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
-                    if len(files) != 1:
-                        raise RuntimeError("gflow 2K upscale did not save one image")
-                    qc = inspect_image(asset_id, files[0], aspect_ratio=aspect_ratio, minimum_pixels=GFLOW_MINIMUM_PIXELS)
-                    if not all(qc.get(key) for key in ("image_valid", "aspect_ratio_valid", "format_valid", "resolution_valid")):
-                        dimensions = f"{qc.get('width', '?')}x{qc.get('height', '?')}"
-                        raise ValueError(f"gflow 2K result {dimensions} did not pass {aspect_ratio} and 4 MP checks")
-                    buffer = io.BytesIO()
-                    with Image.open(files[0]) as image:
-                        image.convert("RGB").save(buffer, format="PNG")
-                    image_bytes = buffer.getvalue()
+                    if self.model == "nano3":
+                        image_bytes = self._read_2k_image(asset_id, aspect_ratio, list(Path(folder).glob("original.*")), "2K original")
+                    else:
+                        delay = randint(self.pacing.upscale_min_seconds, self.pacing.upscale_max_seconds)
+                        progress(f"image source=gflow: waiting {delay} seconds before 2K upscale")
+                        if delay:
+                            on_wait("upscale", "gflow · waiting before 2K upscale", monotonic() + delay)
+                            try:
+                                sleep(delay)
+                            finally:
+                                on_wait("upscale", "", None)
+                        progress("image source=gflow: downloading the 2K upscale")
+                        scale = GFLOW_RESOLUTION.lower()
+                        operation = "image_upscale"
+                        self._run_with_activity_retry(
+                            operation, "gflow 2K upscale", "upscale", media_id, "--scale", scale, "--out", folder,
+                            progress=progress, on_result=on_result, on_wait=on_wait,
+                        )
+                        files = list(Path(folder).glob(f"images/*/{media_id}_{scale}.*"))
+                        image_bytes = self._read_2k_image(asset_id, aspect_ratio, files, "2K upscale")
             except (OSError, RuntimeError, ValueError) as exc:
                 if on_result is not None and operation is not None and self._executable is not None:
                     on_result(operation, "failed")
+                if isinstance(exc, FlowImageModelUnavailable):
+                    raise
                 if not self.allow_fallback:
                     if self._executable is None or isinstance(exc, FlowActivityRejected):
                         self._retry_at = float("inf")
@@ -1521,7 +1547,7 @@ class GFlowImages:
                     on_wait("cooldown", "gflow cooldown · Vertex AI in use", self._retry_at)
                 progress(f"{self.redact(exc)}\n{fallback}")
                 return None
-            if on_result is not None:
+            if on_result is not None and operation is not None:
                 on_result(operation, "succeeded")
             self._retry_at = None
             if retrying:
@@ -1534,6 +1560,7 @@ class GFlowImages:
                         self._pause_until = monotonic() + minutes * 60
                         on_wait("batch", "gflow batch pause · before the next image", self._pause_until)
                     self._finished_since_pause = 0
-                    progress(f"gflow completed {self.pacing.pause_after_images} images with 2K upscale; "
+                    image_stage = "native 2K images" if self.model == "nano3" else "images with 2K upscale"
+                    progress(f"gflow completed {self.pacing.pause_after_images} {image_stage}; "
                              f"pausing new gflow images for {minutes} minutes")
             return image_bytes
