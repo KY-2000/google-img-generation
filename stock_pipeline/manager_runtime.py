@@ -11,7 +11,7 @@ import time
 from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 
@@ -267,8 +267,7 @@ def cdp_connected(url: str) -> bool:
 def open_adobe_sign_in(root: Path, url: str, profile: str | None, *, log) -> None:
     url = validate_cdp(url)
     ensure_edge_cdp(root, url, profile, log=log, should_stop=lambda: False)
-    contributor = quote("https://contributor.stock.adobe.com/en/uploads", safe="")
-    request = Request(f"{url}/json/new?{contributor}", method="PUT")
+    request = Request(f"{url}/json/new?https://contributor.stock.adobe.com/en/uploads", method="PUT")
     with build_opener(ProxyHandler({})).open(request, timeout=5):
         pass
 

@@ -33,10 +33,12 @@ int main(int argc, const char *argv[]) {
 
         NSString *nodeBin = [bundle objectForInfoDictionaryKey:@"StockManagerNodeBin"];
         NSString *inheritedPath = NSProcessInfo.processInfo.environment[@"PATH"] ?: @"";
-        NSString *path = [[NSArray arrayWithObjects:bin,
+        NSArray<NSString *> *paths = @[bin,
             [NSHomeDirectory() stringByAppendingPathComponent:@".local/bin"],
             @"/opt/homebrew/bin", @"/usr/local/bin", @"/usr/bin", @"/bin",
-            inheritedPath, nodeBin ?: @"", nil] componentsJoinedByString:@":"];
+            inheritedPath, nodeBin ?: @""];
+        NSString *path = [[paths filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"length > 0"]]
+            componentsJoinedByString:@":"];
         setenv("PATH", path.UTF8String, 1);
         if (chdir(root.fileSystemRepresentation) != 0) {
             return showError([NSString stringWithFormat:@"Could not open %@: %s", root, strerror(errno)]);
@@ -48,8 +50,11 @@ int main(int argc, const char *argv[]) {
         }
         arguments[0] = python.fileSystemRepresentation;
         arguments[1] = script.fileSystemRepresentation;
+        int next = 2;
         for (int index = 1; index < argc; ++index) {
-            arguments[index + 1] = argv[index];
+            if (strncmp(argv[index], "-psn_", 5) != 0) {
+                arguments[next++] = argv[index];
+            }
         }
         execv(arguments[0], (char *const *)arguments);
         int error = errno;
