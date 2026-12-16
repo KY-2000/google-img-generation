@@ -41,6 +41,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
     GFLOW_TRANSPORT_AUTO,
@@ -904,7 +905,9 @@ def run_recovery(
                 or os.environ.get("IMAGE_MODEL") or "gemini-3-pro-image"
             )
             report["image_model"] = selected_model
-            sampling = selected_model.rsplit("/", 1)[-1] != "gemini-nano-banana-2.1"
+            gflow_model = selected_model.rsplit("/", 1)[-1]
+            gflow_only = gflow_model == GFLOW_NANO3_MODEL
+            sampling = gflow_model not in {"gemini-nano-banana-2.1", GFLOW_NANO3_MODEL}
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
             resolved_chain: list[str] | None = None
@@ -1003,9 +1006,8 @@ def run_recovery(
 
             gpu_lock = local_gpu_lock if local_gpu_lock is not None else LOCAL_GPU_LOCK
             cloud_image_options = dict(pipeline_options)
-            gflow_model = selected_model.rsplit("/", 1)[-1]
             resolved_gflow_profiles = parse_gflow_profiles(gflow_profiles)
-            if prefer_gflow and gflow_model in GFLOW_MODELS and image_ids:
+            if (prefer_gflow or gflow_only) and gflow_model in GFLOW_MODELS and image_ids:
                 pacing = gflow_pacing or GFlowPacing()
                 gflow_client = GFlowImages(
                     gflow_model,
@@ -1042,7 +1044,7 @@ def run_recovery(
                         f"({len(resolved_gflow_profiles)} configured; rotation cooldown: {rotation_note})",
                         "Generation",
                     )
-                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                if not gflow_only and gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
                     fallback_resolution = GFLOW_LOCAL_FALLBACK_RESOLUTION

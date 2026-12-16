@@ -23,7 +23,12 @@ from PIL import Image
 from .image_qc import inspect_image
 
 
-GFLOW_MODELS = {"gemini-3-pro-image": "nano-pro", "gemini-nano-banana-2.1": "nano2"}
+GFLOW_NANO3_MODEL = "nano3"
+GFLOW_MODELS = {
+    "gemini-3-pro-image": "nano-pro",
+    "gemini-nano-banana-2.1": "nano2",
+    GFLOW_NANO3_MODEL: "nano3",
+}
 GFLOW_RESOLUTION = "2K"
 GFLOW_MINIMUM_PIXELS = 4_000_000
 GFLOW_RETRY_MINUTES = 5
@@ -651,7 +656,7 @@ class GFlowImages:
         self.pacing = pacing
         self.should_stop = should_stop
         self.on_defer = on_defer
-        self.allow_fallback = allow_fallback
+        self.allow_fallback = allow_fallback and model != GFLOW_NANO3_MODEL
         self.fallback_mode = fallback_mode
         self.profiles: tuple[str, ...] = parse_gflow_profiles(profiles)
         self.cooldown_path = cooldown_path

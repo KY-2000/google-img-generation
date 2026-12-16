@@ -26,6 +26,11 @@ first. For live processing, switch off the simulation, select **Cloud** and
 **Adobe Stock**, review the queue, and start. The upload saves verified drafts
 for manual submission.
 
+**Nano Banana 3** is available under the Cloud image models on macOS and
+Windows. It uses Google Flow (`gflow image t2i --model nano3`) and reports
+generation failures on the affected asset. The standalone stock CLI accepts
+`--image-model nano3` for the same route.
+
 ## First run
 
 ### Windows

@@ -30,6 +30,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
     GFLOW_TRANSPORT_AUTO,
@@ -60,7 +61,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--image-model", "--model", dest="image_model",
         type=legacy.resolve_image_model_alias, default="gemini-3-pro-image",
-        help="Image model ID or alias (nanobanana21 / nanobanana2.1). "
+        help="Image model ID or alias (nanobanana21 / nanobanana2.1 / nano3). Nano Banana 3 uses Google Flow. "
              "Default: gemini-3-pro-image; overrides IMAGE_MODEL in .env for this CLI.",
     )
     parser.add_argument("--metadata-provider", choices=("google", "vertex", "gemini-developer", "openrouter", "nim"))
@@ -153,6 +154,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         parser.error("--max-workers must be at least 1")
     if args.max_images is not None and args.max_images < 1:
         parser.error("--max-images must be at least 1")
+    if args.image_model.rsplit("/", 1)[-1] == GFLOW_NANO3_MODEL:
+        args.gflow_only = True
     if args.gflow_only and args.gflow_fallback != GFLOW_FALLBACK_VERTEX:
         parser.error("--gflow-only cannot be combined with --gflow-fallback local")
     if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_LOCAL or args.gflow_profiles:

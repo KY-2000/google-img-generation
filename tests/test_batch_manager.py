@@ -403,6 +403,40 @@ class ManagerTests(unittest.TestCase):
         ):
             self.assertEqual(GFlowImages("gemini-3-pro-image")._executable, str(executable))
 
+    def test_nano3_cloud_batch_upscales_and_reports_failure_without_fallback(self):
+        self.write("nano3.json", self.production("Nano3", two=True))
+        model = stock_batch_manager.IMAGE_MODELS["Nano Banana 3"]
+        media_id = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
+        commands = []
+        self.generate = Mock(side_effect=AssertionError("Nano Banana 3 must not call Vertex"))
+
+        def gflow(command, **_kwargs):
+            commands.append(command[2])
+            if command[2] == "t2i":
+                self.assertEqual(command[command.index("--model") + 1], "nano3")
+                if commands.count("t2i") == 1:
+                    return SimpleNamespace(returncode=0, stdout=media_id + "\n", stderr="")
+                return SimpleNamespace(returncode=1, stdout="", stderr="Flow generation failed")
+            self.assertEqual(command[2:4], ["upscale", media_id])
+            output = Path(command[command.index("--out") + 1]) / "images" / "2026-12-17"
+            output.mkdir(parents=True)
+            Image.new("RGB", (2048, 2048)).save(output / f"{media_id}_2k.jpg")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        with (patch("stock_pipeline.gflow_image.discover_gflow_executable", return_value="gflow-test"),
+              patch("stock_pipeline.gflow_image.subprocess.run", side_effect=gflow),
+              patch("stock_pipeline.batch_manager.generate_local_image_bytes") as local_generate):
+            self.run_batch(image_model=model, gflow_fallback="local",
+                           gflow_pacing=stock_batch_manager.GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0))
+
+        self.assertEqual(commands, ["t2i", "upscale", "t2i"])
+        self.generate.assert_not_called()
+        local_generate.assert_not_called()
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            images = registry.list_assets()
+            self.assertEqual(images[0]["image_provider"], "gflow")
+            self.assertEqual(images[1]["status"], "FAILED")
+
     def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)
         background = queue["assets"][0]

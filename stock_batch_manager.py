@@ -36,6 +36,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
+    GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_TRANSPORT_UI,
@@ -62,6 +63,7 @@ TITLE = "Adobe Stock Batch Manager"
 IMAGE_MODELS = {
     "Nano Banana Pro": "gemini-3-pro-image",
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
+    "Nano Banana 3": GFLOW_NANO3_MODEL,
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
@@ -1992,13 +1994,15 @@ class Desktop:
         self.image_model.set(f"MiniMax H3 Image {self.local_image_quant.get()}" if local else self.cloud_image_model)
         self.image_model_label.configure(text="Cloud image model" if not local and self.generation_route.get() == "Both" else "Image model")
         self.model_picker.state(["disabled" if locked else "!disabled"])
-        levels = IMAGE_THINKING_LEVELS[IMAGE_MODELS[self.cloud_image_model]]
+        cloud_model = IMAGE_MODELS[self.cloud_image_model]
+        levels = IMAGE_THINKING_LEVELS.get(cloud_model, ())
         choices = ("Default", *(level.title() for level in levels))
         self.thinking_picker.configure(values=choices)
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
-        self.thinking_picker.state(["disabled" if locked or local else "!disabled"])
-        self.gflow_fallback_picker.state(["disabled" if locked or local else "!disabled"])
+        self.thinking_picker.state(["disabled" if locked or local or not levels else "!disabled"])
+        fallback_enabled = not locked and not local and cloud_model != GFLOW_NANO3_MODEL
+        self.gflow_fallback_picker.state(["!disabled" if fallback_enabled else "disabled"])
         pro = self.image_model.get() == "Nano Banana Pro"
         self.endpoint_entry.state(["disabled" if locked or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if locked or self.local_test.get() else "!disabled"])

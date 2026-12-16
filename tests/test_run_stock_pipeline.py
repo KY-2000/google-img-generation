@@ -6,6 +6,11 @@ import run_stock_pipeline
 
 
 class CommandUsageIntegrationTests(unittest.TestCase):
+    def test_nano3_uses_gflow_without_fallback(self):
+        args = run_stock_pipeline.parse_args(["--queue", "queue.json", "--image-model", "nano3"])
+        self.assertTrue(args.prefer_gflow)
+        self.assertTrue(args.gflow_only)
+
     def test_model_parser_defaults_to_pro_and_accepts_full_id_or_alias(self):
         with mock.patch.dict("os.environ", {"IMAGE_MODEL": "gemini-nano-banana-2.1"}):
             self.assertEqual(run_stock_pipeline.parse_args(["--queue", "queue.json"]).image_model,
