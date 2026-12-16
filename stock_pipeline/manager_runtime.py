@@ -6,12 +6,21 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from collections import deque
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import urlsplit
-from urllib.request import ProxyHandler, build_opener
+from urllib.parse import quote, urlsplit
+from urllib.request import ProxyHandler, Request, build_opener
+
+
+def open_desktop_target(target: str) -> None:
+    if os.name == "nt":
+        os.startfile(target)
+    else:
+        command = "/usr/bin/open" if sys.platform == "darwin" else "xdg-open"
+        subprocess.Popen([command, target], stdin=subprocess.DEVNULL)
 
 
 def redactor(root: Path):
@@ -255,6 +264,15 @@ def cdp_connected(url: str) -> bool:
         return False
 
 
+def open_adobe_sign_in(root: Path, url: str, profile: str | None, *, log) -> None:
+    url = validate_cdp(url)
+    ensure_edge_cdp(root, url, profile, log=log, should_stop=lambda: False)
+    contributor = quote("https://contributor.stock.adobe.com/en/uploads", safe="")
+    request = Request(f"{url}/json/new?{contributor}", method="PUT")
+    with build_opener(ProxyHandler({})).open(request, timeout=5):
+        pass
+
+
 def ensure_edge_cdp(root: Path, url: str, profile: str | None, *, log, should_stop, platform="Adobe") -> bool:
     url = validate_cdp(url)
     if should_stop():
@@ -262,23 +280,31 @@ def ensure_edge_cdp(root: Path, url: str, profile: str | None, *, log, should_st
     if cdp_connected(url):
         log("Connected to the existing Edge session.", browser="Connected")
         return True
-    if os.name != "nt":
-        raise RuntimeError(f"Edge CDP is unavailable at {url}. Automatic startup requires Windows.")
-
-    executable = shutil.which("msedge.exe")
-    if not executable:
-        for key in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
-            folder = os.environ.get(key)
-            if not folder:
-                continue
-            candidate = Path(folder) / "Microsoft" / "Edge" / "Application" / "msedge.exe"
-            if candidate.is_file():
-                executable = str(candidate)
-                break
+    if os.name == "nt":
+        executable = shutil.which("msedge.exe")
+        if not executable:
+            for key in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
+                folder = os.environ.get(key)
+                if not folder:
+                    continue
+                candidate = Path(folder) / "Microsoft" / "Edge" / "Application" / "msedge.exe"
+                if candidate.is_file():
+                    executable = str(candidate)
+                    break
+        default_profile = Path.home() / ".edge-xhs-adobe-automation"
+        launch_options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+    elif sys.platform == "darwin":
+        bundle_binary = Path("Microsoft Edge.app/Contents/MacOS/Microsoft Edge")
+        candidates = (folder / bundle_binary for folder in (Path("/Applications"), Path.home() / "Applications"))
+        executable = next((str(candidate) for candidate in candidates if candidate.is_file()), None)
+        default_profile = root / "output" / "adobe-edge-cdp"
+        launch_options = {"start_new_session": True}
+    else:
+        raise RuntimeError(f"Edge CDP is unavailable at {url}. Start the browser with remote debugging and retry.")
     if not executable:
         raise RuntimeError("Microsoft Edge executable was not found. Launch the automation profile manually.")
 
-    directory = Path(profile).expanduser() if profile else Path.home() / ".edge-xhs-adobe-automation"
+    directory = Path(profile).expanduser() if profile else default_profile
     directory = (root / directory).resolve()
     port = urlsplit(url).port
     log(f"Starting Edge for {platform} upload on port {port} with profile {directory}", browser="Starting Edge")
@@ -286,7 +312,7 @@ def ensure_edge_cdp(root: Path, url: str, profile: str | None, *, log, should_st
         [executable, f"--remote-debugging-port={port}", f"--user-data-dir={directory}",
          "--no-first-run", "--new-window", "about:blank"],
         cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
+        **launch_options,
     )
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:

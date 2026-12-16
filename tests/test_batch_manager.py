@@ -132,7 +132,7 @@ class ManagerTests(unittest.TestCase):
         (run_dir.parent.parent / "support_chat.txt").write_text(chat, encoding="utf-8")
         desktop = SimpleNamespace(run_dir=None, window=Mock(), append=Mock())
         with (patch.object(stock_batch_manager, "ROOT", self.root),
-              patch.object(os, "startfile") as open_chat):
+              patch.object(stock_batch_manager, "open_desktop_target") as open_chat):
             stock_batch_manager.Desktop.open_error_in_chatgpt(desktop)
         open_chat.assert_called_once_with(chat)
         copied = desktop.window.clipboard_append.call_args.args[0]
@@ -146,7 +146,8 @@ class ManagerTests(unittest.TestCase):
         activity = run_dir / "activity.log"
         activity.write_text("metadata generation attempt 1 failed: 503 UNAVAILABLE\n", encoding="utf-8")
         desktop = SimpleNamespace(run_dir=run_dir, window=Mock(), append=Mock())
-        with (patch.object(stock_batch_manager, "ROOT", self.root), patch.object(os, "startfile")):
+        with (patch.object(stock_batch_manager, "ROOT", self.root),
+              patch.object(stock_batch_manager, "open_desktop_target")):
             stock_batch_manager.Desktop.open_error_in_chatgpt(desktop)
             with activity.open("a", encoding="utf-8") as log:
                 log.write("metadata generation attempt 2 failed: new error\n")
@@ -158,19 +159,20 @@ class ManagerTests(unittest.TestCase):
 
     def test_published_commit_opens_exact_github_diff(self):
         desktop = SimpleNamespace(commit_sha=COMMIT, commit_on_github=True)
-        with patch.object(os, "startfile") as open_link:
+        with patch.object(stock_batch_manager, "open_desktop_target") as open_link:
             stock_batch_manager.Desktop.open_commit(desktop)
         open_link.assert_called_once_with(
             "https://github.com/KY-2000/google-img-generation/commit/" + COMMIT,
         )
 
+    @unittest.skipUnless(os.name == "nt" or sys.platform == "darwin", "Edge auto-start requires Windows or macOS")
     def test_upload_only_launches_edge_if_cdp_is_unreachable(self):
         endpoint = "http://127.0.0.1:9222"
         profile = self.root / "edge automation"
         batch = self.root / "batch"
         receipts = self.root / "receipts"
-        edge = self.root / "msedge.exe"
-        edge.touch()
+        edge = (self.root / "msedge.exe" if os.name == "nt" else
+                Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"))
         progress = {"stage": "checking", "detail": "Page 1"}
         upload_log = Mock()
         uploader = Mock()
@@ -181,13 +183,16 @@ class ManagerTests(unittest.TestCase):
         runtime = "stock_pipeline.manager_runtime"
         with (patch(runtime + ".cdp_connected", side_effect=[True, False, True]),
               patch("shutil.which", return_value=str(edge)),
+              patch.object(Path, "is_file", autospec=True, side_effect=lambda path: path == edge),
               patch(runtime + ".subprocess.Popen", side_effect=[uploader, Mock(), uploader]) as launch):
             upload_process(self.root, batch, receipts, cdp=endpoint, profile=str(profile), log=upload_log)
             upload_process(self.root, batch, receipts, cdp=endpoint, profile=str(profile), log=Mock())
         edge_command = launch.call_args_list[1].args[0]
         self.assertEqual(edge_command[0], str(edge))
         self.assertIn("--remote-debugging-port=9222", edge_command)
-        self.assertIn(f"--user-data-dir={profile}", edge_command)
+        self.assertIn(f"--user-data-dir={profile.resolve()}", edge_command)
+        if sys.platform == "darwin":
+            self.assertTrue(launch.call_args_list[1].kwargs["start_new_session"])
         self.assertTrue(launch.call_args_list[0].args[0][0].startswith("node"))
         self.assertTrue(launch.call_args_list[2].args[0][0].startswith("node"))
         upload_log.assert_any_call("step 2 action: opening uploads")

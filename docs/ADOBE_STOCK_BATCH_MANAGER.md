@@ -1,11 +1,34 @@
 # Adobe Stock Batch Manager
 
-Windows 11 desktop front end for the existing stock pipeline. Use Python 3.11+
-with Tkinter
-(included in the current Windows Python installation) and a separate worker
-process. The single-queue CLI and manual Adobe uploader remain available.
+Desktop front end for the existing stock pipeline on Windows 11 and macOS.
+Use Python 3.11+ with Tkinter. A separate worker processes the queues.
+
+## macOS app
+
+With Python/Tk, Node.js, the repository's `.venv` and `npm ci` installed, build
+the launcher from a clean `main` checkout:
+
+```sh
+.venv/bin/python tools/build_stock_manager_app.py
+```
+
+Open `output/stock_manager/Adobe Stock Batch Manager.app` in Finder. The app
+uses that checkout for settings, queues, output and dependencies. Keep the
+checkout at the same path or rebuild the app after moving it.
+
+Install Google Chrome and Microsoft Edge. From the app's **Setup** menu,
+sign in to Google Flow and Adobe Stock. Adobe sign-in opens the dedicated Edge
+profile under `output/adobe-edge-cdp`, shared by draft uploads. Install the
+Playwright Chromium runtime if required by your gflow configuration. Configure
+a metadata provider or a working CLI metadata chain before processing live
+queues. Use **Offline test (simulation)** to check the interface and worker
+first. For live processing, switch off the simulation, select **Cloud** and
+**Adobe Stock**, review the queue, and start. The upload saves verified drafts
+for manual submission.
 
 ## First run
+
+### Windows
 
 Install Python 3.11+ with Tkinter, Git and Node.js with npm. Install Microsoft
 Edge for Adobe and Dreamstime upload automation and Google Chrome for Flow

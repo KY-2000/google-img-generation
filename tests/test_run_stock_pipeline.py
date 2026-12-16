@@ -55,6 +55,32 @@ class CommandUsageIntegrationTests(unittest.TestCase):
                 "--queue", "queue.json", "--upload-resume-after", "-1",
             ])
 
+    @mock.patch("run_stock_pipeline.mark_batch_uploaded_draft")
+    @mock.patch("run_stock_pipeline.upload_draft")
+    @mock.patch("run_stock_pipeline.validate_batch_ready_for_upload")
+    @mock.patch("run_stock_pipeline.StockPipeline")
+    @mock.patch("run_stock_pipeline.Registry")
+    @mock.patch("run_stock_pipeline.UsageLedger")
+    @mock.patch("run_stock_pipeline.load_topic_queue")
+    def test_upload_dry_run_validates_staged_batch_without_marking_uploaded(
+        self, load_queue, ledger, registry, pipeline, validate_upload, upload, mark_uploaded,
+    ):
+        load_queue.return_value = self._queue()
+        pipeline.return_value.run_queue.return_value = {
+            "total": 1, "succeeded": 1, "failed": 0,
+            "ready_to_upload": 1, "needs_review": 0,
+        }
+        self.assertEqual(run_stock_pipeline.main([
+            "--queue", "unused.json", "--resume", "--upload-draft-dry-run", "--cdp", "http://127.0.0.1:9222",
+        ]), 0)
+        root = Path(run_stock_pipeline.__file__).resolve().parent
+        batch = root / "output/adobe_batches/BATCH_2026W35"
+        validate_upload.assert_called_once_with(registry.return_value.__enter__.return_value, batch)
+        upload.assert_called_once_with(
+            root, batch, cdp="http://127.0.0.1:9222", user_data_dir=None, resume_after=0, dry_run=True,
+        )
+        mark_uploaded.assert_not_called()
+
     @mock.patch("run_stock_pipeline.write_queue_atomic")
     @mock.patch("run_stock_pipeline.convert_candidates")
     @mock.patch("run_stock_pipeline.StockPipeline")

@@ -68,7 +68,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--skip-image-generation", action="store_true")
     parser.add_argument("--skip-metadata", action="store_true")
     parser.add_argument("--skip-staging", action="store_true")
-    parser.add_argument("--upload-draft", action="store_true")
+    upload = parser.add_mutually_exclusive_group()
+    upload.add_argument("--upload-draft", action="store_true", help="Upload the staged batch to Adobe Stock drafts.")
+    upload.add_argument(
+        "--upload-draft-dry-run", action="store_true",
+        help="Validate the staged files and Playwright locally, without opening Adobe Stock.",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Validate/register/build prompts without external calls.")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--force-image", action="store_true")
@@ -165,6 +170,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         parser.error("--batch-id must match ^BATCH_[A-Za-z0-9_-]+$")
     if args.upload_resume_after < 0:
         parser.error("--upload-resume-after must be nonnegative")
+    if args.dry_run and (args.upload_draft or args.upload_draft_dry_run):
+        parser.error("Adobe upload options require a staged batch; omit pipeline --dry-run")
     return args
 
 
@@ -195,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     config = json.loads((project_root / "config/stock_icon_pipeline.json").read_text(encoding="utf-8"))
     print(
         f"[pipeline] queue={queue['run_id']} assets={len(queue['assets'])} "
-        f"resume={args.resume} upload_draft={args.upload_draft}",
+        f"resume={args.resume} upload_draft={args.upload_draft} upload_draft_dry_run={args.upload_draft_dry_run}",
         flush=True,
     )
     if args.max_workers > 1:
@@ -323,20 +330,20 @@ def main(argv: list[str] | None = None) -> int:
                 batch_id=batch_id,
                 reserve_image=reserve_image if args.max_images is not None else None,
             )
-            if args.upload_draft and summary["failed"]:
+            wants_upload_step = args.upload_draft or args.upload_draft_dry_run
+            if wants_upload_step and summary["failed"]:
                 print("[pipeline] Adobe upload skipped: assets failed processing/QC. "
                       "Review per-asset qc.json and registry errors; saved originals are preserved.", flush=True)
-            elif args.upload_draft:
-                if args.dry_run:
-                    raise ValueError("--upload-draft cannot be combined with pipeline --dry-run")
+            elif wants_upload_step:
                 batch_dir = project_root / "output" / "adobe_batches" / batch_id
                 validate_batch_ready_for_upload(registry, batch_dir)
                 upload_started = time.perf_counter()
                 upload_draft(
                     project_root, batch_dir, cdp=args.cdp,
                     user_data_dir=args.user_data_dir,
-                    resume_after=args.upload_resume_after,
+                    resume_after=args.upload_resume_after, dry_run=args.upload_draft_dry_run,
                 )
+            if args.upload_draft and not summary["failed"]:
                 uploaded_ids = mark_batch_uploaded_draft(registry, batch_dir)
                 upload_duration = round(time.perf_counter() - upload_started, 3)
                 for asset_id in uploaded_ids:

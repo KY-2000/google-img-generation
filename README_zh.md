@@ -64,6 +64,43 @@ C:\Users\tanke\OneDrive\Desktop\xhs-files-downloads\<target_folder>\
 6. 小红书工作流不会执行去背。
 7. 输出到 `output/<target_folder>/`。
 
+## 在 macOS 上用 Google Flow 生图并上传 Adobe Stock 草稿
+
+安装 Python 3.11+、Node.js 18+（含 npm）、Google Chrome 和 Microsoft Edge。在仓库根目录执行：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+gflow auth login --browser chrome
+gflow auth status
+```
+
+在 Chrome 的登录窗口使用有 Google Flow 权限的账号。先单独试跑一张图，验证本机 CLI 能向 Google Flow 发起生成请求：
+
+```bash
+mkdir -p output
+gflow image t2i "A single blue ceramic cup on a neutral studio background" \
+  --model nano2 --out-file output/gflow-mac-smoke.png
+```
+
+批量流程还需要配置下方 `.env` 中的元数据服务。把示例中的队列名换成自己的生产队列，先生成图片、运行质检、写入元数据并校验 Adobe 上传文件：
+
+```bash
+python run_stock_pipeline.py --queue queues/incoming/my-queue.json \
+  --gflow-only --resume --upload-draft-dry-run --cdp http://127.0.0.1:9222
+```
+
+确认输出后，用同一条命令把 `--upload-draft-dry-run` 换成 `--upload-draft`。流程会连接本地 CDP，必要时启动 Edge，使用 `output/adobe-edge-cdp` 保存会话。首次使用时，在该 Edge 窗口登录 Adobe Stock Contributor，再用 `--resume` 重跑。上传流程会匹配 CSV 中的文件名、应用元数据、标记生成式 AI，并保存为待人工送审的草稿。
+
+如果自动启动没有打开调试端口，可在 macOS 终端手动启动专用 Edge 窗口，再运行上传命令：
+
+```bash
+open -na "Microsoft Edge" --args --remote-debugging-port=9222 \
+  --user-data-dir="$PWD/output/adobe-edge-cdp"
+```
+
 ## API 配置
 
 在仓库根目录创建 `.env`。
