@@ -1,5 +1,5 @@
 google-genai>=2.34.0,<3
-gflow-cli==0.108.0
+gflow-cli==0.119.0
 httpx>=0.28.1,<1
 numpy
 Pillow
