@@ -851,14 +851,14 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
                     )
                     self.assertEqual(
                         worker_args[worker_args.index("--gflow-profile-switch") + 1 : worker_args.index("--gflow-profile-switch") + 3],
-                        ["10", "15"],
+                        ["8", "10"],
                     )
             finally:
                 root_tk.destroy()
 
     def test_global_profile_rotation_cooldown_between_images_and_403_switches_and_stop(self):
         defaults = GFlowPacing()
-        self.assertEqual((defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes), (10, 15))
+        self.assertEqual((defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes), (8, 10))
         with self.assertRaises(ValueError):
             GFlowPacing(profile_switch_min_minutes=6, profile_switch_max_minutes=2)
 
@@ -968,7 +968,7 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
         import tkinter as tk
 
         cli_default = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4"])
-        self.assertEqual((cli_default.gflow_profile_switch_min, cli_default.gflow_profile_switch_max), (10, 15))
+        self.assertEqual((cli_default.gflow_profile_switch_min, cli_default.gflow_profile_switch_max), (8, 10))
         cli_custom = run_stock_pipeline.parse_args([
             "--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4",
             "--gflow-profile-switch-min", "3", "--gflow-profile-switch-max", "7",
@@ -977,7 +977,7 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
-            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (10, 15))
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (8, 10))
             stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
             stock_batch_manager.save_gflow_profile_switch_pref(tmp_root, 3, 6)
             self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 6))

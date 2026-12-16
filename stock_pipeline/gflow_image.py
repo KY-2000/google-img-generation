@@ -514,8 +514,8 @@ class GFlowPacing:
     pause_max_minutes: int = 30
     activity_min_minutes: int = 30
     activity_max_minutes: int = 60
-    profile_switch_min_minutes: int = 10
-    profile_switch_max_minutes: int = 15
+    profile_switch_min_minutes: int = 8
+    profile_switch_max_minutes: int = 10
 
     def __post_init__(self):
         if not 0 <= self.upscale_min_seconds <= self.upscale_max_seconds:
