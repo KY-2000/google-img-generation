@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -1352,7 +1353,9 @@ class GFlowAntiWafTests(unittest.TestCase):
             default_safety = stock_batch_manager.load_gflow_safety_pref(tmp_root)
             self.assertEqual(
                 default_safety,
-                {"browser_visibility": "headed", "browser_engine": "patchright", "transport": "auto", "reuse_project": True},
+                {"browser_visibility": "headed",
+                 "browser_engine": "playwright" if sys.platform == "darwin" else "patchright",
+                 "transport": "auto", "reuse_project": True},
             )
             stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
             stock_batch_manager.save_gflow_profile_switch_pref(tmp_root, 3, 6)

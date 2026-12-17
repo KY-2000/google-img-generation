@@ -40,6 +40,7 @@ from .gflow_image import (
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
+    GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
     GFLOW_TRANSPORT_AUTO,
@@ -548,7 +549,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 or os.environ.get("IMAGE_MODEL") or "gemini-3-pro-image"
             )
             report["image_model"] = selected_model
-            sampling = selected_model.rsplit("/", 1)[-1] not in IMAGE_MODELS_WITHOUT_SAMPLING
+            gflow_model = selected_model.rsplit("/", 1)[-1]
+            gflow_only = gflow_model == GFLOW_NANO3_MODEL
+            sampling = gflow_model not in IMAGE_MODELS_WITHOUT_SAMPLING and gflow_model != GFLOW_NANO3_MODEL
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
             resolved_chain: list[str] | None = None
@@ -607,7 +610,6 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             if resolved_chain:
                 report["metadata_chain"] = list(resolved_chain)
             log(f"Image model: {selected_model}", "Generation", overview=overview())
-            gflow_model = selected_model.rsplit("/", 1)[-1]
             if image_thinking_level is not None:
                 report["image_thinking_level"] = image_thinking_level
                 log(f"Image thinking level: {image_thinking_level}", "Generation")
@@ -642,9 +644,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 )
             if cli_metadata_options:
                 pipeline_options["cli_metadata_options"] = cli_metadata_options
-            if prefer_gflow and gflow_model in GFLOW_MODELS:
+            if (prefer_gflow or gflow_only) and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
-                native_2k = gflow_model == NANO_BANANA_3_MODEL
+                native_2k = gflow_model in {NANO_BANANA_3_MODEL, GFLOW_NANO3_MODEL}
                 flow_source = "gflow native 2K" if native_2k else "gflow with 2K upscale"
                 gflow_client = GFlowImages(
                     gflow_model, redact=redact, pacing=pacing,
@@ -689,7 +691,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         f"engine={gflow_browser_engine}, transport={gflow_transport}{cli_note}",
                         "Generation",
                     )
-                if gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                if gflow_only:
+                    log(f"Cloud image source: {flow_source} (Nano Banana 3, gflow-only)", "Generation")
+                elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
                     fallback_resolution = GFLOW_LOCAL_FALLBACK_RESOLUTION
@@ -748,11 +752,11 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     log(
                         f"gflow 403 handling: cool down rejected profile for {pacing.activity_min_minutes}–"
                         f"{pacing.activity_max_minutes} min (persisted across restarts) and switch to other healthy "
-                        f"profiles; fall back only when all {len(resolved_gflow_profiles)} profile(s) are unavailable "
+                        "profiles "
                         f"(profile rotation cooldown: {rotation_note})",
                         "Generation",
                     )
-                elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
+                elif not gflow_only and gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
                 else:
                     log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"

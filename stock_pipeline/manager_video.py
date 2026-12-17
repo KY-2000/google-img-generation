@@ -30,7 +30,7 @@ from .gflow_video import (
     _discover_gflow_executable,
     check_gflow_auth,
 )
-from .manager_runtime import redactor, validate_cdp
+from .manager_runtime import open_desktop_target, redactor, validate_cdp
 from .queue_planner import validate_and_save_video_queue
 
 
@@ -670,7 +670,7 @@ class VideoManagerTab:
     def _open_dir(self, path: Path):
         try:
             path.mkdir(parents=True, exist_ok=True)
-            os.startfile(str(path))
+            open_desktop_target(str(path))
         except OSError as exc:
             self.append_log(f"无法打开目录：{exc}")
 

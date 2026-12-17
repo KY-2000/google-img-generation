@@ -1,4 +1,4 @@
-"""Windows desktop entry point. A fresh worker loads pipeline modules after Git sync."""
+"""Desktop entry point. A fresh worker loads pipeline modules after Git sync."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ import json
 import os
 import queue
 import re
+import shlex
 import subprocess
 import sys
 import threading
@@ -36,6 +37,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
     GFLOW_MODELS,
+    GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_TRANSPORT_UI,
@@ -45,6 +47,7 @@ from stock_pipeline.gflow_image import (
     GFLOW_VISIBILITY_HEADLESS,
     GFlowPacing,
     detect_gflow_patchright,
+    discover_gflow_executable,
     discover_gflow_profiles,
     parse_gflow_profiles,
     read_gflow_profile_cooldowns,
@@ -52,7 +55,7 @@ from stock_pipeline.gflow_image import (
 from stock_pipeline.image_generator import IMAGE_THINKING_LEVELS, NANO_BANANA_3_MODEL
 from stock_pipeline.manager_runtime import (
     GitWorktreeDirty, ManagerBusyError, cdp_connected, git_sync, manager_lock, push_to_main, recent_error_log, redactor, validate_cdp,
-    verify_reviewed_checkout,
+    open_adobe_sign_in, open_desktop_target, verify_reviewed_checkout,
 )
 from stock_pipeline.manager_baseline import TEST_QUEUE, snapshot_baseline
 from stock_pipeline.metadata_generator import NIM_METADATA_PRESET
@@ -94,7 +97,7 @@ GFLOW_TRANSPORT_OPTIONS = {
 GFLOW_TRANSPORT_LABELS = {value: label for label, value in GFLOW_TRANSPORT_OPTIONS.items()}
 DEFAULT_GFLOW_SAFETY_PREF = {
     "browser_visibility": GFLOW_VISIBILITY_HEADED,
-    "browser_engine": GFLOW_ENGINE_PATCHRIGHT,
+    "browser_engine": GFLOW_ENGINE_PLAYWRIGHT if sys.platform == "darwin" else GFLOW_ENGINE_PATCHRIGHT,
     "transport": GFLOW_TRANSPORT_AUTO,
     "reuse_project": True,
 }
@@ -848,7 +851,7 @@ def worker(run_dir: Path, cdp: str | None, profile: str | None, offline_test: bo
             save_failed_selection(ROOT, upload_platform, confirmed_selection, status="FAILED")
         error = redact(exc)
         if isinstance(exc, ModuleNotFoundError):
-            error += " — run .venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+            error += f" — install the dependencies in {ROOT / '.venv'} from requirements.txt"
         report = {"status": "FAILED", "git_commit": sha, "last_error": error, "queues": [],
                   "elapsed_seconds": round(time.monotonic() - started, 2),
                   "log_path": str(run_dir / "activity.log")}
@@ -960,8 +963,19 @@ class Desktop:
         self.count = tk.StringVar(value="0 / 0 assets prepared")
         self.metrics = {key: tk.StringVar(value="—") for key in ("total", "pending", "generated", "uploaded", "failed")}
         window.title(TITLE)
-        window.minsize(840, 810)
-        window.geometry("1040x920")
+        if sys.platform == "darwin":
+            height = max(540, window.winfo_screenheight() - 100)
+            window.minsize(840, min(810, height))
+            window.geometry(f"1040x{min(920, height)}")
+            menu = tk.Menu(window)
+            setup = tk.Menu(menu, tearoff=False)
+            setup.add_command(label="Sign in to Google Flow…", command=self.sign_in_to_gflow)
+            setup.add_command(label="Sign in to Adobe Stock…", command=self.sign_in_to_adobe)
+            menu.add_cascade(label="Setup", menu=setup)
+            window.configure(menu=menu)
+        else:
+            window.minsize(840, 810)
+            window.geometry("1040x920")
         window.configure(bg="#edf0f3")
         window.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -1001,6 +1015,8 @@ class Desktop:
         self.main_tabs.add(self.batch_frame, text="批量生图与上传")
         self.main_tabs.add(self.video_frame, text="批量视频生成与上传 (gflow)")
         self.main_tabs.add(self.stats_frame, text="统计与失败重跑")
+        if sys.platform == "darwin":
+            self.main_tabs.select(self.batch_frame)
 
         from stock_pipeline.manager_planner import PlannerTab
         from stock_pipeline.manager_video import VideoManagerTab
@@ -1518,7 +1534,7 @@ class Desktop:
             return
         try:
             if self.commit_on_github:
-                os.startfile(GITHUB_COMMIT_PREFIX + self.commit_sha)
+                open_desktop_target(GITHUB_COMMIT_PREFIX + self.commit_sha)
                 return
             result = subprocess.run(
                 ["git", "show", "--no-ext-diff", "--no-color", self.commit_sha, "--"], cwd=ROOT,
@@ -1976,7 +1992,7 @@ class Desktop:
             self.gflow_pool_summary.configure(text=f"● 可用 0/{total} · {reason}", fg="#b91c1c")
 
     def _tick_gflow_profile_pills(self):
-        if not self.gflow_profile_states or not self.gflow_profile_pills:
+        if not getattr(self, "gflow_profile_states", None) or not self.gflow_profile_pills:
             return
         now_mono = time.monotonic()
         if now_mono - self._last_profile_tick < 0.5:
@@ -2039,14 +2055,15 @@ class Desktop:
         self.image_model_label.configure(text="Cloud image model" if not local and self.generation_route.get() == "Both" else "Image model")
         self.model_picker.state(["disabled" if locked else "!disabled"])
         cloud_model = IMAGE_MODELS[self.cloud_image_model]
-        levels = IMAGE_THINKING_LEVELS[cloud_model]
+        levels = IMAGE_THINKING_LEVELS.get(cloud_model, ())
         choices = ("Default", *(level.title() for level in levels))
         self.thinking_picker.configure(values=choices)
         if self.image_thinking_level.get() not in choices:
             self.image_thinking_level.set("Default")
-        self.thinking_picker.state(["disabled" if locked or local else "!disabled"])
+        self.thinking_picker.state(["disabled" if locked or local or not levels else "!disabled"])
         gflow_enabled = not (locked or local) and cloud_model in GFLOW_MODELS
-        self.gflow_fallback_picker.state(["!disabled" if gflow_enabled else "disabled"])
+        fallback_enabled = gflow_enabled and cloud_model != GFLOW_NANO3_MODEL
+        self.gflow_fallback_picker.state(["!disabled" if fallback_enabled else "disabled"])
         pro = self.image_model.get() == "Nano Banana Pro"
         self.endpoint_entry.state(["disabled" if locked or self.local_test.get() else "!disabled"])
         self.upload_picker.state(["disabled" if locked or self.local_test.get() else "!disabled"])
@@ -3204,7 +3221,7 @@ class Desktop:
     def open_path(self, path):
         try:
             path.mkdir(parents=True, exist_ok=True)
-            os.startfile(str(path))
+            open_desktop_target(str(path))
         except OSError as exc:
             self.append(str(exc))
 
@@ -3227,11 +3244,56 @@ class Desktop:
             if not link.startswith(CHAT_LINK_PREFIX):
                 raise ValueError()
             thread_id = UUID(link.removeprefix(CHAT_LINK_PREFIX))
-            os.startfile(CHAT_LINK_PREFIX + str(thread_id))
+            open_desktop_target(CHAT_LINK_PREFIX + str(thread_id))
         except (OSError, ValueError):
             self.append(f"Error log copied. To open the support chat automatically, check {SUPPORT_CHAT_FILE}.")
         else:
-            self.append("Error log copied. Press Ctrl+V in the ChatGPT message box to review it.")
+            shortcut = "Command+V" if sys.platform == "darwin" else "Ctrl+V"
+            self.append(f"Error log copied. Press {shortcut} in the ChatGPT message box to review it.")
+
+    def sign_in_to_gflow(self):
+        from tkinter import messagebox
+
+        executable = discover_gflow_executable()
+        if not executable:
+            messagebox.showerror(TITLE, "gflow is missing from the project's Python environment.", parent=self.window)
+            return
+        try:
+            launcher = ROOT / "output" / "stock_manager" / "Sign in to Google Flow.command"
+            launcher.parent.mkdir(parents=True, exist_ok=True)
+            launcher.write_text(
+                f"#!/bin/sh\ncd {shlex.quote(str(ROOT))} || exit 1\n"
+                f"exec {shlex.quote(executable)} auth login --browser chrome\n", encoding="utf-8",
+            )
+            launcher.chmod(0o700)
+            subprocess.run(["/usr/bin/open", "-a", "/System/Applications/Utilities/Terminal.app", str(launcher)],
+                           check=True)
+            self.append("Sign in to Google Flow in Chrome, then click 读取本机 to refresh the profiles.")
+        except (OSError, subprocess.CalledProcessError) as exc:
+            messagebox.showerror(TITLE, str(exc), parent=self.window)
+
+    def sign_in_to_adobe(self):
+        from tkinter import messagebox
+
+        try:
+            cdp = validate_cdp(self.endpoint.get().strip() or "http://127.0.0.1:9222")
+        except ValueError as exc:
+            messagebox.showerror(TITLE, str(exc), parent=self.window)
+            return
+        self.endpoint.set(cdp)
+        profile = os.environ.get("ADOBE_USER_DATA_DIR")
+
+        def log(message, **fields):
+            self.events.put({"message": message, **fields})
+
+        def connect():
+            try:
+                open_adobe_sign_in(ROOT, cdp, profile, log=log)
+                log("Sign in to Adobe Stock in the Edge tab. Draft uploads will reuse this profile.")
+            except (OSError, RuntimeError, ValueError) as exc:
+                log(f"Could not open Adobe Stock sign-in: {redactor(ROOT)(exc)}", browser="Disconnected")
+
+        threading.Thread(target=connect, daemon=True).start()
 
 
 def main():
