@@ -1,0 +1,4327 @@
+{
+  "run_id": "TF_category_crawler_20261218_r050121",
+  "topic_finder_version": "commercial_background_v1",
+  "generated_at": "2026-12-18T05:01:21+08:00",
+  "research": {
+    "strategy": "category_crawler",
+    "source_urls": [
+      "https://stock.adobe.com/my/illustrations",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/distinct-generative-ai-submission-best-practices.html",
+      "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+      "https://chatgpt.com/space/page_ef5e74d873dc81919960f0769ca7f9c3",
+      "https://www.nps.gov/subjects/trails/events.htm",
+      "https://www.adobe.com/express/templates/calendar/event",
+      "https://www.adobe.com/express/templates/flyer/event",
+      "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs",
+      "https://www.canva.com/newsletters/templates/classroom/",
+      "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+      "https://www.canva.com/templates/s/school-supplies/",
+      "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+      "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+    ],
+    "discovered_categories": [
+      {
+        "category": "Christmas illustrations",
+        "url": "https://stock.adobe.com/my/Category/Christmas/457?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Fashion illustrations",
+        "url": "https://stock.adobe.com/my/Category/Fashion/665?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Food illustrations",
+        "url": "https://stock.adobe.com/my/Category/Food/289?filters%5Bcontent_type%3Aillustration%5D=1&hide_panel=1&load_type=illustrations+lp",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Nature",
+        "url": "https://stock.adobe.com/my/inspiration/nature",
+        "deep_research": true,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Backgrounds",
+        "url": "https://stock.adobe.com/my/inspiration/backgrounds",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Plants and Flowers",
+        "url": "https://stock.adobe.com/my/inspiration/plants-and-flowers",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Icons",
+        "url": "https://stock.adobe.com/my/inspiration/icons",
+        "deep_research": true,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Artificial Intelligence",
+        "url": "https://stock.adobe.com/my/inspiration/artificial-intelligence",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Education",
+        "url": "https://stock.adobe.com/my/inspiration/education",
+        "deep_research": true,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "url": "https://stock.adobe.com/my/inspiration/sustainability-and-environment",
+        "deep_research": true,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Technology",
+        "url": "https://stock.adobe.com/my/inspiration/technology",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      },
+      {
+        "category": "Humor",
+        "url": "https://stock.adobe.com/my/inspiration/humor",
+        "deep_research": false,
+        "research_date": "2026-12-18"
+      }
+    ],
+    "category_research": [
+      {
+        "category": "Nature",
+        "cn": "自然",
+        "base": "山地景观与户外活动背景",
+        "rotation": "12 月 16 日研究林间横幅，这轮验证春季户外活动与公园山地宣传。",
+        "demand": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+        "sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "supply": "山地宽词、徒步海报、户外横幅分别显示 3,396、56、122。徒步海报含相关结果。可见对照以山脊、峡谷与宽天空为主。"
+      },
+      {
+        "category": "Icons",
+        "cn": "图标",
+        "base": "日历与活动提醒图示",
+        "rotation": "12 月 16 日研究实体服务台，这轮验证通用活动日期与提醒的图示。",
+        "demand": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+        "sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "supply": "日历图标、活动日程、提醒横幅分别显示 935、311、47。样本含日期网格、定期提示和医疗任务。提醒横幅混排相关素材。"
+      },
+      {
+        "category": "Education",
+        "cn": "教育",
+        "base": "开学文具插画与课堂通知背景",
+        "rotation": "12 月 16 日验证阅读报名，这轮转向开学通知、用品清单和跨年级复用。",
+        "demand": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+        "sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "supply": "文具宽词 1,258、开学横幅 158。班级通讯背景为相关结果，总数 UNKNOWN。边框、笔筒和成组文具均出现在样本里。"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "cn": "可持续环境",
+        "base": "可重复购物袋宣传插画",
+        "rotation": "12 月 15 日研究志愿者清理活动，这轮验证门店和社区可重复使用的自带购物袋宣传。",
+        "demand": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+        "sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "supply": "购物袋宽词 26 且排序 UNKNOWN，混排相关结果。宣传词没有可提取卡，供给 UNKNOWN。无塑购物海报显示 2 项，需逐项核对相关性。"
+      }
+    ],
+    "queries": [
+      {
+        "category": "Nature",
+        "query": "mountain landscape illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=mountain+landscape+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:16+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 3396,
+        "cards": [
+          {
+            "asset_id": "1655915438",
+            "position": 1,
+            "title": "3D White snowy mountain. Snow terrain",
+            "detail_url": "https://stock.adobe.com/my/images/3d-white-snowy-mountain-snow-terrain/1655915438",
+            "preview_url": "https://t3.ftcdn.net/jpg/16/55/91/54/360_F_1655915438_X8VeMKWhqKVDKFZiWLhIZYdir4LfJZO8.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "部分相关",
+            "visual_observation": "白灰雪丘构成低部波状地形，山体圆缓且明暗柔和，上部白区可排字，画面更偏抽象雪地。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "552883907",
+            "position": 2,
+            "title": "Mountain landscape. Foggy forest . Watercolor illustration isolated on a transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/mountain-landscape-foggy-forest-watercolor-illustration-isolated-on-a-transparent-background/552883907",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/52/88/39/360_F_552883907_X0u1JK5IRTKB8mI2nZn7JTPW3cxAH4PL.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "直接相关",
+            "visual_observation": "冷色层叠远山由左向右升高，针叶树占下沿，天空有大片白区可排题。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "76654160",
+            "position": 3,
+            "title": "Flat landscape",
+            "detail_url": "https://stock.adobe.com/my/images/flat-landscape/76654160",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/76/65/41/360_F_76654160_JsP1EVWt9klv1IyYq9rss4WJBuLK589F.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "594987903",
+            "position": 4,
+            "title": "Neon grid landscape with old 80s arcade game style for New Retro Wave party banner or 80s revival music album cover",
+            "detail_url": "https://stock.adobe.com/my/images/neon-grid-landscape-with-old-80s-arcade-game-style-for-new-retro-wave-party-banner-or-80s-revival-music-album-cover/594987903",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/94/98/79/360_F_594987903_UYDFQ11fMCN0sADdobQje6kVPRasXTVH.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "195982998",
+            "position": 5,
+            "title": "Mountain landscape Illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/mountain-landscape-illustration/195982998",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/95/98/29/360_F_195982998_NkUtU91EFk9rKNJL0ygTBK4Ze8QIatNn.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "250244587",
+            "position": 6,
+            "title": "Forest and mountains silhouette, vector illustration",
+            "detail_url": "https://stock.adobe.com/my/images/forest-and-mountains-silhouette-vector-illustration/250244587",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/50/24/45/360_F_250244587_vvX9GequDyZSAMpkY9coGdF4WyfgcPiO.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "直接相关",
+            "visual_observation": "橘色山峰和暗色林带横贯底部，右上有日轮，适合短标题。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "265800993",
+            "position": 7,
+            "title": "Mountain landscape with a dawn, an elongated format for the convenience of using it as a background.",
+            "detail_url": "https://stock.adobe.com/my/images/mountain-landscape-with-a-dawn-an-elongated-format-for-the-convenience-of-using-it-as-a-background/265800993",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/65/80/09/360_F_265800993_ZQMmJJYOOLxCRH0MlvS18xqhbWZIZmHz.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "669426635",
+            "position": 8,
+            "title": "The top of the mountain range. Beautiful mountain landscape. High mountain peak. One continuous line drawing. Linear. Hand drawn, white background.",
+            "detail_url": "https://stock.adobe.com/my/images/the-top-of-the-mountain-range-beautiful-mountain-landscape-high-mountain-peak-one-continuous-line-drawing-linear-hand-drawn-white-background/669426635",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/69/42/66/360_F_669426635_YeJXhFmkjJgPw6M5CdmsIGA35AoRy2fa.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "531870162",
+            "position": 9,
+            "title": "Abstract vintage mountain landscape with neon lights",
+            "detail_url": "https://stock.adobe.com/my/images/abstract-vintage-mountain-landscape-with-neon-lights/531870162",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/31/87/01/360_F_531870162_eFceii8D6pU9EQFgdkG5n4HKkyBZ4zNv.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "1002352112",
+            "position": 10,
+            "title": "Scenery landscape coniferous forest fir spruce trees, mountains fields hills pasture land alpine vista, hand drawn in watercolor. Seamless banner. Tourism, resort ads, hiking camping sites, vacation.",
+            "detail_url": "https://stock.adobe.com/my/images/scenery-landscape-coniferous-forest-fir-spruce-trees-mountains-fields-hills-pasture-land-alpine-vista-hand-drawn-in-watercolor-seamless-banner-tourism-resort-ads-hiking-camping-sites-vacation/1002352112",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/02/35/21/360_F_1002352112_89mTMwCeFOMWIBZfGuvOLHMw4UzAKbQu.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain landscape illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:16+08:00",
+            "displayed_results": 3396,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "3,396 results for mountain landscape illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Nature",
+        "query": "mountain hiking poster",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=mountain+hiking+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:24+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 56,
+        "cards": [
+          {
+            "asset_id": "316784412",
+            "position": 1,
+            "title": "Poster template with wild mountains landscape.",
+            "detail_url": "https://stock.adobe.com/my/images/poster-template-with-wild-mountains-landscape/316784412",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/16/78/44/360_F_316784412_8N0qDqNXREi3sDf5JxwYBKsKjhrZYO3X.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "直接相关",
+            "visual_observation": "巨大橙色日轮居中，深蓝山体两端包合并形成谷口，中心高反差与标题竞争。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "931408996",
+            "position": 2,
+            "title": "Scenery landscape grassy land alpine vista, hill mountain with dense forest fir spruce trees, hand drawn in watercolor. Single isolated element for tourism, resort ads, hiking camping sites vacation.",
+            "detail_url": "https://stock.adobe.com/my/images/scenery-landscape-grassy-land-alpine-vista-hill-mountain-with-dense-forest-fir-spruce-trees-hand-drawn-in-watercolor-single-isolated-element-for-tourism-resort-ads-hiking-camping-sites-vacation/931408996",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/31/40/89/360_F_931408996_ioe7bFCe0sEaFY9QqhKesjfcRYjawIW5.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "直接相关",
+            "visual_observation": "从左高处向右下延展的绿色长坡，外侧白底；左上坡冠占空间，右上可排题。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "269162749",
+            "position": 3,
+            "title": "illustration landscape of  journey travel adventure in night sky",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-landscape-of-journey-travel-adventure-in-night-sky/269162749",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/69/16/27/360_F_269162749_6xgH2ttVK0VFbTJFyQNyXV7HDBvu2Izy.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "直接相关",
+            "visual_observation": "左侧人和帐篷以暖光点亮低坡，上方夜空留白大。用途明显偏露营。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "354498533",
+            "position": 4,
+            "title": "Watercolor hand drawn mountains and fir trees isolated on white. Evergreen trees, forest landscape, natural, ecological, tourism and hiking theme, design element, card, posters",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-hand-drawn-mountains-and-fir-trees-isolated-on-white-evergreen-trees-forest-landscape-natural-ecological-tourism-and-hiking-theme-design-element-card-posters/354498533",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/54/49/85/360_F_354498533_7ufVFoMzsx5qLuRjIx1Np5f8lAcyVz4T.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "直接相关",
+            "visual_observation": "两高一矮针叶树包围小山和草坡，主体中央，白底外围供排版。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "162070643",
+            "position": 5,
+            "title": "Mountain on pages",
+            "detail_url": "https://stock.adobe.com/my/images/mountain-on-pages/162070643",
+            "preview_url": "https://t3.ftcdn.net/jpg/01/62/07/06/360_F_162070643_8K2JjriO83RWGNItV4FoVzjWvUihk9Yj.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "部分相关",
+            "visual_observation": "整片微缩山景和营地从卷起书页上生长，居中且缩略图主体集中，用途偏概念封面。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "620313177",
+            "position": 6,
+            "title": "watercolor boots with forest leaves and mushroom illustrations. Isolated hand drawn. Perfect for cards, posters, logo.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-boots-with-forest-leaves-and-mushroom-illustrations-isolated-hand-drawn-perfect-for-cards-posters-logo/620313177",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/20/31/31/360_F_620313177_U6BL2ldREiDvsiKgDokOy5dbOcftkG0o.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "652383467",
+            "position": 7,
+            "title": "Cyclist on top of a mountain. Mountain bike. Travel concept of discovering, exploring. Cycling. Adventure tourism. Polygonal flat design for coupon, voucher, gift card. Minimalist illustration",
+            "detail_url": "https://stock.adobe.com/my/images/cyclist-on-top-of-a-mountain-mountain-bike-travel-concept-of-discovering-exploring-cycling-adventure-tourism-polygonal-flat-design-for-coupon-voucher-gift-card-minimalist-illustration/652383467",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/52/38/34/360_F_652383467_kxgvK0aoUVQ39xGLfuHftaLjFbfV73Wt.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "90903515",
+            "position": 8,
+            "title": "vacation hiking lettering set. travel calligraphy. vector illustration",
+            "detail_url": "https://stock.adobe.com/my/images/vacation-hiking-lettering-set-travel-calligraphy-vector-illustration/90903515",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/90/90/35/360_F_90903515_QWqRtfMXenMwKM6mcei0UVOHNAhFUrhl.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "300853104",
+            "position": 9,
+            "title": "Winter evening landscape with mountains and snow-covered trees in the foreground. Raster illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/winter-evening-landscape-with-mountains-and-snow-covered-trees-in-the-foreground-raster-illustration/300853104",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/00/85/31/360_F_300853104_UeKYesyLXOgLbXctNMdq1342lQdphda1.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "127584976",
+            "position": 10,
+            "title": "Adventure Hike Of Happy Friends",
+            "detail_url": "https://stock.adobe.com/my/images/adventure-hike-of-happy-friends/127584976",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/27/58/49/360_F_127584976_JKzDmnLUjIYsyCYuP020vyIyxYMVq2i0.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "mountain hiking poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:24+08:00",
+            "displayed_results": 56,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "56 results for mountain hiking poster in images",
+          "We found few exact matches for mountain hiking poster. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Nature",
+        "query": "outdoor adventure banner",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=outdoor+adventure+banner&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:31+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 122,
+        "cards": [
+          {
+            "asset_id": "406125275",
+            "position": 1,
+            "title": "Landscape Red Desert 3d render clear sky background",
+            "detail_url": "https://stock.adobe.com/my/images/landscape-red-desert-3d-render-clear-sky-background/406125275",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/06/12/52/360_F_406125275_vhpa1CC9rduN5m9VcftJTTVFOodYdIfP.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "部分相关",
+            "visual_observation": "红色沙丘在底部形成起伏，上方纯红渐变，适合标题，主题偏沙漠。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "316784412",
+            "position": 2,
+            "title": "Poster template with wild mountains landscape.",
+            "detail_url": "https://stock.adobe.com/my/images/poster-template-with-wild-mountains-landscape/316784412",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/16/78/44/360_F_316784412_8N0qDqNXREi3sDf5JxwYBKsKjhrZYO3X.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "218334917",
+            "position": 3,
+            "title": "Pine forest. Journey banner collection.",
+            "detail_url": "https://stock.adobe.com/my/images/pine-forest-journey-banner-collection/218334917",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/18/33/49/360_F_218334917_1sh9lCN9XjodWeAFC3HWPzh977ZDioKZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "部分相关",
+            "visual_observation": "三条森林横幅分别用不同林冠包围相对独立的文字区，图中带字且是合集。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "282369746",
+            "position": 4,
+            "title": "Travel wanderlust adventure in Arctic landscape nature with icebergs - tourist person looking at view of Greenland icefjord - aerial photo. Man by ice and iceberg, Ilulissat Icefjord.",
+            "detail_url": "https://stock.adobe.com/my/images/travel-wanderlust-adventure-in-arctic-landscape-nature-with-icebergs-tourist-person-looking-at-view-of-greenland-icefjord-aerial-photo-man-by-ice-and-iceberg-ilulissat-icefjord/282369746",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/82/36/97/360_F_282369746_Iyf5b69RcUyhpPj8bVj1yO5008RKkmPs.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "部分相关",
+            "visual_observation": "红衣人物位于下方左中，冰川和冰山覆盖画面，摄影式构图，地方性强。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "419545559",
+            "position": 5,
+            "title": "Travel in a hot air balloon over the lake, fields, forests and mountains. Cute landscape with a lake, trees and mountains. Repeating watercolor pattern. Horizontal banner.",
+            "detail_url": "https://stock.adobe.com/my/images/travel-in-a-hot-air-balloon-over-the-lake-fields-forests-and-mountains-cute-landscape-with-a-lake-trees-and-mountains-repeating-watercolor-pattern-horizontal-banner/419545559",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/19/54/55/360_F_419545559_EtBPZSccYsUdLT6VEHZHvWhWVzuUzTz4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "268636104",
+            "position": 6,
+            "title": "illustration of travel explore landscape",
+            "detail_url": "https://stock.adobe.com/my/images/illustration-of-travel-explore-landscape/268636104",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/68/63/61/360_F_268636104_xfOEVEHZKzNWorI7kZmBWmRpJ2jMckvQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "383299545",
+            "position": 7,
+            "title": "Autumn trip template. illustration in flat style",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-trip-template-illustration-in-flat-style/383299545",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/83/29/95/360_F_383299545_QCIoEbjQoe7jCwDg98ltxRnpv3ojujOB.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "195982998",
+            "position": 8,
+            "title": "Mountain landscape Illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/mountain-landscape-illustration/195982998",
+            "preview_url": "https://t4.ftcdn.net/jpg/01/95/98/29/360_F_195982998_NkUtU91EFk9rKNJL0ygTBK4Ze8QIatNn.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "435479828",
+            "position": 9,
+            "title": "Summer vacation concept, Travel to the beach by van carrying travel accessories under palm tree with beach chair, 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/summer-vacation-concept-travel-to-the-beach-by-van-carrying-travel-accessories-under-palm-tree-with-beach-chair-3d-illustration/435479828",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/35/47/98/360_F_435479828_FGHNn38WSoPaDwKKVrKFVtKlXS30BFuH.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "95749283",
+            "position": 10,
+            "title": "Blue sea or ocean water with sky banner",
+            "detail_url": "https://stock.adobe.com/my/images/blue-sea-or-ocean-water-with-sky-banner/95749283",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/95/74/92/360_F_95749283_oLDfOadWUQJD5hZ98KbkVMfHmALSQ044.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Nature",
+            "query": "outdoor adventure banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:31+08:00",
+            "displayed_results": 122,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "122 results for outdoor adventure banner in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "calendar icon",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=calendar+icon&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:39+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 935,
+        "cards": [
+          {
+            "asset_id": "591925493",
+            "position": 1,
+            "title": "Calendar icon set. Calendar, planner, agenda, schedule. Week calendar schedule icon",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-icon-set-calendar-planner-agenda-schedule-week-calendar-schedule-icon/591925493",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/91/92/54/360_F_591925493_47wbVoIMX5NDTHDoSndpIuGlLMClZZeZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "951972229",
+            "position": 2,
+            "title": "3d Red Calendar with clock icon on isolated purple background. Reminder notification or Time management concept. Website Ui design icon. Minimal 3d cartoon red calendar time zone icon. 3d render.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-red-calendar-with-clock-icon-on-isolated-purple-background-reminder-notification-or-time-management-concept-website-ui-design-icon-minimal-3d-cartoon-red-calendar-time-zone-icon-3d-render/951972229",
+            "preview_url": "https://t3.ftcdn.net/jpg/09/51/97/22/360_F_951972229_yKqx3VS0aYRZZ9HDvLsCxOyR70F5rHwY.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "直接相关",
+            "visual_observation": "海报式大红白日历占中央，双金属圈与两排凸点可识别；主体外留少量白边。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "612616091",
+            "position": 3,
+            "title": "Planning schedule icon concept, modern 3d calendar.",
+            "detail_url": "https://stock.adobe.com/my/images/planning-schedule-icon-concept-modern-3d-calendar/612616091",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/12/61/60/360_F_612616091_OVBq2MywOgaNPseGrpP2L0hYIDUVTmbQ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "直接相关",
+            "visual_observation": "居中红色双圈挂历有空白首页，页面内可加少量日期，外部文案区有限。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "891472797",
+            "position": 4,
+            "title": "desk calendar 3D Icon Illustration. Low Poly Style",
+            "detail_url": "https://stock.adobe.com/my/images/desk-calendar-3d-icon-illustration-low-poly-style/891472797",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/91/47/27/360_F_891472797_ysZ89whzAZPcHGpT9JzYP5TH22J0HZv9.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "直接相关",
+            "visual_observation": "蓝边双环台历居中，前页为醒目的黑色数字，适用于具体日期提示。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "258684786",
+            "position": 5,
+            "title": "calendar icon",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-icon/258684786",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/58/68/47/360_F_258684786_fFiYCHJpkv2EJ8b3XRKxDN1uDv6FqrOM.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "直接相关",
+            "visual_observation": "黑色平面日历由两个挂扣及三排方点构成，反差高且可小尺寸识别，未提供标题布局。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "812930274",
+            "position": 6,
+            "title": "Calendar icon red transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-icon-red-transparent-background/812930274",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/12/93/02/360_F_812930274_R0L5ol8X2WZTB5Tjm61JaKw3ohVOuaJ5.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "844578723",
+            "position": 7,
+            "title": "3D 달력 아이콘",
+            "detail_url": "https://stock.adobe.com/my/images/3d/844578723",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/44/57/87/360_F_844578723_KXXUlkTMCTpUaPFvfy1ZSxGzYQif5doC.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "734460831",
+            "position": 8,
+            "title": "3D rendering of blue yellow simple calendar schedule date and time side for UI UX web mobile apps social media ads design",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-blue-yellow-simple-calendar-schedule-date-and-time-side-for-ui-ux-web-mobile-apps-social-media-ads-design/734460831",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/34/46/08/360_F_734460831_gEmgsJl7oa2j9Hfkx7k6gqq8HdZWG8rw.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "974227977",
+            "position": 9,
+            "title": "3D calendar icons mark the date and time for event meeting reminders. Calendar with 3D clock for appointments, due dates, vacation planning. 3d alarm clock illustration",
+            "detail_url": "https://stock.adobe.com/my/images/3d-calendar-icons-mark-the-date-and-time-for-event-meeting-reminders-calendar-with-3d-clock-for-appointments-due-dates-vacation-planning-3d-alarm-clock-illustration/974227977",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/74/22/79/360_F_974227977_rN9wDx4VqiQhu54DG67aSCMHSiz07vpZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "1002257149",
+            "position": 10,
+            "title": "3DCG｜カレンダー・スケジュール・予定",
+            "detail_url": "https://stock.adobe.com/my/images/3dcg/1002257149",
+            "preview_url": "https://t4.ftcdn.net/jpg/10/02/25/71/360_F_1002257149_2Q5T3ECFpkG3DPZFUhGIbN3s8WGdkOe4.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar icon",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:39+08:00",
+            "displayed_results": 935,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "935 results for calendar icon in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "event schedule illustration",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=event+schedule+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:46+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 311,
+        "cards": [
+          {
+            "asset_id": "323019611",
+            "position": 1,
+            "title": "Woman planning schedule",
+            "detail_url": "https://stock.adobe.com/my/images/woman-planning-schedule/323019611",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/23/01/96/360_F_323019611_5IMLgFNAjcXGp4jbztJv2rWdhg3nbKZX.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "直接相关",
+            "visual_observation": "黄色大台历带网格，人物和对话框围成中心场景，适合计划题图，缺内置正文版心。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "560179188",
+            "position": 2,
+            "title": "Business team checking events in calendar, office employee planning schedule and agenda, Time management and deadline concept",
+            "detail_url": "https://stock.adobe.com/my/images/business-team-checking-events-in-calendar-office-employee-planning-schedule-and-agenda-time-management-and-deadline-concept/560179188",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/60/17/91/360_F_560179188_p3pD47f3PO1wLIo0rfxbGX16q7JpPJeo.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "569975735",
+            "position": 3,
+            "title": "3d minimal time management concept. schedule organization. future life planning. Calendar with a checkmark on a date. 3d illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-minimal-time-management-concept-schedule-organization-future-life-planning-calendar-with-a-checkmark-on-a-date-3d-illustration/569975735",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/69/97/57/360_F_569975735_r2MnHZY2tBNgdeez1FTCa9du0Kkoyndh.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "947560521",
+            "position": 4,
+            "title": "3d Red Calendar with clock icon on isolated purple background. Reminder notification or Time management concept. Website Ui design icon. Minimal 3d cartoon red calendar time zone icon. 3d render.",
+            "detail_url": "https://stock.adobe.com/my/images/3d-red-calendar-with-clock-icon-on-isolated-purple-background-reminder-notification-or-time-management-concept-website-ui-design-icon-minimal-3d-cartoon-red-calendar-time-zone-icon-3d-render/947560521",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/47/56/05/360_F_947560521_i3QCrzL0pyIKaGCrCBE7vXFD6YFUWFy5.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "直接相关",
+            "visual_observation": "红边挂历、闹钟和沙漏重叠集中，可识别期限主题，外围白净但主体较大。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "974227977",
+            "position": 5,
+            "title": "3D calendar icons mark the date and time for event meeting reminders. Calendar with 3D clock for appointments, due dates, vacation planning. 3d alarm clock illustration",
+            "detail_url": "https://stock.adobe.com/my/images/3d-calendar-icons-mark-the-date-and-time-for-event-meeting-reminders-calendar-with-3d-clock-for-appointments-due-dates-vacation-planning-3d-alarm-clock-illustration/974227977",
+            "preview_url": "https://t4.ftcdn.net/jpg/09/74/22/79/360_F_974227977_rN9wDx4VqiQhu54DG67aSCMHSiz07vpZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "直接相关",
+            "visual_observation": "蓝立式记事日历有空白页和外置黄铃，三维结构向右倾，可用于单一活动提醒。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "891472797",
+            "position": 6,
+            "title": "desk calendar 3D Icon Illustration. Low Poly Style",
+            "detail_url": "https://stock.adobe.com/my/images/desk-calendar-3d-icon-illustration-low-poly-style/891472797",
+            "preview_url": "https://t4.ftcdn.net/jpg/08/91/47/27/360_F_891472797_ysZ89whzAZPcHGpT9JzYP5TH22J0HZv9.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据",
+            "other_query_visual_evidence": true
+          },
+          {
+            "asset_id": "552541949",
+            "position": 7,
+            "title": "Schedule",
+            "detail_url": "https://stock.adobe.com/my/images/schedule/552541949",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/52/54/19/360_F_552541949_3Z3lXyXXm5K5Ja0U1Nw1zPdPfEUJ7BAN.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "683981610",
+            "position": 8,
+            "title": "3D Isometric Flat  Conceptual Illustration of Task Schedule, Work Planning and Time Management",
+            "detail_url": "https://stock.adobe.com/my/images/3d-isometric-flat-conceptual-illustration-of-task-schedule-work-planning-and-time-management/683981610",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/83/98/16/360_F_683981610_P1L2GiN3rmXAqEDIq9XrjXDTIvHRMoag.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "777124141",
+            "position": 9,
+            "title": "Png 3D render calendar icon",
+            "detail_url": "https://stock.adobe.com/my/images/png-3d-render-calendar-icon/777124141",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/77/12/41/360_F_777124141_CW7Bf6soHUV9Zr0xxHZYf9LSBYeTSnvE.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "734460831",
+            "position": 10,
+            "title": "3D rendering of blue yellow simple calendar schedule date and time side for UI UX web mobile apps social media ads design",
+            "detail_url": "https://stock.adobe.com/my/images/3d-rendering-of-blue-yellow-simple-calendar-schedule-date-and-time-side-for-ui-ux-web-mobile-apps-social-media-ads-design/734460831",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/34/46/08/360_F_734460831_gEmgsJl7oa2j9Hfkx7k6gqq8HdZWG8rw.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "event schedule illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:46+08:00",
+            "displayed_results": 311,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "311 results for event schedule illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Icons",
+        "query": "calendar reminder banner",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=calendar+reminder+banner&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:02:52+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 47,
+        "cards": [
+          {
+            "asset_id": "216473885",
+            "position": 1,
+            "title": "Calendar of events special blue banner background",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-of-events-special-blue-banner-background/216473885",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/16/47/38/360_F_216473885_yahRwa1NeYWKuHilSMbgEhhD3GADx9jm.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "发亮的蓝日历占右半，左为预印活动英文标题；版式任务清楚，原图无法直接换文案。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "269274732",
+            "position": 2,
+            "title": "Calendar icon abstract blue banner background",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-icon-abstract-blue-banner-background/269274732",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/69/27/47/360_F_269274732_LzXdewWsJEu8LCTALqgp13lT7wMXxB78.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "276788181",
+            "position": 3,
+            "title": "Appointment date calendar icon abstract blue background illustration design",
+            "detail_url": "https://stock.adobe.com/my/images/appointment-date-calendar-icon-abstract-blue-background-illustration-design/276788181",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/76/78/81/360_F_276788181_OOacbXe0IOzhTMsYCJN9lqg4A0HhEeMT.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "592493738",
+            "position": 4,
+            "title": "calendar reminder with bottle of medicine, Calendar makes an appointment, On the calendar selects the desired date.",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-reminder-with-bottle-of-medicine-calendar-makes-an-appointment-on-the-calendar-selects-the-desired-date/592493738",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/92/49/37/360_F_592493738_7U44YGeOZgEblbm1vD77L2LUhficHd27.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "部分相关",
+            "visual_observation": "打叉日历与药板、瓶子组成服药提醒插画，背景白但使用任务更偏医疗。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "252409815",
+            "position": 5,
+            "title": "Empty desk calendar on table. Mockup design concept. 3D",
+            "detail_url": "https://stock.adobe.com/my/images/empty-desk-calendar-on-table-mockup-design-concept-3d/252409815",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/52/40/98/360_F_252409815_aplG3o7bjLWfNnyvTIALKv8wjWZeKt7l.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "直接相关",
+            "visual_observation": "两座三角台历面对面，页面均为空，适合作台历样机，需另做横幅版心。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "417522217",
+            "position": 6,
+            "title": "calendar with check mark icon. minimal concept of accepted appointment date, success, approved, confirm, Completed. 3d rendering",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-with-check-mark-icon-minimal-concept-of-accepted-appointment-date-success-approved-confirm-completed-3d-rendering/417522217",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/17/52/22/360_F_417522217_hQjmhuvyYydzoDv6eu35eQYtu2aZLMBt.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "529916939",
+            "position": 7,
+            "title": "Flat icon with save the date on white background. Vector flat illustration. Isometric vector illustration. Calendar icon.",
+            "detail_url": "https://stock.adobe.com/my/images/flat-icon-with-save-the-date-on-white-background-vector-flat-illustration-isometric-vector-illustration-calendar-icon/529916939",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/29/91/69/360_F_529916939_yWmg1gvOefZkFnPhXp3ADrcGONBYNjYF.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "303977011",
+            "position": 8,
+            "title": "Happy New Year design creative concept, January 1st calendar, balloon, gift box, glittering confetti on pink background. Copy space text area, 3D rendering illustration.",
+            "detail_url": "https://stock.adobe.com/my/images/happy-new-year-design-creative-concept-january-1st-calendar-balloon-gift-box-glittering-confetti-on-pink-background-copy-space-text-area-3d-rendering-illustration/303977011",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/03/97/70/360_F_303977011_MGc1phHktoQV9SjzEQIalnnFZjvyS3Vf.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "42181695",
+            "position": 9,
+            "title": "calendar, setting important date, appointment concept",
+            "detail_url": "https://stock.adobe.com/my/images/calendar-setting-important-date-appointment-concept/42181695",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/42/18/16/360_F_42181695_XvD5bJYkN8I6QC4F3rWkiozvzf4BP1Bn.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "499093081",
+            "position": 10,
+            "title": "Schedule and Reminder illustration background, 3D, render icon for business",
+            "detail_url": "https://stock.adobe.com/my/images/schedule-and-reminder-illustration-background-3d-render-icon-for-business/499093081",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/99/09/30/360_F_499093081_pcAXlmZjIeg0YCy2CM36ih5eRBq1hBEM.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Icons",
+            "query": "calendar reminder banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:02:52+08:00",
+            "displayed_results": 47,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "47 results for calendar reminder banner in images",
+          "We found few exact matches for calendar reminder banner. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Education",
+        "query": "school supplies illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=school+supplies+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:04+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 1258,
+        "cards": [
+          {
+            "asset_id": "594839269",
+            "position": 1,
+            "title": "school bag with supplies",
+            "detail_url": "https://stock.adobe.com/my/images/school-bag-with-supplies/594839269",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/94/83/92/360_F_594839269_2xlTOYPKpb1V2y8bytlYGDx523DHZE4B.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "直接相关",
+            "visual_observation": "灰红双肩包居中直立，许多书本与铅笔露出前袋。主体密集，可作为单件入学主题素材。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "620904507",
+            "position": 2,
+            "title": "Colorful school stationery, supplies on transparent background. PNG. Bottom border. Applicable for posters, announcements, advertising. Education, daycare, preschool. Back to school shopping, sale. 3D",
+            "detail_url": "https://stock.adobe.com/my/images/colorful-school-stationery-supplies-on-transparent-background-png-bottom-border-applicable-for-posters-announcements-advertising-education-daycare-preschool-back-to-school-shopping-sale-3d/620904507",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/20/90/45/360_F_620904507_NgqjTrmeKvhyDa8NQIRO4ZiZPmBCSoSd.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "直接相关",
+            "visual_observation": "文具沿底部散排，右侧拟人书包明显较高，上部白底可排文案。底边的各件物品独立成列。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "559144351",
+            "position": 3,
+            "title": "Metal pencil holder with school supplies on transparent background.",
+            "detail_url": "https://stock.adobe.com/my/images/metal-pencil-holder-with-school-supplies-on-transparent-background/559144351",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/59/14/43/360_F_559144351_fYjX7HVn7yQhody8UZQAaqOiddn6A0xZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "直接相关",
+            "visual_observation": "黑色网眼笔筒聚拢圆头剪刀、直尺及彩笔，主体居中向上伸，外围白底可裁。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "623045149",
+            "position": 4,
+            "title": "PNG,different school supplies, isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/png-different-school-supplies-isolated-on-white-background/623045149",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/23/04/51/360_F_623045149_4foCf6E4BFb1lN5N3kOt2NDYrI6yNfIK.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "直接相关",
+            "visual_observation": "笔记本堆、计算器和黄笔筒在下部连成静物横带，上方宽白；笔筒竖直，桌上是多类道具。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "353098955",
+            "position": 5,
+            "title": "Watercolor set with school and office supplies and tools. Backpack, globe, pencil, ruler, notebook, lunch, scissors, eraser, brush, medal, paper, bell, ball, soccer, numbers. Elements for decorations.",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-set-with-school-and-office-supplies-and-tools-backpack-globe-pencil-ruler-notebook-lunch-scissors-eraser-brush-medal-paper-bell-ball-soccer-numbers-elements-for-decorations/353098955",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/53/09/89/360_F_353098955_ubwNJC63A2h0b4GcEk6TmwAzhn9zGs60.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "预览未返回可读文件",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "575634615",
+            "position": 6,
+            "title": "Book and pencil icon, online learning, school study, learning subject and e-learning,  education concept. 3d render illustration transparency background",
+            "detail_url": "https://stock.adobe.com/my/images/book-and-pencil-icon-online-learning-school-study-learning-subject-and-e-learning-education-concept-3d-render-illustration-transparency-background/575634615",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/75/63/46/360_F_575634615_QxD0YVNNreRQIajaZRaVDNjZVdwhf6Hr.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "767954452",
+            "position": 7,
+            "title": "math formula book 3D Illustartion",
+            "detail_url": "https://stock.adobe.com/my/images/math-formula-book-3d-illustartion/767954452",
+            "preview_url": "https://t3.ftcdn.net/jpg/07/67/95/44/360_F_767954452_R7IdtlhbUZULK1nhucWFQwLxCvGW87Qk.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "216683347",
+            "position": 8,
+            "title": "Set of school items on white background.",
+            "detail_url": "https://stock.adobe.com/my/images/set-of-school-items-on-white-background/216683347",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/16/68/33/360_F_216683347_JdYZmngQZ3BelqBE30MkUiscwzuq3IlC.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "762003774",
+            "position": 9,
+            "title": "pencil holder 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/pencil-holder-3d-illustration/762003774",
+            "preview_url": "https://t4.ftcdn.net/jpg/07/62/00/37/360_F_762003774_cCmg6HuMVCmrhiVrxMJSg82OKUEGx5Gk.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "218573404",
+            "position": 10,
+            "title": "Back to school concept with objects on blackboard poster in doodle style.",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school-concept-with-objects-on-blackboard-poster-in-doodle-style/218573404",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/18/57/34/360_F_218573404_40ef7aGX3R1rXnChneGYnB8VMMaQxHHs.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "school supplies illustration",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:04+08:00",
+            "displayed_results": 1258,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "1,258 results for school supplies illustration in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "back to school banner",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=back+to+school+banner&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:13+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 158,
+        "cards": [
+          {
+            "asset_id": "623777610",
+            "position": 1,
+            "title": "School accessories on blue background with copy space. Ready for school concept. 3D Rendering, 3D Illustration",
+            "detail_url": "https://stock.adobe.com/my/images/school-accessories-on-blue-background-with-copy-space-ready-for-school-concept-3d-rendering-3d-illustration/623777610",
+            "preview_url": "https://t3.ftcdn.net/jpg/06/23/77/76/360_F_623777610_ZeNR7xOqHBTTor4GSFKYT6YiobEEP7Ie.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "直接相关",
+            "visual_observation": "蓝底横幅，闹钟、书本和彩笔聚在右下方，左侧空余约半幅适合横排标题。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "427207426",
+            "position": 2,
+            "title": "Back to School with school stationery in watercolor back to school banner",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school-with-school-stationery-in-watercolor-back-to-school-banner/427207426",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/27/20/74/360_F_427207426_8NYTUKsLqoMKktadNEk90bW3z4g1MsPL.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "直接相关",
+            "visual_observation": "纸纹背景边缘散布多种文具，中央已印开学英文，边缘较活跃且需后期另设文案。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "282200478",
+            "position": 3,
+            "title": "Back to school !",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school/282200478",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/82/20/04/360_F_282200478_KvjqJM2YHU7ooUXInMr33zZV6ZEY3YXD.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "部分相关",
+            "visual_observation": "青色砖墙中央用对话白圈和大号红黑字表达开学，无可独立挪动的文具或空版心。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "364266890",
+            "position": 4,
+            "title": "Back to school banner template witch 5 frame for photo. Can be used for flyer, poster, ads. Blue design with green text.",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school-banner-template-witch-5-frame-for-photo-can-be-used-for-flyer-poster-ads-blue-design-with-green-text/364266890",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/64/26/68/360_F_364266890_EuCzw737eloDIBGjIkQiqF16JNa5RX2V.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "部分相关",
+            "visual_observation": "左下为预印促销文案，右边预留白色菱形图片位，属于完整的横向广告样板。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1423292728",
+            "position": 5,
+            "title": "Fun and educational alphabet worksheet for kindergarten kids. Includes tracing, writing, and recognizing letters. Perfect for preschool learning and early literacy activities.",
+            "detail_url": "https://stock.adobe.com/my/images/fun-and-educational-alphabet-worksheet-for-kindergarten-kids-includes-tracing-writing-and-recognizing-letters-perfect-for-preschool-learning-and-early-literacy-activities/1423292728",
+            "preview_url": "https://t4.ftcdn.net/jpg/14/23/29/27/360_F_1423292728_TJ72TfDkhntL4Z168nfBg2ifvtIvc0AS.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "已尝试但预览失败",
+            "preview_failure": "连接超时（HTTP 000，curl 28）",
+            "evidence_level": "仅标题或元数据"
+          },
+          {
+            "asset_id": "884442221",
+            "position": 6,
+            "title": "Stack of books with an open book on top",
+            "detail_url": "https://stock.adobe.com/my/images/stack-of-books-with-an-open-book-on-top/884442221",
+            "preview_url": "https://t3.ftcdn.net/jpg/08/84/44/22/360_F_884442221_hvurJWDjUVpPl0IfsopagJWWFVKhtTgl.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "280972487",
+            "position": 7,
+            "title": "Creative background, inscription Back to school, elements of education and space for text in the background. 3D illustration, 3D rendering",
+            "detail_url": "https://stock.adobe.com/my/images/creative-background-inscription-back-to-school-elements-of-education-and-space-for-text-in-the-background-3d-illustration-3d-rendering/280972487",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/80/97/24/360_F_280972487_mbXGOoxgqh9kT8eZ4BAI6zHftbSpuXiW.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "218959023",
+            "position": 8,
+            "title": "Back to school",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school/218959023",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/18/95/90/360_F_218959023_u1P891zHCgARAVf6GE0eH5wWRG1nJD13.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "284818580",
+            "position": 9,
+            "title": "Cartoon cute colorful hand drawn doodles School background",
+            "detail_url": "https://stock.adobe.com/my/images/cartoon-cute-colorful-hand-drawn-doodles-school-background/284818580",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/84/81/85/360_F_284818580_NE211O5gU29cjTuJvxTAShh1EY5vY7Ll.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "545214199",
+            "position": 10,
+            "title": "Autumn seamless transparent background with long horizontal border made of falling autumn golden, red and orange colored leaves isolated on transparent background. Hello autumn png",
+            "detail_url": "https://stock.adobe.com/my/images/autumn-seamless-transparent-background-with-long-horizontal-border-made-of-falling-autumn-golden-red-and-orange-colored-leaves-isolated-on-transparent-background-hello-autumn-png/545214199",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/45/21/41/360_F_545214199_gbZLY3dC6ZhXyZKlwQrHBSHmaizBiijV.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Education",
+            "query": "back to school banner",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:13+08:00",
+            "displayed_results": 158,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "158 results for back to school banner in images"
+        ],
+        "visible_supply_status": "可见样本"
+      },
+      {
+        "category": "Education",
+        "query": "classroom newsletter background",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=classroom+newsletter+background&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:21+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [
+          {
+            "asset_id": "1356691555",
+            "position": 1,
+            "title": "Back to school. Watercolor hand-drawn frame with globe, stack of books, paper,. brush, felt-tip pen and autumn leaves. Cute school compositions for kids",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school-watercolor-hand-drawn-frame-with-globe-stack-of-books-paper-brush-felt-tip-pen-and-autumn-leaves-cute-school-compositions-for-kids/1356691555",
+            "preview_url": "https://t4.ftcdn.net/jpg/13/56/69/15/360_F_1356691555_NQ927Fp4JhtmFJDcsGGFrPeYuHbiWXhQ.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "竖版白底，地球仪、书与叶置于左下，纸笔与叶置于右上，中心可排正文但边角被两组插画占用。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "1274221001",
+            "position": 2,
+            "title": "School supplies border clipart. Back to school border. Educational borders and frames. Teacher school border design. Border frame for kids",
+            "detail_url": "https://stock.adobe.com/my/images/school-supplies-border-clipart-back-to-school-border-educational-borders-and-frames-teacher-school-border-design-border-frame-for-kids/1274221001",
+            "preview_url": "https://t3.ftcdn.net/jpg/12/74/22/10/360_F_1274221001_dx5iGa13ozSvgw0udd4SZ3omLcI8r8dD.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "细波线围成四边页框，右下矗立一支铅笔，内部白底适合通知。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "586748701",
+            "position": 3,
+            "title": "Background for school, school theme, school doodles, inscription in a notebook, training, lessons, time for training, Set of school tools, set of education icons, back to school",
+            "detail_url": "https://stock.adobe.com/my/images/background-for-school-school-theme-school-doodles-inscription-in-a-notebook-training-lessons-time-for-training-set-of-school-tools-set-of-education-icons-back-to-school/586748701",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/86/74/87/360_F_586748701_kPJrPm0VZeXKcwqKLAXiO9xf11rdmcAx.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "背包、钟表和书本形成近满幅下边框，并沿两侧向上爬升，中央打开供题文。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "279286902",
+            "position": 4,
+            "title": "school frame, frame of school objects, digital clipart of school supplies, card, letter",
+            "detail_url": "https://stock.adobe.com/my/images/school-frame-frame-of-school-objects-digital-clipart-of-school-supplies-card-letter/279286902",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/79/28/69/360_F_279286902_hP0Wvo5d7jNQbS7Wn2JRJAv0w7H1uisR.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "左下地球仪、校车等组成低边，右上进入另一组文具，中央立出大矩形白区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "246052809",
+            "position": 5,
+            "title": "School  accessories. Watercolor education background",
+            "detail_url": "https://stock.adobe.com/my/images/school-accessories-watercolor-education-background/246052809",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/46/05/28/360_F_246052809_2nXELnqJMYeGzD8R0s7TedX43zUIOzdH.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "直接相关",
+            "visual_observation": "青色纸底上剪刀、三角尺和字母沿四周分布，上中有留白但下部点缀包围。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "279605427",
+            "position": 6,
+            "title": "Creative white education sketch",
+            "detail_url": "https://stock.adobe.com/my/images/creative-white-education-sketch/279605427",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/79/60/54/360_F_279605427_C3zVbFX2SkagxPJKXsUzTc0IABleiXcl.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "621043101",
+            "position": 7,
+            "title": "back to school background element",
+            "detail_url": "https://stock.adobe.com/my/images/back-to-school-background-element/621043101",
+            "preview_url": "https://t4.ftcdn.net/jpg/06/21/04/31/360_F_621043101_2MexaZhzH4sQ5w3zno0aXHvBajHYRJ9m.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "589821458",
+            "position": 8,
+            "title": "Hippie groovy photo  png   in simple linear style - design template - square social media post frame",
+            "detail_url": "https://stock.adobe.com/my/images/hippie-groovy-photo-png-in-simple-linear-style-design-template-square-social-media-post-frame/589821458",
+            "preview_url": "https://t3.ftcdn.net/jpg/05/89/82/14/360_F_589821458_RYJFBDQ6wE5KEJbEXio40tncAVZlZsJz.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "286069088",
+            "position": 9,
+            "title": "Watercolor rectangular school frame with cute animals",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-rectangular-school-frame-with-cute-animals/286069088",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/86/06/90/360_F_286069088_D7Glw0Id7qbKf8KFbWs9Uv0VYIquAQQD.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "52486457",
+            "position": 10,
+            "title": "The framing for misc usage - for the children",
+            "detail_url": "https://stock.adobe.com/my/images/the-framing-for-misc-usage-for-the-children/52486457",
+            "preview_url": "https://t3.ftcdn.net/jpg/00/52/48/64/360_F_52486457_oos89BltsJK4xS5LQEzVrIgCvI0hldlQ.jpg",
+            "site_match_status": "相关结果",
+            "category": "Education",
+            "query": "classroom newsletter background",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:21+08:00",
+            "displayed_results": "UNKNOWN",
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "We couldn't find any exact matches for classroom newsletter background. Related results are shown below."
+        ],
+        "visible_supply_status": "仅相关结果"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "reusable shopping bag illustration",
+        "query_kind": "宽词",
+        "search_url": "https://stock.adobe.com/my/search?k=reusable+shopping+bag+illustration&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:29+08:00",
+        "media_filter": "Illustrations",
+        "sort": "UNKNOWN",
+        "displayed_results": 26,
+        "cards": [
+          {
+            "asset_id": "574105306",
+            "position": 1,
+            "title": "Green shopping bag identity mock-up item template transparent background. Mockup green tote bag fabric for shopping, mock up canvas bag isolated.",
+            "detail_url": "https://stock.adobe.com/my/images/green-shopping-bag-identity-mock-up-item-template-transparent-background-mockup-green-tote-bag-fabric-for-shopping-mock-up-canvas-bag-isolated/574105306",
+            "preview_url": "https://t4.ftcdn.net/jpg/05/74/10/53/360_F_574105306_M6CxDhYdShfPP1WQ64S9qSiwEUZhwb6b.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "直接相关",
+            "visual_observation": "一只深绿宽侧购物袋独立居中，提手落在正面，强调产品样机与包面；没有携带或折叠关系。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "475796929",
+            "position": 2,
+            "title": "No plastic, plastic free concept. Square frame with flat cartoon style illustration of mesh eco bags, vegetables isolated on white background. Hand drawn string shopper fresh vegetarian organic food",
+            "detail_url": "https://stock.adobe.com/my/images/no-plastic-plastic-free-concept-square-frame-with-flat-cartoon-style-illustration-of-mesh-eco-bags-vegetables-isolated-on-white-background-hand-drawn-string-shopper-fresh-vegetarian-organic-food/475796929",
+            "preview_url": "https://t4.ftcdn.net/jpg/04/75/79/69/360_F_475796929_AtjA5mFdGVbqRNkGdUV8EN0OuvK1Rt70.jpg",
+            "site_match_status": "UNKNOWN",
+            "preview_previous_attempt": "初次无 HTTP 响应",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "直接相关",
+            "visual_observation": "网袋与蔬果沿四周形成满边框，中心纯白可放文字；适合无塑食品活动但与低位的一开一折袋关系不同。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "282907411",
+            "position": 3,
+            "title": "Watercolor paper bag with vegetables, fruits, bread. Illustration isolated on white. Hand drawn eco friendly shopping package perfect for trendy design, label, logo, postcard, wallpaper, icon, emblem",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-paper-bag-with-vegetables-fruits-bread-illustration-isolated-on-white-hand-drawn-eco-friendly-shopping-package-perfect-for-trendy-design-label-logo-postcard-wallpaper-icon-emblem/282907411",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/82/90/74/360_F_282907411_q2c3otOLg0lhIExSPbU0d1GBszgoGQXw.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "部分相关",
+            "visual_observation": "面包、带叶蔬菜从棕纸袋口冒出形成中心静物；购物情境清楚，纸袋材质与重复帆布不同。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "395492150",
+            "position": 4,
+            "title": "Blank tote bag mock up design on white background. 3d rendering, 3d illustration",
+            "detail_url": "https://stock.adobe.com/my/images/blank-tote-bag-mock-up-design-on-white-background-3d-rendering-3d-illustration/395492150",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/95/49/21/360_F_395492150_YzTHgPEcI4zQXBWBpVlIT9pPzdF7X5Yv.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "直接相关",
+            "visual_observation": "蓝色薄帆布袋平放于灰底，提手在上，整体供加印图案，不能直接说明收纳状态。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "271562262",
+            "position": 5,
+            "title": "Shopping Tote Bags with different handles, Mockup with fabric texture isolated on white background",
+            "detail_url": "https://stock.adobe.com/my/images/shopping-tote-bags-with-different-handles-mockup-with-fabric-texture-isolated-on-white-background/271562262",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/71/56/22/360_F_271562262_0dxTNXFNieQxGnoZH8L7x60tksXQz2zp.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "直接相关",
+            "visual_observation": "四只直立袋按颜色与把手横向等距排列，目的是比较外形样机；没有同袋状态变化或宣传标题区。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "402139808",
+            "position": 6,
+            "title": "感染症予防対策　新しい生活様式（買い物）　セット",
+            "detail_url": "https://stock.adobe.com/my/images/%E6%84%9F%E6%9F%93%E7%97%87%E4%BA%88%E9%98%B2%E5%AF%BE%E7%AD%96%E3%80%80%E6%96%B0%E3%81%97%E3%81%84%E7%94%9F%E6%B4%BB%E6%A7%98%E5%BC%8F%EF%BC%88%E8%B2%B7%E3%81%84%E7%89%A9%EF%BC%89%E3%80%80%E3%82%BB%E3%83%83%E3%83%88/402139808",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/02/13/98/360_F_402139808_13MLzue7V7oAopaOoE23ProNiGYfiJJZ.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "325632969",
+            "position": 7,
+            "title": "String shopping bag with vegetables - watercolor hand drawn clipart isolated on white background. Onion, artichoke, salad, persimmon from market. Zero waste lifestyle, eco-friendly accessories.",
+            "detail_url": "https://stock.adobe.com/my/images/string-shopping-bag-with-vegetables-watercolor-hand-drawn-clipart-isolated-on-white-background-onion-artichoke-salad-persimmon-from-market-zero-waste-lifestyle-eco-friendly-accessories/325632969",
+            "preview_url": "https://t4.ftcdn.net/jpg/03/25/63/29/360_F_325632969_czSu24slrWCmAdSGH7yqZrVm1NfCCpae.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "68038991",
+            "position": 8,
+            "title": "watercolor white fabric bag isolated",
+            "detail_url": "https://stock.adobe.com/my/images/watercolor-white-fabric-bag-isolated/68038991",
+            "preview_url": "https://t4.ftcdn.net/jpg/00/68/03/89/360_F_68038991_cVAuvFbEbTReOLZjNSQahWMCkPyFRTlt.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "305686841",
+            "position": 9,
+            "title": "eco-friendly shopping bag. zero waste",
+            "detail_url": "https://stock.adobe.com/my/images/eco-friendly-shopping-bag-zero-waste/305686841",
+            "preview_url": "https://t3.ftcdn.net/jpg/03/05/68/68/360_F_305686841_zJrUENPqOV95iuE5MMdMdp5UFdmqXdWN.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          },
+          {
+            "asset_id": "408259842",
+            "position": 10,
+            "title": "Net bag doodle illustration earth friendly living",
+            "detail_url": "https://stock.adobe.com/my/images/net-bag-doodle-illustration-earth-friendly-living/408259842",
+            "preview_url": "https://t3.ftcdn.net/jpg/04/08/25/98/360_F_408259842_PkWiTaUYOyKT7SzbHg0cfrwiLk0PtO98.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "reusable shopping bag illustration",
+            "media_filter": "Illustrations",
+            "sort": "UNKNOWN",
+            "captured_at": "2026-12-18T05:03:29+08:00",
+            "displayed_results": 26,
+            "match_status": "UNKNOWN",
+            "visual_observation": "UNKNOWN",
+            "preview_state": "仅标题或元数据"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "26 results for reusable shopping bag illustration in images",
+          "We found few exact matches for reusable shopping bag illustration. Related results are shown below."
+        ],
+        "visible_supply_status": "页面混排相近结果"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "reusable bag campaign",
+        "query_kind": "用途词",
+        "search_url": "https://stock.adobe.com/my/search?k=reusable+bag+campaign&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:42+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": "UNKNOWN",
+        "cards": [],
+        "capture_status": "公开页面未提取到卡片",
+        "page_headings": [],
+        "visible_supply_status": "UNKNOWN"
+      },
+      {
+        "category": "Sustainability and Environment",
+        "query": "plastic free shopping poster",
+        "query_kind": "补查用途与近似构图",
+        "search_url": "https://stock.adobe.com/my/search?k=plastic+free+shopping+poster&filters%5Bcontent_type%3Aillustration%5D=1&order=relevance",
+        "captured_at": "2026-12-18T05:03:48+08:00",
+        "media_filter": "Illustrations",
+        "sort": "Relevance",
+        "displayed_results": 2,
+        "cards": [
+          {
+            "asset_id": "262344064",
+            "position": 1,
+            "title": "Plastic free 3d illustration rendering lettering. Save planet concept. Creative idea for banners, stickers, posters and social media posts. Blue purple tones and daylight illumination. Cartoon style.",
+            "detail_url": "https://stock.adobe.com/my/images/plastic-free-3d-illustration-rendering-lettering-save-planet-concept-creative-idea-for-banners-stickers-posters-and-social-media-posts-blue-purple-tones-and-daylight-illumination-cartoon-style/262344064",
+            "preview_url": "https://t3.ftcdn.net/jpg/02/62/34/40/360_F_262344064_hagTlsXZGnJv6NGxW6PwxDevwPj6Z5F6.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "plastic free shopping poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:48+08:00",
+            "displayed_results": 2,
+            "match_status": "部分相关",
+            "visual_observation": "蓝色立体无塑文字加透明效果装饰，主体居中靠文字表达环保，没有购物袋或入口提醒构图。",
+            "preview_state": "已打开并完成视觉核对"
+          },
+          {
+            "asset_id": "270736996",
+            "position": 2,
+            "title": "Hand drawn bring your own cup poster. Modern lettering quote for eco-friendly cafe banner. Zero waste and plastic free. raster format.",
+            "detail_url": "https://stock.adobe.com/my/images/hand-drawn-bring-your-own-cup-poster-modern-lettering-quote-for-eco-friendly-cafe-banner-zero-waste-and-plastic-free-raster-format/270736996",
+            "preview_url": "https://t4.ftcdn.net/jpg/02/70/73/69/360_F_270736996_lmoLvzcIg379CSqZkMZC5PRX1yONU7g6.jpg",
+            "site_match_status": "UNKNOWN",
+            "category": "Sustainability and Environment",
+            "query": "plastic free shopping poster",
+            "media_filter": "Illustrations",
+            "sort": "Relevance",
+            "captured_at": "2026-12-18T05:03:48+08:00",
+            "displayed_results": 2,
+            "match_status": "误匹配",
+            "visual_observation": "深绿底中间是带英文的咖啡杯，宣传自带杯。可对照行为提示，主体与购物袋不符。",
+            "preview_state": "已打开并完成视觉核对"
+          }
+        ],
+        "capture_status": "取得页面卡片",
+        "page_headings": [
+          "2 results for plastic free shopping poster in images"
+        ],
+        "visible_supply_status": "可见样本"
+      }
+    ],
+    "sampling": {
+      "rule": "每词采集第一页前10个服务器渲染卡位。视觉计划每词前3张，单卡词看全部。若重复则按同词后续未看卡补位。再从前10名追加最多2张有助于识别与候选重叠的卡片。对无法清楚辨认的JPG保留失败记录。确定的预览都逐张打开；总览合成只用于核对，其他素材仅标题或元数据。",
+      "queries": [
+        {
+          "query": "mountain landscape illustration",
+          "asset_ids": [
+            "1655915438",
+            "552883907",
+            "76654160",
+            "195982998",
+            "250244587"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "query": "mountain hiking poster",
+          "asset_ids": [
+            "316784412",
+            "931408996",
+            "269162749",
+            "354498533",
+            "162070643"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "outdoor adventure banner",
+          "asset_ids": [
+            "406125275",
+            "218334917",
+            "282369746",
+            "419545559"
+          ],
+          "positions": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "calendar icon",
+          "asset_ids": [
+            "591925493",
+            "951972229",
+            "612616091",
+            "891472797",
+            "258684786"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "event schedule illustration",
+          "asset_ids": [
+            "323019611",
+            "560179188",
+            "569975735",
+            "947560521",
+            "974227977"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "calendar reminder banner",
+          "asset_ids": [
+            "216473885",
+            "269274732",
+            "276788181",
+            "592493738",
+            "252409815"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "school supplies illustration",
+          "asset_ids": [
+            "594839269",
+            "620904507",
+            "559144351",
+            "623045149",
+            "353098955"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "back to school banner",
+          "asset_ids": [
+            "623777610",
+            "427207426",
+            "282200478",
+            "364266890",
+            "1423292728"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "classroom newsletter background",
+          "asset_ids": [
+            "1356691555",
+            "1274221001",
+            "586748701",
+            "279286902",
+            "246052809"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "reusable shopping bag illustration",
+          "asset_ids": [
+            "574105306",
+            "475796929",
+            "282907411",
+            "395492150",
+            "271562262"
+          ],
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "query": "reusable bag campaign",
+          "asset_ids": [],
+          "positions": []
+        },
+        {
+          "query": "plastic free shopping poster",
+          "asset_ids": [
+            "262344064",
+            "270736996"
+          ],
+          "positions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "additional_sampling": [],
+      "preview_retry_rule": "无 HTTP 响应的预览可选作一次低频重试。优先重试帮助鉴别宽词近邻的条目。遇到验证、限流或封锁停止访问受阻页面。",
+      "external_scope": "零售与学校的外部来源用于核对买家任务，本轮预览统计仅计 Adobe。",
+      "query_retry_note": "reusable bag campaign 无可提取卡。以预定样本为主，对支持或排除候选最关键的超时项复查一次，保留同一素材的跨词记录。"
+    },
+    "statistics": {
+      "raw_cards": 102,
+      "unique_assets": 97,
+      "preview_attempted": 51,
+      "preview_completed": 41,
+      "preview_failed_or_unclear": 10,
+      "preview_not_attempted": 46,
+      "visual_coverage_percent": 42.3,
+      "per_category": {
+        "Nature": {
+          "raw_cards": 30,
+          "unique_assets": 28,
+          "preview_attempted": 14,
+          "preview_completed": 11,
+          "preview_failed_or_unclear": 3,
+          "not_attempted": 14,
+          "coverage_percent": 39.3
+        },
+        "Icons": {
+          "raw_cards": 30,
+          "unique_assets": 27,
+          "preview_attempted": 15,
+          "preview_completed": 10,
+          "preview_failed_or_unclear": 5,
+          "not_attempted": 12,
+          "coverage_percent": 37.0
+        },
+        "Education": {
+          "raw_cards": 30,
+          "unique_assets": 30,
+          "preview_attempted": 15,
+          "preview_completed": 13,
+          "preview_failed_or_unclear": 2,
+          "not_attempted": 15,
+          "coverage_percent": 43.3
+        },
+        "Sustainability and Environment": {
+          "raw_cards": 12,
+          "unique_assets": 12,
+          "preview_attempted": 7,
+          "preview_completed": 7,
+          "preview_failed_or_unclear": 0,
+          "not_attempted": 5,
+          "coverage_percent": 58.3
+        }
+      },
+      "repeated_ids": {
+        "195982998": 2,
+        "316784412": 2,
+        "891472797": 2,
+        "734460831": 2,
+        "974227977": 2
+      }
+    },
+    "history": {
+      "verified_main": "9ac0df3fe1c153c3f25e672d99ca8c052258456c",
+      "incoming_files": 159,
+      "incoming_assets": 1211,
+      "legacy_test_files": 8,
+      "legacy_test_entries": 40,
+      "production_files": 4,
+      "production_assets": 20,
+      "schema_example_excluded": true,
+      "confirmed_rejections": 11,
+      "page_exclusion_rows": 244,
+      "history_gap": "可访问的队列及研究页均读取。按历史队列、研究页档案和已知 11 项拒绝案例复核主题、主体轮廓、布局及用途。未同步本地稿件、后台投稿和未公开审核材料不在可核对范围。"
+    },
+    "limitations": "reusable bag campaign 未提取素材卡，classroom newsletter background 只有可见卡、结果总数未知。可重复购物袋宽词排序未获确认。图片预览、外部用途和结果数不能反推销量、真实透明、无缝或原图细节。历史范围不包括未同步稿件和未公开审核。",
+    "official_hub_signal": "Adobe Artist Hub 的可复用图示、布局及物件需求支持做通用清楚的单任务构图；各选题需求独立验证。",
+    "category_rotation_evidence": {
+      "Nature": "2026-12-16",
+      "Icons": "2026-12-16",
+      "Education": "2026-12-16",
+      "Sustainability and Environment": "2026-12-15"
+    },
+    "external_visual_evidence": [],
+    "contract_verification": "从 GitHub main 快照直接读取并执行当前契约，尽管当前契约允许更多比例，本轮仍遵循用户的 16:9 或 9:16 规则；AST 只在内存验证副本中使用。",
+    "checked_contract_and_reference": [
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/contracts.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/stock_pipeline/queue_ids.py",
+      "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261125_r084508.json"
+    ],
+    "candidates": [
+      {
+        "candidate_id": "C01",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Open Valley Below a Long Alpine Shelf",
+        "target_buyer": "公园与旅行设计团队",
+        "design_reuse_cases": [
+          "山地活动横幅",
+          "景区季刊封面"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "将低矮草坡与长岩架接成两段，远山只占后缘，右上留信息",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "活动用途明确，须补证不与 Mountain Ridges Above an Open Mist Basin 的近似地貌和层次重合",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "公园与旅行设计团队可在山地活动横幅、景区季刊封面使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "将低矮草坡与长岩架接成两段，远山只占后缘，右上留信息",
+          "decision": "活动用途明确，须补证不与 Mountain Ridges Above an Open Mist Basin 的近似地貌和层次重合"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261213_r050125.json"
+        ]
+      },
+      {
+        "candidate_id": "C02",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Low Mountain Saddle with an Open Sky Banner",
+        "target_buyer": "徒步活动和户外零售",
+        "design_reuse_cases": [
+          "周末活动页",
+          "春季装备活动页首"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "让两个山峰跨接成平缓马鞍，山体压低便于长标题",
+        "topic_score": 83,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "低山叠层在市场及历史广泛可见，尚需区别版式结构",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "徒步活动和户外零售可在周末活动页、春季装备活动页首使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "让两个山峰跨接成平缓马鞍，山体压低便于长标题",
+          "decision": "低山叠层在市场及历史广泛可见，尚需区别版式结构"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C03",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Snowline and Meadow in a Two Zone Cover",
+        "target_buyer": "公园教育与户外编辑",
+        "design_reuse_cases": [
+          "宣传手册封面",
+          "活动推文"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "让雪线沿单侧山体落到低草甸，左保留视觉上独立的正文区",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "无具体路线图，横幅用途待在独立设计样例中验证",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "公园教育与户外编辑可在宣传手册封面、活动推文使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "让雪线沿单侧山体落到低草甸，左保留视觉上独立的正文区",
+          "decision": "无具体路线图，横幅用途待在独立设计样例中验证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C04",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Mountain Silhouettes around a Campground Notice",
+        "target_buyer": "营地与旅游部门",
+        "design_reuse_cases": [
+          "预约海报",
+          "营地欢迎页"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "把远山压缩成不对称的两段轮廓，用草场承载公告",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需核对真实营地宣传是否采用该留白和读图关系",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "营地与旅游部门可在预约海报、营地欢迎页使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "把远山压缩成不对称的两段轮廓，用草场承载公告",
+          "decision": "需核对真实营地宣传是否采用该留白和读图关系"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C05",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Two Layers of Foothills for a Spring Walking Page",
+        "target_buyer": "徒步组织与公园",
+        "design_reuse_cases": [
+          "郊游报名页",
+          "季刊页首"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "将前景两层丘陵分开，空天移到右中及全宽上段",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "缺独立买家任务，与本轮 C02 的低山留白接近",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "徒步组织与公园可在郊游报名页、季刊页首使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "将前景两层丘陵分开，空天移到右中及全宽上段",
+          "decision": "缺独立买家任务，与本轮 C02 的低山留白接近"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C06",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "High Rocky Ridges with Central Mist",
+        "target_buyer": "风景媒体和公园",
+        "design_reuse_cases": [
+          "游客指南",
+          "风景横幅"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "把远山分成几层，保留低雾与空盆",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Mountain Ridges Above an Open Mist Basin 已覆盖雾盆与岩脊主体",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "风景媒体和公园可在游客指南、风景横幅使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "把远山分成几层，保留低雾与空盆",
+          "decision": "旧 Mountain Ridges Above an Open Mist Basin 已覆盖雾盆与岩脊主体"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261213_r050125.json"
+        ]
+      },
+      {
+        "candidate_id": "C07",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Trail Sign at a Meadow Junction",
+        "target_buyer": "户外教育设计师",
+        "design_reuse_cases": [
+          "步道导览",
+          "入园须知首页"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "让标志在近处与两条明显草路形成单视角",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已覆盖岔路与标志",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "户外教育设计师可在步道导览、入园须知首页使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "让标志在近处与两条明显草路形成单视角",
+          "decision": "旧 Trail Marker Aligned With One Branch of a Meadow Fork 已覆盖岔路与标志"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261204_r045803.json"
+        ]
+      },
+      {
+        "candidate_id": "C08",
+        "category": "Nature",
+        "base_topic": "山地景观与户外活动背景",
+        "theme": "Detachable Mountain Silhouette Layers",
+        "target_buyer": "户外内容和视频设计",
+        "design_reuse_cases": [
+          "视频远景",
+          "海报拼贴"
+        ],
+        "reference_asset_ids": [
+          "1655915438",
+          "552883907",
+          "250244587",
+          "316784412",
+          "931408996",
+          "269162749",
+          "354498533",
+          "162070643",
+          "406125275",
+          "218334917",
+          "282369746"
+        ],
+        "observed_useful_features": "宽天空和低山脊可放标题，高低层次便于缩图识别。",
+        "observed_similarity_risk": "居中峰谷、叠层岩脊和雾盆容易与历史风景构图重合。",
+        "distinctiveness": "各山脊分层绘制供自由叠合",
+        "topic_score": 73,
+        "score_breakdown": {
+          "买家效用": 18,
+          "需求覆盖与证据": 14,
+          "差异化": 7,
+          "构图可用性": 10,
+          "材质可信度": 9,
+          "4K可行性": 6,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "叠合需要真实透明通道",
+        "demand_context_sources": [
+          "https://www.nps.gov/subjects/trails/events.htm"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C01 至 C05 分别采用岩架、马鞍、雪线、两段轮廓和低丘，与历史雾盆及前轮森林留白对照。C06 与雾盆同构，C07 与旧岔路同构，C08 依赖透明。",
+        "score_reasoning": {
+          "task": "户外内容和视频设计可在视频远景、海报拼贴使用。",
+          "evidence": "美国国家公园管理局设置步道活动日历并提供导览徒步，说明活动报名和行前传播有实际任务。",
+          "difference": "各山脊分层绘制供自由叠合",
+          "decision": "叠合需要真实透明通道"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C09",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Two Calendar Leaves at the Foot of a Flyer",
+        "target_buyer": "社区活动和会务营销",
+        "design_reuse_cases": [
+          "日期变更公告",
+          "活动详情横幅"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "让两张空白日历叶前后错位，顶部留新旧日期说明",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要验证买家能否在现成栅格上分别标两处日期",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "社区活动和会务营销可在日期变更公告、活动详情横幅使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "让两张空白日历叶前后错位，顶部留新旧日期说明",
+          "decision": "需要验证买家能否在现成栅格上分别标两处日期"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C10",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Desk Calendar with a Broad Side Label Area",
+        "target_buyer": "会务与公共设施",
+        "design_reuse_cases": [
+          "预约活动标题页",
+          "场地通知"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "只画侧向台历边与一页空格，主日期由买家填入左方",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查日历图示在真实横幅中与可编辑日期的关系",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "会务与公共设施可在预约活动标题页、场地通知使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "只画侧向台历边与一页空格，主日期由买家填入左方",
+          "decision": "需查日历图示在真实横幅中与可编辑日期的关系"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C11",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Calendar Tab above an Open Event Field",
+        "target_buyer": "活动组织与校务",
+        "design_reuse_cases": [
+          "教室活动公告",
+          "社区日历头图"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "将单页悬挂标签压到上角，正文区保持同一色域",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "既有活动模板用法可查，单页是否足以传达日程仍待验证",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "活动组织与校务可在教室活动公告、社区日历头图使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "将单页悬挂标签压到上角，正文区保持同一色域",
+          "decision": "既有活动模板用法可查，单页是否足以传达日程仍待验证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C12",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Stacked Event Reminders beside a Title Panel",
+        "target_buyer": "营销与公共活动",
+        "design_reuse_cases": [
+          "培训公告",
+          "公益活动列表头图"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "用三张靠拢的不同宽便笺把提醒分级，标题位置靠左",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "视觉接近一般便笺或客服提醒，需查三层用途",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "营销与公共活动可在培训公告、公益活动列表头图使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "用三张靠拢的不同宽便笺把提醒分级，标题位置靠左",
+          "decision": "视觉接近一般便笺或客服提醒，需查三层用途"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C13",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "One Day Marker inside an Open Schedule Field",
+        "target_buyer": "社区运营与展馆",
+        "design_reuse_cases": [
+          "单日展览公告",
+          "内部活动通知"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "将强调日的圆标记与单月格拆成不同区域，让版式朝同一日期聚焦",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "栅格日期区可能限制更换日期的灵活性",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "社区运营与展馆可在单日展览公告、内部活动通知使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "将强调日的圆标记与单月格拆成不同区域，让版式朝同一日期聚焦",
+          "decision": "栅格日期区可能限制更换日期的灵活性"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C14",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Calendar and Pencil under Deadline Pressure",
+        "target_buyer": "办公室与学生服务",
+        "design_reuse_cases": [
+          "截止日期提示",
+          "考试报名提醒"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "让笔被两个不同尺寸的日期方块夹住",
+        "topic_score": 74,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Calendar Blocks Squeezing a Pencil 已覆盖受压铅笔与日历",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "办公室与学生服务可在截止日期提示、考试报名提醒使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "让笔被两个不同尺寸的日期方块夹住",
+          "decision": "旧 Calendar Blocks Squeezing a Pencil 已覆盖受压铅笔与日历"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261129_r045845.json"
+        ]
+      },
+      {
+        "candidate_id": "C15",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Detachable Calendar and Bell Symbol Set",
+        "target_buyer": "视觉设计与活动运营",
+        "design_reuse_cases": [
+          "自主排期页面",
+          "活动图标叠加"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "将日历和铃铛拆成两个可独立重组的符号",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 6,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "独立组件需要真实透明通道",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "视觉设计与活动运营可在自主排期页面、活动图标叠加使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "将日历和铃铛拆成两个可独立重组的符号",
+          "decision": "独立组件需要真实透明通道"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C16",
+        "category": "Icons",
+        "base_topic": "日历与活动提醒图示",
+        "theme": "Calendar Fold and Quiet Upper Margin",
+        "target_buyer": "场馆运营和企业人事",
+        "design_reuse_cases": [
+          "月报首页",
+          "部门活动预告"
+        ],
+        "reference_asset_ids": [
+          "951972229",
+          "612616091",
+          "891472797",
+          "258684786",
+          "323019611",
+          "947560521",
+          "974227977",
+          "216473885",
+          "592493738",
+          "252409815"
+        ],
+        "observed_useful_features": "日历外轮廓、翻页和色块可提示日期。",
+        "observed_similarity_risk": "双环台历、铃铛及单数字居中画面在样本里重复，栅格成品的日期可编辑性也受限。",
+        "distinctiveness": "以翻起的一个角表现日历动作，文字沿左中排列",
+        "topic_score": 79,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需验证翻页轮廓与普通备忘纸的可识别差别",
+        "demand_context_sources": [
+          "https://www.adobe.com/express/templates/calendar/event",
+          "https://www.adobe.com/express/templates/flyer/event",
+          "https://stock.adobe.com/pages/artisthub/get-inspired/design-assets-content-needs"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C09 至 C13 和 C16 对照日期表达、道具重组及编辑灵活性。C14 和历史夹笔版重复，C15 依赖透明。",
+        "score_reasoning": {
+          "task": "场馆运营和企业人事可在月报首页、部门活动预告使用。",
+          "evidence": "Adobe Express 提供活动日历、日程与活动传单，支持活动公告、预约和排期版式。",
+          "difference": "以翻起的一个角表现日历动作，文字沿左中排列",
+          "decision": "需验证翻页轮廓与普通备忘纸的可识别差别"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Open Pencil Pouch below a School Checklist Field",
+        "target_buyer": "教师、学校通讯编辑和文具营销",
+        "design_reuse_cases": [
+          "开学用品清单",
+          "班级通讯",
+          "学校欢迎海报"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "用半开的拉链笔袋统一零散文具，少量文具由同一袋口斜出，整体压在底部四分之一，顶中留清单与通知",
+        "topic_score": 91,
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "开学清单和班级通讯用途均有可追溯来源，低位笔袋改变叙事轮廓和实际版心",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "教师、学校通讯编辑和文具营销可在开学用品清单、班级通讯、学校欢迎海报使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "用半开的拉链笔袋统一零散文具，少量文具由同一袋口斜出，整体压在底部四分之一，顶中留清单与通知",
+          "decision": "开学清单和班级通讯用途均有可追溯来源，低位笔袋改变叙事轮廓和实际版心",
+          "material_and_4K": "用开学通知及双栏用品清单套版，检查充足的上方与中部留白。放大检查拉链弧线、笔尖、尺子直边和接触阴影。"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C18",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Two Supplies Trays with Space above",
+        "target_buyer": "课堂组织者与文具店",
+        "design_reuse_cases": [
+          "用品交接卡",
+          "班级指引"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "将用品归入两只窄盒，左右留分栏标签位置",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要用途证据区分 C17 与双收纳盒的独立价值",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "课堂组织者与文具店可在用品交接卡、班级指引使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "将用品归入两只窄盒，左右留分栏标签位置",
+          "decision": "需要用途证据区分 C17 与双收纳盒的独立价值"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C19",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Chalk and Eraser beneath a Classroom Note",
+        "target_buyer": "教师与小型学校",
+        "design_reuse_cases": [
+          "班级通讯",
+          "黑板主题欢迎页"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "用两段粉笔线引向下缘的板擦，上方保持少纹理",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "开学用途与普通黑板素材重合，需补清晰版式证据",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "教师与小型学校可在班级通讯、黑板主题欢迎页使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "用两段粉笔线引向下缘的板擦，上方保持少纹理",
+          "decision": "开学用途与普通黑板素材重合，需补清晰版式证据"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C20",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "School Ruler and Pencil in an Open Column",
+        "target_buyer": "文具经销商与校务",
+        "design_reuse_cases": [
+          "开学海报",
+          "用品捐赠说明"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "让短尺与铅笔构成左边窄竖列，右方用整列排项目",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "类似的边栏用品图样待排重，用品捐赠适配待验证",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "文具经销商与校务可在开学海报、用品捐赠说明使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "让短尺与铅笔构成左边窄竖列，右方用整列排项目",
+          "decision": "类似的边栏用品图样待排重，用品捐赠适配待验证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C21",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "One Empty Pocket in a School Supply Tray",
+        "target_buyer": "学校与儿童文具品牌",
+        "design_reuse_cases": [
+          "物品补充提醒",
+          "用品检查表"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "用一个空收纳格作为视觉提示，其他格只放低重心主体",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 8,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "空格概念需要短文案才能清楚传达，跨用途证据有限",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "学校与儿童文具品牌可在物品补充提醒、用品检查表使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "用一个空收纳格作为视觉提示，其他格只放低重心主体",
+          "decision": "空格概念需要短文案才能清楚传达，跨用途证据有限"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C22",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Vintage Compass and Notebook on the Right",
+        "target_buyer": "学校出版与培训",
+        "design_reuse_cases": [
+          "教学用品清单",
+          "新学年计划卡"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "在角上集中罗盘、钢笔和笔记本，左侧留白",
+        "topic_score": 75,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "旧 Vintage Back-to-School Brass Compass, Fountain Pen and Linen Notebook Flat-Lay Right-Anchor Hero Background 已覆盖",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "学校出版与培训可在教学用品清单、新学年计划卡使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "在角上集中罗盘、钢笔和笔记本，左侧留白",
+          "decision": "旧 Vintage Back-to-School Brass Compass, Fountain Pen and Linen Notebook Flat-Lay Right-Anchor Hero Background 已覆盖"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/agy_remix_image_bg_a_dualpeak_20261209_r211502.json"
+        ]
+      },
+      {
+        "candidate_id": "C23",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Printable Individual School Supplies Assets",
+        "target_buyer": "教师和视觉设计师",
+        "design_reuse_cases": [
+          "课件拼贴",
+          "练习册标注"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "将单件文具分拆为可调位置的组件",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 11,
+          "材质可信度": 8,
+          "4K可行性": 6,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "独立排列及叠层需要真实透明",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "教师和视觉设计师可在课件拼贴、练习册标注使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "将单件文具分拆为可调位置的组件",
+          "decision": "独立排列及叠层需要真实透明"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C24",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "theme": "Low Shelf of Notebooks below a Welcome Message",
+        "target_buyer": "校园营销与家校通讯",
+        "design_reuse_cases": [
+          "欢迎公告",
+          "图书角说明"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "用书脊和矮架形成底部水平区，上方放通知",
+        "topic_score": 78,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 2
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需区分旧 Stack of Hardcover Notebooks with Cloth Spines 的书脊主视觉",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "校园营销与家校通讯可在欢迎公告、图书角说明使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "用书脊和矮架形成底部水平区，上方放通知",
+          "decision": "需区分旧 Stack of Hardcover Notebooks with Cloth Spines 的书脊主视觉"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ]
+      },
+      {
+        "candidate_id": "C25",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Upright and Folded Reusable Totes below a Reminder",
+        "target_buyer": "零售门店、菜市场与社区宣传",
+        "design_reuse_cases": [
+          "入口自带袋提示",
+          "社区简报",
+          "菜市场宣传海报"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "以同种帆布袋的一开一折呈现可携带关系，袋型成组置底，空出上方宣导和门店信息",
+        "topic_score": 90,
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "APPROVED",
+        "decision_reason": "政府与零售宣传任务可查，开袋与折袋组合区别购物场景或单袋展示",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "零售门店、菜市场与社区宣传可在入口自带袋提示、社区简报、菜市场宣传海报使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "以同种帆布袋的一开一折呈现可携带关系，袋型成组置底，空出上方宣导和门店信息",
+          "decision": "政府与零售宣传任务可查，开袋与折袋组合区别购物场景或单袋展示",
+          "material_and_4K": "在店门和社区海报套版校验上部文案可读。核对同一袋型的把手缝合、折叠状态和袋口受重力形变，缩图需能看出是一开一折。"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C26",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Reusable Tote with Loose Produce at the Base",
+        "target_buyer": "市集与生鲜零售",
+        "design_reuse_cases": [
+          "购物袋宣传",
+          "农夫市集告示"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "将蔬果置于袋外并以曲线连接，外圈给文案",
+        "topic_score": 82,
+        "score_breakdown": {
+          "买家效用": 21,
+          "需求覆盖与证据": 16,
+          "差异化": 6,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与常见蔬菜漏出袋口的画面邻近，且旧市集、菜单用途重叠",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "市集与生鲜零售可在购物袋宣传、农夫市集告示使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "将蔬果置于袋外并以曲线连接，外圈给文案",
+          "decision": "与常见蔬菜漏出袋口的画面邻近，且旧市集、菜单用途重叠"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C27",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Canvas Tote inside a Low Checkout Niche",
+        "target_buyer": "零售门店与场馆运营",
+        "design_reuse_cases": [
+          "收银口立牌",
+          "朋友市场公告"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "以极窄的收银台轮廓定位，底部留放袋区",
+        "topic_score": 81,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 8,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需要证明与 SC-009 店内台面场景可区分且可跨零售复用",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "零售门店与场馆运营可在收银口立牌、朋友市场公告使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "以极窄的收银台轮廓定位，底部留放袋区",
+          "decision": "需要证明与 SC-009 店内台面场景可区分且可跨零售复用"
+        },
+        "known_rejection_source": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C28",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Two Reusable Bag Straps across a Quiet Border",
+        "target_buyer": "杂货店与生活方式编辑",
+        "design_reuse_cases": [
+          "环保专栏首图",
+          "包装提示卡"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "让两只不同手提带从底角引入，标题占中上",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 19,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "主体剪裁后识别受限，相似性与独立任务需补证",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "杂货店与生活方式编辑可在环保专栏首图、包装提示卡使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "让两只不同手提带从底角引入，标题占中上",
+          "decision": "主体剪裁后识别受限，相似性与独立任务需补证"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C29",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Market Basket and Folded Tote beside Open Copy",
+        "target_buyer": "市集商家和社区活动",
+        "design_reuse_cases": [
+          "市集海报",
+          "购物准备清单"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "让藤篮和折袋放同一地面，由远至近错开保留右上文案",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 13,
+          "材质可信度": 8,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "需查社区以外的通用用途，并与 C25 及旧藤编购物素材对照",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "市集商家和社区活动可在市集海报、购物准备清单使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "让藤篮和折袋放同一地面，由远至近错开保留右上文案",
+          "decision": "需查社区以外的通用用途，并与 C25 及旧藤编购物素材对照"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C30",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Watercolor Refill Counter with Multiple Jars",
+        "target_buyer": "环保零售与教育",
+        "design_reuse_cases": [
+          "自带容器活动",
+          "补充站指引"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "把瓶罐集中在低台，留说明文字",
+        "topic_score": 76,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 16,
+          "差异化": 3,
+          "构图可用性": 13,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 1
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "SC-009 Zero Waste Refill Station Watercolor Background 已覆盖补充台与水彩瓶罐",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "环保零售与教育可在自带容器活动、补充站指引使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "把瓶罐集中在低台，留说明文字",
+          "decision": "SC-009 Zero Waste Refill Station Watercolor Background 已覆盖补充台与水彩瓶罐"
+        },
+        "known_rejection_source": "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C31",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Independent Tote Cutouts for Store Collages",
+        "target_buyer": "店内营销和零售设计师",
+        "design_reuse_cases": [
+          "货架导示",
+          "促销拼贴"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "将三种无品牌袋各自分离供移动叠放",
+        "topic_score": 77,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 11,
+          "材质可信度": 9,
+          "4K可行性": 6,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision": "EXCLUDED",
+        "decision_reason": "需要真实透明通道和多件独立资产",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "店内营销和零售设计师可在货架导示、促销拼贴使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "将三种无品牌袋各自分离供移动叠放",
+          "decision": "需要真实透明通道和多件独立资产"
+        },
+        "public_similarity_sources": []
+      },
+      {
+        "candidate_id": "C32",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "theme": "Reusable Tote Hung above an Empty Shelf",
+        "target_buyer": "社区团队和零售门店",
+        "design_reuse_cases": [
+          "自带袋提示",
+          "社区报纸配图"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "以悬挂袋和空置低架解释携带准备，左侧留标题",
+        "topic_score": 80,
+        "score_breakdown": {
+          "买家效用": 20,
+          "需求覆盖与证据": 15,
+          "差异化": 7,
+          "构图可用性": 12,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 3
+        },
+        "decision": "WATCHLIST",
+        "decision_reason": "与旧 Cozy Entryway Bench with Scarf and Tote Bag 的悬挂收纳语义接近",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "社区团队和零售门店可在自带袋提示、社区报纸配图使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "以悬挂袋和空置低架解释携带准备，左侧留标题",
+          "decision": "与旧 Cozy Entryway Bench with Scarf and Tote Bag 的悬挂收纳语义接近"
+        },
+        "public_similarity_sources": [],
+        "closest_history_sources": [
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json"
+        ]
+      }
+    ],
+    "candidate_counts": {
+      "WATCHLIST": 21,
+      "EXCLUDED": 9,
+      "APPROVED": 2
+    },
+    "next_round": "轮换餐饮、时尚、背景及植物与花卉。先查日常饮品、衣物陈列、通用留白及春季纸品，再按用途和历史重叠缩小范围。"
+  },
+  "assets": [
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Open Pencil Pouch below a School Checklist Field",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "palette": "warm white, muted blue, marigold, sage, graphite",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K portrait illustration as an unlettered background for a school supply checklist, classroom newsletter, or back to school welcome poster. Place a soft canvas pencil pouch horizontally near the bottom edge and show its zipper partly open. Let two plain colored pencils and the end of a short wooden ruler emerge at different angles from the same opening. Place one small eraser beside the pouch to balance the low silhouette. Keep all supplies within the lower quarter and preserve the top and middle as continuous warm white paper for a title, two columns of checklist text, and a closing line supplied by the buyer. Use simple gouache shapes, visible woven fabric on the pouch, modest wood grain, and gentle light from the upper left. Deliver one opaque 9:16 raster composition. Keep the ruler unmarked and every object free of words, logos, labels, and characters.",
+      "negative_prompt": "letters, numbers, measuring marks, logos, watermark, school insignia, floating objects, malformed zipper, unconnected seam, scattered stationery in copy space, books, hands, device screens, transparent background, mockup frame",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C17",
+        "category": "Education",
+        "base_topic": "开学文具插画与课堂通知背景",
+        "target_buyer": "教师、学校通讯编辑和文具营销",
+        "design_reuse_cases": [
+          "开学用品清单",
+          "班级通讯",
+          "学校欢迎海报"
+        ],
+        "reference_asset_ids": [
+          "594839269",
+          "620904507",
+          "559144351",
+          "623045149",
+          "623777610",
+          "427207426",
+          "282200478",
+          "364266890",
+          "1356691555",
+          "1274221001",
+          "586748701",
+          "279286902",
+          "246052809"
+        ],
+        "observed_useful_features": "用品集中在边缘时可腾出标题和正文区。",
+        "observed_similarity_risk": "满边框、散排文具、书堆或开学字样易与现存方向重叠。",
+        "distinctiveness": "用半开的拉链笔袋统一零散文具，少量文具由同一袋口斜出，整体压在底部四分之一，顶中留清单与通知",
+        "score_breakdown": {
+          "买家效用": 24,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "开学清单和班级通讯用途均有可追溯来源，低位笔袋改变叙事轮廓和实际版心",
+        "demand_context_sources": [
+          "https://www.canva.com/newsletters/templates/classroom/",
+          "https://www.adobe.com/express/templates/worksheet/student-supply-list",
+          "https://www.canva.com/templates/s/school-supplies/"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C17 以同一笔袋承载文具，C18 用两个托盘，C19 以板擦为锚点，C20 用侧边直列，C21 强调一个空格，C22 与旧稿同构，C23 需透明，C24 与旧书脊重叠。",
+        "score_reasoning": {
+          "task": "教师、学校通讯编辑和文具营销可在开学用品清单、班级通讯、学校欢迎海报使用。",
+          "evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+          "difference": "用半开的拉链笔袋统一零散文具，少量文具由同一袋口斜出，整体压在底部四分之一，顶中留清单与通知",
+          "decision": "开学清单和班级通讯用途均有可追溯来源，低位笔袋改变叙事轮廓和实际版心",
+          "material_and_4K": "用开学通知及双栏用品清单套版，检查充足的上方与中部留白。放大检查拉链弧线、笔尖、尺子直边和接触阴影。"
+        },
+        "public_similarity_sources": [],
+        "demand_evidence": "Canva 提供课堂通讯和开学模板，Adobe Express 提供学生用品清单。学校和教培可复用同一无字底图。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/school-bag-with-supplies/594839269",
+          "https://stock.adobe.com/my/images/colorful-school-stationery-supplies-on-transparent-background-png-bottom-border-applicable-for-posters-announcements-advertising-education-daycare-preschool-back-to-school-shopping-sale-3d/620904507",
+          "https://stock.adobe.com/my/images/metal-pencil-holder-with-school-supplies-on-transparent-background/559144351",
+          "https://stock.adobe.com/my/images/png-different-school-supplies-isolated-on-white-background/623045149",
+          "https://stock.adobe.com/my/images/school-accessories-on-blue-background-with-copy-space-ready-for-school-concept-3d-rendering-3d-illustration/623777610",
+          "https://stock.adobe.com/my/images/back-to-school-with-school-stationery-in-watercolor-back-to-school-banner/427207426",
+          "https://stock.adobe.com/my/images/back-to-school/282200478",
+          "https://stock.adobe.com/my/images/back-to-school-banner-template-witch-5-frame-for-photo-can-be-used-for-flyer-poster-ads-blue-design-with-green-text/364266890",
+          "https://stock.adobe.com/my/images/back-to-school-watercolor-hand-drawn-frame-with-globe-stack-of-books-paper-brush-felt-tip-pen-and-autumn-leaves-cute-school-compositions-for-kids/1356691555",
+          "https://stock.adobe.com/my/images/school-supplies-border-clipart-back-to-school-border-educational-borders-and-frames-teacher-school-border-design-border-frame-for-kids/1274221001",
+          "https://stock.adobe.com/my/images/background-for-school-school-theme-school-doodles-inscription-in-a-notebook-training-lessons-time-for-training-set-of-school-tools-set-of-education-icons-back-to-school/586748701",
+          "https://stock.adobe.com/my/images/school-frame-frame-of-school-objects-digital-clipart-of-school-supplies-card-letter/279286902",
+          "https://stock.adobe.com/my/images/school-accessories-watercolor-education-background/246052809"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/agy_remix_image_bg_a_dualpeak_20261209_r211502.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261216_r050123.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 144,
+        "production_visual_checks_and_scoring": "用开学通知及双栏用品清单套版，检查充足的上方与中部留白。放大检查拉链弧线、笔尖、尺子直边和接触阴影。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。使用无标识的普通文具和帆布袋，未沿用已有品牌图形和商品外观。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "rating_notes": [
+          "文具购买、用品清单及招生宣传共享一幅画",
+          "开学和班级通讯模板支持需求",
+          "用打开的笔袋约束全部主要文具",
+          "留足标题、清单和说明的连续版心",
+          "拉链、织物和木杆有明确可核对细节",
+          "少量主体利于高分辨率",
+          "开学周期加常青班级通讯",
+          "与本轮双袋环保图有单袋与双态的区别"
+        ],
+        "known_case_crosscheck": "Adobe 620904507 用拟人书包和分列文具占满底边，594839269 是居中直立包，559144351 用网眼笔筒形成竖直文具束。新案以同一个低位的横向半开笔袋作为唯一主视觉，让笔和尺从同一个口伸出，并为真实的双栏清单保留完整纵向空间。旧 Fanned Classroom Folders beside an Open Title Field 是错页文件夹，旧 Vintage Back-to-School Brass Compass, Fountain Pen and Linen Notebook Flat-Lay Right-Anchor Hero Background 为右置复古文具平铺，旧 Two Open Books on a Shared Reading Bench 用一高一低的两个开本表达共读。主体、物件关系、竖版及用途均有差异。"
+      }
+    },
+    {
+      "asset_type": "commercial_background",
+      "domain": "Commercial Background",
+      "theme": "Upright and Folded Reusable Totes below a Reminder",
+      "source_type": "EVERGREEN_COMMERCIAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "palette": "warm cream, dusty teal, natural cotton, soft moss, muted tan",
+      "status": "APPROVED",
+      "topic_finder_version": "commercial_background_v1",
+      "prompt": "Create a 4K portrait commercial background for a grocery entrance reminder, a market newsletter, or a community campaign encouraging reusable shopping bags. Build a single grounded still life across the lower third. On the right, show an upright empty cotton tote with a broad stitched opening and two soft handles attached at credible points. Beside it, nearer the left edge, set a folded tote of the same construction, with one handle gently tucked beneath the folds. The two states should read immediately as ready to carry and easy to bring along. Keep the upper half and central area as uninterrupted warm cream space for a headline, short explanation, and store details. Use restrained matte gouache, small woven cotton details, and coherent soft morning shadows underneath both objects. Deliver one opaque 9:16 raster image with no lettering, brand marks, signage, people, groceries, recycling symbols, or printed bag graphics.",
+      "negative_prompt": "text, labels, logos, watermark, printed tote art, handles fused together, floating bag, random pockets, grocery pile, checkout equipment, people, hands, plastic film, recycling emblem, clutter in copy area, transparent background",
+      "aspect_ratio": "9:16",
+      "resolution": "4K",
+      "remove_background": false,
+      "research": {
+        "candidate_id": "C25",
+        "category": "Sustainability and Environment",
+        "base_topic": "可重复购物袋宣传插画",
+        "target_buyer": "零售门店、菜市场与社区宣传",
+        "design_reuse_cases": [
+          "入口自带袋提示",
+          "社区简报",
+          "菜市场宣传海报"
+        ],
+        "reference_asset_ids": [
+          "574105306",
+          "475796929",
+          "282907411",
+          "395492150",
+          "271562262",
+          "262344064",
+          "270736996"
+        ],
+        "observed_useful_features": "布袋、提把及轮廓可以小尺寸识别，样机可说明材料表现。",
+        "observed_similarity_risk": "标准单袋正视样机和露菜购物袋会与常见供给相似。",
+        "distinctiveness": "以同种帆布袋的一开一折呈现可携带关系，袋型成组置底，空出上方宣导和门店信息",
+        "score_breakdown": {
+          "买家效用": 23,
+          "需求覆盖与证据": 18,
+          "差异化": 8,
+          "构图可用性": 14,
+          "材质可信度": 9,
+          "4K可行性": 9,
+          "时效": 5,
+          "组合多样性": 4
+        },
+        "decision_reason": "政府与零售宣传任务可查，开袋与折袋组合区别购物场景或单袋展示",
+        "demand_context_sources": [
+          "https://cuyahogacounty.gov/sustainability/initiatives/byobag/communications-toolkit",
+          "https://extapps.dec.ny.gov/fs/programs/press/PlasticBagBan/plasticbagbanposter-FINAL.pdf#page=1"
+        ],
+        "external_visual_references": [],
+        "same_round_similarity_check": "C25 用同种袋的一开一折，C26 蔬果、C27 收银龛、C28 手提带、C29 藤篮与袋、C32 悬挂袋方向均与其区分。C30 与 SC-009 冲突，C31 依赖透明。",
+        "score_reasoning": {
+          "task": "零售门店、菜市场与社区宣传可在入口自带袋提示、社区简报、菜市场宣传海报使用。",
+          "evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+          "difference": "以同种帆布袋的一开一折呈现可携带关系，袋型成组置底，空出上方宣导和门店信息",
+          "decision": "政府与零售宣传任务可查，开袋与折袋组合区别购物场景或单袋展示",
+          "material_and_4K": "在店门和社区海报套版校验上部文案可读。核对同一袋型的把手缝合、折叠状态和袋口受重力形变，缩图需能看出是一开一折。"
+        },
+        "public_similarity_sources": [],
+        "demand_evidence": "Cuyahoga County 提供自带袋宣传工具及零售商指南，纽约州发布自带购物袋海报。零售和社区均有具体传播任务。",
+        "reference_urls": [
+          "https://stock.adobe.com/my/images/green-shopping-bag-identity-mock-up-item-template-transparent-background-mockup-green-tote-bag-fabric-for-shopping-mock-up-canvas-bag-isolated/574105306",
+          "https://stock.adobe.com/my/images/no-plastic-plastic-free-concept-square-frame-with-flat-cartoon-style-illustration-of-mesh-eco-bags-vegetables-isolated-on-white-background-hand-drawn-string-shopper-fresh-vegetarian-organic-food/475796929",
+          "https://stock.adobe.com/my/images/watercolor-paper-bag-with-vegetables-fruits-bread-illustration-isolated-on-white-hand-drawn-eco-friendly-shopping-package-perfect-for-trendy-design-label-logo-postcard-wallpaper-icon-emblem/282907411",
+          "https://stock.adobe.com/my/images/blank-tote-bag-mock-up-design-on-white-background-3d-rendering-3d-illustration/395492150",
+          "https://stock.adobe.com/my/images/shopping-tote-bags-with-different-handles-mockup-with-fabric-texture-isolated-on-white-background/271562262",
+          "https://stock.adobe.com/my/images/plastic-free-3d-illustration-rendering-lettering-save-planet-concept-creative-idea-for-banners-stickers-posters-and-social-media-posts-blue-purple-tones-and-daylight-illumination-cartoon-style/262344064",
+          "https://stock.adobe.com/my/images/hand-drawn-bring-your-own-cup-poster-modern-lettering-quote-for-eco-friendly-cafe-banner-zero-waste-and-plastic-free-raster-format/270736996"
+        ],
+        "historical_comparison_sources": [
+          "https://docs.google.com/document/d/1_D-QBzmhaKmpC42T4hDLefIgOPQ96qHFauaBAm5BgaQ/edit",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/adobe_stock_crawler_queue_20261123_lifestyle_r03.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/agy_remix_image_commercial_w47r03_20261209_r170512.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/commercial_background_queue_2026W44_r02.json",
+          "https://github.com/KY-2000/google-img-generation/blob/main/queues/incoming/agy_icon_set_crawler_20261217_r110847.json"
+        ],
+        "priority_test": true,
+        "prompt_english_word_count": 145,
+        "production_visual_checks_and_scoring": "在店门和社区海报套版校验上部文案可读。核对同一袋型的把手缝合、折叠状态和袋口受重力形变，缩图需能看出是一开一折。",
+        "hard_gates": {
+          "明确任务": "通过",
+          "来源可追溯": "通过",
+          "实质原创": "通过",
+          "适合不透明4K": "通过",
+          "IP或品牌风险": "未发现。使用无标识的普通文具和帆布袋，未沿用已有品牌图形和商品外观。",
+          "已知相似性复核": "通过，见本项对照理由和附链接。"
+        },
+        "rating_notes": [
+          "社区、商户和市场均可作入口提醒",
+          "政府海报与零售传播工具存在",
+          "同一袋型开折状态放同一地面",
+          "主体底部有完整文字区",
+          "帆布受重力、袋柄和接地阴影可检验",
+          "结构简单便于高分辨率",
+          "常年宣导可复用",
+          "与旧货架和补充站不同"
+        ],
+        "known_case_crosscheck": "Adobe 574105306 是单个深绿直立样机，395492150 是未折的平放单袋，271562262 是四种把手的直立对照，282907411 是载蔬果的纸袋。新案是一只提包形状的一开一折，落在同一承托面上。旧 Cozy Entryway Bench with Scarf and Tote Bag 是室内长凳布置，SC-009 Zero Waste Refill Station Watercolor Background 以店内台面和瓶罐分装为核心，另有四图标组以循环主题展示独立符号。这次用袋子自身状态表达便携，空白上半可排入口提示与活动信息。"
+      }
+    }
+  ]
+}
