@@ -1,0 +1,71 @@
+{
+  "run_id": "TF_MANUAL_ICON_20261216_r165305",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-16T16:53:05+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "icon_set",
+    "batch_notes": "Four deduplicated, text-free 2x2 minimalist commercial icon-set concepts planned for 2026-12-16 with a 2027-01 to 2027-03 commercial lead window: one TREND concept anchored directly in live Google Trends rising pattern signals (damask pattern +33.3%, gingham pattern +12.5%, block print +4.8%), two SEASONAL concepts targeting peak January wellness resets and February Valentine boutique gifting, and one high-sell-through EVERGREEN B2B clean-energy concept for Q1 ESG reporting. Aspect ratios span 1:1, 4:3, 3:4, and 16:9 to match distinct buyer deliverables while avoiding every historical theme and prohibited topic.",
+    "trends_files": [
+      "google_trends_20261207_r114533.json"
+    ],
+    "human_review_required": true,
+    "cli_usage": {
+      "task_id": "PLAN_IMAGE_AGY_20261216_r091528",
+      "tool": "agy",
+      "models_used": [
+        "gemini-4-neon-xhigh"
+      ],
+      "calls": 1,
+      "num_turns": 1,
+      "input_tokens": 21951,
+      "cached_tokens": 0,
+      "output_tokens": 11017,
+      "thinking_tokens": 9916,
+      "total_tokens": 32968,
+      "duration_seconds": 94.333,
+      "usage_source": "reported"
+    }
+  },
+  "assets": [
+    {
+      "domain": "Textile & Apparel Design",
+      "theme": "Textile Print & Pattern Design",
+      "source_type": "TREND",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "icon_1": "folded gingham fabric swatch",
+      "icon_2": "carved damask print block",
+      "icon_3": "open tailor shears",
+      "icon_4": "wooden thread spool",
+      "palette": "indigo navy, terracotta clay, warm ochre, sage green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Square 1:1 icon pack for independent fashion studios, custom fabric storefronts, craft workshop landing pages, and textile design portfolio grids.",
+        "differentiation_reason": "Focuses on clean minimalist 2D apparel and surface-printmaking iconography without overlapping historical workshop photography, pottery tiles, or leatherworking themes.",
+        "trend_signal": "Directly backed by live US Google Trends rising momentum in damask pattern (+33.3%), leopard print (+21.0%), gingham pattern (+12.5%), and block print (+4.8%)."
+      }
+    },
+    {
+      "domain": "Boutique Gifting & Floristry",
+      "theme": "Valentine Florist & Gift Boutique",
+      "source_type": "SEASONAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "icon_1": "wrapped tulip bouquet",
+      "icon_2": "ribbon tied gift box",
+      "icon_3": "faceted diamond ring",
+      "icon_4": "chocolate dipped strawberry",
+      "palette": "crimson rose, blush pink, warm gold, deep plum",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Vertical 3:4 icon sheet tailored for mobile e-commerce gift categories, florist delivery apps, boutique jewelry promos, and seasonal email marketing headers.",
+        "differentiation_reason": "Delivers four unmistakable, text-free romantic retail icons with distinct geometric silhouettes, filling a Valentine gap untouched by historical holiday border themes.",
+        "trend_signal": "Positioned squarely inside the 6-to-14-week seasonal lead window ahead of February 14, 2027 Valentine retail, floral, and confectionery campaigns."
+      },
+      "aspect_ratio": "3:4"
+    }
+  ]
+}
