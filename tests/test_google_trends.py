@@ -735,7 +735,27 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             self.assertEqual(gt.KNOWN_CATEGORY_NAMES[1117], "Film & TV Production")
             self.assertEqual(gt.KNOWN_CATEGORY_NAMES[211], "Online Video")
 
+    def test_stylized_presets_seven_day_ttl_and_rss_filters(self):
+        self.assertIn("icon_sets_stylized", gt.KEYWORD_PRESETS)
+        self.assertIn("stylized_discover_seeds", gt.KEYWORD_PRESETS)
+        self.assertEqual(len(gt.KEYWORD_PRESETS["icon_sets_stylized"]), 15)
+        self.assertEqual(len(gt.KEYWORD_PRESETS["stylized_discover_seeds"]), 10)
+        self.assertEqual(gt.DEFAULT_CACHE_TTL_SECONDS, 604800.0)
+        parsed = cli.parse_args([])
+        self.assertEqual(parsed.cache_ttl_hours, 168.0)
+
+        # Stylized 2D/3D cues should be promoted to CANDIDATE
+        for title in ("3d clay icon set", "kawaii sticker pack", "isometric vector icons"):
+            classified = gt.classify_rss_item({"title": title, "news_items": []})
+            self.assertEqual(classified["commercial_fit"], "CANDIDATE", f"expected CANDIDATE for {title!r}")
+
+        # Observed sports/entertainment/lottery noise should be demoted to NOISE
+        for title in ("la mansion vip tabla", "ketua jurulatih baru", "hot fm live", "magnum 4d result"):
+            classified = gt.classify_rss_item({"title": title, "news_items": []})
+            self.assertEqual(classified["commercial_fit"], "NOISE", f"expected NOISE for {title!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

@@ -75,7 +75,7 @@ param(
 
     [string]$TrendsGeo = "US",
 
-    [string]$ImageTrendsPreset = "",
+    [string]$ImageTrendsPreset = "stylized_discover_seeds",
 
     [string]$VideoTrendsPreset = "",
 
@@ -280,7 +280,7 @@ try {
         try {
             $imageTrendsPath = $null
             if (-not $SkipTrends) {
-                $trendsArgs = @("tools/fetch_google_trends.py", "--backend", "trendspyg", "--geo", $TrendsGeo, "--skip-rss", "--quiet")
+                $trendsArgs = @("tools/fetch_google_trends.py", "--backend", "trendspyg", "--gprop", "images", "--geo", $TrendsGeo, "--skip-rss", "--skip-categories", "--include-related", "--quiet")
                 if ($ImageTrendsPreset) {
                     $trendsArgs += @("--preset", $ImageTrendsPreset)
                 }

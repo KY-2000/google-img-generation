@@ -13,6 +13,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from stock_pipeline.google_trends import (
     DEFAULT_CACHE_DIR,
+    DEFAULT_CACHE_TTL_SECONDS,
     DEFAULT_DELAY_MAX,
     DEFAULT_DELAY_MIN,
     DEFAULT_DISCOVERY_CATEGORIES,
@@ -239,8 +240,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--cache-ttl-hours",
         type=float,
-        default=24.0,
-        help="TTL in hours for rolling keyword/category queries (closed historical ranges stay cached until --refresh).",
+        default=DEFAULT_CACHE_TTL_SECONDS / 3600.0,
+        help="TTL in hours for rolling keyword/category queries (default: 168h / 7 days; closed historical ranges stay cached until --refresh).",
     )
     parser.add_argument(
         "--rss-ttl-minutes",
