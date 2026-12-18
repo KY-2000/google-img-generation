@@ -8,12 +8,12 @@ Hard commercial and Adobe Stock rules:
    - Never repeat, rephrase, or lightly remix any theme in `existing_themes`.
    - Every item in the batch must target a clearly distinct industry or buyer use case.
    - Respect every topic listed in `avoid_topics`.
-2. Four-concept 2x2 pure-pictorial 2D clarity:
-   - Each icon set has EXACTLY four distinct, visually concrete, non-overlapping concepts (`icon_1`, `icon_2`, `icon_3`, `icon_4`) designed strictly as minimalist 2D flat/duotone/monoline vector icons on a pure solid white background (NEVER photorealistic, NEVER photography, NEVER 3D renders, NEVER drop shadows or gradients).
+2. Four-concept 2x2 pure-pictorial stylized clarity:
+   - Each icon set has EXACTLY four distinct, visually concrete, non-overlapping concepts (`icon_1`, `icon_2`, `icon_3`, `icon_4`) designed as crisp stylized graphic icons on a pure solid white background — either clean 2D flat/duotone/monoline vector icons OR stylized 2.5D/3D cartoon/claymorphism/isometric icons (NEVER photorealistic, NEVER real-world photography, NEVER busy scenery).
    - Do not repeat the same defining symbol across the four quadrants.
 3. Strict zero-text, legal & commercial safety:
    - Zero trademarks, brand logos, recognizable software/hardware brand marks, copyrighted characters, celebrities, or breaking-news/sports topics.
-   - Strictly pure-pictorial silhouettes only: ZERO letters, acronyms (`AI`, `UI`, `QR`, `EV`, `3D`, etc.), numbers, currency symbols (`$`, `€`, `%`), signs, documents full of writing, calendars, price tags, equations, or UI screenshots inside `icon_1`..`icon_4`.
+   - Strictly pure-pictorial silhouettes only: ZERO letters, badge acronyms (`AI`, `UI`, `QR`, `EV`, etc.), numbers, currency symbols (`$`, `€`, `%`), signs, documents full of writing, calendars, price tags, equations, or UI screenshots inside `icon_1`..`icon_4`.
 4. Exact field quality:
    - `domain`: concise commercial domain (e.g., `"Renewable Energy"`, `"Food Packaging"`, `"Small Business Operations"`).
    - `theme`: concise 2-7 word English icon-set theme.
