@@ -29,7 +29,7 @@ DEFAULT_DELAY_MIN = 3.0
 DEFAULT_DELAY_MAX = 6.0
 DEFAULT_RELATED_DELAY_MIN = 7.0
 DEFAULT_RELATED_DELAY_MAX = 10.0
-DEFAULT_CACHE_TTL_SECONDS = 86400.0
+DEFAULT_CACHE_TTL_SECONDS = 604800.0  # 7 days (168h) for rolling commercial design trends
 DEFAULT_RSS_TTL_SECONDS = 1800.0
 DEFAULT_BACKOFF_BASE_SECONDS = 5.0
 DEFAULT_MAX_RETRIES = 2
@@ -306,6 +306,39 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
         "cherry blossom video",
         "snow falling background",
     ),
+    "icon_sets_stylized": (
+        # Batch 1: 2D Vector & Designer Icon Sets
+        "flat vector icons",
+        "duotone icon set",
+        "monoline icons",
+        "minimalist vector icons",
+        "line art icon pack",
+        # Batch 2: Stylized 2.5D & 3D Cartoon / Clay / Isometric Icons
+        "3d clay icons",
+        "isometric icon set",
+        "cute 3d cartoon icons",
+        "claymorphism illustration",
+        "kawaii sticker icons",
+        # Batch 3: 2D Commercial Illustrations & Surface Patterns
+        "botanical watercolor clipart",
+        "editorial gouache illustration",
+        "seamless floral pattern",
+        "risograph print illustration",
+        "linocut botanical art",
+    ),
+    "stylized_discover_seeds": (
+        # 10 broad non-photorealistic stylized seeds (2 batches of 5) for trendspyg rising-query discovery
+        "vector icons",
+        "3d icons",
+        "isometric illustration",
+        "cute stickers",
+        "watercolor clipart",
+        "claymation",
+        "seamless pattern",
+        "botanical illustration",
+        "flat illustration",
+        "kawaii clipart",
+    ),
     "video_discover_seeds": (
         # 10 broad stock-video seeds (2 batches of 5) for fast rising-query discovery on Web or YouTube
         "stock video",
@@ -329,7 +362,9 @@ _RSS_SPORTS_OR_NEWS_RE = re.compile(
     r"vs\.?|nfl|nba|mlb|nhl|ncaa|ufc|wwe|fifa|uefa|epl|f1|gp|grand prix|"
     r"premier league|champions league|europa league|la liga|serie a|bundesliga|ligue 1|eredivisie|"
     r"football|basketball|soccer|baseball|hockey|cricket|tennis|golf|boxing|"
-    r"odds|playoffs|standings|score|scores|highlights|week \d+|"
+    r"odds|playoffs|standings|score|scores|live score|matchday|highlights|week \d+|transfer|"
+    r"tabla|jurulatih|hot fm|horoscope|lottery|toto|4d|magnum|weather|forecast|"
+    r"box office|net worth|obituary|scandal|gossip|tariff|"
     r"espn|yahoo sports|cbs sports|fox sports|bein sports|bleacher report|"
     r"election|senate|congress|parliament|president|minister|immigration|council tax|steuerfahndung|"
     r"lawsuit|arrested|indicted|shooting|murder|earthquake|crash|flight status|pokemon|pokémon|"
@@ -345,8 +380,10 @@ _RSS_COMMERCIAL_CUE_RE = re.compile(
     r"floral|flower|rose|botanical|leaves|leaf|nature|garden|plant|"
     r"coffee|matcha|tea|bakery|pastry|cake|dessert|recipe|cooking|food|drink|cafe|"
     r"wedding|invitation|greeting|card|gift|packaging|wrapping|party|decor|interior|"
-    r"wallpaper|background|pattern|texture|illustration|watercolor|aesthetic|design|craft|art|"
-    r"minimalist|vintage|retro|pastel|wellness|yoga|spa|travel|"
+    r"wallpaper|background|pattern|texture|illustration|watercolor|gouache|linocut|risograph|"
+    r"icon|icons|vector|clipart|sticker|stickers|cartoon|clay|claymation|claymorphism|"
+    r"isometric|kawaii|chibi|doodle|origami|crochet|plush|pixel art|"
+    r"aesthetic|design|craft|art|minimalist|vintage|retro|pastel|wellness|yoga|spa|travel|"
     r"footage|motion|timelapse|bokeh|cinematic|ambient|aurora|sunset|ocean|rain|snow|fireplace"
     r")\b",
     re.IGNORECASE,

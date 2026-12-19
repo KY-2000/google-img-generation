@@ -848,7 +848,10 @@ class DesktopStatsTabUITests(unittest.TestCase):
             window.update_idletasks()
 
             tab_titles = [app.main_tabs.tab(tab_id, "text") for tab_id in app.main_tabs.tabs()]
-            self.assertEqual(tab_titles, ["主题调研与提示词", "批量生图与上传", "批量视频生成与上传 (gflow)", "统计与失败重跑"])
+            self.assertEqual(
+                tab_titles,
+                ["主题调研与提示词", "批量生图与上传", "批量视频生成与上传 (gflow)", "统计与失败重跑", "定时任务 (Cron)"],
+            )
 
             # All Time metrics, separated model tables, provider pills & recovery counts
             tab = app.stats_tab

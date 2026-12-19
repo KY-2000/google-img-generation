@@ -140,7 +140,11 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
               gflow_browser_visibility=GFLOW_VISIBILITY_AUTO,
               gflow_browser_engine=GFLOW_ENGINE_PLAYWRIGHT,
               gflow_transport=GFLOW_TRANSPORT_AUTO,
-              gflow_reuse_project=True, prepare_only=False):
+              gflow_reuse_project=True,
+              prepare_only=False,
+              prefer_gflow=None,
+              gflow_only: bool = False,
+              skip_upload: bool = False):
     lanes = ("cloud", "local") if route == "both" else (route,)
     if prepare_only and route != "local":
         raise ValueError("Only the Local route supports preparation without upload.")
@@ -221,13 +225,18 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             options["metadata_chain"] = metadata_chain
         if metadata_unavailable is not None:
             options["metadata_unavailable"] = metadata_unavailable
+        if skip_upload:
+            options["skip_upload"] = True
         if lane == "local":
             options.update(pipeline_factory=lambda **kwargs: LocalStockPipeline(
                                should_stop=should_stop, text_encoder=text_encoder, image_quant=image_quant,
                                local_gpu_lock=local_gpu_lock, **kwargs),
                            image_model=LOCAL_IMAGE_MODELS[image_quant], receipt_subdir="local")
         else:
-            options.update(image_model=image_model, prefer_gflow=bool(image_model))
+            effective_prefer_gflow = bool(image_model) if prefer_gflow is None else bool(prefer_gflow)
+            options.update(image_model=image_model, prefer_gflow=effective_prefer_gflow)
+            if gflow_only:
+                options["gflow_only"] = True
             if gflow_pacing is not None:
                 options["gflow_pacing"] = gflow_pacing
             if gflow_profiles:

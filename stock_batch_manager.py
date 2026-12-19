@@ -905,6 +905,7 @@ class Desktop:
         self.planner_tab = None
         self.video_tab = None
         self.stats_tab = None
+        self.cron_tab = None
         self.offline_test = tk.BooleanVar(value=True)
         self.local_test = tk.BooleanVar(value=False)
         self.prepare_local = tk.BooleanVar(value=False)
@@ -1011,10 +1012,12 @@ class Desktop:
         self.batch_frame = ttk.Frame(self.main_tabs, padding=(6, 4))
         self.video_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
         self.stats_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
+        self.cron_frame = ttk.Frame(self.main_tabs, padding=(4, 4))
         self.main_tabs.add(self.planner_frame, text="主题调研与提示词")
         self.main_tabs.add(self.batch_frame, text="批量生图与上传")
         self.main_tabs.add(self.video_frame, text="批量视频生成与上传 (gflow)")
         self.main_tabs.add(self.stats_frame, text="统计与失败重跑")
+        self.main_tabs.add(self.cron_frame, text="定时任务 (Cron)")
         if sys.platform == "darwin":
             self.main_tabs.select(self.batch_frame)
 
@@ -1318,6 +1321,7 @@ class Desktop:
         ttk.Button(log_controls, text="Open ChatGPT + Copy Error Log",
                    command=self.open_error_in_chatgpt).pack(side="right")
 
+        from stock_pipeline.manager_cron_tab import CronSchedulerTab
         from stock_pipeline.manager_stats_tab import StatsRecoveryTab
 
         self.stats_tab = StatsRecoveryTab(
@@ -1326,6 +1330,11 @@ class Desktop:
             on_recover=self.start_recovery,
             get_upload_platform=lambda: UPLOAD_PLATFORMS[self.upload_platform.get()],
             is_busy=lambda: self.active or self.pushing or bool(self.task_draft),
+        )
+        self.cron_tab = CronSchedulerTab(
+            self.cron_frame,
+            ROOT,
+            on_log=self.append,
         )
         self.main_tabs.bind("<<NotebookTabChanged>>", self._on_main_tab_changed)
         self.upload_picker.bind("<<ComboboxSelected>>", lambda _event: self.stats_tab.refresh())
@@ -1363,8 +1372,11 @@ class Desktop:
         canvas.yview_scroll(delta, "units")
 
     def _on_main_tab_changed(self, _event=None):
-        if self.stats_tab is not None and self.main_tabs.select() == str(self.stats_frame):
+        selected = self.main_tabs.select()
+        if self.stats_tab is not None and selected == str(self.stats_frame):
             self.stats_tab.refresh()
+        elif self.cron_tab is not None and selected == str(self.cron_frame):
+            self.cron_tab.refresh()
 
     def reset_asset_cards(self, settings=None):
         from stock_pipeline.manager_progress import ProgressPanel

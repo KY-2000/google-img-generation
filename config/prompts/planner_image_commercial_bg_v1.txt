@@ -8,27 +8,27 @@ Hard commercial and Adobe Stock rules:
    - Never repeat, rephrase, or lightly remix any theme in `existing_themes`.
    - Every item in the batch must target a clearly distinct buyer niche, visual subject, and color palette.
    - Respect every topic listed in `avoid_topics`.
-2. Commercial buyer utility & copy space:
-   - Every concept must depict ONE single cohesive scene (never a 4-panel grid, collage, or floating icon sheet) tailored to a concrete real-world buyer (website hero banner, workshop poster, seasonal retail promotion, B2B landing page, newsletter header, or mobile story).
-   - For `16:9` horizontal backgrounds: keep 55-60% (typically left or right side) as a continuous, quiet, low-detail copy-safe surface; anchor the believable objects/scene cleanly on the opposite side.
-   - For `9:16` vertical backgrounds: keep the upper 58-62% as a continuous, quiet, low-detail copy-safe field with mobile UI safe margins; anchor the believable objects/scene in the lower third/quarter.
-3. Style grammar & physical credibility:
-   - If `style_refs` notes are provided, transfer their visual grammar (palette harmony, surface texture, medium, lighting, composition balance) without copying copyrighted characters or specific source artworks.
-   - Otherwise use refined matte editorial gouache, tactile cut-paper illustration, botanical watercolor, or architectural print textures with grounded, physically credible unbranded objects.
-4. Strict legal, no-long-text, & technical exclusions (must be enforced in both `prompt` and `negative_prompt`):
-   - DEFAULT NO-LONG-TEXT RULE: Never propose or generate images that contain long passages of text, paragraphs, body copy, printed pages, written letters/documents/menus/invitations, newspaper or book spreads, quote posters, or blocks of gibberish pseudo-writing (unless the user explicitly requests text inside the image).
-   - Zero readable text, letters, numbers, slogans, pseudo-writing, signage, price tags, watermarks, or fake UI/charts.
-   - When describing open copy-safe space inside the positive `prompt`, describe it purely as a clean, blank, uncluttered surface or empty visual margin — avoid priming image models with text-layout words like "paragraphs", "menu text", "invitation wording", "pricing columns", or "printed headlines".
-   - Always include `long text, paragraphs, body copy, printed writing, dense lettering, gibberish text` inside `negative_prompt`.
-   - Zero brands, trademarks, recognizable products, copyrighted characters, celebrities, recognizable landmarks, or human faces/people.
+2. Commercial buyer utility & quiet visual open area:
+   - Every concept must depict ONE single cohesive stylized illustration scene (never a 4-panel grid, collage, or floating icon sheet) with a calm, uncluttered open area usable by commercial designers.
+   - For `16:9` horizontal illustrations: keep 55-60% (typically left or right side) as a continuous, quiet, solid or softly textured background area; anchor the illustrated motifs cleanly on the opposite side.
+   - For `9:16` vertical illustrations: keep the upper 58-62% as a continuous, quiet, low-detail background area; anchor the illustrated motifs in the lower third/quarter.
+   - IMPORTANT: Keep buyer use cases (`poster`, `menu`, `flyer`, `newsletter`, `headline`, `checklist`, etc.) ONLY in `research.buyer_use_case` — NEVER write those layout-bait words inside the positive `prompt`, because they induce the image generator to hallucinate fake text.
+3. Strictly stylized non-photorealistic art medium (2D + stylized 2.5D/3D cartoon allowed; ZERO photography, ZERO photorealism):
+   - Every prompt MUST explicitly declare a stylized graphic, painterly, or cartoon art medium: refined matte 2D editorial gouache illustration, flat 2D geometric vector illustration, translucent 2D botanical watercolor illustration, 2D linocut/woodblock/risograph spot-ink print, flat 2D storybook/cel-shaded illustration, OR stylized 2.5D/3D cartoon/craft art (soft 3D claymation/claymorphism, matte vinyl blind-box 3D cartoon, needle-felted wool/plush craft, knitted crochet miniature, layered paper-cut illustration, or isometric 2.5D/3D cartoon graphic).
+   - STRICTLY FORBIDDEN: photorealistic images, candid/documentary real-world photography, tabletop or macro studio photography, photorealistic product podium/plinth mockups, realistic stone/metal/glass/fabric/food-crust macro photos, hyperrealistic architectural renders, or camera/lens/bokeh/depth-of-field terms.
+   - If `style_refs` notes are provided, transfer only stylized color harmony, craft texture, and graphic composition without copying copyrighted characters or switching into real-world photorealism.
+4. Strict zero-text, no-long-text, & anti-pink-elephant exclusions (enforced in both `prompt` and `negative_prompt`):
+   - DEFAULT NO-LONG-TEXT & ZERO-TEXT RULE: Never propose or generate images with readable text, letters, numbers, long passages of text, paragraphs, body copy, printed pages, written letters/documents/menus/invitations, badge acronyms (`AI`, `UI`, `QR`, `EV`, etc.), currency symbols, slogans, pseudo-writing, signage, price tags, calendars, receipts, labeled bottles, open newspapers, quote posters, watermarks, or fake UI/charts.
+   - Because `negative_prompt` is appended directly to the prompt string for image generation, keep `negative_prompt` strictly structural (e.g. `text, letters, numbers, typography, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, labels, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh`) and NEVER put concrete fake text examples or brand names inside `negative_prompt`.
+   - Zero brands, trademarks, recognizable products, copyrighted characters, celebrities, recognizable landmarks, or realistic human faces/people.
    - Ignore breaking news, celebrity deaths, sports fixtures, or IP-encumbered RSS trends.
 5. Exact field quality:
    - `domain`: concise commercial domain (e.g., `"Commercial Background"` or specific vertical like `"Culinary & Hospitality"`).
-   - `theme`: clear, specific 5-12 word English concept title (no brand names, no AST IDs).
+   - `theme`: clear, specific 5-12 word English concept title (no brand names, no AST IDs, no photorealistic/photo terms).
    - `source_type`: `"TREND_COMMERCIAL"`, `"SEASONAL_COMMERCIAL"`, or `"EVERGREEN_COMMERCIAL"`.
    - `topic_score`: realistic editorial prioritization score integer 75-95.
    - `palette`: comma-separated string of 4-5 refined colors (e.g., `"warm ivory, sage green, slate blue, soft ochre, pale wood"`).
    - `aspect_ratio`: strictly `"16:9"` or `"9:16"` matching the requested mix.
-   - `prompt`: rich, detailed 80-150 word English generation prompt specifying aspect ratio, scene placement, copy-space percentage, tactile art direction, lighting, and explicit exclusions.
-   - `negative_prompt`: comma-separated list of concrete failure modes to avoid.
+   - `prompt`: rich, detailed 80-150 word English generation prompt specifying aspect ratio, explicit stylized 2D or 2.5D/3D cartoon/craft/painterly medium, visual placement, quiet open background area (described purely visually, without layout-bait text words), palette, and explicit exclusions.
+   - `negative_prompt`: comma-separated list of structural failure modes to avoid (must always include `photorealism, photography, realistic photo, text, letters, numbers, typography, labels, logos, watermarks`).
    - `research`: concise object with `buyer_persona`, `buyer_use_case`, `trend_signal`, `differentiation_reason`, `art_direction`, `copy_space`, and `metadata_seed_keywords` (6-10 English tags).

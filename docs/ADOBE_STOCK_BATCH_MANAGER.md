@@ -411,6 +411,21 @@ the 45 MB batches. The Adobe upload wait for larger batches scales with size.
   locally may need to be retried. Do not run the manual pipeline or other
   upload jobs against the same assets while the manager is running.
 
+## Scheduled Cron Jobs (Windows & macOS)
+
+The **定时任务 (Cron)** tab manages any number of recurring scheduled jobs identically on Windows and macOS:
+
+- **Storage**: Saved locally in `output/stock_manager/cron_jobs.json` (one JSON store shared by the UI and CLI).
+- **Multiple runs per day**: Each job accepts multiple `HH:MM` time slots (e.g., `08:30, 14:30, 21:00`) plus weekday selection (`每天` / `工作日` / `周末` / custom days), and you can create as many independent jobs as needed.
+- **Configurable per job**:
+  - **Task type**: Image generation & upload (`generate`), Topic research & queue planning (`research`), or combined research + generation (`research_and_generate`).
+  - **Generation method**: `gflow` (cloud with saved fallback), `gflow_only` (zero paid Vertex API fallback), `vertex` (direct Vertex AI API), or `local` (MiniMax H3 `Q4`/`Q8`).
+  - **Target platform**: `Adobe Stock`, `Dreamstime`, or `both` (Adobe + Dreamstime sequentially), with optional draft upload toggle (never clicks final Submit).
+- **Native OS scheduler sync**:
+  - **Windows**: Registers/updates/removes multi-trigger tasks (`StockBatchManager_<job_id>`) in **Windows Task Scheduler** under your interactive user logon.
+  - **macOS**: Writes/loads/unloads native LaunchAgents (`~/Library/LaunchAgents/com.ky2000.stockbatchmanager.<job_id>.plist`) with multi-slot `StartCalendarInterval` arrays and `ProcessType: Interactive`.
+  - Both OS schedulers execute the identical cross-platform runner: `tools/run_scheduled_job.py --job-id <id>`, writing per-run logs to `output/stock_manager/cron_runs/<job_id>/`.
+
 ## Offline checks
 
 ~~~powershell
