@@ -1891,6 +1891,105 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
                 )
                 self.assertEqual(rc_img, 0)
 
+    def test_zero_token_theme_and_single_icon_dedup_and_clean_icon_templates(self):
+        # 1) Theme threshold 0.40 catches real multimodal logistics overlap that 0.72 missed
+        self.assertIsNotNone(
+            qp.find_theme_conflict(
+                "Global Multimodal Freight Logistics Icons",
+                ["Global Freight and Multimodal Supply Chain Four-Icon Set"],
+            )
+        )
+        # 2) Single-icon threshold 0.65 catches real gift-box overlap regardless of style adjective
+        self.assertIsNotNone(
+            qp.find_icon_conflict(
+                "ribbon-tied satin gift box",
+                ["ribbon tied gift box"],
+            )
+        )
+        self.assertIsNone(
+            qp.find_icon_conflict(
+                "porcelain matcha whisk bowl",
+                ["ribbon tied gift box"],
+            )
+        )
+
+        # 3) _assemble_and_validate_image_queue collects BOTH theme & single-icon collisions for one-shot repair
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            payload = {
+                "batch_notes": "test",
+                "items": [
+                    {
+                        "domain": "Seasonal",
+                        "theme": "Romantic Valentine Keepsake Icons",
+                        "source_type": "SEASONAL",
+                        "topic_score": 90,
+                        "icon_1": "ribbon-tied satin gift box",
+                        "icon_2": "ceramic heart candle holder",
+                        "icon_3": "wax-sealed love envelope",
+                        "icon_4": "botanical rose stem sprig",
+                        "palette": "blush pink, ruby red, cream",
+                        "research": {"buyer_use_case": "seasonal design"},
+                    },
+                    {
+                        "domain": "Logistics",
+                        "theme": "Global Multimodal Freight Logistics Icons",
+                        "source_type": "EVERGREEN",
+                        "topic_score": 88,
+                        "icon_1": "container cargo vessel",
+                        "icon_2": "rail freight locomotive",
+                        "icon_3": "pallet warehouse forklift",
+                        "icon_4": "barcode parcel carton",
+                        "palette": "deep navy, steel teal, warm ochre",
+                        "research": {"buyer_use_case": "logistics design"},
+                    },
+                ],
+            }
+            with self.assertRaises(qp.PlannerValidationError) as ctx:
+                qp._assemble_and_validate_image_queue(
+                    project_root=root,
+                    payload=payload,
+                    image_type="icon_set",
+                    count=2,
+                    allowed_aspects=["1:1"],
+                    existing_themes=["Global Freight and Multimodal Supply Chain Four-Icon Set"],
+                    existing_icons=["ribbon tied gift box"],
+                    trends_files=[],
+                    planner="agy",
+                    stamp="20261219_r000001",
+                )
+            msg = str(ctx.exception)
+            self.assertIn("ribbon-tied satin gift box", msg)
+            self.assertIn("Global Multimodal Freight Logistics Icons", msg)
+
+        # 4) Upgraded image_prompt_v1.txt and build_icon_set_prompt have zero uppercase headers / UI / no-3D conflicts
+        repo_root = Path(__file__).resolve().parents[1]
+        tpl = (repo_root / "config/prompts/image_prompt_v1.txt").read_text(encoding="utf-8")
+        for forbidden in ("THEME:", "TOP LEFT:", "BOTTOM RIGHT:", "DESIGN SYSTEM:", "STRICT CONSTRAINTS:", "no 3D", "UI"):
+            self.assertNotIn(forbidden, tpl)
+
+        p_clay, n_clay = qp.build_icon_set_prompt(
+            theme="Sculpted Clay Casual Footwear Icons",
+            icons=["high-top sneaker", "slip-on loafer", "canvas espadrille", "hiking boot"],
+            palette="warm cream, terracotta, sage, cobalt",
+            style="cute soft 3D claymation polymer clay illustration",
+        )
+        for forbidden in ("THEME:", "DESIGN SYSTEM:", "STRICT CONSTRAINTS:", "#FFFFFF", "1. high-top"):
+            self.assertNotIn(forbidden, p_clay)
+        self.assertNotIn("no 3D rendering", p_clay)
+        self.assertNotIn("3D render", n_clay)
+        self.assertIn("hyperrealistic 3D", n_clay)
+
+        p_flat, n_flat = qp.build_icon_set_prompt(
+            theme="Minimalist Botanical Apothecary Icons",
+            icons=["mortar pestle", "glass dropper bottle", "chamomile blossom", "ceramic jar"],
+            palette="deep sage, warm ivory, ochre",
+            style="clean 2D flat minimalist vector illustration",
+        )
+        self.assertIn("3D render", n_flat)
+        self.assertNotIn("THEME:", p_flat)
+
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,35 +1,7 @@
-Create ONE square commercial stock icon-set image containing EXACTLY FOUR separate icon groups in a precise 2x2 grid on a pure white background.
+Create ONE square commercial stock icon-set image containing EXACTLY FOUR separate icon groups in a precise 2x2 grid on a pure solid white background, illustrating {{THEME}}.
 
-THEME:
-{{THEME}}
+Arrange the four distinct pictorial icons cleanly across the four invisible quadrants with generous equal white margins around each emblem for effortless designer cutout: the upper-left icon depicts {{ICON_1}}; the upper-right icon depicts {{ICON_2}}; the lower-left icon depicts {{ICON_3}}; and the lower-right icon depicts {{ICON_4}}.
 
-TOP LEFT:
-{{ICON_1}}
+Render all four icons in one unified {{STYLE}} aesthetic with consistent optical scale, balanced visual weight, clean centered quadrant alignment, and a cohesive {{PALETTE}} palette. Each quadrant must present one clear, non-repeating pictorial concept without reusing the same defining symbol across quadrants.
 
-TOP RIGHT:
-{{ICON_2}}
-
-BOTTOM LEFT:
-{{ICON_3}}
-
-BOTTOM RIGHT:
-{{ICON_4}}
-
-DESIGN SYSTEM:
-{{STYLE}}
-
-Use front-facing construction, identical outline width, shared rounded geometry, equal visual density, equal canvas occupancy, equal margins, generous whitespace, and a limited cohesive {{PALETTE}} palette.
-
-SEMANTIC CLARITY:
-- each quadrant represents one recognizable concept
-- use the minimum necessary shapes
-- do not reuse the same defining symbol
-
-COMMERCIAL INTENT:
-- Adobe Stock, presentations, UI, training, marketing, and thumbnail readability
-
-STRICT CONSTRAINTS:
-- exactly four icon groups; no fifth icon, extra object, or duplicate icon
-- no text, title, labels, letters, numbers, code, logo, brand, trademark, or watermark
-- no fake UI, background scene, human figure, decorative filler, 3D, gradients, or floating badges
-- no arrows or connectors unless semantically essential
+Pure stylized pictorial illustration artwork only: zero divider lines, zero grid borders, zero boxes or frames, zero background scenery, zero photorealism or camera photography, zero realistic human faces, and strictly zero text, letters, numbers, captions, labels, logos, trademarks, or watermarks.
