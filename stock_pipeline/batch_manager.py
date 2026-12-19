@@ -315,6 +315,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 metadata_chain: list[str] | tuple[str, ...] | str | None = None,
                 metadata_unavailable: dict[str, Event] | None = None,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
+                gflow_only: bool = False,
                 gflow_pacing: GFlowPacing | None = None,
                 gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
                 gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
@@ -322,7 +323,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
                 gflow_transport: str = GFLOW_TRANSPORT_AUTO,
                 gflow_reuse_project: bool = True,
-                local_gpu_lock: Lock | None = None) -> dict:
+                local_gpu_lock: Lock | None = None,
+                skip_upload: bool = False) -> dict:
     start = time.monotonic()
     log_path = run_dir / "activity.log"
     redact = redactor(root)
@@ -548,7 +550,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             )
             report["image_model"] = selected_model
             gflow_model = selected_model.rsplit("/", 1)[-1]
-            gflow_only = gflow_model == GFLOW_NANO3_MODEL
+            gflow_only = bool(gflow_only or gflow_model == GFLOW_NANO3_MODEL)
             sampling = gflow_model not in {"gemini-nano-banana-2.1", GFLOW_NANO3_MODEL}
             report.update(temperature=temperature if sampling else None, top_p=top_p if sampling else None)
             selected_metadata = metadata_model or legacy.get_default_metadata_model(root)
@@ -648,6 +650,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     gflow_model, redact=redact, pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
+                    allow_fallback=not gflow_only,
                     fallback_mode=gflow_fallback,
                     profiles=resolved_gflow_profiles,
                     cooldown_path=(root / GFLOW_PROFILE_COOLDOWN_FILE) if resolved_gflow_profiles else None,
@@ -688,7 +691,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         "Generation",
                     )
                 if gflow_only:
-                    log("Cloud image source: gflow Nano Banana 3 with 2K upscale", "Generation")
+                    if gflow_model == GFLOW_NANO3_MODEL:
+                        log("Cloud image source: gflow Nano Banana 3 with 2K upscale", "Generation")
+                    else:
+                        log(f"Cloud image source: gflow only ({gflow_model}) with 2K upscale; fallback disabled", "Generation")
                 elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
@@ -904,6 +910,18 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         status = "LIMIT_REACHED"
                 report.update(status=status, last_error=message)
                 log(report["last_error"], "Quality gate")
+                return report
+            if skip_upload:
+                if not ready and not report["generated"] and not report["failed_assets"]:
+                    report["status"] = "NO_WORK"
+                    log("No pending assets to generate (upload skipped).", "Complete", overview=overview())
+                else:
+                    report["status"] = "COMPLETE"
+                    log(
+                        f"Prepared {len(ready)} ready asset(s); upload skipped by schedule configuration.",
+                        "Complete",
+                        overview=overview(),
+                    )
                 return report
             if upload_platform == "dreamstime" and ready:
                 def dreamstime_progress(stage, detail=""):
