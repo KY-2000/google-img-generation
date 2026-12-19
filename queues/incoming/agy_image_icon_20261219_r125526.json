@@ -1,0 +1,260 @@
+{
+  "run_id": "TF_AGY_ICON_20261219_r125526",
+  "topic_finder_version": "agy_planner_v1",
+  "generated_at": "2026-12-19T12:58:00+08:00",
+  "research": {
+    "planner": "agy",
+    "image_type": "icon_set",
+    "batch_notes": "Twelve square 1:1 commercial 2x2 icon sets balanced evenly across four trend-driven, four February-to-April seasonal, and four evergreen buyer domains. Concepts combine stylized 2D flat and duotone vector, kawaii pastel sticker, translucent watercolor, soft 3D claymorphism, and 2.5D isometric cartoon mediums grounded in US Google Images trends (watercolor clipart, claymation shoes, cute food and aesthetic stickers, botanical roses and peonies, vector icons, 3D icons, and isometric art), while maintaining strict pure-pictorial zero-text clarity, zero animal characters, and zero overlap with historical themes.",
+    "trends_files": [
+      "google_trends_20261219_r125517.json"
+    ],
+    "human_review_required": true,
+    "cli_usage": {
+      "task_id": "PLAN_IMAGE_AGY_20261219_r125526",
+      "tool": "agy",
+      "models_used": [
+        "gemini-4-neon-xhigh"
+      ],
+      "calls": 1,
+      "num_turns": 1,
+      "input_tokens": 25635,
+      "cached_tokens": 0,
+      "output_tokens": 18433,
+      "thinking_tokens": 16035,
+      "total_tokens": 44068,
+      "duration_seconds": 150.021,
+      "usage_source": "reported"
+    }
+  },
+  "assets": [
+    {
+      "domain": "Footwear Retail",
+      "theme": "Sculpted Clay Casual Footwear Icons",
+      "source_type": "TREND",
+      "topic_score": 94,
+      "topic_bucket": "APPROVED",
+      "icon_1": "chunky lace-up low sneaker",
+      "icon_2": "ribbed waterproof ankle boot",
+      "icon_3": "buckled suede mule clog",
+      "icon_4": "stitched canvas slip-on loafer",
+      "palette": "buttercream, terracotta, sage green, denim blue",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "E-commerce footwear category badges, mobile shopping filters, and seasonal digital storefront collections.",
+        "differentiation_reason": "Translates playful sculpted claymorphism textures into four clean, unbranded casual shoe silhouettes on pure white for effortless 1:1 grid cutout.",
+        "trend_signal": "Breakout US Google Images surge for claymation shoes paired with strong momentum in claymation and 3D icon searches."
+      }
+    },
+    {
+      "domain": "Specialty Beverage Cafe",
+      "theme": "Kawaii Boba Cafe Treat Icons",
+      "source_type": "TREND",
+      "topic_score": 92,
+      "topic_bucket": "APPROVED",
+      "icon_1": "domed tapioca pearl tea cup",
+      "icon_2": "layered strawberry cream parfait",
+      "icon_3": "swirled matcha soft serve cone",
+      "icon_4": "skewered pastel mochi dumplings",
+      "palette": "blush pink, matcha green, warm cream, caramel brown",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Cafe loyalty apps, sweet-shop packaging accents, and kawaii pastel sticker sheets for social promotions.",
+        "differentiation_reason": "Focuses on distinct Asian-inspired dessert and beverage silhouettes in clean kawaii pastel sticker styling with zero labels or packaging text.",
+        "trend_signal": "High search volume for cute stickers with strong rising momentum for cute food stickers and cute aesthetic stickers."
+      }
+    },
+    {
+      "domain": "Romantic Gifting",
+      "theme": "Romantic Valentine Gift Keepsake Icons",
+      "source_type": "SEASONAL",
+      "topic_score": 91,
+      "topic_bucket": "APPROVED",
+      "icon_1": "ribbon-tied satin gift box",
+      "icon_2": "long-stem blooming garden rose",
+      "icon_3": "vintage bulb perfume atomizer",
+      "icon_4": "interlocked gemstone promise rings",
+      "palette": "rose blush, crimson red, champagne gold, soft ivory",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "February gift guide banners, jewelry boutique icons, and romantic seasonal e-commerce collections.",
+        "differentiation_reason": "Replaces text-heavy cards with four luxury keepsake silhouettes in cohesive pastel sticker and botanical styling without repeating heart motifs.",
+        "trend_signal": "February gifting seasonal lead window aligned with top rose botanical illustration and cute pink sticker search interest."
+      }
+    },
+    {
+      "domain": "Botanical Floristry",
+      "theme": "Spring Watercolor Botanical Blossom Icons",
+      "source_type": "SEASONAL",
+      "topic_score": 93,
+      "topic_bucket": "APPROVED",
+      "icon_1": "ruffled blush peony bloom",
+      "icon_2": "flowering cherry blossom branch",
+      "icon_3": "golden trumpet spring daffodil",
+      "icon_4": "clustered blue hydrangea stem",
+      "palette": "peony pink, butter yellow, periwinkle blue, eucalyptus green",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Florist brand emblems, spring wedding stationery accents, and seasonal editorial web headers.",
+        "differentiation_reason": "Pairs four distinct March and April bloom silhouettes in airy translucent watercolor style with generous pure white margins for easy isolation.",
+        "trend_signal": "Top positive momentum in watercolor clipart alongside leading queries for watercolor flowers clipart and peony botanical illustration."
+      }
+    },
+    {
+      "domain": "Seasonal Craft Retail",
+      "theme": "Pastel Easter Artisan Craft Icons",
+      "source_type": "SEASONAL",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "icon_1": "botanical painted pastel egg",
+      "icon_2": "woven willow carry basket",
+      "icon_3": "ribboned wildflower door wreath",
+      "icon_4": "pastel frosted berry cake",
+      "palette": "lavender lilac, mint green, butter yellow, soft peach",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Spring craft shop category badges, seasonal bakery packaging accents, and holiday promotional web banners.",
+        "differentiation_reason": "Delivers versatile late-March Easter and spring craft icons centered on refined artisan objects rather than overused cartoon animals.",
+        "trend_signal": "Late-March spring holiday lead window supported by strong demand for pastel aesthetic stickers and botanical clipart."
+      }
+    },
+    {
+      "domain": "Sustainable Living",
+      "theme": "Zero-Waste Eco Living Icons",
+      "source_type": "SEASONAL",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "icon_1": "leaf-cradled green earth globe",
+      "icon_2": "insulated steel refill flask",
+      "icon_3": "compartmentalized metal bento tin",
+      "icon_4": "vented kitchen compost caddy",
+      "palette": "forest green, sage leaf, warm oat, muted teal",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "April environmental campaign websites, eco-friendly product feature badges, and sustainability retail guides.",
+        "differentiation_reason": "Combines clean 2D duotone vector clarity with practical household zero-waste symbols distinct from generic recycling arrows.",
+        "trend_signal": "April Earth Day seasonal licensing window reinforced by evergreen commercial demand for flat vector sustainability icons."
+      }
+    },
+    {
+      "domain": "Digital Creator Economy",
+      "theme": "Social Creator Broadcast Media Icons",
+      "source_type": "TREND",
+      "topic_score": 90,
+      "topic_bucket": "APPROVED",
+      "icon_1": "condenser broadcast boom microphone",
+      "icon_2": "illuminated tabletop ring lamp",
+      "icon_3": "acoustic megaphone with soundwaves",
+      "icon_4": "over-ear acoustic monitoring headphones",
+      "palette": "electric cobalt, coral orange, warm cream, deep navy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Podcast platform navigation, creator agency websites, and digital marketing presentation slides.",
+        "differentiation_reason": "Captures social media and creator demand using completely trademark-free audio and broadcast hardware silhouettes in crisp 2D flat vector geometry.",
+        "trend_signal": "Leading top related query for social media icons vector combined with sustained search demand for flat vector and 3D icons."
+      }
+    },
+    {
+      "domain": "Clean Energy Utilities",
+      "theme": "Isometric Clean Energy Infrastructure Icons",
+      "source_type": "TREND",
+      "topic_score": 88,
+      "topic_bucket": "APPROVED",
+      "icon_1": "tilted photovoltaic solar array",
+      "icon_2": "three-blade offshore wind turbine",
+      "icon_3": "arched hydroelectric water dam",
+      "icon_4": "lightning-emblem power charging pillar",
+      "palette": "emerald green, sky cyan, sunlit amber, slate navy",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Clean energy utility portals, corporate climate impact presentations, and green technology product pages.",
+        "differentiation_reason": "Uses crisp 2.5D isometric cartoon geometry on pure white to depict four distinct clean-power generation and charging assets with zero text.",
+        "trend_signal": "Consistent US Google Images search interest in isometric illustration and 3D icons paired with growing clean-energy corporate licensing."
+      }
+    },
+    {
+      "domain": "Skincare Wellness",
+      "theme": "Holistic Spa Skincare Ritual Icons",
+      "source_type": "EVERGREEN",
+      "topic_score": 87,
+      "topic_bucket": "APPROVED",
+      "icon_1": "double-ended jade facial roller",
+      "icon_2": "stacked basalt massage stones",
+      "icon_3": "domed ceramic vapor diffuser",
+      "icon_4": "eucalyptus botanical soap bar",
+      "palette": "eucalyptus sage, warm alabaster, clay blush, muted olive",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Day spa service directories, skincare storefront highlights, and self-care wellness mobile interfaces.",
+        "differentiation_reason": "Highlights tactile modern self-care rituals through clean monoline-and-tint 2D vector silhouettes without labeled cosmetic bottles.",
+        "trend_signal": "Steady evergreen Adobe Stock buyer demand for serene wellness iconography paired with aesthetic pastel graphic trends."
+      }
+    },
+    {
+      "domain": "Supply Chain Logistics",
+      "theme": "Global Multimodal Freight Logistics Icons",
+      "source_type": "EVERGREEN",
+      "topic_score": 86,
+      "topic_bucket": "APPROVED",
+      "icon_1": "ocean container cargo vessel",
+      "icon_2": "wide-body cargo freight aircraft",
+      "icon_3": "articulated highway freight truck",
+      "icon_4": "warehouse pallet lifting forklift",
+      "palette": "maritime navy, signal orange, steel blue, warm gray",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Freight carrier portals, enterprise supply chain presentations, and international shipping service directories.",
+        "differentiation_reason": "Covers all four multimodal freight channels—sea, air, road, and warehouse—in unified clean 2D flat geometric vector forms with zero labels.",
+        "trend_signal": "Perennial high-sell-through commercial vector category driven by logistics platforms and enterprise software documentation."
+      }
+    },
+    {
+      "domain": "Healthcare Services",
+      "theme": "Modern Clinical Medical Care Icons",
+      "source_type": "EVERGREEN",
+      "topic_score": 89,
+      "topic_bucket": "APPROVED",
+      "icon_1": "curved acoustic clinical stethoscope",
+      "icon_2": "two-tone split medicine capsule",
+      "icon_3": "intertwined genetic helix strand",
+      "icon_4": "optical clinical laboratory microscope",
+      "palette": "clinical teal, soft aqua, warm coral, midnight slate",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Telehealth clinic portals, medical research presentations, and patient wellness mobile applications.",
+        "differentiation_reason": "Avoids trademarked cross emblems and text-heavy charts by pairing four universally clear clinical silhouettes in modern duotone vector style.",
+        "trend_signal": "Reliable year-round commercial demand from digital health, biotechnology, and clinic web design buyers."
+      }
+    },
+    {
+      "domain": "Outdoor Recreation",
+      "theme": "Backcountry Wilderness Camping Gear Icons",
+      "source_type": "EVERGREEN",
+      "topic_score": 85,
+      "topic_bucket": "APPROVED",
+      "icon_1": "peaked triangle canvas tent",
+      "icon_2": "stone-ringed glowing campfire",
+      "icon_3": "buckled trail hiking backpack",
+      "icon_4": "crossed wooden canoe paddles",
+      "palette": "pine forest green, campfire rust, golden ochre, warm cream",
+      "status": "APPROVED",
+      "topic_finder_version": "agy_planner_v1",
+      "research": {
+        "buyer_use_case": "Outdoor gear storefronts, park trail websites, and adventure club digital graphics.",
+        "differentiation_reason": "Blends rugged heritage camping gear silhouettes in clean stylized 2D vector style ahead of spring trail planning with zero compass letters.",
+        "trend_signal": "Evergreen outdoor lifestyle licensing boosted by early spring adventure preparation and clean flat vector icon utility."
+      }
+    }
+  ]
+}
