@@ -2040,6 +2040,183 @@ class ManualPlannerAndGuiHandoffTests(unittest.TestCase):
         self.assertIn("3D render", n_flat)
         self.assertNotIn("THEME:", p_flat)
 
+    def test_icon_set_brief_prioritizes_incoming_icon_history_over_old_sqlite_rows(self):
+        import sqlite3
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            db_path = root / "data" / "stock_pipeline.sqlite"
+            db_path.parent.mkdir(parents=True, exist_ok=True)
+            conn = sqlite3.connect(db_path)
+            try:
+                conn.execute(
+                    "CREATE TABLE assets (asset_id TEXT, theme TEXT, domain TEXT, created_at TEXT)"
+                )
+                for idx in range(200):
+                    conn.execute(
+                        "INSERT INTO assets VALUES (?, ?, ?, ?)",
+                        (f"AST{idx:06d}", f"Legacy Background Banner Scene Number {idx}", "Backgrounds", "2026-10-01T00:00:00Z"),
+                    )
+                conn.commit()
+            finally:
+                conn.close()
+
+            inc = root / "queues" / "incoming"
+            inc.mkdir(parents=True, exist_ok=True)
+            (inc / "agy_image_icon_20261219_r125526.json").write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_AGY_ICON_TEST",
+                        "topic_finder_version": "agy_planner_v1",
+                        "generated_at": "2026-12-19T12:00:00+08:00",
+                        "assets": [
+                            {
+                                "domain": "Craft",
+                                "theme": "Ceramic Wheel Pottery Studio Icons",
+                                "icon_1": "spinning stoneware wheel",
+                                "icon_2": "glazed clay pitcher",
+                                "icon_3": "wooden trimming rib",
+                                "icon_4": "dome brick firing kiln",
+                                "palette": "terracotta, cream, cobalt",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            res = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="icon_set",
+                count=4,
+                allow_no_trends=True,
+                dry_run_prompt=True,
+                progress=lambda _: None,
+            )
+            brief = json.loads(res.brief_path.read_text(encoding="utf-8"))
+            self.assertIn("Ceramic Wheel Pottery Studio Icons", brief["existing_themes"])
+            self.assertEqual(brief["existing_themes"][0], "Ceramic Wheel Pottery Studio Icons")
+            self.assertIn("spinning stoneware wheel", brief["existing_icons_to_avoid"])
+            self.assertIn("dome brick firing kiln", brief["existing_icons_to_avoid"])
+
+    def test_partial_surgical_repair_locks_valid_items_and_replaces_only_colliding_slots(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            _copy_repo_contracts(root)
+            inc = root / "queues" / "incoming"
+            inc.mkdir(parents=True, exist_ok=True)
+            (inc / "existing_icons.json").write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_HIST",
+                        "topic_finder_version": "agy_planner_v1",
+                        "generated_at": "2026-12-18T10:00:00+08:00",
+                        "assets": [
+                            {
+                                "domain": "Pottery",
+                                "theme": "Ceramic Pottery Wheel Studio Icons",
+                                "icon_1": "buckled trail hiking backpack",
+                                "icon_2": "ribbon tied gift box",
+                                "icon_3": "stoneware teapot kettle",
+                                "icon_4": "glazed ramen noodle bowl",
+                                "palette": "terracotta, sage",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            seen_briefs: list[dict] = []
+            call_num = {"n": 0}
+
+            def _mk(domain: str, theme: str, icons: list[str]) -> dict:
+                return {
+                    "domain": domain,
+                    "theme": theme,
+                    "source_type": "TREND",
+                    "topic_score": 90,
+                    "icon_1": icons[0],
+                    "icon_2": icons[1],
+                    "icon_3": icons[2],
+                    "icon_4": icons[3],
+                    "palette": "cobalt, coral, cream",
+                    "research": {"buyer_use_case": "commercial icon pack"},
+                }
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, stdout="--output-format -p", stderr="")
+                call_num["n"] += 1
+                brief_files = sorted((root / "work_io" / "topic_finder" / "planner_briefs").glob("brief_image_*.json"))
+                seen_briefs.append(json.loads(brief_files[-1].read_text(encoding="utf-8")))
+
+                if call_num["n"] == 1:
+                    # 4 items: slot 0 valid, slot 1 collides on theme, slot 2 valid, slot 3 collides on icon_2
+                    items = [
+                        _mk("Bakery", "Artisan Sourdough Bread Craft Icons", ["scored boule loaf", "spiral coiled proofing basket", "wooden baking peel paddle", "brass wheat sheaf bundle"]),
+                        _mk("Pottery", "Ceramic Pottery Wheel Studio Craft Icons", ["spinning clay wheel", "carving wire loop", "cobalt glaze brush", "stacked ceramic mugs"]),
+                        _mk("Astronomy", "Backyard Stargazing Telescope Gear Icons", ["brass refractor tripod telescope", "crescent lunar eclipse moon", "ringed gas giant planet", "starry constellation dome chart"]),
+                        _mk("Camping", "Alpine Summit Trekking Gear Icons", ["peaked canvas dome tent", "buckled canvas trail hiking backpack", "folding steel pocket compass", "insulated titanium camp mug"]),
+                    ]
+                elif call_num["n"] == 2:
+                    # Surgical repair for 2 slots [1, 3]: fix slot 1 cleanly, intentionally collide slot 3 again to test Attempt 3!
+                    items = [
+                        _mk("Sailing", "Coastal Harbor Sailing Gear Icons", ["polished brass ship helm", "coiled harbor mooring cleat", "striped racing spinnaker sail", "cast iron boat anchor"]),
+                        _mk("Gifting", "Celebration Keepsake Parcel Icons", ["waxed parchment envelope", "ribbon-tied satin gift box", "faceted glass perfume flacon", "velvet ring cushion pillow"]),
+                    ]
+                else:
+                    # Attempt 3: surgical repair for ONLY 1 remaining slot [3]!
+                    items = [
+                        _mk("Gardening", "Greenhouse Orchid Care Tool Icons", ["long-spout copper watering can", "curved pruning bypass shears", "terracotta slatted orchid pot", "brass misting atomizer bottle"]),
+                    ]
+
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps({"response": json.dumps({"batch_notes": "surgical test", "items": items})}),
+                    stderr="",
+                )
+
+            result = qp.plan_stock_queue(
+                project_root=root,
+                kind="image",
+                image_type="icon_set",
+                count=4,
+                allow_no_trends=True,
+                planner="agy",
+                executable="C:/Tools/agy.exe",
+                run_fn=fake_run,
+                progress=lambda _: None,
+            )
+
+            self.assertEqual(result.attempts, 3)
+            self.assertEqual(len(seen_briefs), 3)
+            # Attempt 2 should request ONLY 2 replacement items and lock slots 0 & 2
+            self.assertEqual(seen_briefs[1]["repair_mode"], "partial_replace")
+            self.assertEqual(seen_briefs[1]["requested_count"], 2)
+            self.assertEqual(
+                seen_briefs[1]["kept_item_themes"],
+                ["Artisan Sourdough Bread Craft Icons", "Backyard Stargazing Telescope Gear Icons"],
+            )
+            self.assertIn("scored boule loaf", seen_briefs[1]["existing_icons_to_avoid"])
+            # Attempt 3 should request ONLY 1 replacement item and lock slots 0, 1, & 2
+            self.assertEqual(seen_briefs[2]["repair_mode"], "partial_replace")
+            self.assertEqual(seen_briefs[2]["requested_count"], 1)
+            self.assertEqual(len(seen_briefs[2]["kept_item_themes"]), 3)
+            assert result.queue is not None
+            self.assertEqual(
+                [a["theme"] for a in result.queue["assets"]],
+                [
+                    "Artisan Sourdough Bread Craft Icons",
+                    "Coastal Harbor Sailing Gear Icons",
+                    "Backyard Stargazing Telescope Gear Icons",
+                    "Greenhouse Orchid Care Tool Icons",
+                ],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

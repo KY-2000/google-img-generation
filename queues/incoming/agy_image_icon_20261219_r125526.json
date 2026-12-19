@@ -72,7 +72,7 @@
       "source_type": "SEASONAL",
       "topic_score": 91,
       "topic_bucket": "APPROVED",
-      "icon_1": "ribbon-tied satin gift box",
+      "icon_1": "hinged oval gold locket pendant",
       "icon_2": "long-stem blooming garden rose",
       "icon_3": "vintage bulb perfume atomizer",
       "icon_4": "interlocked gemstone promise rings",
@@ -200,22 +200,22 @@
       }
     },
     {
-      "domain": "Supply Chain Logistics",
-      "theme": "Global Multimodal Freight Logistics Icons",
+      "domain": "Maritime Recreation",
+      "theme": "Sailing Marina Nautical Equipment Icons",
       "source_type": "EVERGREEN",
-      "topic_score": 86,
+      "topic_score": 87,
       "topic_bucket": "APPROVED",
-      "icon_1": "ocean container cargo vessel",
-      "icon_2": "wide-body cargo freight aircraft",
-      "icon_3": "articulated highway freight truck",
-      "icon_4": "warehouse pallet lifting forklift",
+      "icon_1": "polished brass ship wheel helm",
+      "icon_2": "coiled marine dock mooring cleat",
+      "icon_3": "striped canvas racing spinnaker sail",
+      "icon_4": "fluked cast iron boat anchor",
       "palette": "maritime navy, signal orange, steel blue, warm gray",
       "status": "APPROVED",
       "topic_finder_version": "agy_planner_v1",
       "research": {
-        "buyer_use_case": "Freight carrier portals, enterprise supply chain presentations, and international shipping service directories.",
-        "differentiation_reason": "Covers all four multimodal freight channels—sea, air, road, and warehouse—in unified clean 2D flat geometric vector forms with zero labels.",
-        "trend_signal": "Perennial high-sell-through commercial vector category driven by logistics platforms and enterprise software documentation."
+        "buyer_use_case": "Yacht charter booking portals, coastal marina directories, and recreational boating mobile apps.",
+        "differentiation_reason": "Pairs four crisp maritime sailing and harbor equipment silhouettes in clean 2D flat geometric vector forms on pure white with zero labels or text.",
+        "trend_signal": "Steady evergreen commercial vector licensing across coastal hospitality, sailing clubs, and marine recreation web design."
       }
     },
     {

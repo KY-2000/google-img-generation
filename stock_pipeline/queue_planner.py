@@ -623,6 +623,27 @@ class PlannerCancelledError(PlannerError):
 class PlannerValidationError(ValueError):
     """Raised when candidate topics fail deduplication or repository contracts."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        failed_item_indices: Sequence[int] | None = None,
+        item_errors: dict[int, list[str]] | None = None,
+        raw_items: Sequence[dict[str, Any]] | None = None,
+        dedup_only: bool = False,
+    ) -> None:
+        super().__init__(message)
+        self.failed_item_indices: list[int] = list(failed_item_indices or [])
+        self.item_errors: dict[int, list[str]] = {
+            int(k): list(v) for k, v in (item_errors or {}).items()
+        }
+        self.raw_items: list[dict[str, Any]] | None = (
+            [dict(item) if isinstance(item, dict) else item for item in raw_items]
+            if raw_items is not None
+            else None
+        )
+        self.dedup_only: bool = bool(dedup_only)
+
 
 @dataclass(frozen=True)
 class PlannerRunResult:
@@ -970,20 +991,50 @@ def _extract_item_icons(item: dict[str, Any]) -> list[str]:
     return out
 
 
+def _is_icon_set_history_item(
+    theme: str,
+    item_icons: Sequence[str] = (),
+    item: dict[str, Any] | None = None,
+    source_name: str = "",
+) -> bool:
+    if item_icons:
+        return True
+    if isinstance(item, dict):
+        if str(item.get("asset_type") or "").strip().lower() == "icon_set":
+            return True
+        research = item.get("research")
+        if isinstance(research, dict) and str(research.get("content_style") or "").strip().lower() == "icon_set":
+            return True
+    lowered_theme = theme.lower()
+    lowered_src = source_name.lower()
+    return ("icon" in lowered_theme) or ("icon" in lowered_src)
+
+
 def collect_image_history(project_root: Path, database_path: Path | None = None) -> dict[str, Any]:
     themes: list[str] = []
     seen_keys: set[str] = set()
+    icon_set_themes: list[str] = []
+    seen_icon_theme_keys: set[str] = set()
     icons: list[str] = []
     seen_icon_keys: set[str] = set()
     domain_counts: Counter[str] = Counter()
 
-    def _add(theme: Any, domain: Any = None, item_icons: Sequence[str] = ()) -> None:
+    def _add(
+        theme: Any,
+        domain: Any = None,
+        item_icons: Sequence[str] = (),
+        *,
+        is_icon_set: bool = False,
+    ) -> None:
         text = str(theme or "").strip()
         if text:
             key = normalize_theme_key(text)
             if key and key not in seen_keys:
                 seen_keys.add(key)
                 themes.append(text)
+            if key and is_icon_set and key not in seen_icon_theme_keys:
+                seen_icon_theme_keys.add(key)
+                icon_set_themes.append(text)
         dom = str(domain or "").strip()
         if dom:
             domain_counts[dom] += 1
@@ -995,6 +1046,37 @@ def collect_image_history(project_root: Path, database_path: Path | None = None)
             if ic_key and ic_key not in seen_icon_keys:
                 seen_icon_keys.add(ic_key)
                 icons.append(ic_text)
+
+    # Scan incoming/production JSON queues FIRST (newest first) so unimported recent
+    # queues are never buried behind hundreds of older SQLite records.
+    for rel in ("queues/incoming", "queues/production"):
+        folder = project_root / rel
+        if not folder.is_dir():
+            continue
+        files = sorted(folder.rglob("*.json"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+        for path in files:
+            if path.name.casefold().endswith(".example.json"):
+                continue
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8-sig"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            items_list: list[Any] = []
+            if isinstance(doc, list):
+                items_list = doc
+            elif isinstance(doc, dict) and isinstance(doc.get("assets"), list):
+                items_list = doc["assets"]
+            for item in items_list:
+                if not isinstance(item, dict):
+                    continue
+                theme_val = str(item.get("theme") or "").strip()
+                extracted_icons = _extract_item_icons(item)
+                _add(
+                    theme_val,
+                    item.get("domain"),
+                    extracted_icons,
+                    is_icon_set=_is_icon_set_history_item(theme_val, extracted_icons, item, path.name),
+                )
 
     db = database_path or (project_root / "data" / "stock_pipeline.sqlite")
     if db.is_file():
@@ -1009,50 +1091,102 @@ def collect_image_history(project_root: Path, database_path: Path | None = None)
                         for theme, domain, i1, i2, i3, i4 in conn.execute(
                             "SELECT theme, domain, icon_1, icon_2, icon_3, icon_4 FROM assets ORDER BY created_at DESC, asset_id DESC"
                         ):
-                            _add(theme, domain, [v for v in (i1, i2, i3, i4) if v])
+                            row_icons = [v for v in (i1, i2, i3, i4) if v]
+                            theme_str = str(theme or "").strip()
+                            _add(
+                                theme_str,
+                                domain,
+                                row_icons,
+                                is_icon_set=_is_icon_set_history_item(theme_str, row_icons),
+                            )
                     else:
                         for theme, domain in conn.execute(
                             "SELECT theme, domain FROM assets ORDER BY created_at DESC, asset_id DESC"
                         ):
-                            _add(theme, domain)
+                            theme_str = str(theme or "").strip()
+                            _add(
+                                theme_str,
+                                domain,
+                                is_icon_set=_is_icon_set_history_item(theme_str),
+                            )
                 if "candidate_topics" in tables:
                     for theme, domain in conn.execute(
                         "SELECT theme, domain FROM candidate_topics ORDER BY imported_at DESC"
                     ):
-                        _add(theme, domain)
+                        theme_str = str(theme or "").strip()
+                        _add(
+                            theme_str,
+                            domain,
+                            is_icon_set=_is_icon_set_history_item(theme_str),
+                        )
             finally:
                 conn.close()
         except sqlite3.Error:
             pass
 
-    for rel in ("queues/incoming", "queues/production"):
-        folder = project_root / rel
-        if not folder.is_dir():
-            continue
-        files = sorted(folder.rglob("*.json"), key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
-        for path in files:
-            if path.name.casefold().endswith(".example.json"):
-                continue
-            try:
-                doc = json.loads(path.read_text(encoding="utf-8-sig"))
-            except (OSError, UnicodeError, json.JSONDecodeError):
-                continue
-            if isinstance(doc, list):
-                for item in doc:
-                    if isinstance(item, dict):
-                        _add(item.get("theme"), item.get("domain"), _extract_item_icons(item))
-            elif isinstance(doc, dict) and isinstance(doc.get("assets"), list):
-                for item in doc["assets"]:
-                    if isinstance(item, dict):
-                        _add(item.get("theme"), item.get("domain"), _extract_item_icons(item))
-
     return {
         "themes": themes,
+        "icon_set_themes": icon_set_themes,
         "icons": icons,
         "top_domains": domain_counts.most_common(12),
         "total_unique_themes": len(themes),
         "total_unique_icons": len(icons),
     }
+
+
+def _select_brief_existing_themes(
+    image_type: str | None,
+    all_themes: Sequence[str],
+    icon_set_themes: Sequence[str] = (),
+    *,
+    priority_themes: Sequence[str] = (),
+) -> list[str]:
+    """Select the most relevant historical themes for the planner brief without hiding icon_set history."""
+    limit = 260 if image_type == "icon_set" else 180
+    ordered: list[str] = []
+    seen: set[str] = set()
+
+    def _push(seq: Sequence[str]) -> None:
+        for t in seq:
+            text = str(t or "").strip()
+            if not text:
+                continue
+            key = normalize_theme_key(text)
+            if key and key not in seen:
+                seen.add(key)
+                ordered.append(text)
+                if len(ordered) >= limit:
+                    return
+
+    _push(priority_themes)
+    if image_type == "icon_set" and len(ordered) < limit:
+        _push(icon_set_themes)
+    if len(ordered) < limit:
+        _push(all_themes)
+    return ordered
+
+
+def _select_brief_existing_icons(
+    all_icons: Sequence[str],
+    *,
+    priority_icons: Sequence[str] = (),
+    limit: int = 400,
+) -> list[str]:
+    """Select the newest/kept historical single-icon phrases so icon_set planners avoid repeats on attempt 1."""
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for seq in (priority_icons, all_icons):
+        for ic in seq:
+            text = str(ic or "").strip()
+            if not text:
+                continue
+            key = normalize_theme_key(text)
+            if key and key not in seen:
+                seen.add(key)
+                ordered.append(text)
+                if len(ordered) >= limit:
+                    return ordered
+    return ordered
 
 
 def collect_video_history(project_root: Path) -> dict[str, Any]:
@@ -2458,7 +2592,7 @@ def _assemble_and_validate_image_queue(
     assets: list[dict[str, Any]] = []
     batch_themes: list[str] = []
     batch_icons: list[str] = []
-    dedup_errors: list[str] = []
+    slot_dedup_errors: dict[int, list[str]] = {}
     enforce_per_item_aspect = bool(
         remix_context
         and remix_context.get("mode") == "batch_swap"
@@ -2469,20 +2603,21 @@ def _assemble_and_validate_image_queue(
 
     theme_threshold = 0.72 if remix_context else 0.40
     for idx, raw in enumerate(raw_items, start=1):
+        slot = idx - 1
         if not isinstance(raw, dict):
-            raise PlannerValidationError(f"items[{idx - 1}] must be an object")
+            raise PlannerValidationError(f"items[{slot}] must be an object")
+        slot_errors: list[str] = []
         theme = str(raw.get("theme") or "").strip()
         conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes], jaccard_threshold=theme_threshold)
         if conflict is not None:
-            dedup_errors.append(
-                f"items[{idx - 1}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
+            slot_errors.append(
+                f"items[{slot}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
             )
-        batch_themes.append(theme)
 
         domain = str(raw.get("domain") or spec["default_domain"]).strip()
         palette = str(raw.get("palette") or "").strip()
         if not palette:
-            raise PlannerValidationError(f"items[{idx - 1}] is missing a non-empty palette")
+            raise PlannerValidationError(f"items[{slot}] is missing a non-empty palette")
         raw_score = raw.get("topic_score", 88)
         try:
             score = int(round(float(raw_score)))
@@ -2500,8 +2635,8 @@ def _assemble_and_validate_image_queue(
             research["visual_style"] = visual_style
         expected_aspect: str | None = None
         if remix_context:
-            if remix_context.get("mode") == "batch_swap" and source_items_for_chunk and idx - 1 < len(source_items_for_chunk):
-                src_item = source_items_for_chunk[idx - 1]
+            if remix_context.get("mode") == "batch_swap" and source_items_for_chunk and slot < len(source_items_for_chunk):
+                src_item = source_items_for_chunk[slot]
                 research["remixed_from"] = {
                     "source_file": remix_context["source_file"],
                     "source_index": src_item.get("index"),
@@ -2518,22 +2653,23 @@ def _assemble_and_validate_image_queue(
                     "mode": str(remix_context.get("mode") or "style_expand"),
                 }
 
+        local_icons: list[str] = []
         if image_type != "icon_set":
             research.setdefault("content_style", image_type)
             source_type = str(raw.get("source_type") or "TREND_COMMERCIAL").strip()
-            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[slot % len(allowed_aspects)]).strip()
             if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
                 raise PlannerValidationError(
-                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for {image_type}"
+                    f"items[{slot}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for {image_type}"
                 )
             if expected_aspect and aspect != expected_aspect:
                 raise PlannerValidationError(
-                    f"items[{idx - 1}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
+                    f"items[{slot}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
                 )
             prompt = str(raw.get("prompt") or "").strip()
             negative_prompt = str(raw.get("negative_prompt") or "").strip()
             if len(prompt) < 40:
-                raise PlannerValidationError(f"items[{idx - 1}] prompt is too short ({len(prompt)} chars)")
+                raise PlannerValidationError(f"items[{slot}] prompt is too short ({len(prompt)} chars)")
             allow_long_text = _user_explicitly_requested_long_text(
                 user_topic_idea,
                 (remix_context or {}).get("swap_instruction", ""),
@@ -2562,21 +2698,21 @@ def _assemble_and_validate_image_queue(
         else:
             source_type = str(raw.get("source_type") or "TREND").strip()
             n_icons = max(2, int(icons_per_image))
-            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[(idx - 1) % len(allowed_aspects)]).strip()
+            aspect = str(raw.get("aspect_ratio") or expected_aspect or allowed_aspects[slot % len(allowed_aspects)]).strip()
             if aspect not in VALID_STOCK_ASPECT_RATIOS or aspect not in allowed_aspects:
                 raise PlannerValidationError(
-                    f"items[{idx - 1}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for icon_set"
+                    f"items[{slot}] aspect_ratio {aspect!r} must be one of {allowed_aspects} for icon_set"
                 )
             if expected_aspect and aspect != expected_aspect:
                 raise PlannerValidationError(
-                    f"items[{idx - 1}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
+                    f"items[{slot}] aspect_ratio {aspect!r} must match source item aspect_ratio {expected_aspect!r}"
                 )
             if n_icons == 4 and not isinstance(raw.get("icons"), list):
                 icons = [str(raw.get(f"icon_{n}") or "").strip() for n in (1, 2, 3, 4)]
                 if any(not icon for icon in icons):
-                    raise PlannerValidationError(f"items[{idx - 1}] icon_set requires non-empty icon_1..icon_4")
+                    raise PlannerValidationError(f"items[{slot}] icon_set requires non-empty icon_1..icon_4")
                 if len({icon.lower() for icon in icons}) < 4:
-                    raise PlannerValidationError(f"items[{idx - 1}] icon_1..icon_4 must be 4 distinct concepts")
+                    raise PlannerValidationError(f"items[{slot}] icon_1..icon_4 must be 4 distinct concepts")
                 asset = {
                     "domain": domain,
                     "theme": theme,
@@ -2603,11 +2739,11 @@ def _assemble_and_validate_image_queue(
                     icons = [v for v in icons if v]
                 if len(icons) != n_icons:
                     raise PlannerValidationError(
-                        f"items[{idx - 1}] icon_set requires exactly {n_icons} non-empty icons, got {len(icons)}"
+                        f"items[{slot}] icon_set requires exactly {n_icons} non-empty icons, got {len(icons)}"
                     )
                 if len({icon.lower() for icon in icons}) < n_icons:
                     raise PlannerValidationError(
-                        f"items[{idx - 1}] icon_set requires {n_icons} distinct icon concepts"
+                        f"items[{slot}] icon_set requires {n_icons} distinct icon concepts"
                     )
                 cols, rows = recommend_icon_grid(n_icons, aspect)
                 icon_style = (
@@ -2645,27 +2781,39 @@ def _assemble_and_validate_image_queue(
                 }
 
             # Zero-token single-icon deduplication within image, within batch, and against repo history
-            local_icons: list[str] = []
             for icon_pos, icon_val in enumerate(icons, start=1):
                 sibling_hit = find_icon_conflict(icon_val, local_icons)
                 if sibling_hit is not None:
-                    dedup_errors.append(
-                        f"items[{idx - 1}] icon_{icon_pos} {icon_val!r} duplicates sibling icon {sibling_hit!r} in same image"
+                    slot_errors.append(
+                        f"items[{slot}] icon_{icon_pos} {icon_val!r} duplicates sibling icon {sibling_hit!r} in same image"
                     )
                 else:
                     hist_hit = find_icon_conflict(icon_val, [*existing_icons, *batch_icons])
                     if hist_hit is not None:
-                        dedup_errors.append(
-                            f"items[{idx - 1}] icon_{icon_pos} {icon_val!r} overlaps existing/batch icon {hist_hit!r}"
+                        slot_errors.append(
+                            f"items[{slot}] icon_{icon_pos} {icon_val!r} overlaps existing/batch icon {hist_hit!r}"
                         )
                 local_icons.append(icon_val)
-            batch_icons.extend(local_icons)
+
+        if slot_errors:
+            slot_dedup_errors[slot] = slot_errors
+        else:
+            batch_themes.append(theme)
+            if local_icons:
+                batch_icons.extend(local_icons)
         assets.append(asset)
 
-    if dedup_errors:
+    if slot_dedup_errors:
+        dedup_errors = [
+            err for slot_idx in sorted(slot_dedup_errors) for err in slot_dedup_errors[slot_idx]
+        ]
         raise PlannerValidationError(
             "Replace ONLY the colliding theme(s)/icon(s) below with fresh distinct concepts: "
-            + "; ".join(dedup_errors)
+            + "; ".join(dedup_errors),
+            failed_item_indices=sorted(slot_dedup_errors),
+            item_errors=slot_dedup_errors,
+            raw_items=raw_items,
+            dedup_only=True,
         )
 
     # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
@@ -3258,7 +3406,7 @@ def plan_stock_queue(
     record_usage: bool = True,
     usage_summary_out: Path | None = None,
     database_path: Path | None = None,
-    max_attempts: int = 2,
+    max_attempts: int = 3,
     max_items_per_call: int = PLANNER_MAX_ITEMS_PER_CALL,
     timeout_seconds: int = 300,
     dry_run_prompt: bool = False,
@@ -3418,11 +3566,13 @@ def plan_stock_queue(
     if norm_kind == "image":
         history = collect_image_history(project_root, database_path=database_path)
         existing_themes: list[str] = list(history["themes"])
+        existing_icon_set_themes: list[str] = list(history.get("icon_set_themes") or [])
         existing_icons: list[str] = list(history.get("icons") or [])
         next_video_number = 1
     else:
         history = collect_video_history(project_root)
         existing_themes = list(history["themes"])
+        existing_icon_set_themes = []
         existing_icons = []
         next_video_number = int(history["next_video_number"])
 
@@ -3434,6 +3584,8 @@ def plan_stock_queue(
             if src_theme and src_key and src_key not in existing_keys:
                 existing_keys.add(src_key)
                 existing_themes.insert(0, src_theme)
+                if eff_image_type == "icon_set":
+                    existing_icon_set_themes.insert(0, src_theme)
 
     valid_pool = VALID_VIDEO_ASPECTS if norm_kind == "video" else VALID_STOCK_ASPECT_RATIOS
     if remix_source is not None and not aspect_ratios and remix_keep_aspect:
@@ -3550,6 +3702,8 @@ def plan_stock_queue(
         sub_count: int,
         cur_existing: list[str],
         chunk_idx: int,
+        cur_icon_set_themes: Sequence[str] = (),
+        cur_existing_icons: Sequence[str] = (),
     ) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], list[str]]:
         chunk_sources = _chunk_source_items(chunk_offset, sub_count)
         chunk_aspects = _chunk_allowed_aspects(chunk_sources)
@@ -3570,6 +3724,11 @@ def plan_stock_queue(
             if remix_context is not None
             else ("manual_user_idea" if clean_idea else "autonomous_trends")
         )
+        brief_existing_themes = _select_brief_existing_themes(
+            eff_image_type if norm_kind == "image" else None,
+            cur_existing,
+            cur_icon_set_themes,
+        )
         chunk_brief: dict[str, Any] = {
             "kind": norm_kind,
             "image_type": eff_image_type,
@@ -3586,7 +3745,7 @@ def plan_stock_queue(
             "style_refs": style_refs,
             "avoid_topics": combined_avoid,
             "extra_instructions": extra_instructions.strip(),
-            "existing_themes": cur_existing[:120],
+            "existing_themes": brief_existing_themes,
             "instructions": instructions,
             "output_schema": chunk_schema,
         }
@@ -3602,6 +3761,9 @@ def plan_stock_queue(
             }
         if eff_image_type == "icon_set":
             chunk_brief["icons_per_image"] = eff_icons_per_image
+            brief_icons = _select_brief_existing_icons(cur_existing_icons)
+            if brief_icons:
+                chunk_brief["existing_icons_to_avoid"] = brief_icons
         if creative_meta:
             chunk_brief["creative_direction"] = creative_meta
         if norm_kind == "video":
@@ -3627,7 +3789,12 @@ def plan_stock_queue(
         return chunk_brief, chunk_schema, chunk_sources, chunk_aspects
 
     first_brief, first_schema, first_sources, first_aspects = _make_brief_and_schema(
-        chunk_specs[0][0], chunk_specs[0][1], existing_themes, 1
+        chunk_specs[0][0],
+        chunk_specs[0][1],
+        existing_themes,
+        1,
+        cur_icon_set_themes=existing_icon_set_themes,
+        cur_existing_icons=existing_icons,
     )
     write_json_atomic(first_brief, brief_path)
     write_json_atomic(first_schema, schema_path)
@@ -3667,6 +3834,7 @@ def plan_stock_queue(
         )
 
     working_existing = list(existing_themes)
+    working_icon_set_themes = list(existing_icon_set_themes)
     working_existing_icons = list(existing_icons)
     merged_queue: dict[str, Any] | None = None
     accumulated_notes: list[str] = []
@@ -3703,7 +3871,14 @@ def plan_stock_queue(
             chunk_brief, chunk_schema, chunk_sources, chunk_aspects = (
                 (first_brief, first_schema, first_sources, first_aspects)
                 if chunk_idx == 1
-                else _make_brief_and_schema(chunk_offset, sub_count, working_existing, chunk_idx)
+                else _make_brief_and_schema(
+                    chunk_offset,
+                    sub_count,
+                    working_existing,
+                    chunk_idx,
+                    cur_icon_set_themes=working_icon_set_themes,
+                    cur_existing_icons=working_existing_icons,
+                )
             )
             write_json_atomic(chunk_brief, brief_path)
             write_json_atomic(chunk_schema, schema_path)
@@ -3720,18 +3895,81 @@ def plan_stock_queue(
             last_error: Exception | None = None
             repair_feedback: str | None = None
             chunk_queue: dict[str, Any] | None = None
+            kept_raw_items: dict[int, dict[str, Any]] = {}
+            pending_slots: list[int] | None = None
+            pending_slot_details: list[dict[str, Any]] = []
+            preserved_batch_notes = ""
 
             for attempt in range(1, max(1, max_attempts) + 1):
                 if should_stop is not None and should_stop():
                     raise PlannerCancelledError("Planning cancelled by user.")
                 total_attempts += 1
                 attempt_brief = deepcopy(chunk_brief)
-                if repair_feedback:
+                if pending_slots and norm_kind == "image":
+                    repair_count = len(pending_slots)
+                    repair_sources = (
+                        [chunk_sources[s] for s in pending_slots if s < len(chunk_sources)]
+                        if (remix_context is not None and norm_remix_mode == "batch_swap")
+                        else chunk_sources
+                    )
+                    repair_aspects = _chunk_allowed_aspects(repair_sources)
+                    repair_schema = build_planner_output_schema(
+                        kind=norm_kind,
+                        image_type=eff_image_type,
+                        count=repair_count,
+                        allowed_aspects=repair_aspects,
+                        icons_per_image=eff_icons_per_image,
+                    )
+                    kept_themes = [
+                        str(kept_raw_items[s].get("theme") or "").strip()
+                        for s in sorted(kept_raw_items)
+                        if str(kept_raw_items[s].get("theme") or "").strip()
+                    ]
+                    kept_icons = [
+                        ic for s in sorted(kept_raw_items) for ic in _extract_item_icons(kept_raw_items[s])
+                    ]
+                    attempt_brief["requested_count"] = repair_count
+                    attempt_brief["allowed_aspect_ratios"] = repair_aspects
+                    attempt_brief["repair_mode"] = "partial_replace"
+                    attempt_brief["kept_item_themes"] = kept_themes
+                    attempt_brief["rejected_slots_to_replace"] = pending_slot_details
+                    attempt_brief["existing_themes"] = _select_brief_existing_themes(
+                        eff_image_type,
+                        working_existing,
+                        working_icon_set_themes,
+                        priority_themes=kept_themes,
+                    )
+                    if eff_image_type == "icon_set":
+                        attempt_brief["existing_icons_to_avoid"] = _select_brief_existing_icons(
+                            working_existing_icons,
+                            priority_icons=kept_icons,
+                            limit=440,
+                        )
+                    if remix_context is not None and norm_remix_mode == "batch_swap":
+                        attempt_brief["style_remix"]["source_items"] = [
+                            _compact_remix_source_item(item, kind=norm_kind) for item in repair_sources
+                        ]
+                    attempt_brief["output_schema"] = repair_schema
+                    attempt_brief["repair_feedback"] = (
+                        f"Surgical partial repair: {len(kept_raw_items)}/{sub_count} item(s) already passed and are locked. "
+                        f"Return ONLY {repair_count} completely fresh replacement item(s) for `rejected_slots_to_replace`. "
+                        "Every replacement theme and icon MUST be distinct from `existing_themes`, `kept_item_themes`, "
+                        f"and `existing_icons_to_avoid`. Specific collision(s): {repair_feedback}"
+                    )
+                    write_json_atomic(attempt_brief, brief_path)
+                    write_json_atomic(repair_schema, schema_path)
+                    attempt_prompt = _build_inline_prompt(
+                        instructions,
+                        attempt_brief,
+                        enable_web_research=bool(enable_web_research),
+                    )
+                elif repair_feedback:
                     attempt_brief["repair_feedback"] = (
                         f"Previous attempt failed strict validation: {repair_feedback}. "
                         "Generate completely fresh themes and fix every validation issue."
                     )
                     write_json_atomic(attempt_brief, brief_path)
+                    write_json_atomic(chunk_schema, schema_path)
                     attempt_prompt = _build_inline_prompt(
                         instructions,
                         attempt_brief,
@@ -3777,10 +4015,43 @@ def plan_stock_queue(
                         )
 
                     payload = extract_json_payload(raw_out)
+                    note_val = str(payload.get("batch_notes") or "").strip()
+                    if note_val and not preserved_batch_notes:
+                        preserved_batch_notes = note_val
+
                     if norm_kind == "image":
+                        effective_payload = payload
+                        if pending_slots:
+                            rep_items = payload.get("items")
+                            if isinstance(rep_items, list) and len(rep_items) == len(pending_slots):
+                                merged_items: list[Any] = [None] * sub_count
+                                for s, kept_item in kept_raw_items.items():
+                                    merged_items[s] = kept_item
+                                for pos, s in enumerate(pending_slots):
+                                    merged_items[s] = rep_items[pos]
+                                effective_payload = {
+                                    "batch_notes": preserved_batch_notes or note_val,
+                                    "items": merged_items,
+                                }
+                            elif isinstance(rep_items, list) and len(rep_items) == sub_count:
+                                merged_items = [None] * sub_count
+                                for s, kept_item in kept_raw_items.items():
+                                    merged_items[s] = kept_item
+                                for s in pending_slots:
+                                    merged_items[s] = rep_items[s]
+                                effective_payload = {
+                                    "batch_notes": preserved_batch_notes or note_val,
+                                    "items": merged_items,
+                                }
+                            else:
+                                got = len(rep_items) if isinstance(rep_items, list) else type(rep_items).__name__
+                                raise PlannerValidationError(
+                                    f"partial repair expected {len(pending_slots)} replacement item(s), got {got}"
+                                )
+
                         chunk_queue = _assemble_and_validate_image_queue(
                             project_root=project_root,
-                            payload=payload,
+                            payload=effective_payload,
                             image_type=eff_image_type or "commercial_background",
                             count=sub_count,
                             allowed_aspects=chunk_aspects,
@@ -3833,7 +4104,35 @@ def plan_stock_queue(
                     repair_feedback = str(exc)
                     attempt_status = "validation_failed" if isinstance(exc, (PlannerValidationError, ValueError)) else "failed"
                     attempt_error = repair_feedback
-                    progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
+                    if (
+                        norm_kind == "image"
+                        and isinstance(exc, PlannerValidationError)
+                        and exc.dedup_only
+                        and exc.raw_items is not None
+                        and 0 < len(exc.failed_item_indices) < sub_count
+                    ):
+                        failed_set = set(exc.failed_item_indices)
+                        kept_raw_items = {
+                            s: exc.raw_items[s]
+                            for s in range(len(exc.raw_items))
+                            if s not in failed_set
+                        }
+                        pending_slots = list(exc.failed_item_indices)
+                        pending_slot_details = [
+                            {
+                                "slot": s,
+                                "previous_theme": str((exc.raw_items[s] or {}).get("theme") or ""),
+                                "previous_icons": _extract_item_icons(exc.raw_items[s] or {}),
+                                "errors": exc.item_errors.get(s, []),
+                            }
+                            for s in pending_slots
+                        ]
+                        progress(
+                            f"[planner] attempt {attempt}/{max_attempts}: kept {len(kept_raw_items)}/{sub_count} valid item(s); "
+                            f"surgically replacing {len(pending_slots)} colliding item(s): {repair_feedback}"
+                        )
+                    else:
+                        progress(f"[planner] attempt {attempt}/{max_attempts} failed: {repair_feedback}")
                 finally:
                     for u_entry in usage_sink:
                         eff_status = u_entry.get("status") if u_entry.get("status") == "failed" else attempt_status
@@ -3860,6 +4159,8 @@ def plan_stock_queue(
                     accumulated_notes.append(chunk_note)
                 new_themes = [str(a.get("theme") or "").strip() for a in chunk_queue["assets"] if a.get("theme")]
                 working_existing = [*new_themes, *working_existing]
+                if eff_image_type == "icon_set":
+                    working_icon_set_themes = [*new_themes, *working_icon_set_themes]
                 new_icons = [ic for a in chunk_queue["assets"] for ic in _extract_item_icons(a)]
                 working_existing_icons = [*new_icons, *working_existing_icons]
                 if merged_queue is None:

@@ -8,6 +8,7 @@ Hard commercial and Adobe Stock rules:
    - Never repeat, rephrase, or lightly remix any theme in `existing_themes`.
    - Every item in the batch must target a clearly distinct buyer niche, visual subject, and color palette.
    - Respect every topic listed in `avoid_topics`.
+   - If the brief sets `repair_mode: "partial_replace"`, return ONLY the exact `requested_count` fresh replacement item(s) for `rejected_slots_to_replace`, avoiding both `existing_themes` and `kept_item_themes`.
 2. Commercial buyer utility & quiet visual open area:
    - Every concept must depict ONE single cohesive stylized illustration scene (never a 4-panel grid, collage, or floating icon sheet) with a calm, uncluttered open area usable by commercial designers.
    - For `16:9` horizontal illustrations: keep 55-60% (typically left or right side) as a continuous, quiet, solid or softly textured background area; anchor the illustrated motifs cleanly on the opposite side.

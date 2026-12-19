@@ -267,8 +267,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--max-attempts",
         type=int,
-        default=2,
-        help="Maximum planner attempts with automatic validation repair feedback (default: 2).",
+        default=3,
+        help="Maximum planner attempts with automatic validation and surgical partial repair (default: 3).",
     )
     parser.add_argument(
         "--timeout",

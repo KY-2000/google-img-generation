@@ -6,8 +6,10 @@ Return ONLY valid JSON matching the requested schema (no markdown fences, no com
 Hard commercial and Adobe Stock rules:
 1. Originality & deduplication:
    - Never repeat, rephrase, or lightly remix any theme in `existing_themes`.
+   - Check EVERY individual icon (`icon_1`..`icon_4`) against `existing_icons_to_avoid` and never repeat or lightly reword an existing historical icon.
    - Every item in the batch must target a clearly distinct industry or buyer use case.
    - Respect every topic listed in `avoid_topics`.
+   - If the brief sets `repair_mode: "partial_replace"`, return ONLY the exact `requested_count` fresh replacement item(s) for `rejected_slots_to_replace`, avoiding `existing_themes`, `kept_item_themes`, and `existing_icons_to_avoid`.
 2. Four-concept 2x2 pure-pictorial stylized clarity:
    - Each icon set has EXACTLY four distinct, visually concrete, non-overlapping concepts (`icon_1`, `icon_2`, `icon_3`, `icon_4`) designed as crisp stylized graphic icons on a pure solid white background — either clean 2D flat/duotone/monoline vector icons OR stylized 2.5D/3D cartoon/claymorphism/isometric icons (NEVER photorealistic, NEVER real-world photography, NEVER busy scenery).
    - Do not repeat the same defining symbol across the four quadrants.
