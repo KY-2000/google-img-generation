@@ -58,6 +58,7 @@ from .gflow_video import (
 from .google_trends import (
     DEFAULT_CACHE_DIR,
     GoogleTrendsCollector,
+    is_rising_query_noise,
     normalize_keywords,
     now_kl_iso,
     now_kl_stamp,
@@ -579,7 +580,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
 
     def _add_rising(seed: str, query: str, growth: Any, geo: str) -> None:
         q = str(query or "").strip()
-        if not q:
+        if not q or is_rising_query_noise(q):
             return
         key = (seed.lower(), q.lower())
         if key in rising_seen:
@@ -600,7 +601,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
                 continue
             for row in (payload.get("top") or [])[:5]:
                 q = str(row.get("query") or "").strip()
-                if not q or q.lower() == str(seed_kw).lower():
+                if not q or q.lower() == str(seed_kw).lower() or is_rising_query_noise(q):
                     continue
                 key = (str(seed_kw).lower(), q.lower())
                 if key in top_seen:
@@ -649,7 +650,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
             cat_name = str(row.get("category_name") or row.get("category_id") or "")
             q = str(row.get("query") or "").strip()
             key = (cat_name.lower(), q.lower())
-            if q and key not in cat_seen:
+            if q and not is_rising_query_noise(q) and key not in cat_seen:
                 cat_seen.add(key)
                 category_rising.append(
                     {
