@@ -19,3 +19,4 @@ work_io/**/*.json
 work_io/**/*.csv
 work_io/style_refs/*
 !work_io/style_refs/README.md
+graphify-out/

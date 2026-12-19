@@ -448,3 +448,11 @@ After XHS download succeeds, run the batch workflow:
 ```powershell
 python xhs_wallpaper_batch_workflow.py "C:\Users\tanke\OneDrive\Desktop\xhs-files-downloads" --count 2 --aspect-ratio 9:16 --resolution 4K --overwrite --max-workers 2 --adobe-cdp http://127.0.0.1:9222 --adobe-file-type illustrations
 ```
+
+## 代码库知识图谱（Graphify）
+
+本仓库已接入 **Graphify** 本地知识图谱与自动更新机制。详见 [`docs/GRAPHIFY_ARCHITECTURE.md`](docs/GRAPHIFY_ARCHITECTURE.md)，其中包含：
+
+- 基于全仓库 AST + 文档语义扫描得到的系统架构拓扑与核心枢纽节点（God Nodes）；
+- `graphify-out/` 下的交互式图谱（`graph.html`、`GRAPH_TREE.html`、`google-img-generation-callflow.html`、`GRAPH_REPORT.md`、`wiki/index.md`）使用方式；
+- 通过 `graphify hook install` 配置的 Git `post-commit` / `post-checkout` / `post-merge` / `post-rewrite` 自动后台重建机制。

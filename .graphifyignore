@@ -1,0 +1,10 @@
+# Generated batch queue data files (schema lives in schemas/topic_queue.schema.json)
+queues/
+
+# Runtime working I/O, local databases, and temporary test artifacts
+work_io/
+data/
+adobe_upload_test_2160x3840/
+tmp*/
+--candidates
+package-lock.json
