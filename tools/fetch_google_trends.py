@@ -333,11 +333,15 @@ def format_summary(report: dict, output_path: Path) -> str:
                 lines.append(f"  [{geo_code}] Rising: {rising_preview}")
     else:
         related_rising = highlights.get("related_rising") or []
+        filtered_rel = int((highlights.get("filtered_counts") or {}).get("related_rising") or 0)
         if related_rising:
-            lines.append(f"Related rising queries (top {min(25, len(related_rising))}):")
+            filter_note = f"; filtered {filtered_rel} IP/noise" if filtered_rel else ""
+            lines.append(f"Related rising queries (top {min(25, len(related_rising))}{filter_note}):")
             for row in related_rising[:25]:
                 growth = row.get("formatted_value") or row.get("value")
                 lines.append(f"  - [{row['seed_keyword']}] {row['query']} ({growth})")
+        elif filtered_rel:
+            lines.append(f"Related rising queries: 0 clean commercial hits (filtered {filtered_rel} IP/noise)")
 
         radar_ranked = highlights.get("radar_ranked") or []
         if radar_ranked:

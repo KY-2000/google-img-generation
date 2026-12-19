@@ -327,17 +327,18 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
         "linocut botanical art",
     ),
     "stylized_discover_seeds": (
-        # 10 broad non-photorealistic stylized seeds (2 batches of 5) for trendspyg rising-query discovery
+        # Batch 1: Stylized 2D/2.5D/3D Icons & Graphic Illustrations (balanced designer-search volume)
         "vector icons",
         "3d icons",
+        "3d clay icons",
         "isometric illustration",
-        "cute stickers",
-        "watercolor clipart",
-        "claymation",
-        "seamless pattern",
-        "botanical illustration",
         "flat illustration",
+        # Batch 2: Clipart, Stickers & Botanical Surface Art (balanced commercial-asset volume)
+        "watercolor clipart",
+        "cute stickers",
         "kawaii clipart",
+        "botanical illustration",
+        "seamless pattern",
     ),
     "video_discover_seeds": (
         # 10 broad stock-video seeds (2 batches of 5) for fast rising-query discovery on Web or YouTube
@@ -388,6 +389,53 @@ _RSS_COMMERCIAL_CUE_RE = re.compile(
     r")\b",
     re.IGNORECASE,
 )
+
+# Movie/TV/entertainment IP, copyrighted characters, and consumer trademarks that pollute rising queries
+_RISING_IP_OR_BRAND_NOISE_RE = re.compile(
+    r"\b("
+    r"movie|movies|film|films|tv show|television|series|episode|season \d+|trailer|soundtrack|cast|actor|actress|"
+    r"netflix|disney|pixar|marvel|dc comics|dreamworks|aardman|laika|universal studios|warner bros|"
+    r"nickelodeon|cartoon network|studio ghibli|ghibli|sanrio|anime|manga|"
+    r"coraline|rudolph|chicken run|will vinton|california raisins|wallace and gromit|shaun the sheep|"
+    r"gumby|nightmare before christmas|tim burton|grinch|mickey mouse|winnie the pooh|stitch|"
+    r"hello kitty|kuromi|cinnamoroll|my melody|pompompurin|miffy|totoro|pikachu|pokemon|pokémon|"
+    r"mario|zelda|minecraft|roblox|fortnite|barbie|lego|star wars|harry potter|spongebob|sponge bob|"
+    r"peppa pig|bluey|snoopy|peanuts|simpsons|south park|garfield|naruto|one piece|genshin|"
+    r"taylor swift|bts|blackpink|"
+    r"hanz de fuko|nike|adidas|jordan|gucci|louis vuitton|chanel|prada|rolex|"
+    r"iphone|ipad|macbook|imessage|samsung|tesla|porsche|ferrari|coca cola|pepsi|starbucks|mcdonald|"
+    r"whatsapp|telegram|discord|instagram|tiktok|snapchat|facebook|youtube|spotify|pinterest|"
+    r"amazon|walmart|target|temu|shein|etsy|canva|procreate|cricut|photoshop"
+    r")\b",
+    re.IGNORECASE,
+)
+
+# Informational/trivia/how-to queries that are not concrete visual stock subjects
+_RISING_QUESTION_NOISE_RE = re.compile(
+    r"^\s*(?:is|are|was|were|who|what|why|when|where|how\s+to|does|did|can\s+you|meaning\s+of|definition)\b",
+    re.IGNORECASE,
+)
+
+
+def classify_rising_query(query: str) -> tuple[bool, str]:
+    """Return (is_noise, reason) for a Google Trends rising/related query in stock ideation."""
+    text = " ".join(str(query or "").split()).strip()
+    if not text:
+        return True, "empty"
+    q_match = _RISING_QUESTION_NOISE_RE.search(text)
+    if q_match:
+        return True, f"question/trivia ({q_match.group(0).strip()})"
+    ip_match = _RISING_IP_OR_BRAND_NOISE_RE.search(text)
+    if ip_match:
+        return True, f"movie/IP/brand ({ip_match.group(0).strip()})"
+    news_match = _RSS_SPORTS_OR_NEWS_RE.search(text)
+    if news_match:
+        return True, f"sports/news ({news_match.group(0).strip()})"
+    return False, ""
+
+
+def is_rising_query_noise(query: str) -> bool:
+    return classify_rising_query(query)[0]
 
 
 def now_kl() -> datetime:
@@ -641,6 +689,7 @@ def build_discover_highlights(
     )
 
     category_rising: list[dict[str, Any]] = []
+    category_rising_filtered = 0
     seen_queries: set[str] = set()
     for entry in category_trends:
         if entry.get("status") != "ok":
@@ -650,6 +699,9 @@ def build_discover_highlights(
         for row in entry.get("rising") or []:
             query = str(row.get("query") or "").strip()
             if not query:
+                continue
+            if is_rising_query_noise(query):
+                category_rising_filtered += 1
                 continue
             q_key = query.casefold()
             if q_key in seen_queries:
@@ -667,6 +719,7 @@ def build_discover_highlights(
     category_rising.sort(key=lambda x: -_numeric_rising_value(x.get("value")))
 
     related_rising: list[dict[str, Any]] = []
+    related_rising_filtered = 0
     seen_related: set[str] = set()
     for seed_kw, entry in (related_queries or {}).items():
         if entry.get("status") != "ok":
@@ -674,6 +727,9 @@ def build_discover_highlights(
         for row in entry.get("rising") or []:
             query = str(row.get("query") or "").strip()
             if not query:
+                continue
+            if is_rising_query_noise(query):
+                related_rising_filtered += 1
                 continue
             q_key = query.casefold()
             if q_key in seen_related:
@@ -715,6 +771,10 @@ def build_discover_highlights(
         "rss_candidates": rss_non_noise,
         "category_rising": category_rising[:25],
         "related_rising": related_rising[:30],
+        "filtered_counts": {
+            "category_rising": category_rising_filtered,
+            "related_rising": related_rising_filtered,
+        },
         "radar_ranked": radar_ranked,
     }
 

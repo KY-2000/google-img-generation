@@ -58,6 +58,7 @@ from .gflow_video import (
 from .google_trends import (
     DEFAULT_CACHE_DIR,
     GoogleTrendsCollector,
+    is_rising_query_noise,
     normalize_keywords,
     now_kl_iso,
     now_kl_stamp,
@@ -464,8 +465,147 @@ _THEME_STOPWORDS: frozenset[str] = frozenset(
         "horizontal",
         "wide",
         "set",
+        "four",
+        "pack",
+        "collection",
         "icon",
         "icons",
+        "symbol",
+        "symbols",
+        "2d",
+        "2.5d",
+        "3d",
+        "vector",
+        "flat",
+        "duotone",
+        "monoline",
+        "minimalist",
+        "modern",
+        "stylized",
+        "cute",
+        "cartoon",
+        "illustration",
+        "graphic",
+        "design",
+        "commercial",
+    }
+)
+
+_ICON_STOPWORDS = frozenset(
+    _THEME_STOPWORDS
+    | {
+        "emblem",
+        "badge",
+        "outline",
+        "outlined",
+        "solid",
+        "geometric",
+        "silhouette",
+        "shape",
+        "curved",
+        "rounded",
+        "circular",
+        "smooth",
+        "crisp",
+        "classic",
+        "neat",
+        "neatly",
+        "clean",
+        "cleanly",
+        "simple",
+        "symmetrical",
+        "small",
+        "tiny",
+        "mini",
+        "compact",
+        "twin",
+        "two",
+        "three",
+        "single",
+        "pair",
+        "from",
+        "beside",
+        "above",
+        "below",
+        "inside",
+        "around",
+        "angled",
+        "tilted",
+        "front",
+        "facing",
+        "upright",
+        "open",
+        "closed",
+        "layered",
+        "matte",
+        "satin",
+        "soft",
+        "pastel",
+        "clay",
+        "sculpted",
+        "plush",
+        "vinyl",
+        "isometric",
+        "watercolor",
+        "gouache",
+        "kawaii",
+        "hand",
+        "drawn",
+        "painted",
+        "styled",
+        "minimal",
+        "by",
+        "at",
+        "as",
+        "or",
+        "up",
+        "down",
+        "out",
+        "over",
+        "under",
+        "into",
+        "onto",
+        "across",
+        "through",
+        "top",
+        "bottom",
+        "side",
+        "left",
+        "right",
+        "center",
+        "centered",
+        "upper",
+        "lower",
+        "outer",
+        "inner",
+        "back",
+        "resting",
+        "standing",
+        "holding",
+        "round",
+        "tall",
+        "short",
+        "long",
+        "large",
+        "diagonal",
+        "prominent",
+        "delicate",
+        "gentle",
+        "bold",
+        "thick",
+        "thin",
+        "fine",
+        "warm",
+        "bright",
+        "dark",
+        "light",
+        "golden",
+        "silver",
+        "white",
+        "wooden",
+        "glass",
+        "metal",
+        "paper",
     }
 )
 
@@ -525,20 +665,44 @@ def _seasonal_window_note() -> str:
     )
 
 
+def _stem_token(token: str) -> str:
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 4 and token.endswith("es") and token[-3] in {"s", "x", "z", "h"}:
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+        return token[:-1]
+    return token
+
+
 def normalize_theme_key(theme: str) -> str:
     return " ".join(_WORD_RE.findall(theme.lower()))
 
 
 def normalize_theme_tokens(theme: str) -> set[str]:
-    tokens = [tok for tok in _WORD_RE.findall(theme.lower()) if len(tok) > 1 and tok not in _THEME_STOPWORDS]
-    return set(tokens) if tokens else set(_WORD_RE.findall(theme.lower()))
+    tokens = [
+        _stem_token(tok)
+        for tok in _WORD_RE.findall(theme.lower())
+        if len(tok) > 1 and tok not in _THEME_STOPWORDS
+    ]
+    tokens = [tok for tok in tokens if len(tok) > 1 and tok not in _THEME_STOPWORDS]
+    return set(tokens) if tokens else {_stem_token(tok) for tok in _WORD_RE.findall(theme.lower()) if len(tok) > 1}
+
+
+def normalize_icon_tokens(icon_text: str) -> set[str]:
+    tokens = [
+        _stem_token(tok)
+        for tok in _WORD_RE.findall(str(icon_text or "").lower())
+        if len(tok) > 1 and tok not in _ICON_STOPWORDS
+    ]
+    return {tok for tok in tokens if len(tok) > 1 and tok not in _ICON_STOPWORDS}
 
 
 def find_theme_conflict(
     candidate: str,
     existing_themes: Iterable[str],
     *,
-    jaccard_threshold: float = 0.72,
+    jaccard_threshold: float = 0.40,
 ) -> str | None:
     cand_key = normalize_theme_key(candidate)
     if not cand_key:
@@ -558,6 +722,28 @@ def find_theme_conflict(
             continue
         score = len(cand_tokens & ex_tokens) / len(union)
         if score >= jaccard_threshold and len(cand_tokens & ex_tokens) >= 2:
+            return existing
+    return None
+
+
+def find_icon_conflict(
+    candidate_icon: str,
+    existing_icons: Iterable[str],
+    *,
+    jaccard_threshold: float = 0.65,
+) -> str | None:
+    cand_tokens = normalize_icon_tokens(candidate_icon)
+    if not cand_tokens:
+        return None
+    for existing in existing_icons:
+        ex_tokens = normalize_icon_tokens(existing)
+        if not ex_tokens:
+            continue
+        union = cand_tokens | ex_tokens
+        if not union:
+            continue
+        score = len(cand_tokens & ex_tokens) / len(union)
+        if score >= jaccard_threshold:
             return existing
     return None
 
@@ -614,7 +800,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
 
     def _add_rising(seed: str, query: str, growth: Any, geo: str) -> None:
         q = str(query or "").strip()
-        if not q:
+        if not q or is_rising_query_noise(q):
             return
         key = (seed.lower(), q.lower())
         if key in rising_seen:
@@ -635,7 +821,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
                 continue
             for row in (payload.get("top") or [])[:5]:
                 q = str(row.get("query") or "").strip()
-                if not q or q.lower() == str(seed_kw).lower():
+                if not q or q.lower() == str(seed_kw).lower() or is_rising_query_noise(q):
                     continue
                 key = (str(seed_kw).lower(), q.lower())
                 if key in top_seen:
@@ -684,7 +870,7 @@ def compact_trends_reports(report_paths: Sequence[Path]) -> dict[str, Any]:
             cat_name = str(row.get("category_name") or row.get("category_id") or "")
             q = str(row.get("query") or "").strip()
             key = (cat_name.lower(), q.lower())
-            if q and key not in cat_seen:
+            if q and not is_rising_query_noise(q) and key not in cat_seen:
                 cat_seen.add(key)
                 category_rising.append(
                     {
@@ -772,22 +958,43 @@ def load_style_refs(style_refs_dir: Path | None, *, max_chars: int = 2400) -> li
     return refs
 
 
+def _extract_item_icons(item: dict[str, Any]) -> list[str]:
+    research = item.get("research")
+    if isinstance(research, dict) and isinstance(research.get("icons"), list) and research["icons"]:
+        return [str(v or "").strip() for v in research["icons"] if str(v or "").strip()]
+    out: list[str] = []
+    for key in ("icon_1", "icon_2", "icon_3", "icon_4"):
+        val = str(item.get(key) or "").strip()
+        if val:
+            out.append(val)
+    return out
+
+
 def collect_image_history(project_root: Path, database_path: Path | None = None) -> dict[str, Any]:
     themes: list[str] = []
     seen_keys: set[str] = set()
+    icons: list[str] = []
+    seen_icon_keys: set[str] = set()
     domain_counts: Counter[str] = Counter()
 
-    def _add(theme: Any, domain: Any = None) -> None:
+    def _add(theme: Any, domain: Any = None, item_icons: Sequence[str] = ()) -> None:
         text = str(theme or "").strip()
-        if not text:
-            return
-        key = normalize_theme_key(text)
-        if key and key not in seen_keys:
-            seen_keys.add(key)
-            themes.append(text)
+        if text:
+            key = normalize_theme_key(text)
+            if key and key not in seen_keys:
+                seen_keys.add(key)
+                themes.append(text)
         dom = str(domain or "").strip()
         if dom:
             domain_counts[dom] += 1
+        for ic in item_icons:
+            ic_text = str(ic or "").strip()
+            if not ic_text:
+                continue
+            ic_key = normalize_theme_key(ic_text)
+            if ic_key and ic_key not in seen_icon_keys:
+                seen_icon_keys.add(ic_key)
+                icons.append(ic_text)
 
     db = database_path or (project_root / "data" / "stock_pipeline.sqlite")
     if db.is_file():
@@ -796,10 +1003,18 @@ def collect_image_history(project_root: Path, database_path: Path | None = None)
             try:
                 tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
                 if "assets" in tables:
-                    for theme, domain in conn.execute(
-                        "SELECT theme, domain FROM assets ORDER BY created_at DESC, asset_id DESC"
-                    ):
-                        _add(theme, domain)
+                    cols = {row[1] for row in conn.execute("PRAGMA table_info(assets)")}
+                    has_icons = {"icon_1", "icon_2", "icon_3", "icon_4"}.issubset(cols)
+                    if has_icons:
+                        for theme, domain, i1, i2, i3, i4 in conn.execute(
+                            "SELECT theme, domain, icon_1, icon_2, icon_3, icon_4 FROM assets ORDER BY created_at DESC, asset_id DESC"
+                        ):
+                            _add(theme, domain, [v for v in (i1, i2, i3, i4) if v])
+                    else:
+                        for theme, domain in conn.execute(
+                            "SELECT theme, domain FROM assets ORDER BY created_at DESC, asset_id DESC"
+                        ):
+                            _add(theme, domain)
                 if "candidate_topics" in tables:
                     for theme, domain in conn.execute(
                         "SELECT theme, domain FROM candidate_topics ORDER BY imported_at DESC"
@@ -825,16 +1040,18 @@ def collect_image_history(project_root: Path, database_path: Path | None = None)
             if isinstance(doc, list):
                 for item in doc:
                     if isinstance(item, dict):
-                        _add(item.get("theme"), item.get("domain"))
+                        _add(item.get("theme"), item.get("domain"), _extract_item_icons(item))
             elif isinstance(doc, dict) and isinstance(doc.get("assets"), list):
                 for item in doc["assets"]:
                     if isinstance(item, dict):
-                        _add(item.get("theme"), item.get("domain"))
+                        _add(item.get("theme"), item.get("domain"), _extract_item_icons(item))
 
     return {
         "themes": themes,
+        "icons": icons,
         "top_domains": domain_counts.most_common(12),
         "total_unique_themes": len(themes),
+        "total_unique_icons": len(icons),
     }
 
 
@@ -1279,6 +1496,13 @@ def default_icon_set_aspects(icons_per_image: int) -> tuple[str, ...]:
     return ("16:9", "4:3", "1:1")
 
 
+_STYLIZED_DIMENSIONAL_OR_PAINTERLY_RE = re.compile(
+    r"\b(3d|2\.5d|claymation|claymorphism|polymer clay|isometric|vinyl|blind-box|wool felt|"
+    r"needle-felted|plush|crochet|amigurumi|paper-cut|papercut|origami|watercolor|gouache|painterly)\b",
+    re.I,
+)
+
+
 def build_icon_set_prompt(
     *,
     theme: str,
@@ -1290,26 +1514,42 @@ def build_icon_set_prompt(
     clean_icons = [str(item).strip() for item in icons if str(item).strip()]
     n = len(clean_icons)
     cols, rows = recommend_icon_grid(n, aspect_ratio)
-    numbered = "\n".join(f"{idx}. {label}" for idx, label in enumerate(clean_icons, start=1))
+    icon_prose = "; ".join(clean_icons)
+    is_dimensional_or_painterly = bool(_STYLIZED_DIMENSIONAL_OR_PAINTERLY_RE.search(f"{style} {theme}"))
+
+    if is_dimensional_or_painterly:
+        finish_note = (
+            "Pure stylized pictorial illustration artwork only, with pure solid white background, "
+            "zero divider lines, zero boxes or frames, zero photorealism or camera photography, zero realistic human faces, "
+            "and strictly zero text, letters, numbers, labels, captions, logos, trademarks, or watermarks."
+        )
+        negative = (
+            "text, letters, numbers, typography, words, labels, captions, logos, trademarks, watermarks, "
+            "grid lines, borders, boxes, frames, colored background, photorealism, photography, realistic photo, "
+            "hyperrealistic 3D, camera blur, bokeh, duplicate icons, extra icons, missing icons"
+        )
+    else:
+        finish_note = (
+            "Pure crisp 2D pictorial artwork only, with pure solid white background, zero drop shadows, "
+            "zero gradients, zero divider lines, zero boxes or frames, zero photorealism or camera photography, "
+            "zero 3D rendering, zero realistic human faces, and strictly zero text, letters, numbers, labels, "
+            "captions, logos, trademarks, or watermarks."
+        )
+        negative = (
+            "text, letters, numbers, typography, words, labels, captions, logos, trademarks, watermarks, "
+            "grid lines, borders, boxes, frames, drop shadows, colored background, photorealism, photography, "
+            "realistic photo, 3D render, gradients, duplicate icons, extra icons, missing icons"
+        )
+
     prompt = (
-        f"Create ONE {aspect_ratio} commercial stock icon-set image containing EXACTLY {n} separate, "
-        f"distinct icon groups neatly aligned in a precise {cols}x{rows} grid ({cols} columns by {rows} rows) "
-        f"on a pure uniform white background (#FFFFFF).\n\n"
-        f"THEME:\n{theme}\n\n"
-        f"EXACTLY {n} ICONS (left-to-right, top-to-bottom):\n{numbered}\n\n"
-        f"DESIGN SYSTEM:\n{style}\n"
-        f"Use front-facing construction, identical outline width, shared rounded geometry, equal visual density, "
-        f"equal cell occupancy, generous uniform margins and whitespace between icons, and a cohesive {palette} palette.\n\n"
-        f"STRICT CONSTRAINTS:\n"
-        f"- exactly {n} distinct icons matching the numbered list; no missing icons, no extra icons, no duplicates\n"
-        f"- pure solid white background, zero cast shadows, zero decorative frames, zero grid lines or divider rules\n"
-        f"- zero text, long text, paragraphs, body copy, printed writing, letters, numbers, labels, titles, logos, brands, trademarks, or watermarks\n"
-        f"- no 3D rendering, no photorealism, no noisy gradients, no human faces"
-    )
-    negative = (
-        "text, long text, paragraphs, body copy, printed writing, dense lettering, gibberish text, "
-        "letters, numbers, labels, captions, logos, trademarks, watermarks, grid lines, borders, "
-        "frames, drop shadows, colored background, 3D render, gradients, duplicate icons, extra icons, missing icons"
+        f"Create one {aspect_ratio} commercial stock icon-set illustration containing EXACTLY {n} separate, "
+        f"non-repeating pictorial icons neatly arranged across an invisible balanced {cols}x{rows} grid "
+        f"({cols} columns by {rows} rows) on a pure uniform solid white background for {theme}. "
+        f"Going left-to-right and top-to-bottom across the grid cells, depict these distinct pictorial concepts: "
+        f"{icon_prose}. "
+        f"Render every icon in one unified {style} aesthetic with consistent optical scale, balanced visual weight, "
+        f"centered cell alignment, generous equal white breathing margins between icons for effortless designer cutout, "
+        f"and a cohesive {palette} palette. {finish_note}"
     )
     return prompt, negative
 
@@ -2193,6 +2433,7 @@ def _assemble_and_validate_image_queue(
     count: int,
     allowed_aspects: list[str],
     existing_themes: list[str],
+    existing_icons: Sequence[str] = (),
     trends_files: list[str],
     planner: str,
     stamp: str,
@@ -2216,6 +2457,8 @@ def _assemble_and_validate_image_queue(
     generated_at = now_kl_iso()
     assets: list[dict[str, Any]] = []
     batch_themes: list[str] = []
+    batch_icons: list[str] = []
+    dedup_errors: list[str] = []
     enforce_per_item_aspect = bool(
         remix_context
         and remix_context.get("mode") == "batch_swap"
@@ -2224,13 +2467,14 @@ def _assemble_and_validate_image_queue(
         and len(source_items_for_chunk) == count
     )
 
+    theme_threshold = 0.72 if remix_context else 0.40
     for idx, raw in enumerate(raw_items, start=1):
         if not isinstance(raw, dict):
             raise PlannerValidationError(f"items[{idx - 1}] must be an object")
         theme = str(raw.get("theme") or "").strip()
-        conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes])
+        conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes], jaccard_threshold=theme_threshold)
         if conflict is not None:
-            raise PlannerValidationError(
+            dedup_errors.append(
                 f"items[{idx - 1}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
             )
         batch_themes.append(theme)
@@ -2399,7 +2643,30 @@ def _assemble_and_validate_image_queue(
                     "remove_background": False,
                     "research": research,
                 }
+
+            # Zero-token single-icon deduplication within image, within batch, and against repo history
+            local_icons: list[str] = []
+            for icon_pos, icon_val in enumerate(icons, start=1):
+                sibling_hit = find_icon_conflict(icon_val, local_icons)
+                if sibling_hit is not None:
+                    dedup_errors.append(
+                        f"items[{idx - 1}] icon_{icon_pos} {icon_val!r} duplicates sibling icon {sibling_hit!r} in same image"
+                    )
+                else:
+                    hist_hit = find_icon_conflict(icon_val, [*existing_icons, *batch_icons])
+                    if hist_hit is not None:
+                        dedup_errors.append(
+                            f"items[{idx - 1}] icon_{icon_pos} {icon_val!r} overlaps existing/batch icon {hist_hit!r}"
+                        )
+                local_icons.append(icon_val)
+            batch_icons.extend(local_icons)
         assets.append(asset)
+
+    if dedup_errors:
+        raise PlannerValidationError(
+            "Replace ONLY the colliding theme(s)/icon(s) below with fresh distinct concepts: "
+            + "; ".join(dedup_errors)
+        )
 
     # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
     # allocate guaranteed unique AST###### IDs atomically from SQLite.
@@ -2653,7 +2920,9 @@ def _assemble_and_validate_video_queue(
         if not isinstance(raw, dict):
             raise PlannerValidationError(f"items[{idx - 1}] must be an object")
         theme = str(raw.get("theme") or "").strip()
-        conflict = find_theme_conflict(theme, [*existing_themes, *batch_themes])
+        conflict = find_theme_conflict(
+            theme, [*existing_themes, *batch_themes], jaccard_threshold=(0.72 if remix_context else 0.40)
+        )
         if conflict is not None:
             raise PlannerValidationError(
                 f"items[{idx - 1}] theme {theme!r} overlaps existing/batch theme {conflict!r}"
@@ -3149,10 +3418,12 @@ def plan_stock_queue(
     if norm_kind == "image":
         history = collect_image_history(project_root, database_path=database_path)
         existing_themes: list[str] = list(history["themes"])
+        existing_icons: list[str] = list(history.get("icons") or [])
         next_video_number = 1
     else:
         history = collect_video_history(project_root)
         existing_themes = list(history["themes"])
+        existing_icons = []
         next_video_number = int(history["next_video_number"])
 
     if remix_source is not None:
@@ -3396,6 +3667,7 @@ def plan_stock_queue(
         )
 
     working_existing = list(existing_themes)
+    working_existing_icons = list(existing_icons)
     merged_queue: dict[str, Any] | None = None
     accumulated_notes: list[str] = []
     total_attempts = 0
@@ -3513,6 +3785,7 @@ def plan_stock_queue(
                             count=sub_count,
                             allowed_aspects=chunk_aspects,
                             existing_themes=working_existing,
+                            existing_icons=working_existing_icons,
                             trends_files=[p.name for p in resolved_trends],
                             planner=norm_planner,
                             stamp=stamp,
@@ -3587,6 +3860,8 @@ def plan_stock_queue(
                     accumulated_notes.append(chunk_note)
                 new_themes = [str(a.get("theme") or "").strip() for a in chunk_queue["assets"] if a.get("theme")]
                 working_existing = [*new_themes, *working_existing]
+                new_icons = [ic for a in chunk_queue["assets"] for ic in _extract_item_icons(a)]
+                working_existing_icons = [*new_icons, *working_existing_icons]
                 if merged_queue is None:
                     merged_queue = chunk_queue
                 else:

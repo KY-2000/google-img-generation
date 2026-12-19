@@ -754,8 +754,111 @@ class FetchGoogleTrendsCLITests(unittest.TestCase):
             classified = gt.classify_rss_item({"title": title, "news_items": []})
             self.assertEqual(classified["commercial_fit"], "NOISE", f"expected NOISE for {title!r}")
 
+    def test_rising_query_ip_noise_filter_and_clean_stylized_seeds(self):
+        seeds = gt.KEYWORD_PRESETS["stylized_discover_seeds"]
+        self.assertNotIn("claymation", seeds)
+        self.assertIn("3d clay icons", seeds)
+        self.assertEqual(len(seeds), 10)
+
+        # Exact movie/IP/brand/question noise observed in live US runs must be filtered out
+        noisy_queries = [
+            "rudolph claymation characters",
+            "is coraline claymation",
+            "will vinton's claymation christmas",
+            "old claymation christmas movies",
+            "claymation christmas california raisins",
+            "hanz de fuko claymation",
+            "chicken run claymation",
+            "hello kitty cute stickers",
+            "whatsapp cute stickers",
+            "how to draw vector icons",
+        ]
+        for q in noisy_queries:
+            self.assertTrue(gt.is_rising_query_noise(q), f"expected noise for {q!r}")
+
+        clean_queries = [
+            "cute aesthetic stickers",
+            "cute food stickers",
+            "claymation shoes",
+            "watercolor autumn clipart",
+            "minimalist coffee vector icons",
+        ]
+        for q in clean_queries:
+            self.assertFalse(gt.is_rising_query_noise(q), f"expected clean commercial hit for {q!r}")
+
+        # build_discover_highlights should filter related_rising and report filtered_counts
+        related_section = {
+            "cute stickers": {
+                "status": "ok",
+                "rising": [
+                    {"query": "rudolph claymation characters", "value": "Breakout", "formatted_value": "Breakout"},
+                    {"query": "is coraline claymation", "value": "Breakout", "formatted_value": "Breakout"},
+                    {"query": "hanz de fuko claymation", "value": 600, "formatted_value": "+600%"},
+                    {"query": "cute aesthetic stickers", "value": 60, "formatted_value": "+60%"},
+                    {"query": "cute food stickers", "value": 60, "formatted_value": "+60%"},
+                ],
+            }
+        }
+        highlights = gt.build_discover_highlights([], [], {"keywords": {}}, related_section)
+        self.assertEqual(
+            [row["query"] for row in highlights["related_rising"]],
+            ["cute aesthetic stickers", "cute food stickers"],
+        )
+        self.assertEqual(highlights["filtered_counts"]["related_rising"], 3)
+
+        # CLI format_summary prints the filtered count note
+        summary_text = cli.format_summary(
+            {
+                "backend": "trendspyg",
+                "stats": {"network_requests": 0, "cache_hits": 10, "total_sleep_seconds": 0.0, "rate_limited": False},
+                "rss": [],
+                "discover_highlights": highlights,
+            },
+            Path("report.json"),
+        )
+        self.assertIn("filtered 3 IP/noise", summary_text)
+        self.assertNotIn("coraline", summary_text)
+
+        # Even pre-existing cached Trends reports get filtered inside queue_planner.compact_trends_reports
+        from stock_pipeline.queue_planner import compact_trends_reports
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            legacy_report = Path(tmpdir) / "google_trends_20261219_r124607.json"
+            legacy_report.write_text(
+                json.dumps(
+                    {
+                        "generated_at": "2026-12-19T12:46:07+08:00",
+                        "settings": {"geo": "US", "gprop": "images", "timeframe": "today 3-m"},
+                        "stats": {"rate_limited": False},
+                        "discover_highlights": {
+                            "related_rising": [
+                                {"seed_keyword": "claymation", "query": "chicken run claymation", "formatted_value": "+60%"},
+                                {"seed_keyword": "cute stickers", "query": "cute food stickers", "formatted_value": "+60%"},
+                            ],
+                            "category_rising": [],
+                            "radar_ranked": [],
+                            "rss_candidates": [],
+                        },
+                        "related_queries": {
+                            "cute stickers": {
+                                "status": "ok",
+                                "top": [
+                                    {"query": "hello kitty stickers", "value": 100},
+                                    {"query": "cute pastel food stickers", "value": 80},
+                                ],
+                            }
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            compact = compact_trends_reports([legacy_report])
+            self.assertEqual([r["query"] for r in compact["related_rising"]], ["cute food stickers"])
+            self.assertEqual([r["query"] for r in compact["related_top"]], ["cute pastel food stickers"])
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
