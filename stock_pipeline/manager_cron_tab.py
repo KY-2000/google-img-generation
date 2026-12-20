@@ -14,7 +14,9 @@ from .cron_scheduler import (
     LOCAL_QUANT_CHOICES,
     PLANNER_CHOICES,
     PLATFORM_TARGETS,
+    REMIX_MODES,
     RESEARCH_IMAGE_TYPES,
+    RESEARCH_MODES,
     TASK_TYPES,
     TRENDS_GEO_CHOICES,
     TRENDS_PRESET_CHOICES,
@@ -26,13 +28,18 @@ from .cron_scheduler import (
     delete_cron_job,
     format_next_run_zh,
     format_schedule_summary,
+    format_task_type_short,
     get_os_scheduler_backend,
     load_cron_jobs,
     new_job_id,
     parse_times,
     upsert_cron_job,
 )
+from .creative_catalogs import AUTO_PRESET_ID, get_visual_style_choices
 from .manager_runtime import open_desktop_target
+from .queue_planner import list_remixable_queue_files, load_remix_source_queue
+
+_DEFAULT_IMAGE_MODEL = "gemini-nano-banana-2.1"
 
 _SHORT_METHOD_LABELS = {
     "gflow": "gflow",
@@ -44,11 +51,6 @@ _SHORT_PLATFORM_LABELS = {
     "adobe": "Adobe Stock",
     "dreamstime": "Dreamstime",
     "both": "Adobe + Dreamstime",
-}
-_SHORT_TASK_LABELS = {
-    "generate": "生图与上传",
-    "research": "主题调研",
-    "research_and_generate": "调研 + 生图",
 }
 
 
@@ -92,6 +94,11 @@ class CronSchedulerTab:
         self._model_label_to_key = _reverse_map(IMAGE_MODEL_CHOICES)
         self._planner_label_to_key = _reverse_map(PLANNER_CHOICES)
         self._rtype_label_to_key = _reverse_map(RESEARCH_IMAGE_TYPES)
+        self._visual_style_choices = get_visual_style_choices(self.root, kind="image")
+        self._vstyle_label_to_key = dict(self._visual_style_choices)
+        self._vstyle_key_to_label = {key: label for label, key in self._visual_style_choices}
+        self._rmode_label_to_key = _reverse_map(RESEARCH_MODES)
+        self._remix_mode_label_to_key = _reverse_map(REMIX_MODES)
         self._tpreset_label_to_key = _reverse_map(TRENDS_PRESET_CHOICES)
         self._tgeo_label_to_key = _reverse_map(TRENDS_GEO_CHOICES)
 
@@ -112,14 +119,28 @@ class CronSchedulerTab:
 
         self.method_var = tk.StringVar(value=GENERATION_METHODS["gflow"])
         self.platform_var = tk.StringVar(value=PLATFORM_TARGETS["adobe"])
-        self.image_model_var = tk.StringVar(value=IMAGE_MODEL_CHOICES["gemini-3-pro-image"])
+        self.image_model_var = tk.StringVar(value=IMAGE_MODEL_CHOICES[_DEFAULT_IMAGE_MODEL])
         self.local_quant_var = tk.StringVar(value="Q4")
         self.max_images_var = tk.StringVar(value="4")
         self.upload_draft_var = tk.BooleanVar(value=True)
 
         self.planner_var = tk.StringVar(value=PLANNER_CHOICES["agy"])
+        self.research_mode_var = tk.StringVar(value="fresh")
         self.research_type_var = tk.StringVar(value=RESEARCH_IMAGE_TYPES["icon_set"])
+        self.research_visual_style_var = tk.StringVar(
+            value=self._vstyle_key_to_label.get(AUTO_PRESET_ID, self._visual_style_choices[0][0])
+        )
         self.research_count_var = tk.StringVar(value="8")
+        self.research_idea_var = tk.StringVar(value="")
+        self.strict_skill_audit_var = tk.BooleanVar(value=True)
+        self.remix_file_choices: dict[str, Path] = {}
+        self.remix_file_label = tk.StringVar(value="")
+        self.remix_source_path: Path | None = None
+        self.remix_mode_var = tk.StringVar(value=REMIX_MODES["style_expand"])
+        self.remix_items_var = tk.StringVar(value="全部条目")
+        self.remix_instruction_var = tk.StringVar(value="")
+        self.remix_lock_palette_var = tk.BooleanVar(value=False)
+        self.remix_summary_var = tk.StringVar(value="请选择一份已有队列 JSON 作为 Remix 美术风格来源")
         self.trends_preset_var = tk.StringVar(value=TRENDS_PRESET_CHOICES["stylized_discover_seeds"])
         self.trends_geo_var = tk.StringVar(value=TRENDS_GEO_CHOICES["US"])
         self.skip_trends_var = tk.BooleanVar(value=False)
@@ -196,7 +217,7 @@ class CronSchedulerTab:
         col_specs = [
             ("enabled", "状态", 58, "center"),
             ("name", "任务名称", 155, "w"),
-            ("task_type", "任务类型", 88, "center"),
+            ("task_type", "任务类型", 104, "center"),
             ("schedule", "执行计划（可一天多次）", 190, "w"),
             ("method", "生图方式", 92, "center"),
             ("platform", "目标平台", 108, "center"),
@@ -352,36 +373,156 @@ class CronSchedulerTab:
         )
         self.upload_draft_check.pack(side="left")
 
-        # Row 4: Research settings
-        self.research_box = ttk.LabelFrame(form, text="主题调研与出队列配置（仅「调研」或「调研+生图」生效）", padding=(10, 8))
+        # Row 4: Research settings (explicitly split into 新的选题 vs Remix)
+        self.research_box = ttk.LabelFrame(
+            form,
+            text="选题调研服务配置（区分「新的选题」与「Remix」，仅调研类任务生效）",
+            padding=(10, 8),
+        )
         self.research_box.pack(fill="x", pady=(0, 8))
 
-        rs1 = ttk.Frame(self.research_box)
-        rs1.pack(fill="x", pady=(0, 6))
-        ttk.Label(rs1, text="调研规划器：").pack(side="left")
+        rs_mode = ttk.Frame(self.research_box)
+        rs_mode.pack(fill="x", pady=(0, 6))
+        ttk.Label(rs_mode, text="选题调研服务：").pack(side="left", padx=(0, 6))
+        self.research_fresh_radio = ttk.Radiobutton(
+            rs_mode,
+            text="新的选题（按 Trends / 题材全新调研）",
+            value="fresh",
+            variable=self.research_mode_var,
+            command=self._on_research_mode_changed,
+        )
+        self.research_fresh_radio.pack(side="left", padx=(0, 12))
+        self.research_remix_radio = ttk.Radiobutton(
+            rs_mode,
+            text="Remix（沿用旧队列 JSON 风格换主题）",
+            value="remix",
+            variable=self.research_mode_var,
+            command=self._on_research_mode_changed,
+        )
+        self.research_remix_radio.pack(side="left", padx=(0, 12))
+
         self.planner_picker = ttk.Combobox(
-            rs1,
+            rs_mode,
             textvariable=self.planner_var,
             values=tuple(PLANNER_CHOICES.values()),
             state="readonly",
             width=12,
         )
-        self.planner_picker.pack(side="left", padx=(4, 12))
+        self.planner_picker.pack(side="right")
+        ttk.Label(rs_mode, text="调研规划器：").pack(side="right", padx=(0, 4))
 
-        ttk.Label(rs1, text="队列题材类型：").pack(side="left")
+        # Dynamic panel host so Fresh vs Remix sub-panels swap cleanly in place
+        self.research_panel_host = ttk.Frame(self.research_box)
+        self.research_panel_host.pack(fill="x", pady=(0, 6))
+
+        # Sub-panel A: Fresh Topic Research (新的选题)
+        self.fresh_research_frame = ttk.LabelFrame(
+            self.research_panel_host,
+            text="新的选题配置（从零调研全新商业题材）",
+            padding=(8, 6),
+        )
+        fr1 = ttk.Frame(self.fresh_research_frame)
+        fr1.pack(fill="x", pady=(0, 6))
+        ttk.Label(fr1, text="队列题材类型：").pack(side="left")
         self.research_type_picker = ttk.Combobox(
-            rs1,
+            fr1,
             textvariable=self.research_type_var,
             values=tuple(RESEARCH_IMAGE_TYPES.values()),
             state="readonly",
+            width=32,
+        )
+        self.research_type_picker.pack(side="left", padx=(4, 14))
+
+        ttk.Label(fr1, text="每次调研条数：").pack(side="left")
+        self.research_count_spin = ttk.Spinbox(fr1, from_=1, to=60, width=5, textvariable=self.research_count_var)
+        self.research_count_spin.pack(side="left", padx=(4, 14))
+
+        ttk.Label(fr1, text="视觉风格：").pack(side="left")
+        self.research_visual_style_picker = ttk.Combobox(
+            fr1,
+            textvariable=self.research_visual_style_var,
+            values=tuple(label for label, _ in self._visual_style_choices),
+            state="readonly",
+            width=36,
+        )
+        self.research_visual_style_picker.pack(side="left", fill="x", expand=True, padx=(4, 0))
+
+        fr2 = ttk.Frame(self.fresh_research_frame)
+        fr2.pack(fill="x")
+        ttk.Label(fr2, text="选题方向 / 补充提示（可选，留空按 Trends 自动选题）：").pack(side="left")
+        self.research_idea_entry = ttk.Entry(fr2, textvariable=self.research_idea_var)
+        self.research_idea_entry.pack(side="left", fill="x", expand=True, padx=(4, 0))
+
+        # Sub-panel B: Style-Locked Remix (旧队列 JSON 风格换主题)
+        self.remix_research_frame = ttk.LabelFrame(
+            self.research_panel_host,
+            text="Remix 配置（锁定旧队列 JSON 画风并替换主题 / 主体）",
+            padding=(8, 6),
+        )
+        rm1 = ttk.Frame(self.remix_research_frame)
+        rm1.pack(fill="x", pady=(0, 6))
+        ttk.Label(rm1, text="源队列 JSON：").pack(side="left")
+        self.remix_file_picker = ttk.Combobox(
+            rm1,
+            textvariable=self.remix_file_label,
+            state="readonly",
+            width=46,
+        )
+        self.remix_file_picker.pack(side="left", fill="x", expand=True, padx=(4, 6))
+        self.remix_file_picker.bind("<<ComboboxSelected>>", self._on_remix_file_selected)
+        self.remix_browse_btn = ttk.Button(rm1, text="浏览…", command=self._browse_remix_file)
+        self.remix_browse_btn.pack(side="left", padx=(0, 4))
+        self.remix_refresh_btn = ttk.Button(rm1, text="刷新", command=self._refresh_remix_files)
+        self.remix_refresh_btn.pack(side="left")
+
+        rm2 = ttk.Frame(self.remix_research_frame)
+        rm2.pack(fill="x", pady=(0, 6))
+        ttk.Label(rm2, text="改写方式：").pack(side="left")
+        self.remix_mode_picker = ttk.Combobox(
+            rm2,
+            textvariable=self.remix_mode_var,
+            values=tuple(REMIX_MODES.values()),
+            state="readonly",
             width=30,
         )
-        self.research_type_picker.pack(side="left", padx=(4, 12))
+        self.remix_mode_picker.pack(side="left", padx=(4, 10))
+        self.remix_mode_picker.bind("<<ComboboxSelected>>", lambda _e: self._sync_form_states())
 
-        ttk.Label(rs1, text="每次调研条数：").pack(side="left")
-        self.research_count_spin = ttk.Spinbox(rs1, from_=1, to=60, width=5, textvariable=self.research_count_var)
-        self.research_count_spin.pack(side="left", padx=(4, 0))
+        ttk.Label(rm2, text="参考条目：").pack(side="left")
+        self.remix_items_picker = ttk.Combobox(
+            rm2,
+            textvariable=self.remix_items_var,
+            values=("全部条目",),
+            width=18,
+        )
+        self.remix_items_picker.pack(side="left", padx=(4, 10))
 
+        ttk.Label(rm2, text="裂变条数：").pack(side="left")
+        self.remix_count_spin = ttk.Spinbox(rm2, from_=1, to=60, width=5, textvariable=self.research_count_var)
+        self.remix_count_spin.pack(side="left", padx=(4, 10))
+
+        self.remix_lock_palette_check = ttk.Checkbutton(
+            rm2,
+            text="严格锁死原配色",
+            variable=self.remix_lock_palette_var,
+        )
+        self.remix_lock_palette_check.pack(side="left")
+
+        rm3 = ttk.Frame(self.remix_research_frame)
+        rm3.pack(fill="x", pady=(0, 4))
+        ttk.Label(rm3, text="换题指令（可选，留空自动结合 Trends 换新主题）：").pack(side="left")
+        self.remix_instruction_entry = ttk.Entry(rm3, textvariable=self.remix_instruction_var)
+        self.remix_instruction_entry.pack(side="left", fill="x", expand=True, padx=(4, 0))
+
+        self.remix_summary_label = ttk.Label(
+            self.remix_research_frame,
+            textvariable=self.remix_summary_var,
+            foreground="#2b5572",
+            wraplength=880,
+        )
+        self.remix_summary_label.pack(anchor="w")
+
+        # Shared Google Trends row (usable by BOTH 新的选题 and Remix)
         rs2 = ttk.Frame(self.research_box)
         rs2.pack(fill="x")
         ttk.Label(rs2, text="Trends 词包：").pack(side="left")
@@ -409,7 +550,14 @@ class CronSchedulerTab:
             text="跳过 Google Trends 实时拉取",
             variable=self.skip_trends_var,
         )
-        self.skip_trends_check.pack(side="left")
+        self.skip_trends_check.pack(side="left", padx=(0, 12))
+
+        self.strict_skill_audit_check = ttk.Checkbutton(
+            rs2,
+            text="启用 Skill 0-Token 门禁 (stock-2d-json-rules)",
+            variable=self.strict_skill_audit_var,
+        )
+        self.strict_skill_audit_check.pack(side="left")
 
         # Footer buttons & feedback
         footer = ttk.Frame(form, style="Card.TFrame")
@@ -485,12 +633,113 @@ class CronSchedulerTab:
         self.times_var.set(", ".join(merged))
         self._set_feedback(f"已添加时间点 {new_hm}，当前共 {len(merged)} 次/天。")
 
+    def _format_remix_label(self, path: Path) -> str:
+        try:
+            return path.resolve().relative_to((self.root / "queues").resolve()).as_posix()
+        except ValueError:
+            try:
+                return path.resolve().relative_to(self.root.resolve()).as_posix()
+            except ValueError:
+                return path.name
+
+    def _to_repo_relative_posix(self, path: Path) -> str:
+        try:
+            return path.resolve().relative_to(self.root.resolve()).as_posix()
+        except ValueError:
+            return path.as_posix()
+
+    def _refresh_remix_files(self, *, auto_select: bool = True) -> None:
+        files = list_remixable_queue_files(self.root, kind="image")
+        mapping: dict[str, Path] = {}
+        for path in files:
+            mapping[self._format_remix_label(path)] = path
+        if self.remix_source_path is not None and self.remix_source_path.is_file():
+            if self.remix_source_path not in mapping.values():
+                mapping[self._format_remix_label(self.remix_source_path)] = self.remix_source_path
+        self.remix_file_choices = mapping
+        labels = tuple(mapping.keys())
+        self.remix_file_picker.configure(values=labels)
+        if not labels:
+            self.remix_file_label.set("")
+            self.remix_source_path = None
+            self.remix_items_picker.configure(values=("全部条目",))
+            self.remix_items_var.set("全部条目")
+            self.remix_summary_var.set("未在 queues/incoming/ 或 queues/production/ 找到旧队列 JSON，可点击「浏览…」选择文件。")
+            return
+        current = self.remix_file_label.get().strip()
+        if current in mapping:
+            self._load_remix_file(mapping[current], preserve_items=True)
+        elif auto_select:
+            self.remix_file_label.set(labels[0])
+            self._load_remix_file(mapping[labels[0]], preserve_items=False)
+
+    def _on_remix_file_selected(self, _event=None) -> None:
+        chosen = self.remix_file_label.get().strip()
+        path = self.remix_file_choices.get(chosen)
+        if path is not None:
+            self._load_remix_file(path, preserve_items=False)
+
+    def _browse_remix_file(self) -> None:
+        from tkinter import filedialog
+
+        init_dir = self.root / "queues" / "incoming"
+        if not init_dir.is_dir():
+            init_dir = self.root
+        selected = filedialog.askopenfilename(
+            title="选择作为 Remix 风格来源的旧队列 JSON",
+            initialdir=str(init_dir),
+            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
+        )
+        if not selected:
+            return
+        path = Path(selected)
+        label = self._format_remix_label(path)
+        self.remix_file_choices[label] = path
+        self.remix_file_picker.configure(values=tuple(self.remix_file_choices.keys()))
+        self.remix_file_label.set(label)
+        self._load_remix_file(path, preserve_items=False)
+
+    def _load_remix_file(self, path: Path, *, preserve_items: bool = False) -> None:
+        prev_items = self.remix_items_var.get().strip() if preserve_items else ""
+        try:
+            info = load_remix_source_queue(path)
+        except Exception as exc:
+            self.remix_source_path = path
+            self.remix_items_picker.configure(values=("全部条目",))
+            if not preserve_items:
+                self.remix_items_var.set("全部条目")
+            self.remix_summary_var.set(f"无法读取该 JSON 预览：{exc}")
+            return
+        if info.get("kind") != "image":
+            self.remix_source_path = None
+            self.remix_items_picker.configure(values=("全部条目",))
+            self.remix_items_var.set("全部条目")
+            self.remix_summary_var.set("所选 JSON 不是图片队列，请选择图片队列 JSON（queues/incoming/ 或 queues/production/）。")
+            return
+        self.remix_source_path = path
+        self.remix_summary_var.set(f"已加载：{info['style_summary']}")
+        item_choices = ["全部条目"]
+        for item in info.get("items") or ():
+            aid = f"{item['asset_id']} · " if item.get("asset_id") else ""
+            theme = item["theme"] if len(item["theme"]) <= 34 else item["theme"][:31].rstrip() + "…"
+            item_choices.append(f"#{item['index']} · {aid}{theme}")
+        self.remix_items_picker.configure(values=tuple(item_choices))
+        self.remix_items_var.set(prev_items if prev_items else "全部条目")
+
+    def _on_research_mode_changed(self) -> None:
+        if self.research_mode_var.get() == "remix" and not self.remix_file_label.get().strip():
+            self._refresh_remix_files(auto_select=True)
+        self._sync_form_states()
+
     def _sync_form_states(self) -> None:
         task_type = self._task_label_to_key.get(self.task_type_var.get(), "generate")
         method = self._method_label_to_key.get(self.method_var.get(), "gflow")
+        research_mode = self.research_mode_var.get() or "fresh"
+        remix_mode = self._remix_mode_label_to_key.get(self.remix_mode_var.get(), "style_expand")
         has_gen = task_type in {"generate", "research_and_generate"}
         has_research = task_type in {"research", "research_and_generate"}
         is_local = method == "local"
+        is_remix = research_mode == "remix"
 
         gen_state = "readonly" if has_gen else "disabled"
         self.method_picker.configure(state=gen_state)
@@ -500,13 +749,45 @@ class CronSchedulerTab:
         self.max_images_entry.configure(state=("normal" if has_gen else "disabled"))
         self.upload_draft_check.configure(state=("normal" if has_gen else "disabled"))
 
+        # Swap visible sub-panel cleanly between 新的选题 and Remix
+        if is_remix:
+            self.fresh_research_frame.pack_forget()
+            if not self.remix_research_frame.winfo_manager():
+                self.remix_research_frame.pack(fill="x")
+        else:
+            self.remix_research_frame.pack_forget()
+            if not self.fresh_research_frame.winfo_manager():
+                self.fresh_research_frame.pack(fill="x")
+
         res_state = "readonly" if has_research else "disabled"
+        res_normal = "normal" if has_research else "disabled"
+        self.research_fresh_radio.configure(state=res_normal)
+        self.research_remix_radio.configure(state=res_normal)
         self.planner_picker.configure(state=res_state)
-        self.research_type_picker.configure(state=res_state)
-        self.research_count_spin.configure(state=("normal" if has_research else "disabled"))
+
+        fresh_active = has_research and not is_remix
+        self.research_type_picker.configure(state=("readonly" if fresh_active else "disabled"))
+        self.research_visual_style_picker.configure(state=("readonly" if fresh_active else "disabled"))
+        self.research_count_spin.configure(state=("normal" if fresh_active else "disabled"))
+        self.research_idea_entry.configure(state=("normal" if fresh_active else "disabled"))
+
+        remix_active = has_research and is_remix
+        self.remix_file_picker.configure(state=("readonly" if remix_active else "disabled"))
+        self.remix_browse_btn.configure(state=("normal" if remix_active else "disabled"))
+        self.remix_refresh_btn.configure(state=("normal" if remix_active else "disabled"))
+        self.remix_mode_picker.configure(state=("readonly" if remix_active else "disabled"))
+        self.remix_items_picker.configure(state=("normal" if remix_active else "disabled"))
+        self.remix_count_spin.configure(
+            state=("normal" if (remix_active and remix_mode == "style_expand") else "disabled")
+        )
+        self.remix_lock_palette_check.configure(state=("normal" if remix_active else "disabled"))
+        self.remix_instruction_entry.configure(state=("normal" if remix_active else "disabled"))
+
         self.trends_preset_picker.configure(state=res_state)
         self.trends_geo_picker.configure(state=res_state)
-        self.skip_trends_check.configure(state=("normal" if has_research else "disabled"))
+        self.skip_trends_check.configure(state=res_normal)
+        self.strict_skill_audit_check.configure(state=res_normal)
+        self._sync_scrollregion()
 
     def _set_feedback(self, text: str, *, error: bool = False) -> None:
         self.feedback_var.set(text)
@@ -525,13 +806,28 @@ class CronSchedulerTab:
         self._set_weekdays(WEEKDAY_KEYS)
         self.method_var.set(GENERATION_METHODS["gflow"])
         self.platform_var.set(PLATFORM_TARGETS["adobe"])
-        self.image_model_var.set(IMAGE_MODEL_CHOICES["gemini-3-pro-image"])
+        self.image_model_var.set(IMAGE_MODEL_CHOICES[_DEFAULT_IMAGE_MODEL])
         self.local_quant_var.set("Q4")
         self.max_images_var.set("4")
         self.upload_draft_var.set(True)
         self.planner_var.set(PLANNER_CHOICES["agy"])
+        self.research_mode_var.set("fresh")
         self.research_type_var.set(RESEARCH_IMAGE_TYPES["icon_set"])
+        self.research_visual_style_var.set(
+            self._vstyle_key_to_label.get(AUTO_PRESET_ID, self._visual_style_choices[0][0])
+        )
         self.research_count_var.set("8")
+        self.research_idea_var.set("")
+        self.strict_skill_audit_var.set(True)
+        self.remix_source_path = None
+        self.remix_file_label.set("")
+        self.remix_mode_var.set(REMIX_MODES["style_expand"])
+        self.remix_items_var.set("全部条目")
+        self.remix_items_picker.configure(values=("全部条目",))
+        self.remix_instruction_var.set("")
+        self.remix_lock_palette_var.set(False)
+        self.remix_summary_var.set("请选择一份已有队列 JSON 作为 Remix 美术风格来源")
+        self._refresh_remix_files(auto_select=False)
         self.trends_preset_var.set(TRENDS_PRESET_CHOICES["stylized_discover_seeds"])
         self.trends_geo_var.set(TRENDS_GEO_CHOICES["US"])
         self.skip_trends_var.set(False)
@@ -547,13 +843,41 @@ class CronSchedulerTab:
         self._set_weekdays(tuple(job.weekdays))
         self.method_var.set(GENERATION_METHODS.get(job.generation_method, GENERATION_METHODS["gflow"]))
         self.platform_var.set(PLATFORM_TARGETS.get(job.platform, PLATFORM_TARGETS["adobe"]))
-        self.image_model_var.set(IMAGE_MODEL_CHOICES.get(job.image_model, IMAGE_MODEL_CHOICES["gemini-3-pro-image"]))
+        self.image_model_var.set(IMAGE_MODEL_CHOICES.get(job.image_model, IMAGE_MODEL_CHOICES[_DEFAULT_IMAGE_MODEL]))
         self.local_quant_var.set(job.local_image_quant)
         self.max_images_var.set("" if job.max_images is None else str(job.max_images))
         self.upload_draft_var.set(job.upload_draft)
         self.planner_var.set(PLANNER_CHOICES.get(job.planner, PLANNER_CHOICES["agy"]))
+        self.research_mode_var.set(job.research_mode if job.research_mode in RESEARCH_MODES else "fresh")
         self.research_type_var.set(RESEARCH_IMAGE_TYPES.get(job.research_image_type, RESEARCH_IMAGE_TYPES["icon_set"]))
+        self.research_visual_style_var.set(
+            self._vstyle_key_to_label.get(
+                job.research_visual_style,
+                self._vstyle_key_to_label.get(AUTO_PRESET_ID, self._visual_style_choices[0][0]),
+            )
+        )
         self.research_count_var.set(str(job.research_count))
+        self.research_idea_var.set(job.research_idea)
+        self.strict_skill_audit_var.set(bool(job.strict_skill_audit))
+        self.remix_mode_var.set(REMIX_MODES.get(job.remix_mode, REMIX_MODES["style_expand"]))
+        self.remix_items_var.set("全部条目" if (not job.remix_items or job.remix_items == "all") else job.remix_items)
+        self.remix_instruction_var.set(job.remix_instruction)
+        self.remix_lock_palette_var.set(bool(job.remix_lock_palette))
+        self.remix_source_path = None
+        self.remix_file_label.set("")
+        self._refresh_remix_files(auto_select=False)
+        if job.remix_source_file:
+            raw_p = Path(job.remix_source_file)
+            resolved = raw_p if raw_p.is_absolute() else (self.root / raw_p)
+            label = self._format_remix_label(resolved) if resolved.is_file() else job.remix_source_file
+            self.remix_file_choices[label] = resolved
+            self.remix_file_picker.configure(values=tuple(self.remix_file_choices.keys()))
+            self.remix_file_label.set(label)
+            if resolved.is_file():
+                self._load_remix_file(resolved, preserve_items=True)
+            else:
+                self.remix_source_path = resolved
+                self.remix_summary_var.set(f"已绑定源路径（本机暂未找到文件）：{job.remix_source_file}")
         self.trends_preset_var.set(
             TRENDS_PRESET_CHOICES.get(job.trends_preset, TRENDS_PRESET_CHOICES["stylized_discover_seeds"])
         )
@@ -564,6 +888,19 @@ class CronSchedulerTab:
     def build_job_from_form(self) -> CronJob:
         weekdays = [d for d in WEEKDAY_KEYS if self.weekday_vars[d].get()]
         max_raw = self.max_images_var.get().strip()
+        research_mode = self.research_mode_var.get().strip().lower() or "fresh"
+        chosen_remix_label = self.remix_file_label.get().strip()
+        remix_source_rel = ""
+        if chosen_remix_label:
+            mapped = self.remix_file_choices.get(chosen_remix_label)
+            if mapped is not None:
+                remix_source_rel = self._to_repo_relative_posix(mapped)
+            else:
+                remix_source_rel = chosen_remix_label.replace("\\", "/")
+        elif self.remix_source_path is not None:
+            remix_source_rel = self._to_repo_relative_posix(self.remix_source_path)
+        raw_items = self.remix_items_var.get().strip()
+        remix_items = "all" if (not raw_items or raw_items in {"全部条目", "全部", "*"}) else raw_items
         job = CronJob(
             id=self.editing_job_id or new_job_id(),
             name=self.name_var.get(),
@@ -573,13 +910,22 @@ class CronSchedulerTab:
             weekdays=weekdays,
             generation_method=self._method_label_to_key.get(self.method_var.get(), "gflow"),
             platform=self._platform_label_to_key.get(self.platform_var.get(), "adobe"),
-            image_model=self._model_label_to_key.get(self.image_model_var.get(), "gemini-3-pro-image"),
+            image_model=self._model_label_to_key.get(self.image_model_var.get(), _DEFAULT_IMAGE_MODEL),
             local_image_quant=self.local_quant_var.get().strip() or "Q4",
             max_images=(None if not max_raw else int(max_raw)),
             upload_draft=bool(self.upload_draft_var.get()),
             planner=self._planner_label_to_key.get(self.planner_var.get(), "agy"),
+            research_mode=research_mode,
             research_image_type=self._rtype_label_to_key.get(self.research_type_var.get(), "icon_set"),
+            research_visual_style=self._vstyle_label_to_key.get(self.research_visual_style_var.get(), AUTO_PRESET_ID),
             research_count=int(self.research_count_var.get().strip() or "8"),
+            research_idea=self.research_idea_var.get().strip(),
+            remix_source_file=remix_source_rel,
+            remix_mode=self._remix_mode_label_to_key.get(self.remix_mode_var.get(), "style_expand"),
+            remix_items=remix_items,
+            remix_instruction=self.remix_instruction_var.get().strip(),
+            remix_lock_palette=bool(self.remix_lock_palette_var.get()),
+            strict_skill_audit=bool(self.strict_skill_audit_var.get()),
             trends_preset=self._tpreset_label_to_key.get(self.trends_preset_var.get(), "stylized_discover_seeds"),
             trends_geo=self._tgeo_label_to_key.get(self.trends_geo_var.get(), "US"),
             skip_trends=bool(self.skip_trends_var.get()),
@@ -647,7 +993,7 @@ class CronSchedulerTab:
                 values=(
                     "启用 ✓" if job.enabled else "停用",
                     job.name,
-                    _SHORT_TASK_LABELS.get(job.task_type, job.task_type),
+                    format_task_type_short(job),
                     format_schedule_summary(job.times, job.weekdays),
                     method_text,
                     platform_text,

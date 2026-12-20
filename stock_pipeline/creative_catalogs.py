@@ -13,6 +13,13 @@ import json
 from pathlib import Path
 from typing import Any, Sequence
 
+from .skill_rules import (
+    SKILL_NAME,
+    SKILL_STYLIZED_MIX_PRESET_ID,
+    load_skill_visual_style_entries,
+    resolve_skill_style_catalog_path,
+)
+
 
 BUILTIN_CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
 CAMERA_MOTIONS_FILENAME = "camera_motions.json"
@@ -32,6 +39,15 @@ _STYLIZED_VISUAL_STYLES: frozenset[str] = frozenset(
         "papercut_diorama",
         "knitted_crochet_3d",
         "storybook_cel_2d",
+        SKILL_STYLIZED_MIX_PRESET_ID,
+        "claymation_soft_3d",
+        "kawaii_pastel_sticker_2d",
+        "outlined_cartoon_2d",
+        "needle_felt_plush_3d",
+        "amigurumi_crochet_3d",
+        "isometric_kawaii_diorama_3d",
+        "morandi_doodle_journal_2d",
+        "storybook_watercolor_2d",
     }
 )
 _ENTITY_REQUEST_HINTS: tuple[str, ...] = (
@@ -140,7 +156,7 @@ def load_camera_motions_catalog(project_root: Path | None = None) -> dict[str, A
 
 
 def load_visual_styles_catalog(project_root: Path | None = None) -> dict[str, Any]:
-    """Load and index `config/visual_styles.json`."""
+    """Load and index `config/visual_styles.json` merged with `stock-2d-json-rules` 21 styles."""
     path = _resolve_config_path(project_root, VISUAL_STYLES_FILENAME)
     raw = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(raw, dict):
@@ -149,11 +165,34 @@ def load_visual_styles_catalog(project_root: Path | None = None) -> dict[str, An
     special_modes = [entry for entry in (raw.get("special_modes") or []) if isinstance(entry, dict) and entry.get("id")]
     visual_styles = [entry for entry in (raw.get("visual_styles") or []) if isinstance(entry, dict) and entry.get("id")]
 
+    skill_entries = load_skill_visual_style_entries(project_root)
+    skill_catalog_path = resolve_skill_style_catalog_path(project_root)
+    if skill_entries:
+        existing_special_ids = {str(e["id"]).strip().lower() for e in special_modes}
+        if SKILL_STYLIZED_MIX_PRESET_ID not in existing_special_ids:
+            special_modes.append(
+                {
+                    "id": SKILL_STYLIZED_MIX_PRESET_ID,
+                    "label_zh": "Skill 21 风格化轮换混搭（零写实 · stock-2d-json-rules）",
+                    "label_en": "Rotate across 21 audited non-photorealistic Skill styles",
+                    "supports": ["image"],
+                    "source": SKILL_NAME,
+                }
+            )
+        existing_style_ids = {str(e["id"]).strip().lower() for e in visual_styles}
+        for entry in skill_entries:
+            sid = str(entry["id"]).strip().lower()
+            if sid not in existing_style_ids:
+                visual_styles.append(entry)
+                existing_style_ids.add(sid)
+
     style_by_id: dict[str, dict[str, Any]] = {str(e["id"]).strip().lower(): e for e in visual_styles}
     special_by_id: dict[str, dict[str, Any]] = {str(e["id"]).strip().lower(): e for e in special_modes}
 
     return {
         "path": str(path),
+        "skill_catalog_path": str(skill_catalog_path) if skill_catalog_path else "",
+        "skill_style_ids": tuple(str(e["id"]).strip().lower() for e in skill_entries),
         "version": str(raw.get("version") or "1.0"),
         "special_modes": special_modes,
         "visual_styles": visual_styles,
@@ -193,6 +232,9 @@ def get_visual_style_choices(
     cat = load_visual_styles_catalog(project_root)
     choices: list[tuple[str, str]] = []
     for entry in cat["special_modes"]:
+        supports = [str(s).strip().lower() for s in (entry.get("supports") or ("image", "video"))]
+        if norm_kind not in supports:
+            continue
         choices.append((str(entry["label_zh"]), str(entry["id"]).strip().lower()))
     for entry in cat["visual_styles"]:
         supports = [str(s).strip().lower() for s in (entry.get("supports") or ("image", "video"))]
@@ -237,7 +279,7 @@ def normalize_visual_style_id(
         raise ValueError(
             f"Unsupported visual_style {value!r}. Valid IDs: {', '.join(cat['valid_style_ids'])}"
         )
-    spec = cat["style_by_id"].get(cleaned)
+    spec = cat["style_by_id"].get(cleaned) or cat["special_by_id"].get(cleaned)
     if spec is not None:
         supports = [str(s).strip().lower() for s in (spec.get("supports") or ("image", "video"))]
         norm_kind = str(kind or "image").strip().lower()
@@ -333,7 +375,29 @@ def build_creative_guidance(
     v_style = normalize_visual_style_id(project_root, visual_style, kind=norm_kind)
     styles_cat = load_visual_styles_catalog(project_root)
 
-    if v_style == MIX_VARIETY_PRESET_ID:
+    if v_style == SKILL_STYLIZED_MIX_PRESET_ID:
+        skill_ids = set(styles_cat.get("skill_style_ids") or ())
+        pool = [
+            entry
+            for entry in styles_cat["visual_styles"]
+            if str(entry["id"]).strip().lower() in skill_ids
+        ] or [
+            entry
+            for entry in styles_cat["visual_styles"]
+            if str(entry.get("category") or "") in {"illustration_2d", "skill_2d_stylized", "skill_3d_cartoon"}
+        ]
+        palette_list = ", ".join(f"{e['id']} ({e['label_en']})" for e in pool)
+        blocks.append(
+            f"SKILL STYLIZED ROTATION MANDATE (`{SKILL_STYLIZED_MIX_PRESET_ID}` from `{SKILL_NAME}`): "
+            f"Assign a DISTINCT non-photorealistic 2D/2.5D/3D-cartoon visual style to each item in this batch "
+            f"(NEVER use photorealism, photography, camera/lens jargon, or photo_cinema styles), rotating across "
+            f"the 21 pre-audited Skill styles: {palette_list}. Record the exact chosen style ID in "
+            f"`research.visual_style` on each image item and explicitly declare the stylized medium in every prompt."
+        )
+        meta["visual_style"] = SKILL_STYLIZED_MIX_PRESET_ID
+        meta["visual_style_pool"] = [e["id"] for e in pool]
+        meta["skill_source"] = SKILL_NAME
+    elif v_style == MIX_VARIETY_PRESET_ID:
         pool = [
             entry
             for entry in styles_cat["visual_styles"]

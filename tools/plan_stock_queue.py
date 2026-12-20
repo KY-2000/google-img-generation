@@ -282,6 +282,11 @@ def parse_args(argv=None):
         help="Build and save the planning brief JSON and print prompt stats without invoking agy/codex.",
     )
     parser.add_argument(
+        "--strict-skill-audit",
+        action="store_true",
+        help="Enforce `stock-2d-json-rules` 0-token audit_2d_queue gate during image planning (triggers automatic surgical repair on violations).",
+    )
+    parser.add_argument(
         "--usage-summary-out",
         type=Path,
         default=None,
@@ -385,6 +390,7 @@ def main(argv=None) -> int:
             max_attempts=args.max_attempts,
             timeout_seconds=args.timeout,
             dry_run_prompt=args.dry_run_prompt,
+            enforce_skill_audit=args.strict_skill_audit,
             progress=log_fn,
         )
     except Exception as exc:

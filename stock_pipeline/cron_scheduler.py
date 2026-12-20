@@ -15,7 +15,9 @@ import tempfile
 from typing import Any, Callable, Iterable, Sequence
 import uuid
 
+from .creative_catalogs import AUTO_PRESET_ID, load_visual_styles_catalog
 from .gflow_image import GFLOW_NANO3_MODEL
+from .skill_rules import SKILL_TRENDS_PRESET_ID
 
 CRON_JOBS_FILE = Path("output/stock_manager/cron_jobs.json")
 CRON_LOGS_DIR = Path("output/stock_manager/cron_logs")
@@ -31,8 +33,18 @@ TIME_HHMM_RE = re.compile(r"^(\d{1,2}):(\d{2})$")
 
 TASK_TYPES: dict[str, str] = {
     "generate": "生图与上传",
-    "research": "主题调研与出队列",
-    "research_and_generate": "调研 + 生图一条龙",
+    "research": "选题调研与出队列",
+    "research_and_generate": "选题调研 + 生图一条龙",
+}
+
+RESEARCH_MODES: dict[str, str] = {
+    "fresh": "新的选题（按 Trends / 题材全新调研）",
+    "remix": "Remix（沿用旧队列 JSON 风格换主题）",
+}
+
+REMIX_MODES: dict[str, str] = {
+    "style_expand": "风格母版裂变（按条数生成新系列）",
+    "batch_swap": "整批 1:1 对应改写（逐条换主体）",
 }
 
 GENERATION_METHODS: dict[str, str] = {
@@ -71,6 +83,7 @@ RESEARCH_IMAGE_TYPES: dict[str, str] = {
 
 TRENDS_PRESET_CHOICES: dict[str, str] = {
     "stylized_discover_seeds": "风格化发现词包 (stylized_discover_seeds)",
+    SKILL_TRENDS_PRESET_ID: "Skill 风格化词包 (stock-2d-json-rules)",
     "icon_sets_stylized": "2D/3D 图标与插画词包 (icon_sets_stylized)",
     "none": "不使用预设 (none)",
 }
@@ -194,8 +207,17 @@ class CronJob:
     max_images: int | None = 4
     upload_draft: bool = True
     planner: str = "agy"
+    research_mode: str = "fresh"
     research_image_type: str = "icon_set"
+    research_visual_style: str = AUTO_PRESET_ID
     research_count: int = 8
+    research_idea: str = ""
+    remix_source_file: str = ""
+    remix_mode: str = "style_expand"
+    remix_items: str = "all"
+    remix_instruction: str = ""
+    remix_lock_palette: bool = False
+    strict_skill_audit: bool = True
     trends_preset: str = "stylized_discover_seeds"
     trends_geo: str = "US"
     skip_trends: bool = False
@@ -246,15 +268,36 @@ class CronJob:
         planner = str(self.planner or "agy").strip().lower()
         if planner not in PLANNER_CHOICES:
             planner = "agy"
+        research_mode = str(self.research_mode or "fresh").strip().lower()
+        if research_mode not in RESEARCH_MODES:
+            raise ValueError(f"不支持的选题调研模式：{research_mode!r}")
         research_image_type = str(self.research_image_type or "icon_set").strip().lower()
         if research_image_type not in RESEARCH_IMAGE_TYPES:
             research_image_type = "icon_set"
+        research_visual_style = str(self.research_visual_style or AUTO_PRESET_ID).strip().lower() or AUTO_PRESET_ID
+        try:
+            valid_styles = set(load_visual_styles_catalog().get("valid_style_ids") or ())
+            if valid_styles and research_visual_style not in valid_styles:
+                research_visual_style = AUTO_PRESET_ID
+        except Exception:
+            pass
         try:
             research_count = int(self.research_count)
         except (TypeError, ValueError) as exc:
             raise ValueError("每次调研条数必须为正整数。") from exc
         if research_count < 1:
             raise ValueError("每次调研条数必须大于等于 1。")
+        research_idea = str(self.research_idea or "").strip()
+        remix_source_file = str(self.remix_source_file or "").strip().replace("\\", "/")
+        remix_mode = str(self.remix_mode or "style_expand").strip().lower()
+        if remix_mode not in REMIX_MODES:
+            remix_mode = "style_expand"
+        remix_items = str(self.remix_items or "all").strip()
+        if not remix_items or remix_items.lower() in {"all", "*", "全部", "全部条目"}:
+            remix_items = "all"
+        remix_instruction = str(self.remix_instruction or "").strip()
+        if task_type in {"research", "research_and_generate"} and research_mode == "remix" and not remix_source_file:
+            raise ValueError("Remix 模式必须选择一份旧队列 JSON 作为风格来源。")
         trends_preset = str(self.trends_preset or "stylized_discover_seeds").strip()
         if trends_preset not in TRENDS_PRESET_CHOICES:
             trends_preset = "stylized_discover_seeds"
@@ -275,8 +318,17 @@ class CronJob:
         self.max_images = max_images
         self.upload_draft = bool(self.upload_draft)
         self.planner = planner
+        self.research_mode = research_mode
         self.research_image_type = research_image_type
+        self.research_visual_style = research_visual_style
         self.research_count = research_count
+        self.research_idea = research_idea
+        self.remix_source_file = remix_source_file
+        self.remix_mode = remix_mode
+        self.remix_items = remix_items
+        self.remix_instruction = remix_instruction
+        self.remix_lock_palette = bool(self.remix_lock_palette)
+        self.strict_skill_audit = bool(self.strict_skill_audit)
         self.trends_preset = trends_preset
         self.trends_geo = trends_geo
         self.skip_trends = bool(self.skip_trends)
@@ -298,6 +350,20 @@ class CronJob:
 
     def includes_research(self) -> bool:
         return self.task_type in {"research", "research_and_generate"}
+
+    def is_remix_research(self) -> bool:
+        return self.includes_research() and self.research_mode == "remix"
+
+
+def format_task_type_short(job: CronJob) -> str:
+    """Return a concise Chinese task-type label distinguishing Fresh vs Remix research."""
+    if job.task_type == "generate":
+        return "生图与上传"
+    if job.task_type == "research":
+        return "Remix 调研" if job.research_mode == "remix" else "新选题调研"
+    if job.task_type == "research_and_generate":
+        return "Remix + 生图" if job.research_mode == "remix" else "新选题 + 生图"
+    return job.task_type
 
 
 def compute_next_run(job: CronJob, *, now: datetime | None = None) -> datetime | None:

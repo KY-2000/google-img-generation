@@ -1,0 +1,388 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-18",
+  "policy": "Stylized non-photorealistic commercial art only (2D vector/illustration + stylized 2.5D/3D cartoon, clay, vinyl, plush, crochet, paper-cut, isometric, painterly). Zero real-world photography, zero hyperrealistic 3D, zero readable text.",
+  "source_repositories": [
+    {
+      "rank": 1,
+      "repo": "JimLiu/baoyu-skills",
+      "url": "https://github.com/JimLiu/baoyu-skills",
+      "stars_verified": 28509,
+      "license": "MIT",
+      "contributed_areas": [
+        "claymation",
+        "kawaii",
+        "origami",
+        "storybook-watercolor",
+        "morandi-journal",
+        "craft-handmade",
+        "pixel-art",
+        "screen-print",
+        "painterly",
+        "fantasy-animation"
+      ]
+    },
+    {
+      "rank": 2,
+      "repo": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "stars_verified": 10856,
+      "license": "MIT",
+      "contributed_areas": [
+        "illustration-flat",
+        "illustration-bold-pop",
+        "illustration-outlined-cartoon",
+        "illustration-grainy-gouache",
+        "illustration-halftone-line",
+        "illustration-ink-sketch",
+        "illustration-isometric-mono",
+        "illustration-one-line",
+        "illustration-teal-spot",
+        "illustration-two-colour-brush"
+      ]
+    },
+    {
+      "rank": 3,
+      "repo": "YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill",
+      "url": "https://github.com/YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill",
+      "stars_verified": 1953,
+      "total_prompts_indexed": 15866,
+      "contributed_areas": [
+        "nano-banana-pro verified claymation",
+        "isometric kawaii 3D miniature diorama",
+        "3D paper-cut layered sticker illustration",
+        "needle-felted wool cute 3D scene",
+        "amigurumi crocheted yarn 3D miniature",
+        "kawaii chibi pastel sticker sheet"
+      ]
+    }
+  ],
+  "rotation_groups": {
+    "icon_set_2d_core": [
+      "duotone_2d_vector",
+      "flat_geometric_2d",
+      "monoline_spot_tint_2d"
+    ],
+    "icon_set_2d_expressive": [
+      "bold_pop_extruded_2d",
+      "outlined_cartoon_2d",
+      "halftone_open_line_2d",
+      "two_colour_riso_brush_2d",
+      "kawaii_pastel_sticker_2d",
+      "pixel_art_retro_2d"
+    ],
+    "icon_set_25d_3d_cartoon": [
+      "claymation_soft_3d",
+      "isometric_mono_25d",
+      "papercut_layered_3d",
+      "origami_faceted_25d",
+      "needle_felt_plush_3d",
+      "amigurumi_crochet_3d"
+    ],
+    "commercial_illustration_scenes": [
+      "grainy_gouache_2d",
+      "storybook_watercolor_2d",
+      "morandi_doodle_journal_2d",
+      "ink_sketch_wash_2d",
+      "linocut_folk_print_2d",
+      "isometric_kawaii_diorama_3d"
+    ]
+  },
+  "styles": [
+    {
+      "id": "duotone_2d_vector",
+      "name_en": "Modern Two-Tone Duotone 2D Vector",
+      "name_zh": "现代双色极简 2D 矢量",
+      "dimension": "2D",
+      "source_repo": "KY-2000 baseline",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "modern two-tone duotone 2D vector illustration with crisp geometric silhouettes, clean layered primary and soft secondary solid fills, uniform rounded corners, zero drop shadows, zero gradients, effortless designer cutout clarity",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, drop shadows, gradients, divider lines, boxes, frames",
+      "palette_examples": [
+        "deep teal, soft seafoam tint, pure white",
+        "royal indigo, pale periwinkle tint, pure white",
+        "warm terracotta, blush sand tint, pure white"
+      ]
+    },
+    {
+      "id": "flat_geometric_2d",
+      "name_en": "Clean Outline-Free Flat Geometric 2D Vector",
+      "name_zh": "无描边极简扁平几何 2D 矢量",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-flat) + KY-2000 baseline",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "clean outline-free 2D flat geometric vector artwork built from solid color shapes with subtle crisp white inner fold lines, balanced mid-century proportions, matte uniform color fills, zero outlines, zero gradients, zero drop shadows",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, drop shadows, gradients, divider lines, boxes, frames",
+      "palette_examples": [
+        "cobalt blue, warm sunshine yellow, coral red, soft lavender, pure white",
+        "forest green, muted mustard, terracotta, pale alabaster, pure white"
+      ]
+    },
+    {
+      "id": "monoline_spot_tint_2d",
+      "name_en": "Precision Monoline Vector with Offset Spot-Tint",
+      "name_zh": "等宽单线配错位点彩 2D 矢量",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-one-line) + KY-2000 baseline",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "precision minimalist 2D monoline vector line art with perfectly uniform medium-weight rounded strokes and circular line caps, accented by a flat spot-tint color fill subtly offset behind key shapes for crisp commercial legibility",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, drop shadows, gradients, divider lines, boxes, frames",
+      "palette_examples": [
+        "deep charcoal navy ink, soft mint spot tint, pure white",
+        "midnight indigo ink, warm coral-peach spot tint, pure white"
+      ]
+    },
+    {
+      "id": "bold_pop_extruded_2d",
+      "name_en": "Bold Pop-Art Block Vector with Stepped Navy Extrusion",
+      "name_zh": "波普粗描边深蓝挤出块面 2D 矢量",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-bold-pop)",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "bold pop-art 2D vector illustration where every saturated geometric shape wears a uniform thick deep-navy outline and sits on a crisp solid stepped dark-navy graphic block shadow toward the lower right, clean graphic clarity",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, blurry drop shadow, gradients, divider lines, boxes, frames",
+      "palette_examples": [
+        "deep navy ink, bright tangerine, turquoise, butter yellow, pure white",
+        "dark ink navy, magenta rose, mint cyan, lemon gold, pure white"
+      ]
+    },
+    {
+      "id": "outlined_cartoon_2d",
+      "name_en": "Inked Outlined 2D Cartoon Vector",
+      "name_zh": "粗细墨线活力 2D 卡通矢量",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-outlined-cartoon)",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "playful inked 2D cartoon vector illustration with clean warm near-black outer contour lines, finer interior detail strokes, vibrant flat color fills, and subtle tapered white highlight slivers on rounded edges",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, muddy shading, divider lines, boxes, frames",
+      "palette_examples": [
+        "warm charcoal ink, sky blue, apricot orange, leaf green, cream, pure white",
+        "espresso ink, berry coral, soft lilac, sunshine yellow, pure white"
+      ]
+    },
+    {
+      "id": "halftone_open_line_2d",
+      "name_en": "Open-Contour Ink & Halftone Dot 2D Editorial Print",
+      "name_zh": "开放墨线与复古网点 2D 印刷插画",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-halftone-line)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "editorial 2D ink and halftone dot print illustration using crisp open-contour black ink linework paired with airy geometric halftone dot shading fields and minimal single-accent spot color on a spotless white ground",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, heavy crosshatching, divider lines, boxes, frames",
+      "palette_examples": [
+        "carbon ink black, warm vermilion dot accent, pure white",
+        "deep charcoal ink, cobalt blue dot accent, warm ivory"
+      ]
+    },
+    {
+      "id": "two_colour_riso_brush_2d",
+      "name_en": "Two-Colour Brush Marker & Risograph Overprint 2D",
+      "name_zh": "双色马克笔孔版错位套印 2D",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-two-colour-brush) + JimLiu/baoyu-skills (screen-print)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "indie 2D risograph and silkscreen print illustration combining bold expressive rounded ink-marker linework with a flat limited two-tone soy-ink spot color plate gently offset for charming printmaking character",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, glossy highlights, divider lines, boxes, frames",
+      "palette_examples": [
+        "deep ink black, mint green spot plate, warm cream white",
+        "midnight blue ink, fluorescent coral spot plate, pure white"
+      ]
+    },
+    {
+      "id": "pixel_art_retro_2d",
+      "name_en": "Crisp 16-Bit Retro Pixel-Art 2D Icon Style",
+      "name_zh": "精致 16-Bit 复古像素 2D 图标",
+      "dimension": "2D",
+      "source_repo": "JimLiu/baoyu-skills (pixel-art)",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "crisp 16-bit retro 2D pixel art icon illustration with razor-sharp visible square pixel edges, harmonious limited game-sprite color palette, subtle pixel dithering highlights, clean isolated silhouettes on solid pure white background",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, game HUD, score bar, photorealism, photography, blurry antialiasing, divider lines, boxes, frames",
+      "palette_examples": [
+        "emerald pixel green, warm gold, cherry red, slate outline, pure white",
+        "arcade cyan, pastel violet, coral peach, deep indigo outline, pure white"
+      ]
+    },
+    {
+      "id": "grainy_gouache_2d",
+      "name_en": "Grainy Matte Editorial Gouache 2D Illustration",
+      "name_zh": "颗粒感哑光杂志水粉 2D 插画",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-grainy-gouache)",
+      "best_for": ["isolated_clipart", "commercial_background", "4_icon_set"],
+      "prompt_snippet": "refined matte 2D editorial gouache illustration featuring outline-free hand-painted shapes filled with soft tonal pigment transitions and delicate fine dry-brush riso grain thickening gently along shadow edges",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, glossy 3D render, harsh digital airbrush",
+      "palette_examples": [
+        "warm ochre, sage eucalyptus, muted cobalt, burnt sienna, soft ivory",
+        "dusty rose, terracotta, deep pine, warm buttercream"
+      ]
+    },
+    {
+      "id": "storybook_watercolor_2d",
+      "name_en": "Translucent Storybook Botanical Watercolor 2D",
+      "name_zh": "治愈绘本透明水彩 2D 手绘",
+      "dimension": "2D",
+      "source_repo": "JimLiu/baoyu-skills (storybook-watercolor, painterly)",
+      "best_for": ["isolated_clipart", "commercial_background", "4_icon_set"],
+      "prompt_snippet": "delicate hand-painted 2D storybook watercolor illustration with airy translucent wet-on-wet pigment washes, soft organic brush blooms, whisper-thin botanical line detail, and luminous white paper breathing space",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, heavy black outlines, plastic 3D shading",
+      "palette_examples": [
+        "sage leaf, dusty blush, misty lavender, pale honey gold, crisp white",
+        "cerulean wash, meadow olive, warm peach, soft indigo, ivory"
+      ]
+    },
+    {
+      "id": "morandi_doodle_journal_2d",
+      "name_en": "Cozy Morandi Hand-Drawn Doodle 2D Illustration",
+      "name_zh": "莫兰迪暖系手账简笔画 2D",
+      "dimension": "2D",
+      "source_repo": "JimLiu/baoyu-skills (morandi-journal, craft-handmade)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "cozy 2D hand-drawn doodle illustration crafted with friendly warm dark-charcoal pencil-ink outlines filled with calm muted Morandi sage, soft terracotta, dusty oat, and pale buttercream flat tones",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, harsh neon colors, divider lines, boxes, frames",
+      "palette_examples": [
+        "charcoal brown ink, muted sage teal, warm terracotta, pale buttercream, pure white",
+        "warm espresso line, dusty rose, soft olive, sand beige, cream white"
+      ]
+    },
+    {
+      "id": "kawaii_pastel_sticker_2d",
+      "name_en": "Cute Kawaii Pastel Die-Cut Sticker 2D Cartoon",
+      "name_zh": "日式可爱粉彩模切贴纸 2D 卡通",
+      "dimension": "2D",
+      "source_repo": "JimLiu/baoyu-skills (kawaii) + YouMind (Kawaii Chibi Sticker Sheet)",
+      "best_for": ["4_icon_set", "isolated_clipart"],
+      "prompt_snippet": "adorable Japanese kawaii 2D cartoon sticker illustration with plump rounded shapes, smooth soft pastel fills, gentle warm-brown outlines, tiny charming minimalist accents, and clean die-cut sticker clarity on pure solid white",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, copyrighted anime characters, divider lines, boxes, frames",
+      "palette_examples": [
+        "soft sakura pink, pastel mint, butter yellow, lavender mist, warm cocoa line, pure white",
+        "peach cream, baby sky blue, pistachio green, strawberry coral, pure white"
+      ]
+    },
+    {
+      "id": "ink_sketch_wash_2d",
+      "name_en": "Expressive Tapered Brush-Ink Sketch & Color Wash 2D",
+      "name_zh": "灵动毛笔墨线配淡彩 2D 速写",
+      "dimension": "2D",
+      "source_repo": "MengTo/Skills (illustration-ink-sketch)",
+      "best_for": ["isolated_clipart", "4_icon_set", "commercial_background"],
+      "prompt_snippet": "expressive 2D editorial ink sketch illustration featuring dynamic tapered black brush-ink contours paired with playful flat gouache-marker color fills subtly offset beyond the linework on clean white ground",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, 3D render, cluttered messy scribbles",
+      "palette_examples": [
+        "black sumi ink, warm saffron, soft teal, coral red, pure white",
+        "charcoal brush ink, periwinkle, olive green, blush apricot, ivory"
+      ]
+    },
+    {
+      "id": "linocut_folk_print_2d",
+      "name_en": "Artisanal Linocut & Folk Block-Print 2D Illustration",
+      "name_zh": "手刻油毡木刻民俗版画 2D",
+      "dimension": "2D",
+      "source_repo": "JimLiu/baoyu-skills (screen-print) + KY-2000 baseline",
+      "best_for": ["isolated_clipart", "commercial_background"],
+      "prompt_snippet": "hand-carved 2D artisanal linocut and woodblock folk-art print illustration with crisp carved gouge negative-space cuts, bold simplified botanical and craft silhouettes, rich matte spot-ink coverage, and clean graphic edges",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, glossy 3D render, camera blur",
+      "palette_examples": [
+        "deep Prussian blue, warm ochre, raw ivory",
+        "forest pine, rust terracotta, warm cream"
+      ]
+    },
+    {
+      "id": "claymation_soft_3d",
+      "name_en": "Soft 3D Claymation & Polymer Claymorphism Cartoon",
+      "name_zh": "软陶黏土 Q 版 3D 卡通（Claymorphism）",
+      "dimension": "3D_cartoon",
+      "source_repo": "JimLiu/baoyu-skills (claymation) + YouMind (Whimsical Claymation)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "cute stylized soft 3D claymation and polymer claymorphism cartoon illustration featuring chubby rounded hand-sculpted matte clay forms, cozy pastel clay colors, gentle diffused studio illumination, and ultra-clean isolated presentation with zero camera blur",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, real-life scene, divider lines, boxes, frames",
+      "palette_examples": [
+        "warm butter yellow, soft coral, mint sage, milky cream, pure white",
+        "pastel sky blue, peach apricot, lilac mist, warm clay beige, pure white"
+      ]
+    },
+    {
+      "id": "isometric_mono_25d",
+      "name_en": "Clean True-Isometric 2.5D Geometric Graphic Style",
+      "name_zh": "极简等轴 2.5D 几何图标/插画",
+      "dimension": "2.5D",
+      "source_repo": "MengTo/Skills (illustration-isometric-mono, illustration-teal-spot)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "crisp stylized isometric 2.5D geometric vector illustration viewed from a uniform 30-degree isometric angle, each faceted face shaded in a cohesive four-step tonal color ramp from bright top planes to deep side planes, spotless modern graphic clarity",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, divider lines, boxes, frames",
+      "palette_examples": [
+        "mint-to-emerald four-step ramp, warm cream accent, pure white",
+        "ice-cyan to deep cobalt ramp, coral highlight, pure white"
+      ]
+    },
+    {
+      "id": "isometric_kawaii_diorama_3d",
+      "name_en": "Cute Stylized Isometric 3D Cartoon Diorama",
+      "name_zh": "治愈系等轴 3D 卡通微缩盒景",
+      "dimension": "3D_cartoon",
+      "source_repo": "YouMind (Isometric Cozy Diorama, Isometric Kawaii Scene)",
+      "best_for": ["commercial_background", "isolated_clipart"],
+      "prompt_snippet": "charming stylized isometric 3D cartoon miniature cutaway diorama viewed at a clean 45-degree angle, built from chunky rounded matte vinyl and painted wood cartoon blocks, warm cozy lighting, uncluttered calm solid pastel backdrop",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, real-life scene, camera blur, bokeh",
+      "palette_examples": [
+        "warm terracotta, cream ceramic, honey wood, sage leaf, soft alabaster",
+        "pastel sky blue, buttercream, coral red, mint green, clean ivory"
+      ]
+    },
+    {
+      "id": "papercut_layered_3d",
+      "name_en": "Multi-Layered Artisanal Paper-Cut 2.5D/3D Craft",
+      "name_zh": "多层立体剪纸手作 2.5D/3D 插画",
+      "dimension": "2.5D",
+      "source_repo": "YouMind (3D Paper-Cut Illustration) + JimLiu/baoyu-skills (craft-handmade)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "charming stylized layered paper-cut 2.5D craft illustration made of smooth rounded matte cotton cardstock planes stacked with crisp beveled edges and soft clean shadow depth between paper layers, pure uncluttered presentation",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, divider lines, boxes, frames",
+      "palette_examples": [
+        "ivory cardstock, eucalyptus sage, warm terracotta, dusty slate blue, pure white",
+        "pastel peach, mint cream, soft lilac, honey ochre, pure white"
+      ]
+    },
+    {
+      "id": "origami_faceted_25d",
+      "name_en": "Geometric Folded-Paper Origami 2.5D Craft Style",
+      "name_zh": "几何折纸低面数 2.5D 艺术",
+      "dimension": "2.5D",
+      "source_repo": "JimLiu/baoyu-skills (origami) + YouMind (Origami Cutaway)",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "stylized geometric origami folded-paper 2.5D craft illustration constructed from crisp angular matte colored paper facets with clean crease highlights and gentle tonal plane contrast on a pure clean white ground",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, divider lines, boxes, frames",
+      "palette_examples": [
+        "vermilion red, cobalt blue, golden ochre, crisp ivory paper, pure white",
+        "mint teal, soft coral, pale lavender, warm alabaster, pure white"
+      ]
+    },
+    {
+      "id": "needle_felt_plush_3d",
+      "name_en": "Cute Needle-Felted Wool & Handmade Plush 3D Cartoon",
+      "name_zh": "可爱羊毛毡毛绒手作 3D 卡通",
+      "dimension": "3D_cartoon",
+      "source_repo": "YouMind (Cute Felt Frog Scene) + KY-2000 visual_styles",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "adorable stylized 3D cartoon needle-felted wool and handmade soft plush craft illustration featuring rounded simplified toy silhouettes, gentle fuzzy pastel wool texture, neat hand-stitched charm, and clean bright even lighting with zero camera bokeh",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, creepy dolls, divider lines, boxes, frames",
+      "palette_examples": [
+        "oatmeal cream, blush rose, soft sage, honey ochre, pure white",
+        "sky wool blue, mint pastel, warm cinnamon, cream white, pure white"
+      ]
+    },
+    {
+      "id": "amigurumi_crochet_3d",
+      "name_en": "Whimsical Amigurumi Knitted Yarn & Crochet 3D Cartoon",
+      "name_zh": "治愈钩织毛线阿米古鲁米 3D 卡通",
+      "dimension": "3D_cartoon",
+      "source_repo": "YouMind (Knitted Yarn & Crocheted Miniature Diorama) + KY-2000 visual_styles",
+      "best_for": ["4_icon_set", "isolated_clipart", "commercial_background"],
+      "prompt_snippet": "whimsical stylized 3D cartoon amigurumi crochet and chunky knitted yarn miniature illustration showing neat uniform woven wool stitches, cute plump rounded shapes, cozy pastel yarn colors, and spotless solid white or soft neutral ground",
+      "recommended_negative_prompt": "text, letters, numbers, typography, words, labels, captions, logos, watermarks, photorealism, photography, realistic photo, hyperrealistic 3D, camera blur, bokeh, tangled messy threads, divider lines, boxes, frames",
+      "palette_examples": [
+        "cream wool, dusty rose, sage green, warm caramel, pure white",
+        "pastel mint, pale denim, butter yellow, soft peach, pure white"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Skill-managed Google Trends seed keywords for KY-2000/google-img-generation
+# Focus: buyer-intent stylized 2D vector icons, 2.5D/3D cartoon icons, and non-photorealistic illustrations.
+# Usage locally (zero Python changes needed):
+#   python tools/fetch_google_trends.py --keywords-file <path>/references/trends_keywords_stylized.txt --preset none --skip-rss --skip-categories --gprop images --timeframe "today 3-m" --include-related
+
+# 2D Vector & Designer Icon Sets
+flat vector icons
+duotone icon set
+monoline icons
+minimalist vector icons
+line art icon pack
+
+# Stylized 2.5D & 3D Cartoon / Clay / Isometric Icons
+3d clay icons
+isometric icon set
+cute 3d cartoon icons
+claymorphism illustration
+kawaii sticker icons
+
+# 2D Commercial Illustrations & Surface Patterns
+botanical watercolor clipart
+editorial gouache illustration
+seamless floral pattern
+risograph print illustration
+linocut botanical art

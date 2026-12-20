@@ -15,8 +15,10 @@ from .cron_scheduler import (
     CRON_RUNS_DIR,
     GENERATION_METHODS,
     PLATFORM_TARGETS,
+    RESEARCH_MODES,
     TASK_TYPES,
     CronJob,
+    format_task_type_short,
     get_cron_job,
     now_local_iso,
     resolve_python_executable,
@@ -36,9 +38,20 @@ from .gflow_image import (
 from .manager_lanes import preview_for_route, run_lanes
 from .manager_runtime import GitWorktreeDirty, ManagerBusyError, git_sync, manager_lock, redactor
 from .metadata_generator import AUTO_METADATA_CHAIN_PRESET
+from .skill_rules import (
+    SKILL_TRENDS_PRESET_ID,
+    audit_queue_file_with_skill,
+    resolve_skill_trends_keywords_file,
+)
 
 GFLOW_FALLBACK_PREF_FILE = Path("output/stock_manager/gflow_fallback.json")
 GFLOW_PROFILES_PREF_FILE = Path("output/stock_manager/gflow_profiles.json")
+DEFAULT_CRON_REMIX_INSTRUCTION = (
+    "Keep the exact art style, visual medium, layout structure, and clean composition grammar "
+    "of the source queue, and swap all themes/subjects to fresh, high-demand commercial stock "
+    "concepts aligned with the current Google Trends signals and upcoming seasonal window, "
+    "avoiding any overlap with historical themes."
+)
 
 
 def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
@@ -199,6 +212,7 @@ def run_cron_job(
         "job_id": job.id,
         "job_name": job.name,
         "task_type": job.task_type,
+        "research_mode": job.research_mode if job.includes_research() else "",
         "generation_method": job.generation_method,
         "platform": job.platform,
         "dry_run": dry_run,
@@ -219,8 +233,9 @@ def run_cron_job(
         last_log_path=str(log_path),
     )
 
+    task_desc = format_task_type_short(job)
     log(
-        f"[cron] 开始执行任务 [{job.name}] ({job.id}) | 类型={TASK_TYPES[job.task_type]} | "
+        f"[cron] 开始执行任务 [{job.name}] ({job.id}) | 类型={task_desc} ({TASK_TYPES[job.task_type]}) | "
         f"生图方式={GENERATION_METHODS[job.generation_method]} | 平台={PLATFORM_TARGETS[job.platform]}"
     )
 
@@ -234,23 +249,47 @@ def run_cron_job(
         if job.includes_research():
             trends_path: str | None = None
             if not job.skip_trends and job.trends_preset != "none":
+                skill_kw_file = (
+                    resolve_skill_trends_keywords_file(root)
+                    if job.trends_preset == SKILL_TRENDS_PRESET_ID
+                    else None
+                )
                 trends_cmd = [
                     python_exe,
                     str(root / "tools" / "fetch_google_trends.py"),
                     "--backend",
                     "trendspyg",
-                    "--preset",
-                    job.trends_preset,
-                    "--gprop",
-                    "images",
-                    "--geo",
-                    job.trends_geo,
-                    "--skip-rss",
-                    "--skip-categories",
-                    "--include-related",
-                    "--quiet",
                 ]
-                log(f"[cron:research] 拉取 Google Trends：preset={job.trends_preset}, geo={job.trends_geo or 'Worldwide'}")
+                if skill_kw_file is not None:
+                    trends_cmd.extend(
+                        [
+                            "--keywords-file",
+                            str(skill_kw_file),
+                            "--preset",
+                            "none",
+                            "--timeframe",
+                            "today 3-m",
+                        ]
+                    )
+                else:
+                    trends_cmd.extend(["--preset", job.trends_preset])
+                trends_cmd.extend(
+                    [
+                        "--gprop",
+                        "images",
+                        "--geo",
+                        job.trends_geo,
+                        "--skip-rss",
+                        "--skip-categories",
+                        "--include-related",
+                        "--quiet",
+                    ]
+                )
+                log(
+                    f"[cron:research] 拉取 Google Trends：preset={job.trends_preset}"
+                    + (f" (skill_keywords={skill_kw_file.name})" if skill_kw_file else "")
+                    + f", geo={job.trends_geo or 'Worldwide'}"
+                )
                 if dry_run:
                     log(f"[cron:dry-run] 跳过真实 Trends 请求：{' '.join(trends_cmd)}")
                 else:
@@ -262,49 +301,123 @@ def run_cron_job(
                         err = (tr.stderr or tr.stdout or f"exit {tr.returncode}").strip()
                         log(f"[cron:research] Trends 拉取未成功（将继续复用缓存/无趋势规划）：{err[:300]}")
 
-            plan_cmd = [
-                python_exe,
-                str(root / "tools" / "plan_stock_queue.py"),
-                "--kind",
-                "image",
-                "--image-type",
-                job.research_image_type,
-                "--count",
-                str(job.research_count),
-                "--planner",
-                job.planner,
-                "--allow-no-trends",
-                "--quiet",
-            ]
-            if trends_path:
-                plan_cmd.extend(["--trends", trends_path])
+            is_remix = job.is_remix_research()
+            if is_remix:
+                raw_source = Path(job.remix_source_file)
+                remix_source_path = raw_source if raw_source.is_absolute() else (root / raw_source)
+                if not dry_run and not remix_source_path.is_file():
+                    raise RuntimeError(f"Remix 源队列 JSON 不存在：{job.remix_source_file}")
+                eff_remix_instruction = job.remix_instruction.strip() or DEFAULT_CRON_REMIX_INSTRUCTION
+                plan_cmd = [
+                    python_exe,
+                    str(root / "tools" / "plan_stock_queue.py"),
+                    "--kind",
+                    "image",
+                    "--remix-from",
+                    str(remix_source_path),
+                    "--remix-mode",
+                    job.remix_mode,
+                    "--planner",
+                    job.planner,
+                    "--remix-instruction",
+                    eff_remix_instruction,
+                    "--allow-no-trends",
+                    "--quiet",
+                ]
+                if job.remix_mode == "style_expand":
+                    plan_cmd.extend(["--count", str(job.research_count)])
+                if job.remix_items and job.remix_items.lower() != "all":
+                    plan_cmd.extend(["--remix-items", job.remix_items])
+                if job.remix_lock_palette:
+                    plan_cmd.append("--lock-palette")
+                if job.strict_skill_audit:
+                    plan_cmd.append("--strict-skill-audit")
+                if trends_path:
+                    plan_cmd.extend(["--trends", trends_path])
+                log(
+                    f"[cron:research:remix] 启动旧队列风格 Remix：planner={job.planner}, "
+                    f"source={job.remix_source_file}, remix_mode={job.remix_mode}, "
+                    f"items={job.remix_items}, count={job.research_count if job.remix_mode == 'style_expand' else '1:1'}, "
+                    f"lock_palette={job.remix_lock_palette}, strict_audit={job.strict_skill_audit}"
+                )
+            else:
+                plan_cmd = [
+                    python_exe,
+                    str(root / "tools" / "plan_stock_queue.py"),
+                    "--kind",
+                    "image",
+                    "--image-type",
+                    job.research_image_type,
+                    "--count",
+                    str(job.research_count),
+                    "--planner",
+                    job.planner,
+                    "--allow-no-trends",
+                    "--quiet",
+                ]
+                if job.research_visual_style and job.research_visual_style != "auto":
+                    plan_cmd.extend(["--visual-style", job.research_visual_style])
+                if job.strict_skill_audit:
+                    plan_cmd.append("--strict-skill-audit")
+                if job.research_idea:
+                    plan_cmd.extend(["--idea", job.research_idea])
+                if trends_path:
+                    plan_cmd.extend(["--trends", trends_path])
+                log(
+                    f"[cron:research:fresh] 启动新选题调研规划：planner={job.planner}, "
+                    f"type={job.research_image_type}, style={job.research_visual_style}, "
+                    f"count={job.research_count}, strict_audit={job.strict_skill_audit}"
+                )
 
-            log(
-                f"[cron:research] 启动主题调研规划：planner={job.planner}, "
-                f"type={job.research_image_type}, count={job.research_count}"
-            )
             if dry_run:
                 log(f"[cron:dry-run] 跳过真实规划调用：{' '.join(plan_cmd)}")
-                report["research"] = {"status": "DRY_RUN", "trends_path": trends_path, "queue_path": None}
+                report["research"] = {
+                    "status": "DRY_RUN",
+                    "research_mode": job.research_mode,
+                    "remix_source_file": job.remix_source_file if is_remix else "",
+                    "remix_mode": job.remix_mode if is_remix else "",
+                    "trends_path": trends_path,
+                    "queue_path": None,
+                }
             else:
                 pr = subprocess_runner(plan_cmd, cwd=root)
                 if pr.returncode != 0:
                     err = (pr.stderr or pr.stdout or f"exit {pr.returncode}").strip()
-                    raise RuntimeError(f"主题调研规划失败 (exit {pr.returncode}): {err[:400]}")
+                    label = "Remix 风格换题" if is_remix else "新选题调研规划"
+                    raise RuntimeError(f"{label}失败 (exit {pr.returncode}): {err[:400]}")
                 lines = [ln.strip() for ln in (pr.stdout or "").splitlines() if ln.strip()]
                 queue_path_str = lines[-1] if lines else ""
+                resolved_qp: Path | None = None
                 if queue_path_str:
                     qp = Path(queue_path_str)
+                    resolved_qp = qp if qp.is_absolute() else (root / qp)
                     try:
-                        planned_queue_rel = qp.resolve().relative_to(root).as_posix()
+                        planned_queue_rel = resolved_qp.resolve().relative_to(root).as_posix()
                     except ValueError:
                         planned_queue_rel = queue_path_str.replace("\\", "/")
+                skill_audit_res: dict[str, Any] | None = None
+                if resolved_qp is not None and resolved_qp.is_file():
+                    skill_audit_res = audit_queue_file_with_skill(resolved_qp, project_root=root, dedup=True)
+                    if skill_audit_res.get("available"):
+                        status_txt = "PASS" if skill_audit_res["passed"] else f"FAIL ({skill_audit_res['violation_count']} 项违规)"
+                        log(f"[cron:research:audit] stock-2d-json-rules 0-Token 门禁：{status_txt}")
+                        for note in skill_audit_res.get("notes") or ():
+                            log(f"[cron:research:audit] {note}")
+                        if not skill_audit_res["passed"] and job.strict_skill_audit:
+                            sample = "; ".join((skill_audit_res.get("violations") or [])[:5])
+                            raise RuntimeError(f"Skill 0-Token 门禁校验未通过 ({skill_audit_res['violation_count']} 项): {sample}")
                 report["research"] = {
                     "status": "COMPLETE",
+                    "research_mode": job.research_mode,
+                    "visual_style": job.research_visual_style if not is_remix else "",
+                    "remix_source_file": job.remix_source_file if is_remix else "",
+                    "remix_mode": job.remix_mode if is_remix else "",
                     "trends_path": trends_path,
                     "queue_path": planned_queue_rel,
+                    "skill_audit": skill_audit_res,
                 }
-                log(f"[cron:research] 新队列已生成：{planned_queue_rel or '(未返回路径)'}")
+                tag = "remix" if is_remix else "fresh"
+                log(f"[cron:research:{tag}] 新队列已生成：{planned_queue_rel or '(未返回路径)'}")
 
         # ------------------------------------------------------------------
         # Step 2: Image Generation & Platform Upload
@@ -436,7 +549,8 @@ def run_cron_job(
             parts: list[str] = []
             if report["research"]:
                 qname = Path(report["research"].get("queue_path") or "").name
-                parts.append(f"调研产出 {qname or 'OK'}")
+                r_prefix = "Remix 产出" if report["research"].get("research_mode") == "remix" else "新选题产出"
+                parts.append(f"{r_prefix} {qname or 'OK'}")
             for plat, g in report["generation"].items():
                 parts.append(f"{plat}: {g.get('status')} (生成{g.get('generated', 0)}/上传{g.get('uploaded', 0)})")
             summary = " | ".join(parts) or overall_status

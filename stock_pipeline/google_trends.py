@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Protocol
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from .skill_rules import SKILL_TRENDS_PRESET_ID, load_skill_trends_keywords
+
 DEFAULT_RSS_URL_TEMPLATE = "https://trends.google.com/trending/rss?geo={geo}"
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (compatible; google-img-generation-trends/1.0; +https://github.com/KY-2000/google-img-generation)"
@@ -239,6 +241,7 @@ KEYWORD_PRESETS: dict[str, tuple[str, ...]] = {
         "botanical wallpaper",
         "packaging design",
     ),
+    SKILL_TRENDS_PRESET_ID: load_skill_trends_keywords(),
     "seasonal": (
         "christmas clipart",
         "new year card",

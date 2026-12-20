@@ -46,6 +46,11 @@ from .creative_catalogs import (
     resolve_visual_style_spec,
     should_relax_cartoon_animal_avoid,
 )
+from .skill_rules import (
+    SKILL_NAME,
+    SKILL_STYLIZED_MIX_PRESET_ID,
+    audit_prompt_with_skill,
+)
 from .gflow_video import (
     DEFAULT_VIDEO_MODEL,
     DEFAULT_VIDEO_SCALE,
@@ -2578,6 +2583,7 @@ def _assemble_and_validate_image_queue(
     visual_style_directive: str = "",
     remix_context: dict[str, Any] | None = None,
     source_items_for_chunk: Sequence[dict[str, Any]] | None = None,
+    enforce_skill_audit: bool = False,
 ) -> dict[str, Any]:
     raw_items = payload.get("items")
     if not isinstance(raw_items, list) or len(raw_items) != count:
@@ -2593,6 +2599,7 @@ def _assemble_and_validate_image_queue(
     batch_themes: list[str] = []
     batch_icons: list[str] = []
     slot_dedup_errors: dict[int, list[str]] = {}
+    skill_audit_violations: list[str] = []
     enforce_per_item_aspect = bool(
         remix_context
         and remix_context.get("mode") == "batch_swap"
@@ -2631,7 +2638,7 @@ def _assemble_and_validate_image_queue(
         item_vstyle = str(research.get("visual_style") or raw.get("visual_style") or "").strip().lower()
         if item_vstyle:
             research["visual_style"] = item_vstyle
-        elif visual_style and visual_style not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID}:
+        elif visual_style and visual_style not in {AUTO_PRESET_ID, MIX_VARIETY_PRESET_ID, SKILL_STYLIZED_MIX_PRESET_ID}:
             research["visual_style"] = visual_style
         expected_aspect: str | None = None
         if remix_context:
@@ -2795,6 +2802,20 @@ def _assemble_and_validate_image_queue(
                         )
                 local_icons.append(icon_val)
 
+        direct_prompt = str(asset.get("prompt") or "").strip()
+        if direct_prompt:
+            direct_neg = str(asset.get("negative_prompt") or "").strip()
+            audit_hits = audit_prompt_with_skill(
+                f"items[{slot}] ({theme})",
+                direct_prompt,
+                direct_neg,
+                project_root=project_root,
+            )
+            if audit_hits:
+                skill_audit_violations.extend(audit_hits)
+                if enforce_skill_audit:
+                    slot_errors.extend(audit_hits)
+
         if slot_errors:
             slot_dedup_errors[slot] = slot_errors
         else:
@@ -2824,6 +2845,13 @@ def _assemble_and_validate_image_queue(
         "batch_notes": str(payload.get("batch_notes") or "").strip(),
         "trends_files": trends_files,
         "human_review_required": True,
+        "skill_audit": {
+            "skill": SKILL_NAME,
+            "enforced": bool(enforce_skill_audit),
+            "passed": len(skill_audit_violations) == 0,
+            "violation_count": len(skill_audit_violations),
+            "violations": skill_audit_violations[:10],
+        },
     }
     if visual_style and visual_style != AUTO_PRESET_ID:
         research_meta["visual_style"] = visual_style
@@ -3410,6 +3438,7 @@ def plan_stock_queue(
     max_items_per_call: int = PLANNER_MAX_ITEMS_PER_CALL,
     timeout_seconds: int = 300,
     dry_run_prompt: bool = False,
+    enforce_skill_audit: bool = False,
     executable: str | None = None,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
     should_stop: Callable[[], bool] | None = None,
@@ -4067,6 +4096,7 @@ def plan_stock_queue(
                             visual_style_directive=eff_vstyle_image_dir,
                             remix_context=remix_context,
                             source_items_for_chunk=chunk_sources if remix_context else None,
+                            enforce_skill_audit=bool(enforce_skill_audit),
                         )
                     else:
                         chunk_queue = _assemble_and_validate_video_queue(
@@ -4167,6 +4197,15 @@ def plan_stock_queue(
                     merged_queue = chunk_queue
                 else:
                     merged_queue["assets"].extend(chunk_queue["assets"])
+                    m_audit = (merged_queue.get("research") or {}).get("skill_audit")
+                    c_audit = (chunk_queue.get("research") or {}).get("skill_audit")
+                    if isinstance(m_audit, dict) and isinstance(c_audit, dict):
+                        m_audit["violation_count"] = int(m_audit.get("violation_count") or 0) + int(
+                            c_audit.get("violation_count") or 0
+                        )
+                        m_audit["passed"] = bool(m_audit.get("passed", True)) and bool(c_audit.get("passed", True))
+                        combined_v = [*(m_audit.get("violations") or ()), *(c_audit.get("violations") or ())]
+                        m_audit["violations"] = combined_v[:10]
             else:
                 chunk_note = str(chunk_queue.get("notes") or "").strip()
                 if chunk_note:

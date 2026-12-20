@@ -14,8 +14,8 @@ from stock_pipeline.cron_runner import run_cron_job
 from stock_pipeline.cron_scheduler import (
     GENERATION_METHODS,
     PLATFORM_TARGETS,
-    TASK_TYPES,
     format_schedule_summary,
+    format_task_type_short,
     load_cron_jobs,
 )
 
@@ -40,8 +40,11 @@ def main(argv: list[str] | None = None) -> int:
         for job in jobs:
             state = "ON " if job.enabled else "OFF"
             sched = format_schedule_summary(job.times, job.weekdays)
+            task_label = format_task_type_short(job)
+            if job.is_remix_research() and job.remix_source_file:
+                task_label = f"{task_label} ({Path(job.remix_source_file).name})"
             print(
-                f"[{state}] {job.id} | {job.name} | {TASK_TYPES[job.task_type]} | {sched} | "
+                f"[{state}] {job.id} | {job.name} | {task_label} | {sched} | "
                 f"{GENERATION_METHODS[job.generation_method]} | {PLATFORM_TARGETS[job.platform]}"
             )
         return 0

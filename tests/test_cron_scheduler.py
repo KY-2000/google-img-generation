@@ -11,10 +11,17 @@ import unittest
 from unittest.mock import patch
 
 import stock_batch_manager
-from stock_pipeline.cron_runner import resolve_generation_dispatch, resolve_target_platforms, run_cron_job
+from stock_pipeline.cron_runner import (
+    DEFAULT_CRON_REMIX_INSTRUCTION,
+    resolve_generation_dispatch,
+    resolve_target_platforms,
+    run_cron_job,
+)
 from stock_pipeline.cron_scheduler import (
     GENERATION_METHODS,
     PLATFORM_TARGETS,
+    REMIX_MODES,
+    RESEARCH_MODES,
     TASK_TYPES,
     CronJob,
     LinuxCrontabBackend,
@@ -26,6 +33,7 @@ from stock_pipeline.cron_scheduler import (
     compute_next_run,
     delete_cron_job,
     format_schedule_summary,
+    format_task_type_short,
     get_os_scheduler_backend,
     load_cron_jobs,
     merge_linux_crontab,
@@ -362,6 +370,157 @@ class CronSchedulerUnitTests(unittest.TestCase):
                 self.assertEqual(run_job_cli.main(["--list"]), 0)
                 self.assertEqual(run_job_cli.main(["--job-id", "job_combo", "--dry-run"]), 0)
 
+    def test_research_modes_fresh_vs_remix_validation_and_runner(self):
+        # Legacy dict without research_mode defaults cleanly to fresh
+        legacy = CronJob.from_dict({"id": "job_old", "name": "旧版调研", "task_type": "research", "times": ["09:00"]})
+        self.assertEqual(legacy.research_mode, "fresh")
+        self.assertFalse(legacy.is_remix_research())
+        self.assertEqual(format_task_type_short(legacy), "新选题调研")
+
+        # Remix requires remix_source_file
+        with self.assertRaises(ValueError):
+            CronJob(id="job_bad_remix", name="缺源", task_type="research", research_mode="remix").validate()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src_queue = root / "queues" / "incoming" / "source_icons.json"
+            src_queue.parent.mkdir(parents=True, exist_ok=True)
+            src_queue.write_text(
+                json.dumps(
+                    {
+                        "run_id": "TF_SOURCE_1",
+                        "assets": [
+                            {
+                                "asset_type": "commercial_background",
+                                "theme": "Coffee duotone 4-icon set",
+                                "aspect_ratio": "1:1",
+                                "prompt": "Flat 2D duotone vector icon set on pure solid white background.",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # 1) Remix style_expand + generate with explicit swap instruction & lock_palette
+            remix_job = CronJob(
+                id="job_remix_expand",
+                name="每日风格裂变 Remix",
+                task_type="research_and_generate",
+                times=["10:00"],
+                generation_method="gflow_only",
+                platform="adobe",
+                planner="agy",
+                research_mode="remix",
+                research_count=6,
+                remix_source_file="queues/incoming/source_icons.json",
+                remix_mode="style_expand",
+                remix_items="1",
+                remix_instruction="把咖啡换成春季园艺工具",
+                remix_lock_palette=True,
+                skip_trends=True,
+            ).validate()
+            self.assertTrue(remix_job.is_remix_research())
+            self.assertEqual(format_task_type_short(remix_job), "Remix + 生图")
+            upsert_cron_job(root, remix_job)
+            reloaded = load_cron_jobs(root)[0]
+            self.assertEqual(reloaded.research_mode, "remix")
+            self.assertEqual(reloaded.remix_source_file, "queues/incoming/source_icons.json")
+            self.assertEqual(reloaded.remix_mode, "style_expand")
+            self.assertEqual(reloaded.remix_items, "1")
+            self.assertEqual(reloaded.remix_instruction, "把咖啡换成春季园艺工具")
+            self.assertTrue(reloaded.remix_lock_palette)
+
+            cmds: list[list[str]] = []
+
+            def fake_subproc(cmd, *, cwd):
+                cmds.append(list(cmd))
+                return _completed(0, stdout="queues/incoming/agy_remix_out.json\n")
+
+            lanes_calls: list[dict] = []
+
+            def fake_preview(_root, _ct, _ch, route, *, upload_platform="adobe"):
+                return [{"source_file": "queues/incoming/agy_remix_out.json", "selectable": True}], []
+
+            def fake_lanes(_root, _sha, _ct, _run_dir, **kwargs):
+                lanes_calls.append(kwargs)
+                return {"status": "COMPLETE", "generated": 6, "uploaded": 6, "failed_assets": 0}
+
+            report = run_cron_job(
+                root,
+                "job_remix_expand",
+                subprocess_runner=fake_subproc,
+                preview_fn=fake_preview,
+                lanes_runner=fake_lanes,
+            )
+            self.assertEqual(report["status"], "COMPLETE")
+            self.assertEqual(report["research"]["research_mode"], "remix")
+            self.assertIn("Remix 产出", report["summary"])
+            self.assertEqual(len(cmds), 1)
+            plan_cmd = cmds[0]
+            self.assertIn("--remix-from", plan_cmd)
+            self.assertIn("--remix-mode", plan_cmd)
+            self.assertIn("style_expand", plan_cmd)
+            self.assertIn("--count", plan_cmd)
+            self.assertIn("6", plan_cmd)
+            self.assertIn("--remix-items", plan_cmd)
+            self.assertIn("1", plan_cmd)
+            self.assertIn("--remix-instruction", plan_cmd)
+            self.assertIn("把咖啡换成春季园艺工具", plan_cmd)
+            self.assertIn("--lock-palette", plan_cmd)
+            self.assertEqual(lanes_calls[0]["selected_by_lane"], {"cloud": {"queues/incoming/agy_remix_out.json"}})
+
+            # 2) Remix batch_swap with blank instruction -> uses DEFAULT_CRON_REMIX_INSTRUCTION & omits --count
+            batch_job = CronJob(
+                id="job_remix_swap",
+                name="每日 1:1 Remix",
+                task_type="research",
+                times=["15:00"],
+                research_mode="remix",
+                remix_source_file="queues/incoming/source_icons.json",
+                remix_mode="batch_swap",
+                remix_items="全部条目",
+                remix_instruction="",
+                skip_trends=True,
+            ).validate()
+            self.assertEqual(batch_job.remix_items, "all")
+            self.assertEqual(format_task_type_short(batch_job), "Remix 调研")
+            upsert_cron_job(root, batch_job)
+
+            cmds.clear()
+            report2 = run_cron_job(root, "job_remix_swap", subprocess_runner=fake_subproc)
+            self.assertEqual(report2["status"], "COMPLETE")
+            swap_cmd = cmds[0]
+            self.assertIn("--remix-mode", swap_cmd)
+            self.assertIn("batch_swap", swap_cmd)
+            self.assertNotIn("--count", swap_cmd)
+            self.assertNotIn("--remix-items", swap_cmd)
+            self.assertIn(DEFAULT_CRON_REMIX_INSTRUCTION, swap_cmd)
+
+            # 3) Fresh mode with explicit research_idea passes --idea
+            fresh_job = CronJob(
+                id="job_fresh_idea",
+                name="每日新选题",
+                task_type="research",
+                times=["08:00"],
+                research_mode="fresh",
+                research_image_type="commercial_background",
+                research_count=5,
+                research_idea="极简奶油风植物留白背景",
+                skip_trends=True,
+            ).validate()
+            upsert_cron_job(root, fresh_job)
+            cmds.clear()
+            report3 = run_cron_job(root, "job_fresh_idea", subprocess_runner=fake_subproc)
+            self.assertEqual(report3["status"], "COMPLETE")
+            self.assertIn("新选题产出", report3["summary"])
+            fresh_cmd = cmds[0]
+            self.assertIn("--image-type", fresh_cmd)
+            self.assertIn("commercial_background", fresh_cmd)
+            self.assertIn("--idea", fresh_cmd)
+            self.assertIn("极简奶油风植物留白背景", fresh_cmd)
+            self.assertNotIn("--remix-from", fresh_cmd)
+
 
 class CronSchedulerTabGuiTests(unittest.TestCase):
     def test_cron_tab_full_crud_and_desktop_mount(self):
@@ -423,16 +582,85 @@ class CronSchedulerTabGuiTests(unittest.TestCase):
                 self.assertEqual(updated.platform, "dreamstime")
                 self.assertEqual(updated.local_image_quant, "Q8")
 
-                # 3) Clone job -> save second job (research only)
+                # 3) Clone job -> save second job (fresh research only with Skill visual style & strict audit)
                 tab.tree.selection_set(saved.id)
                 tab.clone_selected_job()
                 self.assertIsNone(tab.editing_job_id)
-                tab.name_var.set("早晚调研任务")
+                tab.name_var.set("早晚新选题调研")
                 tab.task_type_var.set(TASK_TYPES["research"])
+                tab.research_mode_var.set("fresh")
+                tab._on_research_mode_changed()
+                tab.research_visual_style_var.set(tab._vstyle_key_to_label["skill_stylized_mix"])
+                tab.strict_skill_audit_var.set(False)
+                tab.research_idea_var.set("极简手绘植物插画")
                 tab.times_var.set("07:00, 19:00")
                 second = tab.save_form_job()
                 self.assertIsNotNone(second)
                 self.assertNotEqual(second.id, saved.id)
+                self.assertEqual(second.research_mode, "fresh")
+                self.assertEqual(second.research_visual_style, "skill_stylized_mix")
+                self.assertFalse(second.strict_skill_audit)
+                self.assertEqual(second.research_idea, "极简手绘植物插画")
+                self.assertEqual(tab.tree.item(second.id, "values")[2], "新选题调研")
+                self.assertEqual(len(tab.tree.get_children()), 2)
+                # Verify reload restores Skill visual style & strict audit toggle
+                tab.start_new_job()
+                self.assertTrue(tab.strict_skill_audit_var.get())
+                tab.tree.selection_set(second.id)
+                tab._on_tree_select()
+                self.assertEqual(tab._vstyle_label_to_key[tab.research_visual_style_var.get()], "skill_stylized_mix")
+                self.assertFalse(tab.strict_skill_audit_var.get())
+
+                # 3b) Create a Remix research + generate job via UI switcher
+                sample_src = root / "queues" / "incoming" / "agy_sample_style.json"
+                sample_src.parent.mkdir(parents=True, exist_ok=True)
+                sample_src.write_text(
+                    json.dumps(
+                        {
+                            "run_id": "TF_STYLE_SRC",
+                            "assets": [
+                                {
+                                    "asset_type": "commercial_background",
+                                    "theme": "Botanical gouache 4-icon set",
+                                    "aspect_ratio": "1:1",
+                                    "prompt": "Matte 2D editorial gouache 4-icon set on pure solid white background.",
+                                }
+                            ],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                tab.start_new_job()
+                tab.name_var.set("每日午间 Remix 生图")
+                tab.task_type_var.set(TASK_TYPES["research_and_generate"])
+                tab.research_mode_var.set("remix")
+                tab._on_research_mode_changed()
+                self.assertEqual(tab.remix_research_frame.winfo_manager(), "pack")
+                self.assertEqual(tab.fresh_research_frame.winfo_manager(), "")
+                self.assertIn("incoming/agy_sample_style.json", tab.remix_file_choices)
+                tab.remix_mode_var.set(REMIX_MODES["style_expand"])
+                tab.research_count_var.set("6")
+                tab.remix_instruction_var.set("替换为夏季水果与冷饮")
+                tab.remix_lock_palette_var.set(True)
+                tab.times_var.set("13:00")
+                third = tab.save_form_job()
+                self.assertIsNotNone(third)
+                self.assertEqual(third.research_mode, "remix")
+                self.assertEqual(third.remix_source_file, "queues/incoming/agy_sample_style.json")
+                self.assertEqual(third.remix_instruction, "替换为夏季水果与冷饮")
+                self.assertTrue(third.remix_lock_palette)
+                self.assertEqual(tab.tree.item(third.id, "values")[2], "Remix + 生图")
+                # Reloading back into form restores Remix sub-panel & fields
+                tab.start_new_job()
+                self.assertEqual(tab.fresh_research_frame.winfo_manager(), "pack")
+                tab.tree.selection_set(third.id)
+                tab._on_tree_select()
+                self.assertEqual(tab.research_mode_var.get(), "remix")
+                self.assertEqual(tab.remix_research_frame.winfo_manager(), "pack")
+                self.assertEqual(tab.remix_instruction_var.get(), "替换为夏季水果与冷饮")
+                self.assertTrue(tab.remix_lock_palette_var.get())
+                # Delete third job before remaining checks
+                self.assertTrue(tab.delete_selected_job(confirm=False))
                 self.assertEqual(len(tab.tree.get_children()), 2)
 
                 # 4) Toggle disable -> unregisters from OS backend
