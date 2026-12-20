@@ -2,7 +2,7 @@
 
 > God node · 143 connections · `stock_pipeline/registry.py`
 
-**Community:** [Community 16](Community_16.md)
+**Community:** [Community 19](Community_19.md)
 
 ## Connections by Relation
 
@@ -13,8 +13,8 @@
 - run_lanes() `EXTRACTED`
 - collect_statistics() `EXTRACTED`
 - .test_recovery_modes_images_metadata_uploads_step_by_step() `EXTRACTED`
-- convert_candidates() `EXTRACTED`
 - .test_cli_recovery_and_gui_anti_waf_controls_and_probe_backoff_pills() `EXTRACTED`
+- convert_candidates() `EXTRACTED`
 - preview_queues() `EXTRACTED`
 - prepare_queue_asset_ids() `EXTRACTED`
 - .test_recovery_mode_all_end_to_end() `EXTRACTED`

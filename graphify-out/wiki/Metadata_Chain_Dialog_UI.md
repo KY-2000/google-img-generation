@@ -27,14 +27,16 @@
 
 ## Relationships
 
-- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (11 shared connections)
-- [Community 4](Community_4.md) (10 shared connections)
+- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (10 shared connections)
+- [Community 4](Community_4.md) (5 shared connections)
+- [Video Queue & GFlow Auth](Video_Queue_&_GFlow_Auth.md) (4 shared connections)
 - [Community 54](Community_54.md) (4 shared connections)
 - [Creative Style & Motion Catalogs](Creative_Style_&_Motion_Catalogs.md) (3 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [Video Queue & GFlow Auth](Video_Queue_&_GFlow_Auth.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Community 9](Community_9.md) (2 shared connections)
+- [Desktop GUI Task & Log Controls](Desktop_GUI_Task_&_Log_Controls.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 92](Community_92.md) (1 shared connections)
 
 ## Source Files
 

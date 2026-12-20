@@ -2,7 +2,7 @@
 
 > God node · 80 connections · `stock_pipeline/manager_stats.py`
 
-**Community:** [Community 9](Community_9.md)
+**Community:** [Community 25](Community_25.md)
 
 ## Connections by Relation
 
@@ -19,8 +19,8 @@
 - load_metadata_chain_config() `EXTRACTED`
 - generate_local_image_bytes() `EXTRACTED`
 - .test_recovery_modes_images_metadata_uploads_step_by_step() `EXTRACTED`
-- active_metadata_chain_ids() `EXTRACTED`
 - upload_dreamstime() `EXTRACTED`
+- active_metadata_chain_ids() `EXTRACTED`
 - load_env_file() `EXTRACTED`
 - .test_cli_recovery_and_gui_anti_waf_controls_and_probe_backoff_pills() `EXTRACTED`
 - parse_gflow_profiles() `EXTRACTED`

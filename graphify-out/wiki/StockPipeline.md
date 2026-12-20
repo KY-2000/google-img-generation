@@ -1,6 +1,6 @@
 # StockPipeline
 
-> God node · 83 connections · `stock_pipeline/orchestrator.py`
+> God node · 80 connections · `stock_pipeline/orchestrator.py`
 
 **Community:** [Pipeline Orchestrator & Lanes](Pipeline_Orchestrator_&_Lanes.md)
 
@@ -73,15 +73,12 @@
 - [ManagerTests](ManagerTests.md) `INFERRED`
 - [run_recovery()](run_recovery.md) `INFERRED`
 - [run_manager()](run_manager.md) `INFERRED`
-- [GFlowImages](GFlowImages.md) `INFERRED`
 - StatisticsAndRecoveryTests `INFERRED`
 - CommercialBackgroundTests `INFERRED`
-- GFlowDeferred `INFERRED`
 - PipelineIsolationTests `INFERRED`
-- GFlowAntiWafTests `INFERRED`
 - MetadataChainFallbackPipelineTests `INFERRED`
-- FlowSubmitUncertain `INFERRED`
 - LocalGenerationStopped `INFERRED`
+- GFlowAntiWafTests `INFERRED`
 - CliLanesAndRecoveryWiringTests `INFERRED`
 - OrchestratorMultiProfileFallbackTests `INFERRED`
 

@@ -33,17 +33,18 @@
 
 ## Relationships
 
-- [Community 54](Community_54.md) (16 shared connections)
-- [Planner Draft Editor Controls](Planner_Draft_Editor_Controls.md) (16 shared connections)
-- [Creative Style & Motion Catalogs](Creative_Style_&_Motion_Catalogs.md) (9 shared connections)
-- [Queue Planner & Trends Helpers](Queue_Planner_&_Trends_Helpers.md) (7 shared connections)
+- [Planner Draft Editor Controls](Planner_Draft_Editor_Controls.md) (21 shared connections)
+- [Community 54](Community_54.md) (11 shared connections)
+- [Creative Style & Motion Catalogs](Creative_Style_&_Motion_Catalogs.md) (7 shared connections)
+- [Queue Planner & Trends Helpers](Queue_Planner_&_Trends_Helpers.md) (6 shared connections)
 - [Community 9](Community_9.md) (2 shared connections)
-- [Desktop Manager Queue Handoff](Desktop_Manager_Queue_Handoff.md) (1 shared connections)
+- [Community 49](Community_49.md) (2 shared connections)
+- [GFlow Safety & Failure Tracking](GFlow_Safety_&_Failure_Tracking.md) (1 shared connections)
 - [Community 0](Community_0.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
+- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (1 shared connections)
 - [Agy & Codex Planner Invocation](Agy_&_Codex_Planner_Invocation.md) (1 shared connections)
-- [Desktop GUI Task & Log Controls](Desktop_GUI_Task_&_Log_Controls.md) (1 shared connections)
-- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (1 shared connections)
+- [Planner & CLI Usage Integration Tests](Planner_&_CLI_Usage_Integration_Tests.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 
 ## Source Files
 

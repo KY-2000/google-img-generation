@@ -25,8 +25,8 @@
 - [GFlow Multi-Profile Image Routing](GFlow_Multi-Profile_Image_Routing.md) (10 shared connections)
 - [Community 1](Community_1.md) (4 shared connections)
 - [Community 82](Community_82.md) (2 shared connections)
-- [Community 88](Community_88.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 

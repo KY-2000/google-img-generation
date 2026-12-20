@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **GFlowImages** (73 connections) — `stock_pipeline/gflow_image.py`
+- **GFlowImages** (66 connections) — `stock_pipeline/gflow_image.py`
 - **._generate_with_profile()** (16 connections) — `stock_pipeline/gflow_image.py`
 - **._generate_multi_profile()** (12 connections) — `stock_pipeline/gflow_image.py`
 - **._wait_until()** (8 connections) — `stock_pipeline/gflow_image.py`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 47](Community_47.md) (19 shared connections)
-- [Community 70](Community_70.md) (16 shared connections)
+- [Community 70](Community_70.md) (18 shared connections)
+- [Community 78](Community_78.md) (11 shared connections)
 - [GFlow Profile Project Resolution](GFlow_Profile_Project_Resolution.md) (10 shared connections)
 - [Community 1](Community_1.md) (8 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
 - [Community 74](Community_74.md) (4 shared connections)
-- [Community 88](Community_88.md) (4 shared connections)
-- [Pipeline Orchestrator & Lanes](Pipeline_Orchestrator_&_Lanes.md) (3 shared connections)
-- [Community 82](Community_82.md) (3 shared connections)
-- [Community 14](Community_14.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (1 shared connections)
+- [Community 63](Community_63.md) (4 shared connections)
+- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (2 shared connections)
+- [Pipeline Orchestrator & Lanes](Pipeline_Orchestrator_&_Lanes.md) (2 shared connections)
+- [Community 43](Community_43.md) (2 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
+- [Community 3](Community_3.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 130 (92%)
-- INFERRED: 12 (8%)
+- EXTRACTED: 130 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

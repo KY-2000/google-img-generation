@@ -25,7 +25,7 @@
 
 - [Desktop Manager Queue Handoff](Desktop_Manager_Queue_Handoff.md) (1 shared connections)
 - [Community 9](Community_9.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
 - [Queue Planner & Trends Helpers](Queue_Planner_&_Trends_Helpers.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
 

@@ -1,39 +1,45 @@
 # Community 43
 
-> 11 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **.generate()** (12 connections) — `stock_pipeline/gflow_video.py`
-- **.test_r2v_validation_args_and_selected_stop_events()** (11 connections) — `tests/test_gflow_video.py`
-- **validate_video_generation_request()** (8 connections) — `stock_pipeline/gflow_video.py`
-- **GFlowVideoResult** (5 connections) — `stock_pipeline/gflow_video.py`
-- **Path** (4 connections)
-- **_find_exported_video()** (3 connections) — `stock_pipeline/gflow_video.py`
-- **_extract_media_id()** (2 connections) — `stock_pipeline/gflow_video.py`
-- **generate()** (2 connections) — `tests/test_gflow_video.py`
-- **generate()** (2 connections) — `tests/test_gflow_video.py`
-- **fake_r2v_run()** (1 connections) — `tests/test_gflow_video.py`
-- **Validate a gflow video request against Flow & Adobe Stock constraints before…** (1 connections) — `stock_pipeline/gflow_video.py`
+- **ManagerTests** (102 connections) — `tests/test_batch_manager.py`
+- **.test_legacy_finder_reuses_original_run_and_example_does_not_claim_ids()** (8 connections) — `tests/test_batch_manager.py`
+- **.pipeline()** (3 connections) — `tests/test_batch_manager.py`
+- **.test_upload_only_launches_edge_if_cdp_is_unreachable()** (3 connections) — `tests/test_batch_manager.py`
+- **.generate()** (1 connections) — `tests/test_batch_manager.py`
+- **.setUp()** (1 connections) — `tests/test_batch_manager.py`
+- **.test_dreamstime_manual_verification_times_out_without_a_history_table()** (1 connections) — `tests/test_batch_manager.py`
+- **.test_dreamstime_retries_history_read_if_the_tab_was_navigating()** (1 connections) — `tests/test_batch_manager.py`
+- **.test_dreamstime_waits_when_history_says_file_not_processed_yet()** (1 connections) — `tests/test_batch_manager.py`
+- **.test_dreamstime_waits_without_reloading_for_manual_verification()** (1 connections) — `tests/test_batch_manager.py`
+- **.test_published_commit_opens_exact_github_diff()** (1 connections) — `tests/test_batch_manager.py`
+- **skipUnless** (1 connections)
 
 ## Relationships
 
-- [GFlow Video Generation](GFlow_Video_Generation.md) (7 shared connections)
-- [Community 1](Community_1.md) (5 shared connections)
-- [Community 67](Community_67.md) (4 shared connections)
-- [Community 69](Community_69.md) (3 shared connections)
-- [Stock Video Generator & GFlow Image](Stock_Video_Generator_&_GFlow_Image.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
+- [Community 14](Community_14.md) (41 shared connections)
+- [Community 69](Community_69.md) (12 shared connections)
+- [Community 67](Community_67.md) (8 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Metadata Fallback & Dreamstime Recovery](Metadata_Fallback_&_Dreamstime_Recovery.md) (6 shared connections)
+- [Pipeline Orchestrator & Lanes](Pipeline_Orchestrator_&_Lanes.md) (4 shared connections)
+- [Community 59](Community_59.md) (4 shared connections)
+- [Community 104](Community_104.md) (4 shared connections)
+- [GFlow Multi-Profile Image Routing](GFlow_Multi-Profile_Image_Routing.md) (2 shared connections)
+- [Community 9](Community_9.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Desktop Manager Queue Handoff](Desktop_Manager_Queue_Handoff.md) (1 shared connections)
 
 ## Source Files
 
-- `stock_pipeline/gflow_video.py`
-- `tests/test_gflow_video.py`
+- `tests/test_batch_manager.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 107 (96%)
+- INFERRED: 5 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

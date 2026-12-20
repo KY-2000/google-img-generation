@@ -1,33 +1,33 @@
-# Graph Report - google-img-generation  (2026-12-20)
+# Graph Report - google-img-generation  (2026-12-21)
 
 ## Corpus Check
-- 133 files · ~216,211 words
+- 139 files · ~226,402 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .csv 1, .ico 1)
 
 ## Summary
-- 2703 nodes · 8645 edges · 106 communities (80 shown, 26 thin omitted)
+- 2782 nodes · 8860 edges · 114 communities (87 shown, 27 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 712 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d9c5a999`
+- Built from commit: `23c17049`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - cli_usage.py
-- json
+- batch_manager.py
 - Video Queue & GFlow Auth
-- adopt_existing_finder_run
+- sample_queue
 - cli_metadata.py
-- BigQueryBillingReconciler
-- subprocess
+- test_skill_rules.py
+- main.py
 - Queue Planner & Trends Helpers
 - GFlow Video Generation
 - stock_batch_manager.py
-- sample_model_metadata
-- xhs_wallpaper_batch_workflow.py
+- generate_stock_videos.py
+- xhs_wallpaper_workflow.py
 - Batch Manager & Pipeline Docs
 - CLI Model Discovery & Prefs
 - ManagerTests
@@ -38,106 +38,113 @@
 - Registry
 - generate_local_image_bytes
 - Desktop GUI Task & Log Controls
-- Stock Video Generator & GFlow Image
+- inspect_video
 - Planner Tab File Browsers
-- main.py
-- Queue State & Asset Inspection
+- Path
+- run_recovery
 - Prompt Templates & Dreamstime Taxonomy
 - Creative Style & Motion Catalogs
-- Google Trends Collector CLI
-- UsageLedger
+- .collect
+- audit_2d_queue.py
 - Adobe Rejections to Dreamstime
 - Windows Task Scheduler Backend
-- Cron Job Runner & GFlow Prefs
+- CronJob
 - Planner & CLI Usage Integration Tests
 - Repository Rules & Project READMEs
 - GFlow Multi-Profile Image Routing
 - Desktop Cron Scheduler Tab UI
-- inspect_video
+- manager_video.py
 - Metadata Chain Dialog UI
 - Google Trends RSS Annotation
 - Main Retry & Timestamp Utilities
 - OS Scheduler Backend Interface
-- .generate
+- ManagerTests
 - Adobe Stock Playwright Uploader
-- new_run_dir
+- run_lanes
 - Batch Manager Run Loop
-- .generate
-- Google Trends Retry & Circuit Breaker
-- run_monitored_cli.py
+- Stock Stylized JSON Queue Production Rules (`KY-2000/google-img-generation`)
+- GoogleTrendsCollector
+- execute_manual_plan
 - Adobe Rejected Dreamstime Playwright
 - Stock Metadata Schema Validation
-- run_local_image_test
-- Statistics & Recovery Tab UI
+- pathlib
+- StatsRecoveryTab
 - .start_planning
 - GFlow Safety & Failure Tracking
 - main
 - manager_queues.py
 - Desktop Manager Queue Handoff
-- Clean Main Git Sync & Privacy
+- .test_add_from_idle_preview_starts_first_task_after_worker_exits
 - Queue Preview Filter Controls
-- Cron Job Schedule Persistence
+- collect_statistics
 - Adobe Managed Upload & Draft Adapter
-- Linux Crontab Scheduler Backend
+- parse_gflow_generation_output
 - Metadata Fallback & Dreamstime Recovery
 - Desktop Progress Panel Widget
-- .test_example_queue_passes_dry_run_and_end_to_end_pipeline
+- preview_queues
 - GFlow Profile Project Resolution
-- GFlowVideoPacing
-- GFlowPacing
+- new_run_dir
+- .generate
 - Local SD-CLI Memory Budget & Retry
 - Agy & Codex Planner Invocation
 - Generated Image Gallery Widget
 - ._run
 - Any
 - Google API Usage Callback Tracking
-- discover_gflow_executable
-- .refresh_metadata_chain_ui
+- parse_gflow_profiles
+- _arg_value
 - Windows Edge File Permission Helper
 - Node Package & Playwright Manifest
 - Dreamstime Upload History Scraper
 - read_gflow_profile_cooldowns
 - compact_trends_reports
-- parse_args
+- run_batch
 - 3. 核心枢纽节点（God Nodes）
-- cli_usage_report.py
-- Google Trends Keyword Batching
-- parse_gflow_generation_output
-- RunFlowTests
-- open_desktop_target
+- stock-2d-json-rules
+- metadata_validator.py
+- parse_args
+- QueueIdAllocationTests
+- candidate
 - Windows Forms Manager Launcher
-- estimate_cost_usd
-- parse_metadata_response
+- .test_scan_all_cli_models_persists_detects_new_models_and_builds_ui_choices
+- save_metadata_outputs
 - Cron Scheduler GUI CRUD Tests
-- Google Trends Backend Protocol
-- .validate
-- .detect_gflow_profiles
+- plan_stock_queue.py
+- OutputLayoutTests
 - Daily Stock Pipeline PowerShell Runner
-- test_google_trends.py
+- confirm
+- FakeRateLimitError
+- .set
+- .test_gflow_resumes_after_upscale_failure_and_cooldown
+- .test_research_modes_fresh_vs_remix_validation_and_runner
+- .test_image_429_stops_queued_assets_and_resume_reuses_active_success
+- _StubDataFrame
+- _assemble_and_validate_image_queue
+- XhsWorkflowTests
 
 ## God Nodes (most connected - your core abstractions)
 1. `Registry` - 143 edges
 2. `ManagerTests` - 102 edges
 3. `Desktop` - 86 edges
-4. `StockPipeline` - 83 edges
+4. `StockPipeline` - 80 edges
 5. `run_recovery()` - 80 edges
 6. `run_manager()` - 79 edges
-7. `GFlowImages` - 73 edges
-8. `PlannerTab` - 71 edges
-9. `plan_stock_queue()` - 67 edges
+7. `PlannerTab` - 71 edges
+8. `plan_stock_queue()` - 69 edges
+9. `GFlowImages` - 66 edges
 10. `sample_model_metadata()` - 55 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3. 核心枢纽节点（God Nodes）` --references--> `Desktop`  [INFERRED]
-  docs/GRAPHIFY_ARCHITECTURE.md → stock_batch_manager.py
-- `3. 核心枢纽节点（God Nodes）` --references--> `run_manager()`  [INFERRED]
-  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/batch_manager.py
+- `3. Designer 4-Icon-Per-Image Queue Standard` --references--> `prepare_queue_asset_ids()`  [INFERRED]
+  .agents/skills/stock-2d-json-rules/SKILL.md → stock_pipeline/queue_ids.py
 - `3. 核心枢纽节点（God Nodes）` --references--> `CronJob`  [INFERRED]
   docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/cron_scheduler.py
-- `3. 核心枢纽节点（God Nodes）` --references--> `GFlowImages`  [INFERRED]
-  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/gflow_image.py
-- `3. 核心枢纽节点（God Nodes）` --references--> `GFlowPacing`  [INFERRED]
-  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/gflow_image.py
+- `3. 核心枢纽节点（God Nodes）` --references--> `plan_stock_queue()`  [INFERRED]
+  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/queue_planner.py
+- `3. 核心枢纽节点（God Nodes）` --references--> `StockPipeline`  [INFERRED]
+  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/orchestrator.py
+- `3. 核心枢纽节点（God Nodes）` --references--> `run_recovery()`  [INFERRED]
+  docs/GRAPHIFY_ARCHITECTURE.md → stock_pipeline/manager_stats.py
 
 ## Import Cycles
 - None detected.
@@ -153,131 +160,131 @@
 - **Adobe Stock Metadata Generation & Bulk CSV Export Contract** — category_code_adobestocktaxonomy, csv_format_adobestockspec, readme_singleimagecli, readme_stockiconpipelinev1, readme_xhswallpaperworkflow [INFERRED 0.95]
 - **SQLite-Backed Idempotent Asset Allocation & Resume Flow** — docs_stock_icon_pipeline_v1_asset_lifecycle, docs_commercial_backgrounds_persistence_migration, docs_superpowers_plans_2026_08_31_finder_candidate_conversion_atomic_lineage, docs_plans_2026_08_22_stock_icon_pipeline_v1_registry_qc_staging, docs_adobe_stock_batch_manager_git_sync_safety [INFERRED 0.95]
 
-## Communities (106 total, 26 thin omitted)
+## Communities (114 total, 27 thin omitted)
 
 ### Community 0 - "cli_usage.py"
-Cohesion: 0.11
-Nodes (34): _accumulate_bucket(), _aggregate_records_by_window(), _new_group(), append_project_ledger(), _as_float(), _as_int(), build_usage_summary(), compact_queue_usage_meta() (+26 more)
+Cohesion: 0.06
+Nodes (49): _record_cli_metadata_usage(), _accumulate_bucket(), _aggregate_records_by_window(), _new_group(), append_project_ledger(), _as_float(), _as_int(), build_usage_summary() (+41 more)
 
-### Community 1 - "json"
-Cohesion: 0.07
-Nodes (26): extract_google_usage(), _value(), GFlowDeferred, generate_original_image(), save_original_image(), inspect_image(), preview_size(), GalleryImage (+18 more)
+### Community 1 - "batch_manager.py"
+Cohesion: 0.06
+Nodes (18): describe_gflow_route_hint(), FlowSubmitUncertain, GFlowDeferred, is_flow_403_or_activity_rejection(), parse_gflow_profiles(), resolve_gflow_model_name(), generate_original_image(), save_original_image() (+10 more)
 
 ### Community 2 - "Video Queue & GFlow Auth"
-Cohesion: 0.07
-Nodes (15): connect(), log(), open_adobe_sign_in(), validate_cdp(), execute_video_draft_upload_only(), inspect_video_queue_state(), list_video_queue_files(), _resolve_media_path() (+7 more)
+Cohesion: 0.05
+Nodes (21): active_metadata_chain_ids(), default_metadata_chain_config(), load_metadata_chain_config(), normalize_metadata_chain_config(), save_metadata_chain_config(), check_gflow_auth(), _discover_gflow_executable(), validate_cdp() (+13 more)
 
-### Community 3 - "adopt_existing_finder_run"
-Cohesion: 0.12
-Nodes (8): _adobe_uploaded_indexes(), adopt_existing_finder_run(), dreamstime_sources(), import_performance_csv(), asset_config(), verify_asset_identity(), CandidateRegistryTests, main()
+### Community 3 - "sample_queue"
+Cohesion: 0.08
+Nodes (10): asset_config(), CandidateRegistryTests, CliLanesAndRecoveryWiringTests, fake_pipeline(), fake_pipeline(), OrchestratorMultiProfileFallbackTests, ContractTests, RegistryTests (+2 more)
 
 ### Community 4 - "cli_metadata.py"
-Cohesion: 0.08
-Nodes (23): active_metadata_chain_ids(), CliMetadataError, default_metadata_chain_config(), expand_metadata_chain_routes(), _extract_metadata_json_string(), format_metadata_chain_short(), generate_agy_cli_metadata_text(), generate_codex_cli_metadata_text() (+15 more)
+Cohesion: 0.14
+Nodes (10): CliMetadataError, _extract_metadata_json_string(), generate_agy_cli_metadata_text(), generate_codex_cli_metadata_text(), _looks_unavailable_error(), _prepare_cli_vision_image(), _workspace_relative_or_abs(), build_metadata_user_prompt() (+2 more)
 
-### Community 5 - "BigQueryBillingReconciler"
-Cohesion: 0.18
-Nodes (8): main(), parse_args(), BigQueryBillingReconciler, reconcile_summary_file(), reconcile_usage_directory(), resolve_bq_command(), BigQueryBillingReconcilerTests, runner()
+### Community 5 - "test_skill_rules.py"
+Cohesion: 0.14
+Nodes (14): audit_prompt_with_skill(), audit_queue_file_with_skill(), load_skill_audit_module(), load_skill_style_catalog(), load_skill_trends_keywords(), load_skill_visual_style_entries(), resolve_skill_style_catalog_path(), resolve_skill_trends_keywords_file() (+6 more)
 
-### Community 6 - "subprocess"
-Cohesion: 0.44
-Nodes (6): build_upload_command(), upload_draft(), upload_video_draft(), validate_batch_ready_for_upload(), scan_rejected_images(), ensure_edge_cdp()
+### Community 6 - "main.py"
+Cohesion: 0.12
+Nodes (21): build_ffmpeg_command(), build_metadata_user_prompt(), build_nim_metadata_client(), build_nim_metadata_payload(), build_nim_metadata_preview(), build_openrouter_metadata_payload(), build_rembg_output_path(), create_temp_png_path() (+13 more)
 
 ### Community 7 - "Queue Planner & Trends Helpers"
-Cohesion: 0.07
-Nodes (53): should_relax_cartoon_animal_avoid(), now_kl_iso(), now_kl_stamp(), write_json_atomic(), _apply_planner_filename_prefix(), _assemble_and_validate_image_queue(), _assemble_and_validate_video_queue(), build_icon_set_prompt() (+45 more)
+Cohesion: 0.08
+Nodes (39): should_relax_cartoon_animal_avoid(), _apply_planner_filename_prefix(), _assemble_and_validate_video_queue(), _build_inline_prompt(), build_planner_output_schema(), collect_image_history(), _add(), collect_video_history() (+31 more)
+
+### Community 8 - "GFlow Video Generation"
+Cohesion: 0.13
+Nodes (6): FlowActivityRejected, _extract_media_id(), _find_exported_video(), GFlowVideos, validate_video_generation_request(), GFlowVideoRunnerTests
 
 ### Community 9 - "stock_batch_manager.py"
-Cohesion: 0.06
-Nodes (32): main(), has_generated_image(), model_call_rows(), QueueState, upload_process(), validate_test_queue(), write_report(), describe_gflow_route_hint() (+24 more)
+Cohesion: 0.07
+Nodes (24): push(), connect(), log(), main(), validate_test_queue(), write_report(), configured_local_image_models(), snapshot_baseline() (+16 more)
 
-### Community 10 - "sample_model_metadata"
-Cohesion: 0.09
-Nodes (16): metadata(), metadata(), metadata(), metadata(), MetadataChainFallbackPipelineTests, fake_meta(), fake_video_meta(), CliLanesAndRecoveryWiringTests (+8 more)
+### Community 10 - "generate_stock_videos.py"
+Cohesion: 0.19
+Nodes (13): expand_metadata_chain_routes(), GFlowVideoPacing, nearest_allowed_fps(), _build_metadata_client(), generate_validated_video_metadata(), load_video_queue(), main(), normalize_and_validate_queue() (+5 more)
 
-### Community 11 - "xhs_wallpaper_batch_workflow.py"
-Cohesion: 0.05
-Nodes (43): resolve_metadata_model_alias(), ModelAliasTests, XhsBatchCsvTests, XhsBatchDiscoveryTests, XhsBatchWorkflowTests, XhsConfigTests, XhsInputTests, XhsPromptTests (+35 more)
+### Community 11 - "xhs_wallpaper_workflow.py"
+Cohesion: 0.10
+Nodes (30): build_openrouter_metadata_client(), save_text_output(), XhsConfigTests, XhsInputTests, XhsPromptTests, main(), parse_args(), build_chat_prompt_payload() (+22 more)
 
 ### Community 12 - "Batch Manager & Pipeline Docs"
 Cohesion: 0.06
 Nodes (26): Adobe Stock Batch Manager Guide, Batch Manager Adobe Rejects to Dreamstime Workflow, Adobe Stock Batch Manager Desktop Front End, Dreamstime FTP & Uploads History Verification, Cloud, Local MiniMax H3 & Dual-Route Production, Sequential Multi-Platform Run Queue & Offline Test Mode, Cross-Platform Scheduled Cron Jobs, H-Drive Output Directory Junction Migration (+18 more)
 
 ### Community 13 - "CLI Model Discovery & Prefs"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (25): _dedupe_models(), default_planner_cli_prefs(), _default_tool_state(), get_cli_model_choices(), _load_agy_plugin_catalog_fallback(), load_cli_models_state(), normalize_cli_effort(), _normalize_display_to_agy_slug() (+17 more)
-
-### Community 14 - "ManagerTests"
-Cohesion: 0.06
-Nodes (4): preview_queues(), ManagerTests, append(), gflow()
 
 ### Community 15 - "XHS Playwright Downloader"
 Cohesion: 0.12
 Nodes (41): actionCooldown(), assertNoPlatformWarning(), changedValidFolders(), chooseAllLoadedNotes(), clickByText(), clickFirstVisible(), clickLikelyDownloaderFloatingButton(), clickOptionLike() (+33 more)
 
 ### Community 16 - "sample_model_metadata"
-Cohesion: 0.08
-Nodes (29): reserve_image(), process(), preserve_if_deferred(), process_worker(), process_batch(), process_one_asset(), Registry, DesktopStatsTabUITests (+21 more)
+Cohesion: 0.09
+Nodes (29): MetadataChainFallbackPipelineTests, fake_meta(), fake_video_meta(), _png_bytes(), StatisticsAndRecoveryTests, fake_pipeline(), fake_gen(), fake_meta() (+21 more)
 
 ### Community 17 - "managed_dreamstime.py"
-Cohesion: 0.08
-Nodes (31): simulate_upload_progress(), log_stage(), simulated_history_progress(), simulated_reader(), build_adobe_csv(), read_adobe_csv(), validate_csv_images(), validate_csv_videos() (+23 more)
+Cohesion: 0.09
+Nodes (31): simulate_upload_progress(), log_stage(), simulated_history_progress(), simulated_reader(), format_auto_chain_dropdown_label(), format_metadata_chain_short(), _check_history(), DreamstimeJpegRejected (+23 more)
 
 ### Community 18 - "Pipeline Orchestrator & Lanes"
-Cohesion: 0.10
-Nodes (7): AssetLogger, _RejectionMetadata, LocalStockPipeline, make_local_pipeline(), StockPipeline, begin_image(), request_metadata()
+Cohesion: 0.09
+Nodes (8): local_command(), AssetLogger, _RejectionMetadata, LocalStockPipeline, make_local_pipeline(), StockPipeline, begin_image(), request_metadata()
 
 ### Community 19 - "Registry"
 Cohesion: 0.08
-Nodes (13): mark_batch_uploaded_draft(), InvalidTransition, PerformanceImportTests, sample_queue(), CommercialBackgroundTests, generate(), PipelineIsolationTests, generate_image() (+5 more)
+Nodes (13): mark_batch_uploaded_draft(), process_batch(), process_one_asset(), Registry, stage_ready_assets(), DesktopStatsTabUITests, PerformanceImportTests, CommercialBackgroundTests (+5 more)
 
 ### Community 20 - "generate_local_image_bytes"
-Cohesion: 0.13
-Nodes (9): local_fallback_generate(), _local_fallback_generate(), stop_generation(), generate_local_image_bytes(), emit_update(), handle_line(), local_dimensions(), LocalGenerationStopped (+1 more)
+Cohesion: 0.15
+Nodes (7): local_fallback_generate(), generate_local_image_bytes(), emit_update(), handle_line(), local_dimensions(), LocalGenerationStopped, _retry_attn_chunk_budget()
 
 ### Community 21 - "Desktop GUI Task & Log Controls"
-Cohesion: 0.12
-Nodes (3): Desktop, close_preview(), save_gflow_fallback_pref()
+Cohesion: 0.10
+Nodes (4): Desktop, _on_saved(), _on_scanned(), save_gflow_fallback_pref()
 
-### Community 22 - "Stock Video Generator & GFlow Image"
-Cohesion: 0.29
-Nodes (8): _build_metadata_client(), generate_validated_video_metadata(), load_video_queue(), normalize_and_validate_queue(), _resolve_optional_path(), _resolve_reference_images(), run_video_queue(), sanitize_video_metadata_tags()
+### Community 22 - "inspect_video"
+Cohesion: 0.13
+Nodes (14): GFlowVideoResult, _extract_probe_metrics(), inspect_video(), is_allowed_fps(), parse_frame_rate(), probe_video(), GenerateStockVideosCLITests, fake_inspect() (+6 more)
 
-### Community 24 - "main.py"
-Cohesion: 0.05
-Nodes (68): build_metadata_client(), main(), parse_args(), build_client(), build_ffmpeg_command(), build_gemini_developer_client(), build_global_vertex_client(), build_google_client() (+60 more)
+### Community 24 - "Path"
+Cohesion: 0.13
+Nodes (25): build_metadata_client(), main(), parse_args(), build_client(), build_gemini_developer_client(), build_global_vertex_client(), build_google_client(), create_run_output_dir() (+17 more)
 
-### Community 25 - "Queue State & Asset Inspection"
-Cohesion: 0.22
-Nodes (16): completed_count(), dreamstime_log(), dreamstime_progress(), finish_asset(), _local_fallback_generate(), log(), log_adobe(), overview() (+8 more)
+### Community 25 - "run_recovery"
+Cohesion: 0.11
+Nodes (27): has_generated_image(), QueueState, build_combined_batch(), file_hash(), reconcile_receipts(), _asset_source_meta(), run_recovery(), completed_count() (+19 more)
 
 ### Community 26 - "Prompt Templates & Dreamstime Taxonomy"
 Cohesion: 0.08
 Nodes (19): Dreamstime Holidays Categories, Dreamstime Illustrations & Clipart Categories, Dreamstime Category Taxonomy, Dreamstime Web Design Graphics Categories, Icon Set Image Prompt Template v1, Image Metadata & Boolean QC JSON Schema, Adobe Stock Image Metadata Prompt v2, Commercial Background Queue Item Schema (+11 more)
 
 ### Community 27 - "Creative Style & Motion Catalogs"
-Cohesion: 0.09
-Nodes (26): format_cli_models_report(), build_creative_guidance(), format_catalog_listing(), format_preset_label(), get_camera_motion_choices(), get_subject_motion_choices(), get_visual_style_choices(), load_camera_motions_catalog() (+18 more)
+Cohesion: 0.15
+Nodes (16): build_creative_guidance(), format_catalog_listing(), format_preset_label(), get_camera_motion_choices(), get_subject_motion_choices(), get_visual_style_choices(), load_camera_motions_catalog(), load_visual_styles_catalog() (+8 more)
 
-### Community 28 - "Google Trends Collector CLI"
-Cohesion: 0.21
-Nodes (10): GoogleTrendsCollector, normalize_keywords(), FetchGoogleTrendsCLITests, format_presets(), format_summary(), load_keywords_file(), main(), parse_args() (+2 more)
+### Community 29 - "audit_2d_queue.py"
+Cohesion: 0.29
+Nodes (9): audit_dedup_against_repo(), audit_prompt_pair(), audit_queue_file(), audit_style_catalog(), extract_asset_icons(), jaccard(), main(), normalize_fingerprint() (+1 more)
 
 ### Community 30 - "Adobe Rejections to Dreamstime"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (13): AdobeRejection, build_dreamstime_row(), LocalAsset, parse_adobe_rejections(), prepare_manifest(), resolve_local_asset(), stage_manifest_images(), DreamstimeRejectionTests (+5 more)
 
 ### Community 31 - "Windows Task Scheduler Backend"
-Cohesion: 0.18
-Nodes (11): build_windows_list_script(), build_windows_register_script(), build_windows_unregister_script(), _default_run_cmd(), format_next_run_zh(), _ps_encoded_command(), _ps_single_quote(), windows_task_name() (+3 more)
+Cohesion: 0.23
+Nodes (9): build_windows_list_script(), build_windows_register_script(), build_windows_unregister_script(), _default_run_cmd(), _ps_encoded_command(), _ps_single_quote(), windows_task_name(), WindowsTaskSchedulerBackend (+1 more)
 
-### Community 32 - "Cron Job Runner & GFlow Prefs"
-Cohesion: 0.13
-Nodes (11): _default_subprocess_run(), resolve_generation_dispatch(), resolve_target_platforms(), run_cron_job(), log(), format_schedule_summary(), format_weekdays_zh(), get_cron_job() (+3 more)
+### Community 32 - "CronJob"
+Cohesion: 0.12
+Nodes (21): _default_subprocess_run(), _load_saved_gflow_prefs(), resolve_generation_dispatch(), resolve_target_platforms(), run_cron_job(), log(), compute_next_run(), CronJob (+13 more)
 
 ### Community 33 - "Planner & CLI Usage Integration Tests"
-Cohesion: 0.07
-Nodes (18): CliUsageParsingTests, MachineSessionScannerAndLimitsTests, PlannerAndCliUsageIntegrationTests, fake_run(), fake_run(), _copy_repo_contracts(), ManualPlannerAndGuiHandoffTests, fake_run() (+10 more)
+Cohesion: 0.09
+Nodes (14): _ensure_no_long_text_negative_prompt(), _user_explicitly_requested_long_text(), validate_and_save_image_queue(), fake_run(), _copy_repo_contracts(), ManualPlannerAndGuiHandoffTests, fake_run(), fake_run() (+6 more)
 
 ### Community 34 - "Repository Rules & Project READMEs"
 Cohesion: 0.16
@@ -287,116 +294,124 @@ Nodes (18): Designer 4-Icon-Per-Image Queue Standard (Route A), AGENTS.md Reposi
 Cohesion: 0.14
 Nodes (4): _compact_error(), GFlowImages, _build_t2i_args(), _exec_t2i()
 
-### Community 37 - "inspect_video"
-Cohesion: 0.26
-Nodes (8): _extract_probe_metrics(), inspect_video(), is_allowed_fps(), nearest_allowed_fps(), parse_frame_rate(), probe_video(), _sample_probe(), VideoQCTests
+### Community 36 - "Desktop Cron Scheduler Tab UI"
+Cohesion: 0.12
+Nodes (4): new_job_id(), parse_times(), CronSchedulerTab, _reverse_map()
+
+### Community 37 - "manager_video.py"
+Cohesion: 0.11
+Nodes (15): build_adobe_csv(), read_adobe_csv(), validate_csv_images(), validate_csv_videos(), build_upload_command(), upload_draft(), upload_video_draft(), validate_batch_ready_for_upload() (+7 more)
 
 ### Community 38 - "Metadata Chain Dialog UI"
 Cohesion: 0.17
 Nodes (16): open_metadata_chain_dialog(), _apply_preset(), _move(), _on_tree_click(), _populate_cli_model_pickers(), _refresh(), _run_model_scan(), _worker() (+8 more)
 
 ### Community 40 - "Google Trends RSS Annotation"
-Cohesion: 0.14
-Nodes (10): annotate_rss_items(), _child_text(), classify_rss_item(), is_rate_limit_error(), _local_tag(), now_kl(), parse_approx_traffic(), _parse_interest_dataframe() (+2 more)
+Cohesion: 0.11
+Nodes (12): annotate_rss_items(), batch_keywords(), _child_text(), classify_rss_item(), is_rate_limit_error(), _local_tag(), now_kl(), now_kl_stamp() (+4 more)
 
 ### Community 41 - "Main Retry & Timestamp Utilities"
-Cohesion: 0.40
-Nodes (5): iso_timestamp(), round_duration(), run_step_with_retries(), run_step_with_timing(), RunLogger
+Cohesion: 0.19
+Nodes (9): is_retryable_error(), iso_timestamp(), round_duration(), run(), run_step_with_retries(), run_step_with_timing(), RunLogger, save_png_from_bytes() (+1 more)
 
 ### Community 42 - "OS Scheduler Backend Interface"
-Cohesion: 0.19
-Nodes (6): BaseOSchedulerBackend, build_macos_plist_dict(), get_os_scheduler_backend(), macos_agent_label(), MacOSLaunchdBackend, resolve_python_executable()
-
-### Community 43 - ".generate"
-Cohesion: 0.25
-Nodes (6): _extract_media_id(), _find_exported_video(), GFlowVideoResult, validate_video_generation_request(), generate(), generate()
+Cohesion: 0.12
+Nodes (12): BaseOSchedulerBackend, build_linux_cron_lines(), build_macos_plist_dict(), get_os_scheduler_backend(), LinuxCrontabBackend, macos_agent_label(), MacOSLaunchdBackend, merge_linux_crontab() (+4 more)
 
 ### Community 44 - "Adobe Stock Playwright Uploader"
 Cohesion: 0.16
 Nodes (22): playwright, clickFirstVisible(), ensureCheckbox(), imageUploadTransport(), loadPlaywright(), main(), makeLogger(), nextRunDir() (+14 more)
 
-### Community 45 - "new_run_dir"
-Cohesion: 0.07
-Nodes (29): QueuedTask, reviewed_selection(), RunSettings, simulate_asset_progress(), TaskDraft, worker(), emit(), log() (+21 more)
+### Community 45 - "run_lanes"
+Cohesion: 0.16
+Nodes (11): run_lanes(), run(), send(), upload_slot(), cli(), manager(), upload(), run() (+3 more)
 
 ### Community 46 - "Batch Manager Run Loop"
-Cohesion: 0.19
-Nodes (17): run_manager(), checkpoint(), dreamstime_log(), dreamstime_progress(), finish_asset(), log(), log_adobe(), overview() (+9 more)
+Cohesion: 0.12
+Nodes (24): 3. 核心枢纽节点（God Nodes）, run_manager(), checkpoint(), dreamstime_log(), dreamstime_progress(), finish_asset(), _local_fallback_generate(), log() (+16 more)
 
-### Community 47 - ".generate"
+### Community 47 - "Stock Stylized JSON Queue Production Rules (`KY-2000/google-img-generation`)"
 Cohesion: 0.18
-Nodes (3): GFlowMultiProfileRotationTests, fake_run(), native_output()
+Nodes (10): 1. Hard Red Line #1 — STYLIZED NON-PHOTOREALISTIC ART ONLY (2D + Stylized 2.5D/3D Cartoon Allowed; Zero Real-World Photography), 2. Hard Red Line #2 — STRICT ZERO-TEXT & ANTI-PINK-ELEPHANT PROMPT HYGIENE, 3. Designer 4-Icon-Per-Image Queue Standard, 4. Curated Multi-Style Rotation Library (`references/style_catalog.json`), 5. Unified Skill-Managed Trends Keyword Packs (Zero Python Edits Required Locally), Allowed Stylized Visual Mediums, Mandatory Prompt Construction Rules, Stock Stylized JSON Queue Production Rules (`KY-2000/google-img-generation`) (+2 more)
 
-### Community 49 - "run_monitored_cli.py"
-Cohesion: 0.21
-Nodes (7): CliUsageTracker, _extract_agy_display_text(), _extract_flag_value(), _has_any_flag(), main(), parse_args(), run_monitored_command()
+### Community 48 - "GoogleTrendsCollector"
+Cohesion: 0.15
+Nodes (12): GoogleTrendsCollector, normalize_keywords(), FakeTrendsBackend, FetchGoogleTrendsCLITests, GoogleTrendsCollectorTests, format_presets(), format_summary(), load_keywords_file() (+4 more)
+
+### Community 49 - "execute_manual_plan"
+Cohesion: 0.16
+Nodes (8): execute_manual_plan(), format_research_summary(), find_latest_trends_report(), PlannerRunResult, PlannerAndCliUsageIntegrationTests, fake_run(), fake_planner(), _sample_bg_items()
 
 ### Community 50 - "Adobe Rejected Dreamstime Playwright"
 Cohesion: 0.20
 Nodes (16): chunkFilesBySize(), fillRequired(), findField(), isEligible(), main(), modulePath, parseArgs(), parseSubmittedAt() (+8 more)
 
 ### Community 51 - "Stock Metadata Schema Validation"
-Cohesion: 0.11
-Nodes (7): FilenameError, map_upload_filename(), validate_unique_filenames(), validate_metadata(), FilenameAndCsvTests, MetadataTests, sample_metadata()
+Cohesion: 0.20
+Nodes (3): validate_metadata(), MetadataTests, sample_metadata()
 
-### Community 52 - "run_local_image_test"
-Cohesion: 0.24
-Nodes (8): apply_local_memory_budgets(), _env_value(), is_local_oom_line(), local_command(), local_memory_budgets(), run_local_image_test(), on_line(), progress()
-
-### Community 53 - "Statistics & Recovery Tab UI"
+### Community 52 - "pathlib"
 Cohesion: 0.09
-Nodes (13): collect_statistics(), format_time_window_label(), _in_window(), _parse_timestamp(), _report_timestamp(), _scan_legacy_report_model_calls(), absorb(), _format_rate() (+5 more)
+Nodes (16): apply_local_memory_budgets(), _env_value(), is_local_oom_line(), local_memory_budgets(), preview_size(), run_local_image_test(), on_line(), progress() (+8 more)
+
+### Community 53 - "StatsRecoveryTab"
+Cohesion: 0.16
+Nodes (4): _format_rate(), _provider_tag(), _provider_theme(), StatsRecoveryTab
 
 ### Community 55 - "GFlow Safety & Failure Tracking"
-Cohesion: 0.20
-Nodes (9): clear_failed_selection(), load_gflow_profile_switch_pref(), load_gflow_profiles_pref(), load_gflow_safety_pref(), save_failed_selection(), save_gflow_profile_switch_pref(), save_gflow_profiles_pref(), save_gflow_safety_pref() (+1 more)
+Cohesion: 0.19
+Nodes (12): clear_failed_selection(), load_failed_selection(), load_gflow_fallback_pref(), load_gflow_profile_switch_pref(), load_gflow_profiles_pref(), load_gflow_safety_pref(), resolve_preview_preselection(), save_failed_selection() (+4 more)
+
+### Community 56 - "main"
+Cohesion: 0.06
+Nodes (18): main(), parse_args(), main(), parse_args(), estimate_cost_usd(), extract_google_usage(), UsageLedger, _value() (+10 more)
 
 ### Community 57 - "manager_queues.py"
-Cohesion: 0.06
-Nodes (32): conversion_time_iso(), convert_candidates(), derive_run_id(), write_queue_atomic(), CandidateContractError, load_finder_candidates(), _normalize_text(), validate_finder_candidates() (+24 more)
+Cohesion: 0.09
+Nodes (31): 核心红线 / Core Rules, 6. Mandatory Workflow & Verification Checklist, conversion_time_iso(), convert_candidates(), derive_run_id(), write_queue_atomic(), CandidateContractError, load_finder_candidates() (+23 more)
 
-### Community 58 - "Desktop Manager Queue Handoff"
-Cohesion: 0.17
-Nodes (4): confirm(), load_gflow_fallback_pref(), close_window(), fake_thread()
-
-### Community 59 - "Clean Main Git Sync & Privacy"
-Cohesion: 0.16
-Nodes (7): push(), git_sync(), git(), _manager_git(), _name_status(), push_to_main(), GitAndPrivacyTests
+### Community 59 - ".test_add_from_idle_preview_starts_first_task_after_worker_exits"
+Cohesion: 0.28
+Nodes (4): QueuedTask, RunSettings, TaskDraft, descendants()
 
 ### Community 60 - "Queue Preview Filter Controls"
-Cohesion: 0.20
-Nodes (14): apply_filter(), click_status(), matches_status(), matching_files(), select_filtered(), select_lane(), show_details(), sort_by_date() (+6 more)
+Cohesion: 0.26
+Nodes (12): apply_filter(), click_status(), matches_status(), matching_files(), select_filtered(), select_lane(), show_details(), sort_by_date() (+4 more)
 
-### Community 61 - "Cron Job Schedule Persistence"
-Cohesion: 0.21
-Nodes (8): compute_next_run(), CronJob, delete_cron_job(), load_cron_jobs(), save_cron_jobs(), update_cron_job_run_state(), upsert_cron_job(), _reverse_map()
+### Community 61 - "collect_statistics"
+Cohesion: 0.16
+Nodes (14): model_call_rows(), assets_with_sent_csv(), _classify_asset_bucket(), classify_recovery_assets(), collect_statistics(), format_time_window_label(), _has_valid_image_file(), _in_window() (+6 more)
 
 ### Community 62 - "Adobe Managed Upload & Draft Adapter"
 Cohesion: 0.18
 Nodes (7): paginatedAdapter(), CATEGORY_NAMES, createAdobeDraftAdapter(), durableJson(), managedDraftUpload(), readRecord(), recordNewAttempt()
 
-### Community 63 - "Linux Crontab Scheduler Backend"
-Cohesion: 0.19
-Nodes (8): build_linux_cron_lines(), LinuxCrontabBackend, merge_linux_crontab(), _completed(), CronSchedulerUnitTests, fake_run(), fake_run(), fake_subproc()
+### Community 63 - "parse_gflow_generation_output"
+Cohesion: 0.25
+Nodes (5): GFlowRunMeta, parse_gflow_generation_output(), _parse_gflow_json_payload(), supports_gflow_direct_http(), _valid_uuid()
 
-### Community 67 - ".test_example_queue_passes_dry_run_and_end_to_end_pipeline"
-Cohesion: 0.22
-Nodes (5): GenerateStockVideosCLITests, fake_inspect(), fake_meta(), generate(), _valid_metadata_json()
+### Community 65 - "Metadata Fallback & Dreamstime Recovery"
+Cohesion: 0.12
+Nodes (5): metadata(), metadata(), check_history(), send(), metadata()
+
+### Community 67 - "preview_queues"
+Cohesion: 0.13
+Nodes (6): preview_queues(), local_sources(), preview_for_platforms(), preview_for_route(), preview_lane(), buttons()
 
 ### Community 68 - "GFlow Profile Project Resolution"
 Cohesion: 0.14
 Nodes (4): discover_gflow_profile_project(), _extract_project_id_from_json(), GFlowProfileState, write_gflow_profile_projects()
 
-### Community 69 - "GFlowVideoPacing"
-Cohesion: 0.15
-Nodes (5): GFlowVideoPacing, execute_video_queue_run(), _worker(), GFlowVideoRunnerTests, main()
+### Community 69 - "new_run_dir"
+Cohesion: 0.12
+Nodes (8): reviewed_selection(), simulate_asset_progress(), worker(), emit(), log(), simulation_log(), new_run_dir(), wait()
 
-### Community 70 - "GFlowPacing"
-Cohesion: 0.11
-Nodes (24): GFlowPacing, _arg_value(), DesktopGuiMultiProfileTests, fake_run(), fake_run(), fake_run(), pick_next(), GFlow0120ImprovementsTests (+16 more)
+### Community 70 - ".generate"
+Cohesion: 0.18
+Nodes (3): GFlowMultiProfileRotationTests, fake_run(), native_output()
 
 ### Community 71 - "Local SD-CLI Memory Budget & Retry"
-Cohesion: 0.14
+Cohesion: 0.16
 Nodes (3): run_sd_cli(), LocalImageTestTests, generate()
 
 ### Community 72 - "Agy & Codex Planner Invocation"
@@ -404,24 +419,24 @@ Cohesion: 0.18
 Nodes (7): inspect_cli_help(), invoke_agy_planner(), invoke_codex_planner(), PlannerCancelledError, PlannerError, _run_cancellable_command(), _should_use_brief_file()
 
 ### Community 74 - "._run"
-Cohesion: 0.11
-Nodes (10): FlowCapabilityUnavailable, FlowImageModelUnavailable, FlowModelQuotaReached, FlowPatchrightUnavailable, FlowSubmitUncertain, FlowThinkingControlUnavailable, FlowUploadConsentRequired, _invoke() (+2 more)
+Cohesion: 0.12
+Nodes (9): FlowCapabilityUnavailable, FlowImageModelUnavailable, FlowModelQuotaReached, FlowPatchrightUnavailable, FlowThinkingControlUnavailable, FlowUploadConsentRequired, _invoke(), is_flow_model_quota_reached() (+1 more)
 
 ### Community 75 - "Any"
-Cohesion: 0.21
-Nodes (6): _normalize_related_value(), _parse_related_queries_mapping(), _parse_related_table(), TrendspyBackend, TrendspygBackend, BackendAdaptersTests
+Cohesion: 0.15
+Nodes (10): create_trends_backend(), _normalize_related_value(), _parse_interest_dataframe(), _parse_related_queries_mapping(), _parse_related_table(), _to_iso_date(), TrendsBackend, TrendspyBackend (+2 more)
 
 ### Community 76 - "Google API Usage Callback Tracking"
 Cohesion: 0.26
 Nodes (4): generate_image_bytes(), iter_inline_images(), ApiUsageCallbackTests, FinalImageSelectionTests
 
-### Community 77 - "discover_gflow_executable"
-Cohesion: 0.15
-Nodes (7): discover_gflow_executable(), discover_gflow_profiles(), _extract_profile_names_from_json(), is_flow_403_or_activity_rejection(), _parse_json_candidates(), _parse_text_auth_list(), GFlowProfileParsingAndDetectionTests
+### Community 77 - "parse_gflow_profiles"
+Cohesion: 0.25
+Nodes (6): _worker(), _worker(), discover_gflow_profiles(), _extract_profile_names_from_json(), _parse_json_candidates(), _parse_text_auth_list()
 
-### Community 78 - ".refresh_metadata_chain_ui"
-Cohesion: 0.29
-Nodes (3): _on_saved(), _on_scanned(), format_auto_chain_dropdown_label()
+### Community 78 - "_arg_value"
+Cohesion: 0.13
+Nodes (21): GFlowPacing, _arg_value(), DesktopGuiMultiProfileTests, fake_run(), fake_run(), fake_run(), pick_next(), GFlow0120ImprovementsTests (+13 more)
 
 ### Community 79 - "Windows Edge File Permission Helper"
 Cohesion: 0.35
@@ -436,44 +451,64 @@ Cohesion: 0.44
 Nodes (9): loadPlaywright(), checkVerification(), main(), matches(), openHistory(), readPage(), readPager(), readRows() (+1 more)
 
 ### Community 82 - "read_gflow_profile_cooldowns"
-Cohesion: 0.24
-Nodes (5): detect_gflow_patchright(), read_gflow_profile_cooldowns(), read_gflow_profile_projects(), _venv_has_patchright(), write_gflow_profile_cooldowns()
+Cohesion: 0.16
+Nodes (8): detect_gflow_patchright(), discover_gflow_executable(), read_gflow_profile_cooldowns(), read_gflow_profile_projects(), _venv_has_patchright(), write_gflow_profile_cooldowns(), GFlowAntiWafTests, fake_run()
 
 ### Community 83 - "compact_trends_reports"
 Cohesion: 0.25
 Nodes (7): build_discover_highlights(), classify_rising_query(), is_rising_query_noise(), _numeric_rising_value(), compact_trends_reports(), _add_rising(), _add_top()
 
+### Community 84 - "run_batch"
+Cohesion: 0.17
+Nodes (19): XhsBatchCsvTests, XhsBatchDiscoveryTests, XhsBatchWorkflowTests, BatchConfig, BatchResult, build_adobe_upload_command(), FolderResult, list_valid_xhs_folders() (+11 more)
+
 ### Community 85 - "3. 核心枢纽节点（God Nodes）"
-Cohesion: 0.18
-Nodes (11): 1. 扫描概览与指标, 2. 系统架构拓扑, 3. 核心枢纽节点（God Nodes）, 4. 生成的知识图谱产物（`graphify-out/`）, 5. 常用查询与维护命令, 6. Git 提交自动触发机制, Graphify 知识图谱与仓库架构总览 (`google-img-generation`), 手动更新与导出 (+3 more)
+Cohesion: 0.20
+Nodes (10): 1. 扫描概览与指标, 2. 系统架构拓扑, 4. 生成的知识图谱产物（`graphify-out/`）, 5. 常用查询与维护命令, 6. Git 提交自动触发机制, Graphify 知识图谱与仓库架构总览 (`google-img-generation`), 手动更新与导出, 排查与控制命令 (+2 more)
 
-### Community 86 - "cli_usage_report.py"
-Cohesion: 0.27
-Nodes (3): _apply_limit_updates(), main(), parse_args()
-
-### Community 87 - "Google Trends Keyword Batching"
+### Community 86 - "stock-2d-json-rules"
 Cohesion: 0.29
-Nodes (3): batch_keywords(), summarize_series(), GoogleTrendsHelpersTests
+Nodes (6): 1) 队列门禁 + 0-Token 全库主题/单 Icon 双层查重, 2) 校验风格配方目录自身合规性, 3) 本地一键调用 Skill 词包跑 Google Trends, stock-2d-json-rules, 快速用法 / Quick Usage, 目录结构 / Repository Layout
 
-### Community 88 - "parse_gflow_generation_output"
-Cohesion: 0.25
-Nodes (5): GFlowRunMeta, parse_gflow_generation_output(), _parse_gflow_json_payload(), supports_gflow_direct_http(), _valid_uuid()
-
-### Community 95 - "Google Trends Backend Protocol"
-Cohesion: 0.25
-Nodes (3): CollectorStats, create_trends_backend(), TrendsBackend
-
-### Community 96 - ".validate"
+### Community 87 - "metadata_validator.py"
 Cohesion: 0.38
-Nodes (3): new_job_id(), normalize_weekdays(), parse_times()
+Nodes (4): enrich_metadata(), MetadataValidationError, normalize_keyword(), parse_categories()
+
+### Community 88 - "parse_args"
+Cohesion: 0.14
+Nodes (8): get_default_image_model(), get_default_metadata_model(), main(), parse_args(), resolve_image_model_alias(), resolve_metadata_model_alias(), ArgParsingTests, ModelAliasTests
+
+### Community 89 - "QueueIdAllocationTests"
+Cohesion: 0.42
+Nodes (3): background(), queue(), QueueIdAllocationTests
+
+### Community 90 - "candidate"
+Cohesion: 0.25
+Nodes (3): candidate(), CandidateContractTests, CandidateConversionTests
+
+### Community 93 - "save_metadata_outputs"
+Cohesion: 0.32
+Nodes (4): parse_metadata_response(), save_metadata_outputs(), MetadataOutputTests, MetadataParsingTests
+
+### Community 96 - "plan_stock_queue.py"
+Cohesion: 0.26
+Nodes (6): format_cli_models_report(), parse_trends_keywords(), run_manual_trends_research(), _sample_trends_report(), main(), parse_args()
+
+### Community 97 - "OutputLayoutTests"
+Cohesion: 0.22
+Nodes (3): save_prompt(), save_run_config(), OutputLayoutTests
 
 ### Community 98 - "Daily Stock Pipeline PowerShell Runner"
 Cohesion: 0.38
 Nodes (3): Invoke-LoggedProcess(), Read-LaneCliUsage(), Write-Log()
 
-### Community 101 - "test_google_trends.py"
-Cohesion: 0.15
-Nodes (4): FakeRateLimitError, FakeTrendsBackend, GoogleTrendsCollectorTests, _StubDataFrame
+### Community 110 - ".test_research_modes_fresh_vs_remix_validation_and_runner"
+Cohesion: 0.18
+Nodes (7): _completed(), fake_run(), fake_run(), fake_subproc(), fake_lanes(), fake_preview(), fake_subproc()
+
+### Community 114 - "_assemble_and_validate_image_queue"
+Cohesion: 0.20
+Nodes (9): _assemble_and_validate_image_queue(), build_icon_set_prompt(), find_icon_conflict(), find_theme_conflict(), normalize_icon_tokens(), normalize_theme_tokens(), recommend_icon_grid(), _stem_token() (+1 more)
 
 ## Ambiguous Edges - Review These
 - `Legacy Vertex AI API Key Env Var (GOOGLE_API_KEY)` → `Vertex AI Authentication & Multi-Provider Metadata Policy`  [AMBIGUOUS]
@@ -481,22 +516,22 @@ Nodes (4): FakeRateLimitError, FakeTrendsBackend, GoogleTrendsCollectorTests, _S
 
 ## Knowledge Gaps
 - **9 isolated node(s):** `H-Drive Output Directory Junction Migration`, `Versioned Schemas & Strict Prompt/Metadata Validators`, `Adobe Performance Snapshot Importer`, `Dual Human-Readable & JSON Session Telemetry`, `NVIDIA NIM Metadata Provider Implementation Plan` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 518 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 539 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Registry` connect `sample_model_metadata` to `json`, `adopt_existing_finder_run`, `cli_metadata.py`, `subprocess`, `stock_batch_manager.py`, `sample_model_metadata`, `ManagerTests`, `Pipeline Orchestrator & Lanes`, `Registry`, `Adobe Rejections to Dreamstime`, `Planner & CLI Usage Integration Tests`, `new_run_dir`, `Batch Manager Run Loop`, `Stock Metadata Schema Validation`, `Statistics & Recovery Tab UI`, `GFlow Safety & Failure Tracking`, `main`, `manager_queues.py`, `3. 核心枢纽节点（God Nodes）`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Why does `Registry` connect `Registry` to `batch_manager.py`, `sample_queue`, `stock_batch_manager.py`, `ManagerTests`, `sample_model_metadata`, `managed_dreamstime.py`, `Pipeline Orchestrator & Lanes`, `run_recovery`, `Adobe Rejections to Dreamstime`, `manager_video.py`, `ManagerTests`, `run_lanes`, `Batch Manager Run Loop`, `pathlib`, `main`, `manager_queues.py`, `collect_statistics`, `preview_queues`, `QueueIdAllocationTests`, `.test_gflow_resumes_after_upscale_failure_and_cooldown`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Are the 24 inferred relationships involving `Registry` (e.g. with `3. 核心枢纽节点（God Nodes）` and `mark_batch_uploaded_draft()`) actually correct?**
   _`Registry` has 24 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `H-Drive Output Directory Junction Migration`, `Versioned Schemas & Strict Prompt/Metadata Validators`, `Adobe Performance Snapshot Importer` to the rest of the system?**
   _9 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `cli_usage.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `GFlowImages` connect `GFlow Multi-Profile Image Routing` to `json`, `stock_batch_manager.py`, `sample_model_metadata`, `ManagerTests`, `Pipeline Orchestrator & Lanes`, `Registry`, `Batch Manager Run Loop`, `.generate`, `main`, `GFlow Profile Project Resolution`, `GFlowPacing`, `._run`, `read_gflow_profile_cooldowns`, `3. 核心枢纽节点（God Nodes）`, `parse_gflow_generation_output`, `.test_gflow_pacing_counts_only_finished_upscales_and_can_stop_during_pause`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _Cohesion score 0.06092384519350812 - nodes in this community are weakly interconnected._
+- **Why does `3. 核心枢纽节点（God Nodes）` connect `Batch Manager Run Loop` to `Video Queue & GFlow Auth`, `Queue Planner & Trends Helpers`, `Pipeline Orchestrator & Lanes`, `Registry`, `Desktop GUI Task & Log Controls`, `Planner Tab File Browsers`, `run_recovery`, `CronJob`, `GFlow Multi-Profile Image Routing`, `ManagerTests`, `_arg_value`, `3. 核心枢纽节点（God Nodes）`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `ManagerTests` (e.g. with `3. 核心枢纽节点（God Nodes）` and `GFlowDeferred`) actually correct?**
   _`ManagerTests` has 5 INFERRED edges - model-reasoned connections that need verification._
 

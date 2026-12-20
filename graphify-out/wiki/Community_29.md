@@ -1,39 +1,38 @@
 # Community 29
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **UsageLedger** (15 connections) — `stock_pipeline/ai_usage.py`
-- **.finalize()** (8 connections) — `stock_pipeline/ai_usage.py`
-- **Any** (6 connections)
-- **UsageLedgerTests** (5 connections) — `tests/test_ai_usage.py`
-- **.record()** (5 connections) — `stock_pipeline/ai_usage.py`
-- **.test_finalize_persists_and_prints_official_billing_result()** (5 connections) — `tests/test_ai_usage.py`
-- **.test_persists_each_request_and_command_summary()** (4 connections) — `tests/test_ai_usage.py`
-- **.__init__()** (3 connections) — `stock_pipeline/ai_usage.py`
-- **.test_finalize_does_not_query_billing_when_command_made_no_api_requests()** (3 connections) — `tests/test_ai_usage.py`
-- **official_lookup()** (1 connections) — `tests/test_ai_usage.py`
-- **Path** (1 connections)
+- **audit_2d_queue.py** (16 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **audit_dedup_against_repo()** (8 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **audit_queue_file()** (5 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **audit_style_catalog()** (5 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **main()** (5 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **normalize_fingerprint()** (4 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **audit_prompt_pair()** (3 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **Path** (3 connections)
+- **extract_asset_icons()** (2 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **jaccard()** (2 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **_stem_token()** (2 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **Programmatic audit gate for KY-2000/google-img-generation stylized non-…** (1 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
+- **Zero-token deterministic set-theme + single-icon dedup across target queues and…** (1 connections) — `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 9](Community_9.md) (4 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (2 shared connections)
-- [Community 92](Community_92.md) (1 shared connections)
-- [Community 24](Community_24.md) (1 shared connections)
+- [Community 57](Community_57.md) (4 shared connections)
+- [Community 9](Community_9.md) (3 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
 
 ## Source Files
 
-- `stock_pipeline/ai_usage.py`
-- `tests/test_ai_usage.py`
+- `.agents/skills/stock-2d-json-rules/scripts/audit_2d_queue.py`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (72%)
-- INFERRED: 10 (28%)
+- EXTRACTED: 34 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

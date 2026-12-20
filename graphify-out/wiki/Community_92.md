@@ -4,26 +4,27 @@
 
 ## Key Concepts
 
-- **estimate_cost_usd()** (5 connections) — `stock_pipeline/ai_usage.py`
-- **GoogleUsageTests** (4 connections) — `tests/test_ai_usage.py`
-- **.test_estimates_4k_gemini_3_pro_image_cost()** (2 connections) — `tests/test_ai_usage.py`
-- **.test_estimates_gemini_25_flash_standard_cost()** (2 connections) — `tests/test_ai_usage.py`
-- **.test_extracts_provider_reported_token_counts()** (2 connections) — `tests/test_ai_usage.py`
+- **.test_scan_all_cli_models_persists_detects_new_models_and_builds_ui_choices()** (6 connections) — `tests/test_cli_models.py`
+- **CliModelsScannerAndDefaultsTests** (5 connections) — `tests/test_cli_models.py`
+- **.test_parse_agy_models_output_json_and_ansi_table()** (2 connections) — `tests/test_cli_models.py`
+- **.test_scan_codex_models_cache_and_config_toml()** (2 connections) — `tests/test_cli_models.py`
+- **fake_run()** (1 connections) — `tests/test_cli_models.py`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
+- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (5 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Agy & Codex Planner Invocation](Agy_&_Codex_Planner_Invocation.md) (1 shared connections)
+- [Metadata Chain Dialog UI](Metadata_Chain_Dialog_UI.md) (1 shared connections)
 
 ## Source Files
 
-- `stock_pipeline/ai_usage.py`
-- `tests/test_ai_usage.py`
+- `tests/test_cli_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

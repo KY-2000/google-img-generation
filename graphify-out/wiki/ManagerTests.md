@@ -2,7 +2,7 @@
 
 > God node · 102 connections · `tests/test_batch_manager.py`
 
-**Community:** [Community 14](Community_14.md)
+**Community:** [Community 43](Community_43.md)
 
 ## Connections by Relation
 

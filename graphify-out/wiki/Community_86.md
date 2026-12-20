@@ -1,38 +1,29 @@
 # Community 86
 
-> 10 nodes
+> 7 nodes
 
 ## Key Concepts
 
-- **cli_usage_report.py** (15 connections) — `tools/cli_usage_report.py`
-- **main()** (7 connections) — `tools/cli_usage_report.py`
-- **_apply_limit_updates()** (6 connections) — `tools/cli_usage_report.py`
-- **.test_cli_usage_report_tool_and_monitored_wrapper()** (5 connections) — `tests/test_cli_usage.py`
-- **parse_args()** (4 connections) — `tools/cli_usage_report.py`
-- **Namespace** (2 connections)
-- **fake_agy()** (1 connections) — `tests/test_cli_usage.py`
-- **fake_codex()** (1 connections) — `tests/test_cli_usage.py`
-- **Path** (1 connections)
-- **View, export, or configure usage monitoring reports for `agy` and `codex` CLIs.** (1 connections) — `tools/cli_usage_report.py`
+- **stock-2d-json-rules** (4 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **快速用法 / Quick Usage** (4 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **README.md** (1 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **1) 队列门禁 + 0-Token 全库主题/单 Icon 双层查重** (1 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **2) 校验风格配方目录自身合规性** (1 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **3) 本地一键调用 Skill 词包跑 Google Trends** (1 connections) — `.agents/skills/stock-2d-json-rules/README.md`
+- **目录结构 / Repository Layout** (1 connections) — `.agents/skills/stock-2d-json-rules/README.md`
 
 ## Relationships
 
-- [Community 0](Community_0.md) (7 shared connections)
-- [Community 1](Community_1.md) (6 shared connections)
-- [Queue Planner & Trends Helpers](Queue_Planner_&_Trends_Helpers.md) (2 shared connections)
-- [Planner & CLI Usage Integration Tests](Planner_&_CLI_Usage_Integration_Tests.md) (2 shared connections)
-- [Community 49](Community_49.md) (1 shared connections)
-- [Google Trends RSS Annotation](Google_Trends_RSS_Annotation.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/test_cli_usage.py`
-- `tools/cli_usage_report.py`
+- `.agents/skills/stock-2d-json-rules/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

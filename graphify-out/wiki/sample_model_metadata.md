@@ -2,7 +2,7 @@
 
 > God node · 55 connections · `tests/test_stock_pipeline.py`
 
-**Community:** [Community 10](Community_10.md)
+**Community:** [Community 16](Community_16.md)
 
 ## Connections by Relation
 

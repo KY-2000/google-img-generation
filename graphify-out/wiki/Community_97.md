@@ -1,30 +1,36 @@
 # Community 97
 
-> 4 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **.detect_gflow_profiles()** (5 connections) — `stock_batch_manager.py`
-- **.scan_cli_models()** (5 connections) — `stock_batch_manager.py`
-- **_worker()** (4 connections) — `stock_batch_manager.py`
-- **_worker()** (2 connections) — `stock_batch_manager.py`
+- **OutputLayoutTests** (7 connections) — `tests/test_main.py`
+- **save_run_config()** (5 connections) — `main.py`
+- **save_prompt()** (4 connections) — `main.py`
+- **.test_create_run_output_dir_creates_timestamped_subdir_in_output()** (2 connections) — `tests/test_main.py`
+- **.test_create_temp_png_path_returns_closed_writable_path()** (2 connections) — `tests/test_main.py`
+- **.test_find_missing_background_removals_returns_only_unprocessed_images()** (2 connections) — `tests/test_main.py`
+- **.test_list_original_images_in_run_dir_ignores_rembg_files()** (2 connections) — `tests/test_main.py`
+- **.test_save_prompt_writes_prompt_txt()** (2 connections) — `tests/test_main.py`
+- **.test_save_run_config_writes_generation_parameters_json()** (2 connections) — `tests/test_main.py`
 
 ## Relationships
 
-- [Desktop Manager Queue Handoff](Desktop_Manager_Queue_Handoff.md) (2 shared connections)
-- [Community 77](Community_77.md) (2 shared connections)
-- [Desktop GUI Task & Log Controls](Desktop_GUI_Task_&_Log_Controls.md) (2 shared connections)
-- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (2 shared connections)
-- [Community 9](Community_9.md) (2 shared connections)
+- [Community 24](Community_24.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Main Retry & Timestamp Utilities](Main_Retry_&_Timestamp_Utilities.md) (2 shared connections)
+- [Community 52](Community_52.md) (1 shared connections)
+- [Community 57](Community_57.md) (1 shared connections)
 
 ## Source Files
 
-- `stock_batch_manager.py`
+- `main.py`
+- `tests/test_main.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,34 +1,53 @@
 # Community 88
 
-> 8 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **parse_gflow_generation_output()** (7 connections) — `stock_pipeline/gflow_image.py`
-- **._record_run_telemetry()** (6 connections) — `stock_pipeline/gflow_image.py`
-- **supports_gflow_direct_http()** (6 connections) — `stock_pipeline/gflow_image.py`
-- **GFlowRunMeta** (3 connections) — `stock_pipeline/gflow_image.py`
-- **_parse_gflow_json_payload()** (2 connections) — `stock_pipeline/gflow_image.py`
-- **_valid_uuid()** (2 connections) — `stock_pipeline/gflow_image.py`
-- **Parse `gflow image t2i/upscale --json` stdout with legacy plain-UUID fallback.** (1 connections) — `stock_pipeline/gflow_image.py`
-- **Return True when gflow-cli 0.120+ can serve this model and aspect via fast…** (1 connections) — `stock_pipeline/gflow_image.py`
+- **parse_args()** (14 connections) — `main.py`
+- **resolve_image_model_alias()** (12 connections) — `main.py`
+- **resolve_metadata_model_alias()** (12 connections) — `main.py`
+- **get_default_metadata_model()** (10 connections) — `main.py`
+- **ModelAliasTests** (8 connections) — `tests/test_main.py`
+- **get_default_image_model()** (7 connections) — `main.py`
+- **ArgParsingTests** (5 connections) — `tests/test_main.py`
+- **main()** (3 connections) — `main.py`
+- **.test_default_image_generation_model_is_gemini_3_pro_image_preview()** (2 connections) — `tests/test_main.py`
+- **.test_parse_args_accepts_generation_parameters()** (2 connections) — `tests/test_main.py`
+- **.test_parse_args_resolves_metadata_model_alias()** (2 connections) — `tests/test_main.py`
+- **.test_parse_args_resolves_model_alias()** (2 connections) — `tests/test_main.py`
+- **.test_get_default_image_model_reads_image_model_from_env_file()** (2 connections) — `tests/test_main.py`
+- **.test_get_default_metadata_model_reads_env_file()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_image_model_alias_keeps_full_model_name()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_image_model_alias_maps_nanobanana2()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_image_model_alias_maps_nanobananapro()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_metadata_model_alias_maps_kimik25()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_metadata_model_alias_maps_minimaxfree()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_metadata_model_alias_maps_nemotronsuperfree()** (2 connections) — `tests/test_main.py`
+- **.test_resolve_metadata_model_alias_maps_qwenfree()** (2 connections) — `tests/test_main.py`
+- **Namespace** (1 connections)
 
 ## Relationships
 
-- [Community 1](Community_1.md) (5 shared connections)
-- [GFlow Multi-Profile Image Routing](GFlow_Multi-Profile_Image_Routing.md) (4 shared connections)
-- [Community 47](Community_47.md) (2 shared connections)
-- [GFlow Profile Project Resolution](GFlow_Profile_Project_Resolution.md) (1 shared connections)
-- [Community 70](Community_70.md) (1 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
+- [Community 24](Community_24.md) (9 shared connections)
+- [Community 11](Community_11.md) (6 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 52](Community_52.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
+- [Main Retry & Timestamp Utilities](Main_Retry_&_Timestamp_Utilities.md) (2 shared connections)
+- [Google API Usage Callback Tracking](Google_API_Usage_Callback_Tracking.md) (1 shared connections)
 
 ## Source Files
 
-- `stock_pipeline/gflow_image.py`
+- `main.py`
+- `tests/test_main.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 66 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,64 +1,65 @@
 # Community 17
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
+- **os** (45 connections)
+- **time** (38 connections)
 - **managed_dreamstime.py** (35 connections) — `stock_pipeline/managed_dreamstime.py`
 - **prepare_dreamstime_csv.py** (33 connections) — `tools/prepare_dreamstime_csv.py`
+- **managed_rejections.py** (30 connections) — `stock_pipeline/managed_rejections.py`
 - **upload_dreamstime()** (22 connections) — `stock_pipeline/managed_dreamstime.py`
-- **csv** (18 connections)
+- **run_adobe_rejections()** (17 connections) — `stock_pipeline/managed_rejections.py`
 - **uploaded_assets()** (14 connections) — `stock_pipeline/managed_dreamstime.py`
-- **adobe_csv.py** (14 connections) — `stock_pipeline/adobe_csv.py`
-- **build_adobe_csv()** (13 connections) — `stock_pipeline/adobe_csv.py`
+- **parse_metadata_json()** (14 connections) — `stock_pipeline/metadata_generator.py`
+- **format_metadata_chain_short()** (12 connections) — `stock_pipeline/cli_metadata.py`
 - **_read_state()** (10 connections) — `stock_pipeline/managed_dreamstime.py`
-- **validate_csv_images()** (9 connections) — `stock_pipeline/adobe_csv.py`
-- **assets_with_sent_csv()** (9 connections) — `stock_pipeline/managed_dreamstime.py`
 - **_check_history()** (9 connections) — `stock_pipeline/managed_dreamstime.py`
 - **_save_state()** (9 connections) — `stock_pipeline/managed_dreamstime.py`
 - **read_saved_rows()** (9 connections) — `tools/prepare_dreamstime_csv.py`
-- **read_adobe_csv()** (8 connections) — `stock_pipeline/adobe_csv.py`
-- **validate_csv_videos()** (8 connections) — `stock_pipeline/adobe_csv.py`
 - **dreamstime_ftp()** (8 connections) — `tools/prepare_dreamstime_csv.py`
 - **make_row()** (8 connections) — `tools/prepare_dreamstime_csv.py`
+- **store_metadata()** (8 connections) — `tools/prepare_dreamstime_csv.py`
 - **DreamstimeVerificationRequired** (7 connections) — `stock_pipeline/managed_dreamstime.py`
 - **simulate_upload_progress()** (7 connections) — `stock_batch_manager.py`
 - **_read_history_with_verification()** (7 connections) — `stock_pipeline/managed_dreamstime.py`
 - **Path** (7 connections)
 - **Path** (7 connections)
 - **_send_jpegs()** (6 connections) — `stock_pipeline/managed_dreamstime.py`
+- **scan_rejected_images()** (6 connections) — `stock_pipeline/managed_rejections.py`
 - **load_categories()** (6 connections) — `tools/prepare_dreamstime_csv.py`
-- **main()** (6 connections) — `tools/prepare_dreamstime_csv.py`
-- *... and 26 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [Community 1](Community_1.md) (52 shared connections)
-- [Community 9](Community_9.md) (33 shared connections)
-- [Community 24](Community_24.md) (14 shared connections)
-- [Community 4](Community_4.md) (9 shared connections)
-- [Adobe Rejections to Dreamstime](Adobe_Rejections_to_Dreamstime.md) (6 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Stock Metadata Schema Validation](Stock_Metadata_Schema_Validation.md) (3 shared connections)
-- [Community 14](Community_14.md) (3 shared connections)
-- [Batch Manager Run Loop](Batch_Manager_Run_Loop.md) (3 shared connections)
-- [Community 11](Community_11.md) (3 shared connections)
-- [Stock Video Generator & GFlow Image](Stock_Video_Generator_&_GFlow_Image.md) (2 shared connections)
-- [Community 45](Community_45.md) (2 shared connections)
+- [Community 9](Community_9.md) (24 shared connections)
+- [Community 52](Community_52.md) (21 shared connections)
+- [Community 1](Community_1.md) (20 shared connections)
+- [Community 57](Community_57.md) (17 shared connections)
+- [Community 24](Community_24.md) (15 shared connections)
+- [Adobe Rejections to Dreamstime](Adobe_Rejections_to_Dreamstime.md) (13 shared connections)
+- [Community 61](Community_61.md) (12 shared connections)
+- [Community 4](Community_4.md) (11 shared connections)
+- [Community 37](Community_37.md) (10 shared connections)
+- [Video Queue & GFlow Auth](Video_Queue_&_GFlow_Auth.md) (7 shared connections)
+- [Pipeline Orchestrator & Lanes](Pipeline_Orchestrator_&_Lanes.md) (7 shared connections)
+- [Community 25](Community_25.md) (6 shared connections)
 
 ## Source Files
 
 - `stock_batch_manager.py`
-- `stock_pipeline/adobe_csv.py`
+- `stock_pipeline/cli_metadata.py`
 - `stock_pipeline/managed_dreamstime.py`
+- `stock_pipeline/managed_rejections.py`
+- `stock_pipeline/metadata_generator.py`
 - `tests/test_dreamstime_rejections.py`
-- `tests/test_stock_pipeline.py`
 - `tools/prepare_dreamstime_csv.py`
 
 ## Audit Trail
 
-- EXTRACTED: 246 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 323 (99%)
+- INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

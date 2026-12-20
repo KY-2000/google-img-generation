@@ -1,38 +1,49 @@
 # Community 96
 
-> 7 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **.validate()** (17 connections) — `stock_pipeline/cron_scheduler.py`
-- **parse_times()** (9 connections) — `stock_pipeline/cron_scheduler.py`
-- **.build_job_from_form()** (6 connections) — `stock_pipeline/manager_cron_tab.py`
-- **new_job_id()** (6 connections) — `stock_pipeline/cron_scheduler.py`
-- **normalize_weekdays()** (2 connections) — `stock_pipeline/cron_scheduler.py`
-- **.test_parse_times_supports_multiple_daily_slots_and_chinese_delimiters()** (2 connections) — `tests/test_cron_scheduler.py`
-- **Parse one or more HH:MM daily execution times into a sorted, unique list.** (1 connections) — `stock_pipeline/cron_scheduler.py`
+- **plan_stock_queue.py** (22 connections) — `tools/plan_stock_queue.py`
+- **run_manual_trends_research()** (14 connections) — `stock_pipeline/queue_planner.py`
+- **.test_video_modes_types_gui_planner_and_video_tab_manager()** (14 connections) — `tests/test_queue_planner.py`
+- **main()** (14 connections) — `tools/plan_stock_queue.py`
+- **parse_trends_keywords()** (8 connections) — `stock_pipeline/queue_planner.py`
+- **_sample_trends_report()** (6 connections) — `tests/test_queue_planner.py`
+- **format_cli_models_report()** (5 connections) — `stock_pipeline/cli_models.py`
+- **.test_parse_trends_keywords_and_manual_trends_research()** (4 connections) — `tests/test_queue_planner.py`
+- **parse_args()** (4 connections) — `tools/plan_stock_queue.py`
+- **fake_video_run()** (1 connections) — `tests/test_queue_planner.py`
+- **Human-readable summary of scanned Codex & AGY models (for CLI output or…** (1 connections) — `stock_pipeline/cli_models.py`
+- **Run an on-demand local Google Trends lookup for user-supplied keywords.** (1 connections) — `stock_pipeline/queue_planner.py`
+- **Plan fresh Adobe Stock image or video queues using local `agy` (default) or…** (1 connections) — `tools/plan_stock_queue.py`
 
 ## Relationships
 
-- [Windows Task Scheduler Backend](Windows_Task_Scheduler_Backend.md) (6 shared connections)
-- [Cron Job Schedule Persistence](Cron_Job_Schedule_Persistence.md) (6 shared connections)
-- [Linux Crontab Scheduler Backend](Linux_Crontab_Scheduler_Backend.md) (4 shared connections)
-- [Desktop Cron Scheduler Tab UI](Desktop_Cron_Scheduler_Tab_UI.md) (4 shared connections)
-- [OS Scheduler Backend Interface](OS_Scheduler_Backend_Interface.md) (3 shared connections)
-- [Cron Job Runner & GFlow Prefs](Cron_Job_Runner_&_GFlow_Prefs.md) (2 shared connections)
-- [Community 9](Community_9.md) (1 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
+- [Queue Planner & Trends Helpers](Queue_Planner_&_Trends_Helpers.md) (9 shared connections)
+- [CLI Model Discovery & Prefs](CLI_Model_Discovery_&_Prefs.md) (7 shared connections)
+- [Creative Style & Motion Catalogs](Creative_Style_&_Motion_Catalogs.md) (7 shared connections)
+- [Planner & CLI Usage Integration Tests](Planner_&_CLI_Usage_Integration_Tests.md) (5 shared connections)
+- [Community 52](Community_52.md) (5 shared connections)
+- [Community 49](Community_49.md) (4 shared connections)
+- [Community 0](Community_0.md) (4 shared connections)
+- [Video Queue & GFlow Auth](Video_Queue_&_GFlow_Auth.md) (3 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
+- [Google Trends RSS Annotation](Google_Trends_RSS_Annotation.md) (1 shared connections)
 
 ## Source Files
 
-- `stock_pipeline/cron_scheduler.py`
-- `stock_pipeline/manager_cron_tab.py`
-- `tests/test_cron_scheduler.py`
+- `stock_pipeline/cli_models.py`
+- `stock_pipeline/queue_planner.py`
+- `tests/test_queue_planner.py`
+- `tools/plan_stock_queue.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (66%)
-- INFERRED: 12 (34%)
+- EXTRACTED: 74 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -19,10 +19,10 @@
 - load_metadata_chain_config() `EXTRACTED`
 - discover() `EXTRACTED`
 - generate_local_image_bytes() `EXTRACTED`
-- active_metadata_chain_ids() `EXTRACTED`
 - runtime_queue() `EXTRACTED`
-- load_env_file() `EXTRACTED`
+- active_metadata_chain_ids() `EXTRACTED`
 - upload_dreamstime() `EXTRACTED`
+- load_env_file() `EXTRACTED`
 - parse_gflow_profiles() `EXTRACTED`
 - build_combined_batch() `EXTRACTED`
 - UsageLedger `EXTRACTED`
