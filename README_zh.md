@@ -454,5 +454,5 @@ python xhs_wallpaper_batch_workflow.py "C:\Users\tanke\OneDrive\Desktop\xhs-file
 本仓库已接入 **Graphify** 本地知识图谱与自动更新机制。详见 [`docs/GRAPHIFY_ARCHITECTURE.md`](docs/GRAPHIFY_ARCHITECTURE.md)，其中包含：
 
 - 基于全仓库 AST + 文档语义扫描得到的系统架构拓扑与核心枢纽节点（God Nodes）；
-- `graphify-out/` 下的交互式图谱（`graph.html`、`GRAPH_TREE.html`、`google-img-generation-callflow.html`、`GRAPH_REPORT.md`、`wiki/index.md`）使用方式；
+- `graphify-out/` 下的可移植交互式图谱与文档（`graph.html`、`GRAPH_TREE.html`、`google-img-generation-callflow.html`、`GRAPH_REPORT.md`、`wiki/index.md`）已随仓库同步，Windows 与 macOS 拉取后均可直接打开查看；
 - 通过 `graphify hook install` 配置的 Git `post-commit` / `post-checkout` / `post-merge` / `post-rewrite` 自动后台重建机制。

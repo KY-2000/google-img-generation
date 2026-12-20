@@ -43,10 +43,12 @@ from .gflow_image import (
     GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
+    GFLOW_RETIRING_MODELS,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    describe_gflow_route_hint,
     parse_gflow_profiles,
 )
 from .image_generator import NANO_BANANA_3_MODEL
@@ -744,6 +746,13 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         )
                 else:
                     log(f"Cloud image source: {flow_source}; fallback: Vertex AI API", "Generation")
+                log(f"gflow route strategy: {describe_gflow_route_hint(gflow_model)}", "Generation")
+                if gflow_model in GFLOW_RETIRING_MODELS:
+                    log(
+                        f"gflow warning: {gflow_model} (nano-pro) retires on {GFLOW_RETIRING_MODELS[gflow_model]}; "
+                        "switch to Nano Banana 2.1 (direct_http) or Nano Banana 3",
+                        "Generation",
+                    )
                 upscale_pacing = ("" if native_2k else
                                   f"{pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; ")
                 log(f"gflow pacing: {upscale_pacing}"
@@ -752,15 +761,15 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                        else "batch pauses disabled"), "Generation")
                 if resolved_gflow_profiles:
                     rotation_note = (
-                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min between profile switches"
+                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min per-profile rest"
                         if pacing.profile_switch_max_minutes > 0
                         else "disabled"
                     )
                     log(
-                        f"gflow 403 handling: cool down rejected profile for {pacing.activity_min_minutes}–"
-                        f"{pacing.activity_max_minutes} min (persisted across restarts) and switch to other healthy "
-                        "profiles "
-                        f"(profile rotation cooldown: {rotation_note})",
+                        f"gflow 403/quota handling: cool down rejected profile for {pacing.activity_min_minutes}–"
+                        f"{pacing.activity_max_minutes} min (403) or 60 min (exit 47 quota, persisted across restarts) "
+                        "and switch immediately to other healthy profiles "
+                        f"(per-profile pacing: {rotation_note})",
                         "Generation",
                     )
                 elif not gflow_only and gflow_fallback == GFLOW_FALLBACK_LOCAL:

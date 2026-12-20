@@ -67,11 +67,14 @@ class GFlowProfileParsingAndDetectionTests(unittest.TestCase):
         self.assertTrue(is_flow_403_or_activity_rejection(1, "PUBLIC_ERROR_UNUSUAL_ACTIVITY", ""))
         self.assertTrue(is_flow_403_or_activity_rejection(1, "WafRejectionError: blocked", ""))
         self.assertTrue(is_flow_403_or_activity_rejection(10, "waf rejected", ""))
-        self.assertTrue(is_flow_403_or_activity_rejection(22, "tier refusal", ""))
+        self.assertTrue(is_flow_403_or_activity_rejection(22, "tier-403 refusal", ""))
         self.assertTrue(is_flow_403_or_activity_rejection(1, "HTTP 403 Forbidden", ""))
         self.assertTrue(is_flow_403_or_activity_rejection(1, "", '{"code": 403, "message": "denied"}'))
         self.assertTrue(is_flow_403_or_activity_rejection(1, "status_code=403 on submit", ""))
         self.assertTrue(is_flow_403_or_activity_rejection(1, "tier-403 refused", ""))
+        # In gflow-cli 0.120+, bare exit 22 is ServerCancelUnavailableError / capability gate, not WAF 403.
+        self.assertFalse(is_flow_403_or_activity_rejection(22, "upscale-unavailable", ""))
+        self.assertFalse(is_flow_403_or_activity_rejection(22, "ServerCancelUnavailableError", ""))
         self.assertFalse(is_flow_403_or_activity_rejection(1, "selector drifted at line 1403", ""))
         self.assertFalse(is_flow_403_or_activity_rejection(0, "", "ok"))
 
@@ -852,14 +855,15 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
                     )
                     self.assertEqual(
                         worker_args[worker_args.index("--gflow-profile-switch") + 1 : worker_args.index("--gflow-profile-switch") + 3],
-                        ["8", "10"],
+                        ["3", "5"],
                     )
             finally:
                 root_tk.destroy()
 
-    def test_global_profile_rotation_cooldown_between_images_and_403_switches_and_stop(self):
+    def test_per_profile_pacing_cooldown_rotates_immediately_and_waits_only_when_all_resting(self):
         defaults = GFlowPacing()
-        self.assertEqual((defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes), (8, 10))
+        self.assertEqual((defaults.upscale_min_seconds, defaults.upscale_max_seconds), (5, 20))
+        self.assertEqual((defaults.profile_switch_min_minutes, defaults.profile_switch_max_minutes), (3, 5))
         with self.assertRaises(ValueError):
             GFlowPacing(profile_switch_min_minutes=6, profile_switch_max_minutes=2)
 
@@ -892,7 +896,7 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
             profile_switch_min_minutes=2,
             profile_switch_max_minutes=5,
         )
-        # randint returns 180s (3m00s) for rotation delays and 30 for activity_min_minutes
+
         def fake_randint(lo: int, hi: int) -> int:
             return 180 if (lo, hi) == (120, 300) else lo
 
@@ -905,46 +909,50 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
             mock.patch("subprocess.run", side_effect=fake_run),
         ):
             client = GFlowImages(
-                "gemini-3-pro-image",
+                "gemini-nano-banana-2.1",
                 pacing=pacing,
                 should_stop=lambda: stop_flag[0],
                 fallback_mode=GFLOW_FALLBACK_LOCAL,
                 profiles=("p1", "p2"),
             )
 
-            # Image 1: starts IMMEDIATELY with zero rotation sleep, then schedules 180s for next image
+            # Image 1: runs immediately on p1, then puts ONLY p1 into 180s per-profile rest (p2 stays ready!).
             img1 = client.generate(
                 asset_id="AST000001", prompt="p1", aspect_ratio="1:1",
                 thinking_level=None, progress=lambda *_: None,
                 on_wait=lambda k, l, d: waited_events.append((k, l, d)),
             )
             self.assertIsNotNone(img1)
+            self.assertEqual(client.last_used_profile, "p1")
             self.assertEqual(sum(sleep_durations), 0.0)
-            self.assertEqual(now[0], 1000.0)
+            snaps1 = {s["name"]: s for s in client.profile_snapshots()}
+            self.assertEqual(snaps1["p1"]["status"], "pacing")
+            self.assertEqual(snaps1["p2"]["status"], "ready")
 
-            # Simulate 30s elapsed doing metadata/upload before Image 2 starts -> only waits remaining 150s!
+            # Image 2 (30s later): p2 is immediately ready -> ZERO global stall!
+            # Even when p2 hits 403, we only wait the remaining 150s for p1's rest to finish, then p1 succeeds!
             now[0] += 30.0
             sleep_durations.clear()
             waited_events.clear()
-            fail_403.add("p1")  # On Image 2: p1 hits 403 -> waits 180s -> switches to p2 -> succeeds!
+            fail_403.add("p2")
             img2 = client.generate(
                 asset_id="AST000002", prompt="p2", aspect_ratio="1:1",
                 thinking_level=None, progress=lambda *_: None,
                 on_wait=lambda k, l, d: waited_events.append((k, l, d)),
             )
             self.assertIsNotNone(img2)
-            self.assertEqual(client.last_used_profile, "p2")
-            # 150s inter-image wait + 180s 403-to-p2 switch wait = 330s total
-            self.assertAlmostEqual(sum(sleep_durations), 330.0, places=2)
+            self.assertEqual(client.last_used_profile, "p1")
+            self.assertAlmostEqual(sum(sleep_durations), 150.0, places=2)
             rotation_starts = [ev for ev in waited_events if ev[0] == "rotation" and ev[2] is not None]
             rotation_clears = [ev for ev in waited_events if ev[0] == "rotation" and ev[2] is None]
-            self.assertEqual(len(rotation_starts), 2)
-            self.assertEqual(len(rotation_clears), 2)
+            self.assertEqual(len(rotation_starts), 1)
+            self.assertEqual(len(rotation_clears), 1)
 
-            # Image 3: p2 also hits 403 -> NO healthy profiles remain -> NO extra 180s wait before MiniMax fallback!
-            now[0] += 180.0  # inter-image cooldown already elapsed
+            # Image 3: p1 rests 180s -> once p1 wakes and hits 403, ALL profiles are in 403 cooldown ->
+            # immediate MiniMax fallback with zero extra sleep!
+            now[0] += 180.0
             sleep_durations.clear()
-            fail_403.add("p2")
+            fail_403.add("p1")
             img3 = client.generate(
                 asset_id="AST000003", prompt="p3", aspect_ratio="1:1",
                 thinking_level=None, progress=lambda *_: None,
@@ -953,10 +961,12 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
             self.assertIsNone(img3)
             self.assertEqual(sum(sleep_durations), 0.0)
 
-            # Stop request during rotation cooldown raises GFlowDeferred cleanly
-            now[0] += 2000.0  # both profiles recover from 30m 403 cooldown
+            # Stop request while all profiles are in per-profile pacing raises GFlowDeferred cleanly
+            now[0] += 2000.0
             fail_403.clear()
-            client._next_profile_switch_at = now[0] + 180.0
+            client._refresh_profiles(now[0])
+            for st in client._profile_states.values():
+                st.set_cooldown("pacing", 180, now=now[0], stage="间隔休息 3m00s")
             stop_flag[0] = True
             with self.assertRaises(gflow_image.GFlowDeferred):
                 client.generate(
@@ -969,7 +979,8 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
         import tkinter as tk
 
         cli_default = run_stock_pipeline.parse_args(["--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4"])
-        self.assertEqual((cli_default.gflow_profile_switch_min, cli_default.gflow_profile_switch_max), (8, 10))
+        self.assertEqual((cli_default.gflow_upscale_min, cli_default.gflow_upscale_max), (5, 20))
+        self.assertEqual((cli_default.gflow_profile_switch_min, cli_default.gflow_profile_switch_max), (3, 5))
         cli_custom = run_stock_pipeline.parse_args([
             "--queue", "q.json", "--gflow-profiles", "p1,p2,p3,p4",
             "--gflow-profile-switch-min", "3", "--gflow-profile-switch-max", "7",
@@ -978,7 +989,7 @@ class DesktopGuiMultiProfileTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
-            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (8, 10))
+            self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 5))
             stock_batch_manager.save_gflow_profiles_pref(tmp_root, "p1, p2, p3, p4")
             stock_batch_manager.save_gflow_profile_switch_pref(tmp_root, 3, 6)
             self.assertEqual(stock_batch_manager.load_gflow_profile_switch_pref(tmp_root), (3, 6))
@@ -1353,7 +1364,7 @@ class GFlowAntiWafTests(unittest.TestCase):
             default_safety = stock_batch_manager.load_gflow_safety_pref(tmp_root)
             self.assertEqual(
                 default_safety,
-                {"browser_visibility": "headed",
+                {"browser_visibility": "auto",
                  "browser_engine": "playwright" if sys.platform == "darwin" else "patchright",
                  "transport": "auto", "reuse_project": True},
             )
@@ -1383,7 +1394,7 @@ class GFlowAntiWafTests(unittest.TestCase):
                 ):
                     app = stock_batch_manager.Desktop(root_tk)
                     # Loaded saved safety prefs into UI vars
-                    self.assertEqual(app.gflow_browser_visibility.get(), "Auto (默认)")
+                    self.assertEqual(app.gflow_browser_visibility.get(), "Auto (推荐)")
                     self.assertEqual(app.gflow_browser_engine.get(), "Playwright (默认)")
                     self.assertEqual(app.gflow_transport.get(), "UI Automation")
                     self.assertFalse(app.gflow_reuse_project.get())
@@ -1394,7 +1405,7 @@ class GFlowAntiWafTests(unittest.TestCase):
                     self.assertIn("--gflow-no-reuse-project", args)
 
                     # Switch to Headed + Patchright + reuse project and verify badge + args
-                    app.gflow_browser_visibility.set("Headed (推荐)")
+                    app.gflow_browser_visibility.set("Headed (强制弹窗)")
                     app.gflow_browser_engine.set("Patchright (推荐)")
                     app.gflow_transport.set("Auto (默认)")
                     app.gflow_reuse_project.set(True)
@@ -1486,6 +1497,282 @@ class GFlowAntiWafTests(unittest.TestCase):
                 mock.patch.object(gflow_image.importlib.util, "find_spec", return_value=None),
             ):
                 self.assertTrue(gflow_image.detect_gflow_patchright(str(other_gflow)))
+
+
+class GFlow0120ImprovementsTests(unittest.TestCase):
+    def test_direct_http_routing_matrix_and_thinking_level_guard(self):
+        # 1) Direct-HTTP eligibility matches gflow-cli 0.120.0 rules
+        for aspect in ("1:1", "16:9", "9:16", "4:3", "3:4"):
+            self.assertTrue(gflow_image.supports_gflow_direct_http("gemini-nano-banana-2.1", aspect))
+            self.assertTrue(gflow_image.supports_gflow_direct_http("nano2", aspect))
+        self.assertFalse(gflow_image.supports_gflow_direct_http("nano2", "4:5"))
+        self.assertTrue(gflow_image.supports_gflow_direct_http("gemini-nano-banana-3", "9:16"))
+        self.assertFalse(gflow_image.supports_gflow_direct_http("gemini-nano-banana-3", "1:1"))
+        self.assertFalse(gflow_image.supports_gflow_direct_http("gemini-3-pro-image", "1:1"))
+        self.assertIn("direct_http", gflow_image.describe_gflow_route_hint("gemini-nano-banana-2.1"))
+        self.assertIn("2026-12-22", gflow_image.describe_gflow_route_hint("gemini-3-pro-image"))
+
+        # 2) --thinking-level is omitted on direct_http routes under transport=auto,
+        #    preserved under transport=ui_automation and on non-direct nano3 1:1.
+        seen_cmds: list[list[str]] = []
+
+        def fake_run(cmd, **kwargs):
+            seen_cmds.append(list(cmd))
+            if cmd[2] == "t2i":
+                if "--out-file" in cmd:
+                    aspect = _arg_value(cmd, "--aspect")
+                    size = (1536, 2752) if aspect == "9:16" else (2048, 2048)
+                    Path(_arg_value(cmd, "--out-file")).write_bytes(_make_2k_png_bytes(*size))
+                return subprocess.CompletedProcess(
+                    cmd, 0,
+                    json.dumps({"status": "ok", "images": [{"media_name": str(uuid4())}], "route": "direct", "visibility": "headless"}),
+                    "",
+                )
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"status": "ok", "route": "direct", "visibility": "headless"}), "")
+
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        logs: list[str] = []
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            # nano2 + 1:1 + auto -> omits --thinking-level
+            c_auto = GFlowImages("gemini-nano-banana-2.1", pacing=pacing, transport="auto")
+            self.assertIsNotNone(c_auto.generate(asset_id="AST1", prompt="p", aspect_ratio="1:1", thinking_level="HIGH", progress=logs.append))
+            # nano2 + 1:1 + ui_automation -> keeps --thinking-level high
+            c_ui = GFlowImages("gemini-nano-banana-2.1", pacing=pacing, transport="ui_automation")
+            self.assertIsNotNone(c_ui.generate(asset_id="AST2", prompt="p", aspect_ratio="1:1", thinking_level="HIGH", progress=logs.append))
+            # nano3 + 9:16 + auto -> omits --thinking-level (9:16 is direct_http)
+            c_n3_916 = GFlowImages("gemini-nano-banana-3", pacing=pacing, transport="auto")
+            self.assertIsNotNone(c_n3_916.generate(asset_id="AST3", prompt="p", aspect_ratio="9:16", thinking_level="MEDIUM", progress=logs.append))
+            # nano3 + 1:1 + auto -> keeps --thinking-level medium (1:1 is UI)
+            c_n3_11 = GFlowImages("gemini-nano-banana-3", pacing=pacing, transport="auto")
+            self.assertIsNotNone(c_n3_11.generate(asset_id="AST4", prompt="p", aspect_ratio="1:1", thinking_level="MEDIUM", progress=logs.append))
+
+        t2i_cmds = [c for c in seen_cmds if c[2] == "t2i"]
+        self.assertEqual(len(t2i_cmds), 4)
+        self.assertNotIn("--thinking-level", t2i_cmds[0])
+        self.assertIn("--json", t2i_cmds[0])
+        self.assertNotIn("--output", t2i_cmds[0])
+        self.assertEqual(_arg_value(t2i_cmds[1], "--thinking-level"), "high")
+        self.assertNotIn("--thinking-level", t2i_cmds[2])
+        self.assertEqual(_arg_value(t2i_cmds[3], "--thinking-level"), "medium")
+        self.assertTrue(any("omitting --thinking-level" in line for line in logs))
+
+    def test_exit_47_quota_exit_46_consent_and_bare_exit_22_classification(self):
+        mono_now = [1000.0]
+        wall_now = [1_765_000_000.0]
+        logs: list[str] = []
+        mode_by_profile = {"p1": "quota", "p2": "cap22", "p3": "ok"}
+
+        def fake_run(cmd, **kwargs):
+            subcmd = cmd[2]
+            prof = _arg_value(cmd, "--profile")
+            if subcmd == "t2i":
+                mode = mode_by_profile.get(prof, "ok")
+                if mode == "quota":
+                    return subprocess.CompletedProcess(cmd, 47, "", "ModelQuotaReachedError: nano2 pool exhausted")
+                if mode == "cap22":
+                    return subprocess.CompletedProcess(cmd, 22, "", "upscale-unavailable: ServerCancelUnavailableError")
+                if mode == "consent":
+                    return subprocess.CompletedProcess(cmd, 46, "", "UploadConsentRequiredError: next_action=consent")
+                return subprocess.CompletedProcess(
+                    cmd, 0,
+                    json.dumps({"status": "ok", "images": [{"media_name": str(uuid4())}], "route": "direct", "visibility": "headless"}),
+                    "",
+                )
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"status": "ok", "route": "direct", "visibility": "headless"}), "")
+
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            cd_path = Path(tmp) / "cooldown.json"
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "monotonic", side_effect=lambda: mono_now[0]),
+                mock.patch.object(gflow_image, "wall_time", side_effect=lambda: wall_now[0]),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                client = GFlowImages(
+                    "gemini-nano-banana-2.1",
+                    pacing=pacing,
+                    profiles=("p1", "p2", "p3"),
+                    cooldown_path=cd_path,
+                )
+                img = client.generate(asset_id="AST000001", prompt="p", aspect_ratio="1:1", thinking_level=None, progress=logs.append)
+                self.assertIsNotNone(img)
+                self.assertEqual(client.last_used_profile, "p3")
+
+                snaps = {s["name"]: s for s in client.profile_snapshots()}
+                # p1 -> exit 47 -> cooldown_quota (60 min), zero 403 hits!
+                self.assertEqual(snaps["p1"]["status"], "cooldown_quota")
+                self.assertEqual(snaps["p1"]["hits_403"], 0)
+                self.assertEqual(snaps["p1"]["cooldown_duration_seconds"], gflow_image.GFLOW_QUOTA_COOLDOWN_MINUTES * 60)
+                # p2 -> bare exit 22 -> cooldown_error (5 min, NOT cooldown_403), zero 403 hits!
+                self.assertEqual(snaps["p2"]["status"], "cooldown_error")
+                self.assertEqual(snaps["p2"]["hits_403"], 0)
+                self.assertIn("exit 22", snaps["p2"]["last_stage"])
+                self.assertEqual(snaps["p2"]["cooldown_duration_seconds"], gflow_image.GFLOW_RETRY_MINUTES * 60)
+                # p3 -> succeeded via direct_http headless
+                self.assertEqual(snaps["p3"]["status"], "ready")
+                self.assertEqual(snaps["p3"]["last_route"], "direct")
+                self.assertEqual(snaps["p3"]["last_visibility"], "headless")
+
+                # Persisted cooldown survives worker restart with cooldown_quota intact
+                persisted = gflow_image.read_gflow_profile_cooldowns(cd_path, now_epoch=wall_now[0])
+                self.assertEqual(persisted["p1"]["status"], "cooldown_quota")
+                self.assertEqual(persisted["p2"]["status"], "cooldown_error")
+
+                # exit 46 (UploadConsentRequiredError) raises immediately without cooling down profile as 403
+                mode_by_profile["p3"] = "consent"
+                with self.assertRaises(gflow_image.FlowUploadConsentRequired):
+                    client.generate(asset_id="AST000002", prompt="p2", aspect_ratio="1:1", thinking_level=None, progress=logs.append)
+                snaps_after = {s["name"]: s for s in client.profile_snapshots()}
+                self.assertEqual(snaps_after["p3"]["status"], "ready")
+                self.assertEqual(snaps_after["p3"]["hits_403"], 0)
+                self.assertEqual(snaps_after["p3"]["last_stage"], "需确认上传条款")
+
+                # Single-profile exit 47 pauses gflow cleanly for the run and falls back without 30-60m sleep
+                single = GFlowImages("gemini-nano-banana-2.1", pacing=pacing)
+                with mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 47, "", "ModelQuotaReachedError")) as srun:
+                    self.assertIsNone(single.generate(asset_id="AST000003", prompt="p3", aspect_ratio="1:1", thinking_level=None, progress=logs.append))
+                    srun.assert_called_once()
+                    self.assertEqual(single._retry_at, float("inf"))
+
+    def test_json_output_pins_project_without_project_list_and_retried_adds_waf_cushion(self):
+        mono_now = [1000.0]
+        calls: list[list[str]] = []
+        logs: list[str] = []
+        t2i_count = [0]
+
+        def fake_run(cmd, **kwargs):
+            calls.append(list(cmd))
+            if cmd[2] == "t2i":
+                t2i_count[0] += 1
+                mid = str(uuid4())
+                if t2i_count[0] == 1:
+                    payload = {
+                        "status": "ok",
+                        "project_id": "proj-direct-999",
+                        "images": [{"media_name": mid}],
+                        "route": "direct",
+                        "visibility": "headless",
+                        "retried": False,
+                    }
+                else:
+                    payload = {
+                        "status": "ok",
+                        "project_id": "proj-direct-999",
+                        "images": [{"media_name": mid}],
+                        "route": "ui",
+                        "visibility": "headed",
+                        "retried": True,
+                    }
+                return subprocess.CompletedProcess(cmd, 0, json.dumps(payload) + "\n", "")
+            # upscale returns --json with saved file path
+            out_dir = _arg_value(cmd, "--out")
+            _write_upscaled_file(out_dir, cmd[3], "2k")
+            return subprocess.CompletedProcess(
+                cmd, 0,
+                json.dumps({"status": "ok", "route": "direct", "visibility": "headless", "retried": False}) + "\n",
+                "",
+            )
+
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "projects.json"
+            with (
+                mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+                mock.patch.object(gflow_image, "monotonic", side_effect=lambda: mono_now[0]),
+                mock.patch.object(gflow_image, "choice", side_effect=lambda cands: cands[0]),
+                mock.patch("subprocess.run", side_effect=fake_run),
+            ):
+                client = GFlowImages(
+                    "gemini-nano-banana-2.1",
+                    pacing=pacing,
+                    profiles=("p1", "p2"),
+                    project_store_path=store,
+                )
+                # Image 1: project_id pinned directly from t2i --json (no follow-up `project list`!)
+                self.assertIsNotNone(client.generate(asset_id="AST000001", prompt="p", aspect_ratio="1:1", thinking_level=None, progress=logs.append))
+                self.assertEqual(gflow_image.read_gflow_profile_projects(store), {"p1": "proj-direct-999"})
+                self.assertEqual(sum(1 for c in calls if c[1:3] == ["project", "list"]), 1)  # only initial probe before first t2i
+
+                # Image 2: retried=True triggers early WAF warning + 300s per-profile soft-WAF cushion on p1
+                self.assertIsNotNone(client.generate(asset_id="AST000002", prompt="p2", aspect_ratio="1:1", thinking_level=None, progress=logs.append))
+                snaps = {s["name"]: s for s in client.profile_snapshots()}
+                self.assertEqual(snaps["p1"]["status"], "pacing")
+                self.assertEqual(snaps["p1"]["retried_hits"], 1)
+                self.assertEqual(snaps["p1"]["last_route"], "direct")  # updated by upscale json
+                self.assertGreaterEqual(snaps["p1"]["cooldown_duration_seconds"], gflow_image.GFLOW_RETRIED_PACING_FLOOR_SECONDS)
+                self.assertEqual(snaps["p2"]["status"], "ready")
+                self.assertTrue(any("early WAF warning" in line for line in logs))
+                self.assertTrue(any("fell back to UI automation" in line for line in logs))
+
+    def test_retiring_nano_pro_warning_cron_defaults_and_gui_quota_pacing_pills(self):
+        import time as _time
+        import tkinter as tk
+        from stock_pipeline import cron_runner, cron_scheduler
+
+        # requirements.txt bumped to >=0.120.0
+        reqs = (SOURCE_ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertIn("gflow-cli>=0.120.0", reqs)
+
+        # Cron defaults switched to browser_visibility=auto, (3, 5) spacing, and nano2 default model
+        with tempfile.TemporaryDirectory() as tmp:
+            prefs = cron_runner._load_saved_gflow_prefs(Path(tmp))
+            self.assertEqual(prefs["browser_visibility"], "auto")
+            self.assertEqual((prefs["switch_min"], prefs["switch_max"]), (3, 5))
+            self.assertEqual(cron_scheduler.CronJob().image_model, "gemini-nano-banana-2.1")
+
+        # nano-pro emits a one-time deprecation warning with 2026-12-22
+        logs: list[str] = []
+        pacing = GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0, pause_after_images=0, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
+        def fake_run(cmd, **kwargs):
+            if cmd[2] == "t2i":
+                return subprocess.CompletedProcess(cmd, 0, f"{uuid4()}\n", "")
+            _write_upscaled_file(_arg_value(cmd, "--out"), cmd[3], "2k")
+            return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
+
+        with (
+            mock.patch.object(gflow_image, "discover_gflow_executable", return_value="/fake/gflow"),
+            mock.patch("subprocess.run", side_effect=fake_run),
+        ):
+            client = GFlowImages("gemini-3-pro-image", pacing=pacing)
+            self.assertIsNotNone(client.generate(asset_id="AST1", prompt="p1", aspect_ratio="1:1", thinking_level=None, progress=logs.append))
+            self.assertIsNotNone(client.generate(asset_id="AST2", prompt="p2", aspect_ratio="1:1", thinking_level=None, progress=logs.append))
+        dep_warnings = [line for line in logs if "2026-12-22" in line]
+        self.assertEqual(len(dep_warnings), 1)
+
+        # GUI pills render cooldown_quota ("配额耗尽") and pacing ("间隔休息") cleanly
+        try:
+            root_tk = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(f"Tk display unavailable: {exc}")
+        try:
+            root_tk.withdraw()
+            with tempfile.TemporaryDirectory() as tmp:
+                with (
+                    mock.patch.object(stock_batch_manager, "ROOT", Path(tmp)),
+                    mock.patch.object(stock_batch_manager.Desktop, "poll", lambda self: None),
+                ):
+                    app = stock_batch_manager.Desktop(root_tk)
+                    now_ep = _time.time()
+                    app.update_gflow_profile_status([
+                        {"name": "p1", "status": "pacing", "cooldown_until_epoch": now_ep + 180.0},
+                        {"name": "p2", "status": "cooldown_quota", "cooldown_until_epoch": now_ep + 3600.0},
+                        {"name": "p3", "status": "ready", "succeeded": 2},
+                    ])
+                    self.assertIn("间隔休息", app.gflow_profile_pills["p1"]["label"].cget("text"))
+                    self.assertIn("配额耗尽", app.gflow_profile_pills["p2"]["label"].cget("text"))
+                    summary = app.gflow_pool_summary.cget("text")
+                    self.assertIn("可用 1/3", summary)
+                    self.assertIn("1 个间隔休息", summary)
+                    self.assertIn("1 个配额耗尽", summary)
+        finally:
+            root_tk.destroy()
 
 
 if __name__ == "__main__":

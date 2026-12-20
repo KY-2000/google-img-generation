@@ -45,7 +45,9 @@ from stock_pipeline.gflow_image import (
     GFLOW_VISIBILITY_AUTO,
     GFLOW_VISIBILITY_HEADED,
     GFLOW_VISIBILITY_HEADLESS,
+    GFLOW_RETIRING_MODELS,
     GFlowPacing,
+    describe_gflow_route_hint,
     detect_gflow_patchright,
     discover_gflow_executable,
     discover_gflow_profiles,
@@ -63,9 +65,9 @@ from stock_pipeline.metadata_generator import NIM_METADATA_PRESET
 ROOT = Path(__file__).resolve().parent
 TITLE = "Adobe Stock Batch Manager"
 IMAGE_MODELS = {
-    "Nano Banana Pro": "gemini-3-pro-image",
     "Nano Banana 2.1": "gemini-nano-banana-2.1",
     "Nano Banana 3": NANO_BANANA_3_MODEL,
+    "Nano Banana Pro": "gemini-3-pro-image",
 }
 DEFAULT_METADATA_MODEL = NIM_METADATA_PRESET.upper()
 UPLOAD_PLATFORMS = {"Adobe Stock": "adobe", "Dreamstime": "dreamstime"}
@@ -80,8 +82,8 @@ GFLOW_FALLBACK_OPTIONS = {
 }
 GFLOW_FALLBACK_LABELS = {value: label for label, value in GFLOW_FALLBACK_OPTIONS.items()}
 GFLOW_VISIBILITY_OPTIONS = {
-    "Headed (推荐)": GFLOW_VISIBILITY_HEADED,
-    "Auto (默认)": GFLOW_VISIBILITY_AUTO,
+    "Auto (推荐)": GFLOW_VISIBILITY_AUTO,
+    "Headed (强制弹窗)": GFLOW_VISIBILITY_HEADED,
     "Headless": GFLOW_VISIBILITY_HEADLESS,
 }
 GFLOW_VISIBILITY_LABELS = {value: label for label, value in GFLOW_VISIBILITY_OPTIONS.items()}
@@ -96,7 +98,7 @@ GFLOW_TRANSPORT_OPTIONS = {
 }
 GFLOW_TRANSPORT_LABELS = {value: label for label, value in GFLOW_TRANSPORT_OPTIONS.items()}
 DEFAULT_GFLOW_SAFETY_PREF = {
-    "browser_visibility": GFLOW_VISIBILITY_HEADED,
+    "browser_visibility": GFLOW_VISIBILITY_AUTO,
     "browser_engine": GFLOW_ENGINE_PLAYWRIGHT if sys.platform == "darwin" else GFLOW_ENGINE_PATCHRIGHT,
     "transport": GFLOW_TRANSPORT_AUTO,
     "reuse_project": True,
@@ -108,7 +110,9 @@ GFLOW_PROFILE_STATUS_THEME = {
     "ready": {"bg": "#dcfce7", "border": "#86efac", "fg": "#15803d", "bold": False},
     "active": {"bg": "#e0f2fe", "border": "#38bdf8", "fg": "#0369a1", "bold": True},
     "probe": {"bg": "#fef3c7", "border": "#f59e0b", "fg": "#92400e", "bold": True},
+    "pacing": {"bg": "#f0f9ff", "border": "#bae6fd", "fg": "#0369a1", "bold": False},
     "cooldown_403": {"bg": "#fee2e2", "border": "#fca5a5", "fg": "#b91c1c", "bold": True},
+    "cooldown_quota": {"bg": "#f3e8ff", "border": "#d8b4fe", "fg": "#7e22ce", "bold": True},
     "cooldown_error": {"bg": "#fef3c7", "border": "#fcd34d", "fg": "#92400e", "bold": True},
     "batch_pause": {"bg": "#e0e7ff", "border": "#a5b4fc", "fg": "#3730a3", "bold": False},
 }
@@ -1191,13 +1195,13 @@ class Desktop:
         for labels, values, hint in (
             (("gflow pre-upscale (s)", "to", "Pause every", "images for (min)", "to"),
              self.gflow_values[:5], "0 images disables batch pause"),
-            (("gflow 403 pause (min)", "to", "Profile 流转冷却 (min)", "to"),
-             self.gflow_values[5:9], "0 = 不等待"),
+            (("gflow 403 pause (min)", "to", "单号间隔冷却 (min)", "to"),
+             self.gflow_values[5:9], "0 = 不等待（仅冷却刚出图账号）"),
         ):
             pacing_row = ttk.Frame(container)
             pacing_row.pack(fill="x", pady=(0, 3))
             for idx, (label, value) in enumerate(zip(labels, values)):
-                left_pad = 10 if label.startswith("Profile ") else 0
+                left_pad = 10 if label.startswith("单号") else 0
                 ttk.Label(pacing_row, text=label).pack(side="left", padx=(left_pad, 6))
                 entry = ttk.Entry(pacing_row, textvariable=value, width=5)
                 entry.pack(side="left", padx=(0, 8))
@@ -1249,7 +1253,7 @@ class Desktop:
             gflow_safety_row,
             textvariable=self.gflow_browser_visibility,
             values=tuple(GFLOW_VISIBILITY_OPTIONS),
-            width=12,
+            width=14,
             state="readonly",
         )
         self.gflow_visibility_picker.pack(side="left", padx=(0, 7))
@@ -1700,7 +1704,7 @@ class Desktop:
     def _current_gflow_safety_values(self) -> dict:
         return {
             "browser_visibility": GFLOW_VISIBILITY_OPTIONS.get(
-                self.gflow_browser_visibility.get(), GFLOW_VISIBILITY_HEADED
+                self.gflow_browser_visibility.get(), GFLOW_VISIBILITY_AUTO
             ),
             "browser_engine": GFLOW_ENGINE_OPTIONS.get(
                 self.gflow_browser_engine.get(), GFLOW_ENGINE_PATCHRIGHT
@@ -1857,7 +1861,7 @@ class Desktop:
         elif state.get("cooldown_remaining_seconds"):
             remaining = max(0, int(state["cooldown_remaining_seconds"]))
         needs_probe = bool(state.get("needs_probe"))
-        if status in {"cooldown_403", "cooldown_error", "batch_pause"} and until_epoch is not None and remaining <= 0:
+        if status in {"cooldown_403", "cooldown_quota", "cooldown_error", "batch_pause", "pacing"} and until_epoch is not None and remaining <= 0:
             if status == "cooldown_403":
                 needs_probe = True
             status = "ready"
@@ -1883,9 +1887,15 @@ class Desktop:
             else:
                 cd = f" · 冷却 {self._format_profile_countdown(remaining)}" if remaining > 0 else " · 冷却中"
                 text = f"● {name}  {tag}{cd}"
+        elif status == "cooldown_quota":
+            cd = f" · {self._format_profile_countdown(remaining)}" if remaining > 0 else ""
+            text = f"● {name}  配额耗尽{cd}"
         elif status == "probe":
             suffix = f" · 曾403×{hits_403}" if hits_403 > 0 else ""
             text = f"● {name}  待探针{suffix}"
+        elif status == "pacing":
+            cd = f" · {self._format_profile_countdown(remaining)}" if remaining > 0 else ""
+            text = f"● {name}  间隔休息{cd}"
         elif status == "cooldown_error":
             cd = f" · {self._format_profile_countdown(remaining)}" if remaining > 0 else ""
             text = f"● {name}  异常冷却{cd}"
@@ -1959,7 +1969,9 @@ class Desktop:
         total = len(states)
         healthy = 0
         probing = 0
+        pacing_cd = 0
         hit_403 = 0
+        quota_cd = 0
         err_cd = 0
         for state in states:
             eff_status, _ = self._effective_profile_view(state, now_epoch)
@@ -1967,8 +1979,12 @@ class Desktop:
                 healthy += 1
                 if eff_status == "probe":
                     probing += 1
+            elif eff_status == "pacing":
+                pacing_cd += 1
             elif eff_status == "cooldown_403":
                 hit_403 += 1
+            elif eff_status == "cooldown_quota":
+                quota_cd += 1
             elif eff_status == "cooldown_error":
                 err_cd += 1
         rot_suffix = ""
@@ -1989,18 +2005,28 @@ class Desktop:
                     text=f"● 可用 {healthy}/{total} · 随机轮转{rot_suffix}",
                     fg="#0369a1" if rot_suffix else "#15803d",
                 )
-        elif healthy > 0:
+        elif healthy > 0 or pacing_cd > 0:
             parts = [f"可用 {healthy}/{total}"]
+            if pacing_cd:
+                parts.append(f"{pacing_cd} 个间隔休息")
             if probing:
                 parts.append(f"{probing} 个待探针")
             if hit_403:
                 parts.append(f"{hit_403} 个 Hit 403")
+            if quota_cd:
+                parts.append(f"{quota_cd} 个配额耗尽")
             if err_cd:
                 parts.append(f"{err_cd} 个异常冷却")
-            self.gflow_pool_summary.configure(text="● " + " · ".join(parts) + rot_suffix, fg="#b45309")
+            color = "#0369a1" if (hit_403 == 0 and quota_cd == 0 and err_cd == 0) else "#b45309"
+            self.gflow_pool_summary.configure(text="● " + " · ".join(parts) + rot_suffix, fg=color)
         else:
             fallback_label = "MiniMax 回退" if GFLOW_FALLBACK_OPTIONS.get(self.gflow_fallback.get()) == GFLOW_FALLBACK_LOCAL else "Vertex 回退"
-            reason = f"全部 Hit 403（{fallback_label}）" if hit_403 == total else f"全部冷却中（{fallback_label}）"
+            if hit_403 == total:
+                reason = f"全部 Hit 403（{fallback_label}）"
+            elif quota_cd == total:
+                reason = f"全部配额耗尽（{fallback_label}）"
+            else:
+                reason = f"全部冷却中（{fallback_label}）"
             self.gflow_pool_summary.configure(text=f"● 可用 0/{total} · {reason}", fg="#b91c1c")
 
     def _tick_gflow_profile_pills(self):
@@ -2034,6 +2060,10 @@ class Desktop:
         if label.startswith("MiniMax H3 Image "):
             self.local_image_quant.set(label.rsplit(" ", 1)[-1])
             self.reset_asset_cards()
+        elif label in IMAGE_MODELS:
+            model_id = IMAGE_MODELS[label]
+            if model_id in GFLOW_RETIRING_MODELS:
+                self.append(f"提示：{describe_gflow_route_hint(model_id)}")
         self.refresh_generation_entries()
 
     def refresh_generation_entries(self):

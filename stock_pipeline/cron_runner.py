@@ -29,7 +29,7 @@ from .gflow_image import (
     GFLOW_FALLBACK_MODES,
     GFLOW_FALLBACK_VERTEX,
     GFLOW_TRANSPORT_AUTO,
-    GFLOW_VISIBILITY_HEADED,
+    GFLOW_VISIBILITY_AUTO,
     GFlowPacing,
     parse_gflow_profiles,
 )
@@ -44,11 +44,12 @@ GFLOW_PROFILES_PREF_FILE = Path("output/stock_manager/gflow_profiles.json")
 def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
     """Read Batch Manager's saved gflow profile, rotation, fallback, and safety preferences."""
     default_engine = GFLOW_ENGINE_PLAYWRIGHT if sys.platform == "darwin" else GFLOW_ENGINE_PATCHRIGHT
+    defaults = GFlowPacing()
     prefs: dict[str, Any] = {
         "profiles": (),
-        "switch_min": 2,
-        "switch_max": 5,
-        "browser_visibility": GFLOW_VISIBILITY_HEADED,
+        "switch_min": defaults.profile_switch_min_minutes,
+        "switch_max": defaults.profile_switch_max_minutes,
+        "browser_visibility": GFLOW_VISIBILITY_AUTO,
         "browser_engine": default_engine,
         "transport": GFLOW_TRANSPORT_AUTO,
         "reuse_project": True,
@@ -66,8 +67,8 @@ def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
             except ValueError:
                 prefs["profiles"] = ()
             try:
-                sw_min = int(data.get("profile_switch_min_minutes", 2))
-                sw_max = int(data.get("profile_switch_max_minutes", 5))
+                sw_min = int(data.get("profile_switch_min_minutes", defaults.profile_switch_min_minutes))
+                sw_max = int(data.get("profile_switch_max_minutes", defaults.profile_switch_max_minutes))
                 if 0 <= sw_min <= sw_max:
                     prefs["switch_min"] = sw_min
                     prefs["switch_max"] = sw_max

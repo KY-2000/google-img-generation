@@ -45,10 +45,12 @@ from .gflow_image import (
     GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
+    GFLOW_RETIRING_MODELS,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    describe_gflow_route_hint,
     parse_gflow_profiles,
 )
 from .local_image_test import LOCAL_GPU_LOCK, LOCAL_IMAGE_MODELS, generate_local_image_bytes
@@ -1036,13 +1038,20 @@ def run_recovery(
                     report["gflow_profiles"] = list(resolved_gflow_profiles)
                     emit({"gflow_profiles": gflow_client.profile_snapshots()})
                     rotation_note = (
-                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min"
+                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min per-profile rest"
                         if pacing.profile_switch_max_minutes > 0
                         else "disabled"
                     )
                     log(
                         f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
-                        f"({len(resolved_gflow_profiles)} configured; rotation cooldown: {rotation_note})",
+                        f"({len(resolved_gflow_profiles)} configured; per-profile pacing: {rotation_note}; "
+                        f"route: {describe_gflow_route_hint(gflow_model)})",
+                        "Generation",
+                    )
+                if gflow_model in GFLOW_RETIRING_MODELS:
+                    log(
+                        f"gflow warning: {gflow_model} (nano-pro) retires on {GFLOW_RETIRING_MODELS[gflow_model]}; "
+                        "switch to Nano Banana 2.1 (direct_http) or Nano Banana 3",
                         "Generation",
                     )
                 if not gflow_only and gflow_fallback == GFLOW_FALLBACK_LOCAL:

@@ -805,4 +805,4 @@ the script will raise an error instead of writing incomplete CSV data.
 
 This repository is indexed with **Graphify** (`graphifyy`). See [`docs/GRAPHIFY_ARCHITECTURE.md`](docs/GRAPHIFY_ARCHITECTURE.md) for the architecture map, God Nodes, CLI query commands (`graphify def`, `graphify callers`, `graphify query`, `graphify god-nodes`), and generated visualizations in `graphify-out/`.
 
-Git hooks (`post-commit`, `post-checkout`, `post-merge`, `post-rewrite`) are configured via `graphify hook install` so every new commit automatically triggers a background AST graph rebuild without dirtying the git worktree.
+Git hooks (`post-commit`, `post-checkout`, `post-merge`, `post-rewrite`) are configured via `graphify hook install` so every new code commit automatically triggers a background AST graph rebuild. Portable `graphify-out/` artifacts (`graph.json`, `GRAPH_REPORT.md`, `graph.html`, `GRAPH_TREE.html`, `google-img-generation-callflow.html`, `wiki/`) are tracked in Git for cross-device (Windows/macOS) viewing, while machine-local caches and paths stay gitignored.

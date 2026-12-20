@@ -33,11 +33,13 @@ from stock_pipeline.gflow_image import (
     GFLOW_NANO3_MODEL,
     GFLOW_PROFILE_COOLDOWN_FILE,
     GFLOW_PROFILE_PROJECTS_FILE,
+    GFLOW_RETIRING_MODELS,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_TRANSPORTS,
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    describe_gflow_route_hint,
     parse_gflow_profiles,
 )
 from stock_pipeline.local_image_test import LOCAL_IMAGE_MODELS, generate_local_image_bytes
@@ -104,12 +106,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Maximum number of newly generated images in this run (existing images on disk do not count).",
     )
     parser.add_argument(
-        "--gflow-upscale-min", type=int, default=30,
-        help="Minimum wait in seconds before gflow 2K upscale (default: 30).",
+        "--gflow-upscale-min", type=int, default=gflow_defaults.upscale_min_seconds,
+        help="Minimum wait in seconds before gflow 2K upscale (default: %(default)s).",
     )
     parser.add_argument(
-        "--gflow-upscale-max", type=int, default=120,
-        help="Maximum wait in seconds before gflow 2K upscale (default: 120).",
+        "--gflow-upscale-max", type=int, default=gflow_defaults.upscale_max_seconds,
+        help="Maximum wait in seconds before gflow 2K upscale (default: %(default)s).",
     )
     parser.add_argument(
         "--gflow-pause-every", type=int, default=10,
@@ -121,15 +123,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--gflow-profile-switch-min", type=int, default=gflow_defaults.profile_switch_min_minutes,
-        help="Minimum random cooldown in minutes between gflow profile transitions (default: %(default)s; 0 disables).",
+        help="Minimum random per-profile rest cooldown in minutes after each image (default: %(default)s; 0 disables).",
     )
     parser.add_argument(
         "--gflow-profile-switch-max", type=int, default=gflow_defaults.profile_switch_max_minutes,
-        help="Maximum random cooldown in minutes between gflow profile transitions (default: %(default)s; 0 disables).",
+        help="Maximum random per-profile rest cooldown in minutes after each image (default: %(default)s; 0 disables).",
     )
     parser.add_argument(
         "--gflow-browser-visibility", choices=GFLOW_BROWSER_VISIBILITIES, default=GFLOW_VISIBILITY_AUTO,
-        help="gflow Chrome visibility policy (headed recommended against 403; default: auto).",
+        help="gflow Chrome visibility policy (auto recommended for gflow 0.120+ direct_http headless; headed forces visible window; default: auto).",
     )
     parser.add_argument(
         "--gflow-browser-engine", choices=GFLOW_BROWSER_ENGINES, default=GFLOW_ENGINE_PLAYWRIGHT,
@@ -254,6 +256,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(
                     f"[pipeline] gflow_profiles={','.join(args.gflow_profiles)} "
                     f"({len(args.gflow_profiles)} configured, random rotation)",
+                    flush=True,
+                )
+            print(f"[pipeline] gflow_route_hint={describe_gflow_route_hint(gflow_model_key)}", flush=True)
+            if gflow_model_key in GFLOW_RETIRING_MODELS:
+                print(
+                    f"[pipeline] warning: {gflow_model_key} (nano-pro) retires on {GFLOW_RETIRING_MODELS[gflow_model_key]}; "
+                    "consider --image-model nanobanana21 or --image-model nano3",
                     flush=True,
                 )
             if args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
