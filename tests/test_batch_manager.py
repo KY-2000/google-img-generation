@@ -1867,6 +1867,53 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(len(self.uploads), 1)
         upload.assert_called_once()
 
+    def test_dreamstime_saved_script_assets_are_selectable_without_generation(self):
+        from stock_pipeline.manager_lanes import preview_for_route
+        from tools.prepare_dreamstime_csv import METADATA_FILENAME
+
+        queue = self.production("Script", unnumbered=False, two=True)
+        queue["run_id"] = "TF_DREAMSTIME_SCRIPT"
+        first, second = (item["asset_id"] for item in queue["assets"])
+        asset_dir = self.root / "output" / "assets" / first
+        asset_dir.mkdir(parents=True)
+        image = asset_dir / "original.png"
+        Image.new("RGB", (32, 32)).save(image)
+        metadata = asset_dir / METADATA_FILENAME
+        metadata.write_text(self.metadata(platform="Dreamstime"), encoding="utf-8")
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            registry.register_queue(queue)
+            registry.set_status_for_test(first, "READY_TO_STAGE")
+            registry.update_asset(first, image_path=str(image), generated_at=TIME)
+        rows, sources = preview_for_route(self.root, TIME, {}, "both", upload_platform="dreamstime")
+        row, = rows
+        source, = sources
+        self.assertEqual((row["status"], row["total"], row["new_images"]), ("Ready to upload", 1, 0))
+        self.assertTrue(row["lanes"]["cloud"]["selectable"])
+        self.assertFalse(row["lanes"]["local"]["selectable"])
+        metadata.rename(metadata.with_suffix(".saved"))
+        with patch("stock_pipeline.managed_dreamstime.upload_dreamstime") as blocked_upload:
+            blocked = self.run_batch(sources=[source], upload_platform="dreamstime")
+        blocked_upload.assert_not_called()
+        self.assertEqual(blocked["generated"], 0)
+        self.assertIn("no longer ready", blocked["queues"][0]["last_error"])
+        metadata.with_suffix(".saved").rename(metadata)
+        confirmed = set()
+
+        def upload(_root, _run, assets, **_kwargs):
+            self.assertEqual(set(assets), {first})
+            confirmed.update(assets)
+
+        with (patch("stock_pipeline.managed_dreamstime.upload_dreamstime", side_effect=upload) as uploader,
+              patch("stock_pipeline.managed_dreamstime.uploaded_assets", side_effect=lambda _: confirmed.copy())):
+            report = self.run_batch(sources=[source], upload_platform="dreamstime")
+            self.assertEqual(report["uploaded"], 1, report)
+            self.assertEqual(preview_queues(self.root, TIME, upload_platform="dreamstime")[0], [])
+        uploader.assert_called_once()
+        self.assertEqual(self.calls, [])
+        with Registry(self.root / "data/stock_pipeline.sqlite", read_only=True) as registry:
+            self.assertEqual(registry.get_asset(second)["status"], "QUEUED")
+            self.assertEqual(len(registry.list_assets()), 2)
+
     def test_dreamstime_both_lanes_allocate_ids_separate_from_adobe(self):
         from stock_pipeline.manager_lanes import preview_for_route, run_lanes
 

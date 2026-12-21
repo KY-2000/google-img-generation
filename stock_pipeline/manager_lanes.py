@@ -47,7 +47,10 @@ def preview_for_route(root, commit_time, changes, route, *, upload_platform="ado
     local_rows = {row["source_file"]: row for row in local}
     combined = []
     for row in cloud:
-        peer = local_rows[row["source_file"]]
+        peer = None if row["upload_only"] else local_rows.get(row["source_file"])
+        if peer is None:
+            peer = {**row, "status": "", "selectable": False, "total": 0, "new_images": 0,
+                    "generated": 0, "uploaded": 0, "error": ""}
         combined.append({**row, "selectable": row["selectable"] or peer["selectable"],
                          "total": row["total"] + peer["total"],
                          "new_images": row["new_images"] + peer["new_images"],
@@ -76,6 +79,8 @@ def preview_for_platforms(root, commit_time, changes, route, *, upload_platform=
 def local_sources(sources):
     result = []
     for source in sources:
+        if source.existing_dreamstime_run:
+            continue
         if source.error or source.example or source.data is None or source.duplicate:
             result.append(replace(source))
             continue

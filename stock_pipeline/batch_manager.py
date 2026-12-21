@@ -60,7 +60,10 @@ from .local_image_test import (
 )
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts, short_keyword_message
 from .manager_baseline import TEST_QUEUE
-from .manager_queues import QueueSource, adopt_existing_finder_run, discover, dreamstime_sources, runtime_queue
+from .manager_queues import (
+    QueueSource, adopt_existing_finder_run, discover, dreamstime_asset_ready,
+    dreamstime_sources, runtime_queue, saved_dreamstime_sources,
+)
 from .manager_runtime import ensure_edge_cdp, redactor
 from .metadata_generator import NEMOTRON_VL_MODEL, NIM_METADATA_PRESET
 from .orchestrator import StockPipeline
@@ -223,6 +226,7 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
     with Registry(db, read_only=True) if db.is_file() else nullcontext() as registry:
         assets = defaultdict(list)
         identities = {}
+        managed_runs = set()
         tables = set()
         if registry:
             tables = {row[0] for row in registry.connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -230,17 +234,32 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
                 for row in registry.connection.execute("SELECT * FROM assets ORDER BY asset_id"):
                     assets[row["run_id"]].append(dict(row))
             if "manager_queues" in tables:
-                identities = dict(registry.connection.execute("SELECT queue_key, identity FROM manager_queues"))
+                for key, identity, value in registry.connection.execute(
+                    "SELECT queue_key, identity, state_json FROM manager_queues"
+                ):
+                    identities[key] = identity
+                    if json.loads(value).get("source_commit_sha"):
+                        managed_runs.add(key)
         all_asset_ids = {row["asset_id"] for group in assets.values() for row in group}
         if dreamstime_saved is not None:
             sources = dreamstime_sources(registry if "assets" in tables else None, sources)
+            if "assets" in tables and source_transform is None:
+                ordinary_runs = {source.run_id for source in sources if not source.error} & managed_runs
+                saved = [source for source in saved_dreamstime_sources(root, registry, dreamstime_saved, sent_csv_assets)
+                         if source.existing_dreamstime_run not in ordinary_runs]
+                owners = {source.existing_dreamstime_run for source in saved}
+                hidden = {source.source_file for source in sources if source.run_id in owners}
+                incoming_sources = saved + [source for source in incoming_sources if source.source_file not in hidden]
+                sources = saved + [source for source in sources if source.source_file not in hidden]
         for source in sources:
             items = source.data if isinstance(source.data, list) else (source.data or {}).get("assets", [])
             status = "Not started"
             selectable = False
             remaining = 0
             generated = uploaded = None
-            if source.example:
+            if source.existing_dreamstime_run:
+                status, selectable, generated, uploaded = "Ready to upload", True, source.count, 0
+            elif source.example:
                 status = "Example"
             elif source.baseline and (dreamstime_saved is not None or source.error or source.data is None):
                 status = "Previously handled"
@@ -304,6 +323,7 @@ def preview_queues(root: Path, commit_time: str, changes=None, *, source_transfo
                 "total": source.count, "new_images": remaining, "selectable": selectable,
                 "generated": generated, "uploaded": uploaded,
                 "error": redact(source.error), "backfill": source.backfill,
+                "upload_only": bool(source.existing_dreamstime_run),
             })
     return rows, incoming_sources if dreamstime_saved is not None else sources
 
@@ -484,7 +504,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         record["queue_status"] = "DUPLICATE"
                         report["skipped_queues"] += 1
                         continue
-                    if identity and identity != source.identity:
+                    if identity and identity != source.identity and not source.existing_dreamstime_run:
                         raise ValueError(f"Content changed for existing run_id {source.run_id}; use a new run_id for a new batch")
                     if should_stop():
                         record["queue_status"] = "NEW"
@@ -493,7 +513,15 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     ids = [a["asset_id"] for a in queue["assets"]]
                     if set(ids) & original_states.keys():
                         raise ValueError("This asset set is already planned by a different source queue")
-                    if source.dreamstime:
+                    if source.existing_dreamstime_run:
+                        if dreamstime_saved is None:
+                            raise ValueError("Saved Dreamstime assets are only available for Dreamstime upload.")
+                        for aid in ids:
+                            row = registry.get_asset(aid)
+                            if (not row or row["run_id"] != source.existing_dreamstime_run
+                                    or (aid not in dreamstime_saved and not dreamstime_asset_ready(root, row, sent_csv_assets))):
+                                raise ValueError(f"Saved Dreamstime asset {aid} is no longer ready for upload.")
+                    elif source.dreamstime:
                         for aid in set(ids) - sent_csv_assets:
                             row = registry.get_asset(aid)
                             metadata_path = root / "output" / "assets" / aid / METADATA_FILENAME
@@ -843,7 +871,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 for source, queue, ids, record in prepared:
                     if stop_generation():
                         break
-                    if record["completed_assets"] == len(ids):
+                    if source.existing_dreamstime_run or record["completed_assets"] == len(ids):
                         continue
                     current_source = source.source_file
                     record.update(queue_status="RUNNING", started_at=record["started_at"] or now_iso(), last_error="")
@@ -883,7 +911,9 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     row = registry.get_asset(aid)
                     if row["generated_at"] and row["generated_at"] != original_states[aid]["generated_at"]:
                         report["generated"] += 1
-                    if row["status"] in DONE and not uploaded(row):
+                    if source.existing_dreamstime_run and not uploaded(row) and not dreamstime_asset_ready(root, row, sent_csv_assets):
+                        record.update(queue_status="INVALID", last_error=f"Saved Dreamstime asset {aid} is no longer ready for upload.")
+                    elif row["status"] in DONE and not uploaded(row):
                         ready[aid] = {key: record[key] for key in (
                             "source_file", "source_commit_sha", "source_content_sha256",
                         )}

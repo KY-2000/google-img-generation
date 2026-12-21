@@ -16,6 +16,7 @@ from .candidate_conversion import convert_candidates, write_queue_atomic
 from .candidate_import import validate_finder_candidates
 from .contracts import load_topic_queue, validate_topic_queue
 from .manager_baseline import load_baseline
+from .pipeline import COMPLETED_OR_WAITING
 from .queue_ids import _queue_file_ids, next_available_asset_number, prepare_queue_asset_ids
 from .registry import Registry, verify_asset_identity
 
@@ -40,6 +41,7 @@ class QueueSource:
     baseline: bool = False
     backfill: bool = False
     dreamstime: bool = False
+    existing_dreamstime_run: str | None = None
 
     @property
     def count(self) -> int:
@@ -82,6 +84,41 @@ def dreamstime_sources(registry: Registry | None, sources: list[QueueSource]) ->
         variant = unnumbered_variant(source, "TF_DREAMSTIME_", indexes)
         result.append(replace(variant, baseline=False, backfill=source.baseline, dreamstime=True))
     return result
+
+
+def dreamstime_asset_ready(root: Path, row: dict, sent_csv: set[str]) -> bool:
+    from tools.prepare_dreamstime_csv import METADATA_FILENAME
+
+    return (
+        row["status"] in COMPLETED_OR_WAITING and bool(row["image_path"])
+        and (root / row["image_path"]).is_file()
+        and (row["asset_id"] in sent_csv or
+             (root / "output/assets" / row["asset_id"] / METADATA_FILENAME).is_file())
+    )
+
+
+def saved_dreamstime_sources(root: Path, registry: Registry, uploaded: set[str],
+                            sent_csv: set[str]) -> list[QueueSource]:
+    """Expose finished Dreamstime assets without allocating new IDs or copying a queue."""
+    groups = defaultdict(list)
+    for raw in registry.connection.execute(
+        "SELECT asset_id, run_id, theme, status, image_path, generated_at, created_at FROM assets "
+        "WHERE run_id GLOB 'TF_DREAMSTIME_*' AND image_path IS NOT NULL ORDER BY asset_id"
+    ):
+        row = dict(raw)
+        if row["asset_id"] not in uploaded and dreamstime_asset_ready(root, row, sent_csv):
+            groups[row["run_id"]].append(row)
+    sources = []
+    for run_id, rows in groups.items():
+        items = [{"asset_id": row["asset_id"], "theme": row["theme"]} for row in rows]
+        data = {"assets": items}
+        identity = fingerprint({"run_id": run_id, **data})
+        name = f"Dreamstime ready / {run_id}"
+        stamp = max(row["generated_at"] or row["created_at"] for row in rows)
+        sources.append(QueueSource(root / "data/stock_pipeline.sqlite", name, identity, "UPLOAD_ONLY",
+                                   f"UPLOAD_ONLY_{run_id}", identity, data, stamp, dreamstime=True,
+                                   existing_dreamstime_run=run_id))
+    return sorted(sources, key=lambda source: (source.order, source.source_file), reverse=True)
 
 
 def _adobe_uploaded_indexes(registry, registered, source):
@@ -241,6 +278,8 @@ def adopt_existing_finder_run(registry: Registry, source: QueueSource) -> None:
 
 
 def runtime_queue(root: Path, registry: Registry, source: QueueSource) -> dict:
+    if source.existing_dreamstime_run:
+        return source.data
     folder = root / "work_io" / "topic_finder" / "runtime_queues"
     folder.mkdir(parents=True, exist_ok=True)
     # Hash avoids Windows case-folding and path-length collisions.
