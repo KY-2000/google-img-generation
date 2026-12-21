@@ -42,6 +42,11 @@ class QueueSource:
     backfill: bool = False
     dreamstime: bool = False
     existing_dreamstime_run: str | None = None
+    existing_adobe_batch: str | None = None
+
+    @property
+    def upload_only(self) -> bool:
+        return bool(self.existing_dreamstime_run or self.existing_adobe_batch)
 
     @property
     def count(self) -> int:
@@ -72,7 +77,7 @@ def dreamstime_sources(registry: Registry | None, sources: list[QueueSource]) ->
             registered[row["run_id"]].append(row)
     result = []
     for source in sources:
-        if source.dreamstime or source.error or source.duplicate or source.example or source.data is None:
+        if source.upload_only or source.dreamstime or source.error or source.duplicate or source.example or source.data is None:
             result.append(source)
             continue
         indexes = None
@@ -119,6 +124,49 @@ def saved_dreamstime_sources(root: Path, registry: Registry, uploaded: set[str],
                                    f"UPLOAD_ONLY_{run_id}", identity, data, stamp, dreamstime=True,
                                    existing_dreamstime_run=run_id))
     return sorted(sources, key=lambda source: (source.order, source.source_file), reverse=True)
+
+
+def adobe_asset_ready(root: Path, row: dict) -> bool:
+    from .managed_adobe import ADOBE_PREPARED_STATUSES
+
+    if (row["status"] not in ADOBE_PREPARED_STATUSES or row["uploaded_at"] or not row["image_path"]
+            or row["upload_filename"] != f"{row['asset_id']}.png"):
+        return False
+    image = root / row["image_path"]
+    return image.is_file() and image.with_name("metadata.json").is_file()
+
+
+def saved_adobe_sources(root: Path, registry: Registry) -> list[QueueSource]:
+    """Expose existing assets from the dated Adobe staging batches made by scripts."""
+    sources, seen = [], set()
+    for manifest in sorted((root / "output/adobe_batches").glob("BATCH_*/batch_manifest.json"), reverse=True):
+        batch_id = manifest.parent.name
+        if not re.fullmatch(r"BATCH_\d{8}_adobe_[a-zA-Z0-9_-]+", batch_id):
+            continue
+        try:
+            asset_ids = json.loads(manifest.read_text(encoding="utf-8-sig"))["asset_ids"]
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+        if not isinstance(asset_ids, list):
+            continue
+        items, times = [], []
+        for aid in asset_ids:
+            if not isinstance(aid, str) or not re.fullmatch(r"AST\d{6}", aid) or aid in seen:
+                continue
+            row = registry.get_asset(aid)
+            if row is None or not adobe_asset_ready(root, row):
+                continue
+            items.append({key: row[key] for key in ("asset_id", "run_id", "theme")})
+            times.append(row["generated_at"] or row["created_at"])
+            seen.add(aid)
+        if items:
+            data = {"assets": items}
+            identity = fingerprint({"batch": batch_id, **data})
+            sources.append(QueueSource(
+                manifest, f"Adobe ready / {batch_id}", identity, "UPLOAD_ONLY",
+                f"UPLOAD_ONLY_{batch_id}", identity, data, max(times), existing_adobe_batch=batch_id,
+            ))
+    return sources
 
 
 def _adobe_uploaded_indexes(registry, registered, source):
@@ -278,7 +326,7 @@ def adopt_existing_finder_run(registry: Registry, source: QueueSource) -> None:
 
 
 def runtime_queue(root: Path, registry: Registry, source: QueueSource) -> dict:
-    if source.existing_dreamstime_run:
+    if source.upload_only:
         return source.data
     folder = root / "work_io" / "topic_finder" / "runtime_queues"
     folder.mkdir(parents=True, exist_ok=True)

@@ -1867,6 +1867,30 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(len(self.uploads), 1)
         upload.assert_called_once()
 
+    def test_adobe_script_batch_uploads_only_existing_pending_assets(self):
+        from stock_pipeline.manager_lanes import preview_for_route
+
+        self.write("two.json", self.production("ScriptAdobe", two=True))
+        self.run_batch(skip_upload=True)
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            first, second = [row["asset_id"] for row in registry.list_assets("READY_TO_UPLOAD")]
+            registry.set_status_for_test(first, "UPLOADED_DRAFT")
+        self.calls.clear()
+        batch = self.root / "output/adobe_batches/BATCH_20261218_adobe_script"
+        batch.mkdir()
+        (batch / "batch_manifest.json").write_text(json.dumps({"asset_ids": [first, second]}))
+        rows, sources = preview_for_route(self.root, TIME, {}, "both")
+        row, = rows
+        source, = sources
+        self.assertEqual((row["status"], row["total"], row["new_images"]), ("Ready to upload", 1, 0))
+        self.assertTrue(row["lanes"]["cloud"]["selectable"])
+        self.assertFalse(row["lanes"]["local"]["selectable"])
+        result = self.run_batch(sources=[source])
+        self.assertEqual(result["status"], "COMPLETE", result)
+        self.assertEqual(self.calls, [])
+        self.assertEqual([item["asset_id"] for item in self.uploads[-1]["items"]], [second])
+        self.assertFalse(any(row["upload_only"] for row in preview_queues(self.root, TIME)[0]))
+
     def test_dreamstime_saved_script_assets_are_selectable_without_generation(self):
         from stock_pipeline.manager_lanes import preview_for_route
         from tools.prepare_dreamstime_csv import METADATA_FILENAME

@@ -79,7 +79,7 @@ def preview_for_platforms(root, commit_time, changes, route, *, upload_platform=
 def local_sources(sources):
     result = []
     for source in sources:
-        if source.existing_dreamstime_run:
+        if source.upload_only:
             continue
         if source.error or source.example or source.data is None or source.duplicate:
             result.append(replace(source))
