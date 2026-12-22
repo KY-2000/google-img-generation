@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Error: --job-id is required (or pass --list).", file=sys.stderr)
         return 2
     report = run_cron_job(PROJECT_ROOT, args.job_id, dry_run=args.dry_run, progress=print)
-    return 0 if report.get("status") in {"COMPLETE", "NO_WORK", "LIMIT_REACHED", "DRY_RUN_OK", "BUSY_SKIPPED"} else 1
+    return 0 if report.get("status") in {"COMPLETE", "NO_WORK", "LIMIT_REACHED", "PAUSED_COOLDOWN", "DRY_RUN_OK", "BUSY_SKIPPED"} else 1
 
 
 if __name__ == "__main__":

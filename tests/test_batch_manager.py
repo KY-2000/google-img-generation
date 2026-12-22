@@ -425,6 +425,7 @@ class ManagerTests(unittest.TestCase):
             commands.append(command[2])
             self.assertEqual(command[2], "t2i")
             self.assertEqual(command[command.index("--model") + 1], "nano3")
+            self.assertEqual(command[command.index("--resolution") + 1], "2k")
             if commands.count("t2i") == 1:
                 out_file = Path(command[command.index("--out-file") + 1])
                 out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -435,16 +436,22 @@ class ManagerTests(unittest.TestCase):
         with (patch("stock_pipeline.gflow_image.discover_gflow_executable", return_value="gflow-test"),
               patch("stock_pipeline.gflow_image.subprocess.run", side_effect=gflow),
               patch("stock_pipeline.batch_manager.generate_local_image_bytes") as local_generate):
-            self.run_batch(image_model=model, gflow_fallback="local",
-                           gflow_pacing=stock_batch_manager.GFlowPacing(upscale_min_seconds=0, upscale_max_seconds=0))
+            report = self.run_batch(
+                image_model=model, gflow_fallback="local",
+                gflow_pacing=stock_batch_manager.GFlowPacing(
+                    upscale_min_seconds=0, upscale_max_seconds=0,
+                    profile_switch_min_minutes=0, profile_switch_max_minutes=0,
+                ),
+            )
 
         self.assertEqual(commands, ["t2i", "t2i"])
+        self.assertEqual(report["status"], "PAUSED_COOLDOWN")
         self.generate.assert_not_called()
         local_generate.assert_not_called()
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             images = registry.list_assets()
             self.assertEqual(images[0]["image_provider"], "gflow")
-            self.assertEqual(images[1]["status"], "FAILED")
+            self.assertEqual(images[1]["status"], "PROMPT_READY")
 
     def test_gflow_resumes_after_upscale_failure_and_cooldown(self):
         queue = self.production("Flow", two=True)
@@ -487,7 +494,14 @@ class ManagerTests(unittest.TestCase):
               patch("stock_pipeline.gflow_image.randint", side_effect=[5, 20, 12]) as delay,
               patch("stock_pipeline.gflow_image.sleep", side_effect=commands.append),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now, create=True)):
-            report = self.run_batch(image_model="gemini-nano-banana-2.1", prefer_gflow=True)
+            report = self.run_batch(
+                image_model="gemini-nano-banana-2.1",
+                prefer_gflow=True,
+                gflow_fallback="vertex",
+                gflow_pacing=stock_batch_manager.GFlowPacing(
+                    profile_switch_min_minutes=0, profile_switch_max_minutes=0,
+                ),
+            )
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(commands, ["t2i", 5, "upscale", "t2i", 20, "upscale", "t2i", 12, "upscale"])
         self.assertEqual([call.args for call in delay.call_args_list], [(5, 20)] * 3)
@@ -518,21 +532,26 @@ class ManagerTests(unittest.TestCase):
         self.assertIn("source=gflow resolution=2K", activity)
         self.assertIn("source=Vertex AI API", activity)
         self.assertIn("1024x1024", activity)
-        self.assertIn("gflow recovered", activity)
-        timers = [event["countdown"] for event in self.events if "countdown" in event]
-        self.assertIn({"key": "gflow:cooldown", "label": "gflow cooldown · Vertex AI in use", "deadline": 300}, timers)
+        self.assertIn("cooldown ended; available again", activity)
 
     def test_gflow_pacing_counts_only_finished_upscales_and_can_stop_during_pause(self):
-        from stock_pipeline.gflow_image import GFlowDeferred, GFlowImages, GFlowPacing
+        from stock_pipeline.gflow_image import GFlowCooldownPaused, GFlowDeferred, GFlowImages, GFlowPacing
 
-        pacing = GFlowPacing(4, 9, 2, 1, 3)
+        pacing = GFlowPacing(4, 9, 2, 1, 3, profile_switch_min_minutes=0, profile_switch_max_minutes=0)
         now = 0
+        wall_now = 1_765_000_000.0
         stop = False
         events = []
         timers = []
+        sleeps = []
         sizes = iter(((2048, 2048), (1024, 1024), (2048, 2048), (2048, 2048)))
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
-        flow = GFlowImages("gemini-3-pro-image", pacing=pacing, should_stop=lambda: stop)
+        flow = GFlowImages(
+            "gemini-3-pro-image",
+            pacing=pacing,
+            fallback_mode="vertex",
+            should_stop=lambda: stop,
+        )
         flow._executable = "gflow-test.exe"
 
         def command(_stage, operation, *args):
@@ -545,8 +564,10 @@ class ManagerTests(unittest.TestCase):
             return ""
 
         def wait(seconds):
-            nonlocal now
+            nonlocal now, wall_now
+            sleeps.append(seconds)
             now += seconds
+            wall_now += seconds
 
         def generate():
             return flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
@@ -555,58 +576,72 @@ class ManagerTests(unittest.TestCase):
 
         with (patch.object(flow, "_run", side_effect=command),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
+              patch("stock_pipeline.gflow_image.wall_time", side_effect=lambda: wall_now),
               patch("stock_pipeline.gflow_image.sleep", side_effect=wait),
               patch("stock_pipeline.gflow_image.randint", side_effect=[5, 6, 7, 2, 8]) as choose_delay):
+            # 1st succeeds (finished_since_pause=1)
             self.assertIsNotNone(generate())
+            # 2nd fails upscale QC -> falls back to Vertex (returns None), does NOT count toward batch pause
             self.assertIsNone(generate())
             self.assertEqual(choose_delay.call_count, 2)
             now += 300
+            wall_now += 300
+            # 3rd succeeds (finished_since_pause=2) -> enters 2-min batch_pause (NO blocking sleep!)
             self.assertIsNotNone(generate())
             self.assertEqual(choose_delay.call_args.args, (1, 3))
-            self.assertIn("gflow completed 2 images with 2K upscale; pausing new gflow images for 2 minutes", events)
-            self.assertIn(("batch", "gflow batch pause · before the next image", now + 120), timers)
-            now += 10
-            before = now
+            self.assertTrue(any("completed 2 images with 2K upscale; resting this profile for 2 minutes" in e for e in events))
+            # Calling again during batch_pause raises GFlowCooldownPaused immediately with ZERO sleep!
+            before_sleeps = list(sleeps)
+            with self.assertRaises(GFlowCooldownPaused):
+                generate()
+            self.assertEqual(sleeps, before_sleeps)
+            self.assertTrue(flow.is_paused)
+            # After 2 min pass, batch_pause expires and 4th image succeeds
+            now += 120
+            wall_now += 120
             self.assertIsNotNone(generate())
-            self.assertEqual(now - before, 110 + 8)
-            self.assertIn("gflow batch pause: waiting 110 seconds before the next image", events)
             self.assertEqual([call.args for call in choose_delay.call_args_list], [(4, 9)] * 3 + [(1, 3), (4, 9)])
 
-            flow._pause_until = now + 120
+            # Stop request raises GFlowDeferred cleanly
             stop = True
             with self.assertRaises(GFlowDeferred):
                 generate()
             self.assertEqual(events.count("t2i"), 4)
-            self.assertEqual(now - before, 118)
 
     def test_gflow_waits_then_stops_for_the_run_after_repeated_unusual_activity(self):
-        from stock_pipeline.gflow_image import GFlowImages, GFlowPacing
+        from stock_pipeline.gflow_image import GFlowCooldownPaused, GFlowImages, GFlowPacing
 
         messages = []
         now = 0
+        wall_now = 1_765_000_000.0
         request_times = []
+        sleeps = []
 
         def reject(*args, **kwargs):
             request_times.append(now)
             return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
 
-        def wait(seconds):
-            nonlocal now
-            now += seconds
-
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", side_effect=reject),
               patch("stock_pipeline.gflow_image.monotonic", side_effect=lambda: now),
-              patch("stock_pipeline.gflow_image.sleep", side_effect=wait),
+              patch("stock_pipeline.gflow_image.wall_time", side_effect=lambda: wall_now),
+              patch("stock_pipeline.gflow_image.sleep", side_effect=sleeps.append),
               patch("stock_pipeline.gflow_image.randint", return_value=45) as choose_delay):
+            # Default fallback_mode="pause" -> NEVER sleeps 45 min; immediately cools down & raises GFlowCooldownPaused!
             flow = GFlowImages("gemini-3-pro-image", pacing=GFlowPacing())
-            for _ in range(4):
-                self.assertIsNone(flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
-                                                thinking_level=None, progress=messages.append))
-        self.assertEqual(request_times, [0, 45 * 60])
-        choose_delay.assert_called_once_with(30, 60)
-        self.assertIn("waiting 45 minutes", "\n".join(messages))
-        self.assertIn("gflow paused for the rest of this run", messages[-1])
+            with self.assertRaises(GFlowCooldownPaused):
+                flow.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
+                              thinking_level=None, progress=messages.append)
+            self.assertTrue(flow.is_paused)
+            # With fallback_mode="vertex" -> also ZERO sleep; falls back to Vertex (returns None) immediately!
+            flow_v = GFlowImages("gemini-3-pro-image", pacing=GFlowPacing(), fallback_mode="vertex")
+            for _ in range(3):
+                self.assertIsNone(flow_v.generate(asset_id="AST000001", prompt="test", aspect_ratio="1:1",
+                                                  thinking_level=None, progress=messages.append))
+        self.assertEqual(sleeps, [])
+        self.assertEqual(request_times, [0, 0])
+        self.assertEqual(choose_delay.call_args_list, [((30, 60),), ((30, 60),)])
+        self.assertIn("cooling down 45 min (persisted; no sleep)", "\n".join(messages))
 
     def test_gflow_retries_a_rejected_upscale_with_the_same_media_id(self):
         from stock_pipeline.gflow_image import GFlowPacing
@@ -616,9 +651,11 @@ class ManagerTests(unittest.TestCase):
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
         now = 0
         requests = []
+        sleeps = []
 
         def wait(seconds):
             nonlocal now
+            sleeps.append(seconds)
             now += seconds
 
         def gflow(command, **kwargs):
@@ -626,12 +663,7 @@ class ManagerTests(unittest.TestCase):
             requests.append((action, command[3], now))
             if action == "t2i":
                 return SimpleNamespace(returncode=0, stdout=media, stderr="")
-            if len(requests) == 2:
-                return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
-            images = Path(command[command.index("--out") + 1]) / "images" / "test"
-            images.mkdir(parents=True)
-            Image.new("RGB", (2048, 2048)).save(images / f"{media}_2k.jpg")
-            return SimpleNamespace(returncode=0, stdout="", stderr="")
+            return SimpleNamespace(returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY")
 
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", side_effect=gflow),
@@ -642,15 +674,15 @@ class ManagerTests(unittest.TestCase):
                 gflow_pacing=GFlowPacing(upscale_min_seconds=4, upscale_max_seconds=4,
                                         activity_min_minutes=2, activity_max_minutes=2),
             )
-        self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(requests, [("t2i", "--model", 0), ("upscale", media, 4), ("upscale", media, 124)])
-        self.assertEqual([(timer["key"], timer["deadline"]) for event in self.events
-                          if (timer := event.get("countdown"))], [
-            ("gflow:upscale", 4), ("gflow:upscale", None), ("gflow:activity", 124), ("gflow:activity", None),
-        ])
+        # Rejected upscale pauses cleanly for cooldown (ZERO activity sleep, ZERO Vertex fallback!)
+        self.assertEqual(report["status"], "PAUSED_COOLDOWN", report)
+        self.assertEqual(requests, [("t2i", "--model", 0), ("upscale", media, 4)])
+        self.assertEqual(sleeps, [4])
         self.generate.assert_not_called()
         upscale = next(row for row in report["model_calls"] if row["operation"] == "image_upscale")
-        self.assertEqual((upscale["succeeded"], upscale["failed"]), (1, 1))
+        self.assertEqual((upscale["succeeded"], upscale["failed"]), (0, 1))
+        with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
+            self.assertEqual(registry.list_assets()[0]["status"], "PROMPT_READY")
 
     def test_gflow_logs_full_redacted_error_output(self):
         self.write("flow.json", self.production("Flow"))
@@ -668,8 +700,8 @@ class ManagerTests(unittest.TestCase):
         stdout = "final stdout diagnostic\n"
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", return_value=SimpleNamespace(returncode=11, stderr=stderr, stdout=stdout))):
-            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
-        self.assertEqual(report["status"], "COMPLETE", report)
+            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True, gflow_fallback="vertex")
+        self.assertEqual(report["failed_assets"], 1, report)
         activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
         for line in ("gflow warning\n", "x" * 900, "last structured diagnostic",
                      "final stderr diagnostic", "final stdout diagnostic", "[REDACTED]"):
@@ -690,7 +722,7 @@ class ManagerTests(unittest.TestCase):
         run.assert_called_once()
         self.generate.assert_not_called()
 
-    def test_gflow_retries_without_thinking_level_only_when_flow_has_no_control(self):
+    def test_gflow_thinking_level_configuration_error_stops_batch(self):
         self.write("flow.json", self.production("Flow", two=True))
         self.generate = Mock(side_effect=self.generate)
         media = "ea3c48b4-1c50-4ca0-a8c1-8474a49f1e2e"
@@ -716,34 +748,38 @@ class ManagerTests(unittest.TestCase):
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", side_effect=gflow),
               patch("stock_pipeline.gflow_image.sleep")):
-            report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True, image_thinking_level="HIGH")
-        self.assertEqual(report["status"], "COMPLETE", report)
-        self.assertEqual(thinking_flags, [True, False, False])
+            report = self.run_batch(
+                image_model="gemini-3-pro-image",
+                prefer_gflow=True,
+                image_thinking_level="HIGH",
+                gflow_pacing=stock_batch_manager.GFlowPacing(
+                    profile_switch_min_minutes=0, profile_switch_max_minutes=0,
+                ),
+            )
+        self.assertEqual(report["failed_assets"], 1, report)
+        self.assertEqual(thinking_flags, [True])
         self.generate.assert_not_called()
         activity = (self.report_dir / "activity.log").read_text(encoding="utf-8")
         self.assertIn("renders no\nthinking-level control", activity)
-        self.assertIn("retrying gflow without --thinking-level", activity)
+        self.assertIn("hard-stopping remaining batch after FlowConfigurationError", activity)
         row = next(row for row in report["model_calls"] if row["operation"] == "image_generation")
-        self.assertEqual((row["provider"], row["succeeded"], row["failed"]), ("gflow", 2, 1))
+        self.assertEqual((row["provider"], row["succeeded"], row["failed"]), ("gflow", 0, 1))
 
     def test_gflow_stop_during_activity_pause_defers_the_asset_without_vertex(self):
         self.write("flow.json", self.production("Flow"))
         self.generate = Mock(side_effect=self.generate)
 
-        def stop_during_wait(_seconds):
-            self.stop_requested = True
-
         with (patch("shutil.which", return_value="gflow-test.exe"),
               patch("subprocess.run", return_value=SimpleNamespace(
                   returncode=7, stdout="", stderr="PUBLIC_ERROR_UNUSUAL_ACTIVITY",
               )) as gflow,
-              patch("stock_pipeline.gflow_image.sleep", side_effect=stop_during_wait)):
+              patch("stock_pipeline.gflow_image.sleep") as gflow_sleep):
             report = self.run_batch(image_model="gemini-3-pro-image", prefer_gflow=True)
-        self.assertEqual(report["status"], "STOPPED", report)
+        self.assertEqual(report["status"], "PAUSED_COOLDOWN", report)
         self.assertEqual(report["generation_started"], 0)
         gflow.assert_called_once()
+        gflow_sleep.assert_not_called()
         self.generate.assert_not_called()
-        self.assertIn({"countdown": {"key": "gflow:activity", "label": "", "deadline": None}}, self.events)
         with Registry(self.root / "data/stock_pipeline.sqlite") as registry:
             asset = registry.list_assets()[0]
             self.assertEqual(asset["status"], "PROMPT_READY")
@@ -853,8 +889,8 @@ class ManagerTests(unittest.TestCase):
         from stock_pipeline.manager_lanes import run_lanes
         from stock_pipeline.manager_queues import discover
 
-        # 1) GUI preference persistence
-        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "vertex")
+        # 1) GUI preference persistence (defaults to pause-on-cooldown)
+        self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "pause")
         self.assertEqual(stock_batch_manager.save_gflow_fallback_pref(self.root, "local"), "local")
         self.assertEqual(stock_batch_manager.load_gflow_fallback_pref(self.root), "local")
         with self.assertRaises(ValueError):

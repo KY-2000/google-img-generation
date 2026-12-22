@@ -35,8 +35,10 @@ from .cli_metadata import (
     parse_metadata_chain_spec,
 )
 from .gflow_image import (
+    DEFAULT_GFLOW_BROWSER_ENGINE,
     GFLOW_ENGINE_PLAYWRIGHT,
     GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_PAUSE,
     GFLOW_FALLBACK_VERTEX,
     GFLOW_LOCAL_FALLBACK_ENCODER,
     GFLOW_LOCAL_FALLBACK_QUANT,
@@ -50,6 +52,7 @@ from .gflow_image import (
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    build_gflow_client,
     describe_gflow_route_hint,
     parse_gflow_profiles,
 )
@@ -684,10 +687,10 @@ def run_recovery(
     upload_platform: str = "adobe",
     prefer_gflow: bool = False,
     gflow_pacing: GFlowPacing | None = None,
-    gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+    gflow_fallback: str = GFLOW_FALLBACK_PAUSE,
     gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
     gflow_browser_visibility: str = GFLOW_VISIBILITY_AUTO,
-    gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
+    gflow_browser_engine: str = DEFAULT_GFLOW_BROWSER_ENGINE,
     gflow_transport: str = GFLOW_TRANSPORT_AUTO,
     gflow_reuse_project: bool = True,
     local_gpu_lock=None,
@@ -723,6 +726,7 @@ def run_recovery(
     model_calls: Counter = Counter()
     rate_limit = Event()
     dreamstime_saved: set[str] | None = None
+    gflow_client = None
 
     def uploaded(row: dict) -> bool:
         return row["status"] == "UPLOADED_DRAFT" if dreamstime_saved is None else row["asset_id"] in dreamstime_saved
@@ -736,7 +740,11 @@ def run_recovery(
             return True
 
     def stop_generation() -> bool:
-        return rate_limit.is_set() or should_stop()
+        return (
+            rate_limit.is_set()
+            or should_stop()
+            or (gflow_client is not None and gflow_client.should_stop_batch)
+        )
 
     def reserve_image() -> bool:
         with generation_lock:
@@ -1012,26 +1020,25 @@ def run_recovery(
             resolved_gflow_profiles = parse_gflow_profiles(gflow_profiles)
             if (prefer_gflow or gflow_only) and gflow_model in GFLOW_MODELS and image_ids:
                 pacing = gflow_pacing or GFlowPacing()
-                gflow_client = GFlowImages(
+                gflow_client = build_gflow_client(
+                    root,
                     gflow_model,
                     redact=redact,
                     pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
+                    allow_fallback=not gflow_only,
                     fallback_mode=gflow_fallback,
                     profiles=resolved_gflow_profiles,
-                    cooldown_path=(root / GFLOW_PROFILE_COOLDOWN_FILE) if resolved_gflow_profiles else None,
-                    project_store_path=(
-                        (root / GFLOW_PROFILE_PROJECTS_FILE)
-                        if (resolved_gflow_profiles and gflow_reuse_project) else None
-                    ),
                     browser_visibility=gflow_browser_visibility,
                     browser_engine=gflow_browser_engine,
                     transport=gflow_transport,
+                    reuse_project=gflow_reuse_project,
                     on_profile_status=(
                         (lambda snapshots: emit({"gflow_profiles": snapshots}))
                         if resolved_gflow_profiles else None
                     ),
+                    client_cls=GFlowImages,
                 )
                 cloud_image_options["gflow"] = gflow_client
                 if resolved_gflow_profiles:
@@ -1330,6 +1337,23 @@ def run_recovery(
                     upload_platform=upload_platform, dreamstime_saved=dreamstime_saved, redact=redact,
                 )
                 report.update(status="STOPPED", last_error="Stopped at asset boundary; no upload started")
+                return report
+
+            if gflow_client is not None and gflow_client.is_paused:
+                _sync_touched_queue_states(
+                    registry, queue_state, touched_run_ids,
+                    upload_platform=upload_platform, dreamstime_saved=dreamstime_saved, redact=redact,
+                )
+                resume_at = (
+                    datetime.fromtimestamp(gflow_client.paused_until_epoch).astimezone().isoformat(timespec="seconds")
+                    if gflow_client.paused_until_epoch
+                    else None
+                )
+                report.update(
+                    status="PAUSED_COOLDOWN",
+                    resume_at=resume_at,
+                    last_error=gflow_client.paused_message or "gflow paused for cooldown; resume later.",
+                )
                 return report
 
             # Non-upload recovery modes finish here.

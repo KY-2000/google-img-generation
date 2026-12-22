@@ -20,25 +20,25 @@ from stock_pipeline.billing_reconciler import BigQueryBillingReconciler
 from stock_pipeline.candidate_conversion import convert_candidates, write_queue_atomic
 from stock_pipeline.contracts import load_topic_queue
 from stock_pipeline.gflow_image import (
+    DEFAULT_GFLOW_BROWSER_ENGINE,
     GFLOW_BROWSER_ENGINES,
     GFLOW_BROWSER_VISIBILITIES,
-    GFLOW_ENGINE_PLAYWRIGHT,
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_PAUSE,
     GFLOW_FALLBACK_VERTEX,
     GFLOW_LOCAL_FALLBACK_ENCODER,
     GFLOW_LOCAL_FALLBACK_QUANT,
     GFLOW_LOCAL_FALLBACK_RESOLUTION,
     GFLOW_MODELS,
     GFLOW_NANO3_MODEL,
-    GFLOW_PROFILE_COOLDOWN_FILE,
-    GFLOW_PROFILE_PROJECTS_FILE,
     GFLOW_RETIRING_MODELS,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_TRANSPORTS,
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    build_gflow_client,
     describe_gflow_route_hint,
     parse_gflow_profiles,
 )
@@ -98,8 +98,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Generate images via gflow CLI only; never silently fall back to paid Vertex AI API.",
     )
     parser.add_argument(
-        "--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_VERTEX,
-        help="Fallback when gflow fails (default: vertex; 'local' switches directly to local MiniMax H3 Q8 + Encoder Q4 at 4K).",
+        "--gflow-fallback", choices=GFLOW_FALLBACK_MODES, default=GFLOW_FALLBACK_PAUSE,
+        help="Behavior when all gflow profiles are cooling down (default: pause — stop cleanly and resume later without sleeping; 'local' switches to local MiniMax H3 4K; 'vertex' uses Vertex AI API).",
     )
     parser.add_argument(
         "--max-images", type=int, default=None,
@@ -134,8 +134,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="gflow Chrome visibility policy (auto recommended for gflow 0.120+ direct_http headless; headed forces visible window; default: auto).",
     )
     parser.add_argument(
-        "--gflow-browser-engine", choices=GFLOW_BROWSER_ENGINES, default=GFLOW_ENGINE_PLAYWRIGHT,
-        help="gflow browser engine (patchright avoids Runtime.enable CDP leak on headed path; default: playwright).",
+        "--gflow-browser-engine", choices=GFLOW_BROWSER_ENGINES, default=DEFAULT_GFLOW_BROWSER_ENGINE,
+        help="gflow browser engine (patchright on Windows/Linux avoids Runtime.enable CDP leak; playwright on macOS; default: %(default)s).",
     )
     parser.add_argument(
         "--gflow-transport", choices=GFLOW_TRANSPORTS, default=GFLOW_TRANSPORT_AUTO,
@@ -159,9 +159,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         parser.error("--max-images must be at least 1")
     if args.image_model.rsplit("/", 1)[-1] == GFLOW_NANO3_MODEL:
         args.gflow_only = True
-    if args.gflow_only and args.gflow_fallback != GFLOW_FALLBACK_VERTEX:
-        parser.error("--gflow-only cannot be combined with --gflow-fallback local")
-    if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_LOCAL or args.gflow_profiles:
+    if args.gflow_only and args.gflow_fallback != GFLOW_FALLBACK_PAUSE:
+        parser.error(f"--gflow-only cannot be combined with --gflow-fallback {args.gflow_fallback}")
+    if args.gflow_only or args.gflow_fallback != GFLOW_FALLBACK_PAUSE or args.gflow_profiles:
         args.prefer_gflow = True
     if args.gflow_only and args.image_model.rsplit("/", 1)[-1] not in GFLOW_MODELS:
         parser.error(
@@ -237,20 +237,18 @@ def main(argv: list[str] | None = None) -> int:
                 profile_switch_min_minutes=args.gflow_profile_switch_min,
                 profile_switch_max_minutes=args.gflow_profile_switch_max,
             )
-            gflow_client = GFlowImages(
+            gflow_client = build_gflow_client(
+                project_root,
                 gflow_model_key,
                 pacing=pacing,
                 allow_fallback=not args.gflow_only,
                 fallback_mode=args.gflow_fallback,
                 profiles=args.gflow_profiles,
-                cooldown_path=(project_root / GFLOW_PROFILE_COOLDOWN_FILE) if args.gflow_profiles else None,
-                project_store_path=(
-                    (project_root / GFLOW_PROFILE_PROJECTS_FILE)
-                    if (args.gflow_profiles and not args.gflow_no_reuse_project) else None
-                ),
                 browser_visibility=args.gflow_browser_visibility,
                 browser_engine=args.gflow_browser_engine,
                 transport=args.gflow_transport,
+                reuse_project=not args.gflow_no_reuse_project,
+                client_cls=GFlowImages,
             )
             if args.gflow_profiles:
                 print(
@@ -262,10 +260,16 @@ def main(argv: list[str] | None = None) -> int:
             if gflow_model_key in GFLOW_RETIRING_MODELS:
                 print(
                     f"[pipeline] warning: {gflow_model_key} (nano-pro) retires on {GFLOW_RETIRING_MODELS[gflow_model_key]}; "
-                    "consider --image-model nanobanana21 or --image-model nano3",
+                    "consider --image-model nano3 (Plan A) or --image-model nanobanana21",
                     flush=True,
                 )
-            if args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
+            if args.gflow_only or args.gflow_fallback == GFLOW_FALLBACK_PAUSE:
+                mode_label = (
+                    "gflow Plan A (nano3 2K -> auto nano2 2K on exit 47; pause on cooldown, no sleep)"
+                    if gflow_model_key == GFLOW_NANO3_MODEL
+                    else "gflow unified (pause cleanly on cooldown, no sleep)"
+                )
+            elif args.gflow_fallback == GFLOW_FALLBACK_LOCAL:
                 local_fallback_model = LOCAL_IMAGE_MODELS[GFLOW_LOCAL_FALLBACK_QUANT]
 
                 def local_fallback_generate(
@@ -288,8 +292,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"(Encoder {GFLOW_LOCAL_FALLBACK_ENCODER}, {GFLOW_LOCAL_FALLBACK_RESOLUTION})"
                 )
             else:
-                mode_label = "gflow-only (no Vertex fallback)" if args.gflow_only else "gflow first -> Vertex fallback"
-            print(f"[pipeline] image_source={mode_label} (2K upscale)", flush=True)
+                mode_label = "gflow first -> Vertex fallback"
+            print(f"[pipeline] image_source={mode_label}", flush=True)
         else:
             print(
                 f"[pipeline] warning: model {image_model} is not supported by gflow; using Vertex AI API",
@@ -349,7 +353,19 @@ def main(argv: list[str] | None = None) -> int:
                 reserve_image=reserve_image if args.max_images is not None else None,
             )
             wants_upload_step = args.upload_draft or args.upload_draft_dry_run
-            if wants_upload_step and summary["failed"]:
+            halted_for_error = gflow_client is not None and gflow_client.is_halted
+            paused_for_cooldown = gflow_client is not None and gflow_client.is_paused
+            if halted_for_error:
+                print(
+                    f"[pipeline] gflow halted batch immediately ({type(gflow_client.halted_error).__name__}); "
+                    "remaining assets were not submitted.",
+                    flush=True,
+                )
+            if paused_for_cooldown:
+                print(f"[pipeline] {gflow_client.paused_message}", flush=True)
+                if wants_upload_step:
+                    print("[pipeline] Adobe upload skipped: gflow paused for cooldown; rerun after cooldown to finish.", flush=True)
+            elif wants_upload_step and (summary["failed"] or halted_for_error):
                 print("[pipeline] Adobe upload skipped: assets failed processing/QC. "
                       "Review per-asset qc.json and registry errors; saved originals are preserved.", flush=True)
             elif wants_upload_step:
@@ -361,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
                     user_data_dir=args.user_data_dir,
                     resume_after=args.upload_resume_after, dry_run=args.upload_draft_dry_run,
                 )
-            if args.upload_draft and not summary["failed"]:
+            if args.upload_draft and not summary["failed"] and not paused_for_cooldown and not halted_for_error:
                 uploaded_ids = mark_batch_uploaded_draft(registry, batch_dir)
                 upload_duration = round(time.perf_counter() - upload_started, 3)
                 for asset_id in uploaded_ids:

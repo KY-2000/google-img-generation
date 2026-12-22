@@ -831,6 +831,16 @@ class StockPipeline:
         queue = validate_topic_queue(queue)
         self.registry.register_queue(queue)
         queue_asset_ids = {asset["asset_id"] for asset in queue["assets"]}
+
+        def effective_should_stop() -> bool:
+            if should_stop is not None and should_stop():
+                return True
+            return self.gflow is not None and bool(
+                getattr(self.gflow, "should_stop_batch", False)
+                or getattr(self.gflow, "is_paused", False)
+                or getattr(self.gflow, "is_halted", False)
+            )
+
         summary = process_batch(
             self.registry,
             lambda asset: self.process_asset(
@@ -840,7 +850,7 @@ class StockPipeline:
             ),
             resume=resume and not (force_image or force_metadata),
             asset_ids=queue_asset_ids,
-            should_stop=should_stop,
+            should_stop=effective_should_stop,
             asset_finished=asset_finished,
             redact_error=self.redact_error,
         )

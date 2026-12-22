@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from stock_pipeline import asset_ranges
-from stock_pipeline.queue_claims import QueueClaims, REF, queue_key
+from stock_pipeline.queue_claims import QueueClaims, REF, digest, queue_key
 from stock_pipeline.registry import Registry
 from stock_pipeline.queue_ids import prepare_queue_asset_ids
 from stock_pipeline.contracts import ContractError
@@ -103,6 +103,37 @@ class ClaimsTests(unittest.TestCase):
             git(a, "remote", "remove", "origin")
             with self.assertRaises(RuntimeError):
                 QueueClaims(a, ra).acquire(queue(background("C"), run_id="TF_C"))
+
+    def test_reopen_windows_claims_ledger_and_preserve_existing_owner(self):
+        first, second = self.clients
+        claimed = queue(background("Previously claimed"))
+        run_id = claimed["run_id"]
+        with Registry(first / "db") as registry:
+            writer = QueueClaims(self.remote, registry)
+            owner = digest([writer.device, run_id])
+            expected = {queue_key(claimed): owner, digest(["run", run_id]): owner}
+            blob = writer.git("hash-object", "-w", "--stdin", data=json.dumps(expected).encode("utf-8"))
+            tree = writer.git("mktree", "-z", data=f"100644 blob {blob}\tclaims.json\r\0".encode("ascii"))
+            tip = writer.git("commit-tree", tree, "-m", "Legacy Windows claim")
+            writer.git("update-ref", REF, tip)
+
+        with Registry(first / "db") as registry:
+            reopened = QueueClaims(first, registry)
+            self.assertTrue(reopened.acquire(claimed))
+            self.assertEqual(reopened.owners, expected)
+        with Registry(second / "db") as registry:
+            other = QueueClaims(second, registry)
+            self.assertFalse(other.acquire(claimed))
+        self.assertEqual(git(self.remote, "rev-parse", REF).strip(), tip)
+
+        with Registry(second / "db") as registry:
+            other = QueueClaims(second, registry)
+            self.assertTrue(other.acquire(queue(background("New claim"), run_id="TF_new")))
+        names = subprocess.check_output(["git", "ls-tree", "-z", "--name-only", REF], cwd=self.remote)
+        self.assertEqual(names, b"claims.json\0")
+        updated = json.loads(git(self.remote, "show", REF + ":claims.json"))
+        self.assertEqual({key: updated[key] for key in expected}, expected)
+        self.assertEqual(len(updated), len(expected) + 2)
 
     def test_transformed_queues_share_original_key(self):
         from stock_pipeline.manager_queues import QueueSource, unnumbered_variant

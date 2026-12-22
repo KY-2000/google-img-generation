@@ -10,8 +10,9 @@ import time
 
 from .batch_manager import model_call_rows, preview_queues, run_manager
 from .gflow_image import (
-    GFLOW_ENGINE_PLAYWRIGHT,
-    GFLOW_FALLBACK_VERTEX,
+    DEFAULT_GFLOW_BROWSER_ENGINE,
+    GFLOW_FALLBACK_LOCAL,
+    GFLOW_FALLBACK_PAUSE,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_VISIBILITY_AUTO,
 )
@@ -141,9 +142,9 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
               cdp, profile, image_model, metadata_model, metadata_provider, temperature, top_p,
               max_images, max_workers, selected_by_lane=None, text_encoder=None, image_quant="Q4",
               image_thinking_level=None, manager=run_manager, upload_platform="adobe", gflow_pacing=None,
-              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_VERTEX, gflow_profiles=None,
+              metadata_chain=None, gflow_fallback=GFLOW_FALLBACK_PAUSE, gflow_profiles=None,
               gflow_browser_visibility=GFLOW_VISIBILITY_AUTO,
-              gflow_browser_engine=GFLOW_ENGINE_PLAYWRIGHT,
+              gflow_browser_engine=DEFAULT_GFLOW_BROWSER_ENGINE,
               gflow_transport=GFLOW_TRANSPORT_AUTO,
               gflow_reuse_project=True,
               prepare_only=False,
@@ -248,14 +249,15 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
                 options["gflow_profiles"] = gflow_profiles
             if gflow_browser_visibility != GFLOW_VISIBILITY_AUTO:
                 options["gflow_browser_visibility"] = gflow_browser_visibility
-            if gflow_browser_engine != GFLOW_ENGINE_PLAYWRIGHT:
+            if gflow_browser_engine != DEFAULT_GFLOW_BROWSER_ENGINE:
                 options["gflow_browser_engine"] = gflow_browser_engine
             if gflow_transport != GFLOW_TRANSPORT_AUTO:
                 options["gflow_transport"] = gflow_transport
             if not gflow_reuse_project:
                 options["gflow_reuse_project"] = False
-            if gflow_fallback != GFLOW_FALLBACK_VERTEX or gflow_profiles:
+            if gflow_fallback != GFLOW_FALLBACK_PAUSE or gflow_profiles:
                 options["gflow_fallback"] = gflow_fallback
+            if gflow_fallback == GFLOW_FALLBACK_LOCAL or gflow_profiles:
                 options["local_gpu_lock"] = local_gpu_lock
             if image_thinking_level is not None:
                 options["image_thinking_level"] = image_thinking_level
@@ -275,7 +277,7 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
         pending = {pool.submit(run, lane): lane for lane in lanes if plans[lane]}
         for future in as_completed(pending):
             reports[pending[future]] = future.result()
-    success = {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED", "PREPARED"}
+    success = {"COMPLETE", "NO_WORK", "STOPPED", "LIMIT_REACHED", "PREPARED", "PAUSED_COOLDOWN"}
     lane_statuses = {report["status"] for report in reports.values()}
     status = "COMPLETE"
     if lane_statuses - success:
@@ -284,6 +286,8 @@ def run_lanes(root, commit, commit_time, run_dir, sources, *, route, emit, shoul
             status = "UPLOAD_INCOMPLETE"
     elif "STOPPED" in lane_statuses:
         status = "STOPPED"
+    elif "PAUSED_COOLDOWN" in lane_statuses:
+        status = "PAUSED_COOLDOWN"
     elif "LIMIT_REACHED" in lane_statuses:
         status = "LIMIT_REACHED"
     elif prepare_only:

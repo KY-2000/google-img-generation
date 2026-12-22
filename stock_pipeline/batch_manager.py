@@ -9,6 +9,7 @@ import time
 from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import nullcontext
+from datetime import datetime
 from pathlib import Path
 from queue import Empty, Queue
 from threading import Event, Lock
@@ -32,9 +33,11 @@ from .cli_metadata import (
     parse_metadata_chain_spec,
 )
 from .gflow_image import (
+    DEFAULT_GFLOW_BROWSER_ENGINE,
     GFLOW_ENGINE_PLAYWRIGHT,
     GFLOW_FALLBACK_LOCAL,
     GFLOW_FALLBACK_MODES,
+    GFLOW_FALLBACK_PAUSE,
     GFLOW_FALLBACK_VERTEX,
     GFLOW_LOCAL_FALLBACK_ENCODER,
     GFLOW_LOCAL_FALLBACK_QUANT,
@@ -48,6 +51,7 @@ from .gflow_image import (
     GFLOW_VISIBILITY_AUTO,
     GFlowImages,
     GFlowPacing,
+    build_gflow_client,
     describe_gflow_route_hint,
     parse_gflow_profiles,
 )
@@ -346,10 +350,10 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 upload_platform: str = "adobe", prefer_gflow: bool = False,
                 gflow_only: bool = False,
                 gflow_pacing: GFlowPacing | None = None,
-                gflow_fallback: str = GFLOW_FALLBACK_VERTEX,
+                gflow_fallback: str = GFLOW_FALLBACK_PAUSE,
                 gflow_profiles: list[str] | tuple[str, ...] | str | None = None,
                 gflow_browser_visibility: str = GFLOW_VISIBILITY_AUTO,
-                gflow_browser_engine: str = GFLOW_ENGINE_PLAYWRIGHT,
+                gflow_browser_engine: str = DEFAULT_GFLOW_BROWSER_ENGINE,
                 gflow_transport: str = GFLOW_TRANSPORT_AUTO,
                 gflow_reuse_project: bool = True,
                 local_gpu_lock: Lock | None = None,
@@ -389,7 +393,11 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             return True
 
     def stop_generation():
-        return rate_limit.is_set() or should_stop()
+        return (
+            rate_limit.is_set()
+            or should_stop()
+            or (gflow_client is not None and gflow_client.should_stop_batch)
+        )
 
     def reserve_image():
         with generation_lock:
@@ -691,32 +699,36 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
             if (prefer_gflow or gflow_only) and gflow_model in GFLOW_MODELS:
                 pacing = gflow_pacing or GFlowPacing()
                 native_2k = gflow_model in {NANO_BANANA_3_MODEL, GFLOW_NANO3_MODEL}
-                flow_source = "gflow native 2K" if native_2k else "gflow with 2K upscale"
-                gflow_client = GFlowImages(
-                    gflow_model, redact=redact, pacing=pacing,
+                flow_source = (
+                    "gflow Plan A (nano3 2K -> auto nano2 2K on exit 47)"
+                    if native_2k
+                    else "gflow with 2K upscale"
+                )
+                gflow_client = build_gflow_client(
+                    root,
+                    gflow_model,
+                    redact=redact,
+                    pacing=pacing,
                     should_stop=stop_generation,
                     on_defer=release_image_reservation,
                     allow_fallback=not gflow_only,
                     fallback_mode=gflow_fallback,
                     profiles=resolved_gflow_profiles,
-                    cooldown_path=(root / GFLOW_PROFILE_COOLDOWN_FILE) if resolved_gflow_profiles else None,
-                    project_store_path=(
-                        (root / GFLOW_PROFILE_PROJECTS_FILE)
-                        if (resolved_gflow_profiles and gflow_reuse_project) else None
-                    ),
                     browser_visibility=gflow_browser_visibility,
                     browser_engine=gflow_browser_engine,
                     transport=gflow_transport,
+                    reuse_project=gflow_reuse_project,
                     on_profile_status=(
                         (lambda snapshots: emit({"gflow_profiles": snapshots}))
                         if resolved_gflow_profiles else None
                     ),
+                    client_cls=GFlowImages,
                 )
                 pipeline_options["gflow"] = gflow_client
+                cli_note = f", cli={gflow_client._executable}" if gflow_client._executable else ""
                 if resolved_gflow_profiles:
                     report["gflow_profiles"] = list(resolved_gflow_profiles)
                     emit({"gflow_profiles": gflow_client.profile_snapshots()})
-                    cli_note = f", cli={gflow_client._executable}" if gflow_client._executable else ""
                     log(
                         f"gflow profiles (random rotation): {', '.join(resolved_gflow_profiles)} "
                         f"({len(resolved_gflow_profiles)} configured; "
@@ -725,22 +737,25 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                         f"{cli_note})",
                         "Generation",
                     )
-                elif (
-                    gflow_browser_visibility != GFLOW_VISIBILITY_AUTO
-                    or gflow_browser_engine != GFLOW_ENGINE_PLAYWRIGHT
-                    or gflow_transport != GFLOW_TRANSPORT_AUTO
-                ):
-                    cli_note = f", cli={gflow_client._executable}" if gflow_client._executable else ""
+                else:
                     log(
-                        f"gflow browser policy: visibility={gflow_browser_visibility}, "
-                        f"engine={gflow_browser_engine}, transport={gflow_transport}{cli_note}",
+                        f"gflow unified mode (default profile; visibility={gflow_browser_visibility}, "
+                        f"engine={gflow_browser_engine}, transport={gflow_transport}, "
+                        f"standing_project={'on' if gflow_reuse_project else 'off'}{cli_note})",
                         "Generation",
                     )
                 if gflow_only:
-                    if gflow_model in {NANO_BANANA_3_MODEL, GFLOW_NANO3_MODEL}:
-                        log(f"Cloud image source: {flow_source} (Nano Banana 3, gflow-only)", "Generation")
+                    if native_2k:
+                        log(f"Cloud image source: {flow_source} (gflow-only; pause on cooldown, no sleep)", "Generation")
                     else:
-                        log(f"Cloud image source: gflow only ({gflow_model}) with 2K upscale; fallback disabled", "Generation")
+                        log(f"Cloud image source: gflow only ({gflow_model}) with 2K upscale; pause on cooldown", "Generation")
+                elif gflow_fallback == GFLOW_FALLBACK_PAUSE:
+                    report["gflow_fallback"] = gflow_fallback
+                    log(
+                        f"Cloud image source: {flow_source}; on full cooldown: pause cleanly & resume later "
+                        "(zero blocking sleep, no Vertex/local fallback)",
+                        "Generation",
+                    )
                 elif gflow_fallback == GFLOW_FALLBACK_LOCAL:
                     fallback_quant = GFLOW_LOCAL_FALLBACK_QUANT
                     fallback_encoder = GFLOW_LOCAL_FALLBACK_ENCODER
@@ -784,38 +799,26 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                             "Generation",
                         )
                 else:
+                    report["gflow_fallback"] = gflow_fallback
                     log(f"Cloud image source: {flow_source}; fallback: Vertex AI API", "Generation")
                 log(f"gflow route strategy: {describe_gflow_route_hint(gflow_model)}", "Generation")
                 if gflow_model in GFLOW_RETIRING_MODELS:
                     log(
                         f"gflow warning: {gflow_model} (nano-pro) retires on {GFLOW_RETIRING_MODELS[gflow_model]}; "
-                        "switch to Nano Banana 2.1 (direct_http) or Nano Banana 3",
+                        "switch to Nano Banana 3 (Plan A) or Nano Banana 2.1",
                         "Generation",
                     )
-                upscale_pacing = ("" if native_2k else
-                                  f"{pacing.upscale_min_seconds}–{pacing.upscale_max_seconds} seconds before upscale; ")
-                log(f"gflow pacing: {upscale_pacing}"
-                    + (f"{pacing.pause_min_minutes}–{pacing.pause_max_minutes} minutes every "
-                       f"{pacing.pause_after_images} successful images" if pacing.pause_after_images
-                       else "batch pauses disabled"), "Generation")
-                if resolved_gflow_profiles:
-                    rotation_note = (
-                        f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min per-profile rest"
-                        if pacing.profile_switch_max_minutes > 0
-                        else "disabled"
-                    )
-                    log(
-                        f"gflow 403/quota handling: cool down rejected profile for {pacing.activity_min_minutes}–"
-                        f"{pacing.activity_max_minutes} min (403) or 60 min (exit 47 quota, persisted across restarts) "
-                        "and switch immediately to other healthy profiles "
-                        f"(per-profile pacing: {rotation_note})",
-                        "Generation",
-                    )
-                elif not gflow_only and gflow_fallback == GFLOW_FALLBACK_LOCAL:
-                    log("gflow unusual activity: switches directly to local 4K generation (no activity wait)", "Generation")
-                else:
-                    log(f"gflow unusual activity pause: {pacing.activity_min_minutes}–"
-                        f"{pacing.activity_max_minutes} minutes before one retry", "Generation")
+                rotation_note = (
+                    f"{pacing.profile_switch_min_minutes}–{pacing.profile_switch_max_minutes} min per-profile rest"
+                    if pacing.profile_switch_max_minutes > 0
+                    else "disabled"
+                )
+                log(
+                    f"gflow cooldown & pacing (persisted; zero blocking sleep): per-profile rest={rotation_note}; "
+                    f"403 cooldown={pacing.activity_min_minutes}–{pacing.activity_max_minutes} min (1×..4× backoff); "
+                    f"exit 47 quota={'auto switch to nano2' if native_2k else '60 min cooldown'}",
+                    "Generation",
+                )
             if image_thinking_level is not None:
                 pipeline_options["image_thinking_level"] = image_thinking_level
             if upload_platform == "dreamstime":
@@ -952,6 +955,18 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 return report
             if should_stop():
                 report.update(status="STOPPED", last_error="Stopped at asset boundary; no upload started")
+                return report
+            if gflow_client is not None and gflow_client.is_paused:
+                resume_at = (
+                    datetime.fromtimestamp(gflow_client.paused_until_epoch).astimezone().isoformat(timespec="seconds")
+                    if gflow_client.paused_until_epoch
+                    else None
+                )
+                report.update(
+                    status="PAUSED_COOLDOWN",
+                    resume_at=resume_at,
+                    last_error=gflow_client.paused_message or "gflow paused for cooldown; resume later.",
+                )
                 return report
 
             # Build even a partial local batch, but never contact Adobe until

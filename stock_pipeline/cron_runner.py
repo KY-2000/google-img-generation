@@ -25,11 +25,9 @@ from .cron_scheduler import (
     update_cron_job_run_state,
 )
 from .gflow_image import (
-    GFLOW_ENGINE_PATCHRIGHT,
-    GFLOW_ENGINE_PLAYWRIGHT,
-    GFLOW_FALLBACK_LOCAL,
+    DEFAULT_GFLOW_BROWSER_ENGINE,
     GFLOW_FALLBACK_MODES,
-    GFLOW_FALLBACK_VERTEX,
+    GFLOW_FALLBACK_PAUSE,
     GFLOW_TRANSPORT_AUTO,
     GFLOW_VISIBILITY_AUTO,
     GFlowPacing,
@@ -56,17 +54,16 @@ DEFAULT_CRON_REMIX_INSTRUCTION = (
 
 def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
     """Read Batch Manager's saved gflow profile, rotation, fallback, and safety preferences."""
-    default_engine = GFLOW_ENGINE_PLAYWRIGHT if sys.platform == "darwin" else GFLOW_ENGINE_PATCHRIGHT
     defaults = GFlowPacing()
     prefs: dict[str, Any] = {
         "profiles": (),
         "switch_min": defaults.profile_switch_min_minutes,
         "switch_max": defaults.profile_switch_max_minutes,
         "browser_visibility": GFLOW_VISIBILITY_AUTO,
-        "browser_engine": default_engine,
+        "browser_engine": DEFAULT_GFLOW_BROWSER_ENGINE,
         "transport": GFLOW_TRANSPORT_AUTO,
         "reuse_project": True,
-        "fallback": GFLOW_FALLBACK_VERTEX,
+        "fallback": GFLOW_FALLBACK_PAUSE,
     }
     pfile = root / GFLOW_PROFILES_PREF_FILE
     if pfile.is_file():
@@ -87,14 +84,6 @@ def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
                     prefs["switch_max"] = sw_max
             except (TypeError, ValueError):
                 pass
-            if data.get("browser_visibility"):
-                prefs["browser_visibility"] = str(data["browser_visibility"]).strip().lower()
-            if data.get("browser_engine"):
-                prefs["browser_engine"] = str(data["browser_engine"]).strip().lower()
-            if data.get("transport"):
-                prefs["transport"] = str(data["transport"]).strip().lower()
-            if "reuse_project" in data:
-                prefs["reuse_project"] = bool(data["reuse_project"])
 
     ffile = root / GFLOW_FALLBACK_PREF_FILE
     if ffile.is_file():
@@ -105,8 +94,6 @@ def _load_saved_gflow_prefs(root: Path) -> dict[str, Any]:
         mode = str((fdata or {}).get("gflow_fallback") or "").strip().lower()
         if mode in GFLOW_FALLBACK_MODES:
             prefs["fallback"] = mode
-    elif prefs["profiles"]:
-        prefs["fallback"] = GFLOW_FALLBACK_LOCAL
     return prefs
 
 
@@ -536,11 +523,13 @@ def run_cron_job(
             summary = "演练通过（未消耗模型额度）"
         else:
             gen_statuses = [g.get("status", "") for g in report["generation"].values()]
-            ok_set = {"COMPLETE", "NO_WORK", "LIMIT_REACHED", "STOPPED"}
+            ok_set = {"COMPLETE", "NO_WORK", "LIMIT_REACHED", "STOPPED", "PAUSED_COOLDOWN"}
             if gen_statuses and any(s not in ok_set for s in gen_statuses):
                 overall_status = "FAILED"
             elif gen_statuses and all(s == "NO_WORK" for s in gen_statuses) and not report["research"]:
                 overall_status = "NO_WORK"
+            elif "PAUSED_COOLDOWN" in gen_statuses:
+                overall_status = "PAUSED_COOLDOWN"
             elif "LIMIT_REACHED" in gen_statuses:
                 overall_status = "LIMIT_REACHED"
             else:

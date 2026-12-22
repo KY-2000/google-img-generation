@@ -42,13 +42,13 @@ class QueueClaims:
         self.head = None
         self.owners = {}
 
-    def git(self, *args, data=None, optional=False):
+    def git(self, *args, data: bytes | None = None, optional=False):
         env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never",
                    GIT_AUTHOR_NAME="Stock Queue", GIT_COMMITTER_NAME="Stock Queue",
                    GIT_AUTHOR_EMAIL="stock@localhost", GIT_COMMITTER_EMAIL="stock@localhost")
         try:
             result = subprocess.run(["git", "-c", "remote.origin.mirror=false", *args], cwd=self.root, env=env, input=data,
-                                    capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                    capture_output=True,
                                     timeout=60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise RuntimeError("Queue claim unavailable: check Git and network. Generation stopped.") from exc
@@ -56,7 +56,7 @@ class QueueClaims:
             if optional:
                 return None
             raise RuntimeError(f"Queue claim git {args[0]} failed. Check origin and GitHub permissions.")
-        return result.stdout.strip()
+        return result.stdout.decode("utf-8", errors="replace").strip()
 
     def refresh(self):
         if self.head is None:
@@ -76,7 +76,11 @@ class QueueClaims:
             self.head = ""
             return
         self.git("fetch", "--no-tags", "--no-write-fetch-head", "origin", head)
-        owners = json.loads(self.git("show", head + ":claims.json"))
+        ledger = self.git("show", head + ":claims.json", optional=True)
+        if ledger is None:
+            # Older Windows writers left a carriage return in the tree entry name.
+            ledger = self.git("show", head + ":claims.json\r")
+        owners = json.loads(ledger)
         if not isinstance(owners, dict) or not all(
             isinstance(x, str) and re.fullmatch("[0-9a-f]{64}", x)
             for row in owners.items() for x in row
@@ -113,8 +117,9 @@ class QueueClaims:
             if all(k in self.owners for k in keys):
                 return True
             updated = {**self.owners, **dict.fromkeys(keys, owner)}
-            blob = self.git("hash-object", "-w", "--stdin", data=json.dumps(updated, sort_keys=True, indent=2)+"\n")
-            tree = self.git("mktree", data=f"100644 blob {blob}\tclaims.json\n")
+            ledger = (json.dumps(updated, sort_keys=True, indent=2) + "\n").encode("utf-8")
+            blob = self.git("hash-object", "-w", "--stdin", data=ledger)
+            tree = self.git("mktree", "-z", data=f"100644 blob {blob}\tclaims.json\0".encode("ascii"))
             parent = ["-p", self.head] if self.head else []
             tip = self.git("commit-tree", tree, *parent, "-m", "Claim queue " + key[:12])
             # Plain fast-forward push is the atomic lock, including first branch creation.

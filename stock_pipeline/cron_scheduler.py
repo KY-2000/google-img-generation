@@ -48,8 +48,8 @@ REMIX_MODES: dict[str, str] = {
 }
 
 GENERATION_METHODS: dict[str, str] = {
-    "gflow": "gflow (云端 + 已配回退)",
-    "gflow_only": "仅 gflow (不切 Vertex)",
+    "gflow": "gflow 方案 A (暂停冷却或已配回退)",
+    "gflow_only": "仅 gflow 方案 A (不切回退)",
     "vertex": "Vertex AI API",
     "local": "本地生图 (MiniMax H3)",
 }
@@ -61,8 +61,8 @@ PLATFORM_TARGETS: dict[str, str] = {
 }
 
 IMAGE_MODEL_CHOICES: dict[str, str] = {
-    "gemini-nano-banana-2.1": "Nano Banana 2.1 (推荐 · 直连)",
-    GFLOW_NANO3_MODEL: "Nano Banana 3 (仅 gflow)",
+    GFLOW_NANO3_MODEL: "Nano Banana 3 (方案A · 配额满自动切 2.1)",
+    "gemini-nano-banana-2.1": "Nano Banana 2.1 (直连 2K 放大)",
     "gemini-3-pro-image": "Nano Banana Pro (2026-12-22 退役)",
 }
 
@@ -202,7 +202,7 @@ class CronJob:
     weekdays: list[str] = field(default_factory=lambda: list(WEEKDAY_KEYS))
     generation_method: str = "gflow"
     platform: str = "adobe"
-    image_model: str = "gemini-nano-banana-2.1"
+    image_model: str = GFLOW_NANO3_MODEL
     local_image_quant: str = "Q4"
     max_images: int | None = 4
     upload_draft: bool = True
@@ -246,9 +246,9 @@ class CronJob:
         platform = str(self.platform or "adobe").strip().lower()
         if platform not in PLATFORM_TARGETS:
             raise ValueError(f"不支持的目标平台：{platform!r}")
-        image_model = str(self.image_model or "gemini-nano-banana-2.1").strip()
+        image_model = str(self.image_model or GFLOW_NANO3_MODEL).strip()
         if image_model not in IMAGE_MODEL_CHOICES:
-            image_model = "gemini-nano-banana-2.1"
+            image_model = GFLOW_NANO3_MODEL
         # Nano Banana 3 only works on gflow; auto-adjust when user picks Vertex
         if generation_method == "vertex" and image_model == GFLOW_NANO3_MODEL:
             image_model = "gemini-nano-banana-2.1"

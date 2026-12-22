@@ -36,10 +36,11 @@ from .cron_scheduler import (
     upsert_cron_job,
 )
 from .creative_catalogs import AUTO_PRESET_ID, get_visual_style_choices
+from .gflow_image import GFLOW_NANO3_MODEL
 from .manager_runtime import open_desktop_target
 from .queue_planner import list_remixable_queue_files, load_remix_source_queue
 
-_DEFAULT_IMAGE_MODEL = "gemini-nano-banana-2.1"
+_DEFAULT_IMAGE_MODEL = GFLOW_NANO3_MODEL
 
 _SHORT_METHOD_LABELS = {
     "gflow": "gflow",
