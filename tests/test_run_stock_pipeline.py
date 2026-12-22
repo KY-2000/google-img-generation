@@ -6,6 +6,10 @@ import run_stock_pipeline
 
 
 class CommandUsageIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        claims = self.enterContext(mock.patch("stock_pipeline.queue_claims.QueueClaims"))
+        claims.return_value.acquire.return_value = True
+
     def test_nano3_uses_gflow_without_fallback(self):
         args = run_stock_pipeline.parse_args(["--queue", "queue.json", "--image-model", "nano3"])
         self.assertTrue(args.prefer_gflow)

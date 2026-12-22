@@ -1242,6 +1242,11 @@ def run_recovery(
                         deferred_image_ids = set(planned_images[max_images:])
                         planned_images = planned_images[:max_images]
                         report["generation_deferred"] += len(deferred_image_ids)
+                    from .queue_claims import QueueClaims
+                    claims = QueueClaims(root, registry)
+                    for run_id in {rows_by_id[aid]["run_id"] for aid in planned_images}:
+                        if not claims.recover(run_id):
+                            raise RuntimeError(f"No verified local claim for {run_id}. Resume the source queue first.")
                     cloud_images = [aid for aid in planned_images if not rows_by_id[aid]["run_id"].startswith("TF_LOCAL_")]
                     local_images = [aid for aid in planned_images if rows_by_id[aid]["run_id"].startswith("TF_LOCAL_")]
                     skip_meta = mode == "images"

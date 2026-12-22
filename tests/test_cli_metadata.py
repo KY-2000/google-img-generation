@@ -231,6 +231,9 @@ class CliMetadataConfigAndRunnerTests(unittest.TestCase):
 
 class MetadataChainFallbackPipelineTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        self.enterContext(patch("stock_pipeline.queue_claims.QueueClaims.acquire", return_value=True))
+        self.enterContext(patch("stock_pipeline.asset_ranges.bounds", return_value=(1, 999999)))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)

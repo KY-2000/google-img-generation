@@ -15,6 +15,8 @@ from tests.test_candidate_import import candidate
 
 class CandidateConversionTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        self.enterContext(patch("stock_pipeline.asset_ranges.bounds", return_value=(1000000, 4999999)))
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.source = self.root / "regional_commercial_20260828.json"
@@ -35,8 +37,8 @@ class CandidateConversionTests(unittest.TestCase):
         first = convert_candidates(self.source, self.database)
         second = convert_candidates(self.source, self.database)
         validate_topic_queue(first)
-        self.assertEqual([a["asset_id"] for a in first["assets"]], ["AST000001", "AST000002"])
-        self.assertEqual([a["asset_id"] for a in second["assets"]], ["AST000001", "AST000002"])
+        self.assertEqual([a["asset_id"] for a in first["assets"]], ["AST1000000", "AST1000001"])
+        self.assertEqual([a["asset_id"] for a in second["assets"]], ["AST1000000", "AST1000001"])
         self.assertEqual(first["run_id"], "TF_REGIONAL_COMMERCIAL_20260828")
         self.assertEqual(first["topic_finder_version"], "TF_V1_1")
         self.assertEqual(first["assets"][0]["status"], "APPROVED")
@@ -56,8 +58,8 @@ class CandidateConversionTests(unittest.TestCase):
         other = self.root / "workflow_process_20260828.json"
         other.write_text(json.dumps([candidate("C_001", "WORKFLOW_PROCESS", region=None)]), encoding="utf-8")
         workflow = convert_candidates(other, self.database)
-        self.assertEqual(regional["assets"][0]["asset_id"], "AST000001")
-        self.assertEqual(workflow["assets"][0]["asset_id"], "AST000002")
+        self.assertEqual(regional["assets"][0]["asset_id"], "AST1000000")
+        self.assertEqual(workflow["assets"][0]["asset_id"], "AST1000001")
 
     def test_missing_system_tzdata_falls_back_to_utc(self):
         self.write([candidate()])

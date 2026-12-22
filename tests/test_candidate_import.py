@@ -54,6 +54,8 @@ class CandidateContractTests(unittest.TestCase):
 
 class CandidateRegistryTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        self.enterContext(patch("stock_pipeline.asset_ranges.bounds", return_value=(1000000, 4999999)))
         self.tmp = tempfile.TemporaryDirectory()
         self.registry = Registry(Path(self.tmp.name) / "pipeline.sqlite")
 
@@ -68,22 +70,22 @@ class CandidateRegistryTests(unittest.TestCase):
         self.registry.import_candidate(item, finder_run_id="TF_REGIONAL_20260828", source_filename="two.json")
         second = self.registry.allocate_candidate_asset_id("REGIONAL_COMMERCIAL", "RG_001")
         row = self.registry.get_candidate("REGIONAL_COMMERCIAL", "RG_001")
-        self.assertEqual(first, "AST000001")
+        self.assertEqual(first, "AST1000000")
         self.assertEqual(second, first)
         self.assertEqual(row["production_asset_id"], first)
         self.assertEqual(row["buyer_use_case"], "Editorial icon buyers")
         self.assertEqual(row["source_filename"], "two.json")
 
     def test_allocation_is_unique_across_strategies_and_existing_assets(self):
-        from tests.test_stock_pipeline import sample_queue
-        self.registry.register_queue(sample_queue())
+        from tests.test_stock_pipeline import sample_asset, sample_queue
+        self.registry.register_queue(sample_queue(sample_asset("AST1000000")))
         for item in (candidate(), candidate("RG_001", "ROLE_SPECIFIC", region=None, target_role="Accountant")):
             self.registry.import_candidate(item, finder_run_id="TF_TEST", source_filename="x.json")
         ids = [
             self.registry.allocate_candidate_asset_id("REGIONAL_COMMERCIAL", "RG_001"),
             self.registry.allocate_candidate_asset_id("ROLE_SPECIFIC", "RG_001"),
         ]
-        self.assertEqual(ids, ["AST000002", "AST000003"])
+        self.assertEqual(ids, ["AST1000001", "AST1000002"])
 
 
 if __name__ == "__main__":

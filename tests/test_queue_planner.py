@@ -253,6 +253,7 @@ class QueuePlannerEndToEndTests(unittest.TestCase):
         qp._CLI_HELP_CACHE.clear()
 
     def test_plan_image_commercial_background_with_agy_and_batch_manager_compat(self):
+        self.enterContext(mock.patch("stock_pipeline.asset_ranges.bounds", return_value=(1000000, 4999999)))
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             _copy_repo_contracts(root)
@@ -336,9 +337,9 @@ class QueuePlannerEndToEndTests(unittest.TestCase):
 
             # Verify run_stock_pipeline's AST ID allocator assigns consecutive IDs cleanly
             assigned = prepare_queue_asset_ids(result.output_path, root, db)
-            self.assertEqual(assigned, ["AST000011", "AST000012"])
+            self.assertEqual(assigned, ["AST1000000", "AST1000001"])
             loaded = load_topic_queue(result.output_path)
-            self.assertEqual([a["asset_id"] for a in loaded["assets"]], ["AST000011", "AST000012"])
+            self.assertEqual([a["asset_id"] for a in loaded["assets"]], ["AST1000000", "AST1000001"])
 
     def test_plan_image_icon_set_retries_once_when_first_attempt_duplicates_history(self):
         with tempfile.TemporaryDirectory() as tmpdir:

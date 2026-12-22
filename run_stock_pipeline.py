@@ -322,6 +322,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         with Registry(database_path) as registry:
+            if not args.dry_run and not args.skip_image_generation:
+                from stock_pipeline.queue_claims import QueueClaims
+                if not QueueClaims(project_root, registry).acquire(queue):
+                    print("Skipped: another device or run owns this queue.", flush=True)
+                    return 0
             pipeline = StockPipeline(
                 project_root=project_root, registry=registry,
                 gflow=gflow_client,
