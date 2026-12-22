@@ -45,6 +45,7 @@ def queue(*assets, run_id="TF_auto_id_example"):
 
 class QueueIdAllocationTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(mock.patch("stock_pipeline.asset_ranges.bounds", return_value=(1000000, 4999999)))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -58,35 +59,47 @@ class QueueIdAllocationTests(unittest.TestCase):
     def allocate(self):
         return prepare_queue_asset_ids(self.path, self.root, self.database)
 
+    def test_seven_digit_rollover(self):
+        (self.root / "output/assets/AST1000098").mkdir(parents=True)
+        self.write(queue(background("Museum catalogue"), background("Rain garden")))
+        self.assertEqual(self.allocate(), ["AST1000099", "AST1000100"])
+        self.assertEqual(self.allocate(), [])
+        with Registry(self.database) as registry:
+            self.assertEqual(registry.allocate_asset_id(), "AST1000101")
+        (self.root / "output/assets/AST4999999").mkdir()
+        self.write(queue(background("Gardening")))
+        with self.assertRaisesRegex(ContractError, "range exhausted"):
+            self.allocate()
+
     def test_missing_ids_are_persisted_consecutively_and_rerun_is_stable(self):
         self.write(queue(background("Museum catalogue"), background("Rain garden")))
-        self.assertEqual(self.allocate(), ["AST000001", "AST000002"])
+        self.assertEqual(self.allocate(), ["AST1000000", "AST1000001"])
         full = load_topic_queue(self.path)
-        self.assertEqual([asset["asset_id"] for asset in full["assets"]], ["AST000001", "AST000002"])
+        self.assertEqual([asset["asset_id"] for asset in full["assets"]], ["AST1000000", "AST1000001"])
         previous_bytes = self.path.read_bytes()
         self.assertEqual(self.allocate(), [])
         self.assertEqual(previous_bytes, self.path.read_bytes())
         with Registry(self.database) as registry:
-            self.assertEqual(registry.allocate_asset_id(), "AST000003")
+            self.assertEqual(registry.allocate_asset_id(), "AST1000002")
 
     def test_uses_highest_queue_asset_folder_candidate_and_reserved_allocator(self):
         old = self.root / "queues" / "production" / "old.json"
         old.parent.mkdir(parents=True)
-        old.write_text(json.dumps(queue(background("Old", asset_id="AST990071"), run_id="TF_old")), encoding="utf-8")
-        (self.root / "output" / "assets" / "AST990074").mkdir(parents=True)
+        old.write_text(json.dumps(queue(background("Old", asset_id="AST1000071"), run_id="TF_old")), encoding="utf-8")
+        (self.root / "output" / "assets" / "AST1000074").mkdir(parents=True)
         with Registry(self.database) as registry:
             registry.connection.execute(
-                "UPDATE id_allocator SET next_number=990073 WHERE singleton=1"
+                "UPDATE id_allocator SET next_number=1000073 WHERE singleton=1"
             )
             registry.connection.execute(
                 "INSERT INTO candidate_topics (strategy,candidate_id,domain,theme,source_type,topic_score,buyer_use_case,differentiation_reason,similarity_risk,icon_1,icon_2,icon_3,icon_4,palette,finder_run_id,source_filename,imported_at,production_asset_id) "
-                "VALUES ('TEST','C1','a','b','EVERGREEN',90,'c','d','LOW','a','b','c','d','blue','TF_old','source.json','today','AST990075')"
+                "VALUES ('TEST','C1','a','b','EVERGREEN',90,'c','d','LOW','a','b','c','d','blue','TF_old','source.json','today','AST1000075')"
             )
             registry.connection.commit()
         self.write(queue(background("New 1"), background("New 2")))
-        self.assertEqual(self.allocate(), ["AST990076", "AST990077"])
+        self.assertEqual(self.allocate(), ["AST1000076", "AST1000077"])
         with Registry(self.database) as registry:
-            self.assertEqual(registry.allocate_asset_id(), "AST990078")
+            self.assertEqual(registry.allocate_asset_id(), "AST1000078")
 
     def test_existing_numbered_json_is_unchanged_and_strict(self):
         self.write(queue(background("Fixed", asset_id="AST990010")))
@@ -117,7 +130,7 @@ class QueueIdAllocationTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), previous)
 
     def test_invalid_draft_is_rejected_before_allocator_changes(self):
-        self.write(queue(background("Bad", aspect_ratio="1:1")))
+        self.write(queue(background("Bad", aspect_ratio="0:0")))
         before = self.path.read_bytes()
         with self.assertRaisesRegex(ContractError, "aspect_ratio"):
             self.allocate()
@@ -138,7 +151,7 @@ class QueueIdAllocationTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "disk full"):
                 self.allocate()
         with Registry(self.database) as registry:
-            self.assertEqual(registry.allocate_asset_id(), "AST000001")
+            self.assertEqual(registry.allocate_asset_id(), "AST1000000")
         self.assertNotIn("asset_id", json.loads(self.path.read_text())["assets"][0])
 
     def test_rejects_unreadable_queue_files_for_safe_high_watermark(self):

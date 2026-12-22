@@ -437,3 +437,11 @@ The integration tests exercise real temporary SQLite and the existing pipeline
 with mock image/metadata generation and mock upload. JavaScript tests simulate
 Adobe and check receipt-based recovery. Neither test uses paid generation or
 a live Adobe account.
+
+### Mac 与 Windows 同时生图
+
+- 两台机器先停止旧版任务，更新到相同版本，再重新启动。已经运行的旧进程不会自动获得保护。各用独立的本地 SQLite 数据库，保留本地运行队列。不要复制或同步数据库、运行队列和生成目录。
+- 自动编号按操作系统分段。Mac 使用 AST1000000–AST4999999，Windows 使用 AST5000000–AST8999999，其他系统使用 AST9000000–AST9999999。每段按一台设备设计，区间用尽即停止。既有编号和手填编号不改写。新队列建议留空编号。
+- 批处理、定时任务和 run_stock_pipeline.py 在提交图片前，通过 origin 的 stock-queue-claims-v1 分支竞争领取。只在首次领取时写入摘要，不发布选题、图片或本机路径。两端都需要对同一 GitHub 仓库有非交互读写权限。连接失败时停止，恢复后重跑。不要合并、改写或删除领取分支。
+- 队列内容和运行编号分别登记。相同队列即使变更文件名、排序或分配了不同编号，也只由一个设备和运行批次处理。另一端显示 CLAIMED_ELSEWHERE 并继续下一队列。领取整队后即使只完成一部分也不自动过期，需在原设备用同一数据库和原路线续跑。需要重试旧任务时，先从原队列运行以登记归属。
+- 已完成的历史任务不会自动补登。此机制不能识别两份不同队列中仅部分重复的素材，也不处理服务端生成成功而本地下载失败后的重复请求。跨设备同步新选题仍需正常提交源队列。

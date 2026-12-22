@@ -15,10 +15,11 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from . import asset_ranges
 from .contracts import ContractError, validate_topic_queue
 from .registry import Registry
 
-ASSET_ID = re.compile(r"^AST([0-9]{6})$")
+ASSET_ID = re.compile(r"^AST([0-9]{6,7})$")
 
 
 def _number(value: Any) -> int:
@@ -66,12 +67,7 @@ def next_available_asset_number(project_root: Path, registry: Registry, *, skip_
     """Call inside the allocator write transaction."""
     connection = registry.connection
     known = set(_queue_file_ids(project_root, skip_invalid_json=skip_invalid_json)) | _generated_asset_ids(project_root)
-    known.update(row[0] for row in connection.execute("SELECT asset_id FROM assets"))
-    known.update(row[0] for row in connection.execute(
-        "SELECT production_asset_id FROM candidate_topics WHERE production_asset_id IS NOT NULL"
-    ))
-    reserved = connection.execute("SELECT next_number FROM id_allocator WHERE singleton=1").fetchone()[0]
-    return max(reserved, max((_number(identifier) for identifier in known), default=0) + 1)
+    return asset_ranges.next_number(connection, (_number(identifier) for identifier in known))
 
 
 def _write_queue_atomic(queue: dict[str, Any], path: Path, previous_bytes: bytes) -> None:
@@ -139,8 +135,8 @@ def prepare_queue_asset_ids(
     # exist only in memory and are never emitted to a user or to a queue file.
     proposed = deepcopy(data)
     for index, asset in enumerate(proposed["assets"], start=1):
-        if index > 999999:
-            raise ContractError("too many assets for the six-digit AST identifier contract")
+        if index > 9_999_999:
+            raise ContractError("too many assets for the seven-digit AST identifier contract")
         asset["asset_id"] = f"AST{index:06d}"
     validate_topic_queue(proposed)
 
@@ -155,8 +151,8 @@ def prepare_queue_asset_ids(
                 )
             first = next_available_asset_number(project_root, registry, skip_invalid_json=skip_invalid_json)
             last = first + len(assets) - 1
-            if last > 999999:
-                raise ContractError("AST six-digit ID range exhausted; refusing to reuse any identifier")
+            if last > asset_ranges.bounds()[1]:
+                raise ContractError(f"AST range exhausted for this device: {asset_ranges.bounds()}; refusing to cross boundary")
             assigned = [f"AST{number:06d}" for number in range(first, last + 1)]
             for asset, identifier in zip(proposed["assets"], assigned):
                 asset["asset_id"] = identifier

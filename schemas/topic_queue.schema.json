@@ -33,7 +33,7 @@
         "properties": {
           "asset_id": {
             "type": "string",
-            "pattern": "^AST[0-9]{6}$"
+            "pattern": "^AST[0-9]{6,7}$"
           },
           "domain": {"type": "string", "minLength": 1},
           "theme": {"type": "string", "minLength": 1},

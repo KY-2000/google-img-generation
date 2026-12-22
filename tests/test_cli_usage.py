@@ -419,6 +419,7 @@ class PlannerAndCliUsageIntegrationTests(unittest.TestCase):
             self.assertEqual(result.usage_report["task_usage"]["cached_tokens"], 3000)
 
     def test_failed_plan_still_records_and_attaches_partial_usage_report(self):
+        self.enterContext(mock.patch.object(qp, "discover_cli_executable", return_value="codex-test"))
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             _copy_repo_contracts(root)
@@ -451,7 +452,7 @@ class PlannerAndCliUsageIntegrationTests(unittest.TestCase):
             self.assertIsNotNone(partial)
             self.assertEqual(partial["status"], "failed")
             self.assertEqual(partial["task_usage"]["total_tokens"], 1500)
-            self.assertEqual(len(cu.read_project_ledger(root)), 1)
+            self.assertEqual([row["tool"] for row in cu.read_project_ledger(root)], ["agy", "codex"])
 
     def test_cli_usage_report_tool_and_monitored_wrapper(self):
         with tempfile.TemporaryDirectory() as tmpdir:

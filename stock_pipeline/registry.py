@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import asset_ranges
+
 
 STATUSES = (
     "QUEUED", "PROMPT_READY", "IMAGE_GENERATING", "IMAGE_READY", "IMAGE_QC_FAILED",
@@ -150,13 +152,9 @@ class Registry:
             return self._allocate_asset_id_locked()
 
     def _allocate_asset_id_locked(self) -> str:
-        maximum = self.connection.execute(
-            "SELECT MAX(CAST(SUBSTR(asset_id, 4) AS INTEGER)) FROM assets"
-        ).fetchone()[0] or 0
-        row = self.connection.execute("SELECT next_number FROM id_allocator WHERE singleton=1").fetchone()
-        number = max(maximum + 1, row[0])
-        if number > 999999:
-            raise ValueError("AST six-digit ID range exhausted")
+        number = asset_ranges.next_number(self.connection)
+        if number > asset_ranges.bounds()[1]:
+            raise ValueError(f"AST range exhausted for this device: {asset_ranges.bounds()}")
         self.connection.execute("UPDATE id_allocator SET next_number=? WHERE singleton=1", (number + 1,))
         return f"AST{number:06d}"
 

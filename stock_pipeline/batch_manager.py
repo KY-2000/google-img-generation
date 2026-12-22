@@ -60,6 +60,7 @@ from .local_image_test import (
 )
 from .managed_adobe import build_combined_batch, managed_upload_command, reconcile_receipts, short_keyword_message
 from .manager_baseline import TEST_QUEUE
+from .queue_claims import QueueClaims
 from .manager_queues import (
     QueueSource, adobe_asset_ready, adopt_existing_finder_run, discover, dreamstime_asset_ready,
     dreamstime_sources, runtime_queue, saved_adobe_sources, saved_dreamstime_sources,
@@ -77,7 +78,7 @@ COUNTERS = (
     "uploaded", "already_uploaded", "total_assets", "completed_assets",
 )
 
-SKIPPED = {"DUPLICATE", "SKIPPED_EXAMPLE", "SKIPPED_BASELINE"}
+SKIPPED = {"CLAIMED_ELSEWHERE", "DUPLICATE", "SKIPPED_EXAMPLE", "SKIPPED_BASELINE"}
 IMAGE_EXISTS = DONE | {"IMAGE_READY", "IMAGE_QC_FAILED", "METADATA_PENDING", "METADATA_QC_FAILED"}
 
 
@@ -559,7 +560,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     log(f"INVALID {source.source_file}: {record['last_error']}", "Validation")
 
             def progress(message):
-                match = re.match(r"\[(AST\d{6})\]\s*(.*)", message)
+                match = re.match(r"\[(AST\d{6,7})\]\s*(.*)", message)
                 if match and match[1] in image_states:
                     track_image(registry.get_asset(match[1]))
                 log(message, match[2].split(" started", 1)[0] if match else "Generation",
@@ -877,11 +878,22 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 finally:
                     drain()
 
+            claims = None
             try:
                 for source, queue, ids, record in prepared:
                     if stop_generation():
                         break
                     if source.upload_only or record["completed_assets"] == len(ids):
+                        continue
+                    if max_images is not None and report["generation_started"] >= max_images:
+                        report["generation_deferred"] += len(ids) - record["completed_assets"]
+                        continue
+                    if claims is None:
+                        claims = QueueClaims(root, registry)
+                    if not claims.acquire(queue, source.claim_key):
+                        record["queue_status"] = "CLAIMED_ELSEWHERE"
+                        report["skipped_queues"] += 1
+                        log(f"Skipped {source.source_file}: another device or run owns this queue", "Generation")
                         continue
                     current_source = source.source_file
                     record.update(queue_status="RUNNING", started_at=record["started_at"] or now_iso(), last_error="")
@@ -917,6 +929,8 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                 ledger.finalize()
 
             for source, _, ids, record in prepared:
+                if record["queue_status"] == "CLAIMED_ELSEWHERE":
+                    continue
                 for aid in ids:
                     row = registry.get_asset(aid)
                     if row["generated_at"] and row["generated_at"] != original_states[aid]["generated_at"]:

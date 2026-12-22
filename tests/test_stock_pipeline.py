@@ -389,9 +389,11 @@ class RegistryTests(unittest.TestCase):
         self.assertIsNone(self.registry.get_asset("AST000002"))
 
     def test_asset_id_allocation_is_deterministic(self):
-        self.assertEqual(self.registry.allocate_asset_id(), "AST000001")
+        from unittest.mock import patch
+        self.enterContext(patch("stock_pipeline.asset_ranges.bounds", return_value=(1000000, 4999999)))
+        self.assertEqual(self.registry.allocate_asset_id(), "AST1000000")
         self.registry.register_queue(sample_queue())
-        self.assertEqual(self.registry.allocate_asset_id(), "AST000002")
+        self.assertEqual(self.registry.allocate_asset_id(), "AST1000001")
 
     def test_status_transitions_are_explicit(self):
         self.registry.register_queue(sample_queue())

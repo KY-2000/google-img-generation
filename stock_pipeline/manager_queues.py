@@ -43,6 +43,7 @@ class QueueSource:
     dreamstime: bool = False
     existing_dreamstime_run: str | None = None
     existing_adobe_batch: str | None = None
+    claim_key: str = ""
 
     @property
     def upload_only(self) -> bool:
@@ -62,12 +63,14 @@ def unnumbered_variant(source: QueueSource, prefix: str, indexes: list[int] | No
         data = dict(topic_finder_version="TF_V1_1", generated_at=source.order, assets=assets)
     else:
         data = deepcopy(source.data)
+    from .queue_claims import queue_key
+    claim_key = source.claim_key or queue_key(data)
     data["run_id"] = prefix + fingerprint(source_id)[:24]
     if indexes is not None:
         data["assets"] = [data["assets"][index] for index in indexes]
     for asset in data["assets"]:
         asset.pop("asset_id", None)
-    return replace(source, queue_type="PRODUCTION", run_id=data["run_id"], identity=fingerprint(data), data=data)
+    return replace(source, queue_type="PRODUCTION", run_id=data["run_id"], identity=fingerprint(data), data=data, claim_key=claim_key)
 
 
 def dreamstime_sources(registry: Registry | None, sources: list[QueueSource]) -> list[QueueSource]:
@@ -151,7 +154,7 @@ def saved_adobe_sources(root: Path, registry: Registry) -> list[QueueSource]:
             continue
         items, times = [], []
         for aid in asset_ids:
-            if not isinstance(aid, str) or not re.fullmatch(r"AST\d{6}", aid) or aid in seen:
+            if not isinstance(aid, str) or not re.fullmatch(r"AST\d{6,7}", aid) or aid in seen:
                 continue
             row = registry.get_asset(aid)
             if row is None or not adobe_asset_ready(root, row):

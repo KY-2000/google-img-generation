@@ -36,3 +36,7 @@ graphify-out/.graphify_chunk_*.json
 graphify-out/.needs_update
 graphify-out/.pending_*
 graphify-out/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+
+# Machine-local queue snapshots contain device-specific AST numbers.
+/work_io/topic_finder/runtime_queues/
+.DS_Store

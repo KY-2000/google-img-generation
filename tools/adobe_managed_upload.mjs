@@ -40,7 +40,7 @@ export async function managedDraftUpload(rows, imagePaths, receipts, adobe, spli
   fs.mkdirSync(receipts, { recursive: true });
   const files = new Map(imagePaths.map(file => [path.basename(file), file]));
   const entries = rows.map(row => {
-    if (!/^AST\d{6}\.png$/.test(row.filename) || !files.has(row.filename)) {
+    if (!/^AST\d{6,7}\.png$/.test(row.filename) || !files.has(row.filename)) {
       throw new Error("Managed upload needs a valid AST PNG filename");
     }
     const image = files.get(row.filename);

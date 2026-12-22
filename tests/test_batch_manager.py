@@ -35,6 +35,8 @@ TIME = "2026-11-12T08:00:00+08:00"
 
 class ManagerTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch("stock_pipeline.queue_claims.QueueClaims.acquire", return_value=True))
+        self.enterContext(patch("stock_pipeline.asset_ranges.bounds", return_value=(1, 999999)))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -946,11 +948,27 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(report["status"], "COMPLETE", report)
         self.assertEqual(report["metadata_provider"], "vertex")
 
+    def test_claim_conflict_skips_generation_and_upload(self):
+        self.write("one.json", self.production("One"))
+        with patch("stock_pipeline.queue_claims.QueueClaims.acquire", return_value=False):
+            report = self.run_batch()
+        self.assertEqual(report["queues"][0]["queue_status"], "CLAIMED_ELSEWHERE")
+        self.assertFalse(self.calls or self.uploads)
+
+    def test_claim_failure_stops_before_provider(self):
+        self.write("one.json", self.production("One"))
+        with patch("stock_pipeline.queue_claims.QueueClaims.acquire", side_effect=RuntimeError("offline")):
+            report = self.run_batch()
+        self.assertEqual(report["status"], "FAILED")
+        self.assertFalse(self.calls or self.uploads)
+
     def test_sampling_and_generation_limit_across_queues_then_resume(self):
         self.write("a.json", self.production("First", two=True))
         self.write("b.json", self.production("Second"))
         self.generate = Mock(side_effect=self.generate)
-        first = self.run_batch(temperature=0.6, top_p=0.8, max_images=2)
+        with patch("stock_pipeline.queue_claims.QueueClaims.acquire", return_value=True) as acquire:
+            first = self.run_batch(temperature=0.6, top_p=0.8, max_images=2)
+            self.assertEqual(acquire.call_count, 1)
         self.assertEqual(first["status"], "LIMIT_REACHED", first)
         self.assertEqual(self.generate.call_count, 2)
         self.assertEqual(self.generate.call_args.kwargs["temperature"], 0.6)
