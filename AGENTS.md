@@ -5,6 +5,24 @@
 
 ---
 
+## Architecture guide for coding agents
+
+Start with the [system map](docs/architecture/README.md) for orientation, or open the page for your task directly.
+
+- Research, styles, Finder or queue contracts → [Planning and queues](docs/architecture/planning-and-queues.md)
+- Image models, prompts, QC or metadata → [Image production](docs/architecture/image-production.md)
+- AST IDs, cross-device claims, SQLite or recovery → [State and recovery](docs/architecture/state-and-recovery.md)
+- Desktop jobs, workers or schedules → [Desktop and scheduling](docs/architecture/desktop-and-scheduling.md)
+- Adobe drafts, Dreamstime or rejections → [Marketplace delivery](docs/architecture/marketplace-delivery.md)
+- Video queues, media binding or technical checks → [Video production](docs/architecture/video-production.md)
+- XHS downloads, wallpapers or standalone CLI → [XHS and standalone tools](docs/architecture/xhs-and-standalone.md)
+- Quotas, costs or stock performance → [Usage and performance](docs/architecture/usage-and-performance.md)
+
+Follow the page’s source and test links for implementation details. Query the existing Graphify graph for specific cross-module calls. Update the relevant page when an entry point, data contract or state flow changes.
+
+---
+
+
 ## 1. Hard Red Line #1 — STYLIZED NON-PHOTOREALISTIC ART ONLY (2D + Stylized 2.5D/3D Cartoon Allowed; Zero Real-World Photography)
 
 The repository owner **strictly rejects photorealistic photography, candid/documentary real-world photos, tabletop/macro studio photos, and hyperrealistic renders**. Every newly generated image asset MUST be unmistakably **stylized 2D graphic/illustration artwork OR stylized 2.5D / 3D cartoon, craft, or painterly artwork**.
