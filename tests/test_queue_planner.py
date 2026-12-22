@@ -486,6 +486,31 @@ class QueuePlannerEndToEndTests(unittest.TestCase):
             self.assertEqual(dry["total"], 2)
             self.assertEqual(dry["failed"], 0)
 
+    def test_agy_quota_switches_to_codex(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _copy_repo_contracts(root)
+            calls = []
+
+            def fake_run(cmd, **kwargs):
+                if "--help" in cmd:
+                    return subprocess.CompletedProcess(cmd, 0, "--output-last-message", "")
+                calls.append(cmd[0])
+                if cmd[0] == "agy-test":
+                    return subprocess.CompletedProcess(cmd, 3, "", "Individual quota reached.")
+                out = Path(cmd[cmd.index("--output-last-message") + 1])
+                out.write_text(json.dumps({"batch_notes": "fallback", "items": _sample_bg_items()}))
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+            with mock.patch.object(qp, "discover_cli_executable", return_value="codex-test"):
+                result = qp.plan_stock_queue(
+                    project_root=root, kind="image", image_type="commercial_background",
+                    count=2, allow_no_trends=True, planner="agy", executable="agy-test",
+                    run_fn=fake_run, progress=lambda _: None,
+                )
+            self.assertEqual(calls, ["agy-test", "codex-test"])
+            self.assertEqual(len(result.queue["assets"]), 2)
+
     def test_plan_with_codex_uses_stdin_and_output_last_message(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)

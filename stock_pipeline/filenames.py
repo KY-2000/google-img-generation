@@ -8,7 +8,7 @@ class FilenameError(ValueError):
 
 
 def map_upload_filename(asset_id: str, extension: str = ".png", max_chars: int = 30) -> str:
-    if not re.fullmatch(r"AST\d{6}", asset_id):
+    if not re.fullmatch(r"AST\d{6,7}", asset_id):
         raise FilenameError(f"invalid asset_id: {asset_id}")
     if not extension.startswith(".") or not re.fullmatch(r"\.[A-Za-z0-9]+", extension):
         raise FilenameError(f"invalid extension: {extension}")

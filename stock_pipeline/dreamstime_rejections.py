@@ -44,7 +44,7 @@ def parse_adobe_rejections(values: Any, *, since: datetime) -> list[AdobeRejecti
             raise ValueError(f"rejection[{index}] missing: {', '.join(sorted(missing))}")
         title = str(value["title"]).strip()
         original_name = Path(str(value["original_name"]).strip()).name
-        if not title or not re.fullmatch(r"AST\d{6}\.[A-Za-z0-9]+", original_name, re.I):
+        if not title or not re.fullmatch(r"AST\d{6,7}\.[A-Za-z0-9]+", original_name, re.I):
             raise ValueError(f"rejection[{index}] has invalid title or original_name")
         submitted_at = datetime.fromisoformat(str(value["submitted_at"]).replace("Z", "+00:00"))
         if submitted_at.tzinfo is None:
@@ -59,7 +59,7 @@ def parse_adobe_rejections(values: Any, *, since: datetime) -> list[AdobeRejecti
 
 def resolve_local_asset(project_root: Path, original_name: str) -> LocalAsset:
     asset_id = Path(original_name).stem.upper()
-    if not re.fullmatch(r"AST\d{6}", asset_id):
+    if not re.fullmatch(r"AST\d{6,7}", asset_id):
         raise ValueError(f"unsupported Adobe original filename: {original_name}")
     asset_dir = project_root / "output" / "assets" / asset_id
     metadata_path = asset_dir / "metadata.json"

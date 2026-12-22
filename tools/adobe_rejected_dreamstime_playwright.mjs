@@ -73,7 +73,7 @@ async function screenshot(page, runDir, name) {
 
 export function readAstRejection(detail) {
   const originalName = /Original name:[ \t]*([^\r\n]+)/i.exec(detail)?.[1].trim();
-  if (!originalName || !/^AST\d{6}(?:[ _-][^\\/:]*)?\.(?:png|jpe?g)$/i.test(originalName)) return null;
+  if (!originalName || !/^AST\d{6,7}(?:[ _-][^\\/:]*)?\.(?:png|jpe?g)$/i.test(originalName)) return null;
   const reason = /MISSING GENERATIVE AI FLAG|QUALITY ISSUES|SIMILAR CONTENT|INTELLECTUAL PROPERTY|NON COMPLIANT IMAGE/i.exec(detail)?.[0] || "NOT_ACCEPTED";
   return { original_name: originalName, reason };
 }

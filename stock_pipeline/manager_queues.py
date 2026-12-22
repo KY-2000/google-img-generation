@@ -151,7 +151,7 @@ def saved_adobe_sources(root: Path, registry: Registry) -> list[QueueSource]:
             continue
         items, times = [], []
         for aid in asset_ids:
-            if not isinstance(aid, str) or not re.fullmatch(r"AST\d{6}", aid) or aid in seen:
+            if not isinstance(aid, str) or not re.fullmatch(r"AST\d{6,7}", aid) or aid in seen:
                 continue
             row = registry.get_asset(aid)
             if row is None or not adobe_asset_ready(root, row):

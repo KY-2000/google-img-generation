@@ -559,7 +559,7 @@ def run_manager(root: Path, commit: str, commit_time: str, run_dir: Path, *,
                     log(f"INVALID {source.source_file}: {record['last_error']}", "Validation")
 
             def progress(message):
-                match = re.match(r"\[(AST\d{6})\]\s*(.*)", message)
+                match = re.match(r"\[(AST\d{6,7})\]\s*(.*)", message)
                 if match and match[1] in image_states:
                     track_image(registry.get_asset(match[1]))
                 log(message, match[2].split(" started", 1)[0] if match else "Generation",

@@ -889,7 +889,7 @@ def run_recovery(
                 show_asset_stage(aid, stage)
 
             def progress(message: str) -> None:
-                match = re.match(r"\[(AST\d{6})\]\s*(.*)", message)
+                match = re.match(r"\[(AST\d{6,7})\]\s*(.*)", message)
                 if match and match[1] in image_states:
                     row = registry.get_asset(match[1])
                     if row:

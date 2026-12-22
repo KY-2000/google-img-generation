@@ -621,6 +621,10 @@ class PlannerError(RuntimeError):
     """Raised when the local planner CLI fails or returns invalid output."""
 
 
+class AgyQuotaError(PlannerError):
+    """AGY explicitly reported quota exhaustion."""
+
+
 class PlannerCancelledError(PlannerError):
     """Raised when a planning run is cancelled by the user."""
 
@@ -1952,6 +1956,10 @@ def discover_cli_executable(name: str) -> str | None:
     found = shutil.which(name)
     if found:
         return found
+    if name == "codex":
+        bundled = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex")
+        if bundled.is_file() and os.access(bundled, os.X_OK):
+            return str(bundled)
     if os.name == "nt":
         candidates: list[Path] = []
         for env_var in ("APPDATA", "LOCALAPPDATA"):
@@ -2435,7 +2443,9 @@ def invoke_agy_planner(
             parsed_usage["status"] = "failed"
             parsed_usage["error"] = detail[:400]
             usage_sink.append(parsed_usage)
-        raise PlannerError(f"agy planner failed (exit {proc.returncode}): {detail[:600]}")
+        quota = re.search(r"quota (?:reached|exceeded|exhausted)|RESOURCE_EXHAUSTED|insufficient_quota", detail, re.I)
+        error_type = AgyQuotaError if quota else PlannerError
+        raise error_type(f"agy planner failed (exit {proc.returncode}): {detail[:600]}")
     if usage_sink is not None:
         parsed_usage["status"] = "succeeded"
         usage_sink.append(parsed_usage)
@@ -2838,7 +2848,7 @@ def _assemble_and_validate_image_queue(
         )
 
     # Emit unnumbered queue so both `run_stock_pipeline.py` and `Adobe Stock Batch Manager`
-    # allocate guaranteed unique AST###### IDs atomically from SQLite.
+    # allocate guaranteed unique AST IDs atomically from SQLite.
     research_meta: dict[str, Any] = {
         "planner": planner,
         "image_type": image_type,
@@ -4012,23 +4022,35 @@ def plan_stock_queue(
                 attempt_error = ""
                 try:
                     if norm_planner == "agy":
-                        raw_out = invoke_agy_planner(
-                            project_root=project_root,
-                            inline_prompt=attempt_prompt,
-                            brief_path=brief_path,
-                            schema_path=schema_path,
-                            model=planner_model,
-                            effort=planner_effort,
-                            brief_mode=brief_mode,
-                            enable_web_research=bool(enable_web_research),
-                            executable=executable,
-                            timeout_seconds=timeout_seconds,
-                            run_fn=run_fn,
-                            should_stop=should_stop,
-                            progress=progress,
-                            usage_sink=usage_sink,
-                        )
-                    else:
+                        try:
+                            raw_out = invoke_agy_planner(
+                                project_root=project_root,
+                                inline_prompt=attempt_prompt,
+                                brief_path=brief_path,
+                                schema_path=schema_path,
+                                model=planner_model,
+                                effort=planner_effort,
+                                brief_mode=brief_mode,
+                                enable_web_research=bool(enable_web_research),
+                                executable=executable,
+                                timeout_seconds=timeout_seconds,
+                                run_fn=run_fn,
+                                should_stop=should_stop,
+                                progress=progress,
+                                usage_sink=usage_sink,
+                            )
+                        except AgyQuotaError:
+                            if should_stop and should_stop():
+                                raise PlannerCancelledError("Planning cancelled by user.")
+                            progress("[planner] AGY quota exhausted. Switching to Codex for this and remaining batches.")
+                            norm_planner = "codex"
+                            planner_model = planner_effort = executable = None
+                            usage_tracker.record_call(
+                                usage_sink.pop() if usage_sink else {}, status="failed",
+                                chunk_index=chunk_idx, attempt=attempt, error="AGY quota exhausted",
+                            )
+                            usage_tracker.tool = "codex"
+                    if norm_planner == "codex":
                         raw_out = invoke_codex_planner(
                             project_root=project_root,
                             inline_prompt=attempt_prompt,

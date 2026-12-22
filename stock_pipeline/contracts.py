@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
-ASSET_ID_PATTERN = re.compile(r"^AST\d{6}$")
+ASSET_ID_PATTERN = re.compile(r"^AST\d{6,7}$")
 RUN_ID_PATTERN = re.compile(r"^TF_[A-Za-z0-9_-]+$")
 REQUIRED_QUEUE_FIELDS = ("run_id", "topic_finder_version", "generated_at", "assets")
 REQUIRED_ASSET_FIELDS = (

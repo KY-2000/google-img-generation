@@ -88,7 +88,7 @@ def prepare_rows(asset_ids: list[str], price: int, *, root: Path = ROOT) -> list
     with TemporaryDirectory() as temporary:
         for asset_id in dict.fromkeys(asset_ids):
             asset_id = asset_id.upper()
-            if not re.fullmatch(r"AST\d{6}", asset_id):
+            if not re.fullmatch(r"AST\d{6,7}", asset_id):
                 raise ValueError(f"Invalid asset ID: {asset_id}")
             asset_dir = root / "output" / "assets" / asset_id
             filename = f"{asset_id}.jpg"

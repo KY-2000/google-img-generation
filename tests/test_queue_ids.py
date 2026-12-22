@@ -58,6 +58,18 @@ class QueueIdAllocationTests(unittest.TestCase):
     def allocate(self):
         return prepare_queue_asset_ids(self.path, self.root, self.database)
 
+    def test_seven_digit_rollover(self):
+        (self.root / "output/assets/AST999998").mkdir(parents=True)
+        self.write(queue(background("Museum catalogue"), background("Rain garden")))
+        self.assertEqual(self.allocate(), ["AST999999", "AST1000000"])
+        self.assertEqual(self.allocate(), [])
+        with Registry(self.database) as registry:
+            self.assertEqual(registry.allocate_asset_id(), "AST1000001")
+        (self.root / "output/assets/AST9999999").mkdir()
+        self.write(queue(background("Gardening")))
+        with self.assertRaisesRegex(ContractError, "range exhausted"):
+            self.allocate()
+
     def test_missing_ids_are_persisted_consecutively_and_rerun_is_stable(self):
         self.write(queue(background("Museum catalogue"), background("Rain garden")))
         self.assertEqual(self.allocate(), ["AST000001", "AST000002"])
@@ -117,7 +129,7 @@ class QueueIdAllocationTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), previous)
 
     def test_invalid_draft_is_rejected_before_allocator_changes(self):
-        self.write(queue(background("Bad", aspect_ratio="1:1")))
+        self.write(queue(background("Bad", aspect_ratio="0:0")))
         before = self.path.read_bytes()
         with self.assertRaisesRegex(ContractError, "aspect_ratio"):
             self.allocate()

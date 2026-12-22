@@ -20,7 +20,7 @@ from .orchestrator import StockPipeline
 from .registry import Registry
 
 
-AST_IMAGE = re.compile(r"(AST[0-9]{6})(?:[ _-][^\\/:]*)?\.(?:png|jpe?g)", re.I)
+AST_IMAGE = re.compile(r"(AST[0-9]{6,7})(?:[ _-][^\\/:]*)?\.(?:png|jpe?g)", re.I)
 
 
 def scan_rejected_images(root, run_dir, *, cdp, profile, should_stop, log):

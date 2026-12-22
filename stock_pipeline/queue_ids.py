@@ -18,7 +18,7 @@ from typing import Any
 from .contracts import ContractError, validate_topic_queue
 from .registry import Registry
 
-ASSET_ID = re.compile(r"^AST([0-9]{6})$")
+ASSET_ID = re.compile(r"^AST([0-9]{6,7})$")
 
 
 def _number(value: Any) -> int:
@@ -139,8 +139,8 @@ def prepare_queue_asset_ids(
     # exist only in memory and are never emitted to a user or to a queue file.
     proposed = deepcopy(data)
     for index, asset in enumerate(proposed["assets"], start=1):
-        if index > 999999:
-            raise ContractError("too many assets for the six-digit AST identifier contract")
+        if index > 9_999_999:
+            raise ContractError("too many assets for the seven-digit AST identifier contract")
         asset["asset_id"] = f"AST{index:06d}"
     validate_topic_queue(proposed)
 
@@ -155,8 +155,8 @@ def prepare_queue_asset_ids(
                 )
             first = next_available_asset_number(project_root, registry, skip_invalid_json=skip_invalid_json)
             last = first + len(assets) - 1
-            if last > 999999:
-                raise ContractError("AST six-digit ID range exhausted; refusing to reuse any identifier")
+            if last > 9_999_999:
+                raise ContractError("AST seven-digit ID range exhausted; refusing to reuse any identifier")
             assigned = [f"AST{number:06d}" for number in range(first, last + 1)]
             for asset, identifier in zip(proposed["assets"], assigned):
                 asset["asset_id"] = identifier
