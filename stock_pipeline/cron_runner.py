@@ -371,7 +371,7 @@ def run_cron_job(
                 if pr.returncode != 0:
                     err = (pr.stderr or pr.stdout or f"exit {pr.returncode}").strip()
                     label = "Remix 风格换题" if is_remix else "新选题调研规划"
-                    raise RuntimeError(f"{label}失败 (exit {pr.returncode}): {err[:400]}")
+                    raise RuntimeError(f"{label}失败 (exit {pr.returncode}): {err[-750:]}")
                 lines = [ln.strip() for ln in (pr.stdout or "").splitlines() if ln.strip()]
                 queue_path_str = lines[-1] if lines else ""
                 resolved_qp: Path | None = None

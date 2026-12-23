@@ -19,3 +19,5 @@
 4. 视频规划输出含 `videos` 的队列。桌面视频页和独立视频 CLI 消费它，格式和素材绑定见 [视频生产](video-production.md)。
 
 涉及生产队列的风格和提示词约束见 [AGENTS.md](../../AGENTS.md)。改动规划、去重或兼容性时，从 [规划测试](../../tests/test_queue_planner.py)、[候选转换测试](../../tests/test_convert_candidates_to_queue.py) 和 [Skill 规则测试](../../tests/test_skill_rules.py) 入手。
+
+Codex CLI 兜底使用单独的严格 JSON Schema，递归关闭对象的额外字段并列出全部必填属性。失败时优先提取结构化错误，定时任务保留异常末尾。测试见 tests/test_queue_planner.py。

@@ -2452,6 +2452,35 @@ def invoke_agy_planner(
     return proc.stdout or ""
 
 
+def _strict_codex_schema(node):
+    """Close nested objects as required by Codex structured output."""
+    if node.get("type") == "object":
+        fields = node["properties"]
+        node["additionalProperties"] = False
+        node["required"] = list(fields)
+        for child in fields.values():
+            _strict_codex_schema(child)
+    elif node.get("type") == "array":
+        _strict_codex_schema(node["items"])
+    return node
+
+
+def _codex_failure(proc):
+    for line in reversed((proc.stdout or "").splitlines()):
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get("type") in ("turn.failed", "error"):
+            error = event.get("error") or event
+            msg = error.get("message") if isinstance(error, dict) else error
+            if msg:
+                return str(msg)[:600]
+    lines = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return next((line for line in reversed(lines) if "error" in line.lower()),
+                lines[-1] if lines else "No CLI diagnostic")[:600]
+
+
 def invoke_codex_planner(
     *,
     project_root: Path,
@@ -2484,6 +2513,10 @@ def invoke_codex_planner(
 
     with tempfile.TemporaryDirectory(prefix="stock-codex-planner-") as tmpdir:
         out_msg_path = Path(tmpdir) / "last_message.json"
+        if supports_output_schema:
+            schema = _strict_codex_schema(json.loads(schema_path.read_text(encoding="utf-8-sig")))
+            schema_path = Path(tmpdir) / "codex-schema.json"
+            schema_path.write_text(json.dumps(schema, ensure_ascii=False), encoding="utf-8")
 
         def _build_cmd(include_json: bool, include_effort: bool) -> list[str]:
             cmd = [exe, "exec", "--sandbox", "read-only"]
@@ -2547,7 +2580,7 @@ def invoke_codex_planner(
             prompt_chars=len(inline_prompt),
         )
         if proc.returncode != 0:
-            detail = (proc.stderr or proc.stdout or "").strip()
+            detail = _codex_failure(proc)
             if usage_sink is not None:
                 parsed_usage["status"] = "failed"
                 parsed_usage["error"] = detail[:400]

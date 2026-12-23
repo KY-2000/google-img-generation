@@ -512,6 +512,26 @@ class QueuePlannerEndToEndTests(unittest.TestCase):
             self.assertEqual(calls, ["agy-test", "codex-test"])
             self.assertEqual(len(result.queue["assets"]), 2)
 
+    def test_codex_nested_research_schema(self):
+        for style, size in [("icon_set", 4), ("icon_set", 6), ("commercial_background", 4)]:
+            schema = qp.build_planner_output_schema(kind="image", image_type=style,
+                                                    count=12, icons_per_image=size)
+            strict = qp._strict_codex_schema(schema)
+            item = strict["properties"]["items"]["items"]
+            for obj in [strict, item, item["properties"]["research"]]:
+                self.assertFalse(obj["additionalProperties"])
+                self.assertEqual(set(obj["required"]), set(obj["properties"]))
+            self.assertEqual(strict["properties"]["items"]["minItems"], 12)
+
+    def test_codex_error_survives_warning(self):
+        proc = subprocess.CompletedProcess([], 1, json.dumps({
+            "type": "turn.failed", "error": {"message": "Invalid schema for response_format"}}),
+            "WARNING: " + "x" * 800)
+        self.assertEqual(qp._codex_failure(proc), "Invalid schema for response_format")
+        proc.stdout = ""
+        proc.stderr += "\nError: failed to initialize"
+        self.assertEqual(qp._codex_failure(proc), "Error: failed to initialize")
+
     def test_plan_with_codex_uses_stdin_and_output_last_message(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
